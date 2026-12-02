@@ -15,7 +15,7 @@ body.app-memo{background:#faf8f4}
 .app-off{display:none!important}
 /* ===== 베이식 Life ===== */
 
-#appNote{--navy:#1f3a5f;--bg:#f5f3ee;--card:#fff;--ink:#22252b;--mut:#7a7f88;--line:#e6e2d9;--red:#d64545;--badge:50px}
+#appNote{--navy:#1f3a5f;--bg:#f5f3ee;--card:#fff;--ink:#22252b;--mut:#7a7f88;--line:#e6e2d9;--red:#d64545;--badge:0px}
 #appNote *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appNote{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.45}
 #appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
@@ -102,7 +102,7 @@ body.app-memo{background:#faf8f4}
 
 /* ===== 말씀 보기 ===== */
 
-#appBible{--badge:50px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#b0a99f;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
+#appBible{--badge:0px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#b0a99f;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
 #appBible *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appBible{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
 #appBible button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -262,7 +262,7 @@ body.app-memo{background:#faf8f4}
 #appMemo .eye{display:flex;gap:4px;flex:none}#appMemo .eye button{padding:4px 9px;font-size:12px}
 #appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
 #appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;justify-content:center}
-#appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+#appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 #appMemo .pkh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}#appMemo .pkh b{font-size:18px}#appMemo .pkh small{flex:1}
 #appMemo .pkh button{border:0;font-size:18px;padding:4px 10px}
 #appMemo .pkb{overflow:auto;padding:0 12px 14px;-webkit-overflow-scrolling:touch}
@@ -275,7 +275,7 @@ body.app-memo{background:#faf8f4}
 
 #appMemo{--bg:#faf8f4;--fg:#222;--mut:#7a766c;--card:#fff;--line:#e4dfd5;--ac:#2f6f5e;--acf:#fff;--dim:70%;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100vh}
 @media(prefers-color-scheme:dark){#appMemo{--bg:#17181a;--fg:#ece9e2;--mut:#9a968c;--card:#212326;--line:#363a3e;--ac:#6fc2a8;--acf:#10201b}}
-#memoApp{max-width:560px;margin:0 auto;padding:14px 14px calc(90px + env(safe-area-inset-bottom))}
+#memoApp{max-width:560px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
 #appMemo h1{font-size:20px;margin:4px 0}#appMemo small,#appMemo .q{color:var(--mut)}
 #appMemo .pg{height:6px;background:var(--line);border-radius:3px;margin:6px 0 2px}#appMemo .pg i{display:block;height:100%;background:var(--ac);border-radius:3px}
 #appMemo .row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -298,6 +298,17 @@ body.app-memo{background:#faf8f4}
 <script>
 window.HUB = {
   cur:null, pos:{},
+  mic:{ s:null, t:null, busy:false,
+    async get(){ clearTimeout(this.t); this.busy=true;
+      if(this.s && this.s.getAudioTracks().some(t=>t.readyState==='live')) return this.s;
+      try{ this.s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); }
+      catch(e){ this.busy=false; throw e; }
+      return this.s; },
+    done(){ this.busy=false; clearTimeout(this.t); this.t=setTimeout(()=>this.off(), 5*60*1000); },
+    off(){ clearTimeout(this.t); this.busy=false; if(this.s){ this.s.getTracks().forEach(t=>t.stop()); this.s=null; } }
+  },
+  zoom(){ let z=100; try{ z=+localStorage.getItem('hub-zoom')||100; }catch(e){} return z; },
+  setZoom(z){ try{ localStorage.setItem('hub-zoom', z); }catch(e){} document.body.style.zoom = z===100 ? '' : (z/100); },
   showApp(n){
     if(n===this.cur) return;
     if(this.cur) this.pos[this.cur]=window.scrollY;
@@ -312,6 +323,8 @@ window.HUB = {
     window.scrollTo(0, this.pos[n]||0);
   }
 };
+document.addEventListener('visibilitychange', () => { if(document.hidden && !HUB.mic.busy) HUB.mic.off(); });
+HUB.setZoom(HUB.zoom());
 </script>
 <div id="appNote">
 <header>
@@ -640,12 +653,12 @@ async function startRec(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ toast('여기서는 녹음할 수 없어요. https 주소로 열어 주세요.'); return; }
   if(SRnow) SRnow.stop();
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); } catch(e){ toast('마이크 권한을 허용해 주세요'); return; }
+  try { stream = await HUB.mic.get(); } catch(e){ toast('마이크 권한을 허용해 주세요'); return; }
   const mime=pickMime(), mr=new MediaRecorder(stream, mime?{mimeType:mime}:{}), chunks=[], t0=Date.now(), r=ED.r;
   REC = {mr, t0};
   REC.done = new Promise(res => {
     mr.onstop = async () => {
-      stream.getTracks().forEach(t => t.stop());
+      HUB.mic.done();
       const blob = new Blob(chunks, {type: mr.mimeType || mime || 'audio/webm'});
       if(blob.size){
         const a = {id:uid(), rid:r.id, blob, mime:blob.type, dur:Math.round((Date.now()-t0)/1000), created:Date.now(), label:''};
@@ -673,7 +686,7 @@ function dictate(k, btn){
   if(SRnow){ SRnow.stop(); return; }
   if(REC){ toast('녹음 중에는 말로 입력을 쓸 수 없어요'); return; }
   const ta = $(`textarea[data-k="${k}"]`);
-  const s = new SR(); s.lang='ko-KR'; s.continuous=true; s.interimResults=false;
+  HUB.mic.off(); const s = new SR(); s.lang='ko-KR'; s.continuous=true; s.interimResults=false;
   s.onresult = e => { for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal){
     const t=e.results[i][0].transcript.trim(); if(!t) continue;
     ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t;
@@ -722,6 +735,10 @@ async function openSettings(){
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
       ${persisted?'<div class="small mt" style="color:#2e9a6f">✓ 자동 삭제 방지 설정됨</div>':'<button class="btn full mt" data-a="persist">저장 공간 자동 삭제 방지 요청</button>'}
     </div>
+    <div class="card"><div class="ctitle">글자 크기</div>
+      <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
+      <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
+    </div>
     <div class="card setsec"><div class="ctitle">백업</div>
       <button class="btn primary" data-a="export">💾 백업 파일 내보내기 (녹음 · 성경 기록 포함)</button>
       <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -730,6 +747,7 @@ async function openSettings(){
     </div>
     <div class="card"><div class="ctitle">사용 안내</div><div class="small mt" style="line-height:1.7">
       · <b>● 녹음</b>: 육성을 그대로 저장합니다. 기록마다 여러 개를 남기고 이름을 붙일 수 있어요.<br>
+      · 마이크 허용은 처음 한 번만 물어요. 녹음을 마친 뒤 5분 동안 쓰지 않거나 다른 앱으로 나가면 마이크를 끕니다.<br>
       · <b>🗣 말로 입력</b>: 말하는 내용을 글로 받아 적습니다 (Chrome, 인터넷 필요). 녹음과 동시에는 쓸 수 없어요.<br>
       · 입력하는 즉시 자동 저장됩니다. 아무것도 적지 않고 닫으면 기록이 만들어지지 않아요.<br>
       · 🔥 연속 일수는 말씀과 기도를 같은 날 모두 기록한 날을 셉니다.<br>
@@ -807,6 +825,7 @@ document.addEventListener('click', async e => {
     case 'rv-restart': RV.i=0; RV.shown=false; renderReview(); break;
     case 'rv-play': { if(RVaudio){ RVaudio.pause(); RVaudio=null; break; } const r=RV.cards[RV.i]; const au=await get('audios', r.audios[0]);
       if(au){ RVaudio=new Audio(URL.createObjectURL(au.blob)); RVaudio.onended=()=>RVaudio=null; RVaudio.play(); } break; }
+    case 'zoom': HUB.setZoom(+v); document.querySelectorAll('#zoomChips .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); break;
     case 'memo60': HUB.showApp('memo'); break;
     case 'bplan': HUB.showApp('bible'); HUB.bible.openDay(v); break;
     case 'bplanfill': { const tp=HUB.bible.todayPlan(ED.r.date); if(!tp){ toast('성경 본문을 여는 중이에요. 잠시 후 다시 눌러 주세요'); break; } if(!tp.labels.length){ toast('이 날은 읽기표 기간이 아니에요'); break; } ED.r.f[v]=tp.labels.join(', '); queueSave(); renderEditor(); break; }
@@ -1609,7 +1628,7 @@ async function recStart(opt){ // opt: {kind,k,label,onDone(blob,dur)}
   stopPlayback();
   if(!navigator.mediaDevices||!window.MediaRecorder){ toast('이 브라우저에서는 녹음할 수 없어요. Chrome에서 https 주소로 열어 주세요',4000); return false; }
   let stream;
-  try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); }
+  try{ stream=await HUB.mic.get(); }
   catch(e){ toast('마이크를 쓸 수 없어요. 주소창 자물쇠 → 권한 → 마이크를 허용해 주세요',4500); return false; }
   const mr=MIME?new MediaRecorder(stream,{mimeType:MIME}):new MediaRecorder(stream);
   const chunks=[]; mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
@@ -1628,7 +1647,7 @@ function recStop(){
     document.querySelectorAll('.v.rec').forEach(e=>e.classList.remove('rec'));
     document.querySelectorAll('[data-mrec].on').forEach(e=>{e.classList.remove('on');e.textContent='🎙 음성 메모';});
     r.mr.onstop=async()=>{
-      r.stream.getTracks().forEach(t=>t.stop());
+      HUB.mic.done();
       const dur=(Date.now()-r.t0)/1000;
       const blob=new Blob(r.chunks,{type:r.mr.mimeType||MIME||'audio/webm'});
       if(dur<0.7||!blob.size){ toast('너무 짧아서 저장하지 않았어요'); res(); return; }
@@ -1756,7 +1775,7 @@ async function memoDictate(k,btn){
   if(!SR){ toast('이 브라우저는 받아쓰기를 지원하지 않아요'); return; }
   if(REC) await recStop();
   const ta=document.querySelector(`[data-mtext="${k}"]`);
-  const r=new SR(); r.lang='ko-KR'; r.continuous=true; r.interimResults=true;
+  HUB.mic.off(); const r=new SR(); r.lang='ko-KR'; r.continuous=true; r.interimResults=true;
   const base=()=>ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value;
   let start=base();
   r.onresult=e=>{ let fin='',tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t; else tmp+=t; }
@@ -1885,7 +1904,7 @@ async function listen(){
   if(!BIBLE){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
   stopListen();
   vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
-  srec=new SR(); srec.lang='ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
+  HUB.mic.off(); srec=new SR(); srec.lang='ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
   let done=false;
   srec.onresult=e=>{
     const res=e.results[e.results.length-1];
