@@ -87,22 +87,27 @@ body.app-memo{background:#faf8f4}
 #appNote #topdrop .tdl button{text-align:left;background:#f7f5f0;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
 #appNote #topdrop .tdl button:active{background:#eee9df}
 #appNote #topdrop .tdl button.add{color:var(--c);font-weight:800}
-/* 수레바퀴 */
-#appNote .wheelcard{background:radial-gradient(circle at 50% 45%,#fdf7e8 0,#f3e6c8 65%,#e6d2a6 100%);border-color:#dcc79a;text-align:center;padding:12px 12px 14px}
-#appNote .wheelcard .wt{font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-weight:900;color:#4a2a08;font-size:17px;letter-spacing:-.3px}
-#appNote .wheelcard .ws{font-size:12.5px;color:var(--mut);margin-top:2px}
-#appNote .wheel{display:block;width:100%;max-width:360px;margin:6px auto 0;overflow:visible}
-#appNote .wheel [data-a]{cursor:pointer}
-#appNote .wheel .wnode{transition:transform .15s}
-#appNote .wheel .wnode:hover,#appNote .wheel .whub:hover{opacity:.92}
-#appNote .wheel .wspin{transform-origin:180px 180px;animation:wspin 80s linear infinite}
-#appNote .wheel .wroll{transform-origin:180px 180px;animation:wroll 1.3s cubic-bezier(.2,.8,.2,1)}
-@keyframes wspin{to{transform:rotate(360deg)}}
-@keyframes wroll{from{transform:rotate(-200deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){#appNote .wheel .wspin,#appNote .wheel .wroll{animation:none}}
-#appNote .wprog{display:inline-block;margin-top:8px;background:#5a3214;color:#fff;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
-#appNote .wleg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--ink)}
-#appNote .wleg b{font-weight:800}
+/* 아침 · 저녁 말씀 */
+#appNote .mev{position:relative;overflow:hidden;border:0;padding:16px 18px 16px;border-radius:20px;box-shadow:0 6px 18px rgba(31,58,95,.12)}
+#appNote .mev.morning{background:linear-gradient(160deg,#fff8e6 0%,#ffe6bf 55%,#ffd3a1 100%);color:#4a2c0e}
+#appNote .mev.evening{background:linear-gradient(160deg,#2a4a75 0%,#1a2f52 55%,#0f1d36 100%);color:#f3ecdc}
+#appNote .mevdeco{position:absolute;inset:0;pointer-events:none}
+#appNote .mevdeco .sun{position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffd36e 45%,rgba(255,190,90,0) 70%)}
+#appNote .mevdeco .moon{position:absolute;right:18px;top:14px;width:46px;height:46px;border-radius:50%;box-shadow:-10px 6px 0 0 #f6e7b4;transform:rotate(-20deg)}
+#appNote .mevdeco i{position:absolute;width:2.5px;height:2.5px;border-radius:50%;background:#fff;opacity:.55}
+#appNote .mevtabs{position:relative;display:inline-flex;background:rgba(255,255,255,.45);border-radius:999px;padding:3px;gap:2px}
+#appNote .evening .mevtabs{background:rgba(255,255,255,.12)}
+#appNote .mevtabs button{border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;color:inherit;opacity:.7;cursor:pointer}
+#appNote .mevtabs button.on{opacity:1;background:#fff;color:#8a4b12;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#appNote .evening .mevtabs button.on{background:#f3ecdc;color:#1a2f52}
+#appNote .mevdate{position:relative;font-size:12.5px;opacity:.75;margin-top:12px}
+#appNote .mevtext{position:relative;margin-top:14px!important;font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-size:19px;line-height:1.7;font-weight:700;margin-top:8px;word-break:keep-all}
+#appNote .mevload{font-size:15px;opacity:.7;font-weight:400}
+#appNote .mevref{position:relative;text-align:right;font-weight:800;font-size:14.5px;margin-top:10px}
+#appNote .mevref small{font-weight:400;opacity:.7}
+#appNote .mevbtns{position:relative;display:flex;gap:8px;margin-top:14px}
+#appNote .mevbtns button{flex:1;border:0;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.6);color:inherit}
+#appNote .evening .mevbtns button{background:rgba(255,255,255,.14)}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
 #appNote .etitle{flex:1;font-weight:800;font-size:17px}
 #appNote .ebody{padding:6px 16px calc(40px + var(--badge));max-width:720px;margin:0 auto}
@@ -549,7 +554,7 @@ function snippetOf(r){ const t=titleOf(r); for(const fd of schemaOf(r)){ const v
 const has = (date,cat,sub) => RECS.filter(r => r.date===date && r.cat===cat && (sub==null || r.sub===sub));
 
 /* ========= 상태 ========= */
-const S = {tab:'today', date:today(), sub:{word:'read', prayer:'praise'}, pfilter:'all', q:'', menu:null, rolled:false};
+const S = {tab:'today', date:today(), sub:{word:'read', prayer:'praise'}, pfilter:'all', q:'', menu:null, mev:null};
 try { Object.assign(S.sub, JSON.parse(localStorage.getItem('bn-sub')||'{}')); } catch(e){}
 
 /* ========= 화면: 공통 ========= */
@@ -586,104 +591,37 @@ function itemHTML(r, showCat){
 const dayOK = d => has(d,'word').length && has(d,'prayer').length;
 function streak(){ let d=today(), n=0; if(!dayOK(d)) d=addDays(d,-1); while(dayOK(d)){ n++; d=addDays(d,-1); } return n; }
 
-function wheelHTML(d){
-  const ok = c => has(d,c).length>0;
-  const n = ['word','prayer','witness','fellow'].filter(ok).length;
-  const INK='#2a1204', HI='rgba(255,214,150,.5)', SERIF=`'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif`;
-  const carve = (svg) => `<g transform="translate(0,1.3)" fill="${HI}" stroke="none">${svg}</g>${svg}`;
-  // 십자 팔 글자: [분야, 클릭영역 x,y,w,h, 글자 [x,y]..., 체크 x,y]
-  const ARMS = [
-    ['prayer', 172,60,56,88, [[200,100],[200,134]], 222,70],
-    ['word',   172,252,56,88, [[200,284],[200,318]], 222,330],
-    ['witness',60,172,88,56, [[88,209],[122,209]], 70,178],
-    ['fellow', 252,172,88,56, [[280,209],[314,209]], 330,178],
-  ];
-  let arms='';
-  for(const [c,x,y,w,h,P,kx,ky] of ARMS){
-    const C=CATS[c], on=ok(c), g=[...C.name];
-    const t = P.map(([px,py],i) => `<text x="${px}" y="${py}" text-anchor="middle">${g[i]}</text>`).join('');
-    arms += `<g data-a="tab" data-v="${c}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>
-      <g font-family="${SERIF}" font-size="27" font-weight="900" fill="${on?C.color:INK}">${carve(t)}</g>
-      ${on?`<circle cx="${kx}" cy="${ky}" r="9" fill="${C.color}" stroke="#fff" stroke-width="1.5"/><text x="${kx}" y="${ky+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">✓</text>`:''}</g>`;
-  }
-  // 창(사분면 구멍): 왼쪽 위 모양을 거울처럼 뒤집어 네 개
-  const HOLE = 'M172,84.1 L172,150 A22,22 0 0,1 150,172 L84.1,172 A16,16 0 0,1 69.1,150.3 A140,140 0 0,1 150.3,69.1 A16,16 0 0,1 172,84.1 Z';
-  const ICON = {
-    prayer: `<g stroke="#f0b93a" stroke-width="3" stroke-linecap="round"><path d="M0,-42v-7M-16,-38l-4,-6M16,-38l4,-6"/></g>
-      <g transform="rotate(9 0 22)"><rect x="-15" y="-30" width="15" height="50" rx="7.5" fill="#c4a9f0"/>
-        <g stroke="#9d79de" stroke-width="1.5" stroke-linecap="round"><path d="M-11,-22v14M-7.5,-26v16M-4,-24v15"/></g>
-        <rect x="-9" y="-4" width="8" height="20" rx="4" fill="#d8c7f8" stroke="#9d79de" stroke-width="1.2"/>
-        <rect x="-16" y="18" width="17" height="12" rx="2" fill="#7b52b8"/></g>
-      <g transform="rotate(-9 0 22)"><rect x="0" y="-30" width="15" height="50" rx="7.5" fill="#a885e4"/>
-        <g stroke="#7f5bc6" stroke-width="1.5" stroke-linecap="round"><path d="M11,-22v14M7.5,-26v16M4,-24v15"/></g>
-        <rect x="1" y="-4" width="8" height="20" rx="4" fill="#bca0ee" stroke="#7f5bc6" stroke-width="1.2"/>
-        <rect x="-1" y="18" width="17" height="12" rx="2" fill="#5e3a9c"/></g>`,
-    fellow: `<path d="M0,-36 c-3,-4 -9,-2 -7,3 l7,7 l7,-7 c2,-5 -4,-7 -7,-3z" fill="#f2777a"/>
-      <circle cx="-15" cy="-11" r="7" fill="#7fd1ac"/><path d="M-28,20 C-28,6 -22,-1 -15,-1 C-8,-1 -2,6 -2,20 Z" fill="#7fd1ac"/>
-      <circle cx="15" cy="-11" r="7" fill="#1f7a55"/><path d="M2,20 C2,6 8,-1 15,-1 C22,-1 28,6 28,20 Z" fill="#1f7a55"/>
-      <circle cx="0" cy="-6" r="8.5" fill="#2e9a6f" stroke="#fff" stroke-width="2"/><path d="M-15,26 C-15,10 -8,3 0,3 C8,3 15,10 15,26 Z" fill="#2e9a6f" stroke="#fff" stroke-width="2"/>`,
-    witness: `<circle cx="17" cy="-22" r="8" fill="#ffc24a"/>
-      <path d="M0,-34 V8" stroke="#6b3a17" stroke-width="2.5"/>
-      <path d="M0,-33 L10,-30 L0,-27Z" fill="#d64545"/>
-      <path d="M3,-26 L3,4 L26,4 Z" fill="#f39a5b"/><path d="M-3,-24 L-3,4 L-23,4 Z" fill="#f8c79b"/>
-      <path d="M-27,8 L27,8 L19,20 L-19,20 Z" fill="#8a4b22"/><path d="M-24,12 H24" stroke="#c98a4b" stroke-width="2"/>
-      <path d="M-25,26 q5,-5 10,0 t10,0 t10,0 t10,0 t10,0" fill="none" stroke="#3d9ad6" stroke-width="3" stroke-linecap="round"/>`,
-    word: `<g stroke="#f0b93a" stroke-width="3" stroke-linecap="round"><path d="M0,-30v-8M-16,-26l-4,-6M16,-26l4,-6"/></g>
-      <path d="M0,-12 C-9,-19 -22,-19 -31,-14 L-31,21 C-22,16 -9,16 0,23 C9,16 22,16 31,21 L31,-14 C22,-19 9,-19 0,-12Z" fill="#2f6db5"/>
-      <path d="M0,-14 C-8,-20 -20,-20 -28,-16 L-28,16 C-20,12 -8,12 0,18 Z" fill="#fff"/>
-      <path d="M0,-14 C8,-20 20,-20 28,-16 L28,16 C20,12 8,12 0,18 Z" fill="#f1f6fd"/>
-      <g stroke="#9cbbe3" stroke-width="1.6" stroke-linecap="round"><path d="M-23,-9 q9,-3 18,0M-23,-2 q9,-3 18,0M-23,5 q9,-3 18,0M5,-9 q9,-3 18,0M5,-2 q9,-3 18,0M5,5 q9,-3 18,0"/></g>
-      <path d="M0,-14 V18" stroke="#2f6db5" stroke-width="1.5"/>
-      <path d="M12,-17 V2 l4,-4 l4,4 V-18" fill="#d64545"/>`,
-  };
-  const QT = [['prayer','',120,124],['fellow','translate(400,0) scale(-1,1)',280,124],['witness','translate(0,400) scale(1,-1)',122,272],['word','translate(400,400) scale(-1,-1)',280,280]];
-  const holes = QT.map(([c,tf]) => `<path d="${HOLE}" transform="${tf}" fill="url(#mh-${c})" stroke="#4e2a0e" stroke-width="3"/>`).join('');
-  const pics = QT.map(([c,,x,y]) => `<g data-a="tab" data-v="${c}" transform="translate(${x},${y}) scale(1.08)" filter="url(#mic)"><circle r="40" fill="transparent"/>${ICON[c]}</g>`).join('');
-  const roll = S.rolled ? '' : 'wroll'; S.rolled = true;
-  return `<div class="card wheelcard"><div class="wt">수레바퀴 예화 · 그리스도 중심의 삶</div>
-  <div class="ws">그리스도를 중심으로 말씀 · 기도 · 교제 · 증거가 균형 있게 굴러갑니다</div>
-  <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="수레바퀴 예화: 가운데 그리스도 예수, 위 기도, 아래 말씀, 왼쪽 증거, 오른쪽 교제, 테두리 그리스도인의 순종하는 생활">
-  <defs>
-    <radialGradient id="mwood" cx="45%" cy="38%" r="68%"><stop offset="0" stop-color="#c98f55"/><stop offset=".55" stop-color="#a5672f"/><stop offset="1" stop-color="#76421a"/></radialGradient>
-    ${[['prayer','#e9defa'],['fellow','#d9f2e6'],['witness','#ffe6d2'],['word','#dce9f8']].map(([c,t]) => `<radialGradient id="mh-${c}" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${t}"/><stop offset="1" stop-color="${t}"/></radialGradient>`).join('')}
-    <filter id="mic" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#2a1404" flood-opacity=".25"/></filter>
-    <filter id="mgrain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.005" numOctaves="4" seed="11" result="t"/>
-      <feColorMatrix in="t" type="matrix" values="0 0 0 0 .3  0 0 0 0 .15  0 0 0 0 .04  2 0 0 0 -.75" result="g"/>
-      <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
-    <filter id="mshadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3a2208" flood-opacity=".35"/></filter>
-    <filter id="msepia"><feColorMatrix type="matrix" values=".39 .77 .19 0 0  .35 .69 .17 0 0  .27 .53 .13 0 0  0 0 0 1 0"/></filter>
-    <path id="mtop" d="M42,200 A158,158 0 0,1 358,200"/><path id="mbot" d="M28,200 A172,172 0 0,0 372,200"/>
-    <path id="mctop" d="M166,200 A34,34 0 0,1 234,200"/><path id="mcbot" d="M160,200 A40,40 0 0,0 240,200"/>
-  </defs>
-  <g class="${roll}">
-    <g filter="url(#mshadow)"><circle cx="200" cy="200" r="190" fill="url(#mwood)" filter="url(#mgrain)"/></g>
-    <circle cx="200" cy="200" r="189" fill="none" stroke="#4e2a0e" stroke-width="2.5"/>
-    <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(255,215,160,.45)" stroke-width="1.5"/>
-    <circle cx="200" cy="200" r="143" fill="none" stroke="rgba(255,215,160,.4)" stroke-width="1.5"/>
-    ${holes}
-    <g font-family="${SERIF}" font-size="30" font-weight="900" fill="${INK}" letter-spacing="12">
-      ${carve(`<text><textPath href="#mtop" startOffset="50%" text-anchor="middle">그리스도인의</textPath></text><text><textPath href="#mbot" startOffset="50%" text-anchor="middle">순종하는 생활</textPath></text>`)}
-    </g>
-  </g>
-  ${pics}
-  ${arms}
-  <g class="whub" data-a="tab" data-v="bible">
-    <circle cx="200" cy="200" r="52" fill="url(#mwood)" stroke="#4e2a0e" stroke-width="2.5" filter="url(#mshadow)"/>
-    <circle cx="200" cy="200" r="47" fill="none" stroke="rgba(255,215,160,.55)" stroke-width="1.5"/>
-    <g font-family="${SERIF}" font-weight="900" fill="${INK}" text-anchor="middle">
-      ${carve(`<text font-size="16" letter-spacing="3"><textPath href="#mctop" startOffset="50%" text-anchor="middle">그리스도</textPath></text><text font-size="16" letter-spacing="8"><textPath href="#mcbot" startOffset="50%" text-anchor="middle">예수</textPath></text><path d="M200 189v22M192 196h16" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`)}
-    </g>
-  </g>
-  </svg>
-  <div class="wprog">${d===today()?'오늘':fmtDate(d)} 채운 바퀴살 ${n} / 4 ${n===4?'🎉 온전히 굴러가요!':''}</div>
-  <div class="wleg"><span>↕ <b style="color:${CATS.prayer.color}">기도</b> · <b style="color:${CATS.word.color}">말씀</b> — 하나님과의 관계</span><span>↔ <b style="color:${CATS.witness.color}">증거</b> · <b style="color:${CATS.fellow.color}">교제</b> — 사람과의 관계</span></div>
-  <div class="small mut" style="margin-top:6px">가운데를 누르면 성경이, 글자나 그림을 누르면 그 기록이 열려요</div></div>`;
+/* ========= 아침 · 저녁 말씀 ========= */
+const MEV = {
+  m: ['시편 5:3','예레미야애가 3:22-23','시편 143:8','시편 90:14','이사야 50:4','마가복음 1:35','시편 59:16','시편 30:5','이사야 40:31','잠언 3:5-6',
+      '시편 118:24','마태복음 6:33','여호수아 1:9','빌립보서 4:13','시편 46:1','이사야 41:10','예레미야 29:11','로마서 12:1-2','골로새서 3:23','시편 37:5',
+      '잠언 16:3','시편 119:105','마태복음 5:16','갈라디아서 2:20','고린도후서 5:17','시편 27:1','시편 121:1-2','이사야 26:3','요한복음 15:5','시편 1:1-2',
+      '여호수아 1:8','시편 63:1','시편 57:8','히브리서 12:1-2','빌립보서 3:13-14','디모데후서 3:16-17','마태복음 28:19-20','사도행전 1:8','로마서 1:16','시편 19:14',
+      '미가 6:8','이사야 60:1','시편 88:13','스바냐 3:17','시편 16:11','요한복음 8:12','마태복음 4:4'],
+  e: ['시편 4:8','시편 141:2','시편 92:1-2','마태복음 11:28-29','빌립보서 4:6-7','요한복음 14:27','시편 23:1-3','시편 91:1-2','시편 121:3-4','시편 16:7-8',
+      '시편 63:6-7','데살로니가전서 5:16-18','요한일서 1:9','시편 103:2-3','시편 139:23-24','베드로전서 5:7','이사야 30:15','시편 62:1-2','로마서 8:28','로마서 8:38-39',
+      '히브리서 4:16','시편 42:8','시편 51:10','시편 127:2','민수기 6:24-26','시편 3:5','시편 46:10','마태복음 6:34','요한복음 16:33','고린도후서 4:16-18',
+      '시편 34:8','시편 145:18','이사야 43:2','시편 32:8','시편 40:1','예레미야 33:3','요한복음 3:16','로마서 15:13','히브리서 13:5','시편 116:7',
+      '시편 136:1','골로새서 3:15','신명기 33:27','시편 31:5','이사야 26:9','예레미야애가 3:25-26'],
+};
+const dayOfYear = d => Math.round((new Date(d+'T00:00') - new Date(d.slice(0,4)+'-01-01T00:00')) / 864e5);
+const mevAuto = () => { const h=new Date().getHours(); return h>=4 && h<18 ? 'm' : 'e'; };
+function mevPick(d, w){ const L=MEV[w], ref=L[dayOfYear(d) % L.length]; const res=HUB.bible && HUB.bible.refText(ref); return {ref, res}; }
+function verseHTML(d){
+  const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m';
+  const text = res && res.text ? esc(res.text) : `<span class="mevload">${HUB.bible && HUB.bible.ready() ? '본문을 찾지 못했어요' : '말씀을 불러오는 중…'}</span>`;
+  return `<div class="card mev ${M?'morning':'evening'}">
+    <div class="mevdeco">${M ? '<span class="sun"></span>' : '<span class="moon"></span><i style="left:68%;top:9%"></i><i style="left:74%;top:22%"></i><i style="left:94%;top:8%"></i><i style="left:96%;top:26%"></i><i style="left:84%;top:5%"></i>'}</div>
+    <div class="mevtabs"><button data-a="mev" data-v="m" class="${M?'on':''}">☀️ 아침 말씀</button><button data-a="mev" data-v="e" class="${M?'':'on'}">🌙 저녁 말씀</button></div>
+    <div class="mevtext">${text}</div>
+    <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
+    <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록하기</button></div>
+  </div>`;
 }
+
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
-  let h = wheelHTML(d) + `<div class="card row between">
+  let h = verseHTML(d) + `<div class="card row between">
     <button class="iconbtn dark" data-a="day" data-v="-1">‹</button>
     <label class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b><input type="date" id="dayPick" value="${d}"></label>
     <button class="iconbtn dark" data-a="day" data-v="1">›</button></div>`;
@@ -956,6 +894,9 @@ document.addEventListener('click', async e => {
   const a=t.dataset.a, v=t.dataset.v||'';
   switch(a){
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
+    case 'mev': S.mev = v; render(); break;
+    case 'mevopen': HUB.showApp('bible'); HUB.bible.open(v); break;
+    case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
     case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); break;
