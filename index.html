@@ -384,7 +384,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.4.1',
+  version:'1.4.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -549,7 +549,7 @@ const CATS = {
   prayer:  {name:'기도', icon:'🙏', color:'#7b52b8', desc:'찬양 · 자백 · 감사 · 중보 · 간구로 하나님께 나아갑니다.',
             subs:[['praise','찬양'],['confess','자백'],['thanks','감사'],['inter','중보'],['petition','간구']]},
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[]},
-  fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[]},
+  fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[], photos:true},
   disciple:{name:'양육', icon:'🌱', color:'#a8822a', desc:'양육하고 양육받는 만남, 교재, 과제를 기록합니다.', subs:[]},
   diary:   {name:'일기', icon:'📔', color:'#c0577f', desc:'하루를 돌아보며 하나님과 동행한 이야기를 적습니다.', subs:[], photos:true},
   reading: {name:'독서', icon:'📚', color:'#8a5a3c', desc:'신앙 도서를 읽으며 마음에 남은 문장과 깨달음, 삶의 적용을 기록합니다.', subs:[], photos:true},
@@ -819,7 +819,7 @@ async function addPhotos(files){
 async function renderPics(){
   const box=$('#pics'); if(!box || !ED) return;
   const ids = ED.r.photos || [];
-  if(!ids.length){ box.innerHTML = `<div class="small mut">${ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
+  if(!ids.length){ box.innerHTML = `<div class="small mut">${ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : ED.r.cat==='fellow' ? '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
   const out = [];
   for(const id of ids){ const ph = await get('photos', id); if(!ph || !ED) continue;
     const u = URL.createObjectURL(ph.blob); ED.urls.push(u);
@@ -1031,7 +1031,7 @@ function guideHTML(){
       <li><b>중보 · 간구</b>는 기도 제목 목록이에요. 응답받으면 기록을 열어 <b>🙌 응답받았어요</b>에 체크하고, 응답 날짜와 내용을 적어요.</li>
       <li>목록 위의 <b>전체 / 기도 중 / 응답받음</b>으로 걸러 볼 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
-    <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용.</li>
+    <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진 › + 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
       <li><b>증거</b>: 대상자, 장소 · 방법(예: 다리 예화), 나눈 내용, 반응, 다음 단계 · 기도 제목.</li>
       <li><b>양육</b>: 대상과 구분(양육함 / 양육받음), 교재 · 주제, 내용, 과제 · 다음 만남.</li></ul>`)}
   ${sec('📔','일기장',`
