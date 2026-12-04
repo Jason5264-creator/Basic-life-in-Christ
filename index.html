@@ -112,6 +112,7 @@ body.app-memo{background:#faf8f4}
 #appNote #topmenu{flex-basis:100%;display:flex;gap:4px;margin:10px -4px -2px;overflow-x:auto;scrollbar-width:none}
 #appNote #topmenu::-webkit-scrollbar{display:none}
 #appNote #topmenu button{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.1);border:0;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;padding:7px 5px;border-radius:999px;cursor:pointer;white-space:nowrap}
+html[lang=en] #appNote #topmenu button{flex:0 0 auto;font-size:12.5px;padding:7px 9px}
 #appNote #topmenu button i{font-style:normal;font-size:8px;opacity:.7;margin-left:2px;vertical-align:1px;display:inline-block;transition:transform .2s}
 #appNote #topmenu button.cur{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
 #appNote #topmenu button.open{background:#fff;color:var(--navy)}
@@ -409,7 +410,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.6.8',
+  version:'1.7.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -448,6 +449,447 @@ HUB.applyUpdate = async () => {
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 HUB.setZoom(HUB.zoom());
+</script>
+<script>
+/* ===== 사용 언어 (한국어 / English) =====
+   화면 글자는 한국어로 만들고, 영어 모드일 때 아래 사전(I18N)으로 바꿔 보여 줍니다.
+   - 글자 조각(텍스트 노드)·placeholder·title을 사전에서 찾아 바꿉니다. (기록한 내용은 그대로)
+   - 굵은 글씨가 섞인 문장은 문단 통째로(I18H) 바꿉니다. */
+(() => {
+  let lang='ko'; try{ lang = localStorage.getItem('hub-lang') || ((navigator.language||'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en'); }catch(e){}
+  HUB.lang = lang==='en' ? 'en' : 'ko';
+  HUB.en = HUB.lang==='en';
+  HUB.setLang = l => { try{ localStorage.setItem('hub-lang', l); }catch(e){} };
+  document.documentElement.lang = HUB.lang;
+  HUB.I18N = {}; HUB.I18H = {}; HUB.I18R = []; HUB.miss = new Map();
+  const HAN = /[가-힣]/, PRE = /^([^가-힣]*?)([가-힣][\s\S]*?)([^가-힣]*)$/;
+  const norm = s => s.replace(/\s+/g,' ').trim();
+  function look(k){
+    if(Object.prototype.hasOwnProperty.call(HUB.I18N,k)) return HUB.I18N[k];
+    for(const [re,f] of HUB.I18R){ const x=k.match(re); if(x) return typeof f==='function' ? f(...x) : k.replace(re,f); }
+    return null;
+  }
+  HUB.t = (s, kind) => {
+    if(!HUB.en || s==null) return s; s=String(s); if(!HAN.test(s)) return s;
+    const lead=s.match(/^\s*/)[0], trail=s.match(/\s*$/)[0], k=norm(s);
+    let r=look(k);
+    if(r==null){ const m=k.match(PRE); if(m && (m[1]||m[3])){ const c=look(m[2]); if(c!=null) r=m[1]+c+m[3]; } }
+    if(r==null){ HUB.miss.set(k, kind||'t'); return s; }
+    return lead+r+trail;
+  };
+  const SKIP = 'script,style,textarea,[data-noi18n],[contenteditable]';
+  const BLOCK = new Set(['P','LI','DIV','LABEL','SPAN','H3','H4','DD','TD','SMALL','BUTTON','SUMMARY']);
+  const INLINE = new Set(['B','I','EM','STRONG','SMALL','BR','A','CODE','U','SPAN','KBD']);
+  function blockTry(el){
+    // 굵은 글씨 등이 섞인 문단: 통째로 바꿈
+    if(!BLOCK.has(el.tagName) || el.closest(SKIP)) return false;
+    let mixed=false;
+    for(const c of el.childNodes){ if(c.nodeType===1){ if(!INLINE.has(c.tagName) || c.querySelector('input,button,select,textarea,img,svg')) return false; mixed=true; } }
+    if(!mixed) return false;
+    const k=norm(el.textContent); if(!HAN.test(k)) return false;
+    if(Object.prototype.hasOwnProperty.call(HUB.I18H,k)){ el.innerHTML=HUB.I18H[k]; return true; }
+    HUB.miss.set(k,'h'); return false;
+  }
+  function tr(root){
+    if(!HUB.en || !root) return;
+    if(root.nodeType===3){ if(root.parentElement && root.parentElement.closest(SKIP)) return; const p=root.parentElement; if(p && blockTry(p)) return; const v=HUB.t(root.nodeValue); if(v!==root.nodeValue) root.nodeValue=v; return; }
+    if(root.nodeType!==1 || root.closest(SKIP)) return;
+    const els=[root, ...root.querySelectorAll('*')];
+    const done=new Set();
+    for(const el of els){
+      if(done.has(el) || el.matches(SKIP)) continue;
+      for(const a of ['placeholder','title','aria-label']) if(el.hasAttribute(a)){ const v=el.getAttribute(a), w=HUB.t(v,'a'); if(w!==v) el.setAttribute(a,w); }
+      if(blockTry(el)){ el.querySelectorAll('*').forEach(x=>done.add(x)); continue; }
+    }
+    const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const list=[]; while(w.nextNode()) list.push(w.currentNode);
+    for(const n of list){ if(!HAN.test(n.nodeValue) || (n.parentElement && n.parentElement.closest(SKIP))) continue; const v=HUB.t(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
+  }
+  HUB.tr = tr;
+  if(HUB.en){
+    const _c=window.confirm.bind(window), _a=window.alert.bind(window), _p=window.prompt.bind(window);
+    window.confirm = m => _c(HUB.t(m,'d')); window.alert = m => _a(HUB.t(m,'d')); window.prompt = (m,d) => _p(HUB.t(m,'d'), d);
+    const mo = new MutationObserver(ms => { for(const m of ms){ if(m.type==='characterData') tr(m.target); else m.addedNodes.forEach(tr); if(m.type==='attributes') tr(m.target); } });
+    const start = () => { tr(document.body); mo.observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['placeholder','title','aria-label']}); };
+    if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+    document.addEventListener('DOMContentLoaded', () => { tr(document.body); document.title = 'Basic Life'; });
+  }
+})();
+</script>
+<script>
+/*I18N-DICT-START*/
+(() => { if(!HUB.en) return;
+const D = HUB.I18N;
+Object.assign(D, {
+/* ── 공통 · 머리 ── */
+'설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
+'오늘':'Today','성경':'Bible','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
+'노트':'Notes','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
+'메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
+/* ── 아침 · 저녁 말씀 ── */
+'☀️ 아침 말씀':'☀️ Morning','🌙 저녁 말씀':'🌙 Evening','스펄전 『아침과 저녁』 원문 보기':'Open Spurgeon’s Morning and Evening',
+'📖 성경에서 열기':'📖 Open in Bible','성경에서 열기':'Open in Bible','✍️ 묵상 기록하기':'✍️ Write a meditation','📚 신앙고전 · 명설교':'📚 Classics · Great Sermons',
+'말씀을 불러오는 중…':'Loading the verse…','본문을 찾지 못했어요':'Could not find the passage',
+/* ── 오늘 화면 ── */
+'말씀과 기도를 함께 지킨 연속 일수':'Days in a row with both Word and Prayer','기록 수':'Entries','📅 맥체인 읽기표':'📅 M’Cheyne reading plan','읽으러 가기 ›':'Go read ›','최근 7일':'Last 7 days',
+'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat',
+/* ── 분야 설명 · 메뉴 ── */
+'날마다 말씀을 읽고, 외우고, 묵상하며 삶에 적용합니다.':'Read, memorize and meditate on the Word every day, and apply it to life.',
+'읽기':'Reading','암송':'Memory','QT':'QT','묵상':'Meditation',
+'📜 성경 읽기':'📜 Read the Bible','📅 오늘 읽기표':'📅 Today’s reading plan','🃏 성경암송 60·180':'🃏 Scripture memory 60·180','📚 묵상 서재 (명설교·절기)':'📚 Devotional library (sermons · seasons)',
+'찬양 · 자백 · 감사 · 중보 · 간구로 하나님께 나아갑니다.':'Come to God with praise, confession, thanksgiving, intercession and petition.',
+'찬양':'Praise','자백':'Confession','감사':'Thanksgiving','중보':'Intercession','간구':'Petition',
+'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.':'Record who you shared the gospel with, what you shared, how they responded and the next step.',
+'지체들과 함께 나눈 말씀과 삶을 기록합니다.':'Record the Word and life you shared with fellow believers.',
+'양육하고 양육받는 만남, 교재, 과제를 기록합니다.':'Record discipling meetings, study materials and assignments — whether you disciple or are discipled.',
+'하루를 돌아보며 하나님과 동행한 이야기를 적습니다.':'Look back on the day and write about walking with God.',
+'신앙 도서를 읽으며 마음에 남은 문장과 깨달음, 삶의 적용을 기록합니다.':'Record the lines that stayed with you, insights and applications from Christian books.',
+'📔 오늘 일기 쓰기':'📔 Write today’s diary','📒 일기 목록 보기':'📒 View diary entries','📚 오늘 읽은 책 기록':'📚 Log today’s reading','📒 독서 기록 보기':'📒 View reading log',
+/* ── 편집기: 칸 이름 ── */
+'읽은 본문':'Passage read','깨달은 점 · 마음에 닿은 구절':'Insights · a verse that touched me','구절 주소':'Reference','구절 본문':'Verse text','외울 구절을 적어 주세요':'Write the verse to memorize',
+'QT 본문':'QT passage','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
+'묵상 구절':'Verse for meditation',
+'찬양 — 하나님은 어떤 분이신가':'Praise — who is God?','자백 — 하나님 앞에 고백할 것':'Confession — what to confess before God','감사 — 오늘 감사한 일':'Thanksgiving — what I’m thankful for today',
+'기도 대상':'Praying for','중보 기도 제목':'Intercession request','기도 제목':'Prayer request','간구 내용':'Petition',
+'대상자':'Person','장소 · 방법':'Place · method','나눈 내용':'What I shared','반응':'Response','다음 단계 · 기도 제목':'Next step · prayer request',
+'함께한 사람':'With','장소 · 모임':'Place · group','나눈 말씀':'Scripture shared','나눔 · 교제 내용':'What we shared',
+'대상 (양육자/양육받는 사람)':'Person (discipler / disciple)','양육함':'I discipled','양육받음':'I was discipled','교재 · 주제':'Material · topic','과제 · 다음 만남':'Assignment · next meeting',
+'오늘의 마음':'How I feel today','😊 기쁨':'😊 Joy','😌 평안':'😌 Peace','🙏 감사':'🙏 Thankful','😢 슬픔':'😢 Sad','😟 걱정':'😟 Worried','😩 힘듦':'😩 Weary',
+'오늘의 일기':'Today’s diary','오늘 받은 은혜 · 내일의 다짐':'Grace received today · resolve for tomorrow',
+'책 제목':'Book title','읽은 범위':'Pages / chapters read','읽기 상태':'Status','읽는 중':'Reading','다 읽음':'Finished','마음에 남은 문장':'Lines that stayed with me','느낀 점 · 묵상':'Thoughts · meditation','삶에 적용할 것':'Application to life',
+'밑줄 그은 문장을 옮겨 적거나, 아래에서 사진으로 찍어 두세요':'Copy underlined lines here, or take a photo below',
+/* ── 편집기: 예시 ── */
+'예) 요한복음 1–3장':'e.g. John 1–3','예) 고린도후서 5:17':'e.g. 2 Corinthians 5:17','예) 그리스도 안의 새 생명':'e.g. New life in Christ','예) 시편 23편':'e.g. Psalm 23','예) 여호수아 1:8':'e.g. Joshua 1:8',
+'예) 김OO 형제, 우리 캠퍼스':'e.g. Brother Kim, our campus','예) 진로, 건강, 관계':'e.g. career, health, relationships','예) 학교 식당, 다리 예화':'e.g. school cafeteria, the Bridge illustration',
+'예) 빌립보서 4:6–7':'e.g. Philippians 4:6–7','예) 그리스도인의 생활 1과':'e.g. The Christian Life, lesson 1','예) 비 오는 날의 감사':'e.g. Thankful on a rainy day',
+'예) 그리스도를 본받아':'e.g. The Imitation of Christ','예) 토마스 아 켐피스':'e.g. Thomas à Kempis','예) 1–3장, 12–58쪽':'e.g. ch. 1–3, pp. 12–58',
+/* ── 편집기: 도움말 ── */
+'💡 정해진 분량을 꾸준히 읽고, 가장 마음에 닿은 구절 하나를 적어 보세요.':'💡 Read a set portion faithfully and write down the one verse that touched you most.',
+'💡 주소 – 본문 – 주소 순서로 외우고, 육성으로 녹음해 반복해 들어 보세요. 목록의 🃏 복습에서 카드로 점검할 수 있어요.':'💡 Memorize as reference – verse – reference, and record it in your own voice to listen again. Check yourself with the 🃏 Review cards in the list.',
+'💡 본문을 읽고 관찰 → 깨달음 → 적용 → 기도 순서로 기록합니다.':'💡 Read the passage and write: observe → insight → apply → pray.',
+'💡 한 구절을 천천히 되새기며 주시는 마음을 적어 보세요.':'💡 Slowly ponder one verse and write what God is saying to you.',
+'💡 하나님의 성품과 하신 일을 높여 드립니다.':'💡 Exalt God for who He is and what He has done.',
+'💡 깨닫게 하신 죄를 구체적으로 고백하고 용서를 받아들입니다. (요일 1:9)':'💡 Confess specifically the sins He shows you and receive His forgiveness. (1 John 1:9)',
+'💡 오늘 베푸신 은혜를 구체적으로 세어 봅니다.':'💡 Count specifically the blessings He gave today.',
+'💡 다른 사람을 위해 기도합니다. 응답받으면 아래에서 체크해 두세요.':'💡 Pray for others. When God answers, check it below.',
+'💡 나의 필요를 아뢰고, 응답을 기록해 둡니다.':'💡 Bring your needs to God and record His answers.',
+'💡 오늘 있었던 일과 마음을 솔직하게 적고, 그 안에서 만난 하나님의 은혜를 찾아보세요. 기억하고 싶은 순간은 📷 사진으로 남겨 두세요.':'💡 Write honestly about your day and your heart, and look for God’s grace in it. Keep moments you want to remember as 📷 photos.',
+'💡 책 제목과 읽은 범위를 적고, 마음에 남은 문장은 옮겨 적거나 📷 사진으로 찍어 두세요. 다 읽으면 "다 읽음"을 골라 주세요.':'💡 Write the title and how far you read; copy the lines that stayed with you or take a 📷 photo. When you finish the book, choose “Finished”.',
+/* ── 편집기: 버튼 ── */
+'📅 읽기표 본문 넣기':'📅 Insert today’s plan','🗣 말로 입력':'🗣 Dictate','🎙 육성 기록':'🎙 Voice recording','저장하고 닫기':'Save and close','✍️ 구절 본문 채우기':'✍️ Fill in verse text',
+'아직 녹음이 없어요. 말씀 낭독, 기도, 묵상, 나눔을 육성으로 남겨 보세요.':'No recordings yet. Record Scripture reading, prayer, meditation or sharing in your own voice.',
+'🙌 응답받았어요':'🙌 Answered','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos',
+'복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.':'Take photos of where you shared the gospel, or the tract / drawing you used (e.g. the Bridge illustration).',
+'함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.':'Take photos of the people you met with, the place, or your notes on the Word you shared.',
+'양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.':'Take photos of study pages, assignments or your meeting together.',
+'오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.':'Take photos of today’s scenery, the people you were with and moments you want to remember.',
+'책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
+'녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
+/* ── 목록 ── */
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','응답받음':'Answered',
+'아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
+/* ── 백업 알림 ── */
+'💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
+'📤 바로 보내기':'📤 Send now','아직 백업한 적이 없어요':'Never backed up yet',
+/* ── 설정 ── */
+'⚙️ 설정 · 백업':'⚙️ Settings · Backup','📘 사용 설명서':'📘 User guide','화면 구성, 기록하는 법, 녹음, 성경 보기, 설치 · 업데이트 · 백업까지 자세히 안내해요.':'A detailed guide to the screens, writing entries, recording, the Bible, installing, updating and backing up.',
+'📘 사용 설명서 열기':'📘 Open the user guide','내 기록':'My entries',
+'모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.':'All entries and recordings are stored only in this phone’s browser. They are lost if you clear browser data or change phones, so please back up regularly.',
+'저장 공간 자동 삭제 방지 요청':'Ask the browser not to clear storage',
+'💾 백업':'💾 Backup','📤 백업 바로 보내기 (카톡 · 드라이브 · 메일)':'📤 Send backup now (messenger · Drive · email)','💾 백업 파일로 저장하기':'💾 Save backup file','📂 백업 파일 가져오기':'📂 Import backup file','📝 글로만 내보내기 (읽기용 .txt)':'📝 Export as text only (.txt for reading)',
+'⏰ 백업 알림':'⏰ Backup reminder','마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.':'If this much time passes after your last backup, the home screen will remind you.',
+'앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.':'Changes the size of all text and buttons. 📜 Bible text can be enlarged separately in Bible ⚙ Settings.',
+'작게':'Small','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
+'🔄 앱 버전':'🔄 App version','지금 버전':'Current version','✓ 최신 버전이에요':'✓ You have the latest version','🔍 새 버전 확인':'🔍 Check for updates','확인 중…':'Checking…',
+'📲 앱으로 설치':'📲 Install as app','홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.':'Add an icon to your home screen and open it like an app. Once opened, it works without internet.',
+'📲 홈 화면에 설치하기':'📲 Install on home screen','✓ 앱으로 설치되어 있어요':'✓ Installed as an app',
+'⬆️ 새 버전으로 바꾸기':'⬆️ Update to new version','새 버전이 있어요':'A new version is available','이번 버전에서 바뀐 점':'What’s new',
+/* ── 묵상 서재 ── */
+'📚 묵상 서재':'📚 Devotional library','🎙️ 교회사의 명설교':'🎙️ Great sermons of church history','📖 신앙 고전':'📖 Christian classics','📜 오늘의 스펄전':'📜 Spurgeon today',
+'🔗 원문 사이트로 가기':'🔗 Open the original site','오늘의 설교':'Today’s sermon','『아침과 저녁』 오늘의 묵상':'Morning and Evening — today',
+'날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집':'Spurgeon’s classic devotional — one reading every morning and evening',
+'스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요':'Read one of Spurgeon’s Metropolitan Tabernacle sermons every day',
+'원문 사이트가 열리면 크롬 ⋮ 메뉴 ›':'When the site opens, use Chrome’s ⋮ menu ›','번역':'Translate',
+'대림절':'Advent','성탄절':'Christmas','사순절':'Lent','고난주간':'Holy Week','부활절':'Easter','성령강림절':'Pentecost',
+'🕯️ 대림절 묵상':'🕯️ Advent readings','🎄 성탄절 묵상':'🎄 Christmas readings','🌿 사순절 묵상':'🌿 Lent readings','✝️ 고난주간 묵상':'✝️ Holy Week readings','🌅 부활절 묵상':'🌅 Easter readings','🔥 성령강림절 묵상':'🔥 Pentecost readings',
+'🕯️ 지금은 대림절이에요':'🕯️ It is Advent now','🎄 지금은 성탄절이에요':'🎄 It is Christmastide now','🌿 지금은 사순절이에요':'🌿 It is Lent now','✝️ 지금은 고난주간이에요':'✝️ It is Holy Week now','🌅 지금은 부활절이에요':'🌅 It is Eastertide now','🔥 지금은 성령강림절이에요':'🔥 It is Pentecost week now',
+'성탄을 기다리며 오실 주님을 준비하는 4주간':'Four weeks of preparing for the coming Lord as we wait for Christmas',
+'말씀이 육신이 되어 우리 가운데 오신 기쁨 (12/25 ~ 1/6)':'The joy of the Word made flesh among us (Dec 25 – Jan 6)',
+'재의 수요일부터 부활절 전까지, 회개와 자기 부인의 40일':'From Ash Wednesday to Easter: forty days of repentance and self-denial',
+'종려주일부터 부활 전날까지, 십자가의 길을 따라가는 한 주':'From Palm Sunday to Holy Saturday: a week following the way of the cross',
+'부활하신 주님과 함께하는 50일 (부활주일 ~ 성령강림 전)':'Fifty days with the risen Lord (Easter Sunday to Pentecost)',
+'약속하신 성령이 임하신 날을 기억하는 한 주':'A week remembering the coming of the promised Holy Spirit',
+});
+})();
+
+(() => { if(!HUB.en) return;
+const D = HUB.I18N;
+Object.assign(D, {
+/* ── 묵상 서재: 저자 · 설명 조각 ── */
+'스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
+'조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray',
+'15세기 고전':'15th-century classic','15세기':'15th century','16세기':'16th century','18세기':'18th century','4세기':'4th century','397~400년':'AD 397–400',
+'1차 대각성 운동':'First Great Awakening','짧은 설교들':'short sermons','교회력 설교집':'sermons for the church year','제네바 설교':'Geneva sermons','설교집':'sermon collection','복음 설교집':'gospel sermons','31일 묵상':'31-day devotional','「10년 후에」':'“After Ten Years”',
+/* 설명 */
+'“처녀가 잉태하여 아들을 낳을 것이요” — 구유 곁에 서서 성육신의 시작을 바라보는 설교':'“A virgin shall conceive and bear a son” — standing by the manger to behold the beginning of the incarnation.',
+'베들레헴에서 나실 이에 대한 예언과 그 영광을 묵상하는 설교':'A meditation on the prophecy of the One to be born in Bethlehem and His glory.',
+'스펄전의 성탄 설교들에 담긴 성육신 신앙을 소개하는 글':'An article on the faith in the incarnation found in Spurgeon’s Christmas sermons.',
+'“지극히 높은 곳에서는 하나님께 영광이요” — 천사들의 찬송을 풀어낸 성탄 설교':'“Glory to God in the highest” — a Christmas sermon on the angels’ song.',
+'온 백성에게 미칠 큰 기쁨의 좋은 소식을 전하는 성탄 설교':'A Christmas sermon on the good tidings of great joy for all people.',
+'스펄전의 성탄 설교들을 한눈에 살펴보는 안내 글':'An overview of Spurgeon’s Christmas sermons.',
+'땀이 핏방울같이 되도록 기도하신 주님의 슬픔을 묵상하는 설교':'A meditation on the sorrow of the Lord whose sweat became like drops of blood as He prayed.',
+'세상의 헛됨을 버리고 그리스도를 따르는 삶 — 사순절에 한 장씩 읽기 좋은 고전':'Leaving the vanity of the world to follow Christ — a classic to read a chapter at a time in Lent.',
+'“주님 안에서 쉬기까지 우리 마음은 쉼이 없나이다” — 회심의 고백':'“Our heart is restless until it rests in You” — the confession of a converted heart.',
+'잡히시던 밤, 동산에서 기도하신 주님 곁에 머무는 설교':'Staying beside the Lord as He prayed in the garden on the night He was betrayed.',
+'예표와 약속과 예언이 모두 그리스도 안에서 이루어졌음을 선포하는 설교':'Proclaiming that every type, promise and prophecy was fulfilled in Christ.',
+'무엇이 이루어졌는가 — 주님의 생애와 대속의 희생을 묵상':'What was finished? — a meditation on the Lord’s life and atoning sacrifice.',
+'“다윗의 씨로 죽은 자 가운데서 다시 살아나신 예수 그리스도를 기억하라”':'“Remember Jesus Christ, of the seed of David, raised from the dead.”',
+'부활의 능력이 오늘 내 삶에서 어떻게 일하는지 묻는 설교':'Asking how the power of the resurrection works in my life today.',
+'잠자는 자들의 첫 열매가 되신 주님 — 우리 부활의 소망':'The Lord, the firstfruits of those who sleep — our hope of resurrection.',
+'급하고 강한 바람과 불의 혀 — 성령의 두 상징을 풀어낸 설교':'A rushing mighty wind and tongues of fire — the two symbols of the Holy Spirit.',
+'오순절 날이 이르매 — 성령의 임하심과 교회의 시작':'When the day of Pentecost came — the coming of the Spirit and the birth of the church.',
+'1차 대각성 운동을 대표하는 설교. 하나님의 은혜만이 우리를 붙들고 있음을 깨우쳐요':'The defining sermon of the First Great Awakening — only God’s grace holds us up.',
+'“이를 네게 알게 한 이는 혈육이 아니요 하늘에 계신 내 아버지시니라” — 성령께서 영혼에 비추시는 참된 깨달음에 대한 설교. 대각성 운동의 불씨가 되었어요':'“Flesh and blood has not revealed this to you, but my Father in heaven” — on the true light the Spirit gives the soul. It sparked the Great Awakening.',
+'“사랑은 언제까지나 떨어지지 아니하나” — 하나님의 사랑이 가득한 천국을 그려 보이는 설교':'“Love never fails” — a portrait of heaven filled with the love of God.',
+'대각성 운동 시기 에드워즈의 대표 설교 모음':'Edwards’ key sermons from the Great Awakening.',
+'올더스게이트 체험 직후 옥스퍼드 대학에서 전한 설교 — “너희가 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니”':'Preached at Oxford right after Aldersgate — “By grace you have been saved through faith.”',
+'“믿음과 구원, 이 두 단어에 성경 전체의 핵심이 담겨 있다”':'“Faith and salvation — these two words contain the substance of all the Bible.”',
+'십자가 위 주님의 마지막 외침을 풀어낸 스펄전의 대표 설교':'Spurgeon’s classic sermon on the Lord’s last cry from the cross.',
+'“너희가 돌이켜 어린 아이들과 같이 되지 아니하면” — 참으로 거듭난 사람의 표지를 묻는 휫필드의 설교':'“Unless you turn and become like little children” — Whitefield on the marks of the truly born again.',
+'「은혜의 방법」(예레미야 6:14) 등 대각성 운동을 이끈 휫필드의 대표 설교 모음':'Whitefield’s key sermons of the Great Awakening, including “The Method of Grace” (Jeremiah 6:14).',
+'오직 믿음으로 의롭게 됨 — 종교개혁의 심장을 담은 루터의 대표 설교':'Justified by faith alone — Luther’s sermon at the heart of the Reformation.',
+'「곡식과 가라지」, 「씨 뿌리는 비유」 등 비유를 풀어낸 짧은 설교 모음':'Short sermons on the parables, such as “The Wheat and the Tares” and “The Sower”.',
+'교회력에 따라 서신서를 풀어낸 설교 — 부활의 능력과 복에 대한 설교가 실려 있어요':'Sermons on the Epistles through the church year, including the power and blessings of the resurrection.',
+'“영문 밖으로 그에게 나아가자” — 그리스도의 치욕을 함께 지는 신앙을 권면한 칼빈의 설교':'“Let us go forth to Him outside the camp” — Calvin urges us to bear Christ’s reproach.',
+'제네바 성 베드로 교회에서 강해한 칼빈의 설교 모음':'Calvin’s expository sermons from St. Pierre, Geneva.',
+'“세상을 이기는 승리는 이것이니 우리의 믿음이니라” — 믿음으로 세상과 자기를 이기는 삶에 대한 무디의 설교 모음':'“This is the victory that overcomes the world — our faith.” Moody’s sermons on the overcoming life.',
+'영국 부흥 집회에서 전한 복음 설교 모음 — 죄인을 찾아오시는 하나님의 사랑':'Gospel addresses from the British revival meetings — God’s love seeking sinners.',
+'나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장':'Written to friends under the Nazi regime — on courage and responsible faith before God.',
+'요한복음 15장의 “내 안에 거하라”를 31일 동안 한 장씩 묵상하는 책':'Thirty-one days on “Abide in me” from John 15.',
+'성경 다음으로 많이 읽혔다는 경건의 고전':'A devotional classic said to be the most-read book after the Bible.',
+'방황하던 젊은 날과 회심을 하나님께 올려 드린 기도의 고백':'A prayer-confession to God of a wandering youth and conversion.',
+'“하나님을 아는 지식과 우리 자신을 아는 지식” — 종교개혁 신학을 집대성한 칼빈의 대표작':'“The knowledge of God and of ourselves” — Calvin’s great summary of Reformation theology.',
+'유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. 한국어로 읽으려면 크롬의':'Links to the original English texts of great sermons and Christian classics.',
+});
+})();
+
+(() => { if(!HUB.en) return;
+const D = HUB.I18N;
+Object.assign(D, {
+/* ── 성경 앱 ── */
+'말씀 보기':'Bible','음성으로 구절 찾기':'Find a verse by voice','추가할 번역본 이름 (예: 새번역)':'Name of translation to add (e.g. NIV)',
+'줄 간격':'Line spacing','절 사이 간격':'Space between verses','▶ 이 장 듣기':'▶ Play this chapter','▶ 오늘 본문 듣기':'▶ Play today’s passages','■ 듣기 멈추기':'■ Stop playback',
+'예: 요3:16, 시편 23편':'e.g. John 3:16, Psalm 23','날짜를 누르면 그날 본문이 바로 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.':'Tap a date to open that day’s passages. Green = finished, dot = in progress.',
+'번역본':'Translation','번역본 txt 파일 추가하기':'Add a translation from a .txt file',
+'"창1:1 본문" 또는 "창세기 1:1 본문" 형식의 txt 파일이면 추가할 수 있어요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can add a .txt file in the form “Gen 1:1 text”. Added translations are stored only on this phone. Recordings are kept per translation; meditation notes stay with the verse whichever translation you use.',
+'읽기 설정':'Reading settings','가':'A','글꼴':'Font','기본값으로 되돌리기':'Reset to defaults','글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.':'A font is downloaded once the first time you choose it, then works offline.',
+'사용 방법':'How to use','📘 전체 사용 설명서 보기':'📘 Open the full user guide','🧭 베이식 Life와 함께':'🧭 With Basic Life','백업하러 가기':'Go to backup',
+'읽음 표시':'Read marks','오늘 읽음 표시 지우기':'Clear today’s read marks','모든 읽음 표시 지우기':'Clear all read marks',
+'찾을 구절을 말해 주세요':'Say the verse you want','다시 말하기':'Try again','‹ 베이식 Life':'‹ Basic Life','· 말씀 · 암송':'· Word · Memory',
+'성경 본문을 여는 중이에요…':'Opening the Bible…','잠시만 기다려 주세요.':'Please wait a moment.','이전 장':'Previous chapter','다음 장':'Next chapter',
+'개역개정':'Korean (KRV)','앱에 들어 있음':'built in','구약':'Old Testament','신약':'New Testament','‹ 목록':'‹ Books','▾ 책 찾기':'▾ Find a book','‹ 읽기표':'‹ Plan',
+'맥체인':'M’Cheyne','3개월 통독':'3-month plan','6개월 통독':'6-month plan','3개월':'3 months','6개월':'6 months','오늘 말씀 읽기':'Read today’s passages','성경 읽기표':'Bible reading plan',
+'기본 명조':'Default serif','나눔명조':'Nanum Myeongjo','고운바탕':'Gowun Batang','본명조':'Noto Serif','나눔고딕':'Nanum Gothic','고운돋움':'Gowun Dodum','기본 고딕':'Default sans',
+'없음':'none','✓ 다 읽음':'✓ Done','✓ 읽음':'✓ Read','✓ 다 읽었어요 (누르면 취소)':'✓ All read (tap to undo)','이 본문 모두 읽음으로 표시':'Mark this passage as read',
+'오늘은 읽기 기간이 아니에요. 시작일을 바꿔 보세요.':'Today is outside the plan. Try changing the start date.','시작일':'Start',
+'녹음 모드 끄기':'Recording mode off','내 녹음 듣기':'Play my recording','메모 보기':'View note','🎙 음성 메모':'🎙 Voice memo','🗣 말로 받아쓰기':'🗣 Dictate','메모 삭제':'Delete note','🧭 노트에 저장':'🧭 Save to Notes',
+'이 말씀에 대한 묵상이나 메모를 적어 보세요':'Write your meditation or notes on this verse','저장됨':'Saved','적으면 자동으로 저장돼요':'Saved automatically as you type','저장 중…':'Saving…','음성 메모 저장됨':'Voice memo saved','■ 녹음 정지':'■ Stop recording','■ 받아쓰기 멈춤':'■ Stop dictation',
+'듣는 중…':'Listening…','여는 중…':'Opening…','성경 구절로 알아듣지 못했어요. 다시 말해 주세요.':'I couldn’t recognise a Bible reference. Please try again.',
+'마이크 권한이 필요해요':'Microphone permission needed','주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.':'Tap the lock icon in the address bar → Permissions → allow the microphone. The page must use https.',
+'아무 말도 들리지 않았어요':'I didn’t hear anything','"다시 말하기"를 눌러 주세요':'Tap “Try again”','인터넷 연결이 필요해요':'Internet connection needed','음성 인식은 온라인에서 동작해요':'Voice recognition works online','음성 인식 오류':'Voice recognition error','잘 듣지 못했어요':'I didn’t catch that','음성 인식을 시작하지 못했어요':'Couldn’t start voice recognition',
+'이 브라우저는 음성 인식을 지원하지 않아요':'This browser doesn’t support voice recognition','제목을 눌러 직접 입력해 주세요':'Tap the title to type it instead','성경 본문을 여는 중이에요':'Opening the Bible','잠시 후 다시 눌러 주세요':'Please tap again in a moment',
+'예: "요한복음 3장 16절", "시편 23편"':'e.g. “John 3:16”, “Psalm 23”','예: "요한복음 3장 16절"':'e.g. “John 3:16”',
+'📥 영어 성경 받기':'📥 Download','받는 중…':'Downloading…',
+/* ── 성경암송 앱 ── */
+'성경암송 복습':'Scripture memory review','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
+'하나님을 알아감':'Knowing God','사랑 안에서 자라감':'Growing in Love','믿음 안에서 자라감':'Growing in Faith','승리 안에서 행함':'Walking in Victory','그리스도를 증거함':'Witnessing for Christ',
+'예수 그리스도':'Jesus Christ','성령':'The Holy Spirit','하나님':'God','사랑으로 말함':'Speaking in Love','사랑으로 대함':'Relating in Love','사랑으로 행함':'Acting in Love','약속':'Promises','믿음':'Faith','승리':'Victory','순결':'Purity','전도':'Evangelism','변명':'Excuses','그리스도 안에 있는 신자의 위치':'The believer’s position in Christ',
+'구절':'verses','암송 완료':'memorized','아직 추가한 구절이 없어요. 아래 구절 추가에서 넣어 보세요.':'No verses added yet. Add some under “Add verses” below.','표시할 구절이 없어요. 필터를 바꿔 보세요.':'No verses to show. Try another filter.',
+'구절 출처':'Reference','주제 제목':'Topic','본문':'Text','원본으로':'Restore original','보이기':'Show','가리기':'Hide','👁 보이기':'👁 Show',
+'낱말을 누르면 가려지고 다시 누르면 보여요':'Tap a word to hide it, tap again to show it','낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'Tap words to hide them · tap empty space to hide again','낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요':'Each tap hides or shows a word · tap empty space to show all',
+'외웠어요':'Memorized','새로 가리기':'Hide new words','분류 이름 수정':'Rename categories','구절 추가':'Add verses','백업·복원':'Backup · restore','백업 · 복원':'Backup · restore','배경 설정':'Background','제목·본문 수정':'Edit title · text','정말 초기화할까요?':'Really reset your progress?','진도 초기화':'Reset progress',
+'묵상 노트':'Meditation notes','이 말씀으로 묵상한 내용을 적어 보세요':'Write your meditation on this verse','노트 저장':'Save note','아직 작성한 묵상 노트가 없어요. 카드나 빈칸 화면에서':'No meditation notes yet. From the card or fill-in screen, open',
+'를 열어 적어 보세요.':'and write one.','이 구절 보기':'View this verse','출처 (예: 요3:16)':'Reference (e.g. John 3:16)','출처로 개역개정 본문 채우기':'Fill text from the reference','주제 제목 (선택)':'Topic (optional)','한글 본문':'Korean text','본문 (선택)':'Text (optional)',
+'여러 구절 한꺼번에 붙여넣기':'Paste many verses at once','분류 줄(F. 이름), 주제 줄(1. 이름), 「출처 한글본문」 줄, 이어지는 영어 줄 형식을 인식해요.':'Recognises category lines (F. name), topic lines (1. name), “reference text” lines and following English lines.',
+'붙여넣은 구절 추가':'Add pasted verses','출처와 한글 본문을 입력해 주세요':'Enter a reference and text','내가 추가한 구절':'Verses I added','추가했어요. 계속 추가하거나 닫아 주세요':'Added. Add more or close.','구절을 추가했어요':'Verses added','새로 인식된 구절이 없어요':'No new verses recognised',
+'내 구절, 수정 내용, 노트, 진도가 담겨 있어요. 복사해서 메모 앱 등에 보관해 두세요.':'Contains your verses, edits, notes and progress. Copy it and keep it in a notes app.','이 내용으로 복원':'Restore from this','복원했어요':'Restored','복원할 수 없는 내용이에요':'This can’t be restored',
+'오른쪽으로 갈수록 글자 영역이 또렷해져요':'Slide right to make the text area clearer','배경 없애기':'Remove background','저장 공간이 부족해 이번에만 적용돼요':'Not enough storage — applied for now only','이 사진은 불러올 수 없어요':'This photo can’t be loaded',
+'아직 추가한 구절이 없어요.':'No verses added yet.','구절 추가하러 가기':'Go add verses','출처를 먼저 적어 주세요':'Write the reference first','출처를 알아보지 못했어요':'Couldn’t recognise the reference','절까지 적어 주세요':'Include the verse number','본문을 넣었어요':'Text inserted',
+/* 60구절 주제 */
+'중심되신 그리스도':'Christ the Center','그리스도께 순종':'Obedience to Christ','모든 사람이 죄를 범함':'All Have Sinned','죄의 형벌':'Sin’s Penalty','그리스도가 형벌을 받음':'Christ Paid the Penalty','선행으로 구원 받지 못함':'Salvation Not by Works','그리스도를 모셔야 함':'Must Receive Christ','구원의 확신':'Assurance of Salvation',
+'능력':'His Strength','성실':'His Faithfulness','평안':'His Peace','공급':'His Provision','유혹에서 도우심':'His Help in Temptation','그리스도를 첫자리에 모심':'Put Christ First','죄에서 떠남':'Separate from the World','견고함':'Be Steadfast','다른 사람을 섬김':'Serve Others','후히 드릴 것':'Give Generously','세계 비전':'Develop World Vision',
+'사랑':'Love','겸손':'Humility','정직':'Honesty','선행':'Good Works',
+/* 180구절 주제 */
+'예수님의 신성':'The deity of Jesus','예수님의 인성':'The humanity of Jesus','예수님의 부활':'The resurrection of Jesus','예수님은 하나님을 나타내심':'Jesus reveals God','구속자이신 예수님':'Jesus the Redeemer','예수님의 재림':'The return of Jesus',
+'증거하시는 성령':'The Spirit who testifies','내주하시는 성령':'The indwelling Spirit','통치하시는 성령':'The Spirit who rules','계시하시는 성령':'The Spirit who reveals','능력을 주시는 성령':'The Spirit who empowers','은사를 주시는 성령':'The Spirit who gives gifts',
+'하나님의 능력':'God’s power','하나님의 지혜':'God’s wisdom','하나님의 임재':'God’s presence','하나님의 은혜':'God’s grace','하나님의 영광':'God’s glory','하나님의 성실':'God’s faithfulness','하나님은 영이심':'God is spirit','하나님의 거룩하심':'God’s holiness','하나님의 광대하심':'God’s greatness','하나님의 사랑':'God’s love','하나님의 긍휼':'God’s mercy','하나님의 절대주권':'God’s sovereignty',
+'진실을 말함':'Speaking the truth','험담을 피함':'Avoiding gossip','은혜스럽게 말함':'Gracious speech','죄를 시인함':'Confessing sin','경청함':'Listening','책망을 받아들임':'Accepting correction',
+'다른 사람을 용서함':'Forgiving others','오래 참음':'Patience','분노를 다스림':'Controlling anger','악의를 버림':'Putting away malice','억울한 일을 참음':'Bearing injustice','시기심을 버림':'Putting away envy',
+'화목한 생활':'Living in harmony','남을 먼저 생각함':'Putting others first','서로 격려함':'Encouraging one another','불쌍히 여김':'Compassion','온유하게 대함':'Gentleness',
+'약속의 중요성':'The importance of the promises','선교를 위한 약속들':'Promises for mission','열매맺는 삶을 위한 약속들':'Promises for a fruitful life','고난 중 도우심을 위한 약속들':'Promises of help in trouble','공급을 위한 약속들':'Promises of provision','용서에 대한 약속들':'Promises of forgiveness',
+'영감':'Inspiration','영양':'Nourishment','알아야 함':'We must know it','순종해야 함':'We must obey it','확실성':'Its certainty',
+'믿음의 시련':'The testing of faith','불신의 결과':'The result of unbelief','믿음의 투쟁':'The fight of faith','믿음의 근원':'The source of faith','행하는 믿음':'Faith in action','믿음으로 의롭게 됨':'Justified by faith',
+'그리스도안에 있는 승리':'Victory in Christ','승리의 무기':'Weapons of victory','마귀를 이김':'Victory over the devil','육신을 이김':'Victory over the flesh','세상을 이김':'Victory over the world','죄를 이김':'Victory over sin',
+'생각':'Thoughts','마음':'Heart','눈':'Eyes','몸':'Body','말':'Words','행동':'Actions',
+'구하고 행하라':'Ask and act','은밀한 기도':'Prayer in secret','하나님의 응답':'God’s answers','그의 뜻대로 기도함':'Praying in His will','중보의 기도':'Intercessory prayer',
+'모든 사람에게 전파함':'Proclaiming to everyone','하나님의 사신이 됨':'Ambassadors for God','하나님을 기쁘시게 함':'Pleasing God','모든 사람을 섬김':'Serving everyone','시기를 분별함':'Discerning the times','생명을 나눔':'Sharing life',
+'죄의 실재':'The reality of sin','죄의 결말':'The end of sin','그리스도께서 값을 치루심':'Christ paid the price','선물로 주신 구원':'Salvation as a gift','믿고 영접함':'Believe and receive',
+'나는 그렇게 나쁜 사람이 아니다':'“I’m not that bad”','포기할 게 너무 많다':'“I’d have to give up too much”','이해할 수 없다':'“I can’t understand it”','나는 아직 그렇게 선하지는 못하다':'“I’m not good enough yet”','사람들이 어떻게 생각할까':'“What will people think?”','나는 지속하지 못할 것이다':'“I won’t be able to keep it up”','좀 더 기다려 보겠다':'“I’ll wait a while”','위선자가 너무 많다':'“There are too many hypocrites”','그리스도를 믿을 수 없다':'“I can’t believe in Christ”','다른 종교는 어떠한가':'“What about other religions?”','하나님은 아무도 지옥에 보내시지 않을 것이다':'“God won’t send anyone to hell”','이교도들은 어떻게 되나':'“What about those who never heard?”',
+'구속 받음':'Redeemed','화목하게 됨':'Reconciled','사함 받음':'Forgiven','율법에서 해방됨':'Freed from the law','하나님께로 남':'Born of God','제사장이 됨':'Made priests','의롭게 됨':'Made righteous','거룩하게 됨':'Sanctified','완전하게 됨':'Made complete','의롭다 하심':'Justified','천국 시민이 됨':'Citizens of heaven','온전하게 됨':'Made perfect',
+/* ── 알림 · 확인 ── */
+'3일 뒤에 다시 알려 드릴게요':'I’ll remind you again in 3 days','가져오는 중 문제가 생겼어요:':'There was a problem importing:','가져오는 중…':'Importing…','구절 본문 칸에 적힌 내용을 바꿀까요?':'Replace what is in the verse text box?',
+'구절 주소를 알아보지 못했어요. 예) 요한복음 3:16':'Couldn’t recognise the reference. e.g. John 3:16','구절을 알아듣지 못했어요. 예: 요한복음 3장 16절':'Couldn’t recognise the verse. e.g. John 3:16','구절을 알아보지 못했어요':'Couldn’t recognise the verse',
+'너무 짧아서 저장하지 않았어요':'Too short — not saved','녹음 모드: 읽을 구절을 누르면 녹음, 다시 누르면 정지해요':'Recording mode: tap a verse to record, tap again to stop','녹음 중에는 말로 입력을 쓸 수 없어요':'You can’t dictate while recording',
+'마이크 권한을 허용해 주세요':'Please allow microphone access','마이크를 쓸 수 없어요. 주소창 자물쇠 → 권한 → 마이크를 허용해 주세요':'Can’t use the microphone. Tap the lock in the address bar → Permissions → allow the microphone',
+'말로 입력은 인터넷 연결이 필요해요':'Dictation needs an internet connection','먼저 구절 주소를 적어 주세요. 예) 요한복음 3:16':'Write the reference first. e.g. John 3:16','먼저 묵상을 적어 주세요':'Write your meditation first','먼저 암송 구절을 기록해 주세요':'Record a memory verse first',
+'메모를 지웠어요':'Note deleted','모두 지웠어요':'All cleared','모든 날짜의 읽음 표시를 지울까요? (녹음·메모는 남아요)':'Clear read marks for all dates? (Recordings and notes stay)',
+'백업 파일을 만드는 중…':'Creating backup file…','백업 파일을 만들지 못했어요:':'Couldn’t create the backup file:','백업 파일을 보냈어요 ✓':'Backup file sent ✓','번역본을 읽는 중…':'Reading translation…','베이식 Life 백업 파일이 아니에요':'This isn’t a Basic Life backup file','보내지 못했어요:':'Couldn’t send:',
+'브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요':'Choose “Install app” or “Add to Home screen” from the browser menu (⋮)','사진을 넣는 중…':'Adding photos…','삭제했어요':'Deleted','새 버전으로 바꾸는 중…':'Updating to the new version…',
+'새 버전을 확인하지 못했어요. 인터넷 연결을 확인해 주세요':'Couldn’t check for updates. Please check your internet connection','성경 구절 형식을 찾지 못했어요. "창1:1 본문" 형식인지 확인해 주세요.':'No Bible verses found. Check the file uses the “Gen 1:1 text” format.',
+'성경 기록을 가져오지 못했어요:':'Couldn’t import Bible data:','성경 본문을 여는 중이에요. 잠시 후 다시 눌러 주세요':'Opening the Bible. Please tap again in a moment','성경 본문을 열지 못했어요:':'Couldn’t open the Bible:','시작일을 바꿨어요':'Start date changed',
+'여기서는 녹음할 수 없어요. https 주소로 열어 주세요.':'Recording isn’t possible here. Please open the https address.','오늘 날짜의 읽음 표시를 지울까요?':'Clear today’s read marks?','오늘 본문을 모두 읽었어요 🙏':'You’ve read all of today’s passages 🙏',
+'이 기기는 바로 보내기를 지원하지 않아 파일로 저장했어요':'This device can’t share directly, so the file was saved instead','이 기록과 녹음을 삭제할까요?':'Delete this entry and its recordings?','이 날은 읽기표 기간이 아니에요':'This day is outside the reading plan','이 녹음을 삭제할까요?':'Delete this recording?',
+'이 브라우저는 말로 입력을 지원하지 않아요 (Chrome 권장)':'This browser doesn’t support dictation (Chrome recommended)','이 브라우저는 받아쓰기를 지원하지 않아요':'This browser doesn’t support dictation','이 브라우저에서는 녹음할 수 없어요. Chrome에서 https 주소로 열어 주세요':'Recording isn’t supported in this browser. Open the https address in Chrome',
+'이 사진을 삭제할까요?':'Delete this photo?','이 음성 메모를 지울까요?':'Delete this voice memo?','인터넷에 연결되어 있을 때 볼 수 있어요':'Available when connected to the internet','읽기 설정을 기본값으로 되돌렸어요':'Reading settings reset','재생하지 못했어요':'Couldn’t play','저장하지 못했어요:':'Couldn’t save:',
+'절까지 적어 주세요. 예) 시편 23:1-3':'Include verse numbers. e.g. Psalm 23:1-3','지원하지 않는 브라우저예요':'This browser isn’t supported','지웠어요':'Cleared','파일을 읽지 못했어요:':'Couldn’t read the file:','홈 화면에 설치했어요':'Installed on your home screen',
+'베이식 Life › 말씀 › 묵상에 저장했어요':'Saved to Basic Life › Word › Meditation','베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요':'Updated this verse’s meditation entry in Basic Life','저장된 번역본을 찾지 못했어요':'Couldn’t find the saved translation','추가 번역본':'Added translation',
+'💾 백업한 지':'💾 Last backup','저장됨 ✓':'Saved ✓',
+});
+})();
+
+(() => { if(!HUB.en) return;
+const D = HUB.I18N, H = HUB.I18H, R = HUB.I18R, T = s => HUB.t(s);
+const HAN = /[가-힣]/;
+Object.assign(D, {
+'기쁨':'Joy','슬픔':'Sad','걱정':'Worried','힘듦':'Weary','(제목 없음)':'(untitled)','이어 읽기':'Continue reading','응답':'Answered','복습':'Review',
+'위의 버튼으로 첫 기록을 남겨 보세요.':'Use the button above to write your first entry.','응답 날짜':'Date answered','어떻게 응답하셨나':'How did God answer?','🗣 말로 입력':'🗣 Dictate','■ 그만':'■ Stop',
+'🃏 암송 복습':'🃏 Memory review','암송 복습':'Memory review','모든 구절을 복습했어요!':'You reviewed every verse!','처음부터 다시':'Start over','(주소 미입력)':'(no reference)','(본문 미입력)':'(no text)','주소 → 본문':'Reference → verse','본문 → 주소':'Verse → reference','탭해서 확인하기':'Tap to check','다시 하기':'Again',
+'✓ 자동 삭제 방지 설정됨':'✓ Protected from automatic clearing','✓ 지금 앱으로 실행 중이에요':'✓ Running as an app now',
+'⬇️ 지금 업데이트하기':'⬇️ Update now','기록 · 녹음 · 성경 메모는 그대로 남아요.':'Your entries, recordings and Bible notes are kept.','업데이트':'Update',
+'백업 알림을 껐어요':'Backup reminder turned off','자동 삭제 방지가 설정됐어요':'Protection from automatic clearing is on','브라우저가 요청을 거절했어요. 백업을 꼭 해 주세요':'The browser declined the request. Please be sure to back up.',
+'노트 저장소가 아직 열리지 않았어요':'Notes storage isn’t open yet','저장소를 열 수 없어요. 시크릿 모드가 아닌 일반 창에서 열어 주세요.':'Can’t open storage. Please use a normal (not private/incognito) window.',
+'⏳ 백업 파일 만드는 중…':'⏳ Creating backup file…','확인하는 중…':'Checking…','📷 사진 삭제':'📷 Delete photo','사진 삭제':'Delete photo',
+'🌐 언어 / Language':'🌐 Language','한국어':'한국어','앱 화면 글자를 영어로 바꿔요. 영어로 바꾸면 성경도 영어(WEB)로 보여요.':'Choose the language of the app. In English, the Bible shows in English (WEB).',
+});
+/* 굵은 글씨가 섞인 문단 */
+Object.assign(H, {
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(연한 글자 ↔ 진한 글자) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 마이크 버튼을 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (light text ↔ dark text)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown microphone at the top and say “John 3:16” to open that verse.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·추가 번역본까지 모두 들어가요.':
+ 'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and added translations.',
+'구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
+ 'Tap a verse to mark it read · double-tap for a <b>meditation note</b><br>Turn on <b>● Record</b> below and tap a verse to record it in your own voice',
+'백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 더 최근에 고친 쪽이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다.':
+ 'One backup file holds your Notes entries and recordings, 📜 Bible recordings, meditation notes, read marks, added translations and reading settings, and 📚 Scripture-memory progress, your verses and notes. When imported on another device, <b>the more recently edited version</b> of each entry is kept, missing entries are added and deleted entries are removed.',
+'아이폰: Safari 아래쪽 공유 버튼(□↑) → 홈 화면에 추가 → 추가':'iPhone: in Safari tap the <b>Share button (□↑)</b> at the bottom → <b>Add to Home Screen</b> → <b>Add</b>',
+});
+/* ── 성경 책 이름 (한국어 → 영어) ── */
+const KO = '창세기 출애굽기 레위기 민수기 신명기 여호수아 사사기 룻기 사무엘상 사무엘하 열왕기상 열왕기하 역대상 역대하 에스라 느헤미야 에스더 욥기 시편 잠언 전도서 아가 이사야 예레미야 예레미야애가 에스겔 다니엘 호세아 요엘 아모스 오바댜 요나 미가 나훔 하박국 스바냐 학개 스가랴 말라기 마태복음 마가복음 누가복음 요한복음 사도행전 로마서 고린도전서 고린도후서 갈라디아서 에베소서 빌립보서 골로새서 데살로니가전서 데살로니가후서 디모데전서 디모데후서 디도서 빌레몬서 히브리서 야고보서 베드로전서 베드로후서 요한일서 요한이서 요한삼서 유다서 요한계시록'.split(' ');
+const AB = '창 출 레 민 신 수 삿 룻 삼상 삼하 왕상 왕하 대상 대하 스 느 에 욥 시 잠 전 아 사 렘 애 겔 단 호 욜 암 옵 욘 미 나 합 습 학 슥 말 마 막 눅 요 행 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유 계'.split(' ');
+const EN = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+HUB.BOOK_EN = EN;
+KO.forEach((k,i) => D[k] = EN[i]);
+const bookOf = k => { let i=KO.indexOf(k); if(i<0) i=AB.indexOf(k); return i<0 ? null : EN[i]; };
+const psa = (b,n) => b==='Psalms' && !/[-,]/.test(n) ? 'Psalm' : b;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WDK = '일월화수목금토', WDE = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const wd = w => { const i=WDK.indexOf(w); return i<0 ? w : WDE[i]; };
+const n1 = (n, one, many) => `${n} ${+n===1?one:many}`;
+/* 날짜를 먼저 영어로 */
+function dates(k){
+  return k.replace(/(\d{4})년 (\d{1,2})월 (\d{1,2})일(?: ?\(([^)]+)\))?/g, (m,y,mo,d,w) => `${w?wd(w)+', ':''}${MON[mo-1]} ${+d}, ${y}`)
+          .replace(/(\d{4})년 (\d{1,2})월/g, (m,y,mo) => `${MON[mo-1]} ${y}`)
+          .replace(/(\d{1,2})월 (\d{1,2})일(?: ?\(([^)]+)\))?/g, (m,mo,d,w) => `${w?wd(w)+', ':''}${MON[mo-1]} ${+d}`)
+          .replace(/(\d{1,2})\/(\d{1,2}) ?\(([일월화수목금토])\)/g, (m,mo,d,w) => `${wd(w)} ${MON[mo-1]} ${+d}`);
+}
+const RULES = [
+  // 성경 주소: 요한복음 3:16 · 역대하 3-4장 · 시편 23편 · 고후5:17
+  [/^([가-힣]+[상하]?) ?(\d+)(?:(?:장|편)|:([\d\-–,]+))?(?: ?(\d+)절)?$/, (m,b,c,v,v2) => { const e=bookOf(b); if(!e) return null; return `${psa(e,c)} ${c}${v?':'+v:v2?':'+v2:''}`; }],
+  [/^([가-힣]+) ?(\d+[\-–]\d+)(?:장|편)$/, (m,b,c) => { const e=bookOf(b); return e ? `${e} ${c}` : null; }],
+  [/^(.+?)(\d+[\-–]?\d*)(?:장|편)$/, (m,b,c) => HAN.test(b) ? null : `${b}${c}`],   // 영어 책 이름 + 장
+  [/^(.+?) (\d+)절$/, (m,a,v) => HAN.test(a) ? null : `${a}:${v}`],
+  // 숫자 + 단위
+  [/^([^가-힣]*?)(\d+)일$/, (m,p,n) => p + n1(n,'day','days')],
+  [/^(\d+)개$/, (m,n) => n],
+  [/^(\d+)\/(\d+)절$/, (m,a,b) => `${a}/${b} verses`],
+  [/^(\d+)절$/, (m,n) => n1(n,'verse','verses')],
+  [/^(\d+)구절(.*)$/, (m,n,r) => `${n} verses${T(r)}`],
+  [/^(\d+) ?\/ ?(\d+) 암송 완료$/, (m,a,b) => `${a} / ${b} memorized`],
+  [/^(\d+)\/(\d+) 암송 완료$/, (m,a,b) => `${a}/${b} memorized`],
+  [/^([\d.]+)배$/, (m,n) => `×${n}`],
+  [/^([\d.]+)줄$/, (m,n) => `${n} line`],
+  [/^기록 (\d+)개$/, (m,n) => n1(n,'entry','entries')],
+  [/^녹음 (\d+)개$/, (m,n) => n1(n,'recording','recordings')],
+  [/^사진 (\d+)장$/, (m,n) => n1(n,'photo','photos')],
+  [/^([\d.]+[KMG]?B) 사용 중$/, (m,n) => `${n} used`],
+  [/^복습 (\d+)회$/, (m,n) => `Reviewed ${n}×`],
+  [/^🃏 복습 (\d+)회$/, (m,n) => `🃏 Reviewed ${n}×`],
+  [/^마지막 (.+)$/, (m,d) => `last ${T(d)}`],
+  [/^(\d+)일차\/(\d+)일$/, (m,a,b) => `day ${a}/${b}`],
+  [/^(\d+)일차$/, (m,a) => `day ${a}`],
+  [/^\((\d+)일\)$/, (m,n) => `(${n} days)`],
+  [/^(\d+)일 전$/, (m,n) => `${n1(n,'day','days')} ago`],
+  [/^\((\d+)일 전\)$/, (m,n) => `(${n1(n,'day','days')} ago)`],
+  [/^마지막 백업이 (\d+)일 전이에요$/, (m,n) => `Last backup was ${n1(n,'day','days')} ago`],
+  [/^마지막 백업 후 (\d+)일이 지나면 알려 드릴게요$/, (m,n) => `I’ll remind you ${n1(n,'day','days')} after your last backup`],
+  [/^마지막 백업: (.+)$/, (m,d) => `Last backup: ${T(d)}`],
+  [/^🎉 새 버전 (.+)이 나왔어요(.*)$/, (m,v,r) => `🎉 Version ${v} is available${r}`],
+  [/^🎉 새 버전 (.+)이 나왔어요$/, (m,v) => `🎉 Version ${v} is available`],
+  [/^녹음 (\d+) · (.+) · 이름 붙이기$/, (m,n,d) => `Recording ${n} · ${d} · add a name`],
+  [/^음성 메모 (\d+)$/, (m,n) => `Voice memo ${n}`],
+  // 메뉴 조합
+  [/^새 (.+) 기록$/, (m,x) => `New ${T(x)} entry`],
+  [/^(.+) 기록 보기$/, (m,x) => `View ${T(x)} entries`],
+  [/^(.+) 기록 검색$/, (m,x) => `Search ${T(x)} entries`],
+  [/^이어 읽기 · (.+)$/, (m,x) => `Continue reading · ${x}`],
+  [/^지금은 (.+)이에요$/, (m,x) => `It is ${T(x)} now`],
+  [/^(.+)의 묵상$/, (m,x) => `${T(x)} meditation`],
+  [/^(.+)의 설교$/, (m,x) => `${T(x)} sermon`],
+  [/^(.+) 읽기$/, (m,x) => HAN.test(x) ? null : `Reading for ${x}`],
+  [/^오늘 (.+)$/, (m,x) => HAN.test(T(x)) ? null : `Today, ${T(x)}`],
+  [/^오늘 · (.+)$/, (m,x) => `Today · ${T(x)}`],
+  // 성경 앱
+  [/^(.+) 녹음 (\d+)절$/, (m,t,n) => `${T(t)}: ${n1(n,'verse','verses')} recorded`],
+  [/^묵상 메모 (\d+)개 \(이 폰에 저장\)$/, (m,n) => `${n1(n,'meditation note','meditation notes')} (on this phone)`],
+  [/^([\d,]+)절$/, (m,n) => `${n} verses`],
+  [/^(\d+)권 없음$/, (m,n) => `${n1(n,'book','books')} missing`],
+  [/^(.+) 녹음 중$/, (m,x) => `Recording ${T(x)}`],
+  [/^(.+) 음성 메모 녹음 중$/, (m,x) => `Recording voice memo · ${T(x)}`],
+  [/^(.+) 묵상$/, (m,x) => HAN.test(T(x)) ? null : `${T(x)} — meditation`],
+  [/^이 본문을 (.+)에서 찾지 못했어요\.$/, (m,x) => `This passage isn’t in ${T(x)}.`],
+  [/^(.+)은\(는\) (\d+)까지 있어요$/, (m,b,n) => `${T(b)} has ${n} chapters`],
+  [/^(.+)은 (.+) 기간이 아니에요$/, (m,d,p) => `${T(d)} is outside the ${T(p)}`],
+  [/^(.+): (\d+)권 ([\d,]+)절을 추가했어요$/, (m,nm,b,v) => `${nm}: added ${b} books, ${v} verses`],
+  [/^(.+) 녹음 저장 \((.+)\)$/, (m,r,d) => `${T(r)} recording saved (${d})`],
+  [/^(.+)의 메모와 음성 메모를 모두 지울까요\?$/, (m,r) => `Delete all notes and voice memos for ${T(r)}?`],
+  [/^(.+) 본문을 넣었어요$/, (m,r) => `Inserted the text of ${T(r)}`],
+  [/^(.+)\(으\)로 바꿨어요$/, (m,t) => `Switched to ${T(t)}`],
+  [/^(.+)로 녹음한 구절이 여기엔 아직 없어요$/, (m,t) => `No verses recorded in ${T(t)} here yet`],
+  [/^(.+) 번역본과 그 번역본으로 녹음한 것을 지울까요\? \(묵상 메모는 남아요\)$/, (m,t) => `Delete the ${T(t)} translation and its recordings? (Meditation notes stay)`],
+  [/^(\d+)절을 찾지 못했어요$/, (m,v) => `Couldn’t find verse ${v}`],
+  [/^사진 (\d+)장을 넣었어요$/, (m,n) => `Added ${n1(n,'photo','photos')}`],
+  // 성경암송
+  [/^([A-E])-(\d+)$/, (m,a,b) => m],
+];
+/* 기존 HUB.t를 감싸서: 날짜 → ' · '로 나누기 → '설명: 오류' 나누기 */
+HUB.t = (s, kind) => {
+  if(!HUB.en || s==null) return s; s=String(s); if(!HAN.test(s)) return s;
+  const lead=s.match(/^\s*/)[0], trail=s.match(/\s*$/)[0];
+  let k=s.replace(/\s+/g,' ').trim();
+  if(Object.prototype.hasOwnProperty.call(D,k)) return lead+D[k]+trail;
+  const kd=dates(k); if(!HAN.test(kd)) return lead+kd+trail;
+  if(kd!==k){ const r=HUB.t(kd); if(!HAN.test(r)) return lead+r+trail; k=kd; }
+  if(k.includes(' · ')){ const parts=k.split(' · ').map(p => HUB.t(p)); if(parts.every(p => !HAN.test(p))) return lead+parts.join(' · ')+trail; }
+  const c=k.match(/^([^:]+): (.+)$/); if(c && HAN.test(c[1]) && !HAN.test(c[2])){ const a=HUB.t(c[1]); if(!HAN.test(a)) return lead+a+': '+c[2]+trail; }
+  for(const [re,f] of RULES){ const x=k.match(re); if(x){ const r=f(...x); if(r!=null && !HAN.test(r)) return lead+r+trail; } }
+  const m=k.match(/^([^가-힣]*?)([가-힣][\s\S]*?)([^가-힣]*)$/);
+  if(m && (m[1]||m[3])){ const r=HUB.t(m[2]); if(!HAN.test(r)) return lead+m[1]+r+m[3]+trail; }
+  HUB.miss.set(k, kind||'t'); return s;
+};
+})();
+
+/*I18N-DICT-END*/
 </script>
 <div id="appNote">
 <header>
@@ -620,9 +1062,10 @@ const pad = n => String(n).padStart(2,'0');
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today = () => ymd(new Date());
 const addDays = (s,n) => { const d = new Date(s+'T00:00'); d.setDate(d.getDate()+n); return ymd(d); };
-const WD = '일월화수목금토';
-const fmtDate = s => { const d = new Date(s+'T00:00'); return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; };
-const fmtDateLong = s => { const d = new Date(s+'T00:00'); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`; };
+const WD = HUB.en ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : '일월화수목금토';
+const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = s => { const d = new Date(s+'T00:00'); return HUB.en ? `${WD[d.getDay()]} ${MON_EN[d.getMonth()]} ${d.getDate()}` : `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; };
+const fmtDateLong = s => { const d = new Date(s+'T00:00'); return HUB.en ? `${WD[d.getDay()]}, ${MON_EN[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`; };
 const fmtDur = s => `${pad(Math.floor((s||0)/60))}:${pad((s||0)%60)}`;
 const key = r => r.sub ? r.cat+'.'+r.sub : r.cat;
 const schemaOf = r => SCHEMA[key(r)] || SCHEMA[r.cat] || [];
@@ -649,7 +1092,7 @@ let RECS = [];
 async function saveRec(r){ r.updated=Date.now(); await put('records', r); const i=RECS.findIndex(x=>x.id===r.id); if(i<0) RECS.push(r); else RECS[i]=r; }
 function newRec(cat,sub,date){ return {id:uid(), cat, sub:sub||'', date:date||today(), f: cat==='disciple'?{role:'양육함'}:cat==='reading'?{status:'읽는 중'}:{}, audios:[], photos:[], created:Date.now(), updated:Date.now()}; }
 function isEmpty(r){ return !Object.entries(r.f||{}).some(([k,v]) => k!=='role' && k!=='status' && String(v).trim()) && !(r.audios||[]).length && !(r.photos||[]).length; }
-function titleOf(r){ const f=r.f||{}; if(r.cat==='reading' && f.book) return f.book + (f.range ? ` · ${f.range}` : ''); return f.title || f.book || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || '(제목 없음)'; }
+function titleOf(r){ const f=r.f||{}; if(r.cat==='reading' && f.book) return f.book + (f.range ? ` · ${f.range}` : ''); return f.title || f.book || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || (HUB.en?'(Untitled)':'(제목 없음)'); }
 function snippetOf(r){ if(r.cat==='reading'){ const f=r.f||{}; return String(f.quote||f.text||f.apply||f.author||'').trim().slice(0,90); } const t=titleOf(r); for(const fd of schemaOf(r)){ const v=String(r.f[fd.k]||'').trim(); if(v && v!==t && fd.type!=='select') return v.slice(0,90); } return ''; }
 const has = (date,cat,sub) => RECS.filter(r => r.date===date && r.cat===cat && (sub==null || r.sub===sub));
 
@@ -688,7 +1131,7 @@ function itemHTML(r, showCat){
   const C=CATS[r.cat], n=(r.audios||[]).length, sn=snippetOf(r);
   return `<div class="item" data-a="open" data-v="${r.id}" style="--c:${C.color}">
     <div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${r.cat==='reading'&&r.f.status==='다 읽음'?' · ✓ 다 읽음':''}${(r.photos||[]).length?` · 📷${r.photos.length}`:''}${n?` · 🎧${n}`:''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div>
-    <div class="t">${esc(titleOf(r))}</div>${sn?`<div class="s">${esc(sn)}</div>`:''}</div>`;
+    <div class="t" data-noi18n>${esc(titleOf(r))}</div>${sn?`<div class="s" data-noi18n>${esc(sn)}</div>`:''}</div>`;
 }
 
 /* ========= 화면: 오늘 ========= */
@@ -784,8 +1227,10 @@ function seasonOf(d){
   for(const S2 of [seasonsOf(y), seasonsOf(y-1)]) for(const k in S2){ const [a,b]=S2[k]; if(d>=a && d<=b) return {key:k, from:a, to:b}; }
   return null;
 }
-const mdK = s => `${+s.slice(5,7)}월 ${+s.slice(8,10)}일`;
+const mdK = s => HUB.en ? `${MON_EN[+s.slice(5,7)-1]} ${+s.slice(8,10)}` : `${+s.slice(5,7)}월 ${+s.slice(8,10)}일`;
 function libItem([ko,en,meta,desc,url]){
+  if(HUB.en) return `<div class="litem"><div class="lt">${en}</div><div class="lm">${HUB.t(meta)}</div><div class="ld">${HUB.t(desc)}</div>
+    <div class="lb"><button data-a="libgo" data-v="${esc(url)}">🔗 Go to the original site</button></div></div>`;
   return `<div class="litem"><div class="lt">${ko}</div><div class="lm">${en} · ${meta}</div><div class="ld">${desc}</div>
     <div class="lb"><button data-a="libgo" data-v="${esc(url)}">🔗 원문 사이트로 가기</button></div></div>`;
 }
@@ -794,16 +1239,16 @@ function libHTML(){
   const sec = (icon, title, sub, body, open, now) => `<details class="${now?'now':''}"${open?' open':''}><summary><span>${icon} ${title}${sub?`<small>${sub}</small>`:''}</span></summary><div class="gb">${body}</div></details>`;
   const order = ['advent','christmas','lent','holy','easter','pentecost'];
   if(cur){ order.splice(order.indexOf(cur.key),1); order.unshift(cur.key); }
-  const ns = seasonsOf(y+1), range = k => { const r = cur && cur.key===k ? [cur.from,cur.to] : (ss[k][1] < d ? ns[k] : ss[k]); return `${r[0].slice(0,4)!==d.slice(0,4)?r[0].slice(0,4)+'년 ':''}${mdK(r[0])} ~ ${mdK(r[1])}`; };
+  const ns = seasonsOf(y+1), range = k => { const r = cur && cur.key===k ? [cur.from,cur.to] : (ss[k][1] < d ? ns[k] : ss[k]); return `${r[0].slice(0,4)!==d.slice(0,4)?r[0].slice(0,4)+(HUB.en?' ':'년 '):''}${mdK(r[0])} ~ ${mdK(r[1])}`; };
   return `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📚 묵상 서재</div></div>
   <div class="ebody guide lib">
-  ${cur ? `<div class="lsea" style="--sc:${LIB[cur.key].color}"><div class="t">${LIB[cur.key].icon} 지금은 ${LIB[cur.key].name}이에요</div><div class="d">${LIB[cur.key].desc}<br>${mdK(cur.from)} ~ ${mdK(cur.to)}</div></div>` : ''}
-  <p class="small mut" style="margin:4px 2px 12px">유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. 한국어로 읽으려면 크롬의 <b>번역</b> 기능을 쓰세요. (인터넷 필요)</p>
+  ${cur ? `<div class="lsea" style="--sc:${LIB[cur.key].color}"><div class="t">${LIB[cur.key].icon} ${HUB.en?'Now: '+HUB.t(LIB[cur.key].name):`지금은 ${LIB[cur.key].name}이에요`}</div><div class="d">${LIB[cur.key].desc}<br>${mdK(cur.from)} ~ ${mdK(cur.to)}</div></div>` : ''}
+  <p class="small mut" style="margin:4px 2px 12px">${HUB.en?'Links to the original texts of great sermons and Christian classics. (Internet needed)':'유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. 한국어로 읽으려면 크롬의 <b>번역</b> 기능을 쓰세요. (인터넷 필요)'}</p>
   ${sec('📜','오늘의 스펄전', fmtDate(d), libItem([`『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상`,'Morning and Evening','스펄전 · 매일 아침 · 저녁','날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집', SPG(d)]) + libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
   ${order.map(k => sec(LIB[k].icon, LIB[k].name+' 묵상', range(k), LIB[k].items.map(libItem).join(''), cur && cur.key===k, cur && cur.key===k)).join('')}
   ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
   ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
-  <p class="small mut" style="margin:14px 2px">원문 사이트가 열리면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르면 한국어로 볼 수 있어요.</p>
+  ${HUB.en?'':'<p class="small mut" style="margin:14px 2px">원문 사이트가 열리면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르면 한국어로 볼 수 있어요.</p>'}
   </div>`;
 }
 function openLib(){ openSheet(libHTML()); }
@@ -1005,7 +1450,7 @@ function dictate(k, btn){
   if(SRnow){ SRnow.stop(); return; }
   if(REC){ toast('녹음 중에는 말로 입력을 쓸 수 없어요'); return; }
   const ta = $(`textarea[data-k="${k}"]`);
-  HUB.mic.off(); const s = new SR(); s.lang='ko-KR'; s.continuous=true; s.interimResults=false;
+  HUB.mic.off(); const s = new SR(); s.lang=HUB.en?'en-US':'ko-KR'; s.continuous=true; s.interimResults=false;
   s.onresult = e => { for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal){
     const t=e.results[i][0].transcript.trim(); if(!t) continue;
     ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t;
@@ -1052,6 +1497,9 @@ async function openSettings(inPlace){
     <div class="card mt"><div class="ctitle">📘 사용 설명서</div>
       <div class="small mut mt">화면 구성, 기록하는 법, 녹음, 성경 보기, 설치 · 업데이트 · 백업까지 자세히 안내해요.</div>
       <button class="btn primary full mt" data-a="guide">📘 사용 설명서 열기</button></div>
+    <div class="card"><div class="ctitle">🌐 언어 / Language</div>
+      <div class="small mut mt">${HUB.en ? 'Choose the language of the app. In English, the Bible shows in English (WEB).' : '앱 화면 글자를 영어로 바꿔요. 영어로 바꾸면 성경도 영어(WEB)로 보여요. · Switch the app to English.'}</div>
+      <div class="chips mt" data-noi18n>${[['ko','한국어'],['en','English']].map(([l,n]) => `<button class="chip ${HUB.lang===l?'on':''}" data-a="lang" data-v="${l}">${n}</button>`).join('')}</div></div>
     <div class="card"><div class="ctitle">내 기록</div>
       <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 · 사진 ${nP}장 ${est?' · '+est:''}</div>
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
@@ -1087,8 +1535,189 @@ async function openSettings(inPlace){
 }
 /* ========= 사용 설명서 ========= */
 let GUIDE_FROM = null;
+function guideHTML_EN(back){
+  const sec = (icon, title, body, open) => `<details${open?' open':''}><summary><span>${icon} ${title}</span></summary><div class="gb">${body}</div></details>`;
+  return `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="${back}">‹</button><div class="etitle">📘 User Guide</div></div>
+  <div class="ebody guide" data-noi18n>
+  <p class="small mut" style="margin:4px 2px 12px">Tap a topic to open it. Basic Life ${HUB.version}</p>
+  ${sec('🚀','Getting started',`
+    <ol>
+      <li><b>Install it as an app</b> to open it straight from a home-screen icon. (See "📲 Install as an app" below.)</li>
+      <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Write a meditation</b>.</li>
+      <li>Use the top row — <b>Word · Prayer · Fellowship · Witness · Discipleship · Journal · Reading</b> — to record today.</li>
+      <li>Once a week, use <b>⚙️ Settings › 💾 Backup › 📤 Send backup now</b> to keep a copy in a chat app or Drive. The home screen will remind you when it's time.</li>
+    </ol>
+    <div class="tip">💡 Everything is stored only on this phone. Nothing is sent to a server — but please do make backups.</div>`, true)}
+  ${sec('🌐','Language',`
+    <ul><li><b>⚙️ Settings › 🌐 Language</b> switches the whole app between 한국어 and English. The app reloads; your entries stay as they are.</li>
+      <li>In English mode the Bible opens in the <b>World English Bible (WEB)</b>. The <b>King James Version (KJV)</b> is also available in 📜 Bible › ⚙︎ Settings › Translation.</li>
+      <li>An English Bible is downloaded once (about 1.3MB) the first time you choose it, then works offline.</li>
+      <li>Voice input and dictation listen for English in English mode.</li></ul>`)}
+  ${sec('🧭','Screen layout',`
+    <h4>Top menu row</h4>
+    Tap Word · Prayer · Fellowship · Witness · Discipleship · Journal · Reading to open shortcuts below it. Tap again, or tap outside, to close.
+    <ul><li><b>Word</b>: Reading · Memory · QT · Meditation, new entry, 📜 Read the Bible, 📅 Today's plan, 🃏 Scripture memory 60·180</li>
+      <li><b>Prayer</b>: Adoration · Confession · Thanksgiving · Intercession · Petition, new entry</li>
+      <li><b>Fellowship · Witness · Discipleship</b>: view entries, new entry</li>
+      <li><b>Journal</b>: write today's journal, view journal list</li>
+      <li><b>Reading</b>: record today's book, 📖 continue reading, view reading log</li></ul>
+    <h4>Home screen (🏠 Today)</h4>
+    <ul><li><b>Morning · Evening Word</b> card</li>
+      <li><b>Date</b>: move a day at a time with ‹ ›, or tap the date to pick from a calendar.</li>
+      <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
+      <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
+      <li><b>Last 7 days</b>: a colored dot for each area you recorded. Tap a weekday to jump to it.</li></ul>
+    <h4>Bottom tabs</h4>
+    🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🕊️ Witness · 🤝 Fellowship · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each list.
+    <h4>⚙️ at the top right</h4> Settings · Language · Backup · App version · Install · this guide`)}
+  ${sec('☀️','Morning · Evening Word',`
+    <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
+      <li>The verse changes with the date. Move the date to see that day's verse.</li>
+      <li><b>📖 Open in Bible</b>: opens the chapter so you can read the context.</li>
+      <li><b>Tap the verse text</b> to open that day's reading of Spurgeon's <i>Morning and Evening</i> on BibleGateway.</li>
+      <li><b>✍️ Write a meditation</b>: opens Word › Meditation with the reference and text filled in.</li>
+      <li>The text comes from the Bible in the app (WEB in English mode). Change the translation in Bible settings to see it in another version.</li></ul>
+    <h4>📚 Devotional library (great sermons · church seasons)</h4>
+    <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
+      <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
+      <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, Bonhoeffer, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
+  ${sec('✍️','Writing entries (all areas)',`
+    <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
+      <li>Everything you type is <b>saved automatically</b> ("Saved ✓" flashes at the top). The edit time is saved too, so the newest version wins when backups from different devices are merged.</li>
+      <li>When you're done, tap <b>Save and close</b> or ‹ at the top left.</li></ol>
+    <ul><li>If you close without writing anything, no entry is created.</li>
+      <li>Change the <b>date</b> at the top to move the entry to another day.</li>
+      <li>Tap an entry in a list to open and edit it. To delete it, tap 🗑 at the top right.</li>
+      <li>Use <b>🔍 Search</b> above each list to find text or dates.</li></ul>`)}
+  ${sec('📖','Word entries',`
+    <ul><li><b>Reading</b>: the passage you read and what you learned. <b>📅 Insert today's plan</b> fills in the day's passage.</li>
+      <li><b>Memory</b>: reference · topic · text. Type just the reference and tap <b>✍️ Fill in verse text</b> to bring in the text from the Bible.</li>
+      <li><b>QT</b>: write Observation → Insight → Application → Prayer.</li>
+      <li><b>Meditation</b>: what you meditated on from one verse.</li>
+      <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li></ul>`)}
+  ${sec('🃏','Memory review',`
+    <h4>Reviewing your own memory verses</h4>
+    In the Word › Memory list, tap <b>🃏 Review</b> to see flashcards.
+    <ul><li>Choose <b>Reference → Text</b> or <b>Text → Reference</b>.</li>
+      <li>Tap the card to see the answer. <b>Got it ✓</b> counts a review; <b>Again</b> moves it back.</li>
+      <li>If the verse has a recording, play it with 🔊. Less-reviewed verses come first.</li></ul>
+    <h4>📚 Scripture memory 60 · 180</h4>
+    Open it from Word › 🃏 Scripture memory 60·180 in the top row.
+    <ul><li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice).</li>
+      <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
+      <li>Add your own verses with <b>Add verse</b>.</li>
+      <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
+  ${sec('🙏','Prayer and answers',`
+    <ul><li>Prayer has five kinds: <b>Adoration · Confession · Thanksgiving · Intercession · Petition</b>.</li>
+      <li><b>Intercession · Petition</b> work as a prayer list. When a prayer is answered, open it, check <b>🙌 Answered</b>, and write the date and how it was answered.</li>
+      <li>Filter the list with <b>All / Praying / Answered</b>.</li></ul>`)}
+  ${sec('🤝','Fellowship · Witness · Discipleship',`
+    <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › + Add photo</b>.</li>
+      <li><b>Witness</b>: the person, place · method (e.g. the Bridge illustration), what you shared, their response, next steps · prayer. Photos can be added too.</li>
+      <li><b>Discipleship</b>: the person and role (discipling / being discipled), material · topic, content, homework · next meeting. Photos can be added too.</li></ul>`)}
+  ${sec('📔','Journal',`
+    <ul><li>Tap <b>Journal › 📔 Write today's journal</b> in the top row. If you already wrote one today, it opens again.</li>
+      <li>Write a title, <b>today's mood</b> (joy · peace · thankful · sad · worried · tired), your journal, today's grace and tomorrow's resolution.</li>
+      <li><b>📷 Photos</b>: <b>+ Add photo</b> takes a picture or adds several from your album. Tap to enlarge, ✕ to remove.</li>
+      <li><b>🎙 Recording</b>: you can also keep your day in your own voice.</li>
+      <li>See past entries in <b>View journal list</b> or the 📔 Journal tab. Entries with photos show 📷.</li></ul>`)}
+  ${sec('📚','Reading log',`
+    Record Christian books with text, photos and your voice.
+    <h4>Recording</h4>
+    <ol><li>Tap <b>Reading › 📚 Record today's book</b> in the top row.</li>
+      <li>Enter the <b>title · author · pages read</b> (e.g. ch. 1–3, pp. 12–58).</li>
+      <li>Write <b>sentences that stayed with you</b>, <b>thoughts · meditation</b> and <b>how to apply it</b>. 🗣 Voice input works too.</li>
+      <li>When you finish the book, set <b>Status</b> to <b>Finished</b>. The list shows ✓ Finished.</li></ol>
+    <h4>📷 Photos</h4>
+    <ul><li><b>+ Add photo</b> takes a picture or picks several from your album — great for covers and underlined pages.</li>
+      <li>Photos are saved at a smaller size. Tap to enlarge, tap again to close, ✕ to remove.</li></ul>
+    <h4>🎙 Voice</h4> Use <b>● Record</b> below an entry to keep what you read or meditated on in your own voice.
+    <h4>📖 Continue reading</h4> If a book is still "Reading", the Reading menu shows <b>📖 Continue · book title</b>. Tap it to open a new entry with the title and author filled in.
+    <div class="tip">💡 Type a book title into 🔍 Search above the list to see all entries for that book.</div>`)}
+  ${sec('🎙','Recording · Voice input',`
+    <h4>● Voice recording</h4>
+    <ul><li>Tap <b>● Record</b> at the bottom of an entry to record and <b>■ Stop</b> to stop. Keep several recordings per entry and give them names.</li>
+      <li>Record Scripture reading, prayers or testimonies and listen again later.</li>
+      <li>Microphone permission is asked only once. The microphone turns off after 5 minutes of no use or when you switch apps.</li></ul>
+    <h4>🗣 Voice input (dictation)</h4>
+    <ul><li>Tap <b>🗣 Voice input</b> above a field and speak; your words are typed. Tap again to stop.</li>
+      <li>Works in Chrome and similar browsers and <b>needs an internet connection</b>. It can't be used while recording.</li></ul>`)}
+  ${sec('📜','Reading the Bible',`
+    <h4>Finding a chapter</h4>
+    <ul><li>Tap the <b>title at the top (e.g. Genesis 1 ▾)</b> to pick a book and chapter, or type something like <b>"John 3:16"</b> or <b>"Ps 23"</b>.</li>
+      <li>Tap the brown <b>🎤 microphone</b> and say "John chapter 3 verse 16".</li>
+      <li>Use ‹ › for the previous · next chapter.</li></ul>
+    <h4>Reading · Meditation</h4>
+    <ul><li>Tap a verse <b>once</b> to mark it read (light text ↔ dark text).</li>
+      <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
+    <h4>Reading aloud</h4>
+    <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
+      <li><b>▶ Play this chapter</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
+    <h4>📅 Reading plan</h4>
+    Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
+    <h4>⚙︎ Bible settings</h4>
+    <ul><li><b>Translation</b>: WEB and KJV (English) and 개역개정 (Korean) are built in. You can add other translations from a txt file in "Gen1:1 text" format.</li>
+      <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
+      <li>Tap the <b>🧭 Notes</b> tab at the bottom to return to Basic Life.</li></ul>`)}
+  ${sec('📲','Install as an app',`
+    Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
+    <h4>Android (Chrome)</h4>
+    <ol><li>Open the address above in Chrome.</li><li>⚙️ Settings › 📲 Install as an app › <b>Install to home screen</b>.<br>(If nothing appears, use Chrome's ⋮ menu › <b>Install app</b> or <b>Add to Home screen</b>.)</li></ol>
+    <h4>iPhone (Safari)</h4>
+    <ol><li>Open the address above in <b>Safari</b>. (It won't work inside in-app browsers such as KakaoTalk.)</li><li><b>Share button (□↑)</b> at the bottom › <b>Add to Home Screen</b> › <b>Add</b>.</li></ol>
+    <div class="tip">💡 Once opened, it works without the internet.</div>
+    <div class="warn">⚠️ On iPhone, Safari and the installed app keep entries separately. Export a backup in Safari before installing, then import it in the app.</div>`)}
+  ${sec('🔄','Updates',`
+    <ul><li>The app checks for a new version when it opens. If there is one, a green bar appears on the home screen → tap <b>Update</b>.</li>
+      <li>To check yourself: <b>⚙️ Settings › 🔄 App version › 🔍 Check for updates</b>. What's new is shown too.</li>
+      <li>Updating keeps your entries, recordings and Bible notes.</li></ul>`)}
+  ${sec('💾','Backup · Moving to another device',`
+    <div class="tip" style="margin-top:0">💡 This app has no server and stores entries <b>only on each device</b>. Phones, tablets and computers don't sync automatically, so move and keep data with backup files.</div>
+    <h4>📤 Send backup now (recommended)</h4>
+    <ol><li>Tap ⚙️ Settings › 💾 Backup › <b>📤 Send backup now</b>. (The backup reminder on the home screen works too.)</li>
+      <li>When the share sheet appears, choose a chat app (e.g. a chat with yourself), <b>Google Drive</b> or <b>Gmail</b>.</li>
+      <li>A file named "베이식Life-백업-date.txt" is sent. It ends in .txt but it is a backup file you can import as is.</li></ol>
+    <div class="small mut">· With many recordings, preparing the file can take a few seconds. When the button says it's ready, tap it once more.<br>· On devices that can't share directly, such as computers, the file is saved instead.</div>
+    <h4>📂 Importing on another device</h4>
+    <ol><li>Download the backup file on the other device.</li>
+      <li>Open Basic Life there and go to ⚙️ Settings › 💾 Backup › <b>📂 Import backup file</b> › choose the file.</li>
+      <li>For each entry, <b>the more recently edited version</b> is kept. Entries missing here are added, and entries deleted on the other device are deleted here too.</li>
+      <li>Afterwards you'll see how many entries were new, updated and unchanged.</li></ol>
+    <h4>⏰ Backup reminder</h4>
+    <ul><li>When the set period (default <b>7 days</b>) has passed since your last backup, an orange reminder appears on the home screen.</li>
+      <li><b>📤 Send now</b> backs up right away; <b>Later</b> reminds you again in 3 days.</li>
+      <li>Choose 3 · 7 · 14 · 30 days or off in ⚙️ Settings › 💾 Backup › <b>⏰ Backup reminder</b>.</li>
+      <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
+    <h4>Other buttons</h4>
+    <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings and photos included).</li>
+      <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
+      <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
+    <h4>Tips for using several devices</h4>
+    <ul><li>Pick <b>one main device</b> for writing (e.g. your phone).</li>
+      <li>To view on another device (tablet · computer), send a backup from the main device and import it there.</li>
+      <li>If you wrote on both devices, importing one backup into the other merges them. If the same entry was edited on both, <b>the most recent edit</b> is kept.</li>
+      <li>To make both identical: back up A → import on B → back up B → import on A.</li>
+      <li>Bible meditation notes keep the newer one; read marks, Bible recordings and memory progress are combined.</li></ul>
+    <div class="warn">⚠️ Clearing browser data, deleting the app or changing phones can erase your entries. Always keep backup files outside the phone (chat · Drive · email).</div>`)}
+  ${sec('❓','FAQ',`
+    <h4>My entries don't show up</h4> Check that the date at the top is today. If you just installed the app on an iPhone, import your backup file.
+    <h4>Recording · voice input doesn't work</h4> Make sure microphone permission is allowed. Voice input needs Chrome and an internet connection, and the address must start with https.
+    <h4>The text is too small</h4> ⚙️ Settings › Text size enlarges the whole app; 📜 Bible › ⚙︎ Settings › Reading settings enlarges only the Bible text.
+    <h4>Do my phone, tablet and computer sync?</h4> No. Each device stores its own entries. Use <b>📤 Send backup now</b> and then <b>📂 Import backup file</b> on the other device. (See "💾 Backup" above.)
+    <h4>The backup file arrives as .txt</h4> That's normal. Sharing from a phone sends it as .txt, but the content is a backup. Just choose it in 📂 Import backup file.
+    <h4>The backup reminder shows too often / never</h4> Change the period or turn it off in ⚙️ Settings › 💾 Backup › ⏰ Backup reminder. No reminder appears when there are no entries.
+    <h4>I edited the same entry on two devices. Which one stays?</h4> On import, <b>the most recently edited</b> one stays. A deletion also wins if it happened later.
+    <h4>Do photos make the data large?</h4> Photos are reduced to 1600px on the long side. Many photos and recordings still make backups larger — check the size under "My data" in Settings.
+    <h4>I can't see a new feature</h4> Check for and install a new version in ⚙️ Settings › 🔄 App version.
+    <h4>It won't open in private mode</h4> Private (incognito) mode can't use storage. Open it in a normal window.
+    <h4>How do I switch back to Korean?</h4> ⚙️ Settings › 🌐 Language › 한국어.`)}
+  </div>`;
+}
 function guideHTML(){
   const back = GUIDE_FROM==='settings' ? 'guideback' : 'close';
+  if(HUB.en) return guideHTML_EN(back);
   const sec = (icon, title, body, open) => `<details${open?' open':''}><summary><span>${icon} ${title}</span></summary><div class="gb">${body}</div></details>`;
   return `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="${back}">‹</button><div class="etitle">📘 사용 설명서</div></div>
   <div class="ebody guide">
@@ -1426,6 +2055,9 @@ document.addEventListener('click', async e => {
     case 'pf': S.pfilter=v; render(); break;
     case 'review': openReview(); break;
     case 'settings': openSettings(); break;
+    case 'lang': if(v===HUB.lang) break; HUB.setLang(v);
+      try{ const cur=localStorage.getItem('mv-tr'), en=['"web"','"kjv"'].includes(cur); if(v==='en' && !en) localStorage.setItem('mv-tr','"web"'); if(v==='ko' && en) localStorage.setItem('mv-tr','"krv"'); }catch(e){}
+      toast(v==='en' ? 'Switching to English…' : '한국어로 바꾸는 중…'); setTimeout(() => location.reload(), 300); break;
     case 'close': closeSheet(); break;
     case 'delrec': if(confirm('이 기록과 녹음을 삭제할까요?')){ ED.deleted=true; closeSheet(); } break;
     case 'esub': ED.r.sub=v; queueSave(); renderEditor(); break;
@@ -1566,7 +2198,7 @@ const norm = s => String(s).replace(/[\s.·_\-]/g,'').toLowerCase();
 const BASE_ALIAS = new Map();
 BOOKS.forEach((b,i)=>[b.ko,b.ab,b.en,b.eng,...b.al].forEach(a=>{const k=norm(a);if(k&&!BASE_ALIAS.has(k))BASE_ALIAS.set(k,i);}));
 const EN2IDX = {}; BOOKS.forEach((b,i)=>EN2IDX[b.en]=i);
-const unitOf = b => b===18 ? '편' : '장';
+const unitOf = b => HUB.en ? '' : (b===18 ? '편' : '장');
 
 /* ───────── txt 파일 해석 ───────── */
 function decodeBuffer(buf){
@@ -1649,6 +2281,9 @@ function parseBible(text){
 /* ───────── 말한 구절 해석 ───────── */
 const VOICE_ALIASES = [];
 BOOKS.forEach((b,i)=>[b.ko,b.ab,...b.al].forEach(a=>{ if(/[가-힣]/.test(a)) VOICE_ALIASES.push([norm(a),i]); }));
+// 영어 모드: 화면에 보이는 책 이름을 영어로 (찾기용 한글 이름은 그대로 둠)
+if(HUB.en){ BOOKS.forEach((b,i)=>{ b.kr=b.ko; b.ko=HUB.BOOK_EN[i]; });
+  document.querySelectorAll('.rdprev').forEach(e=>e.innerHTML='<p><sup>1</sup>Yahweh is my shepherd: I shall lack nothing.</p><p><sup>2</sup>He makes me lie down in green pastures. He leads me beside still waters.</p><p><sup>3</sup>He restores my soul. He guides me in the paths of righteousness for his name’s sake.</p>'); }
 VOICE_ALIASES.sort((a,b)=>b[0].length-a[0].length);
 const SINO = /[영공일이삼사오육륙칠팔구십백]+/g;
 function sino(s){
@@ -2084,7 +2719,7 @@ const recKey=(k,tr=TRID)=>`rec:${tr}:${k}`;
 let RECMODE=false;
 let MEMOS = LS.get('mv-memos',{});   // 메모가 있는 구절 {구절: {p:미리보기, n:음성메모 수}}
 let TRS = LS.get('mv-trs',[]);       // 추가한 번역본
-let TRID = LS.get('mv-tr','krv');
+let TRID = LS.get('mv-tr', HUB.en?'web':'krv');
 let PL = LS.get('mv-plan',{id:'mc',start:{}});
 let saveT=null;
 const saveRead=()=>{clearTimeout(saveT);saveT=setTimeout(()=>LS.set('mv-read',READ),250);};
@@ -2095,11 +2730,11 @@ function setRead(ctx,k,on){ const o=READ[ctx]||(READ[ctx]={}); if(on)o[k]=1; els
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>ymd(new Date());
-const DOW='일월화수목금토';
+const DOW=HUB.en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:'일월화수목금토';
 function dateParts(s){const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()};}
 function dayDiff(a,b){const A=dateParts(a),B=dateParts(b);return Math.round((Date.UTC(B.y,B.m-1,B.d)-Date.UTC(A.y,A.m-1,A.d))/864e5);}
 function addDays(s,n){const p=dateParts(s);return ymd(new Date(p.y,p.m-1,p.d+n));}
-const fmtMD=s=>{const p=dateParts(s);return `${p.m}월 ${p.d}일`;};
+const fmtMD=s=>{const p=dateParts(s);return HUB.en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p.m-1]} ${p.d}`:`${p.m}월 ${p.d}일`;};
 
 /* ───────── 읽기표: 맥체인 / 성경 순서대로 3개월 · 6개월 ───────── */
 const PLANS={mc:{name:'맥체인',short:'맥체인'},s90:{name:'3개월 통독',short:'3개월',days:90},s180:{name:'6개월 통독',short:'6개월',days:180}};
@@ -2141,7 +2776,14 @@ function segVerses(s){
 function segProgress(s,ctx){const vs=segVerses(s);let r=0;for(const x of vs) if(isRead(ctx,x.k)) r++;return {r,n:vs.length};}
 function dayProgress(date){let r=0,n=0;for(const s of planFor(date)){const p=segProgress(s,date);r+=p.r;n+=p.n;}return {r,n};}
 function refLabel(k){const [b,c,v]=k.split('.').map(Number);return `${BOOKS[b].ko} ${c}:${v}`;}
-const trName=id=>id==='krv'?'개역개정':((TRS.find(t=>t.id===id)||{}).name||'번역본');
+/* 앱과 함께 올려 둔 영어 성경 (처음 고를 때 한 번 받아 이 폰에 저장) */
+const BUILTIN_TR={web:{name:'World English Bible (WEB)',file:'bible/web.json.gz'},kjv:{name:'King James Version (KJV)',file:'bible/kjv.json.gz'}};
+const trName=id=>id==='krv'?'개역개정':BUILTIN_TR[id]?BUILTIN_TR[id].name:((TRS.find(t=>t.id===id)||{}).name||'번역본');
+async function fetchBuiltin(id){
+  const r=await fetch(BUILTIN_TR[id].file); if(!r.ok) throw new Error('HTTP '+r.status);
+  const books=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
+  await idbSet('tr:'+id,books); return books;
+}
 
 /* ───────── 화면 ───────── */
 const $=s=>document.querySelector(s);
@@ -2378,7 +3020,7 @@ async function saveMemo(k,m){
 }
 const OPEN_MEMOS={}; // k -> memo 객체
 function clipsHTML(k,m){
-  return m.clips.map((c,i)=>`<div class="clip"><button data-clipplay="clip:${c.id}" data-ck="${k}">${PLAYING&&PLAYING.id==='clip:'+c.id?'■ 정지':'▶ 듣기'}</button><span>음성 메모 ${i+1} · ${fmtSec(c.dur)} · ${new Date(c.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</span><button data-clipdel="${c.id}" data-ck="${k}">삭제</button></div>`).join('');
+  return m.clips.map((c,i)=>`<div class="clip"><button data-clipplay="clip:${c.id}" data-ck="${k}">${PLAYING&&PLAYING.id==='clip:'+c.id?'■ 정지':'▶ 듣기'}</button><span>음성 메모 ${i+1} · ${fmtSec(c.dur)} · ${new Date(c.t).toLocaleDateString(HUB.en?'en-US':'ko-KR',{month:'numeric',day:'numeric'})}</span><button data-clipdel="${c.id}" data-ck="${k}">삭제</button></div>`).join('');
 }
 async function openMemo(k){
   const el=document.querySelector(`.v[data-k="${k}"]`); if(!el) return;
@@ -2429,7 +3071,7 @@ async function memoDictate(k,btn){
   if(!SR){ toast('이 브라우저는 받아쓰기를 지원하지 않아요'); return; }
   if(REC) await recStop();
   const ta=document.querySelector(`[data-mtext="${k}"]`);
-  HUB.mic.off(); const r=new SR(); r.lang='ko-KR'; r.continuous=true; r.interimResults=true;
+  HUB.mic.off(); const r=new SR(); r.lang=HUB.en?'en-US':'ko-KR'; r.continuous=true; r.interimResults=true;
   const base=()=>ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value;
   let start=base();
   r.onresult=e=>{ let fin='',tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t; else tmp+=t; }
@@ -2558,7 +3200,7 @@ async function listen(){
   if(!BIBLE){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
   stopListen();
   vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
-  HUB.mic.off(); srec=new SR(); srec.lang='ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
+  HUB.mic.off(); srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
   let done=false;
   srec.onresult=e=>{
     const res=e.results[e.results.length-1];
@@ -2585,13 +3227,14 @@ $('#voice').addEventListener('click',e=>{if(e.target===$('#voice'))closeModals()
 async function useTranslation(id){
   try{
     BIBLE = id==='krv' ? BASE : await idbGet('tr:'+id);
+    if(!BIBLE && BUILTIN_TR[id]){ toast(HUB.en?'Downloading the English Bible…':'영어 성경을 받는 중…',8000); BIBLE=await fetchBuiltin(id); toast(HUB.en?'English Bible ready ✓':'영어 성경을 받았어요 ✓'); }
     if(!BIBLE) throw new Error('저장된 번역본을 찾지 못했어요');
     TRID=id; LS.set('mv-tr',id);
   }catch(e){ toast(e.message); BIBLE=BASE; TRID='krv'; LS.set('mv-tr','krv'); }
 }
 function rerender(){ if(st.mode==='plan') openPlanDay(st.date); else openChapter(st.b,st.c); }
 function renderSettings(){
-  const rows=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
+  const rows=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?'English · downloads once (1.3MB)':'영어 · 처음 한 번 받아요 (1.3MB)'})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
   $('#fsRange').value=LS.get('mv-fs',19);
   $('#lhRange').value=LS.get('mv-lh',RD_DEF.lh); $('#vgRange').value=LS.get('mv-vg',RD_DEF.vg);
@@ -3045,7 +3688,7 @@ const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function np(v){const a=N[v.i]||[];let h=`<div class="row" style="margin-top:12px">${B('묵상 노트 ('+a.length+')','S.nt=!S.nt;R()',S.nt)}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`;if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="이 말씀으로 묵상한 내용을 적어 보세요" style="${TA}height:110px"></textarea><div class="big">${B('노트 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
-function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString('ko-KR'),s:t});sn();R()}
+function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
 function gt(i){S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
 function nv(){const L=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(N[v.i]||[]).length);if(!L.length)return `<div class="card"><p class="q">아직 작성한 묵상 노트가 없어요. 카드나 빈칸 화면에서 '묵상 노트'를 열어 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
@@ -3107,7 +3750,7 @@ HUB.memo={
     if(ls['bg61']!=null&&localStorage.getItem('bg61')==null)localStorage.setItem('bg61',ls['bg61']);
     save();sx();sh();se();sc0();su();sn();rb2();ab();R()}
 };
-S.pct=100;try{Object.assign(S,JSON.parse(localStorage.getItem('eye61')||'{}'))}catch(e){}
+S.pct=100;if(HUB.en)S.lang=1;try{Object.assign(S,JSON.parse(localStorage.getItem('eye61')||'{}'))}catch(e){}
 function se2(){try{localStorage.setItem('eye61',JSON.stringify({show:S.show,pct:S.pct}))}catch(e){}}
 function bd0(v){const p=S.pct;S.pct=0;const r=bd(v,1);S.pct=p;return r}
 function hide(){if(!S.show){const P=[100,80,60,40,20];S.pct=P[(P.indexOf(S.pct)+1)%P.length]}S.show=false;S.rev=false;S.seed=Date.now()%1000;se2();R()}
