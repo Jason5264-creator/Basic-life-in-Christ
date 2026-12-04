@@ -206,7 +206,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 
 /* ===== 말씀 보기 ===== */
 
-#appBible{--lh:1.85;--vgap:.5em;--bfont:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;--badge:0px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#b0a99f;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
+#appBible{--lh:1.85;--vgap:.5em;--bfont:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;--badge:0px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#5b5249;--readbar:#e2c79b;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
 #appBible *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appBible{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
 #appBible button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -246,7 +246,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .rdprev p sup{font-size:.6em;color:var(--muted);margin-right:3px;font-family:inherit}
 #appBible .hd{font-size:calc(var(--fs)*.74);color:var(--muted);font-weight:700;margin:1.1em 0 .35em;letter-spacing:-.2px}
 #appBible .v{margin:0 0 var(--vgap);padding:2px 4px;border-radius:6px;font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);color:var(--faint);transition:color .45s,background .6s;cursor:pointer;word-break:keep-all;scroll-margin-top:140px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-#appBible .v.read{color:var(--ink)}
+#appBible .v.read{color:var(--ink);box-shadow:inset 3px 0 0 var(--readbar)}
 #appBible .v .n{font-family:"Noto Sans KR",sans-serif;font-size:.62em;font-weight:700;color:var(--accent2);margin-right:5px;position:relative;top:-.35em}
 #appBible .v.read .n{color:var(--accent)}
 #appBible .v .cont{display:block;margin-top:.5em}
@@ -411,7 +411,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.7.0',
+  version:'1.7.1',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -775,8 +775,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(연한 글자 ↔ 진한 글자) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 마이크 버튼을 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (light text ↔ dark text)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown microphone at the top and say “John 3:16” to open that verse.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(더 진한 글자 + 왼쪽 금색 줄) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 마이크 버튼을 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (darker text + a gold bar on the left)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown microphone at the top and say “John 3:16” to open that verse.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·추가 번역본까지 모두 들어가요.':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and added translations.',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -946,7 +946,7 @@ HUB.t = (s, kind) => {
       <h3>사용 방법</h3>
       <p class="note"><b>아래 ● 녹음 버튼</b>을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요.<br>
       <b>▶ 이 장 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
-      <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(연한 글자 ↔ 진한 글자)<br>
+      <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(더 진한 글자 + 왼쪽 금색 줄)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
@@ -1651,7 +1651,7 @@ function guideHTML_EN(back){
       <li>Tap the brown <b>🎤 microphone</b> and say "John chapter 3 verse 16".</li>
       <li>Use ‹ › for the previous · next chapter.</li></ul>
     <h4>Reading · Meditation</h4>
-    <ul><li>Tap a verse <b>once</b> to mark it read (light text ↔ dark text).</li>
+    <ul><li>Tap a verse <b>once</b> to mark it read (darker text + a gold bar on the left).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
     <h4>Reading aloud</h4>
     <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
@@ -1827,7 +1827,7 @@ function guideHTML(){
       <li>갈색 <b>🎤 마이크</b>를 누르고 "요한복음 3장 16절"처럼 말해도 열려요.</li>
       <li>‹ › 로 이전 · 다음 장으로 가요.</li></ul>
     <h4>읽기 · 묵상</h4>
-    <ul><li>구절을 <b>한 번</b> 누르면 읽음 표시(연한 글자 ↔ 진한 글자).</li>
+    <ul><li>구절을 <b>한 번</b> 누르면 읽음 표시(더 진한 글자 + 왼쪽 금색 줄).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
     <h4>낭독 녹음</h4>
     <ul><li>아래 <b>● 녹음</b>을 켠 뒤 구절을 누르면 그 구절 녹음 시작, 다시 누르면 정지. 다음 구절을 누르면 이어서 녹음돼요.</li>
