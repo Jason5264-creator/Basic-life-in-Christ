@@ -92,6 +92,13 @@ body.app-memo{background:#faf8f4}
 #appNote .guide .gb li{margin:2px 0}
 #appNote .guide .tip{background:#fff7e0;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px}
 #appNote .guide .warn{background:#fdecec;color:#8a2b2b;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px}
+#appNote .bkbar{background:#fff4e5;border:1px solid #f3cf9b;border-radius:16px;padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+#appNote .bkbar .bkt{display:flex;flex-direction:column;gap:2px;font-size:14px}
+#appNote .bkbar .bkt b{font-size:15px;color:#8a4b12}
+#appNote .bkbar .bkt span{color:#7a6a55;font-size:13px}
+#appNote .bkbar .bkb{display:flex;gap:8px}
+#appNote .bkbar .bkb button{flex:1;border:0;border-radius:10px;padding:9px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#d0682e;color:#fff}
+#appNote .bkbar .bkb button.later{flex:0 0 auto;padding:9px 14px;background:#fff;color:#8a4b12;border:1px solid #f3cf9b}
 #appNote .vnotes{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 /* 상단 펼침 메뉴 */
 #appNote header{flex-wrap:wrap}
@@ -370,7 +377,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.2.0',
+  version:'1.3.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -678,7 +685,7 @@ function verseHTML(d){
 
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
-  let h = verseHTML(d) + `<div class="card row between">
+  let h = verseHTML(d) + backupBannerHTML() + `<div class="card row between">
     <button class="iconbtn dark" data-a="day" data-v="-1">‹</button>
     <label class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b><input type="date" id="dayPick" value="${d}"></label>
     <button class="iconbtn dark" data-a="day" data-v="1">›</button></div>`;
@@ -879,6 +886,17 @@ async function openSettings(inPlace){
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
       ${persisted?'<div class="small mt" style="color:#2e9a6f">✓ 자동 삭제 방지 설정됨</div>':'<button class="btn full mt" data-a="persist">저장 공간 자동 삭제 방지 요청</button>'}
     </div>
+    <div class="card setsec"><div class="ctitle">💾 백업</div>
+      <div class="small mt" id="bkLast">${bkLastText()}</div>
+      <button class="btn primary" data-a="share">📤 백업 바로 보내기 (카톡 · 드라이브 · 메일)</button>
+      <button class="btn" data-a="export">💾 백업 파일로 저장하기</button>
+      <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
+      <button class="btn" data-a="exporttxt">📝 글로만 내보내기 (읽기용 .txt)</button>
+      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 같은 기록은 덮어쓰고 없는 기록은 추가됩니다.</div>
+      <div class="ctitle" style="font-size:14.5px;margin-top:14px">⏰ 백업 알림</div>
+      <div class="small mut" style="margin-top:2px">마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.</div>
+      <div class="chips mt" id="bkEvery">${[[3,'3일'],[7,'7일'],[14,'14일'],[30,'30일'],[0,'끄기']].map(([d,n]) => `<button class="chip sm ${bkEvery()===d?'on':''}" data-a="bkevery" data-v="${d}">${n}</button>`).join('')}</div>
+    </div>
     <div class="card"><div class="ctitle">글자 크기</div>
       <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
       <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
@@ -892,12 +910,6 @@ async function openSettings(inPlace){
       : `<div class="small mut mt">홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.</div>
         ${/iphone|ipad|ipod/i.test(navigator.userAgent) ? '<div class="small mt" style="line-height:1.7">아이폰: Safari 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b></div>'
         : '<button class="btn primary full mt" data-a="install">📲 홈 화면에 설치하기</button>'}`}
-    </div>
-    <div class="card setsec"><div class="ctitle">백업</div>
-      <button class="btn primary" data-a="export">💾 백업 파일 내보내기 (녹음 · 성경 기록 포함)</button>
-      <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,application/json" hidden>
-      <button class="btn" data-a="exporttxt">📝 글로만 내보내기 (.txt)</button>
-      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음과 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 폰에서 가져오면 그대로 옮겨지고, 같은 기록은 덮어쓰고 없는 기록은 추가됩니다. 예전 베이식 노트 백업 파일도 가져올 수 있어요.</div>
     </div>
   </div>`;
   if(inPlace){ const sh=$('#sheet'); sh.innerHTML=html; sh.scrollTop=0; } else openSheet(html);
@@ -915,7 +927,7 @@ function guideHTML(){
       <li><b>앱으로 설치</b>해 두면 홈 화면 아이콘으로 바로 열 수 있어요. (아래 "📲 앱으로 설치" 참고)</li>
       <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록하기</b>를 눌러 적어 보세요.</li>
       <li>맨 윗줄 <b>말씀 · 기도 · 교제 · 증거 · 양육 · 일기장</b>을 눌러 오늘 기록을 남겨요.</li>
-      <li>한 달에 한 번은 <b>⚙️ 설정 › 💾 백업 파일 내보내기</b>로 기록을 보관하세요.</li>
+      <li>일주일에 한 번은 <b>⚙️ 설정 › 💾 백업 › 📤 백업 바로 보내기</b>로 카톡이나 드라이브에 보관하세요. 때가 되면 첫 화면에서 알려 드려요.</li>
     </ol>
     <div class="tip">💡 모든 기록은 이 폰 안에만 저장돼요. 서버로 보내지 않으니 안심하고 쓰되, 백업은 꼭 해 주세요.</div>`, true)}
   ${sec('🧭','화면 구성',`
@@ -1014,16 +1026,38 @@ function guideHTML(){
     <ul><li>앱을 열 때 새 버전을 자동으로 확인해요. 새 버전이 있으면 첫 화면 위에 초록색 띠가 떠요 → <b>업데이트</b>를 누르면 돼요.</li>
       <li>직접 확인하려면 <b>⚙️ 설정 › 🔄 앱 버전 › 🔍 새 버전 확인</b>. 바뀐 점이 함께 보여요.</li>
       <li>업데이트해도 기록 · 녹음 · 성경 메모는 그대로 남아요.</li></ul>`)}
-  ${sec('💾','백업 · 다른 폰으로 옮기기',`
-    <ul><li><b>💾 백업 파일 내보내기</b>: 노트 기록 · 녹음, 성경의 녹음 · 묵상 메모 · 읽음 표시 · 추가 번역본 · 읽기 설정, 성경암송 진도까지 <u>파일 하나</u>로 저장돼요.</li>
-      <li><b>📂 백업 파일 가져오기</b>: 새 폰(또는 설치한 앱)에서 그 파일을 고르면 그대로 옮겨져요. 같은 기록은 덮어쓰고 없는 기록은 추가돼요.</li>
-      <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 텍스트(.txt)로 저장해요. 인쇄하거나 다른 곳에 붙여 넣기 좋아요.</li>
-      <li><b>저장 공간 자동 삭제 방지 요청</b>을 눌러 두면 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
-    <div class="warn">⚠️ 브라우저 데이터 삭제, 앱 삭제, 폰 교체 시 기록이 사라질 수 있어요. 백업 파일은 카카오톡 나에게 보내기 · 구글 드라이브 · 이메일 등 폰 바깥에도 보관하세요.</div>`)}
+  ${sec('💾','백업 · 다른 기기로 옮기기',`
+    <div class="tip" style="margin-top:0">💡 이 앱은 서버 없이 <b>각 기기 안에만</b> 기록을 저장해요. 폰 · 태블릿 · 컴퓨터끼리 자동으로 맞춰지지 않으니, 백업 파일로 옮기고 보관해요.</div>
+    <h4>📤 백업 바로 보내기 (추천)</h4>
+    <ol><li>⚙️ 설정 › 💾 백업 › <b>📤 백업 바로 보내기</b>를 눌러요. (첫 화면의 백업 알림에서도 돼요)</li>
+      <li>폰의 공유 창이 뜨면 <b>카카오톡(나와의 채팅)</b>, <b>Google 드라이브</b>, <b>Gmail</b> 중 하나를 골라 보내요.</li>
+      <li>"베이식Life-백업-날짜.txt" 파일이 보내져요. 끝에 .txt가 붙어 있지만 그대로 가져올 수 있는 백업 파일이에요.</li></ol>
+    <div class="small mut">· 녹음이 많으면 파일을 만드는 데 몇 초 걸려요. 버튼이 "준비됐어요 — 눌러서 보내기"로 바뀌면 한 번 더 눌러 주세요.<br>· 컴퓨터처럼 바로 보내기를 지원하지 않는 기기에서는 파일로 저장돼요.</div>
+    <h4>📂 다른 기기에서 가져오기</h4>
+    <ol><li>받은 백업 파일을 다른 기기에 내려받아요. (카톡 › 파일 저장, 드라이브 › 다운로드)</li>
+      <li>그 기기에서 베이식 Life를 열고 ⚙️ 설정 › 💾 백업 › <b>📂 백업 파일 가져오기</b> › 파일 선택.</li>
+      <li>같은 기록은 덮어쓰고, 없는 기록은 추가돼요. 기존 기록이 지워지지는 않아요.</li></ol>
+    <h4>⏰ 백업 알림</h4>
+    <ul><li>마지막 백업 후 정한 기간(기본 <b>7일</b>)이 지나면 첫 화면에 주황색 알림이 떠요.</li>
+      <li><b>📤 바로 보내기</b>를 누르면 바로 백업, <b>나중에</b>를 누르면 3일 뒤에 다시 알려요.</li>
+      <li>기간은 ⚙️ 설정 › 💾 백업 › <b>⏰ 백업 알림</b>에서 3일 · 7일 · 14일 · 30일 · 끄기 중에 골라요.</li>
+      <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
+    <h4>그 밖의 버튼</h4>
+    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요.</li>
+      <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
+      <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
+    <h4>여러 기기에서 쓸 때 요령</h4>
+    <ul><li><b>주로 기록하는 기기를 하나</b> 정해 두세요. (예: 폰)</li>
+      <li>다른 기기(태블릿 · 컴퓨터)에서 볼 때는 주 기기에서 바로 보내기 → 다른 기기에서 가져오기.</li>
+      <li>두 기기에서 따로 기록했다면, 한쪽 백업을 다른 쪽에 가져오면 합쳐져요. 같은 기록을 양쪽에서 고쳤다면 가져온 쪽 내용이 남아요.</li></ul>
+    <div class="warn">⚠️ 브라우저 데이터 삭제, 앱 삭제, 폰 교체 시 기록이 사라질 수 있어요. 백업 파일은 꼭 폰 바깥(카톡 · 드라이브 · 메일)에 보관하세요.</div>`)}
   ${sec('❓','자주 묻는 질문',`
     <h4>기록이 안 보여요</h4> 위쪽 날짜가 오늘인지 확인해 보세요. 아이폰에서 앱을 새로 설치했다면 백업 파일을 가져와야 해요.
     <h4>녹음 · 말로 입력이 안 돼요</h4> 마이크 권한을 허용했는지 확인해 주세요. 말로 입력은 크롬과 인터넷 연결이 필요해요. 주소가 https 로 시작해야 해요.
     <h4>글자가 작아요</h4> ⚙️ 설정 › 글자 크기에서 앱 전체를, 📜 성경 › ⚙︎ 설정 › 읽기 설정에서 성경 본문만 따로 키울 수 있어요.
+    <h4>폰 · 태블릿 · 컴퓨터가 자동으로 맞춰지나요?</h4> 아니요. 기록은 기기마다 따로 저장돼요. <b>📤 백업 바로 보내기</b>로 보내고 다른 기기에서 <b>📂 백업 파일 가져오기</b>를 하면 옮겨져요. (위 "💾 백업 · 다른 기기로 옮기기" 참고)
+    <h4>백업 파일이 .txt로 와요</h4> 정상이에요. 바로 보내기는 폰 공유 기능 때문에 .txt로 보내지만 내용은 백업 파일이에요. 그대로 📂 백업 파일 가져오기로 선택하면 돼요.
+    <h4>백업 알림이 너무 자주 / 안 떠요</h4> ⚙️ 설정 › 💾 백업 › ⏰ 백업 알림에서 기간을 바꾸거나 끌 수 있어요. 기록이 하나도 없으면 알림이 뜨지 않아요.
     <h4>새 기능이 안 보여요</h4> ⚙️ 설정 › 🔄 앱 버전에서 새 버전을 확인하고 업데이트해 주세요.
     <h4>시크릿 모드에서 안 열려요</h4> 시크릿(사생활 보호) 모드에서는 저장소를 쓸 수 없어요. 일반 창에서 열어 주세요.`)}
   </div>`;
@@ -1043,13 +1077,66 @@ function showUpdBar(){
   bar.innerHTML=`<div class="ub"><span>🎉 새 버전 <b>${esc(L.version)}</b>이 나왔어요</span><button data-a="doupdate">업데이트</button><button class="x" data-a="updhide" aria-label="닫기">✕</button></div>`;
   bar.classList.remove('hidden');
 }
-async function exportJSON(){
-  toast('백업 파일을 만드는 중…');
+async function buildBackup(){
   const auds = await all('audios'), out = {app:'basic-note', version:2, exported:new Date().toISOString(), records:RECS, audios:[]};
   for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
   if(HUB.bible) out.bible = await HUB.bible.exportData();
   if(HUB.memo) out.memo = HUB.memo.exportData();
-  download(`베이식Life-백업-${today()}.json`, new Blob([JSON.stringify(out)], {type:'application/json'}));
+  return JSON.stringify(out);
+}
+async function exportJSON(){
+  toast('백업 파일을 만드는 중…');
+  download(`베이식Life-백업-${today()}.json`, new Blob([await buildBackup()], {type:'application/json'}));
+  markBackup();
+}
+/* ---- 백업 바로 보내기 · 백업 알림 ---- */
+let BK_READY = null;
+const bkEvery = () => { const v = localStorage.getItem('bn-backup-every'); return v==null ? 7 : +v; };
+const bkLast = () => +localStorage.getItem('bn-lastbackup') || 0;
+function bkLastText(){
+  const t = bkLast(); if(!t) return '<span style="color:var(--red)">아직 백업한 적이 없어요</span>';
+  const d = Math.floor((Date.now()-t)/864e5), dt = new Date(t);
+  return `마지막 백업: ${dt.getFullYear()}. ${dt.getMonth()+1}. ${dt.getDate()}. ${pad(dt.getHours())}:${pad(dt.getMinutes())} <span class="mut">(${d? d+'일 전':'오늘'})</span>`;
+}
+function markBackup(){
+  localStorage.setItem('bn-lastbackup', Date.now()); localStorage.removeItem('bn-backup-snooze');
+  const el = $('#bkLast'); if(el) el.innerHTML = bkLastText();
+}
+function backupDue(){
+  const every = bkEvery(); if(!every || !RECS.length) return null;
+  if(Date.now() < (+localStorage.getItem('bn-backup-snooze')||0)) return null;
+  const last = bkLast(), days = last ? Math.floor((Date.now()-last)/864e5) : null;
+  if(last && days < every) return null;
+  return {days};
+}
+function backupBannerHTML(){
+  const due = backupDue(); if(!due) return '';
+  return `<div class="bkbar"><div class="bkt"><b>💾 ${due.days==null ? '아직 백업한 적이 없어요' : `마지막 백업이 ${due.days}일 전이에요`}</b>
+    <span>기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.</span></div>
+    <div class="bkb"><button data-a="share">📤 바로 보내기</button><button class="later" data-a="bksnooze">나중에</button></div></div>`;
+}
+function setShareBtns(label){ document.querySelectorAll('[data-a="share"]').forEach(b => { if(!b._orig) b._orig = b.textContent; b.textContent = label || b._orig; }); }
+async function shareBackup(){
+  let file = BK_READY;
+  if(!file){
+    setShareBtns('⏳ 백업 파일 만드는 중…');
+    try { file = new File([await buildBackup()], `베이식Life-백업-${today()}.txt`, {type:'text/plain'}); }
+    catch(e){ setShareBtns(); toast('백업 파일을 만들지 못했어요: '+e.message); return; }
+  }
+  if(!(navigator.canShare && navigator.canShare({files:[file]}))){
+    setShareBtns(); BK_READY = null;
+    download(file.name.replace(/\.txt$/,'.json'), new Blob([await file.text()], {type:'application/json'}));
+    markBackup(); toast('이 기기는 바로 보내기를 지원하지 않아 파일로 저장했어요'); return;
+  }
+  try {
+    await navigator.share({files:[file], title:'베이식 Life 백업'});
+    BK_READY = null; setShareBtns(); markBackup(); toast('백업 파일을 보냈어요 ✓');
+    if(S.tab==='today' && $('#sheet').classList.contains('hidden')) render();
+  } catch(e){
+    if(e.name==='NotAllowedError'){ BK_READY = file; setShareBtns('📤 준비됐어요 — 눌러서 보내기'); return; }
+    BK_READY = null; setShareBtns();
+    if(e.name!=='AbortError') toast('보내지 못했어요: '+e.message);
+  }
 }
 async function importJSON(file){
   try {
@@ -1131,6 +1218,9 @@ document.addEventListener('click', async e => {
     case 'bopen': { const ref=ED.r.f[v]||''; if(!HUB.bible.parse(ref)){ toast('구절 주소를 알아보지 못했어요. 예) 요한복음 3:16'); break; }
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
     case 'export': exportJSON(); break;
+    case 'share': shareBackup(); break;
+    case 'bksnooze': localStorage.setItem('bn-backup-snooze', Date.now()+3*864e5); toast('3일 뒤에 다시 알려 드릴게요'); render(); break;
+    case 'bkevery': localStorage.setItem('bn-backup-every', v); localStorage.removeItem('bn-backup-snooze'); document.querySelectorAll('#bkEvery .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); toast(+v ? `마지막 백업 후 ${v}일이 지나면 알려 드릴게요` : '백업 알림을 껐어요'); break;
     case 'guide': GUIDE_FROM='settings'; { const sh=$('#sheet'); sh.innerHTML=guideHTML(); sh.scrollTop=0; } break;
     case 'guideback': GUIDE_FROM=null; openSettings(true); break;
     case 'checkver': t.disabled=true; t.textContent='확인하는 중…';
