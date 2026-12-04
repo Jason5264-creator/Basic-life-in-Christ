@@ -407,7 +407,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.6.0',
+  version:'1.6.1',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -749,6 +749,9 @@ const LIB_SERMONS = [
   ['믿음에 의한 구원','Salvation by Faith','존 웨슬리 · 1738 · 에베소서 2:8','올더스게이트 체험 직후 옥스퍼드 대학에서 전한 설교 — “너희가 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니”','https://ccel.org/ccel/wesley/sermons.v.i.html'],
   ['성경적 구원의 길','The Scripture Way of Salvation','존 웨슬리 · 1765 · 에베소서 2:8','“믿음과 구원, 이 두 단어에 성경 전체의 핵심이 담겨 있다”','https://www.wordsofwesley.com/libtext.cfm?srm=43'],
   ['다 이루었다','It Is Finished!','스펄전 · 1861 · 요한복음 19:30','십자가 위 주님의 마지막 외침을 풀어낸 스펄전의 대표 설교',SPS('it-is-finished')],
+  ['승리하는 삶','The Overcoming Life','D. L. 무디 · 설교집','“세상을 이기는 승리는 이것이니 우리의 믿음이니라” — 믿음으로 세상과 자기를 이기는 삶에 대한 무디의 설교 모음','https://www.gutenberg.org/files/33015/33015-h/33015-h.htm'],
+  ['놀라운 사랑','Wondrous Love','D. L. 무디 · 1876 · 복음 설교집','영국 부흥 집회에서 전한 복음 설교 모음 — 죄인을 찾아오시는 하나님의 사랑','https://www.gutenberg.org/files/33520/33520-h/33520-h.htm'],
+  ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
   ['그리스도 안에 거하라','Abide in Christ','앤드류 머레이 · 31일 묵상','요한복음 15장의 “내 안에 거하라”를 31일 동안 한 장씩 묵상하는 책','https://www.biblestudytools.com/classics/murray-abide-christ'],
@@ -1116,7 +1119,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 주고, 카드 버튼 이름도 그 절기로 바뀌어요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전 설교</b>: 스펄전 설교를 날마다 한 편씩 읽을 수 있어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전의 설교와 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』가 있어요.</li>
       <li>모두 영어 원문 사이트로 연결돼요. <b>🌐 한국어 번역</b>을 누르면 구글 번역으로 열려요. 번역이 잘 안 열리면 원문을 연 뒤 브라우저 번역 기능(크롬 ⋮ › 번역)을 써 보세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
