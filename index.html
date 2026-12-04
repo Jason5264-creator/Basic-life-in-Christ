@@ -589,7 +589,7 @@ function streak(){ let d=today(), n=0; if(!dayOK(d)) d=addDays(d,-1); while(dayO
 function wheelHTML(d){
   const ok = c => has(d,c).length>0;
   const n = ['word','prayer','witness','fellow'].filter(ok).length;
-  const INK='#4a2c0e', HI='rgba(255,246,222,.85)', SERIF=`'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif`;
+  const INK='#2a1204', HI='rgba(255,214,150,.5)', SERIF=`'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif`;
   const carve = (svg) => `<g transform="translate(0,1.3)" fill="${HI}" stroke="none">${svg}</g>${svg}`;
   // 십자 팔 글자: [분야, 클릭영역 x,y,w,h, 글자 [x,y]..., 체크 x,y]
   const ARMS = [
@@ -608,19 +608,48 @@ function wheelHTML(d){
   }
   // 창(사분면 구멍): 왼쪽 위 모양을 거울처럼 뒤집어 네 개
   const HOLE = 'M172,84.1 L172,150 A22,22 0 0,1 150,172 L84.1,172 A16,16 0 0,1 69.1,150.3 A140,140 0 0,1 150.3,69.1 A16,16 0 0,1 172,84.1 Z';
-  const QT = [['prayer','',118,128,'🙏'],['fellow','translate(400,0) scale(-1,1)',282,128,'🤝'],['witness','translate(0,400) scale(1,-1)',118,292,'⛵'],['word','translate(400,400) scale(-1,-1)',282,292,'📖']];
-  const holes = QT.map(([c,tf]) => `<path d="${HOLE}" transform="${tf}" fill="url(#mhole)" stroke="#8a6232" stroke-width="2.5"/>`).join('');
-  const pics = QT.map(([c,,x,y,e]) => `<g data-a="tab" data-v="${c}"><text x="${x}" y="${y}" text-anchor="middle" font-size="46" filter="url(#msepia)" opacity="${ok(c)?1:.75}">${e}</text></g>`).join('');
+  const ICON = {
+    prayer: `<g stroke="#f0b93a" stroke-width="3" stroke-linecap="round"><path d="M0,-42v-7M-16,-38l-4,-6M16,-38l4,-6"/></g>
+      <g transform="rotate(9 0 22)"><rect x="-15" y="-30" width="15" height="50" rx="7.5" fill="#c4a9f0"/>
+        <g stroke="#9d79de" stroke-width="1.5" stroke-linecap="round"><path d="M-11,-22v14M-7.5,-26v16M-4,-24v15"/></g>
+        <rect x="-9" y="-4" width="8" height="20" rx="4" fill="#d8c7f8" stroke="#9d79de" stroke-width="1.2"/>
+        <rect x="-16" y="18" width="17" height="12" rx="2" fill="#7b52b8"/></g>
+      <g transform="rotate(-9 0 22)"><rect x="0" y="-30" width="15" height="50" rx="7.5" fill="#a885e4"/>
+        <g stroke="#7f5bc6" stroke-width="1.5" stroke-linecap="round"><path d="M11,-22v14M7.5,-26v16M4,-24v15"/></g>
+        <rect x="1" y="-4" width="8" height="20" rx="4" fill="#bca0ee" stroke="#7f5bc6" stroke-width="1.2"/>
+        <rect x="-1" y="18" width="17" height="12" rx="2" fill="#5e3a9c"/></g>`,
+    fellow: `<path d="M0,-36 c-3,-4 -9,-2 -7,3 l7,7 l7,-7 c2,-5 -4,-7 -7,-3z" fill="#f2777a"/>
+      <circle cx="-15" cy="-11" r="7" fill="#7fd1ac"/><path d="M-28,20 C-28,6 -22,-1 -15,-1 C-8,-1 -2,6 -2,20 Z" fill="#7fd1ac"/>
+      <circle cx="15" cy="-11" r="7" fill="#1f7a55"/><path d="M2,20 C2,6 8,-1 15,-1 C22,-1 28,6 28,20 Z" fill="#1f7a55"/>
+      <circle cx="0" cy="-6" r="8.5" fill="#2e9a6f" stroke="#fff" stroke-width="2"/><path d="M-15,26 C-15,10 -8,3 0,3 C8,3 15,10 15,26 Z" fill="#2e9a6f" stroke="#fff" stroke-width="2"/>`,
+    witness: `<circle cx="17" cy="-22" r="8" fill="#ffc24a"/>
+      <path d="M0,-34 V8" stroke="#6b3a17" stroke-width="2.5"/>
+      <path d="M0,-33 L10,-30 L0,-27Z" fill="#d64545"/>
+      <path d="M3,-26 L3,4 L26,4 Z" fill="#f39a5b"/><path d="M-3,-24 L-3,4 L-23,4 Z" fill="#f8c79b"/>
+      <path d="M-27,8 L27,8 L19,20 L-19,20 Z" fill="#8a4b22"/><path d="M-24,12 H24" stroke="#c98a4b" stroke-width="2"/>
+      <path d="M-25,26 q5,-5 10,0 t10,0 t10,0 t10,0 t10,0" fill="none" stroke="#3d9ad6" stroke-width="3" stroke-linecap="round"/>`,
+    word: `<g stroke="#f0b93a" stroke-width="3" stroke-linecap="round"><path d="M0,-30v-8M-16,-26l-4,-6M16,-26l4,-6"/></g>
+      <path d="M0,-12 C-9,-19 -22,-19 -31,-14 L-31,21 C-22,16 -9,16 0,23 C9,16 22,16 31,21 L31,-14 C22,-19 9,-19 0,-12Z" fill="#2f6db5"/>
+      <path d="M0,-14 C-8,-20 -20,-20 -28,-16 L-28,16 C-20,12 -8,12 0,18 Z" fill="#fff"/>
+      <path d="M0,-14 C8,-20 20,-20 28,-16 L28,16 C20,12 8,12 0,18 Z" fill="#f1f6fd"/>
+      <g stroke="#9cbbe3" stroke-width="1.6" stroke-linecap="round"><path d="M-23,-9 q9,-3 18,0M-23,-2 q9,-3 18,0M-23,5 q9,-3 18,0M5,-9 q9,-3 18,0M5,-2 q9,-3 18,0M5,5 q9,-3 18,0"/></g>
+      <path d="M0,-14 V18" stroke="#2f6db5" stroke-width="1.5"/>
+      <path d="M12,-17 V2 l4,-4 l4,4 V-18" fill="#d64545"/>`,
+  };
+  const QT = [['prayer','',120,124],['fellow','translate(400,0) scale(-1,1)',280,124],['witness','translate(0,400) scale(1,-1)',122,272],['word','translate(400,400) scale(-1,-1)',280,280]];
+  const holes = QT.map(([c,tf]) => `<path d="${HOLE}" transform="${tf}" fill="url(#mh-${c})" stroke="#4e2a0e" stroke-width="3"/>`).join('');
+  const pics = QT.map(([c,,x,y]) => `<g data-a="tab" data-v="${c}" transform="translate(${x},${y}) scale(1.08)" filter="url(#mic)"><circle r="40" fill="transparent"/>${ICON[c]}</g>`).join('');
   const roll = S.rolled ? '' : 'wroll'; S.rolled = true;
   return `<div class="card wheelcard"><div class="wt">수레바퀴 예화 · 그리스도 중심의 삶</div>
   <div class="ws">그리스도를 중심으로 말씀 · 기도 · 교제 · 증거가 균형 있게 굴러갑니다</div>
   <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="수레바퀴 예화: 가운데 그리스도 예수, 위 기도, 아래 말씀, 왼쪽 증거, 오른쪽 교제, 테두리 그리스도인의 순종하는 생활">
   <defs>
-    <radialGradient id="mwood" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f0d9aa"/><stop offset=".6" stop-color="#ddb67c"/><stop offset="1" stop-color="#c39556"/></radialGradient>
-    <linearGradient id="mhole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d4"/><stop offset=".25" stop-color="#fffbf2"/><stop offset="1" stop-color="#fffdf8"/></linearGradient>
+    <radialGradient id="mwood" cx="45%" cy="38%" r="68%"><stop offset="0" stop-color="#c98f55"/><stop offset=".55" stop-color="#a5672f"/><stop offset="1" stop-color="#76421a"/></radialGradient>
+    ${[['prayer','#e9defa'],['fellow','#d9f2e6'],['witness','#ffe6d2'],['word','#dce9f8']].map(([c,t]) => `<radialGradient id="mh-${c}" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${t}"/><stop offset="1" stop-color="${t}"/></radialGradient>`).join('')}
+    <filter id="mic" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#2a1404" flood-opacity=".25"/></filter>
     <filter id="mgrain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.045 0.005" numOctaves="4" seed="11" result="t"/>
-      <feColorMatrix in="t" type="matrix" values="0 0 0 0 .55  0 0 0 0 .34  0 0 0 0 .14  2 0 0 0 -.8" result="g"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 .3  0 0 0 0 .15  0 0 0 0 .04  2 0 0 0 -.75" result="g"/>
       <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
     <filter id="mshadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3a2208" flood-opacity=".35"/></filter>
@@ -630,9 +659,9 @@ function wheelHTML(d){
   </defs>
   <g class="${roll}">
     <g filter="url(#mshadow)"><circle cx="200" cy="200" r="190" fill="url(#mwood)" filter="url(#mgrain)"/></g>
-    <circle cx="200" cy="200" r="189" fill="none" stroke="#9c7440" stroke-width="2"/>
-    <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(255,248,225,.6)" stroke-width="1.5"/>
-    <circle cx="200" cy="200" r="143" fill="none" stroke="rgba(255,248,225,.55)" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="189" fill="none" stroke="#4e2a0e" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(255,215,160,.45)" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="143" fill="none" stroke="rgba(255,215,160,.4)" stroke-width="1.5"/>
     ${holes}
     <g font-family="${SERIF}" font-size="30" font-weight="900" fill="${INK}" letter-spacing="12">
       ${carve(`<text><textPath href="#mtop" startOffset="50%" text-anchor="middle">그리스도인의</textPath></text><text><textPath href="#mbot" startOffset="50%" text-anchor="middle">순종하는 생활</textPath></text>`)}
@@ -641,8 +670,8 @@ function wheelHTML(d){
   ${pics}
   ${arms}
   <g class="whub" data-a="tab" data-v="bible">
-    <circle cx="200" cy="200" r="52" fill="url(#mwood)" stroke="#8a6232" stroke-width="2.5" filter="url(#mshadow)"/>
-    <circle cx="200" cy="200" r="47" fill="none" stroke="rgba(255,248,225,.7)" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="52" fill="url(#mwood)" stroke="#4e2a0e" stroke-width="2.5" filter="url(#mshadow)"/>
+    <circle cx="200" cy="200" r="47" fill="none" stroke="rgba(255,215,160,.55)" stroke-width="1.5"/>
     <g font-family="${SERIF}" font-weight="900" fill="${INK}" text-anchor="middle">
       ${carve(`<text font-size="16" letter-spacing="3"><textPath href="#mctop" startOffset="50%" text-anchor="middle">그리스도</textPath></text><text font-size="16" letter-spacing="8"><textPath href="#mcbot" startOffset="50%" text-anchor="middle">예수</textPath></text><path d="M200 189v22M192 196h16" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`)}
     </g>
