@@ -411,7 +411,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.7.3',
+  version:'1.7.4',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -629,7 +629,10 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','17세기':'17th century',
+'“내게 오는 자는 내가 결코 내쫓지 아니하리라” — 그리스도께 나아오는 죄인을 끝까지 받아 주시는 은혜를 풀어낸 번연의 대표 설교':'“Him that cometh to me I will in no wise cast out” — Bunyan’s classic sermon on the grace that receives every sinner who comes to Christ.',
+'“예루살렘에서 시작하여” — 주님을 십자가에 못 박은 예루살렘 죄인에게 먼저 복음을 전하게 하신 은혜. 가장 큰 죄인에게도 좋은 소식':'“Beginning at Jerusalem” — grace that sent the gospel first to the very sinners who crucified the Lord. Good news for the worst of sinners.',
+'“너희도 상을 받도록 이와 같이 달음질하라” — 천국을 향해 끝까지 달려가는 그리스도인의 경주를 권면한 설교':'“So run, that ye may obtain” — an exhortation to run the Christian race all the way to heaven.',
 '15세기 고전':'15th-century classic','15세기':'15th century','16세기':'16th century','18세기':'18th century','4세기':'4th century','397~400년':'AD 397–400',
 '1차 대각성 운동':'First Great Awakening','짧은 설교들':'short sermons','교회력 설교집':'sermons for the church year','제네바 설교':'Geneva sermons','설교집':'sermon collection','복음 설교집':'gospel sermons','31일 묵상':'31-day devotional','「10년 후에」':'“After Ten Years”',
 /* 설명 */
@@ -1210,6 +1213,9 @@ const LIB_SERMONS = [
   ['칼빈 설교집','Three Volumes of Sermons','존 칼빈 · 제네바 설교','제네바 성 베드로 교회에서 강해한 칼빈의 설교 모음','https://ccel.org/ccel/calvin/sermons'],
   ['승리하는 삶','The Overcoming Life','D. L. 무디 · 설교집','“세상을 이기는 승리는 이것이니 우리의 믿음이니라” — 믿음으로 세상과 자기를 이기는 삶에 대한 무디의 설교 모음','https://www.gutenberg.org/files/33015/33015-h/33015-h.htm'],
   ['놀라운 사랑','Wondrous Love','D. L. 무디 · 1876 · 복음 설교집','영국 부흥 집회에서 전한 복음 설교 모음 — 죄인을 찾아오시는 하나님의 사랑','https://www.gutenberg.org/files/33520/33520-h/33520-h.htm'],
+  ['오라, 그리스도께로 오라','Come and Welcome to Jesus Christ','존 번연 · 1681 · 요한복음 6:37','“내게 오는 자는 내가 결코 내쫓지 아니하리라” — 그리스도께 나아오는 죄인을 끝까지 받아 주시는 은혜를 풀어낸 번연의 대표 설교','https://www.monergism.com/come-and-welcome-jesus-christ'],
+  ['구원받은 예루살렘의 죄인','The Jerusalem Sinner Saved','존 번연 · 1688 · 누가복음 24:47','“예루살렘에서 시작하여” — 주님을 십자가에 못 박은 예루살렘 죄인에게 먼저 복음을 전하게 하신 은혜. 가장 큰 죄인에게도 좋은 소식','https://www.gutenberg.org/ebooks/3270.html'],
+  ['천국을 향해 달려가는 사람','The Heavenly Footman','존 번연 · 17세기 · 고린도전서 9:24','“너희도 상을 받도록 이와 같이 달음질하라” — 천국을 향해 끝까지 달려가는 그리스도인의 경주를 권면한 설교','https://www.gutenberg.org/ebooks/13750'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
@@ -1582,7 +1588,7 @@ function guideHTML_EN(back){
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
       <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
-      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, Bonhoeffer, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, Bonhoeffer, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
     <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
@@ -1759,7 +1765,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
