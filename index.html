@@ -167,6 +167,8 @@ body.app-memo{background:#faf8f4}
 #appNote .lib .litem .lb{display:flex;gap:8px;margin-top:8px}
 #appNote .lib .litem .lb button{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--navy)}
 #appNote .lib .litem .lb button.ko{background:var(--navy);color:#fff;border-color:var(--navy)}
+#appNote .lib .litem .lb button.pa,#appNote .mevspg .spgb button.pa{flex:.7}
+#appNote .lib .litem .lb button.pa{background:#03c75a;color:#fff;border-color:#03c75a}
 #appNote .lib summary small{font-weight:600;color:var(--mut);font-size:12px;margin-left:6px}
 #appNote .lib details.now summary{color:var(--navy)}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
@@ -407,7 +409,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.6.3',
+  version:'1.6.4',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -709,7 +711,26 @@ const MEV = {
 const dayOfYear = d => Math.round((new Date(d+'T00:00') - new Date(d.slice(0,4)+'-01-01T00:00')) / 864e5);
 const mevAuto = () => { const h=new Date().getHours(); return h>=4 && h<18 ? 'm' : 'e'; };
 const SPG = d => `https://www.biblegateway.com/devotionals/morning-and-evening/${d.slice(0,4)}/${d.slice(5,7)}/${d.slice(8,10)}`;
-const TR_KO = u => `https://translate.google.com/translate?sl=en&tl=ko&hl=ko&u=${encodeURIComponent(u)}`;
+/* 구글 번역 프록시(translate.goog) 주소: www.spurgeon.org → www-spurgeon-org.translate.goog */
+function TR_KO(u){
+  const x=new URL(u), q=new URLSearchParams(x.search);
+  q.set('_x_tr_sl','en'); q.set('_x_tr_tl','ko'); q.set('_x_tr_hl','ko'); q.set('_x_tr_pto','wapp');
+  return `https://${x.hostname.replace(/-/g,'--').replace(/\./g,'-')}.translate.goog${x.pathname}?${q}${x.hash}`;
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch(e){}
+  try { const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return ok; } catch(e){ return false; }
+}
+function openPapago(u){
+  const c=copyText(u);   // 새 탭이 열리기 전에(화면에 초점이 있을 때) 복사를 시작
+  window.open('https://papago.naver.com/', '_blank', 'noopener');
+  c.then(ok => toast(ok ? '원문 주소를 복사했어요. 파파고에서 "웹사이트 번역" 칸에 붙여넣어 주세요' : '파파고에서 "웹사이트 번역"에 원문 주소를 넣어 주세요'));
+}
+function openTr(u, how){
+  if(!navigator.onLine){ toast('인터넷에 연결되어 있을 때 볼 수 있어요'); return; }
+  if(how==='pa') return openPapago(u);
+  window.open(how==='ko' ? TR_KO(u) : u, '_blank', 'noopener');
+}
 const SP365 = d => `https://www.biblegateway.com/devotionals/spurgeon-365-2/${d.slice(0,4)}/${d.slice(5,7)}/${d.slice(8,10)}`;
 const SPS = slug => `https://www.spurgeon.org/sermons/${slug}`;
 /* 묵상 서재: [제목(한글), 원제, 저자·연도·본문, 소개, 주소] */
@@ -777,7 +798,7 @@ function seasonOf(d){
 const mdK = s => `${+s.slice(5,7)}월 ${+s.slice(8,10)}일`;
 function libItem([ko,en,meta,desc,url]){
   return `<div class="litem"><div class="lt">${ko}</div><div class="lm">${en} · ${meta}</div><div class="ld">${desc}</div>
-    <div class="lb"><button data-a="libgo" data-v="${esc(url)}">원문 보기</button><button class="ko" data-a="libko" data-v="${esc(url)}">🌐 한국어 번역</button></div></div>`;
+    <div class="lb"><button data-a="libgo" data-v="${esc(url)}">원문 보기</button><button class="ko" data-a="libko" data-v="${esc(url)}">🌐 구글 번역</button><button class="pa" data-a="libpa" data-v="${esc(url)}">파파고</button></div></div>`;
 }
 function libHTML(){
   const d=S.date, cur=seasonOf(d), y=+d.slice(0,4), ss=seasonsOf(y);
@@ -788,12 +809,12 @@ function libHTML(){
   return `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📚 묵상 서재</div></div>
   <div class="ebody guide lib">
   ${cur ? `<div class="lsea" style="--sc:${LIB[cur.key].color}"><div class="t">${LIB[cur.key].icon} 지금은 ${LIB[cur.key].name}이에요</div><div class="d">${LIB[cur.key].desc}<br>${mdK(cur.from)} ~ ${mdK(cur.to)}</div></div>` : ''}
-  <p class="small mut" style="margin:4px 2px 12px">유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. <b>🌐 한국어 번역</b>을 누르면 구글 번역으로 열려요. (인터넷 필요)</p>
+  <p class="small mut" style="margin:4px 2px 12px">유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. <b>🌐 구글 번역</b>이나 <b>파파고</b>로 한국어로 볼 수 있어요. (인터넷 필요)</p>
   ${sec('📜','오늘의 스펄전 설교', fmtDate(d), libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
   ${order.map(k => sec(LIB[k].icon, LIB[k].name+' 묵상', range(k), LIB[k].items.map(libItem).join(''), cur && cur.key===k, cur && cur.key===k)).join('')}
   ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
   ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
-  <p class="small mut" style="margin:14px 2px">번역이 잘 열리지 않으면 <b>원문 보기</b>로 연 뒤 브라우저의 번역 기능(크롬 ⋮ 메뉴 › 번역)을 써 보세요. 기계 번역이라 문장이 어색할 수 있어요.</p>
+  <p class="small mut" style="margin:14px 2px"><b>🌐 구글 번역</b>이 열리지 않으면 <b>파파고</b>를 눌러 보세요. 원문 주소가 복사되고 파파고가 열려요. "웹사이트 번역" 칸에 붙여넣으면 돼요.<br>그래도 안 되면 <b>원문 보기</b>로 연 뒤 브라우저 메뉴의 <b>번역</b> 기능을 써 보세요. (크롬 ⋮ › 번역, 삼성 인터넷 ≡ › 번역기) 기계 번역이라 문장이 어색할 수 있어요.</p>
   </div>`;
 }
 function openLib(){ openSheet(libHTML()); }
@@ -808,7 +829,7 @@ function verseHTML(d){
     <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
     <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록하기</button></div>
     <div class="mevspg"><div class="spgt">📜 스펄전 『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상</div>
-      <div class="spgb"><button data-a="spg" data-v="en">원문 보기 (영어)</button><button data-a="spg" data-v="ko">🌐 한국어 번역</button></div>
+      <div class="spgb"><button data-a="spg" data-v="en">원문 (영어)</button><button data-a="spg" data-v="ko">🌐 구글 번역</button><button data-a="spg" data-v="pa" class="pa">파파고</button></div>
       ${(() => { const cs=seasonOf(d); return `<button class="spglib" data-a="lib">${cs ? `${LIB[cs.key].icon} ${LIB[cs.key].name} 묵상 · 명설교 · 신앙 고전` : '📚 묵상 서재 · 명설교 · 절기 묵상'}<b>›</b></button>`; })()}</div>
   </div>`;
 }
@@ -1117,8 +1138,9 @@ function guideHTML(){
       <li><b>✍️ 묵상 기록하기</b>: 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
       <li>본문은 앱에 들어 있는 성경(기본 개역개정)에서 가져와요. 성경 설정에서 번역본을 바꾸면 그 번역으로 보여요.</li></ul>
     <h4>📜 스펄전 『아침과 저녁』</h4>
-    <ul><li>카드 아래 <b>원문 보기 (영어)</b>를 누르거나 <b>말씀 글자를 누르면</b>, 찰스 스펄전의 『아침과 저녁(Morning and Evening)』 그날의 아침 · 저녁 묵상 원문이 BibleGateway 사이트에서 열려요.</li>
-      <li><b>🌐 한국어 번역</b>을 누르면 같은 글을 구글 번역으로 한국어로 옮겨 보여 줘요. 기계 번역이라 표현이 어색할 수 있어요.</li>
+    <ul><li>카드 아래 <b>원문 (영어)</b>를 누르거나 <b>말씀 글자를 누르면</b>, 찰스 스펄전의 『아침과 저녁(Morning and Evening)』 그날의 아침 · 저녁 묵상 원문이 BibleGateway 사이트에서 열려요.</li>
+      <li><b>🌐 구글 번역</b>을 누르면 같은 글을 구글 번역으로 한국어로 옮겨 보여 줘요. 기계 번역이라 표현이 어색할 수 있어요.</li>
+      <li><b>파파고</b>를 누르면 원문 주소가 복사되고 파파고가 열려요. 파파고의 <b>웹사이트 번역</b> 칸에 붙여넣으면 한국어로 볼 수 있어요. 구글 번역이 안 열릴 때 써 보세요.</li>
       <li>날짜를 옮기면 그날의 스펄전 묵상이 열려요. 카드의 말씀은 앱이 고른 구절이라 스펄전의 그날 구절과 다를 수 있어요.</li>
       <li>바깥 사이트에서 열리므로 <b>인터넷 연결</b>이 필요해요. 다 읽으면 뒤로 가기로 앱에 돌아와요.</li></ul>
     <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
@@ -1126,7 +1148,8 @@ function guideHTML(){
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 주고, 카드 버튼 이름도 그 절기로 바뀌어요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전 설교</b>: 스펄전 설교를 날마다 한 편씩 읽을 수 있어요.</li>
       <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
-      <li>모두 영어 원문 사이트로 연결돼요. <b>🌐 한국어 번역</b>을 누르면 구글 번역으로 열려요. 번역이 잘 안 열리면 원문을 연 뒤 브라우저 번역 기능(크롬 ⋮ › 번역)을 써 보세요.</li></ul>`)}
+      <li>모두 영어 원문 사이트로 연결돼요. <b>🌐 구글 번역</b>은 바로 한국어로 열리고, <b>파파고</b>는 원문 주소를 복사한 뒤 파파고를 열어 줘요. (웹사이트 번역 칸에 붙여넣기)</li>
+      <li>둘 다 잘 안 되면 <b>원문 보기</b>로 연 뒤 브라우저 메뉴의 번역 기능을 써 보세요. (크롬 ⋮ › 번역, 삼성 인터넷 ≡ › 번역기)</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
       <li>칸을 채우면 <b>바로 자동 저장</b>돼요. (위쪽에 "저장됨 ✓"이 잠깐 보여요) 고친 시각도 함께 저장돼서, 기기 간 백업을 합칠 때 가장 최신 내용이 남아요.</li>
@@ -1406,9 +1429,9 @@ document.addEventListener('click', async e => {
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
     case 'mev': S.mev = v; render(); break;
     case 'mevopen': HUB.showApp('bible'); HUB.bible.open(v); break;
-    case 'spg': if(!navigator.onLine){ toast('스펄전 묵상은 인터넷에 연결되어 있을 때 볼 수 있어요'); break; } window.open(v==='ko' ? TR_KO(SPG(S.date)) : SPG(S.date), '_blank', 'noopener'); break;
+    case 'spg': openTr(SPG(S.date), v); break;
     case 'lib': openLib(); break;
-    case 'libgo': case 'libko': if(!navigator.onLine){ toast('묵상 서재는 인터넷에 연결되어 있을 때 볼 수 있어요'); break; } window.open(a==='libko' ? TR_KO(v) : v, '_blank', 'noopener'); break;
+    case 'libgo': case 'libko': case 'libpa': openTr(v, a.slice(3)); break;
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
