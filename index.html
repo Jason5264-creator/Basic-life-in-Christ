@@ -409,7 +409,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.6.6',
+  version:'1.6.7',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -754,6 +754,8 @@ const LIB_SERMONS = [
   ['믿음에 의한 구원','Salvation by Faith','존 웨슬리 · 1738 · 에베소서 2:8','올더스게이트 체험 직후 옥스퍼드 대학에서 전한 설교 — “너희가 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니”','https://ccel.org/ccel/wesley/sermons.v.i.html'],
   ['성경적 구원의 길','The Scripture Way of Salvation','존 웨슬리 · 1765 · 에베소서 2:8','“믿음과 구원, 이 두 단어에 성경 전체의 핵심이 담겨 있다”','https://www.wordsofwesley.com/libtext.cfm?srm=43'],
   ['다 이루었다','It Is Finished!','스펄전 · 1861 · 요한복음 19:30','십자가 위 주님의 마지막 외침을 풀어낸 스펄전의 대표 설교',SPS('it-is-finished')],
+  ['참된 회심의 표지','Marks of a True Conversion','조지 휫필드 · 18세기 · 마태복음 18:3','“너희가 돌이켜 어린 아이들과 같이 되지 아니하면” — 참으로 거듭난 사람의 표지를 묻는 휫필드의 설교','https://www.monergism.com/marks-true-conversion'],
+  ['휫필드 설교 선집','Selected Sermons of George Whitefield','조지 휫필드 · 1차 대각성 운동','「은혜의 방법」(예레미야 6:14) 등 대각성 운동을 이끈 휫필드의 대표 설교 모음','https://ccel.org/ccel/whitefield/sermons'],
   ['칭의의 방법과 열매','The Method and Fruits of Justification','마르틴 루터 · 16세기 · 갈라디아서 4:1-7','오직 믿음으로 의롭게 됨 — 종교개혁의 심장을 담은 루터의 대표 설교','https://www.cslewisinstitute.org/resources/the-method-and-fruits-of-justification/'],
   ['루터 설교 모음','Assorted Sermons','마르틴 루터 · 짧은 설교들','「곡식과 가라지」, 「씨 뿌리는 비유」 등 비유를 풀어낸 짧은 설교 모음','https://ccel.org/ccel/luther/sermons'],
   ['서신서 설교 2권: 주현절 · 부활절 · 성령강림절','Epistle Sermons, Vol. II','마르틴 루터 · 교회력 설교집','교회력에 따라 서신서를 풀어낸 설교 — 부활의 능력과 복에 대한 설교가 실려 있어요','https://www.gutenberg.org/cache/epub/28464/pg28464-images.html'],
@@ -1124,7 +1126,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
