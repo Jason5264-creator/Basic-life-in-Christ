@@ -153,6 +153,22 @@ body.app-memo{background:#faf8f4}
 #appNote .mevspg .spgb{display:flex;gap:8px;margin-top:8px}
 #appNote .mevspg .spgb button{flex:1;border:1px solid rgba(138,75,18,.35);border-radius:12px;padding:9px 6px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:transparent;color:inherit}
 #appNote .evening .mevspg .spgb button{border-color:rgba(255,255,255,.3)}
+#appNote .mevspg .spglib{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:rgba(138,75,18,.12);color:inherit;text-align:left}
+#appNote .evening .mevspg .spglib{background:rgba(255,255,255,.12)}
+#appNote .mevspg .spglib b{float:right;opacity:.7}
+#appNote .lib .lsea{border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,var(--sc),#2b2140)}
+#appNote .lib .lsea .t{font-weight:800;font-size:17px}
+#appNote .lib .lsea .d{font-size:13px;opacity:.85;margin-top:3px;line-height:1.5}
+#appNote .lib .litem{padding:12px 0;border-top:1px solid var(--line)}
+#appNote .lib .litem:first-child{border-top:0;padding-top:2px}
+#appNote .lib .litem .lt{font-weight:800;font-size:15px;line-height:1.4}
+#appNote .lib .litem .lm{font-size:12.5px;color:var(--mut);margin-top:2px}
+#appNote .lib .litem .ld{font-size:13.5px;margin-top:4px;line-height:1.55}
+#appNote .lib .litem .lb{display:flex;gap:8px;margin-top:8px}
+#appNote .lib .litem .lb button{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--navy)}
+#appNote .lib .litem .lb button.ko{background:var(--navy);color:#fff;border-color:var(--navy)}
+#appNote .lib summary small{font-weight:600;color:var(--mut);font-size:12px;margin-left:6px}
+#appNote .lib details.now summary{color:var(--navy)}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
 #appNote .etitle{flex:1;font-weight:800;font-size:17px}
 #appNote .ebody{padding:6px 16px calc(40px + var(--badge));max-width:720px;margin:0 auto}
@@ -391,7 +407,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.5.0',
+  version:'1.6.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -654,7 +670,7 @@ function menuLinks(c){
   }
   let L = C.subs.length ? C.subs.map(([s,n]) => [n,'gosub',`${c}|${s}`]) : [[`${C.icon} ${C.name} 기록 보기`,'gosub',`${c}|`]];
   L.push([`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?S.sub[c]:''}`,1]);
-  if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60','']);
+  if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']);
   return L;
 }
 function renderMenu(){
@@ -693,7 +709,85 @@ const MEV = {
 const dayOfYear = d => Math.round((new Date(d+'T00:00') - new Date(d.slice(0,4)+'-01-01T00:00')) / 864e5);
 const mevAuto = () => { const h=new Date().getHours(); return h>=4 && h<18 ? 'm' : 'e'; };
 const SPG = d => `https://www.biblegateway.com/devotionals/morning-and-evening/${d.slice(0,4)}/${d.slice(5,7)}/${d.slice(8,10)}`;
-const SPG_KO = d => `https://translate.google.com/translate?sl=en&tl=ko&hl=ko&u=${encodeURIComponent(SPG(d))}`;
+const TR_KO = u => `https://translate.google.com/translate?sl=en&tl=ko&hl=ko&u=${encodeURIComponent(u)}`;
+const SP365 = d => `https://www.biblegateway.com/devotionals/spurgeon-365-2/${d.slice(0,4)}/${d.slice(5,7)}/${d.slice(8,10)}`;
+const SPS = slug => `https://www.spurgeon.org/sermons/${slug}`;
+/* 묵상 서재: [제목(한글), 원제, 저자·연도·본문, 소개, 주소] */
+const LIB = {
+  advent:{icon:'🕯️',name:'대림절',color:'#5b3f8c',desc:'성탄을 기다리며 오실 주님을 준비하는 4주간',items:[
+    ['그리스도의 탄생','The Birth of Christ','스펄전 · 1854 · 이사야 7:14-15','“처녀가 잉태하여 아들을 낳을 것이요” — 구유 곁에 서서 성육신의 시작을 바라보는 설교',SPS('the-birth-of-christ')],
+    ['그리스도의 성육신과 탄생','The Incarnation and Birth of Christ','스펄전 · 1855 · 미가 5:2','베들레헴에서 나실 이에 대한 예언과 그 영광을 묵상하는 설교','https://answersingenesis.org/education/spurgeon-sermons/57-the-incarnation-and-birth-of-christ/'],
+    ['스펄전은 왜 성육신을 사랑했나','Why Spurgeon Loved the Incarnation','스펄전 센터 글','스펄전의 성탄 설교들에 담긴 성육신 신앙을 소개하는 글','https://www.spurgeon.org/blog/why-spurgeon-loved-the-incarnation'],
+  ]},
+  christmas:{icon:'🎄',name:'성탄절',color:'#8c2f39',desc:'말씀이 육신이 되어 우리 가운데 오신 기쁨 (12/25 ~ 1/6)',items:[
+    ['첫 번째 성탄 찬송','The First Christmas Carol','스펄전 · 1857 · 누가복음 2:14','“지극히 높은 곳에서는 하나님께 영광이요” — 천사들의 찬송을 풀어낸 성탄 설교','https://ccel.org/ccel/spurgeon/sermons04.iv.html'],
+    ['위대한 탄생일','The Great Birthday','스펄전 · 누가복음 2:10-11','온 백성에게 미칠 큰 기쁨의 좋은 소식을 전하는 성탄 설교',SPS('the-great-birthday')],
+    ['스펄전은 성탄에 무엇을 설교했나','What Did Spurgeon Preach at Christmas?','스펄전 센터 글','스펄전의 성탄 설교들을 한눈에 살펴보는 안내 글','https://www.spurgeon.org/blog/what-did-charles-spurgeon-preach-at-christmas'],
+  ]},
+  lent:{icon:'🌿',name:'사순절',color:'#5a4a3a',desc:'재의 수요일부터 부활절 전까지, 회개와 자기 부인의 40일',items:[
+    ['겟세마네의 고뇌','The Agony in Gethsemane','스펄전 · 1874 · 누가복음 22:44','땀이 핏방울같이 되도록 기도하신 주님의 슬픔을 묵상하는 설교',SPS('the-agony-in-gethsemane')],
+    ['그리스도를 본받아','The Imitation of Christ','토마스 아 켐피스 · 15세기 고전','세상의 헛됨을 버리고 그리스도를 따르는 삶 — 사순절에 한 장씩 읽기 좋은 고전','https://ccel.org/ccel/kempis/imitation.html'],
+    ['고백록','Confessions','아우구스티누스 · 397~400년','“주님 안에서 쉬기까지 우리 마음은 쉼이 없나이다” — 회심의 고백','https://ccel.org/a/augustine/confessions/confessions.html'],
+  ]},
+  holy:{icon:'✝️',name:'고난주간',color:'#3a2a2a',desc:'종려주일부터 부활 전날까지, 십자가의 길을 따라가는 한 주',items:[
+    ['겟세마네의 그리스도','Christ in Gethsemane','스펄전 · 1870 · 마가복음 14:32','잡히시던 밤, 동산에서 기도하신 주님 곁에 머무는 설교',SPS('christ-in-gethsemane')],
+    ['다 이루었다','It Is Finished!','스펄전 · 1861 · 요한복음 19:30','예표와 약속과 예언이 모두 그리스도 안에서 이루어졌음을 선포하는 설교',SPS('it-is-finished')],
+    ['교회를 위한 그리스도의 마지막 말씀','Christ’s Dying Word for His Church','스펄전 · 1889 · 요한복음 19:30','무엇이 이루어졌는가 — 주님의 생애와 대속의 희생을 묵상',SPS('christs-dying-word-for-his-church')],
+  ]},
+  easter:{icon:'🌅',name:'부활절',color:'#b5772a',desc:'부활하신 주님과 함께하는 50일 (부활주일 ~ 성령강림 전)',items:[
+    ['주 예수의 부활','The Resurrection of Our Lord Jesus','스펄전 · 1882 · 디모데후서 2:8','“다윗의 씨로 죽은 자 가운데서 다시 살아나신 예수 그리스도를 기억하라”',SPS('the-resurrection-of-our-lord-jesus')],
+    ['그의 부활의 권능','The Power of His Resurrection','스펄전 · 빌립보서 3:10','부활의 능력이 오늘 내 삶에서 어떻게 일하는지 묻는 설교',SPS('the-power-of-his-resurrection')],
+    ['첫 열매 되신 그리스도','Resurrection — Christ the Firstfruits','스펄전 · 고린도전서 15:20','잠자는 자들의 첫 열매가 되신 주님 — 우리 부활의 소망',SPS('resurrection-christ-the-firstfruits')],
+  ]},
+  pentecost:{icon:'🔥',name:'성령강림절',color:'#b03a1e',desc:'약속하신 성령이 임하신 날을 기억하는 한 주',items:[
+    ['오순절의 바람과 불','The Pentecostal Wind and Fire','스펄전 · 1881 · 사도행전 2:2-4','급하고 강한 바람과 불의 혀 — 성령의 두 상징을 풀어낸 설교',SPS('the-pentecostal-wind-and-fire')],
+    ['오순절','Pentecost','스펄전 · 1884 · 사도행전 2:1','오순절 날이 이르매 — 성령의 임하심과 교회의 시작',SPS('pentecost-2')],
+  ]},
+};
+const LIB_SERMONS = [
+  ['진노하신 하나님의 손 안에 있는 죄인들','Sinners in the Hands of an Angry God','조나단 에드워즈 · 1741 · 신명기 32:35','1차 대각성 운동을 대표하는 설교. 하나님의 은혜만이 우리를 붙들고 있음을 깨우쳐요','https://ccel.org/ccel/edwards/sermons.sinners.html'],
+  ['믿음에 의한 구원','Salvation by Faith','존 웨슬리 · 1738 · 에베소서 2:8','올더스게이트 체험 직후 옥스퍼드 대학에서 전한 설교 — “너희가 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니”','https://ccel.org/ccel/wesley/sermons.v.i.html'],
+  ['성경적 구원의 길','The Scripture Way of Salvation','존 웨슬리 · 1765 · 에베소서 2:8','“믿음과 구원, 이 두 단어에 성경 전체의 핵심이 담겨 있다”','https://www.wordsofwesley.com/libtext.cfm?srm=43'],
+  ['다 이루었다','It Is Finished!','스펄전 · 1861 · 요한복음 19:30','십자가 위 주님의 마지막 외침을 풀어낸 스펄전의 대표 설교',SPS('it-is-finished')],
+];
+const LIB_BOOKS = [
+  ['그리스도 안에 거하라','Abide in Christ','앤드류 머레이 · 31일 묵상','요한복음 15장의 “내 안에 거하라”를 31일 동안 한 장씩 묵상하는 책','https://www.biblestudytools.com/classics/murray-abide-christ'],
+  ['그리스도를 본받아','The Imitation of Christ','토마스 아 켐피스 · 15세기','성경 다음으로 많이 읽혔다는 경건의 고전','https://ccel.org/ccel/kempis/imitation.html'],
+  ['고백록','Confessions','아우구스티누스 · 4세기','방황하던 젊은 날과 회심을 하나님께 올려 드린 기도의 고백','https://ccel.org/a/augustine/confessions/confessions.html'],
+];
+function easterOf(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return `${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`; }
+function seasonsOf(y){
+  const ea=easterOf(y), xm=`${y}-12-25`, xd=new Date(xm+'T00:00').getDay(), adv=addDays(xm, -(xd||7)-21);
+  return { lent:[addDays(ea,-46),addDays(ea,-8)], holy:[addDays(ea,-7),addDays(ea,-1)], easter:[ea,addDays(ea,48)], pentecost:[addDays(ea,49),addDays(ea,55)], advent:[adv,`${y}-12-24`], christmas:[xm,`${y+1}-01-06`] };
+}
+function seasonOf(d){
+  const y=+d.slice(0,4);
+  for(const S2 of [seasonsOf(y), seasonsOf(y-1)]) for(const k in S2){ const [a,b]=S2[k]; if(d>=a && d<=b) return {key:k, from:a, to:b}; }
+  return null;
+}
+const mdK = s => `${+s.slice(5,7)}월 ${+s.slice(8,10)}일`;
+function libItem([ko,en,meta,desc,url]){
+  return `<div class="litem"><div class="lt">${ko}</div><div class="lm">${en} · ${meta}</div><div class="ld">${desc}</div>
+    <div class="lb"><button data-a="libgo" data-v="${esc(url)}">원문 보기</button><button class="ko" data-a="libko" data-v="${esc(url)}">🌐 한국어 번역</button></div></div>`;
+}
+function libHTML(){
+  const d=S.date, cur=seasonOf(d), y=+d.slice(0,4), ss=seasonsOf(y);
+  const sec = (icon, title, sub, body, open, now) => `<details class="${now?'now':''}"${open?' open':''}><summary><span>${icon} ${title}${sub?`<small>${sub}</small>`:''}</span></summary><div class="gb">${body}</div></details>`;
+  const order = ['advent','christmas','lent','holy','easter','pentecost'];
+  if(cur){ order.splice(order.indexOf(cur.key),1); order.unshift(cur.key); }
+  const ns = seasonsOf(y+1), range = k => { const r = cur && cur.key===k ? [cur.from,cur.to] : (ss[k][1] < d ? ns[k] : ss[k]); return `${r[0].slice(0,4)!==d.slice(0,4)?r[0].slice(0,4)+'년 ':''}${mdK(r[0])} ~ ${mdK(r[1])}`; };
+  return `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📚 묵상 서재</div></div>
+  <div class="ebody guide lib">
+  ${cur ? `<div class="lsea" style="--sc:${LIB[cur.key].color}"><div class="t">${LIB[cur.key].icon} 지금은 ${LIB[cur.key].name}이에요</div><div class="d">${LIB[cur.key].desc}<br>${mdK(cur.from)} ~ ${mdK(cur.to)}</div></div>` : ''}
+  <p class="small mut" style="margin:4px 2px 12px">유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. <b>🌐 한국어 번역</b>을 누르면 구글 번역으로 열려요. (인터넷 필요)</p>
+  ${sec('📜','오늘의 스펄전 설교', fmtDate(d), libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
+  ${order.map(k => sec(LIB[k].icon, LIB[k].name+' 묵상', range(k), LIB[k].items.map(libItem).join(''), cur && cur.key===k, cur && cur.key===k)).join('')}
+  ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
+  ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
+  <p class="small mut" style="margin:14px 2px">번역이 잘 열리지 않으면 <b>원문 보기</b>로 연 뒤 브라우저의 번역 기능(크롬 ⋮ 메뉴 › 번역)을 써 보세요. 기계 번역이라 문장이 어색할 수 있어요.</p>
+  </div>`;
+}
+function openLib(){ openSheet(libHTML()); }
 function mevPick(d, w){ const L=MEV[w], ref=L[dayOfYear(d) % L.length]; const res=HUB.bible && HUB.bible.refText(ref); return {ref, res}; }
 function verseHTML(d){
   const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m';
@@ -705,7 +799,8 @@ function verseHTML(d){
     <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
     <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록하기</button></div>
     <div class="mevspg"><div class="spgt">📜 스펄전 『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상</div>
-      <div class="spgb"><button data-a="spg" data-v="en">원문 보기 (영어)</button><button data-a="spg" data-v="ko">🌐 한국어 번역</button></div></div>
+      <div class="spgb"><button data-a="spg" data-v="en">원문 보기 (영어)</button><button data-a="spg" data-v="ko">🌐 한국어 번역</button></div>
+      ${(() => { const cs=seasonOf(d); return `<button class="spglib" data-a="lib">${cs ? `${LIB[cs.key].icon} ${LIB[cs.key].name} 묵상 · 명설교 · 신앙 고전` : '📚 묵상 서재 · 명설교 · 절기 묵상'}<b>›</b></button>`; })()}</div>
   </div>`;
 }
 
@@ -1014,9 +1109,15 @@ function guideHTML(){
       <li>본문은 앱에 들어 있는 성경(기본 개역개정)에서 가져와요. 성경 설정에서 번역본을 바꾸면 그 번역으로 보여요.</li></ul>
     <h4>📜 스펄전 『아침과 저녁』</h4>
     <ul><li>카드 아래 <b>원문 보기 (영어)</b>를 누르거나 <b>말씀 글자를 누르면</b>, 찰스 스펄전의 『아침과 저녁(Morning and Evening)』 그날의 아침 · 저녁 묵상 원문이 BibleGateway 사이트에서 열려요.</li>
-      <li><b>🌐 한국어 번역으로 보기</b>를 누르면 같은 글을 구글 번역으로 한국어로 옮겨 보여 줘요. 기계 번역이라 표현이 어색할 수 있어요.</li>
+      <li><b>🌐 한국어 번역</b>을 누르면 같은 글을 구글 번역으로 한국어로 옮겨 보여 줘요. 기계 번역이라 표현이 어색할 수 있어요.</li>
       <li>날짜를 옮기면 그날의 스펄전 묵상이 열려요. 카드의 말씀은 앱이 고른 구절이라 스펄전의 그날 구절과 다를 수 있어요.</li>
-      <li>바깥 사이트에서 열리므로 <b>인터넷 연결</b>이 필요해요. 다 읽으면 뒤로 가기로 앱에 돌아와요.</li></ul>`)}
+      <li>바깥 사이트에서 열리므로 <b>인터넷 연결</b>이 필요해요. 다 읽으면 뒤로 가기로 앱에 돌아와요.</li></ul>
+    <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
+    <ul><li>말씀 카드 맨 아래 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
+      <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 주고, 카드 버튼 이름도 그 절기로 바뀌어요. (부활절 날짜는 해마다 자동 계산)</li>
+      <li><b>오늘의 스펄전 설교</b>: 스펄전 설교를 날마다 한 편씩 읽을 수 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전의 설교와 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』가 있어요.</li>
+      <li>모두 영어 원문 사이트로 연결돼요. <b>🌐 한국어 번역</b>을 누르면 구글 번역으로 열려요. 번역이 잘 안 열리면 원문을 연 뒤 브라우저 번역 기능(크롬 ⋮ › 번역)을 써 보세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
       <li>칸을 채우면 <b>바로 자동 저장</b>돼요. (위쪽에 "저장됨 ✓"이 잠깐 보여요) 고친 시각도 함께 저장돼서, 기기 간 백업을 합칠 때 가장 최신 내용이 남아요.</li>
@@ -1296,7 +1397,9 @@ document.addEventListener('click', async e => {
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
     case 'mev': S.mev = v; render(); break;
     case 'mevopen': HUB.showApp('bible'); HUB.bible.open(v); break;
-    case 'spg': if(!navigator.onLine){ toast('스펄전 묵상은 인터넷에 연결되어 있을 때 볼 수 있어요'); break; } window.open(v==='ko' ? SPG_KO(S.date) : SPG(S.date), '_blank', 'noopener'); break;
+    case 'spg': if(!navigator.onLine){ toast('스펄전 묵상은 인터넷에 연결되어 있을 때 볼 수 있어요'); break; } window.open(v==='ko' ? TR_KO(SPG(S.date)) : SPG(S.date), '_blank', 'noopener'); break;
+    case 'lib': openLib(); break;
+    case 'libgo': case 'libko': if(!navigator.onLine){ toast('묵상 서재는 인터넷에 연결되어 있을 때 볼 수 있어요'); break; } window.open(a==='libko' ? TR_KO(v) : v, '_blank', 'noopener'); break;
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
