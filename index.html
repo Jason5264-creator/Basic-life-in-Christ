@@ -146,6 +146,13 @@ body.app-memo{background:#faf8f4}
 #appNote .mevbtns{position:relative;display:flex;gap:8px;margin-top:14px}
 #appNote .mevbtns button{flex:1;border:0;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.6);color:inherit}
 #appNote .evening .mevbtns button{background:rgba(255,255,255,.14)}
+#appNote .mevtext[data-a]{cursor:pointer}
+#appNote .mevspg{position:relative;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(138,75,18,.3)}
+#appNote .evening .mevspg{border-top-color:rgba(255,255,255,.22)}
+#appNote .mevspg .spgt{font-size:13px;font-weight:700;opacity:.85}
+#appNote .mevspg .spgb{display:flex;gap:8px;margin-top:8px}
+#appNote .mevspg .spgb button{flex:1;border:1px solid rgba(138,75,18,.35);border-radius:12px;padding:9px 6px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:transparent;color:inherit}
+#appNote .evening .mevspg .spgb button{border-color:rgba(255,255,255,.3)}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
 #appNote .etitle{flex:1;font-weight:800;font-size:17px}
 #appNote .ebody{padding:6px 16px calc(40px + var(--badge));max-width:720px;margin:0 auto}
@@ -384,7 +391,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.4.4',
+  version:'1.5.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -685,6 +692,8 @@ const MEV = {
 };
 const dayOfYear = d => Math.round((new Date(d+'T00:00') - new Date(d.slice(0,4)+'-01-01T00:00')) / 864e5);
 const mevAuto = () => { const h=new Date().getHours(); return h>=4 && h<18 ? 'm' : 'e'; };
+const SPG = d => `https://www.biblegateway.com/devotionals/morning-and-evening/${d.slice(0,4)}/${d.slice(5,7)}/${d.slice(8,10)}`;
+const SPG_KO = d => `https://translate.google.com/translate?sl=en&tl=ko&hl=ko&u=${encodeURIComponent(SPG(d))}`;
 function mevPick(d, w){ const L=MEV[w], ref=L[dayOfYear(d) % L.length]; const res=HUB.bible && HUB.bible.refText(ref); return {ref, res}; }
 function verseHTML(d){
   const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m';
@@ -692,9 +701,11 @@ function verseHTML(d){
   return `<div class="card mev ${M?'morning':'evening'}">
     <div class="mevdeco">${M ? '<span class="sun"></span>' : '<span class="moon"></span><i style="left:68%;top:9%"></i><i style="left:74%;top:22%"></i><i style="left:94%;top:8%"></i><i style="left:96%;top:26%"></i><i style="left:84%;top:5%"></i>'}</div>
     <div class="mevtabs"><button data-a="mev" data-v="m" class="${M?'on':''}">☀️ 아침 말씀</button><button data-a="mev" data-v="e" class="${M?'':'on'}">🌙 저녁 말씀</button></div>
-    <div class="mevtext">${text}</div>
+    <div class="mevtext" data-a="spg" data-v="en" title="스펄전 원문 보기">${text}</div>
     <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
     <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록하기</button></div>
+    <div class="mevspg"><div class="spgt">📜 스펄전 『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상</div>
+      <div class="spgb"><button data-a="spg" data-v="en">원문 보기 (영어)</button><button data-a="spg" data-v="ko">🌐 한국어 번역</button></div></div>
   </div>`;
 }
 
@@ -1000,7 +1011,12 @@ function guideHTML(){
       <li>말씀은 날짜마다 바뀌어요. 날짜를 옮기면 그날의 말씀이 나와요.</li>
       <li><b>📖 성경에서 열기</b>: 그 구절이 있는 장을 열어 앞뒤 문맥을 읽어요.</li>
       <li><b>✍️ 묵상 기록하기</b>: 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
-      <li>본문은 앱에 들어 있는 성경(기본 개역개정)에서 가져와요. 성경 설정에서 번역본을 바꾸면 그 번역으로 보여요.</li></ul>`)}
+      <li>본문은 앱에 들어 있는 성경(기본 개역개정)에서 가져와요. 성경 설정에서 번역본을 바꾸면 그 번역으로 보여요.</li></ul>
+    <h4>📜 스펄전 『아침과 저녁』</h4>
+    <ul><li>카드 아래 <b>원문 보기 (영어)</b>를 누르거나 <b>말씀 글자를 누르면</b>, 찰스 스펄전의 『아침과 저녁(Morning and Evening)』 그날의 아침 · 저녁 묵상 원문이 BibleGateway 사이트에서 열려요.</li>
+      <li><b>🌐 한국어 번역으로 보기</b>를 누르면 같은 글을 구글 번역으로 한국어로 옮겨 보여 줘요. 기계 번역이라 표현이 어색할 수 있어요.</li>
+      <li>날짜를 옮기면 그날의 스펄전 묵상이 열려요. 카드의 말씀은 앱이 고른 구절이라 스펄전의 그날 구절과 다를 수 있어요.</li>
+      <li>바깥 사이트에서 열리므로 <b>인터넷 연결</b>이 필요해요. 다 읽으면 뒤로 가기로 앱에 돌아와요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
       <li>칸을 채우면 <b>바로 자동 저장</b>돼요. (위쪽에 "저장됨 ✓"이 잠깐 보여요) 고친 시각도 함께 저장돼서, 기기 간 백업을 합칠 때 가장 최신 내용이 남아요.</li>
@@ -1280,6 +1296,7 @@ document.addEventListener('click', async e => {
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
     case 'mev': S.mev = v; render(); break;
     case 'mevopen': HUB.showApp('bible'); HUB.bible.open(v); break;
+    case 'spg': if(!navigator.onLine){ toast('스펄전 묵상은 인터넷에 연결되어 있을 때 볼 수 있어요'); break; } window.open(v==='ko' ? SPG_KO(S.date) : SPG(S.date), '_blank', 'noopener'); break;
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
