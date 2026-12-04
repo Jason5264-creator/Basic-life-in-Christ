@@ -59,7 +59,7 @@ body.app-memo{background:#faf8f4}
 #appNote .datebox{position:relative;flex:1;text-align:center;cursor:pointer}
 #appNote .datebox input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 #appNote .hero .big{font-size:28px;font-weight:800}
-#appNote .mstat{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px;text-align:center}
+#appNote .mstat{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px;text-align:center}
 #appNote .mstat b{display:block;font-size:20px}
 #appNote .mstat span{font-size:12px;color:var(--mut)}
 #appNote .week{display:grid;grid-template-columns:44px repeat(7,1fr);gap:6px 2px;font-size:12px;text-align:center;align-items:center}
@@ -69,6 +69,40 @@ body.app-memo{background:#faf8f4}
 #appNote .dot{width:18px;height:18px;border-radius:50%;margin:auto;background:#ebe7de;color:#fff;font-size:10px;line-height:18px;font-weight:700}
 #appNote .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto}
 #appNote .hidden{display:none}
+/* 상단 펼침 메뉴 */
+#appNote header{flex-wrap:wrap}
+#appNote #topmenu{flex-basis:100%;display:flex;gap:4px;margin:10px -4px -2px;overflow-x:auto;scrollbar-width:none}
+#appNote #topmenu::-webkit-scrollbar{display:none}
+#appNote #topmenu button{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.1);border:0;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;padding:7px 5px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#appNote #topmenu button i{font-style:normal;font-size:8px;opacity:.7;margin-left:2px;vertical-align:1px;display:inline-block;transition:transform .2s}
+#appNote #topmenu button.cur{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+#appNote #topmenu button.open{background:#fff;color:var(--navy)}
+#appNote #topmenu button.open i{transform:rotate(180deg)}
+#appNote #topdrop{position:absolute;left:0;right:0;top:100%;z-index:6;padding:0 10px}
+#appNote #topdrop .tdbox{max-width:700px;margin:6px auto 0;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 12px 30px rgba(15,31,56,.28);border-top:4px solid var(--c);padding:12px 14px 14px;animation:tdIn .18s ease-out}
+@keyframes tdIn{from{opacity:0;transform:translateY(-8px)}}
+#appNote #topdrop .tdh{font-weight:800;color:var(--c);font-size:16px}
+#appNote #topdrop .tdd{font-size:13px;color:var(--mut);margin:2px 0 10px}
+#appNote #topdrop .tdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+#appNote #topdrop .tdl button{text-align:left;background:#f7f5f0;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
+#appNote #topdrop .tdl button:active{background:#eee9df}
+#appNote #topdrop .tdl button.add{color:var(--c);font-weight:800}
+/* 수레바퀴 */
+#appNote .wheelcard{background:radial-gradient(circle at 50% 42%,#fffdf6 0,#fbf6ea 60%,#f4ecd9 100%);text-align:center;padding:12px 12px 14px}
+#appNote .wheelcard .wt{font-weight:800;color:var(--navy);font-size:17px;letter-spacing:-.3px}
+#appNote .wheelcard .ws{font-size:12.5px;color:var(--mut);margin-top:2px}
+#appNote .wheel{display:block;width:100%;max-width:360px;margin:6px auto 0;overflow:visible}
+#appNote .wheel [data-a]{cursor:pointer}
+#appNote .wheel .wnode{transition:transform .15s}
+#appNote .wheel .wnode:hover,#appNote .wheel .whub:hover{opacity:.92}
+#appNote .wheel .wspin{transform-origin:180px 180px;animation:wspin 80s linear infinite}
+#appNote .wheel .wroll{transform-origin:180px 180px;animation:wroll 1.3s cubic-bezier(.2,.8,.2,1)}
+@keyframes wspin{to{transform:rotate(360deg)}}
+@keyframes wroll{from{transform:rotate(-200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#appNote .wheel .wspin,#appNote .wheel .wroll{animation:none}}
+#appNote .wprog{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
+#appNote .wleg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--ink)}
+#appNote .wleg b{font-weight:800}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
 #appNote .etitle{flex:1;font-weight:800;font-size:17px}
 #appNote .ebody{padding:6px 16px calc(40px + var(--badge));max-width:720px;margin:0 auto}
@@ -328,8 +362,10 @@ HUB.setZoom(HUB.zoom());
 </script>
 <div id="appNote">
 <header>
-  <h1>🧭 베이식 Life<small>말씀 · 기도 · 증거 · 교제 · 양육</small></h1>
+  <h1>🧭 베이식 Life<small>그리스도 안에서 기본 삶</small></h1>
   <button class="iconbtn" data-a="settings" aria-label="설정">⚙️</button>
+  <div id="topmenu"></div>
+  <div id="topdrop"></div>
 </header>
 <main id="main"></main>
 <nav id="nav"></nav>
@@ -438,6 +474,7 @@ const CATS = {
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[]},
   fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[]},
   disciple:{name:'양육', icon:'🌱', color:'#a8822a', desc:'양육하고 양육받는 만남, 교재, 과제를 기록합니다.', subs:[]},
+  diary:   {name:'일기', icon:'📔', color:'#c0577f', desc:'하루를 돌아보며 하나님과 동행한 이야기를 적습니다.', subs:[]},
 };
 const F = (k,label,type='area',ph='') => ({k,label,type,ph});
 const SCHEMA = {
@@ -452,6 +489,7 @@ const SCHEMA = {
   'prayer.petition':[F('target','기도 제목','line','예) 진로, 건강, 관계'), F('text','간구 내용')],
   'witness':  [F('person','대상자','line','이름'), F('place','장소 · 방법','line','예) 학교 식당, 다리 예화'), F('text','나눈 내용'), F('response','반응'), F('next','다음 단계 · 기도 제목')],
   'fellow':   [F('person','함께한 사람','line'), F('place','장소 · 모임','line'), F('word','나눈 말씀','line','예) 빌립보서 4:6–7'), F('text','나눔 · 교제 내용')],
+  'diary':    [F('title','제목','line','예) 비 오는 날의 감사'), F('mood','오늘의 마음','select',['😊 기쁨','😌 평안','🙏 감사','😢 슬픔','😟 걱정','😩 힘듦']), F('text','오늘의 일기'), F('grace','오늘 받은 은혜 · 내일의 다짐')],
   'disciple': [F('person','대상 (양육자/양육받는 사람)','line'), F('role','구분','select',['양육함','양육받음']), F('material','교재 · 주제','line','예) 그리스도인의 생활 1과'), F('text','내용'), F('homework','과제 · 다음 만남')],
 };
 const HINT = {
@@ -464,8 +502,10 @@ const HINT = {
   'prayer.thanks':'오늘 베푸신 은혜를 구체적으로 세어 봅니다.',
   'prayer.inter':'다른 사람을 위해 기도합니다. 응답받으면 아래에서 체크해 두세요.',
   'prayer.petition':'나의 필요를 아뢰고, 응답을 기록해 둡니다.',
+  'diary':'오늘 있었던 일과 마음을 솔직하게 적고, 그 안에서 만난 하나님의 은혜를 찾아보세요.',
 };
-const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육']];
+const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육'],['diary','📔','일기']];
+const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장']];
 
 /* ========= 유틸 ========= */
 const $ = (s,el=document) => el.querySelector(s);
@@ -504,19 +544,37 @@ let RECS = [];
 async function saveRec(r){ r.updated=Date.now(); await put('records', r); const i=RECS.findIndex(x=>x.id===r.id); if(i<0) RECS.push(r); else RECS[i]=r; }
 function newRec(cat,sub,date){ return {id:uid(), cat, sub:sub||'', date:date||today(), f: cat==='disciple'?{role:'양육함'}:{}, audios:[], created:Date.now(), updated:Date.now()}; }
 function isEmpty(r){ return !Object.entries(r.f||{}).some(([k,v]) => k!=='role' && String(v).trim()) && !(r.audios||[]).length; }
-function titleOf(r){ const f=r.f||{}; return f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || '(제목 없음)'; }
+function titleOf(r){ const f=r.f||{}; return f.title || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || '(제목 없음)'; }
 function snippetOf(r){ const t=titleOf(r); for(const fd of schemaOf(r)){ const v=String(r.f[fd.k]||'').trim(); if(v && v!==t && fd.type!=='select') return v.slice(0,90); } return ''; }
 const has = (date,cat,sub) => RECS.filter(r => r.date===date && r.cat===cat && (sub==null || r.sub===sub));
 
 /* ========= 상태 ========= */
-const S = {tab:'today', date:today(), sub:{word:'read', prayer:'praise'}, pfilter:'all', q:''};
+const S = {tab:'today', date:today(), sub:{word:'read', prayer:'praise'}, pfilter:'all', q:'', menu:null, rolled:false};
 try { Object.assign(S.sub, JSON.parse(localStorage.getItem('bn-sub')||'{}')); } catch(e){}
 
 /* ========= 화면: 공통 ========= */
 function render(){
   $('#nav').innerHTML = TABS.map(([k,i,n]) => `<button data-a="tab" data-v="${k}" class="${S.tab===k?'on':''}"><span>${i}</span>${n}</button>`).join('');
+  renderMenu();
   S.tab==='today' ? renderToday() : renderCat(S.tab);
 }
+function menuLinks(c){
+  const C=CATS[c];
+  if(c==='diary') return [['📔 오늘 일기 쓰기','diarytoday','',1],['📚 일기 목록 보기','gosub','diary|']];
+  let L = C.subs.length ? C.subs.map(([s,n]) => [n,'gosub',`${c}|${s}`]) : [[`${C.icon} ${C.name} 기록 보기`,'gosub',`${c}|`]];
+  L.push([`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?S.sub[c]:''}`,1]);
+  if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60','']);
+  return L;
+}
+function renderMenu(){
+  const m=$('#topmenu'), d=$('#topdrop'); if(!m) return;
+  m.innerHTML = MENU.map(([c,n]) => `<button data-a="menu" data-v="${c}" class="${S.menu===c?'open':''} ${S.tab===c?'cur':''}">${n}<i>▼</i></button>`).join('');
+  if(!S.menu){ d.innerHTML=''; return; }
+  const C=CATS[S.menu];
+  d.innerHTML = `<div class="tdbox" style="--c:${C.color}"><div class="tdh">${C.icon} ${MENU.find(x=>x[0]===S.menu)[1]}</div><div class="tdd">${C.desc}</div>
+    <div class="tdl">${menuLinks(S.menu).map(([n,a,v,add]) => `<button class="${add?'add':''}" data-a="${a}" data-v="${v}">${n}</button>`).join('')}</div></div>`;
+}
+function closeMenu(){ if(S.menu){ S.menu=null; renderMenu(); } }
 function itemHTML(r, showCat){
   const C=CATS[r.cat], n=(r.audios||[]).length, sn=snippetOf(r);
   return `<div class="item" data-a="open" data-v="${r.id}" style="--c:${C.color}">
@@ -528,9 +586,55 @@ function itemHTML(r, showCat){
 const dayOK = d => has(d,'word').length && has(d,'prayer').length;
 function streak(){ let d=today(), n=0; if(!dayOK(d)) d=addDays(d,-1); while(dayOK(d)){ n++; d=addDays(d,-1); } return n; }
 
+function wheelHTML(d){
+  const SP = [['word',0,-94],['witness',94,0],['prayer',0,94],['fellow',-94,0]];
+  const ok = c => has(d,c).length>0, n = SP.filter(([c]) => ok(c)).length;
+  let spokes='', nodes='';
+  for(const [c,dx,dy] of SP){
+    const C=CATS[c], on=ok(c), ex=180+dx*139/94, ey=180+dy*139/94, x=180+dx, y=180+dy;
+    spokes += `<line x1="180" y1="180" x2="${ex}" y2="${ey}" stroke="${C.color}" stroke-width="15" stroke-linecap="round" opacity="${on?1:.3}"/>
+      <line x1="180" y1="180" x2="${ex}" y2="${ey}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="${on?.45:.6}" stroke-dasharray="2 9"/>`;
+    nodes += `<g class="wnode" data-a="tab" data-v="${c}" filter="url(#wsh)">
+      <circle cx="${x}" cy="${y}" r="35" fill="${on?C.color:'#fff'}" stroke="${C.color}" stroke-width="3.5"/>
+      <text x="${x}" y="${y-4}" text-anchor="middle" font-size="22">${C.icon}</text>
+      <text x="${x}" y="${y+20}" text-anchor="middle" font-size="14" font-weight="800" fill="${on?'#fff':C.color}">${C.name}</text>
+      ${on?`<circle cx="${x+25}" cy="${y-25}" r="10" fill="#fff" stroke="${C.color}" stroke-width="2"/><text x="${x+25}" y="${y-21}" text-anchor="middle" font-size="12" font-weight="900" fill="${C.color}">✓</text>`:''}</g>`;
+  }
+  const roll = S.rolled ? '' : 'wroll'; S.rolled = true;
+  return `<div class="card wheelcard"><div class="wt">🛞 수레바퀴 예화 · 그리스도 중심의 삶</div>
+  <div class="ws">그리스도를 중심으로 말씀 · 기도 · 교제 · 증거의 바퀴살이 균형 있게 굴러갑니다</div>
+  <svg class="wheel" viewBox="-4 -4 368 368" role="img" aria-label="수레바퀴 예화: 중심은 그리스도, 바퀴살은 말씀 기도 교제 증거, 테두리는 순종하는 삶">
+  <defs>
+    <radialGradient id="whub" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8b93f"/><stop offset="1" stop-color="#b07f14"/></radialGradient>
+    <linearGradient id="wrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34598a"/><stop offset="1" stop-color="#142744"/></linearGradient>
+    <path id="wtop" d="M33,180 A147,147 0 0,1 327,180"/><path id="wbot" d="M23,180 A157,157 0 0,0 337,180"/>
+    <filter id="wsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f1f38" flood-opacity=".25"/></filter>
+  </defs>
+  <g class="wspin"><circle cx="180" cy="180" r="170" fill="none" stroke="#0f1f38" stroke-width="8" stroke-dasharray="7 5.35"/></g>
+  <g class="${roll}">
+    <circle cx="180" cy="180" r="152" fill="none" stroke="url(#wrim)" stroke-width="27"/>
+    <circle cx="180" cy="180" r="138.5" fill="#fdfaf2" stroke="#c9b98f" stroke-width="1.5"/>
+    <circle cx="180" cy="180" r="70" fill="none" stroke="#e8dcc0" stroke-width="1" stroke-dasharray="3 4"/>
+    <text font-size="13" font-weight="800" fill="#fff" letter-spacing="3"><textPath href="#wtop" startOffset="50%" text-anchor="middle">✝ 순종하는 그리스도인의 삶 ✝</textPath></text>
+    <text font-size="13" font-weight="800" fill="#f3d27a" letter-spacing="3"><textPath href="#wbot" startOffset="50%" text-anchor="middle">행동하는 믿음 · 열매 맺는 삶</textPath></text>
+    ${spokes}
+  </g>
+  ${nodes}
+  <g class="whub" data-a="tab" data-v="bible" filter="url(#wsh)">
+    <circle cx="180" cy="180" r="46" fill="url(#whub)" stroke="#fff" stroke-width="4"/>
+    <path d="M180 146v34M168 157h24" stroke="#5a3a00" stroke-width="5" stroke-linecap="round"/>
+    <text x="180" y="199" text-anchor="middle" font-size="14.5" font-weight="900" fill="#4a3000">그리스도</text>
+    <text x="180" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b4a08">중심</text>
+  </g>
+  </svg>
+  <div class="wprog">${d===today()?'오늘':fmtDate(d)} 바퀴살 ${n} / 4 ${n===4?'🎉 온전히 굴러가요!':''}</div>
+  <div class="wleg"><span>↕ <b style="color:${CATS.word.color}">말씀</b> · <b style="color:${CATS.prayer.color}">기도</b> — 하나님과의 관계</span><span>↔ <b style="color:${CATS.fellow.color}">교제</b> · <b style="color:${CATS.witness.color}">증거</b> — 사람과의 관계</span></div>
+  <div class="small mut" style="margin-top:6px">가운데를 누르면 성경이, 바퀴살을 누르면 그 기록이 열려요</div></div>`;
+}
+
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
-  let h = `<div class="card row between">
+  let h = wheelHTML(d) + `<div class="card row between">
     <button class="iconbtn dark" data-a="day" data-v="-1">‹</button>
     <label class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b><input type="date" id="dayPick" value="${d}"></label>
     <button class="iconbtn dark" data-a="day" data-v="1">›</button></div>`;
@@ -797,9 +901,14 @@ function exportTXT(){
 
 /* ========= 이벤트 ========= */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-a]'); if(!t) return;
+  const t = e.target.closest('[data-a]');
+  if(!e.target.closest('#topdrop .tdbox, #topmenu') || (t && t.dataset.a!=='menu')) closeMenu();
+  if(!t) return;
   const a=t.dataset.a, v=t.dataset.v||'';
   switch(a){
+    case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
+    case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
+    case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
     case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); break;
     case 'day': S.date=addDays(S.date, +v); render(); break;
     case 'goto': S.date=v; render(); break;
