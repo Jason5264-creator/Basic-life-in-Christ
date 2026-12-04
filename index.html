@@ -411,7 +411,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.7.8',
+  version:'1.7.9',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -629,7 +629,10 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','요한 크리소스톰':'John Chrysostom',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','리처드 백스터':'Richard Baxter',
+'“그런즉 안식할 때가 하나님의 백성에게 남아 있도다” — 죽음의 문턱에서 천국의 안식을 묵상하며 쓴 백스터의 대표작':'“There remaineth therefore a rest to the people of God” — Baxter’s masterpiece, written while near death, meditating on the rest of heaven.',
+'“악인이 그의 길에서 돌이켜 떠나 사는 것을 기뻐하노라 … 돌이키고 돌이키라” — 수많은 사람을 회심으로 이끈 복음 설교':'“I have no pleasure in the death of the wicked … turn ye, turn ye” — a gospel appeal that led countless people to conversion.',
+'“여러분은 자기를 위하여 또는 온 양 떼를 위하여 삼가라” — 목회자 모임에서 전한 설교. 먼저 자신을 살피고 양 떼를 돌보라고 권면해요':'“Take heed therefore unto yourselves, and to all the flock” — prepared for a meeting of ministers; watch over yourself first, then care for the flock.','요한 크리소스톰':'John Chrysostom',
 '“사망아 너의 쏘는 것이 어디 있느냐” — 1600년 동안 부활절 새벽마다 읽혀 온 설교. 일찍 온 자나 늦게 온 자나 모두 부활의 잔치에 초대해요':'“O Death, where is thy sting?” — read at Easter dawn for some 1,600 years. All, whether they came early or late, are invited to the feast of the resurrection.','스펄전 · 매일 아침 · 저녁':'Spurgeon · every morning · evening','리처드 십스':'Richard Sibbes','로버트 머레이 맥체인':'Robert Murray M’Cheyne','앤드류 보나르 엮음':'ed. Andrew Bonar','오스왈드 챔버스':'Oswald Chambers','매일 묵상':'daily devotional','19세기':'19th century',
 '“상한 갈대를 꺾지 아니하며 꺼져가는 심지를 끄지 아니하고” — 연약한 신자를 끝까지 붙드시는 그리스도의 온유를 풀어낸 청교도 설교':'“A bruised reed shall he not break, and smoking flax shall he not quench” — Puritan sermons on Christ’s tenderness that holds weak believers to the end.',
 '맥체인 성경 읽기표를 만든 스코틀랜드 목사의 생애와 편지 · 설교 — 29세에 세상을 떠났지만 거룩한 삶으로 지금도 많은 이를 깨워요':'The life, letters and sermons of the Scottish minister who made the M’Cheyne reading plan — he died at 29, yet his holy life still awakens many.',
@@ -1233,6 +1236,9 @@ const LIB_SERMONS = [
   ['맥체인의 생애와 유고','Memoir and Remains of R. M. M’Cheyne','로버트 머레이 맥체인 · 1843 · 앤드류 보나르 엮음','맥체인 성경 읽기표를 만든 스코틀랜드 목사의 생애와 편지 · 설교 — 29세에 세상을 떠났지만 거룩한 삶으로 지금도 많은 이를 깨워요','https://www.gutenberg.org/ebooks/15251'],
   ['맥체인 설교집','Sermons of Robert Murray M’Cheyne','로버트 머레이 맥체인 · 19세기','맥체인이 던디 성 베드로 교회에서 전한 설교집 (19세기 판 스캔본 목록)','https://onlinebooks.library.upenn.edu/webbin/who/M%27Cheyne%2c%20Robert%20Murray%2c%201813%2d1843'],
   ['부활절 설교','The Paschal Homily (Easter Sermon)','요한 크리소스톰 · 4세기 · 고린도전서 15:55','“사망아 너의 쏘는 것이 어디 있느냐” — 1600년 동안 부활절 새벽마다 읽혀 온 설교. 일찍 온 자나 늦게 온 자나 모두 부활의 잔치에 초대해요','https://oca.org/fs/sermons/the-paschal-sermon'],
+  ['성도의 영원한 안식','The Saints’ Everlasting Rest','리처드 백스터 · 1650 · 히브리서 4:9','“그런즉 안식할 때가 하나님의 백성에게 남아 있도다” — 죽음의 문턱에서 천국의 안식을 묵상하며 쓴 백스터의 대표작','https://ccel.org/ccel/baxter/saints_rest'],
+  ['회개하지 않은 자들을 향한 부르심','A Call to the Unconverted','리처드 백스터 · 1658 · 에스겔 33:11','“악인이 그의 길에서 돌이켜 떠나 사는 것을 기뻐하노라 … 돌이키고 돌이키라” — 수많은 사람을 회심으로 이끈 복음 설교','https://ccel.org/ccel/baxter/unconverted'],
+  ['참 목자상','The Reformed Pastor','리처드 백스터 · 1656 · 사도행전 20:28','“여러분은 자기를 위하여 또는 온 양 떼를 위하여 삼가라” — 목회자 모임에서 전한 설교. 먼저 자신을 살피고 양 떼를 돌보라고 권면해요','https://ccel.org/ccel/baxter/pastor'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
@@ -1607,7 +1613,7 @@ function guideHTML_EN(back){
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
       <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
-      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
     <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
@@ -1784,7 +1790,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
