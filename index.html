@@ -75,6 +75,12 @@ body.app-memo{background:#faf8f4}
 #appNote .dot{width:18px;height:18px;border-radius:50%;margin:auto;background:#ebe7de;color:#fff;font-size:10px;line-height:18px;font-weight:700}
 #appNote .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto}
 #appNote .hidden{display:none}
+#appNote #updBar{max-width:720px;margin:12px auto -2px;padding:0 14px}
+#appNote #updBar .ub{display:flex;align-items:center;gap:8px;background:#2e9a6f;color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 4px 12px rgba(46,154,111,.3)}
+#appNote #updBar .ub span{flex:1}
+#appNote #updBar .ub button{border:0;border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;color:#2e9a6f}
+#appNote #updBar .ub button.x{background:none;color:#fff;padding:4px 6px;font-size:16px}
+#appNote .vnotes{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 /* 상단 펼침 메뉴 */
 #appNote header{flex-wrap:wrap}
 #appNote #topmenu{flex-basis:100%;display:flex;gap:4px;margin:10px -4px -2px;overflow-x:auto;scrollbar-width:none}
@@ -147,7 +153,7 @@ body.app-memo{background:#faf8f4}
 
 /* ===== 말씀 보기 ===== */
 
-#appBible{--badge:0px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#b0a99f;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
+#appBible{--lh:1.85;--vgap:.5em;--bfont:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;--badge:0px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#b0a99f;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
 #appBible *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appBible{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
 #appBible button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -175,8 +181,18 @@ body.app-memo{background:#faf8f4}
 #appBible .sech .pg{font-size:13px;color:var(--muted);white-space:nowrap}
 #appBible .sech .pg.done{color:var(--ok);font-weight:700}
 #appBible .chsub{font-size:14px;color:var(--accent);font-weight:700;margin:18px 0 8px}
+#appBible .rdlab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:14px 0 4px}
+#appBible .rdlab:first-of-type{margin-top:4px}
+#appBible .rdlab b{color:var(--accent);font-weight:700}
+#appBible .rdrange{width:100%;accent-color:var(--accent)}
+#appBible .fontchips{display:flex;flex-wrap:wrap;gap:6px}
+#appBible .fontchips button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink);cursor:pointer}
+#appBible .fontchips button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+#appBible .rdprev{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}
+#appBible .rdprev p{margin:0 0 var(--vgap);font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);word-break:keep-all;color:var(--ink)}
+#appBible .rdprev p sup{font-size:.6em;color:var(--muted);margin-right:3px;font-family:inherit}
 #appBible .hd{font-size:calc(var(--fs)*.74);color:var(--muted);font-weight:700;margin:1.1em 0 .35em;letter-spacing:-.2px}
-#appBible .v{margin:0 0 .5em;padding:2px 4px;border-radius:6px;font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;font-size:var(--fs);line-height:1.85;color:var(--faint);transition:color .45s,background .6s;cursor:pointer;word-break:keep-all;scroll-margin-top:140px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#appBible .v{margin:0 0 var(--vgap);padding:2px 4px;border-radius:6px;font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);color:var(--faint);transition:color .45s,background .6s;cursor:pointer;word-break:keep-all;scroll-margin-top:140px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #appBible .v.read{color:var(--ink)}
 #appBible .v .n{font-family:"Noto Sans KR",sans-serif;font-size:.62em;font-weight:700;color:var(--accent2);margin-right:5px;position:relative;top:-.35em}
 #appBible .v.read .n{color:var(--accent)}
@@ -342,6 +358,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
+  version:'1.1.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -371,6 +388,13 @@ window.HUB = {
 document.addEventListener('visibilitychange', () => { if(document.hidden && !HUB.mic.busy) HUB.mic.off(); });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); HUB.installEvt = e; });
 window.addEventListener('appinstalled', () => { HUB.installEvt = null; });
+HUB.verNewer = (a,b) => { const x=String(a).split('.').map(Number), y=String(b).split('.').map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+HUB.checkUpdate = async () => { const r = await fetch('version.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(r.status); const v = await r.json(); HUB.latest = v; return v; };
+HUB.applyUpdate = async () => {
+  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); } catch(e){}
+  try { for(const k of await caches.keys()) if(k!=='basic-life-fonts') await caches.delete(k); } catch(e){}
+  location.reload();
+};
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 HUB.setZoom(HUB.zoom());
 </script>
@@ -381,6 +405,7 @@ HUB.setZoom(HUB.zoom());
   <div id="topmenu"></div>
   <div id="topdrop"></div>
 </header>
+<div id="updBar" class="hidden"></div>
 <main id="main"></main>
 <nav id="nav"></nav>
 <div id="sheet" class="sheet hidden"></div>
@@ -409,8 +434,18 @@ HUB.setZoom(HUB.zoom());
       <p class="note">"창1:1 본문" 또는 "창세기 1:1 본문" 형식의 txt 파일이면 추가할 수 있어요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
     </div>
     <div class="card">
-      <h3>글자 크기</h3>
+      <h3>읽기 설정</h3>
+      <div class="rdlab">글자 크기 <b id="fsVal"></b></div>
       <div class="row"><span style="font-size:14px">가</span><input type="range" id="fsRange" min="15" max="28" step="1"><span style="font-size:24px">가</span></div>
+      <div class="rdlab">줄 간격 <b id="lhVal"></b></div>
+      <input type="range" class="rdrange" id="lhRange" min="1.4" max="2.6" step="0.05">
+      <div class="rdlab">절 사이 간격 <b id="vgVal"></b></div>
+      <input type="range" class="rdrange" id="vgRange" min="0" max="1.6" step="0.1">
+      <div class="rdlab">글꼴</div>
+      <div class="fontchips" id="fontChips"></div>
+      <div class="rdprev"><p><sup>1</sup>여호와는 나의 목자시니 내게 부족함이 없으리로다</p><p><sup>2</sup>그가 나를 푸른 풀밭에 누이시며 쉴 만한 물 가로 인도하시는도다</p><p><sup>3</sup>내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다</p></div>
+      <button class="big ghost" id="rdReset" style="margin-top:10px">기본값으로 되돌리기</button>
+      <p class="note">글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.</p>
     </div>
     <div class="card">
       <h3>사용 방법</h3>
@@ -832,6 +867,10 @@ async function openSettings(){
       <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
       <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
     </div>
+    <div class="card"><div class="ctitle">🔄 앱 버전</div>
+      <div class="small mt">지금 버전 <b>${HUB.version}</b></div>
+      <div id="verBox">${verBoxHTML()}</div>
+    </div>
     <div class="card"><div class="ctitle">📲 앱으로 설치</div>
       ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '<div class="small mt" style="color:#2e9a6f">✓ 지금 앱으로 실행 중이에요</div>'
       : `<div class="small mut mt">홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.</div>
@@ -856,6 +895,20 @@ async function openSettings(){
       · 성경 묵상 메모장의 <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.<br>
       · 말씀 › 암송의 <b>📚 성경암송 60 · 180구절</b>: 카드 · 빈칸 · 목록으로 복습하고 진도를 기록해요.</div></div>
   </div>`);
+}
+function verBoxHTML(){
+  const L=HUB.latest;
+  if(L && HUB.verNewer(L.version, HUB.version)) return `<div class="small mt" style="color:#2e9a6f;font-weight:800">🎉 새 버전 ${esc(L.version)}이 나왔어요${L.date?` (${esc(L.date)})`:''}</div>
+    ${(L.notes||[]).length?`<ul class="vnotes">${L.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
+    <button class="btn primary full mt" data-a="doupdate">⬇️ 지금 업데이트하기</button>
+    <div class="small mut mt">기록 · 녹음 · 성경 메모는 그대로 남아요.</div>`;
+  return `${L?'<div class="small mt" style="color:#2e9a6f">✓ 최신 버전이에요</div>':''}<button class="btn full mt" data-a="checkver">🔍 새 버전 확인</button>`;
+}
+function showUpdBar(){
+  const L=HUB.latest, bar=$('#updBar');
+  if(!L || !HUB.verNewer(L.version, HUB.version) || sessionStorage.getItem('upd-hide')===L.version){ bar.classList.add('hidden'); return; }
+  bar.innerHTML=`<div class="ub"><span>🎉 새 버전 <b>${esc(L.version)}</b>이 나왔어요</span><button data-a="doupdate">업데이트</button><button class="x" data-a="updhide" aria-label="닫기">✕</button></div>`;
+  bar.classList.remove('hidden');
 }
 async function exportJSON(){
   toast('백업 파일을 만드는 중…');
@@ -945,6 +998,11 @@ document.addEventListener('click', async e => {
     case 'bopen': { const ref=ED.r.f[v]||''; if(!HUB.bible.parse(ref)){ toast('구절 주소를 알아보지 못했어요. 예) 요한복음 3:16'); break; }
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
     case 'export': exportJSON(); break;
+    case 'checkver': t.disabled=true; t.textContent='확인하는 중…';
+      try { await HUB.checkUpdate(); } catch(e){ toast('새 버전을 확인하지 못했어요. 인터넷 연결을 확인해 주세요'); }
+      { const b=$('#verBox'); if(b) b.innerHTML=verBoxHTML(); } showUpdBar(); break;
+    case 'doupdate': toast('새 버전으로 바꾸는 중…'); HUB.applyUpdate(); break;
+    case 'updhide': sessionStorage.setItem('upd-hide', HUB.latest.version); showUpdBar(); break;
     case 'install': if(HUB.installEvt){ HUB.installEvt.prompt(); HUB.installEvt.userChoice.then(c => { if(c.outcome==='accepted') toast('홈 화면에 설치했어요'); HUB.installEvt=null; }); }
       else toast('브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요'); break;
     case 'exporttxt': exportTXT(); break;
@@ -999,6 +1057,7 @@ HUB.note = {
   try { DB = await openDB(); RECS = await all('records'); }
   catch(e){ $('#main').innerHTML='<p style="padding:20px">저장소를 열 수 없어요. 시크릿 모드가 아닌 일반 창에서 열어 주세요.</p>'; return; }
   render();
+  if(navigator.onLine && location.protocol!=='file:') setTimeout(() => HUB.checkUpdate().then(showUpdBar).catch(()=>{}), 2500);
 })();
 
 })();
@@ -1623,6 +1682,25 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const pos=LS.get('mv-pos',{b:0,c:1});
 const st={tab:'vReader',mode:'free',b:pos.b,c:pos.c,ctx:today(),date:today(),sections:[],calY:new Date().getFullYear(),calM:new Date().getMonth()+1};
 ROOT.style.setProperty('--fs',LS.get('mv-fs',19)+'px');
+const BFONTS=[
+  {id:'serif', name:'기본 명조', css:'"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif'},
+  {id:'nmj',   name:'나눔명조', css:'"Nanum Myeongjo",serif', g:'Nanum+Myeongjo:wght@400;700;800'},
+  {id:'gbt',   name:'고운바탕', css:'"Gowun Batang",serif', g:'Gowun+Batang:wght@400;700'},
+  {id:'nsr',   name:'본명조', css:'"Noto Serif KR",serif', g:'Noto+Serif+KR:wght@400;600;700'},
+  {id:'ngt',   name:'나눔고딕', css:'"Nanum Gothic",sans-serif', g:'Nanum+Gothic:wght@400;700;800'},
+  {id:'gdd',   name:'고운돋움', css:'"Gowun Dodum",sans-serif', g:'Gowun+Dodum'},
+  {id:'sans',  name:'기본 고딕', css:'-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif'},
+];
+const RD_DEF={lh:1.85, vg:.5, font:'serif'};
+function loadBFont(f){ if(!f.g || document.getElementById('gf-'+f.id)) return; const l=document.createElement('link'); l.id='gf-'+f.id; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family='+f.g+'&display=swap'; document.head.appendChild(l); }
+function applyReading(){
+  const f=BFONTS.find(x=>x.id===LS.get('mv-font',RD_DEF.font))||BFONTS[0];
+  loadBFont(f);
+  ROOT.style.setProperty('--bfont', f.css);
+  ROOT.style.setProperty('--lh', LS.get('mv-lh',RD_DEF.lh));
+  ROOT.style.setProperty('--vgap', LS.get('mv-vg',RD_DEF.vg)+'em');
+}
+applyReading();
 
 function toast(msg,ms=2200){const t=$('#btoast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms);}
 function showTab(id){
@@ -2049,6 +2127,10 @@ function renderSettings(){
   const rows=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
   $('#fsRange').value=LS.get('mv-fs',19);
+  $('#lhRange').value=LS.get('mv-lh',RD_DEF.lh); $('#vgRange').value=LS.get('mv-vg',RD_DEF.vg);
+  const fid=LS.get('mv-font',RD_DEF.font);
+  $('#fontChips').innerHTML=BFONTS.map(f=>`<button data-font="${f.id}" class="${f.id===fid?'on':''}" style='font-family:${f.css}'>${f.name}</button>`).join('');
+  BFONTS.forEach(loadBFont); rdLabels();
   $('#storeStat').textContent=`${esc(trName(TRID))} 녹음 ${Object.keys((RECS_ALL&&RECS_ALL[TRID])||{}).length}절 · 묵상 메모 ${Object.keys(MEMOS).length}개 (이 폰에 저장)`;
 }
 $('#trList').addEventListener('change',async e=>{ if(e.target.name==='tr'){ if(REC) await recStop(); stopPlayback(); await useTranslation(e.target.value); toast(`${trName(TRID)}(으)로 바꿨어요`); rerender(); showTab('vSet'); } });
@@ -2077,7 +2159,12 @@ $('#trFile').onchange=async e=>{
   }catch(err){ toast('파일을 읽지 못했어요: '+err.message,5000); }
   e.target.value='';
 };
-$('#fsRange').oninput=e=>{ROOT.style.setProperty('--fs',e.target.value+'px');LS.set('mv-fs',+e.target.value);};
+$('#fsRange').oninput=e=>{ROOT.style.setProperty('--fs',e.target.value+'px');LS.set('mv-fs',+e.target.value);rdLabels();};
+function rdLabels(){ $('#fsVal').textContent=LS.get('mv-fs',19)+'px'; $('#lhVal').textContent=(+LS.get('mv-lh',RD_DEF.lh)).toFixed(2)+'배'; const v=+LS.get('mv-vg',RD_DEF.vg); $('#vgVal').textContent=v?v.toFixed(1)+'줄':'없음'; }
+$('#lhRange').oninput=e=>{LS.set('mv-lh',+e.target.value);applyReading();rdLabels();};
+$('#vgRange').oninput=e=>{LS.set('mv-vg',+e.target.value);applyReading();rdLabels();};
+$('#fontChips').onclick=e=>{const b=e.target.closest('[data-font]'); if(!b) return; LS.set('mv-font',b.dataset.font); applyReading(); $('#fontChips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));};
+$('#rdReset').onclick=()=>{ for(const k of ['mv-lh','mv-vg','mv-font']) localStorage.removeItem(k); LS.set('mv-fs',19); ROOT.style.setProperty('--fs','19px'); applyReading(); renderSettings(); toast('읽기 설정을 기본값으로 되돌렸어요'); };
 $('#clearToday').onclick=()=>{ if(confirm('오늘 날짜의 읽음 표시를 지울까요?')){delete READ[today()];LS.set('mv-read',READ);toast('지웠어요');} };
 $('#clearAll').onclick=()=>{ if(confirm('모든 날짜의 읽음 표시를 지울까요? (녹음·메모는 남아요)')){READ={};LS.set('mv-read',READ);toast('모두 지웠어요');} };
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
@@ -2133,7 +2220,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs'];
+const MV_KEYS=['mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -2172,7 +2259,7 @@ HUB.bible={
     const rc=J(ls['mv-recs2']); RECS_ALL=RECS_ALL||{}; if(rc) for(const t in rc) RECS_ALL[t]=Object.assign(RECS_ALL[t]||{},rc[t]); LS.set('mv-recs2',RECS_ALL);
     const mm=J(ls['mv-memos']); if(mm) Object.assign(MEMOS,mm); LS.set('mv-memos',MEMOS);
     const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); LS.set('mv-trs',TRS);
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-tr']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+    for(const k of ['mv-plan','mv-pos','mv-fs','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){ let v=v0; if(v&&v._blob){ const blob=await (await fetch(v.blob)).blob(); v={...v,blob}; delete v._blob; } await idbSet(k,v); }
     return (B.kv||[]).length;
   }
