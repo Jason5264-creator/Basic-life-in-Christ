@@ -411,7 +411,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.7.1',
+  version:'1.7.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1253,7 +1253,7 @@ function libHTML(){
   </div>`;
 }
 function openLib(){ openSheet(libHTML()); }
-function mevPick(d, w){ const L=MEV[w], ref=L[dayOfYear(d) % L.length]; const res=HUB.bible && HUB.bible.refText(ref); return {ref, res}; }
+function mevPick(d, w){ const L=MEV[w], ref=L[dayOfYear(d) % L.length]; const res=HUB.bible && HUB.bible.refText(ref, true); return {ref, res}; }
 function verseHTML(d){
   const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m';
   const text = res && res.text ? esc(res.text) : `<span class="mevload">${HUB.bible && HUB.bible.ready() ? '본문을 찾지 못했어요' : '말씀을 불러오는 중…'}</span>`;
@@ -1577,7 +1577,7 @@ function guideHTML_EN(back){
       <li><b>📖 Open in Bible</b>: opens the chapter so you can read the context.</li>
       <li><b>Tap the verse text</b> to open that day's reading of Spurgeon's <i>Morning and Evening</i> on BibleGateway.</li>
       <li><b>✍️ Write a meditation</b>: opens Word › Meditation with the reference and text filled in.</li>
-      <li>The text comes from the Bible in the app (WEB in English mode). Change the translation in Bible settings to see it in another version.</li></ul>
+      <li>The text follows the app language: in English it uses your English Bible (WEB, or KJV if you chose it in Bible settings).</li></ul>
     <h4>📚 Devotional library (great sermons · church seasons)</h4>
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
@@ -1754,7 +1754,7 @@ function guideHTML(){
       <li><b>📖 성경에서 열기</b>: 그 구절이 있는 장을 열어 앞뒤 문맥을 읽어요.</li>
       <li><b>말씀 글자를 누르면</b> 스펄전 『아침과 저녁』 그날의 묵상 원문 사이트(BibleGateway)가 열려요. 크롬 ⋮ › 번역으로 한국어로 볼 수 있어요.</li>
       <li><b>✍️ 묵상 기록하기</b>: 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
-      <li>본문은 앱에 들어 있는 성경(기본 개역개정)에서 가져와요. 성경 설정에서 번역본을 바꾸면 그 번역으로 보여요.</li></ul>
+      <li>본문은 언어에 맞춰 보여요. 한국어로 쓸 때는 성경 앱의 번역본과 상관없이 늘 <b>개역개정</b>으로 나와요.</li></ul>
     <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
@@ -2079,7 +2079,7 @@ document.addEventListener('click', async e => {
     case 'bplan': HUB.showApp('bible'); HUB.bible.openDay(v); break;
     case 'bplanfill': { const tp=HUB.bible.todayPlan(ED.r.date); if(!tp){ toast('성경 본문을 여는 중이에요. 잠시 후 다시 눌러 주세요'); break; } if(!tp.labels.length){ toast('이 날은 읽기표 기간이 아니에요'); break; } ED.r.f[v]=tp.labels.join(', '); queueSave(); renderEditor(); break; }
     case 'bfill': { const ref=ED.r.f[v]||''; if(!ref.trim()){ toast('먼저 구절 주소를 적어 주세요. 예) 요한복음 3:16'); break; }
-      const res=HUB.bible.refText(ref);
+      const res=HUB.bible.refText(ref, true);
       if(!res){ toast(HUB.bible.ready()?'구절 주소를 알아보지 못했어요. 예) 요한복음 3:16':'성경 본문을 여는 중이에요. 잠시 후 다시 눌러 주세요'); break; }
       if(!res.text){ toast('절까지 적어 주세요. 예) 시편 23:1-3'); break; }
       if(String(ED.r.f.verse||'').trim() && ED.r.f.verse!==res.text && !confirm('구절 본문 칸에 적힌 내용을 바꿀까요?')) break;
@@ -3230,6 +3230,11 @@ $('#voice').addEventListener('click',e=>{if(e.target===$('#voice'))closeModals()
 /* 방글라어: 폰에 벵골 글꼴이 없어도 바르게 보이도록 웹 글꼴을 불러와요 */
 function bnFont(){ const on=TRID==='ben'; document.documentElement.classList.toggle('tr-bn',on);
   if(on && !document.getElementById('gf-bn')){ const l=document.createElement('link'); l.id='gf-bn'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap'; document.head.appendChild(l); } }
+let HOME_EN=null, homeEnLoading=false;
+async function loadHomeEn(){
+  if(HOME_EN||homeEnLoading) return; homeEnLoading=true;
+  try{ HOME_EN=await idbGet('tr:web') || await fetchBuiltin('web'); if(HUB.note) HUB.note.refresh(); }catch(e){} homeEnLoading=false;
+}
 async function useTranslation(id){
   try{
     BIBLE = id==='krv' ? BASE : await idbGet('tr:'+id);
@@ -3324,8 +3329,8 @@ function refParse(raw){
   if(!s.trim()) return null;
   const r=parseRef(s); if(!r) return null; r.ve=ve&&r.v&&ve>r.v?ve:null; return r;
 }
-function versesIn(b,c,v1,v2){
-  return (BIBLE&&BIBLE[b]&&BIBLE[b][c-1]||[]).filter(([v,t,h,ve])=>(ve||v)>=v1&&v<=v2);
+function versesIn(b,c,v1,v2,src=BIBLE){
+  return (src&&src[b]&&src[b][c-1]||[]).filter(([v,t,h,ve])=>(ve||v)>=v1&&v<=v2);
 }
 async function sendToNote(k){
   const m=OPEN_MEMOS[k]||await loadMemo(k);
@@ -3350,14 +3355,21 @@ HUB.bible={
     const segs=planFor(date), p=segs.length?dayProgress(date):{r:0,n:0};
     return {name:PLANS[PL.id].name, labels:segs.map(segLabel), r:p.r, n:p.n};
   },
-  refText(raw){
-    if(!BIBLE) return null;
+  /* home=true: 첫 화면 말씀 · 노트 본문 채우기 — 성경 앱 번역본과 상관없이 앱 언어에 맞춰요
+     (한국어 → 개역개정, English → 성경 앱이 영어 번역본이면 그것, 아니면 WEB) */
+  refText(raw, home){
+    let src=BIBLE, tid=TRID;
+    if(home){
+      if(!HUB.en){ src=BASE; tid='krv'; }
+      else if(!BUILTIN_TR[TRID] || TRID==='ben'){ src=HOME_EN; tid='web'; if(!src) loadHomeEn(); }
+    }
+    if(!src) return null;
     const r=refParse(raw); if(!r) return null;
     const label=`${BOOKS[r.b].ko} ${r.c}:${r.v}${r.ve?'-'+r.ve:''}`;
-    if(!r.v) return {text:'',label,tr:trName(TRID)};
-    const vs=versesIn(r.b,r.c,r.v,r.ve||r.v); if(!vs.length) return null;
+    if(!r.v) return {text:'',label,tr:trName(tid)};
+    const vs=versesIn(r.b,r.c,r.v,r.ve||r.v,src); if(!vs.length) return null;
     const text=vs.length===1?cleanT(vs[0][1]):vs.map(x=>`${x[0]} ${cleanT(x[1])}`).join(' ');
-    return {text,label,tr:trName(TRID)};
+    return {text,label,tr:trName(tid)};
   },
   async pause(){ stopDictation(); stopListen(); $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); if(REC) await recStop(); stopPlayback(); },
   refresh(){ if(!BASE) return; if(st.tab==='vPlan') renderPlan(); else if(st.tab==='vSet') renderSettings(); },
