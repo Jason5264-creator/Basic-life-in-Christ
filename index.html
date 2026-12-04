@@ -629,14 +629,7 @@ function renderToday(){
     <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div>
     <div class="small mut right">${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수</div></div>
     <div class="mstat">${Object.entries(CATS).map(([c,C]) => `<div><b style="color:${C.color}">${RECS.filter(r=>r.cat===c&&r.date.startsWith(ym)).length}</b><span>${C.name}</span></div>`).join('')}</div></div>`;
-  for(const [c,C] of Object.entries(CATS)){
-    const todays = has(d,c);
-    h += `<div class="card" style="--c:${C.color}"><div class="row between"><div class="ctitle">${C.icon} ${C.name}</div>
-      <span class="small mut">${todays.length?todays.length+'개 기록':''}</span></div><div class="chips mt">`;
-    if(C.subs.length) h += C.subs.map(([s,n]) => { const done=todays.some(r=>r.sub===s); return `<button class="chip ${done?'done':''}" data-a="quick" data-v="${c}|${s}">${done?'✓ ':''}${n}</button>`; }).join('');
-    else h += `<button class="chip" data-a="quick" data-v="${c}|">+ 기록하기</button>`;
-    h += `</div>${c==='word' ? planHTML(d) : ''}${!C.subs.length ? todays.map(r=>itemHTML(r)).join('') : ''}</div>`;
-  }
+  const ph = planHTML(d); if(ph) h += `<div style="--c:${CATS.word.color};margin:-6px 0 12px">${ph}</div>`;
   const days = [...Array(7)].map((_,i) => addDays(d, i-6));
   h += `<div class="card"><div class="ctitle">최근 7일</div><div class="week mt"><div></div>
     ${days.map(x => `<div class="wd ${x===d?'cur':''}" data-a="goto" data-v="${x}">${WD[new Date(x+'T00:00').getDay()]}<br><small>${+x.slice(8)}</small></div>`).join('')}
