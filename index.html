@@ -88,8 +88,8 @@ body.app-memo{background:#faf8f4}
 #appNote #topdrop .tdl button:active{background:#eee9df}
 #appNote #topdrop .tdl button.add{color:var(--c);font-weight:800}
 /* 수레바퀴 */
-#appNote .wheelcard{background:radial-gradient(circle at 50% 42%,#fffdf6 0,#fbf6ea 60%,#f4ecd9 100%);text-align:center;padding:12px 12px 14px}
-#appNote .wheelcard .wt{font-weight:800;color:var(--navy);font-size:17px;letter-spacing:-.3px}
+#appNote .wheelcard{background:radial-gradient(circle at 50% 45%,#fdf7e8 0,#f3e6c8 65%,#e6d2a6 100%);border-color:#dcc79a;text-align:center;padding:12px 12px 14px}
+#appNote .wheelcard .wt{font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-weight:900;color:#4a2a08;font-size:17px;letter-spacing:-.3px}
 #appNote .wheelcard .ws{font-size:12.5px;color:var(--mut);margin-top:2px}
 #appNote .wheel{display:block;width:100%;max-width:360px;margin:6px auto 0;overflow:visible}
 #appNote .wheel [data-a]{cursor:pointer}
@@ -100,7 +100,7 @@ body.app-memo{background:#faf8f4}
 @keyframes wspin{to{transform:rotate(360deg)}}
 @keyframes wroll{from{transform:rotate(-200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#appNote .wheel .wspin,#appNote .wheel .wroll{animation:none}}
-#appNote .wprog{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
+#appNote .wprog{display:inline-block;margin-top:8px;background:#5a3214;color:#fff;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
 #appNote .wleg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--ink)}
 #appNote .wleg b{font-weight:800}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
@@ -589,64 +589,75 @@ function streak(){ let d=today(), n=0; if(!dayOK(d)) d=addDays(d,-1); while(dayO
 function wheelHTML(d){
   const ok = c => has(d,c).length>0;
   const n = ['word','prayer','witness','fellow'].filter(ok).length;
-  const NAVY='#1f3a5f';
-  // 십자 팔: [분야, 클릭영역 x,y,w,h, 글자1 x,y, 글자2 x,y, 체크 x,y]
-  const ARMS = [
-    ['prayer', 168,58,64,108, 200,104, 200,142, 222,70],
-    ['word',   168,234,64,108, 200,280, 200,318, 222,330],
-    ['witness',58,168,108,64,  92,210, 132,210, 70,178],
-    ['fellow', 234,168,108,64, 268,210, 308,210, 330,178],
-  ];
-  let arms='';
-  for(const [c,x,y,w,h,ax,ay,bx,by,kx,ky] of ARMS){
-    const C=CATS[c], on=ok(c), [g1,g2]=[...C.name];
-    arms += `<g class="warm" data-a="tab" data-v="${c}">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${on?C.color:'#fff'}" opacity="${on?.16:0}"/>
-      <text x="${ax}" y="${ay}" text-anchor="middle" font-size="27" font-weight="${on?900:500}" fill="${on?C.color:NAVY}">${g1}</text>
-      <text x="${bx}" y="${by}" text-anchor="middle" font-size="27" font-weight="${on?900:500}" fill="${on?C.color:NAVY}">${g2}</text>
-      ${on?`<circle cx="${kx}" cy="${ky}" r="9" fill="${C.color}"/><text x="${kx}" y="${ky+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">✓</text>`:''}</g>`;
+  // 명판: [분야, 중심 x, y]
+  const PL = [['prayer',200,107],['word',200,293],['witness',107,200],['fellow',293,200]];
+  let plates='';
+  for(const [c,x,y] of PL){
+    const C=CATS[c], on=ok(c);
+    plates += `<g class="wplate" data-a="tab" data-v="${c}" filter="url(#wsh)">
+      <rect x="${x-34}" y="${y-17}" width="68" height="34" rx="8" fill="${on?C.color:'url(#wbrass)'}" stroke="#7a5512" stroke-width="1.5"/>
+      <rect x="${x-30}" y="${y-13}" width="60" height="26" rx="5" fill="none" stroke="${on?'rgba(255,255,255,.45)':'rgba(255,255,255,.55)'}" stroke-width="1"/>
+      <circle cx="${x-26}" cy="${y}" r="2" fill="#7a5512"/><circle cx="${x+26}" cy="${y}" r="2" fill="#7a5512"/>
+      <text x="${x}" y="${y+6.5}" text-anchor="middle" font-size="18" font-weight="900" letter-spacing="2" fill="${on?'#fff':'#4a2a08'}">${C.name}</text>
+      ${on?`<circle cx="${x+30}" cy="${y-16}" r="8.5" fill="#fff" stroke="${C.color}" stroke-width="2"/><text x="${x+30}" y="${y-12}" text-anchor="middle" font-size="11" font-weight="900" fill="${C.color}">✓</text>`:''}</g>`;
   }
-  // 사분면: 원(r=140)과 십자 사이의 영역
-  const R=140, o=32, e=200-Math.sqrt(R*R-o*o), f=400-e, a=200-o, b=200+o;
-  const Q = [`M${a},${a} L${e},${a} A${R},${R} 0 0,1 ${a},${e} Z`, `M${b},${a} L${b},${e} A${R},${R} 0 0,1 ${f},${a} Z`,
-             `M${a},${b} L${a},${f} A${R},${R} 0 0,1 ${e},${b} Z`, `M${b},${b} L${f},${b} A${R},${R} 0 0,1 ${b},${f} Z`];
-  const LAND = `<path d="M60,168 L62,150 C70,140 80,128 96,124 C104,112 118,104 132,106 C140,96 152,94 160,100 L170,104 L170,140 C162,146 158,154 150,160 C140,156 134,162 128,170 Z"/>
-    <path d="M154,146 c5,-3 9,1 6,7 c-3,5 -8,2 -6,-7z M160,128 c4,-2 7,2 4,6 c-3,3 -6,0 -4,-6z M80,112 c6,-8 16,-10 20,-4 c-4,6 -12,8 -20,4z"/>
-    <path d="M232,122 C238,108 252,100 266,104 C276,94 292,92 304,100 C316,96 328,104 334,116 C324,124 314,124 308,132 C300,140 292,146 286,158 C280,166 276,170 270,170 L254,170 C252,156 246,146 240,140 C236,134 232,128 232,122 Z"/>
-    <path d="M270,82 C280,72 298,74 302,86 C296,96 282,96 270,82Z M310,90 c6,-4 12,0 10,6 c-5,4 -10,2 -10,-6z"/>
-    <path d="M120,230 L170,230 L170,250 C160,262 160,276 150,290 C146,306 136,318 128,326 C122,318 120,304 116,292 C110,280 100,272 92,262 C86,252 92,240 104,236 C110,232 116,234 120,230 Z"/>
-    <path d="M158,298 c4,-4 9,0 7,8 c-2,6 -8,5 -7,-8z"/>
-    <path d="M250,230 L300,230 C310,236 318,246 316,258 C312,270 302,280 296,294 C290,308 282,320 276,330 C272,318 270,304 266,290 C258,276 250,262 248,250 C246,242 247,236 250,230 Z"/>`;
+  const spokes = [0,45,90,135,180,225,270,315].map(a => `<use href="#wspoke" transform="rotate(${a} 200 200)"/>`).join('');
+  const studs = [0,45,135,180,225,315].map(a => { const r=a*Math.PI/180, x=200+151*Math.cos(r), y=200+151*Math.sin(r);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="url(#wbrass)" stroke="#6b4a0e" stroke-width="1"/>`; }).join('');
+  const rivets = [...Array(8)].map((_,i) => { const r=(i*45+22.5)*Math.PI/180; return `<circle cx="${(200+45*Math.cos(r)).toFixed(1)}" cy="${(200+45*Math.sin(r)).toFixed(1)}" r="2.4" fill="#7a5512"/>`; }).join('');
   const roll = S.rolled ? '' : 'wroll'; S.rolled = true;
   return `<div class="card wheelcard"><div class="wt">수레바퀴 예화 · 그리스도 중심의 삶</div>
   <div class="ws">그리스도를 중심으로 말씀 · 기도 · 교제 · 증거가 균형 있게 굴러갑니다</div>
-  <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="수레바퀴 예화: 가운데 그리스도, 위 기도, 아래 말씀, 왼쪽 증거, 오른쪽 교제, 테두리 그리스도인의 순종하는 생활">
+  <svg class="wheel" viewBox="-22 -22 444 444" role="img" aria-label="수레바퀴 예화: 나무 조타륜 가운데 그리스도, 위 기도, 아래 말씀, 왼쪽 증거, 오른쪽 교제, 테두리 그리스도인의 순종하는 생활">
   <defs>
-    <path id="wtop" d="M42,200 A158,158 0 0,1 358,200"/><path id="wbot" d="M18,200 A182,182 0 0,0 382,200"/>
-    <clipPath id="wq">${Q.map(p=>`<path d="${p}"/>`).join('')}</clipPath>
+    <radialGradient id="wrimg" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="171">
+      <stop offset=".77" stop-color="#3d1c08"/><stop offset=".80" stop-color="#8c4d22"/><stop offset=".87" stop-color="#c58547"/><stop offset=".93" stop-color="#9a5a2a"/><stop offset="1" stop-color="#3d1c08"/></radialGradient>
+    <linearGradient id="wspk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a220b"/><stop offset=".3" stop-color="#c98a4b"/><stop offset=".55" stop-color="#9a5627"/><stop offset="1" stop-color="#3d1c08"/></linearGradient>
+    <radialGradient id="wbrass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff4c9"/><stop offset=".45" stop-color="#e0b44c"/><stop offset="1" stop-color="#9a6d18"/></radialGradient>
+    <radialGradient id="whubw" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#8a4520"/><stop offset=".7" stop-color="#4f220c"/><stop offset="1" stop-color="#2e1205"/></radialGradient>
+    <filter id="wgrain" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.2" numOctaves="3" seed="7" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 .22  0 0 0 0 .1  0 0 0 0 .03  1.6 0 0 0 -.62" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
+    <filter id="wsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#2a1404" flood-opacity=".45"/></filter>
+    <filter id="wbig" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2a1404" flood-opacity=".4"/></filter>
+    <g id="wspoke">
+      <path d="M244,193 L334,195.5 L334,204.5 L244,207 Z" fill="url(#wspk)"/>
+      <rect x="368" y="195" width="12" height="10" fill="url(#wspk)"/>
+      <rect x="372" y="193.2" width="4.5" height="13.6" rx="1.2" fill="url(#wbrass)"/>
+      <ellipse cx="390" cy="200" rx="11" ry="9.5" fill="url(#wspk)"/>
+      <rect x="399" y="195.5" width="6" height="9" fill="url(#wspk)"/>
+      <ellipse cx="410" cy="200" rx="7" ry="7.8" fill="url(#wspk)"/>
+    </g>
+    <path id="wtop" d="M56,200 A144,144 0 0,1 344,200"/><path id="wbot" d="M42,200 A158,158 0 0,0 358,200"/>
   </defs>
   <g class="${roll}">
-    <circle cx="200" cy="200" r="194" fill="#fdfaf2" stroke="${NAVY}" stroke-width="6"/>
-    <circle cx="200" cy="200" r="148" fill="#fff" stroke="${NAVY}" stroke-width="3"/>
-    <text font-size="30" font-weight="800" fill="${NAVY}" letter-spacing="14"><textPath href="#wtop" startOffset="50%" text-anchor="middle">그리스도인의</textPath></text>
-    <text font-size="30" font-weight="800" fill="${NAVY}" letter-spacing="14"><textPath href="#wbot" startOffset="50%" text-anchor="middle">순종하는 생활</textPath></text>
-    <g clip-path="url(#wq)">
-      <rect x="0" y="0" width="400" height="400" fill="#e7eff7"/>
-      <g fill="none" stroke="#c4d5e6" stroke-width="1.2"><ellipse cx="200" cy="200" rx="70" ry="140"/><ellipse cx="200" cy="200" rx="115" ry="140"/><ellipse cx="200" cy="200" rx="140" ry="70"/><ellipse cx="200" cy="200" rx="140" ry="115"/></g>
-      <g fill="${NAVY}">${LAND}</g>
+    <g filter="url(#wbig)">
+      <g filter="url(#wgrain)">${spokes}</g>
+      <circle cx="200" cy="200" r="151" fill="none" stroke="url(#wrimg)" stroke-width="40" filter="url(#wgrain)"/>
     </g>
-    <g fill="none" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round">${Q.map(p=>`<path d="${p}"/>`).join('')}</g>
+    <circle cx="200" cy="200" r="135" fill="none" stroke="#d9ad4f" stroke-width="1.6" opacity=".85"/>
+    <circle cx="200" cy="200" r="167" fill="none" stroke="#d9ad4f" stroke-width="1.6" opacity=".85"/>
+    ${studs}
+    <g font-family="'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif" font-size="23" font-weight="800" fill="#f6d98c" letter-spacing="11" stroke="#2e1205" stroke-width="2.2" paint-order="stroke">
+      <text><textPath href="#wtop" startOffset="50%" text-anchor="middle">그리스도인의</textPath></text>
+      <text><textPath href="#wbot" startOffset="50%" text-anchor="middle">순종하는 생활</textPath></text>
+    </g>
   </g>
-  ${arms}
-  <g class="whub" data-a="tab" data-v="bible">
-    <circle cx="200" cy="200" r="34" fill="#fff" stroke="${NAVY}" stroke-width="5"/>
-    <circle cx="200" cy="200" r="27" fill="none" stroke="${NAVY}" stroke-width="1.5"/>
-    <text x="200" y="204" text-anchor="middle" font-size="11.5" font-weight="900" fill="${NAVY}">그리스도</text>
+  ${plates}
+  <g class="whub" data-a="tab" data-v="bible" filter="url(#wsh)">
+    <circle cx="200" cy="200" r="54" fill="url(#wbrass)" stroke="#6b4a0e" stroke-width="1.5"/>
+    ${rivets}
+    <circle cx="200" cy="200" r="39" fill="url(#whubw)" stroke="#6b4a0e" stroke-width="2"/>
+    <path d="M200 174v24M191 182h18" stroke="#f0cf78" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="200" y="217" text-anchor="middle" font-family="'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif" font-size="13" font-weight="900" fill="#f6d98c">그리스도</text>
   </g>
   </svg>
   <div class="wprog">${d===today()?'오늘':fmtDate(d)} 채운 바퀴살 ${n} / 4 ${n===4?'🎉 온전히 굴러가요!':''}</div>
   <div class="wleg"><span>↕ <b style="color:${CATS.prayer.color}">기도</b> · <b style="color:${CATS.word.color}">말씀</b> — 하나님과의 관계</span><span>↔ <b style="color:${CATS.witness.color}">증거</b> · <b style="color:${CATS.fellow.color}">교제</b> — 사람과의 관계</span></div>
-  <div class="small mut" style="margin-top:6px">가운데를 누르면 성경이, 바퀴살 글자를 누르면 그 기록이 열려요</div></div>`;
+  <div class="small mut" style="margin-top:6px">가운데를 누르면 성경이, 명판을 누르면 그 기록이 열려요</div></div>`;
 }
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
