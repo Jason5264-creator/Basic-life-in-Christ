@@ -141,6 +141,7 @@ html[lang=en] #appNote #topmenu button{flex:0 0 auto;font-size:12.5px;padding:7p
 #appNote .evening .mevtabs button.on{background:#f3ecdc;color:#1a2f52}
 #appNote .mevdate{position:relative;font-size:12.5px;opacity:.75;margin-top:12px}
 #appNote .mevtext{cursor:pointer;position:relative;margin-top:14px!important;font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-size:19px;line-height:1.7;font-weight:700;margin-top:8px;word-break:keep-all}
+html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdprev p{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",var(--bfont,serif);word-break:normal}
 #appNote .mevload{font-size:15px;opacity:.7;font-weight:400}
 #appNote .mevref{position:relative;text-align:right;font-weight:800;font-size:14.5px;margin-top:10px}
 #appNote .mevref small{font-weight:400;opacity:.7}
@@ -1658,7 +1659,7 @@ function guideHTML_EN(back){
     <h4>📅 Reading plan</h4>
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
     <h4>⚙︎ Bible settings</h4>
-    <ul><li><b>Translation</b>: WEB and KJV (English) and 개역개정 (Korean) are built in. You can add other translations from a txt file in "Gen1:1 text" format.</li>
+    <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. You can add other translations from a txt file in "Gen1:1 text" format.</li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
       <li>Tap the <b>🧭 Notes</b> tab at the bottom to return to Basic Life.</li></ul>`)}
   ${sec('📲','Install as an app',`
@@ -1834,7 +1835,7 @@ function guideHTML(){
     <h4>📅 읽기표</h4>
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.
     <h4>⚙︎ 성경 설정</h4>
-    <ul><li><b>번역본</b>: 기본 개역개정. "창1:1 본문" 형식의 txt 파일로 다른 번역본을 추가할 수 있어요.</li>
+    <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). "창1:1 본문" 형식의 txt 파일로 다른 번역본을 추가할 수 있어요.</li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
       <li>아래 <b>🧭 노트</b> 탭을 누르면 베이식 Life로 돌아와요.</li></ul>`)}
   ${sec('📲','앱으로 설치',`
@@ -2777,7 +2778,9 @@ function segProgress(s,ctx){const vs=segVerses(s);let r=0;for(const x of vs) if(
 function dayProgress(date){let r=0,n=0;for(const s of planFor(date)){const p=segProgress(s,date);r+=p.r;n+=p.n;}return {r,n};}
 function refLabel(k){const [b,c,v]=k.split('.').map(Number);return `${BOOKS[b].ko} ${c}:${v}`;}
 /* 앱과 함께 올려 둔 영어 성경 (처음 고를 때 한 번 받아 이 폰에 저장) */
-const BUILTIN_TR={web:{name:'World English Bible (WEB)',file:'bible/web.json.gz'},kjv:{name:'King James Version (KJV)',file:'bible/kjv.json.gz'}};
+const BUILTIN_TR={web:{name:'World English Bible (WEB)',file:'bible/web.json.gz',ko:'영어',en:'English',mb:'1.3'},
+  kjv:{name:'King James Version (KJV)',file:'bible/kjv.json.gz',ko:'영어',en:'English',mb:'1.3'},
+  ben:{name:'বাংলা বাইবেল (IRV)',file:'bible/ben.json.gz',ko:'방글라어 · IRV © Bridge Connectivity Solutions, CC BY-SA 4.0',en:'Bengali · IRV © Bridge Connectivity Solutions, CC BY-SA 4.0',mb:'1.6'}};
 const trName=id=>id==='krv'?'개역개정':BUILTIN_TR[id]?BUILTIN_TR[id].name:((TRS.find(t=>t.id===id)||{}).name||'번역본');
 async function fetchBuiltin(id){
   const r=await fetch(BUILTIN_TR[id].file); if(!r.ok) throw new Error('HTTP '+r.status);
@@ -3224,17 +3227,21 @@ $('#vClose').onclick=closeModals;
 $('#voice').addEventListener('click',e=>{if(e.target===$('#voice'))closeModals();});
 
 /* ───────── 번역본 ───────── */
+/* 방글라어: 폰에 벵골 글꼴이 없어도 바르게 보이도록 웹 글꼴을 불러와요 */
+function bnFont(){ const on=TRID==='ben'; document.documentElement.classList.toggle('tr-bn',on);
+  if(on && !document.getElementById('gf-bn')){ const l=document.createElement('link'); l.id='gf-bn'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap'; document.head.appendChild(l); } }
 async function useTranslation(id){
   try{
     BIBLE = id==='krv' ? BASE : await idbGet('tr:'+id);
-    if(!BIBLE && BUILTIN_TR[id]){ toast(HUB.en?'Downloading the English Bible…':'영어 성경을 받는 중…',8000); BIBLE=await fetchBuiltin(id); toast(HUB.en?'English Bible ready ✓':'영어 성경을 받았어요 ✓'); }
+    if(!BIBLE && BUILTIN_TR[id]){ toast(HUB.en?'Downloading '+trName(id)+'…':trName(id)+' 받는 중…',8000); BIBLE=await fetchBuiltin(id); toast(HUB.en?'Ready ✓':'다 받았어요 ✓'); }
     if(!BIBLE) throw new Error('저장된 번역본을 찾지 못했어요');
     TRID=id; LS.set('mv-tr',id);
   }catch(e){ toast(e.message); BIBLE=BASE; TRID='krv'; LS.set('mv-tr','krv'); }
+  bnFont();
 }
 function rerender(){ if(st.mode==='plan') openPlanDay(st.date); else openChapter(st.b,st.c); }
 function renderSettings(){
-  const rows=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?'English · downloads once (1.3MB)':'영어 · 처음 한 번 받아요 (1.3MB)'})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
+  const rows=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
   $('#fsRange').value=LS.get('mv-fs',19);
   $('#lhRange').value=LS.get('mv-lh',RD_DEF.lh); $('#vgRange').value=LS.get('mv-vg',RD_DEF.vg);
