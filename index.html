@@ -384,7 +384,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.4.0',
+  version:'1.4.1',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -551,7 +551,7 @@ const CATS = {
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[]},
   fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[]},
   disciple:{name:'양육', icon:'🌱', color:'#a8822a', desc:'양육하고 양육받는 만남, 교재, 과제를 기록합니다.', subs:[]},
-  diary:   {name:'일기', icon:'📔', color:'#c0577f', desc:'하루를 돌아보며 하나님과 동행한 이야기를 적습니다.', subs:[]},
+  diary:   {name:'일기', icon:'📔', color:'#c0577f', desc:'하루를 돌아보며 하나님과 동행한 이야기를 적습니다.', subs:[], photos:true},
   reading: {name:'독서', icon:'📚', color:'#8a5a3c', desc:'신앙 도서를 읽으며 마음에 남은 문장과 깨달음, 삶의 적용을 기록합니다.', subs:[], photos:true},
 };
 const F = (k,label,type='area',ph='') => ({k,label,type,ph});
@@ -581,7 +581,7 @@ const HINT = {
   'prayer.thanks':'오늘 베푸신 은혜를 구체적으로 세어 봅니다.',
   'prayer.inter':'다른 사람을 위해 기도합니다. 응답받으면 아래에서 체크해 두세요.',
   'prayer.petition':'나의 필요를 아뢰고, 응답을 기록해 둡니다.',
-  'diary':'오늘 있었던 일과 마음을 솔직하게 적고, 그 안에서 만난 하나님의 은혜를 찾아보세요.',
+  'diary':'오늘 있었던 일과 마음을 솔직하게 적고, 그 안에서 만난 하나님의 은혜를 찾아보세요. 기억하고 싶은 순간은 📷 사진으로 남겨 두세요.',
   'reading':'책 제목과 읽은 범위를 적고, 마음에 남은 문장은 옮겨 적거나 📷 사진으로 찍어 두세요. 다 읽으면 "다 읽음"을 골라 주세요.',
 };
 const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서']];
@@ -819,7 +819,7 @@ async function addPhotos(files){
 async function renderPics(){
   const box=$('#pics'); if(!box || !ED) return;
   const ids = ED.r.photos || [];
-  if(!ids.length){ box.innerHTML = '<div class="small mut">책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.</div>'; return; }
+  if(!ids.length){ box.innerHTML = `<div class="small mut">${ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
   const out = [];
   for(const id of ids){ const ph = await get('photos', id); if(!ph || !ED) continue;
     const u = URL.createObjectURL(ph.blob); ED.urls.push(u);
@@ -1037,7 +1037,9 @@ function guideHTML(){
   ${sec('📔','일기장',`
     <ul><li>맨 윗줄 <b>일기장 › 📔 오늘 일기 쓰기</b>를 누르면 오늘 일기가 열려요. 이미 썼다면 그 일기가 다시 열려요.</li>
       <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요.</li>
-      <li>지난 일기는 <b>일기 목록 보기</b> 또는 아래 탭 📔 일기에서 봐요.</li></ul>`)}
+      <li><b>📷 사진</b>: 아래 <b>+ 사진 추가</b>로 카메라로 찍거나 앨범에서 여러 장을 넣어요. 누르면 크게 보이고 ✕ 로 지워요.</li>
+      <li><b>🎙 녹음</b>: 하루를 목소리로 남길 수도 있어요.</li>
+      <li>지난 일기는 <b>일기 목록 보기</b> 또는 아래 탭 📔 일기에서 봐요. 사진이 있는 일기는 목록에 📷 표시가 붙어요.</li></ul>`)}
   ${sec('📚','독서 기록장',`
     신앙 도서를 읽으며 글 · 사진 · 목소리로 기록해요.
     <h4>기록하기</h4>
