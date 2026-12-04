@@ -411,7 +411,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.7.6',
+  version:'1.7.7',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -629,7 +629,11 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','스펄전 · 매일 아침 · 저녁':'Spurgeon · every morning · evening','리처드 십스':'Richard Sibbes','로버트 머레이 맥체인':'Robert Murray M’Cheyne','앤드류 보나르 엮음':'ed. Andrew Bonar','오스왈드 챔버스':'Oswald Chambers','매일 묵상':'daily devotional','19세기':'19th century',
+'“상한 갈대를 꺾지 아니하며 꺼져가는 심지를 끄지 아니하고” — 연약한 신자를 끝까지 붙드시는 그리스도의 온유를 풀어낸 청교도 설교':'“A bruised reed shall he not break, and smoking flax shall he not quench” — Puritan sermons on Christ’s tenderness that holds weak believers to the end.',
+'맥체인 성경 읽기표를 만든 스코틀랜드 목사의 생애와 편지 · 설교 — 29세에 세상을 떠났지만 거룩한 삶으로 지금도 많은 이를 깨워요':'The life, letters and sermons of the Scottish minister who made the M’Cheyne reading plan — he died at 29, yet his holy life still awakens many.',
+'맥체인이 던디 성 베드로 교회에서 전한 설교집 (19세기 판 스캔본 목록)':'Sermons M’Cheyne preached at St Peter’s, Dundee (list of scanned 19th-century editions).',
+'“나의 최선을 그분의 최고를 위해” — 날마다 한 편씩 읽는 묵상집. 공식 사이트에서 오늘의 묵상을 읽을 수 있어요':'A devotional to read one day at a time. Today’s reading is on the official site.',
 '“영으로써 몸의 행실을 죽이면 살리니” — 옥스퍼드 학생들에게 전한 설교를 엮은 책. 날마다 죄를 죽이며 거룩하게 사는 길을 가르쳐요':'“If ye through the Spirit do mortify the deeds of the body, ye shall live” — sermons first preached to Oxford students, on putting sin to death daily and living in holiness.',
 '성부 · 성자 · 성령 하나님과 각각 사랑의 교제를 누리는 삶을 풀어낸 오웬의 대표 경건 설교':'Owen’s devotional classic on enjoying distinct communion in love with the Father, the Son and the Holy Spirit.',
 '“아버지여 내게 주신 자들도 나 있는 곳에 나와 함께 있어” — 오웬이 마지막으로 남긴 글. 믿음으로 그리스도의 영광을 바라보는 묵상':'“Father, I will that they also, whom thou hast given me, be with me where I am” — Owen’s last work, a meditation on beholding the glory of Christ by faith.','신앙 우화':'Christian allegory',
@@ -1223,9 +1227,13 @@ const LIB_SERMONS = [
   ['죄 죽이기','Of the Mortification of Sin in Believers','존 오웬 · 1656 · 로마서 8:13','“영으로써 몸의 행실을 죽이면 살리니” — 옥스퍼드 학생들에게 전한 설교를 엮은 책. 날마다 죄를 죽이며 거룩하게 사는 길을 가르쳐요','https://ccel.org/ccel/owen/mort'],
   ['하나님과의 교제','Of Communion with God','존 오웬 · 1657 · 고린도후서 13:14','성부 · 성자 · 성령 하나님과 각각 사랑의 교제를 누리는 삶을 풀어낸 오웬의 대표 경건 설교','https://ccel.org/ccel/owen/communion'],
   ['그리스도의 영광','Meditations on the Glory of Christ','존 오웬 · 1684 · 요한복음 17:24','“아버지여 내게 주신 자들도 나 있는 곳에 나와 함께 있어” — 오웬이 마지막으로 남긴 글. 믿음으로 그리스도의 영광을 바라보는 묵상','https://ccel.org/ccel/owen/glory'],
+  ['상한 갈대','The Bruised Reed','리처드 십스 · 1630 · 이사야 42:3','“상한 갈대를 꺾지 아니하며 꺼져가는 심지를 끄지 아니하고” — 연약한 신자를 끝까지 붙드시는 그리스도의 온유를 풀어낸 청교도 설교','https://www.monergism.com/bruised-reed-ebook'],
+  ['맥체인의 생애와 유고','Memoir and Remains of R. M. M’Cheyne','로버트 머레이 맥체인 · 1843 · 앤드류 보나르 엮음','맥체인 성경 읽기표를 만든 스코틀랜드 목사의 생애와 편지 · 설교 — 29세에 세상을 떠났지만 거룩한 삶으로 지금도 많은 이를 깨워요','https://www.gutenberg.org/ebooks/15251'],
+  ['맥체인 설교집','Sermons of Robert Murray M’Cheyne','로버트 머레이 맥체인 · 19세기','맥체인이 던디 성 베드로 교회에서 전한 설교집 (19세기 판 스캔본 목록)','https://onlinebooks.library.upenn.edu/webbin/who/M%27Cheyne%2c%20Robert%20Murray%2c%201813%2d1843'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
+  ['주님은 나의 최고봉','My Utmost for His Highest','오스왈드 챔버스 · 1927 · 매일 묵상','“나의 최선을 그분의 최고를 위해” — 날마다 한 편씩 읽는 묵상집. 공식 사이트에서 오늘의 묵상을 읽을 수 있어요','https://utmost.org/'],
   ['천로역정',"The Pilgrim's Progress",'존 번연 · 1678 · 신앙 우화','멸망의 도시를 떠나 하늘의 도성으로 가는 순례자 “크리스천”의 여정 — 감옥에서 쓴 신앙 우화, 성경 다음으로 많이 번역된 책 중 하나','https://www.gutenberg.org/ebooks/131'],
   ['그리스도 안에 거하라','Abide in Christ','앤드류 머레이 · 31일 묵상','요한복음 15장의 “내 안에 거하라”를 31일 동안 한 장씩 묵상하는 책','https://www.biblestudytools.com/classics/murray-abide-christ'],
   ['그리스도를 본받아','The Imitation of Christ','토마스 아 켐피스 · 15세기','성경 다음으로 많이 읽혔다는 경건의 고전','https://ccel.org/ccel/kempis/imitation.html'],
@@ -1596,7 +1604,7 @@ function guideHTML_EN(back){
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
       <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
-      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Bonhoeffer, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, M’Cheyne, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
     <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
@@ -1773,7 +1781,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬의 설교, 본회퍼의 글과 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 맥체인의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
