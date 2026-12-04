@@ -407,7 +407,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.6.1',
+  version:'1.6.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -749,6 +749,8 @@ const LIB_SERMONS = [
   ['믿음에 의한 구원','Salvation by Faith','존 웨슬리 · 1738 · 에베소서 2:8','올더스게이트 체험 직후 옥스퍼드 대학에서 전한 설교 — “너희가 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니”','https://ccel.org/ccel/wesley/sermons.v.i.html'],
   ['성경적 구원의 길','The Scripture Way of Salvation','존 웨슬리 · 1765 · 에베소서 2:8','“믿음과 구원, 이 두 단어에 성경 전체의 핵심이 담겨 있다”','https://www.wordsofwesley.com/libtext.cfm?srm=43'],
   ['다 이루었다','It Is Finished!','스펄전 · 1861 · 요한복음 19:30','십자가 위 주님의 마지막 외침을 풀어낸 스펄전의 대표 설교',SPS('it-is-finished')],
+  ['그리스도를 위해 박해를 견디라','Enduring Persecution for Christ','존 칼빈 · 16세기 · 히브리서 13:13','“영문 밖으로 그에게 나아가자” — 그리스도의 치욕을 함께 지는 신앙을 권면한 칼빈의 설교','https://biblehub.com/sermons/auth/various/calvin_--_enduring_persecution_for_christ.htm'],
+  ['칼빈 설교집','Three Volumes of Sermons','존 칼빈 · 제네바 설교','제네바 성 베드로 교회에서 강해한 칼빈의 설교 모음','https://ccel.org/ccel/calvin/sermons'],
   ['승리하는 삶','The Overcoming Life','D. L. 무디 · 설교집','“세상을 이기는 승리는 이것이니 우리의 믿음이니라” — 믿음으로 세상과 자기를 이기는 삶에 대한 무디의 설교 모음','https://www.gutenberg.org/files/33015/33015-h/33015-h.htm'],
   ['놀라운 사랑','Wondrous Love','D. L. 무디 · 1876 · 복음 설교집','영국 부흥 집회에서 전한 복음 설교 모음 — 죄인을 찾아오시는 하나님의 사랑','https://www.gutenberg.org/files/33520/33520-h/33520-h.htm'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
@@ -757,6 +759,7 @@ const LIB_BOOKS = [
   ['그리스도 안에 거하라','Abide in Christ','앤드류 머레이 · 31일 묵상','요한복음 15장의 “내 안에 거하라”를 31일 동안 한 장씩 묵상하는 책','https://www.biblestudytools.com/classics/murray-abide-christ'],
   ['그리스도를 본받아','The Imitation of Christ','토마스 아 켐피스 · 15세기','성경 다음으로 많이 읽혔다는 경건의 고전','https://ccel.org/ccel/kempis/imitation.html'],
   ['고백록','Confessions','아우구스티누스 · 4세기','방황하던 젊은 날과 회심을 하나님께 올려 드린 기도의 고백','https://ccel.org/a/augustine/confessions/confessions.html'],
+  ['기독교 강요 (1권)','Institutes of the Christian Religion','존 칼빈 · 1536/1559','“하나님을 아는 지식과 우리 자신을 아는 지식” — 종교개혁 신학을 집대성한 칼빈의 대표작','https://www.gutenberg.org/cache/epub/45001/pg45001-images.html'],
 ];
 function easterOf(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return `${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`; }
 function seasonsOf(y){
@@ -1119,7 +1122,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 주고, 카드 버튼 이름도 그 절기로 바뀌어요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전 설교</b>: 스펄전 설교를 날마다 한 편씩 읽을 수 있어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈의 설교, 본회퍼의 글과 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>모두 영어 원문 사이트로 연결돼요. <b>🌐 한국어 번역</b>을 누르면 구글 번역으로 열려요. 번역이 잘 안 열리면 원문을 연 뒤 브라우저 번역 기능(크롬 ⋮ › 번역)을 써 보세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
