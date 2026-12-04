@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f3a5f">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="베이식 Life">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>베이식 Life</title>
 <style>
 html,body{margin:0}
@@ -363,6 +369,9 @@ window.HUB = {
   }
 };
 document.addEventListener('visibilitychange', () => { if(document.hidden && !HUB.mic.busy) HUB.mic.off(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); HUB.installEvt = e; });
+window.addEventListener('appinstalled', () => { HUB.installEvt = null; });
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 HUB.setZoom(HUB.zoom());
 </script>
 <div id="appNote">
@@ -823,6 +832,12 @@ async function openSettings(){
       <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
       <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
     </div>
+    <div class="card"><div class="ctitle">📲 앱으로 설치</div>
+      ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '<div class="small mt" style="color:#2e9a6f">✓ 지금 앱으로 실행 중이에요</div>'
+      : `<div class="small mut mt">홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.</div>
+        ${/iphone|ipad|ipod/i.test(navigator.userAgent) ? '<div class="small mt" style="line-height:1.7">아이폰: Safari 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b></div>'
+        : '<button class="btn primary full mt" data-a="install">📲 홈 화면에 설치하기</button>'}`}
+    </div>
     <div class="card setsec"><div class="ctitle">백업</div>
       <button class="btn primary" data-a="export">💾 백업 파일 내보내기 (녹음 · 성경 기록 포함)</button>
       <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -930,6 +945,8 @@ document.addEventListener('click', async e => {
     case 'bopen': { const ref=ED.r.f[v]||''; if(!HUB.bible.parse(ref)){ toast('구절 주소를 알아보지 못했어요. 예) 요한복음 3:16'); break; }
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
     case 'export': exportJSON(); break;
+    case 'install': if(HUB.installEvt){ HUB.installEvt.prompt(); HUB.installEvt.userChoice.then(c => { if(c.outcome==='accepted') toast('홈 화면에 설치했어요'); HUB.installEvt=null; }); }
+      else toast('브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요'); break;
     case 'exporttxt': exportTXT(); break;
     case 'persist': try { const ok=await navigator.storage.persist(); toast(ok?'자동 삭제 방지가 설정됐어요':'브라우저가 요청을 거절했어요. 백업을 꼭 해 주세요'); } catch(e){ toast('지원하지 않는 브라우저예요'); } break;
   }

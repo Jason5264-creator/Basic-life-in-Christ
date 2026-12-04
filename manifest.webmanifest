@@ -1,0 +1,18 @@
+{
+  "name": "베이식 Life — 그리스도 안에서 기본 삶",
+  "short_name": "베이식 Life",
+  "description": "말씀 · 기도 · 교제 · 증거 · 양육 · 일기를 기록하는 그리스도인의 기본 생활 노트",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3ee",
+  "theme_color": "#1f3a5f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
