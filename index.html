@@ -65,7 +65,7 @@ body.app-memo{background:#faf8f4}
 #appNote .datebox{position:relative;flex:1;text-align:center;cursor:pointer}
 #appNote .datebox input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 #appNote .hero .big{font-size:28px;font-weight:800}
-#appNote .mstat{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px;text-align:center}
+#appNote .mstat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
 #appNote .mstat b{display:block;font-size:20px}
 #appNote .mstat span{font-size:12px;color:var(--mut)}
 #appNote .week{display:grid;grid-template-columns:44px repeat(7,1fr);gap:6px 2px;font-size:12px;text-align:center;align-items:center}
@@ -99,6 +99,13 @@ body.app-memo{background:#faf8f4}
 #appNote .bkbar .bkb{display:flex;gap:8px}
 #appNote .bkbar .bkb button{flex:1;border:0;border-radius:10px;padding:9px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#d0682e;color:#fff}
 #appNote .bkbar .bkb button.later{flex:0 0 auto;padding:9px 14px;background:#fff;color:#8a4b12;border:1px solid #f3cf9b}
+#appNote .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#appNote .pic{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+#appNote .pic img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+#appNote .pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;cursor:pointer}
+#appNote #picView{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
+#appNote #picView.hidden{display:none}
+#appNote #picView img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 #appNote .vnotes{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 /* 상단 펼침 메뉴 */
 #appNote header{flex-wrap:wrap}
@@ -377,7 +384,7 @@ body.app-memo{background:#faf8f4}
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.3.0',
+  version:'1.4.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -428,6 +435,7 @@ HUB.setZoom(HUB.zoom());
 <main id="main"></main>
 <nav id="nav"></nav>
 <div id="sheet" class="sheet hidden"></div>
+<div id="picView" class="hidden" data-a="closepic"></div>
 <div id="toast"></div>
 </div>
 <div id="appBible" class="app-off">
@@ -544,6 +552,7 @@ const CATS = {
   fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[]},
   disciple:{name:'양육', icon:'🌱', color:'#a8822a', desc:'양육하고 양육받는 만남, 교재, 과제를 기록합니다.', subs:[]},
   diary:   {name:'일기', icon:'📔', color:'#c0577f', desc:'하루를 돌아보며 하나님과 동행한 이야기를 적습니다.', subs:[]},
+  reading: {name:'독서', icon:'📚', color:'#8a5a3c', desc:'신앙 도서를 읽으며 마음에 남은 문장과 깨달음, 삶의 적용을 기록합니다.', subs:[], photos:true},
 };
 const F = (k,label,type='area',ph='') => ({k,label,type,ph});
 const SCHEMA = {
@@ -559,6 +568,7 @@ const SCHEMA = {
   'witness':  [F('person','대상자','line','이름'), F('place','장소 · 방법','line','예) 학교 식당, 다리 예화'), F('text','나눈 내용'), F('response','반응'), F('next','다음 단계 · 기도 제목')],
   'fellow':   [F('person','함께한 사람','line'), F('place','장소 · 모임','line'), F('word','나눈 말씀','line','예) 빌립보서 4:6–7'), F('text','나눔 · 교제 내용')],
   'diary':    [F('title','제목','line','예) 비 오는 날의 감사'), F('mood','오늘의 마음','select',['😊 기쁨','😌 평안','🙏 감사','😢 슬픔','😟 걱정','😩 힘듦']), F('text','오늘의 일기'), F('grace','오늘 받은 은혜 · 내일의 다짐')],
+  'reading':  [F('book','책 제목','line','예) 그리스도를 본받아'), F('author','저자','line','예) 토마스 아 켐피스'), F('range','읽은 범위','line','예) 1–3장, 12–58쪽'), F('status','읽기 상태','select',['읽는 중','다 읽음']), F('quote','마음에 남은 문장','area','밑줄 그은 문장을 옮겨 적거나, 아래에서 사진으로 찍어 두세요'), F('text','느낀 점 · 묵상'), F('apply','삶에 적용할 것')],
   'disciple': [F('person','대상 (양육자/양육받는 사람)','line'), F('role','구분','select',['양육함','양육받음']), F('material','교재 · 주제','line','예) 그리스도인의 생활 1과'), F('text','내용'), F('homework','과제 · 다음 만남')],
 };
 const HINT = {
@@ -572,9 +582,10 @@ const HINT = {
   'prayer.inter':'다른 사람을 위해 기도합니다. 응답받으면 아래에서 체크해 두세요.',
   'prayer.petition':'나의 필요를 아뢰고, 응답을 기록해 둡니다.',
   'diary':'오늘 있었던 일과 마음을 솔직하게 적고, 그 안에서 만난 하나님의 은혜를 찾아보세요.',
+  'reading':'책 제목과 읽은 범위를 적고, 마음에 남은 문장은 옮겨 적거나 📷 사진으로 찍어 두세요. 다 읽으면 "다 읽음"을 골라 주세요.',
 };
-const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육'],['diary','📔','일기']];
-const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장']];
+const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서']];
+const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
 
 /* ========= 유틸 ========= */
 const $ = (s,el=document) => el.querySelector(s);
@@ -599,8 +610,8 @@ const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload
 
 /* ========= 저장소 (IndexedDB) ========= */
 let DB;
-function openDB(){ return new Promise((res,rej)=>{ const q=indexedDB.open('basic-note',1);
-  q.onupgradeneeded=()=>{ const d=q.result; d.createObjectStore('records',{keyPath:'id'}); d.createObjectStore('audios',{keyPath:'id'}); };
+function openDB(){ return new Promise((res,rej)=>{ const q=indexedDB.open('basic-note',2);
+  q.onupgradeneeded=()=>{ const d=q.result; for(const n of ['records','audios','photos']) if(!d.objectStoreNames.contains(n)) d.createObjectStore(n,{keyPath:'id'}); };
   q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
 const store = (n,m='readonly') => DB.transaction(n,m).objectStore(n);
 const req = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
@@ -611,10 +622,10 @@ const all = s => req(store(s).getAll());
 
 let RECS = [];
 async function saveRec(r){ r.updated=Date.now(); await put('records', r); const i=RECS.findIndex(x=>x.id===r.id); if(i<0) RECS.push(r); else RECS[i]=r; }
-function newRec(cat,sub,date){ return {id:uid(), cat, sub:sub||'', date:date||today(), f: cat==='disciple'?{role:'양육함'}:{}, audios:[], created:Date.now(), updated:Date.now()}; }
-function isEmpty(r){ return !Object.entries(r.f||{}).some(([k,v]) => k!=='role' && String(v).trim()) && !(r.audios||[]).length; }
-function titleOf(r){ const f=r.f||{}; return f.title || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || '(제목 없음)'; }
-function snippetOf(r){ const t=titleOf(r); for(const fd of schemaOf(r)){ const v=String(r.f[fd.k]||'').trim(); if(v && v!==t && fd.type!=='select') return v.slice(0,90); } return ''; }
+function newRec(cat,sub,date){ return {id:uid(), cat, sub:sub||'', date:date||today(), f: cat==='disciple'?{role:'양육함'}:cat==='reading'?{status:'읽는 중'}:{}, audios:[], photos:[], created:Date.now(), updated:Date.now()}; }
+function isEmpty(r){ return !Object.entries(r.f||{}).some(([k,v]) => k!=='role' && k!=='status' && String(v).trim()) && !(r.audios||[]).length && !(r.photos||[]).length; }
+function titleOf(r){ const f=r.f||{}; if(r.cat==='reading' && f.book) return f.book + (f.range ? ` · ${f.range}` : ''); return f.title || f.book || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || '(제목 없음)'; }
+function snippetOf(r){ if(r.cat==='reading'){ const f=r.f||{}; return String(f.quote||f.text||f.apply||f.author||'').trim().slice(0,90); } const t=titleOf(r); for(const fd of schemaOf(r)){ const v=String(r.f[fd.k]||'').trim(); if(v && v!==t && fd.type!=='select') return v.slice(0,90); } return ''; }
 const has = (date,cat,sub) => RECS.filter(r => r.date===date && r.cat===cat && (sub==null || r.sub===sub));
 
 /* ========= 상태 ========= */
@@ -629,7 +640,11 @@ function render(){
 }
 function menuLinks(c){
   const C=CATS[c];
-  if(c==='diary') return [['📔 오늘 일기 쓰기','diarytoday','',1],['📚 일기 목록 보기','gosub','diary|']];
+  if(c==='diary') return [['📔 오늘 일기 쓰기','diarytoday','',1],['📒 일기 목록 보기','gosub','diary|']];
+  if(c==='reading'){
+    const cur = RECS.filter(r => r.cat==='reading' && r.f.book && r.f.status!=='다 읽음').sort((a,b) => b.date.localeCompare(a.date) || (b.updated||0)-(a.updated||0))[0];
+    return [['📚 오늘 읽은 책 기록','new','reading|',1], ...(cur ? [[`📖 이어 읽기 · ${esc(cur.f.book)}`,'readcont',cur.id,1]] : []), ['📒 독서 기록 보기','gosub','reading|']];
+  }
   let L = C.subs.length ? C.subs.map(([s,n]) => [n,'gosub',`${c}|${s}`]) : [[`${C.icon} ${C.name} 기록 보기`,'gosub',`${c}|`]];
   L.push([`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?S.sub[c]:''}`,1]);
   if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60','']);
@@ -647,7 +662,7 @@ function closeMenu(){ if(S.menu){ S.menu=null; renderMenu(); } }
 function itemHTML(r, showCat){
   const C=CATS[r.cat], n=(r.audios||[]).length, sn=snippetOf(r);
   return `<div class="item" data-a="open" data-v="${r.id}" style="--c:${C.color}">
-    <div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${n?` · 🎧${n}`:''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div>
+    <div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${r.cat==='reading'&&r.f.status==='다 읽음'?' · ✓ 다 읽음':''}${(r.photos||[]).length?` · 📷${r.photos.length}`:''}${n?` · 🎧${n}`:''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div>
     <div class="t">${esc(titleOf(r))}</div>${sn?`<div class="s">${esc(sn)}</div>`:''}</div>`;
 }
 
@@ -743,7 +758,9 @@ function openEditor(r, isNew){
     const rr = ED.r;
     if(ED.deleted || isEmpty(rr)){
       for(const id of rr.audios||[]) await del('audios', id);
+      for(const id of rr.photos||[]) await del('photos', id);
       await del('records', rr.id); RECS = RECS.filter(x => x.id!==rr.id);
+      if(ED.deleted && !ED.isNew) addTomb(rr.id);
       if(ED.deleted) toast('삭제했어요');
     } else { await saveRec(rr); }
     ED.urls.forEach(u => URL.revokeObjectURL(u)); ED = null;
@@ -771,13 +788,44 @@ function renderEditor(){
     h += `</div>`;
   }
   if(r.cat==='word' && r.sub==='memo') h += `<div class="hint">🃏 복습 ${r.review?.count||0}회${r.review?.last?' · 마지막 '+fmtDate(r.review.last):''}</div>`;
+  if(C.photos) h += `<div class="audio"><div class="row between"><b>📷 사진</b><label class="btn" for="photoIn">+ 사진 추가</label><input type="file" id="photoIn" accept="image/*" multiple hidden></div>
+    <div id="pics" class="pics mt"></div></div>`;
   h += `<div class="audio"><div class="row between"><b>🎙 육성 기록</b><button class="btn rec ${REC?'on':''}" id="recBtn" data-a="rec">● 녹음</button></div><div id="clips" class="mt"></div></div>
     <button class="btn primary full mt" data-a="close">저장하고 닫기</button></div>`;
   sheet.innerHTML = h; sheet.scrollTop = top;
-  updRecBtn(); renderClips();
+  updRecBtn(); renderClips(); if(C.photos) renderPics();
 }
 function queueSave(){ const r=ED.r; clearTimeout(saveT); saveT=setTimeout(async () => { if(isEmpty(r)) return; await saveRec(r); const s=$('#saved'); if(s){ s.textContent='저장됨 ✓'; setTimeout(()=>{ if(s) s.textContent=''; },1200); } }, 400); }
 
+/* ========= 사진 ========= */
+async function shrinkImage(file){
+  try {
+    const bmp = await createImageBitmap(file), M = 1600, k = Math.min(1, M / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .82));
+    return blob ? {blob, w:c.width, h:c.height} : {blob:file};
+  } catch(e){ return {blob:file}; }
+}
+async function addPhotos(files){
+  if(!ED) return; const r = ED.r; let n = 0;
+  toast('사진을 넣는 중…');
+  for(const f of files){ if(!/^image\//.test(f.type)) continue;
+    const {blob, w, h} = await shrinkImage(f);
+    const ph = {id:uid(), rid:r.id, blob, mime:blob.type, w, h, created:Date.now()};
+    await put('photos', ph); (r.photos = r.photos||[]).push(ph.id); n++; }
+  if(n){ await saveRec(r); renderPics(); toast(`사진 ${n}장을 넣었어요`); }
+}
+async function renderPics(){
+  const box=$('#pics'); if(!box || !ED) return;
+  const ids = ED.r.photos || [];
+  if(!ids.length){ box.innerHTML = '<div class="small mut">책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.</div>'; return; }
+  const out = [];
+  for(const id of ids){ const ph = await get('photos', id); if(!ph || !ED) continue;
+    const u = URL.createObjectURL(ph.blob); ED.urls.push(u);
+    out.push(`<div class="pic"><img src="${u}" data-a="viewpic" data-v="${u}" alt="사진"><button data-a="delpic" data-v="${id}" aria-label="사진 삭제">✕</button></div>`); }
+  if(box.isConnected) box.innerHTML = out.join('');
+}
 async function renderClips(){
   const box=$('#clips'); if(!box || !ED) return;
   ED.urls.forEach(u => URL.revokeObjectURL(u)); ED.urls=[];
@@ -874,7 +922,7 @@ function renderReview(){
 async function openSettings(inPlace){
   let est='';
   try { const e=await navigator.storage.estimate(); est=`${(e.usage/1048576).toFixed(1)}MB 사용 중`; } catch(e){}
-  const nA = await req(store('audios').count());
+  const nA = await req(store('audios').count()), nP = await req(store('photos').count());
   let persisted=false; try { persisted = await navigator.storage.persisted(); } catch(e){}
   const html = `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">⚙️ 설정 · 백업</div></div>
   <div class="ebody">
@@ -882,7 +930,7 @@ async function openSettings(inPlace){
       <div class="small mut mt">화면 구성, 기록하는 법, 녹음, 성경 보기, 설치 · 업데이트 · 백업까지 자세히 안내해요.</div>
       <button class="btn primary full mt" data-a="guide">📘 사용 설명서 열기</button></div>
     <div class="card"><div class="ctitle">내 기록</div>
-      <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 ${est?' · '+est:''}</div>
+      <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 · 사진 ${nP}장 ${est?' · '+est:''}</div>
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
       ${persisted?'<div class="small mt" style="color:#2e9a6f">✓ 자동 삭제 방지 설정됨</div>':'<button class="btn full mt" data-a="persist">저장 공간 자동 삭제 방지 요청</button>'}
     </div>
@@ -892,7 +940,7 @@ async function openSettings(inPlace){
       <button class="btn" data-a="export">💾 백업 파일로 저장하기</button>
       <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
       <button class="btn" data-a="exporttxt">📝 글로만 내보내기 (읽기용 .txt)</button>
-      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 같은 기록은 덮어쓰고 없는 기록은 추가됩니다.</div>
+      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 <b>더 최근에 고친 쪽</b>이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다.</div>
       <div class="ctitle" style="font-size:14.5px;margin-top:14px">⏰ 백업 알림</div>
       <div class="small mut" style="margin-top:2px">마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.</div>
       <div class="chips mt" id="bkEvery">${[[3,'3일'],[7,'7일'],[14,'14일'],[30,'30일'],[0,'끄기']].map(([d,n]) => `<button class="chip sm ${bkEvery()===d?'on':''}" data-a="bkevery" data-v="${d}">${n}</button>`).join('')}</div>
@@ -926,17 +974,18 @@ function guideHTML(){
     <ol>
       <li><b>앱으로 설치</b>해 두면 홈 화면 아이콘으로 바로 열 수 있어요. (아래 "📲 앱으로 설치" 참고)</li>
       <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록하기</b>를 눌러 적어 보세요.</li>
-      <li>맨 윗줄 <b>말씀 · 기도 · 교제 · 증거 · 양육 · 일기장</b>을 눌러 오늘 기록을 남겨요.</li>
+      <li>맨 윗줄 <b>말씀 · 기도 · 교제 · 증거 · 양육 · 일기장 · 독서</b>를 눌러 오늘 기록을 남겨요.</li>
       <li>일주일에 한 번은 <b>⚙️ 설정 › 💾 백업 › 📤 백업 바로 보내기</b>로 카톡이나 드라이브에 보관하세요. 때가 되면 첫 화면에서 알려 드려요.</li>
     </ol>
     <div class="tip">💡 모든 기록은 이 폰 안에만 저장돼요. 서버로 보내지 않으니 안심하고 쓰되, 백업은 꼭 해 주세요.</div>`, true)}
   ${sec('🧭','화면 구성',`
     <h4>맨 윗줄 메뉴</h4>
-    말씀 · 기도 · 교제 · 증거 · 양육 · 일기장을 누르면 아래로 바로가기가 펼쳐져요. 다시 누르거나 바깥을 누르면 닫혀요.
+    말씀 · 기도 · 교제 · 증거 · 양육 · 일기장 · 독서를 누르면 아래로 바로가기가 펼쳐져요. 다시 누르거나 바깥을 누르면 닫혀요.
     <ul><li><b>말씀</b>: 읽기 · 암송 · QT · 묵상, 새 기록, 📜 성경 읽기, 📅 오늘 읽기표, 🃏 성경암송 60·180</li>
       <li><b>기도</b>: 찬양 · 자백 · 감사 · 중보 · 간구, 새 기록</li>
       <li><b>교제 · 증거 · 양육</b>: 기록 보기, 새 기록</li>
-      <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li></ul>
+      <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li>
+      <li><b>독서</b>: 오늘 읽은 책 기록, 📖 이어 읽기, 독서 기록 보기</li></ul>
     <h4>첫 화면 (🏠 오늘)</h4>
     <ul><li><b>아침 · 저녁 말씀</b> 카드</li>
       <li><b>날짜</b>: ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요.</li>
@@ -944,7 +993,7 @@ function guideHTML(){
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
       <li><b>최근 7일</b>: 분야별로 기록한 날에 색 점이 찍혀요. 요일을 누르면 그날로 옮겨가요.</li></ul>
     <h4>아래 탭</h4>
-    🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🕊️ 증거 · 🤝 교제 · 🌱 양육 · 📔 일기 — 분야별 기록 목록으로 바로 가요.
+    🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🕊️ 증거 · 🤝 교제 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 목록으로 바로 가요.
     <h4>오른쪽 위 ⚙️</h4> 설정 · 백업 · 앱 버전 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
@@ -954,7 +1003,7 @@ function guideHTML(){
       <li>본문은 앱에 들어 있는 성경(기본 개역개정)에서 가져와요. 성경 설정에서 번역본을 바꾸면 그 번역으로 보여요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
-      <li>칸을 채우면 <b>바로 자동 저장</b>돼요. (위쪽에 "저장됨 ✓"이 잠깐 보여요)</li>
+      <li>칸을 채우면 <b>바로 자동 저장</b>돼요. (위쪽에 "저장됨 ✓"이 잠깐 보여요) 고친 시각도 함께 저장돼서, 기기 간 백업을 합칠 때 가장 최신 내용이 남아요.</li>
       <li>다 쓰면 <b>저장하고 닫기</b> 또는 왼쪽 위 ‹ 를 눌러요.</li></ol>
     <ul><li>아무것도 적지 않고 닫으면 기록이 만들어지지 않아요.</li>
       <li>위쪽 <b>날짜</b>를 바꾸면 다른 날의 기록으로 옮겨져요.</li>
@@ -989,6 +1038,19 @@ function guideHTML(){
     <ul><li>맨 윗줄 <b>일기장 › 📔 오늘 일기 쓰기</b>를 누르면 오늘 일기가 열려요. 이미 썼다면 그 일기가 다시 열려요.</li>
       <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요.</li>
       <li>지난 일기는 <b>일기 목록 보기</b> 또는 아래 탭 📔 일기에서 봐요.</li></ul>`)}
+  ${sec('📚','독서 기록장',`
+    신앙 도서를 읽으며 글 · 사진 · 목소리로 기록해요.
+    <h4>기록하기</h4>
+    <ol><li>맨 윗줄 <b>독서 › 📚 오늘 읽은 책 기록</b>을 눌러요.</li>
+      <li><b>책 제목 · 저자 · 읽은 범위</b>(예: 1–3장, 12–58쪽)를 적어요.</li>
+      <li><b>마음에 남은 문장</b>, <b>느낀 점 · 묵상</b>, <b>삶에 적용할 것</b>을 적어요. 🗣 말로 입력도 돼요.</li>
+      <li>책을 다 읽은 날에는 <b>읽기 상태</b>를 <b>다 읽음</b>으로 바꿔요. 목록에 ✓ 다 읽음이 표시돼요.</li></ol>
+    <h4>📷 사진</h4>
+    <ul><li><b>+ 사진 추가</b>를 누르면 카메라로 찍거나 앨범에서 여러 장을 고를 수 있어요. 책 표지, 밑줄 그은 페이지를 남기기 좋아요.</li>
+      <li>사진은 용량을 줄여 저장해요. 누르면 크게 보이고, 화면을 다시 누르면 닫혀요. ✕ 로 지워요.</li></ul>
+    <h4>🎙 목소리</h4> 기록 아래 <b>● 녹음</b>으로 읽은 내용이나 묵상을 목소리로 남겨요.
+    <h4>📖 이어 읽기</h4> 아직 "읽는 중"인 책이 있으면 독서 메뉴에 <b>📖 이어 읽기 · 책 제목</b>이 보여요. 누르면 제목과 저자가 채워진 새 기록이 열려요.
+    <div class="tip">💡 목록 위 🔍 검색에 책 제목을 넣으면 그 책의 기록만 모아 볼 수 있어요.</div>`)}
   ${sec('🎙','녹음 · 말로 입력',`
     <h4>● 육성 녹음</h4>
     <ul><li>기록 화면 아래 <b>● 녹음</b>을 누르면 녹음, <b>■ 정지</b>로 멈춰요. 기록마다 여러 개를 남기고 이름을 붙일 수 있어요.</li>
@@ -1036,20 +1098,23 @@ function guideHTML(){
     <h4>📂 다른 기기에서 가져오기</h4>
     <ol><li>받은 백업 파일을 다른 기기에 내려받아요. (카톡 › 파일 저장, 드라이브 › 다운로드)</li>
       <li>그 기기에서 베이식 Life를 열고 ⚙️ 설정 › 💾 백업 › <b>📂 백업 파일 가져오기</b> › 파일 선택.</li>
-      <li>같은 기록은 덮어쓰고, 없는 기록은 추가돼요. 기존 기록이 지워지지는 않아요.</li></ol>
+      <li>기록마다 <b>더 최근에 고친 쪽</b>이 남아요. 이 기기에 없는 기록은 추가되고, 다른 기기에서 지운 기록은 이 기기에서도 지워져요.</li>
+      <li>가져온 뒤 "새 기록 · 더 최신으로 바뀐 기록 · 그대로 둔 기록" 개수를 알려 드려요.</li></ol>
     <h4>⏰ 백업 알림</h4>
     <ul><li>마지막 백업 후 정한 기간(기본 <b>7일</b>)이 지나면 첫 화면에 주황색 알림이 떠요.</li>
       <li><b>📤 바로 보내기</b>를 누르면 바로 백업, <b>나중에</b>를 누르면 3일 뒤에 다시 알려요.</li>
       <li>기간은 ⚙️ 설정 › 💾 백업 › <b>⏰ 백업 알림</b>에서 3일 · 7일 · 14일 · 30일 · 끄기 중에 골라요.</li>
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
-    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요.</li>
+    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진도 들어가요)</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
     <h4>여러 기기에서 쓸 때 요령</h4>
     <ul><li><b>주로 기록하는 기기를 하나</b> 정해 두세요. (예: 폰)</li>
       <li>다른 기기(태블릿 · 컴퓨터)에서 볼 때는 주 기기에서 바로 보내기 → 다른 기기에서 가져오기.</li>
-      <li>두 기기에서 따로 기록했다면, 한쪽 백업을 다른 쪽에 가져오면 합쳐져요. 같은 기록을 양쪽에서 고쳤다면 가져온 쪽 내용이 남아요.</li></ul>
+      <li>두 기기에서 따로 기록했다면, 한쪽 백업을 다른 쪽에 가져오면 합쳐져요. 같은 기록을 양쪽에서 고쳤다면 <b>가장 최근에 고친 내용</b>이 남아요.</li>
+      <li>양쪽을 똑같이 맞추려면: A 기기 백업 → B에서 가져오기 → B 기기 백업 → A에서 가져오기.</li>
+      <li>성경 묵상 메모도 더 최근 것이 남고, 읽음 표시 · 성경 녹음 · 암송 진도는 양쪽 것이 합쳐져요.</li></ul>
     <div class="warn">⚠️ 브라우저 데이터 삭제, 앱 삭제, 폰 교체 시 기록이 사라질 수 있어요. 백업 파일은 꼭 폰 바깥(카톡 · 드라이브 · 메일)에 보관하세요.</div>`)}
   ${sec('❓','자주 묻는 질문',`
     <h4>기록이 안 보여요</h4> 위쪽 날짜가 오늘인지 확인해 보세요. 아이폰에서 앱을 새로 설치했다면 백업 파일을 가져와야 해요.
@@ -1058,6 +1123,8 @@ function guideHTML(){
     <h4>폰 · 태블릿 · 컴퓨터가 자동으로 맞춰지나요?</h4> 아니요. 기록은 기기마다 따로 저장돼요. <b>📤 백업 바로 보내기</b>로 보내고 다른 기기에서 <b>📂 백업 파일 가져오기</b>를 하면 옮겨져요. (위 "💾 백업 · 다른 기기로 옮기기" 참고)
     <h4>백업 파일이 .txt로 와요</h4> 정상이에요. 바로 보내기는 폰 공유 기능 때문에 .txt로 보내지만 내용은 백업 파일이에요. 그대로 📂 백업 파일 가져오기로 선택하면 돼요.
     <h4>백업 알림이 너무 자주 / 안 떠요</h4> ⚙️ 설정 › 💾 백업 › ⏰ 백업 알림에서 기간을 바꾸거나 끌 수 있어요. 기록이 하나도 없으면 알림이 뜨지 않아요.
+    <h4>두 기기에서 같은 기록을 고쳤어요. 어느 쪽이 남나요?</h4> 가져오기를 하면 <b>가장 최근에 고친 쪽</b>이 남아요. 지운 기록도 지운 시각이 더 늦으면 지워진 상태로 맞춰져요.
+    <h4>사진을 넣으면 용량이 커지나요?</h4> 사진은 긴 변 1600px로 줄여 저장해요. 그래도 사진 · 녹음이 많으면 백업 파일이 커지니, 설정의 "내 기록"에서 용량을 확인해 주세요.
     <h4>새 기능이 안 보여요</h4> ⚙️ 설정 › 🔄 앱 버전에서 새 버전을 확인하고 업데이트해 주세요.
     <h4>시크릿 모드에서 안 열려요</h4> 시크릿(사생활 보호) 모드에서는 저장소를 쓸 수 없어요. 일반 창에서 열어 주세요.`)}
   </div>`;
@@ -1078,8 +1145,9 @@ function showUpdBar(){
   bar.classList.remove('hidden');
 }
 async function buildBackup(){
-  const auds = await all('audios'), out = {app:'basic-note', version:2, exported:new Date().toISOString(), records:RECS, audios:[]};
+  const auds = await all('audios'), phs = await all('photos'), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:RECS, audios:[], photos:[], deleted:getTombs()};
   for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
+  for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
   if(HUB.bible) out.bible = await HUB.bible.exportData();
   if(HUB.memo) out.memo = HUB.memo.exportData();
   return JSON.stringify(out);
@@ -1138,21 +1206,53 @@ async function shareBackup(){
     if(e.name!=='AbortError') toast('보내지 못했어요: '+e.message);
   }
 }
+/* 지운 기록 표시: 다른 기기 백업을 가져올 때 지운 기록이 되살아나지 않도록 */
+function getTombs(){ try { return JSON.parse(localStorage.getItem('bn-deleted')||'{}'); } catch(e){ return {}; } }
+function addTomb(id){ const t=getTombs(); t[id]=Date.now(); localStorage.setItem('bn-deleted', JSON.stringify(t)); }
+async function dropRecord(r){
+  for(const id of r.audios||[]) await del('audios', id);
+  for(const id of r.photos||[]) await del('photos', id);
+  await del('records', r.id);
+}
 async function importJSON(file){
+  let data;
+  try { data = JSON.parse(await file.text()); if(data.app!=='basic-note' || !Array.isArray(data.records)) throw 0; }
+  catch(e){ toast('베이식 Life 백업 파일이 아니에요'); return; }
   try {
-    const data = JSON.parse(await file.text());
-    if(data.app!=='basic-note' || !Array.isArray(data.records)) throw new Error('형식');
     toast('가져오는 중…');
-    for(const a of data.audios||[]){ const {data:d, ...rest}=a; const blob=await (await fetch(d)).blob(); await put('audios', {...rest, blob}); }
-    for(const r of data.records) await put('records', r);
+    // 1) 지운 기록 표시 합치기 (더 늦게 지운 시각을 남김)
+    const tombs = getTombs();
+    for(const [id,t] of Object.entries(data.deleted||{})) if(!tombs[id] || tombs[id] < t) tombs[id] = t;
+    localStorage.setItem('bn-deleted', JSON.stringify(tombs));
+    // 2) 이 기기에 있지만 다른 기기에서 그 뒤에 지운 기록은 지우기
+    let removed = 0;
+    for(const r of [...RECS]) if(tombs[r.id] && tombs[r.id] >= (r.updated||0)){ await dropRecord(r); removed++; }
     RECS = await all('records');
-    let nb = 0;
-    if(data.bible && HUB.bible){ try { nb = await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
+    // 3) 기록마다 더 최근에 고친 쪽을 남기기
+    const AUD = new Map((data.audios||[]).map(a => [a.id, a])), PH = new Map((data.photos||[]).map(p => [p.id, p]));
+    let added = 0, updated = 0, kept = 0;
+    for(const r of data.records){
+      if(tombs[r.id] && tombs[r.id] >= (r.updated||0)) continue;
+      const loc = RECS.find(x => x.id===r.id);
+      if(loc && (loc.updated||0) >= (r.updated||0)){ kept++; continue; }
+      for(const id of r.audios||[]) if(AUD.has(id) && !(await get('audios', id))){ const {data:d, ...rest}=AUD.get(id); await put('audios', {...rest, blob: await (await fetch(d)).blob()}); }
+      for(const id of r.photos||[]) if(PH.has(id) && !(await get('photos', id))){ const {data:d, ...rest}=PH.get(id); await put('photos', {...rest, blob: await (await fetch(d)).blob()}); }
+      if(loc){ // 더 새 기록에서 빠진 녹음 · 사진 정리
+        for(const id of loc.audios||[]) if(!(r.audios||[]).includes(id)) await del('audios', id);
+        for(const id of loc.photos||[]) if(!(r.photos||[]).includes(id)) await del('photos', id);
+      }
+      await put('records', r); loc ? updated++ : added++;
+    }
+    RECS = await all('records');
+    if(data.bible && HUB.bible){ try { await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
     if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
-    toast(`기록 ${data.records.length}개, 녹음 ${(data.audios||[]).length}개${data.bible?' · 성경 녹음·메모':''}${data.memo?' · 암송 진도':''}를 가져왔어요`);
+    const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
+    if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
+    if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
+    toast(parts.join(' · '));
     closeSheet();
-    if(data.bible) setTimeout(()=>location.reload(), 1800);
-  } catch(e){ toast('베이식 Life 백업 파일이 아니에요'); }
+    if(data.bible) setTimeout(()=>location.reload(), 2600);
+  } catch(e){ toast('가져오는 중 문제가 생겼어요: '+e.message); }
 }
 function exportTXT(){
   const L=[...RECS].sort((a,b) => b.date.localeCompare(a.date) || a.cat.localeCompare(b.cat));
@@ -1163,6 +1263,7 @@ function exportTXT(){
     for(const fd of schemaOf(r)){ const v=r.f[fd.k]; if(v && String(v).trim()) out += `· ${fd.label}: ${v}\n`; }
     if(r.f.answer) out += `· 응답: ${r.f.answer}\n`;
     if((r.audios||[]).length) out += `· 녹음 ${r.audios.length}개\n`;
+    if((r.photos||[]).length) out += `· 사진 ${r.photos.length}장\n`;
   }
   download(`베이식Life-${today()}.txt`, new Blob([out], {type:'text/plain;charset=utf-8'}));
 }
@@ -1218,6 +1319,10 @@ document.addEventListener('click', async e => {
     case 'bopen': { const ref=ED.r.f[v]||''; if(!HUB.bible.parse(ref)){ toast('구절 주소를 알아보지 못했어요. 예) 요한복음 3:16'); break; }
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
     case 'export': exportJSON(); break;
+    case 'readcont': { const src=RECS.find(x=>x.id===v); if(!src) break; const r=newRec('reading','',today()); r.f.book=src.f.book; r.f.author=src.f.author||''; openEditor(r, true); break; }
+    case 'viewpic': { const pv=$('#picView'); pv.innerHTML=`<img src="${v}" alt="사진">`; pv.classList.remove('hidden'); break; }
+    case 'closepic': $('#picView').classList.add('hidden'); $('#picView').innerHTML=''; break;
+    case 'delpic': if(confirm('이 사진을 삭제할까요?')){ await del('photos', v); ED.r.photos=(ED.r.photos||[]).filter(x=>x!==v); await saveRec(ED.r); renderPics(); } break;
     case 'share': shareBackup(); break;
     case 'bksnooze': localStorage.setItem('bn-backup-snooze', Date.now()+3*864e5); toast('3일 뒤에 다시 알려 드릴게요'); render(); break;
     case 'bkevery': localStorage.setItem('bn-backup-every', v); localStorage.removeItem('bn-backup-snooze'); document.querySelectorAll('#bkEvery .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); toast(+v ? `마지막 백업 후 ${v}일이 지나면 알려 드릴게요` : '백업 알림을 껐어요'); break;
@@ -1245,6 +1350,7 @@ document.addEventListener('change', async e => {
   const t=e.target;
   if(t.id==='dayPick'){ if(t.value){ S.date=t.value; render(); } return; }
   if(t.id==='importFile'){ if(t.files[0]) importJSON(t.files[0]); return; }
+  if(t.id==='photoIn'){ if(t.files.length) await addPhotos([...t.files]); t.value=''; return; }
   if(t.id==='ansChk' && ED){ ED.r.answered=t.checked; if(t.checked && !ED.r.answerDate) ED.r.answerDate=today(); await saveRec(ED.r); renderEditor(); return; }
   if(t.dataset.clip){ const a=await get('audios', t.dataset.clip); if(a){ a.label=t.value; await put('audios', a); } }
 });
@@ -2484,10 +2590,20 @@ HUB.bible={
     const J=s=>{try{return JSON.parse(s);}catch(e){return null;}}, ls=B.ls||{};
     const rd=J(ls['mv-read']); if(rd) for(const c in rd) READ[c]=Object.assign(READ[c]||{},rd[c]); LS.set('mv-read',READ);
     const rc=J(ls['mv-recs2']); RECS_ALL=RECS_ALL||{}; if(rc) for(const t in rc) RECS_ALL[t]=Object.assign(RECS_ALL[t]||{},rc[t]); LS.set('mv-recs2',RECS_ALL);
-    const mm=J(ls['mv-memos']); if(mm) Object.assign(MEMOS,mm); LS.set('mv-memos',MEMOS);
+
     const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); LS.set('mv-trs',TRS);
     for(const k of ['mv-plan','mv-pos','mv-fs','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
-    for(const [k,v0] of (B.kv||[])){ let v=v0; if(v&&v._blob){ const blob=await (await fetch(v.blob)).blob(); v={...v,blob}; delete v._blob; } await idbSet(k,v); }
+    for(const [k,v0] of (B.kv||[])){
+      let v=v0;
+      if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
+        const cur=await idbGet(k); if(cur && (cur.t||0) >= (v.t||0)) continue;
+        const mk=k.slice(5), has=(v.text||'').trim()||(v.clips||[]).length;
+        if(has) MEMOS[mk]={p:v.text.trim().replace(/\s+/g,' ').slice(0,80),n:(v.clips||[]).length}; else delete MEMOS[mk];
+      }
+      if(v&&v._blob){ const blob=await (await fetch(v.blob)).blob(); v={...v,blob}; delete v._blob; }
+      await idbSet(k,v);
+    }
+    LS.set('mv-memos',MEMOS);
     return (B.kv||[]).length;
   }
 };
