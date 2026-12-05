@@ -413,7 +413,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.1',
+  version:'1.8.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -634,7 +634,9 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','존 녹스':'John Knox',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','토마스 왓슨':'Thomas Watson',
+'“하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라” — 고난과 기쁨이 모두 성도에게 유익이 됨을 풀어낸 위로의 책 (원제 「거룩한 강장제」)':'“All things work together for good to them that love God, to them who are the called according to his purpose” — a book of comfort showing how both trials and blessings work for the believer’s good.',
+'“회개하고 하나님께로 돌아와서 회개에 합당한 일을 하라” — 거짓 회개와 참된 회개를 나누고, 참된 회개의 길을 쉽고 따뜻하게 가르쳐요':'“That they should repent and turn to God, and do works meet for repentance” — distinguishes false from true repentance and gently teaches the way of true repentance.','존 녹스':'John Knox',
 '“여호와 우리 하나님이여 주 외에 다른 주들이 우리를 관할하였사오나 우리는 주만 의지하고” — 에든버러 세인트자일스 교회에서 전하고 녹스가 직접 펴낸 설교. 이 설교로 한동안 설교를 금지당했어요':'“O Lord our God, other lords besides thee have had dominion over us: but by thee only will we make mention of thy name” — preached at St Giles’, Edinburgh, and published by Knox himself; it led to his being barred from preaching for a time.',
 '“여호와여 주의 분노로 나를 책망하지 마옵시며” — 시편 6편을 풀어 박해 속의 성도들을 위로한 글':'“O Lord, rebuke me not in thine anger” — an exposition of Psalm 6 written to comfort believers under persecution.','리처드 백스터':'Richard Baxter',
 '“그런즉 안식할 때가 하나님의 백성에게 남아 있도다” — 죽음의 문턱에서 천국의 안식을 묵상하며 쓴 백스터의 대표작':'“There remaineth therefore a rest to the people of God” — Baxter’s masterpiece, written while near death, meditating on the rest of heaven.',
@@ -1248,6 +1250,8 @@ const LIB_SERMONS = [
   ['참 목자상','The Reformed Pastor','리처드 백스터 · 1656 · 사도행전 20:28','“여러분은 자기를 위하여 또는 온 양 떼를 위하여 삼가라” — 목회자 모임에서 전한 설교. 먼저 자신을 살피고 양 떼를 돌보라고 권면해요','https://ccel.org/ccel/baxter/pastor'],
   ['이사야 26장 설교','A Sermon on Isaiah XXVI','존 녹스 · 1565 · 이사야 26:13-21','“여호와 우리 하나님이여 주 외에 다른 주들이 우리를 관할하였사오나 우리는 주만 의지하고” — 에든버러 세인트자일스 교회에서 전하고 녹스가 직접 펴낸 설교. 이 설교로 한동안 설교를 금지당했어요','https://ccel.org/ccel/welch/pulpit_reformation.vi.html'],
   ['고난받는 자의 요새','A Fort for the Afflicted','존 녹스 · 1556 · 시편 6편','“여호와여 주의 분노로 나를 책망하지 마옵시며” — 시편 6편을 풀어 박해 속의 성도들을 위로한 글','https://monergism.com/thethreshold/sdg/knox/A%20Fort%20for%20the%20Afflicted%20-%20John%20Knox.pdf'],
+  ['모든 것이 합력하여 선을 이룬다','All Things for Good (A Divine Cordial)','토마스 왓슨 · 1663 · 로마서 8:28','“하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라” — 고난과 기쁨이 모두 성도에게 유익이 됨을 풀어낸 위로의 책 (원제 「거룩한 강장제」)','https://www.ccel.org/ccel/watson/cordial'],
+  ['회개','The Doctrine of Repentance','토마스 왓슨 · 1668 · 사도행전 26:20','“회개하고 하나님께로 돌아와서 회개에 합당한 일을 하라” — 거짓 회개와 참된 회개를 나누고, 참된 회개의 길을 쉽고 따뜻하게 가르쳐요','https://www.gracegems.org/Watson/repentance1.htm'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
@@ -1626,7 +1630,7 @@ function guideHTML_EN(back){
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
       <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
-      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, John Knox, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, Thomas Watson, John Knox, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
     <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
@@ -1803,7 +1807,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 존 녹스, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 토마스 왓슨, 존 녹스, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
