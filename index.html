@@ -72,6 +72,7 @@ body.app-memo{background:#faf8f4}
 #appNote .weekcard .wknav{font-size:26px;width:36px;height:36px;padding:0}
 #appNote .weekcard .wknav:disabled{opacity:.2}
 #appNote .wkback{display:block;margin:3px auto 0;border:1px solid var(--line);background:none;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;color:var(--navy);cursor:pointer}
+#appNote .homebtn{margin:18px 0 8px;padding:14px;font-size:16px;font-weight:800;background:var(--navy);color:#fff;border:0}
 #appNote .week{display:grid;grid-template-columns:44px repeat(7,1fr);gap:6px 2px;font-size:12px;text-align:center;align-items:center}
 #appNote .wd{cursor:pointer;color:var(--mut);border-radius:8px;padding:2px 0}
 #appNote .wd.cur{background:var(--navy);color:#fff}
@@ -425,7 +426,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.9.8',
+  version:'1.9.9',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -542,7 +543,7 @@ Object.assign(D, {
 /* ── 공통 · 머리 ── */
 '설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
 '오늘':'Today','성경':'Bible','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
-'노트':'Notes','홈':'Home','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
+'노트':'Notes','홈':'Home','🏠 첫 화면으로':'🏠 Back to Home','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
 '☀️ 아침 말씀':'☀️ Morning','🌙 저녁 말씀':'🌙 Evening','스펄전 『아침과 저녁』 원문 보기':'Open Spurgeon’s Morning and Evening',
@@ -1341,6 +1342,7 @@ function libHTML(){
   ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
   ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
   ${HUB.en?'':'<p class="small mut" style="margin:14px 2px">원문 사이트가 열리면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르면 한국어로 볼 수 있어요.</p>'}
+  <button class="btn full mt homebtn" data-a="gohome">🏠 첫 화면으로</button>
   </div>`;
 }
 function openLib(){ openSheet(libHTML()); }
@@ -1834,6 +1836,7 @@ function guideHTML_EN(back){
     <h4>I can't see a new feature</h4> Check for and install a new version in ⚙️ Settings › 🔄 App version.
     <h4>It won't open in private mode</h4> Private (incognito) mode can't use storage. Open it in a normal window.
     <h4>How do I switch back to Korean?</h4> ⚙️ Settings › 🌐 Language › 한국어.`)}
+  <button class="btn full mt homebtn" data-a="gohome">🏠 첫 화면으로</button>
   </div>`;
 }
 function guideHTML(){
@@ -2010,6 +2013,7 @@ function guideHTML(){
     <h4>사진을 넣으면 용량이 커지나요?</h4> 사진은 긴 변 1600px로 줄여 저장해요. 그래도 사진 · 녹음이 많으면 백업 파일이 커지니, 설정의 "내 기록"에서 용량을 확인해 주세요.
     <h4>새 기능이 안 보여요</h4> ⚙️ 설정 › 🔄 앱 버전에서 새 버전을 확인하고 업데이트해 주세요.
     <h4>시크릿 모드에서 안 열려요</h4> 시크릿(사생활 보호) 모드에서는 저장소를 쓸 수 없어요. 일반 창에서 열어 주세요.`)}
+  <button class="btn full mt homebtn" data-a="gohome">🏠 첫 화면으로</button>
   </div>`;
 }
 
@@ -2182,6 +2186,7 @@ document.addEventListener('click', async e => {
       try{ const cur=localStorage.getItem('mv-tr'), en=['"web"','"kjv"'].includes(cur); if(v==='en' && !en) localStorage.setItem('mv-tr','"web"'); if(v==='ko' && en) localStorage.setItem('mv-tr','"krv"'); }catch(e){}
       toast(v==='en' ? 'Switching to English…' : '한국어로 바꾸는 중…'); setTimeout(() => location.reload(), 300); break;
     case 'close': closeSheet(); break;
+    case 'gohome': S.tab='today'; S.wk=0; S.q=''; closeSheet(); window.scrollTo(0,0); break;
     case 'delrec': if(confirm('이 기록과 녹음을 삭제할까요?')){ ED.deleted=true; closeSheet(); } break;
     case 'esub': ED.r.sub=v; queueSave(); renderEditor(); break;
     case 'sel': { const [k,o]=v.split('|'); ED.r.f[k]=o; queueSave(); renderEditor(); break; }
