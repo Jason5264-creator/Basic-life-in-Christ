@@ -415,7 +415,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.9.3',
+  version:'1.9.4',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -532,7 +532,7 @@ Object.assign(D, {
 /* ── 공통 · 머리 ── */
 '설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
 '오늘':'Today','성경':'Bible','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
-'노트':'Notes','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
+'노트':'Notes','홈':'Home','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
 '☀️ 아침 말씀':'☀️ Morning','🌙 저녁 말씀':'🌙 Evening','스펄전 『아침과 저녁』 원문 보기':'Open Spurgeon’s Morning and Evening',
@@ -1018,7 +1018,7 @@ HUB.t = (s, kind) => {
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
 <nav class="tabs">
-  <button data-tab="note"><b>🧭</b>노트</button>
+  <button data-tab="note"><b>🏠</b>홈</button>
   <button data-tab="vReader" class="on"><b>📜</b>성경</button>
   <button data-tab="vPlan"><b>📅</b>읽기표</button>
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
@@ -1748,7 +1748,7 @@ function guideHTML_EN(back){
     <h4>⚙︎ Bible settings</h4>
     <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. You can add other translations from a txt file in "Gen1:1 text" format.</li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
-      <li>Tap the <b>🧭 Notes</b> tab at the bottom to return to Basic Life.</li></ul>`)}
+      <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
   ${sec('📲','Install as an app',`
     Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
     <h4>Android (Chrome)</h4>
@@ -1925,7 +1925,7 @@ function guideHTML(){
     <h4>⚙︎ 성경 설정</h4>
     <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). "창1:1 본문" 형식의 txt 파일로 다른 번역본을 추가할 수 있어요.</li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
-      <li>아래 <b>🧭 노트</b> 탭을 누르면 베이식 Life로 돌아와요.</li></ul>`)}
+      <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
   ${sec('📲','앱으로 설치',`
     주소: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
     <h4>안드로이드 (크롬)</h4>
@@ -2231,6 +2231,7 @@ function refBtns(r,fd){
 HUB.note = {
   refresh(){ if(DB && $('#sheet').classList.contains('hidden')) render(); },
   openSettings(){ openSettings(); },
+  home(){ S.tab='today'; S.q=''; if(DB && $('#sheet').classList.contains('hidden')) render(); window.scrollTo(0,0); },
   openGuide(){ GUIDE_FROM=null; openSheet(guideHTML()); },
   async saveMeditation({bk, ref, verse, text}){
     if(!DB) throw new Error('노트 저장소가 아직 열리지 않았어요');
@@ -3379,7 +3380,7 @@ $('#rdReset').onclick=()=>{ for(const k of ['mv-lh','mv-vg','mv-font']) localSto
 $('#clearToday').onclick=()=>{ if(confirm('오늘 날짜의 읽음 표시를 지울까요?')){delete READ[today()];LS.set('mv-read',READ);toast('지웠어요');} };
 $('#clearAll').onclick=()=>{ if(confirm('모든 날짜의 읽음 표시를 지울까요? (녹음·메모는 남아요)')){READ={};LS.set('mv-read',READ);toast('모두 지웠어요');} };
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.tab==='note'){ HUB.showApp('note'); return; }
+  if(b.dataset.tab==='note'){ HUB.showApp('note'); HUB.note.home(); return; }
   if(b.dataset.tab==='vReader'&&st.tab==='vReader'&&st.mode==='plan'){openChapter(st.b,st.c);return;}
   showTab(b.dataset.tab);
 });
