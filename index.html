@@ -244,7 +244,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .srchBtn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--accent);border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
 #appBible .srchBtn svg{width:20px;height:20px}
 #appBible .srchBtn,#appBible .micBtn{position:relative}
-#appBible .srchBtn small,#appBible .micBtn small{position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1}
+#appBible .srchBtn small,#appBible .micBtn small{letter-spacing:-.2px;position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1}
 #appBible .refmode{padding:8px 16px 2px;font-size:13px;color:var(--muted);line-height:1.4}
 #appBible .refmode.go{color:#2e7d4f}
 #appBible .refmode.find{color:var(--accent)}
@@ -459,7 +459,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.0.9',
+  version:'2.1.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -779,7 +779,7 @@ Object.assign(D, {
 /* ── 성경 앱 ── */
 '말씀 보기':'Bible','음성으로 구절 찾기':'Find a verse by voice','추가할 번역본 이름 (예: 새번역)':'Name of translation to add (e.g. NIV)',
 '줄 간격':'Line spacing','절 사이 간격':'Space between verses','▶ 이 장 듣기':'▶ Play this chapter','▶ 오늘 본문 듣기':'▶ Play today’s passages','■ 듣기 멈추기':'■ Stop playback',
-'예: 요3:16, 시편 23편':'e.g. John 3:16, Psalm 23','예: 요3:16, 시편 23편, 사랑':'e.g. John 3:16, Psalm 23, love','찾기':'Find','성구찾기':'Search','말로 찾기':'Voice','바로가기':'Go','날짜를 누르면 그날 본문이 바로 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.':'Tap a date to open that day’s passages. Green = finished, dot = in progress.',
+'예: 요3:16, 시편 23편':'e.g. John 3:16, Psalm 23','예: 요3:16, 시편 23편, 사랑':'e.g. John 3:16, Psalm 23, love','찾기':'Find','성구찾기':'Search','장절말로':'Say verse','바로가기':'Go','날짜를 누르면 그날 본문이 바로 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.':'Tap a date to open that day’s passages. Green = finished, dot = in progress.',
 '번역본':'Translation','번역본 txt 파일 추가하기':'Add a translation from a .txt file',
 '"창1:1 본문" 또는 "창세기 1:1 본문" 형식의 txt 파일이면 추가할 수 있어요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can add a .txt file in the form “Gen 1:1 text”. Added translations are stored only on this phone. Recordings are kept per translation; meditation notes stay with the verse whichever translation you use.',
 '읽기 설정':'Reading settings','가':'A','글꼴':'Font','기본값으로 되돌리기':'Reset to defaults','글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.':'A font is downloaded once the first time you choose it, then works offline.',
@@ -873,8 +873,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 마이크 버튼을 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown microphone at the top and say “John 3:16” to open that verse.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🎤 Say verse at the top and say “John 3:16” to open that verse. 🔍 Search finds verses containing a word.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·추가 번역본까지 모두 들어가요.':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and added translations.',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1008,7 +1008,7 @@ HUB.t = (s, kind) => {
 <header>
   <button id="titleBtn">말씀 보기</button>
   <button class="srchBtn" id="srchBtn" aria-label="구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><small>성구찾기</small></button>
-  <button class="micBtn" id="micBtn" aria-label="음성으로 구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>말로 찾기</small></button>
+  <button class="micBtn" id="micBtn" aria-label="음성으로 구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>장절말로</small></button>
 </header>
 
 <main>
@@ -1049,7 +1049,7 @@ HUB.t = (s, kind) => {
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
-      맨 위 갈색 마이크 버튼을 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요.<br>
+      맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요.<br>
       묵상 메모장의 <b>🧭 노트에 저장</b> → 베이식 Life › 말씀 › 묵상 기록으로 저장</p>
       <p class="note" id="storeStat"></p>
       <button class="big ghost" id="openGuide" style="margin-top:8px">📘 전체 사용 설명서 보기</button>
@@ -1829,9 +1829,9 @@ function guideHTML_EN(back){
     <ul><li>Tap the <b>🔍</b> button at the top and type a word (e.g. <b>love</b>, or <b>god love</b>) to find every verse containing it. You can also tap the <b>🎤</b> next to the box and say it.</li>
       <li>With numbers (John 3:16, Psalm 23) it <b>📖 goes to the verse</b>; with words only it <b>🔍 searches</b>. A small line under the box shows which, and the button changes to <b>Go / Find</b>.</li>
       <li>Choose where to look: <b>All / Old Testament / New Testament / 📚 By book</b> (any of the 66). Tap a <b>book name · count</b> above the results to see just that book. Tap a result to open it.</li>
-      <li>Saying a word (not a reference) to the brown 🎤 at the top also searches for it.</li>
+      <li>Saying a word (not a reference) to the brown <b>🎤 Say verse</b> button at the top also searches for it.</li>
       <li>Tap the <b>title at the top (e.g. Genesis 1 ▾)</b> to pick a book and chapter, or type something like <b>"John 3:16"</b> or <b>"Ps 23"</b>.</li>
-      <li>Tap the brown <b>🎤 microphone</b> and say "John chapter 3 verse 16".</li>
+      <li>Tap the brown <b>🎤 Say verse</b> button at the top and say "John chapter 3 verse 16" to open it.</li>
       <li>Use ‹ › for the previous · next chapter.</li></ul>
     <h4>Reading · Meditation</h4>
     <ul><li>Tap a verse <b>once</b> to mark it read (the verse number turns orange).</li>
@@ -2017,9 +2017,9 @@ function guideHTML(){
     <ul><li>위쪽 <b>🔍</b> 버튼을 누르고 <b>사랑</b>, <b>하나님 사랑</b>처럼 낱말을 넣으면 그 낱말이 들어간 구절을 모두 찾아요. 찾기 칸 옆 <b>🎤</b>를 누르고 말해도 돼요("믿음 찾아줘").</li>
       <li>숫자가 있으면(요3:16, 시편 23편) <b>📖 장절 바로가기</b>, 낱말만 있으면 <b>🔍 성구 찾기</b>예요. 찾기 칸 바로 아래에 어느 쪽인지 작게 보여 주고, 버튼도 <b>바로가기 / 찾기</b>로 바뀌어요.</li>
       <li>찾을 범위는 <b>전체 / 구약 / 신약 / 📚 책별</b>(66권 중 고르기)로 정해요. 결과 위의 <b>책 이름 · 개수</b>를 누르면 그 책 결과만 봐요. 결과를 누르면 그 구절이 열려요.</li>
-      <li>위쪽 갈색 🎤에 구절 주소가 아닌 낱말을 말해도 바로 찾아 줘요.</li>
+      <li>위쪽 갈색 <b>🎤 장절말로</b>에 구절 주소가 아닌 낱말을 말해도 바로 성구 찾기를 해 줘요.</li>
       <li>위쪽 <b>제목(예: 창세기 1장 ▾)</b>을 누르면 책 · 장을 고르거나 <b>"요3:16", "시편 23편"</b>처럼 입력해 열어요.</li>
-      <li>갈색 <b>🎤 마이크</b>를 누르고 "요한복음 3장 16절"처럼 말해도 열려요.</li>
+      <li>위쪽 갈색 <b>🎤 장절말로</b>를 누르고 "요한복음 3장 16절"처럼 말하면 그 장절이 바로 열려요.</li>
       <li>‹ › 로 이전 · 다음 장으로 가요.</li></ul>
     <h4>읽기 · 묵상</h4>
     <ul><li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색).</li>
