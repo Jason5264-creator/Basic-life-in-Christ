@@ -25,7 +25,7 @@ body.app-memo{background:#faf8f4}
 #appNote *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appNote{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.45}
 #appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
-#appNote header h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;min-width:0;flex:1;white-space:nowrap}
+#appNote header h1{font-size:21px;margin:0 0 0 38px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;min-width:0;flex:1;white-space:nowrap}
 #appNote header h1 #hname{overflow:hidden;text-overflow:ellipsis;min-width:0}
 #appNote header h1 small{overflow:hidden;text-overflow:ellipsis;min-width:0}
 #appNote header h1:not(.named) #hname{flex-shrink:0}
@@ -436,7 +436,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.0.4',
+  version:'2.0.5',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
