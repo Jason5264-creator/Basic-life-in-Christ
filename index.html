@@ -461,7 +461,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.1.1',
+  version:'2.1.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -586,7 +586,7 @@ Object.assign(D, {
 /* ── 공통 · 머리 ── */
 '설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
 '오늘':'Today','성경':'Bible','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
-'노트':'Notes','홈':'Home','👤 내 이름 · 로고':'👤 My name · logo','로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.':'Logo: add your church or mission logo, or any picture you like. Near-square images look best.','🖼 로고 고르기':'🖼 Choose logo','기본으로':'Default','기본 수레바퀴 로고로 바꿨어요':'Switched back to the wheel logo','로고를 바꿨어요':'Logo changed','저장 공간이 부족해 로고를 넣지 못했어요':'Not enough storage to save the logo','이 그림은 열 수 없어요':'This image can’t be opened','첫 화면 맨 위에 "이름의 베이식 Life"로 보여요. 비워 두면 "베이식 Life"만 보여요.':'Shown at the top of the home screen as “Name’s Basic Life”. Leave empty to show just “Basic Life”.','예) 홍길동':'e.g. John','이름을 저장했어요':'Name saved','이름을 지웠어요':'Name cleared','🏠 첫 화면으로':'🏠 Back to Home','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
+'노트':'Notes','홈':'Home','🔗 앱 링크 보내기':'🔗 Share the app link','베이식 Life를 다른 분께 소개해 보세요. 링크를 받은 분은 폰에서 열고 앱으로 설치할 수 있어요.':'Introduce Basic Life to others. Anyone who gets the link can open it on their phone and install it as an app.','📤 링크 보내기':'📤 Share link','📋 링크 복사':'📋 Copy link','👤 내 이름 · 로고':'👤 My name · logo','로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.':'Logo: add your church or mission logo, or any picture you like. Near-square images look best.','🖼 로고 고르기':'🖼 Choose logo','기본으로':'Default','기본 수레바퀴 로고로 바꿨어요':'Switched back to the wheel logo','로고를 바꿨어요':'Logo changed','저장 공간이 부족해 로고를 넣지 못했어요':'Not enough storage to save the logo','이 그림은 열 수 없어요':'This image can’t be opened','첫 화면 맨 위에 "이름의 베이식 Life"로 보여요. 비워 두면 "베이식 Life"만 보여요.':'Shown at the top of the home screen as “Name’s Basic Life”. Leave empty to show just “Basic Life”.','예) 홍길동':'e.g. John','이름을 저장했어요':'Name saved','이름을 지웠어요':'Name cleared','🏠 첫 화면으로':'🏠 Back to Home','읽기표':'Plan','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
 '☀️ 아침 말씀':'☀️ Morning','🌙 저녁 말씀':'🌙 Evening','스펄전 『아침과 저녁』 원문 보기':'Open Spurgeon’s Morning and Evening',
@@ -1700,6 +1700,10 @@ async function openSettings(inPlace){
       <div class="small mt">지금 버전 <b>${HUB.version}</b></div>
       <div id="verBox">${verBoxHTML()}</div>
     </div>
+    <div class="card"><div class="ctitle">🔗 앱 링크 보내기</div>
+      <div class="small mut mt">베이식 Life를 다른 분께 소개해 보세요. 링크를 받은 분은 폰에서 열고 앱으로 설치할 수 있어요.</div>
+      <div class="row mt" style="gap:8px"><button class="btn primary grow" data-a="sharelink">📤 링크 보내기</button><button class="btn grow" data-a="copylink">📋 링크 복사</button></div>
+    </div>
     <div class="card"><div class="ctitle">📲 앱으로 설치</div>
       ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '<div class="small mt" style="color:#2e9a6f">✓ 지금 앱으로 실행 중이에요</div>'
       : `<div class="small mut mt">홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.</div>
@@ -1751,7 +1755,7 @@ function guideHTML_EN(back){
       <li><b>🏠 Back to Home</b> at the bottom of the library and this guide goes straight to the home screen.</li></ul>
     <h4>Bottom tabs</h4>
     🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🕊️ Witness · 🤝 Fellowship · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each list.
-    <h4>⚙️ at the top right</h4> Settings · Language · 👤 My name · logo · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
+    <h4>⚙️ at the top right</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
       <li>The verse changes with the date. Move the date to see that day's verse.</li>
@@ -1943,7 +1947,7 @@ function guideHTML(){
       <li>묵상 서재 · 설명서 맨 아래 <b>🏠 첫 화면으로</b>를 누르면 한 번에 첫 화면으로 가요.</li></ul>
     <h4>아래 탭</h4>
     🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🕊️ 증거 · 🤝 교제 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 목록으로 바로 가요.
-    <h4>오른쪽 위 ⚙️</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 설치 · 이 설명서`)}
+    <h4>오른쪽 위 ⚙️</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
       <li>말씀은 날짜마다 바뀌어요. 날짜를 옮기면 그날의 말씀이 나와요.</li>
