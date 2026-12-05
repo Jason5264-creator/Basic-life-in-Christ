@@ -436,7 +436,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.0.2',
+  version:'2.0.3',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1840,7 +1840,7 @@ function guideHTML_EN(back){
       <li>Choose 3 · 7 · 14 · 30 days or off in ⚙️ Settings › 💾 Backup › <b>⏰ Backup reminder</b>.</li>
       <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
     <h4>Other buttons</h4>
-    <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings and photos included).</li>
+    <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included).</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
     <h4>Tips for using several devices</h4>
@@ -2018,7 +2018,7 @@ function guideHTML(){
       <li>기간은 ⚙️ 설정 › 💾 백업 › <b>⏰ 백업 알림</b>에서 3일 · 7일 · 14일 · 30일 · 끄기 중에 골라요.</li>
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
-    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진도 들어가요)</li>
+    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요)</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
     <h4>여러 기기에서 쓸 때 요령</h4>
@@ -2063,6 +2063,7 @@ async function buildBackup(){
   for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
   if(HUB.bible) out.bible = await HUB.bible.exportData();
   if(HUB.memo) out.memo = HUB.memo.exportData();
+  out.profile = {name: HUB.name(), logo: HUB.logo()};
   return JSON.stringify(out);
 }
 async function exportJSON(){
@@ -2159,6 +2160,9 @@ async function importJSON(file){
     RECS = await all('records');
     if(data.bible && HUB.bible){ try { await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
     if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
+    const pf = data.profile || {};
+    if(pf.name && typeof pf.name==='string') HUB.setName(pf.name);
+    if(pf.logo && typeof pf.logo==='string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo)) HUB.setLogo(pf.logo);
     const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
     if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
     if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
