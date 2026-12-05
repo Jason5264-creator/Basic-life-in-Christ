@@ -436,7 +436,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.0.3',
+  version:'2.0.4',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3960,6 +3960,65 @@ ab();R();
 </script>
 <script>
 (() => { let a='note'; try{ a=localStorage.getItem('hub-app')||'note'; }catch(e){} HUB.showApp(['bible','memo'].includes(a)?a:'note'); })();
+</script>
+<style>
+#instAsk{position:fixed;inset:0;z-index:100;background:rgba(10,20,40,.55);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#instAsk .ia{background:#fff;color:#1d2433;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:iaUp .25s ease-out}
+@keyframes iaUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#instAsk h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px}
+#instAsk p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#4a5263}
+#instAsk button{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+#instAsk .p{background:#1f3a5f;color:#fff}
+#instAsk .s{background:#eef1f5;color:#1f3a5f}
+#instAsk .t{background:none;color:#8a93a3;font-size:13.5px;font-weight:600;padding:8px}
+#instAsk .how{display:none;background:#fff8e6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:8px}
+</style>
+<script>
+/* 처음 열 때: 앱으로 설치할지, 브라우저로 볼지 묻기 */
+(() => {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if(standalone) return;
+  let until=0; try{ until=+localStorage.getItem('hub-instask')||0; }catch(e){}
+  if(until===-1 || Date.now()<until) return;
+  const ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua), android=/android/i.test(ua);
+  if(!ios && !android) return;                       // 컴퓨터에서는 묻지 않음
+  const kakao=/KAKAOTALK/i.test(ua), inapp = kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|; wv\)/i.test(ua);
+  const en=HUB.en, T=(k,e)=>en?e:k, url=location.href.split('#')[0];
+  const later=d=>{ try{ localStorage.setItem('hub-instask', d<0?-1:Date.now()+d*864e5); }catch(e){} };
+  const box=document.createElement('div'); box.id='instAsk'; box.setAttribute('data-noi18n','');
+  const close=()=>box.remove();
+  let h=`<div class="ia"><h3>📲 ${T('베이식 Life를 어떻게 열까요?','How would you like to open Basic Life?')}</h3>`;
+  if(inapp){
+    h+=`<p>${T(`지금은 ${kakao?'카카오톡':'다른 앱'} 안의 브라우저예요. 여기서는 앱으로 설치할 수 없고, 기록이 사라질 수도 있어요. <b>${ios?'Safari':'크롬'}에서 열어 주세요.</b>`,`You are in an in-app browser. Basic Life can't be installed here and your notes may be lost. <b>Please open it in ${ios?'Safari':'Chrome'}.</b>`)}</p>
+      <button class="p" data-ia="ext">🌐 ${T(ios?'Safari로 열기':'크롬으로 열기',ios?'Open in Safari':'Open in Chrome')}</button>
+      <div class="how" id="iaHow">${T(ios?'오른쪽 아래(또는 위) <b>⋯ / 공유</b> 버튼 › <b>Safari로 열기</b>(또는 <b>다른 브라우저로 열기</b>)를 눌러 주세요.':'오른쪽 위 <b>⋮</b> 메뉴 › <b>다른 브라우저로 열기</b>를 눌러 주세요.',ios?'Tap the <b>⋯ / Share</b> button › <b>Open in Safari</b>.':'Tap the <b>⋮</b> menu › <b>Open in browser</b>.')}</div>
+      <button class="s" data-ia="later">${T('그냥 여기서 볼게요','Stay here')}</button>`;
+  } else {
+    h+=`<p>${T('홈 화면에 <b>앱으로 설치</b>하면 아이콘을 눌러 바로 열고, 인터넷이 없어도 쓸 수 있어요. 브라우저에서 그대로 써도 돼요.','<b>Install it as an app</b> to open it from your home screen, even offline. Or keep using it in the browser.')}</p>
+      <button class="p" data-ia="install">📲 ${T('앱으로 설치하기','Install as an app')}</button>
+      <div class="how" id="iaHow">${T(ios?'Safari 아래쪽 <b>공유 버튼(□↑)</b> › <b>홈 화면에 추가</b> › <b>추가</b>를 눌러 주세요.':'크롬 오른쪽 위 <b>⋮</b> 메뉴 › <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러 주세요.',ios?'In Safari tap <b>Share (□↑)</b> › <b>Add to Home Screen</b> › <b>Add</b>.':'In Chrome tap the <b>⋮</b> menu › <b>Install app</b> or <b>Add to Home screen</b>.')}</div>
+      <button class="s" data-ia="later">🌐 ${T('브라우저로 계속 보기','Continue in the browser')}</button>`;
+  }
+  h+=`<button class="t" data-ia="never">${T('다시 묻지 않기','Don’t ask again')}</button></div>`;
+  box.innerHTML=h;
+  box.addEventListener('click', e => {
+    if(e.target===box){ later(3); close(); return; }
+    const a=e.target.closest('[data-ia]'); if(!a) return; const how=box.querySelector('#iaHow');
+    if(a.dataset.ia==='later'){ later(3); close(); }
+    else if(a.dataset.ia==='never'){ later(-1); close(); }
+    else if(a.dataset.ia==='install'){
+      if(HUB.installEvt){ HUB.installEvt.prompt(); HUB.installEvt.userChoice.then(c=>{ if(c.outcome==='accepted'){ later(-1); close(); } HUB.installEvt=null; }); }
+      else how.style.display='block';
+    }
+    else if(a.dataset.ia==='ext'){
+      if(kakao) location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);
+      else if(android) location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+      how.style.display='block';
+    }
+  });
+  window.addEventListener('appinstalled', () => { later(-1); close(); });
+  setTimeout(() => { if(!document.getElementById('instAsk')) document.body.appendChild(box); }, 1200);
+})();
 </script>
 </body>
 </html>
