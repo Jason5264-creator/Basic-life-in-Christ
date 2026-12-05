@@ -25,8 +25,8 @@ body.app-memo{background:#faf8f4}
 #appNote *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appNote{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.45}
 #appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
-#appNote header h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.3px}
-#appNote header small{opacity:.7;font-weight:400;font-size:12px;margin-left:8px}
+#appNote header h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.3px}
+#appNote header small{opacity:.75;font-weight:400;font-size:13.5px;margin-left:8px}
 #appNote .iconbtn{background:none;border:0;color:inherit;font-size:22px;padding:4px 8px;cursor:pointer;line-height:1}
 #appNote .iconbtn.dark{color:var(--navy);font-size:28px}
 #appNote main{padding:14px 14px calc(100px + var(--badge));max-width:720px;margin:0 auto}
@@ -111,8 +111,9 @@ body.app-memo{background:#faf8f4}
 #appNote header{flex-wrap:wrap}
 #appNote #topmenu{flex-basis:100%;display:flex;gap:4px;margin:10px -4px -2px;overflow-x:auto;scrollbar-width:none}
 #appNote #topmenu::-webkit-scrollbar{display:none}
-#appNote #topmenu button{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.1);border:0;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;padding:7px 5px;border-radius:999px;cursor:pointer;white-space:nowrap}
-html[lang=en] #appNote #topmenu button{flex:0 0 auto;font-size:12.5px;padding:7px 9px}
+#appNote #topmenu button{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.1);border:0;color:#fff;font-family:inherit;font-size:15.5px;font-weight:700;padding:8px 5px;border-radius:999px;cursor:pointer;white-space:nowrap}
+html[lang=en] #appNote #topmenu button{flex:0 0 auto;font-size:14px;padding:8px 10px}
+@media (max-width:370px){html[lang=ko] #appNote #topmenu button{font-size:14.5px;padding:8px 3px}}
 #appNote #topmenu button i{font-style:normal;font-size:8px;opacity:.7;margin-left:2px;vertical-align:1px;display:inline-block;transition:transform .2s}
 #appNote #topmenu button.cur{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
 #appNote #topmenu button.open{background:#fff;color:var(--navy)}
@@ -411,7 +412,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.7.9',
+  version:'1.8.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
