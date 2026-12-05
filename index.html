@@ -413,7 +413,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.3',
+  version:'1.8.4',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -605,7 +605,7 @@ Object.assign(D, {
 '💾 백업':'💾 Backup','📤 백업 바로 보내기 (카톡 · 드라이브 · 메일)':'📤 Send backup now (messenger · Drive · email)','💾 백업 파일로 저장하기':'💾 Save backup file','📂 백업 파일 가져오기':'📂 Import backup file','📝 글로만 내보내기 (읽기용 .txt)':'📝 Export as text only (.txt for reading)',
 '⏰ 백업 알림':'⏰ Backup reminder','마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.':'If this much time passes after your last backup, the home screen will remind you.',
 '앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.':'Changes the size of all text and buttons. 📜 Bible text can be enlarged separately in Bible ⚙ Settings.',
-'작게':'Small','🎨 배경색':'🎨 Background color','노트 화면 바탕색을 골라요.':'Choose the background color of the Notes screens.','아이보리':'Ivory','흰색':'White','하늘':'Sky','연두':'Mint','분홍':'Pink','라벤더':'Lavender','베이지':'Beige','회색':'Gray','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
+'작게':'Small','구절 주소도 누르면 가려지고, 다시 누르면 보여요':'Tap the reference to hide it, tap again to show it','🎨 배경색':'🎨 Background color','노트 화면 바탕색을 골라요.':'Choose the background color of the Notes screens.','아이보리':'Ivory','흰색':'White','하늘':'Sky','연두':'Mint','분홍':'Pink','라벤더':'Lavender','베이지':'Beige','회색':'Gray','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
 '🔄 앱 버전':'🔄 App version','지금 버전':'Current version','✓ 최신 버전이에요':'✓ You have the latest version','🔍 새 버전 확인':'🔍 Check for updates','확인 중…':'Checking…',
 '📲 앱으로 설치':'📲 Install as app','홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.':'Add an icon to your home screen and open it like an app. Once opened, it works without internet.',
 '📲 홈 화면에 설치하기':'📲 Install on home screen','✓ 앱으로 설치되어 있어요':'✓ Installed as an app',
@@ -1658,7 +1658,7 @@ function guideHTML_EN(back){
       <li>If the verse has a recording, play it with 🔊. Less-reviewed verses come first.</li></ul>
     <h4>📚 Scripture memory 60 · 180</h4>
     Open it from Word › 🃏 Scripture memory 60·180 in the top row.
-    <ul><li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice).</li>
+    <ul><li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
       <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
       <li>Add your own verses with <b>Add verse</b>.</li>
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
@@ -1835,7 +1835,7 @@ function guideHTML(){
       <li>그 구절에 녹음이 있으면 🔊 로 들어요. 적게 복습한 구절이 먼저 나와요.</li></ul>
     <h4>📚 성경암송 60 · 180구절</h4>
     맨 윗줄 말씀 › 🃏 성경암송 60·180에서 열어요.
-    <ul><li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요.</li>
+    <ul><li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
       <li><b>외웠어요 ✓</b>로 진도를 기록하고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
       <li><b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li></ul>`)}
   ${sec('🙏','기도 기록과 응답',`
@@ -3731,10 +3731,10 @@ else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U'
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${v.r}</b><br><small>${v.code} ${v.t}</small></div></div>`).join('')}
 else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${v.t} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
-const ref=`<div class="ref">${v.r}</div>`,tx=bd(v);
+const ref=`<div class="ref"><span class="w${S.rh?' h':''}" onclick="S.rh=!S.rh;this.classList.toggle('h')">${v.r}</span></div>`,tx=bd(v);
 if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${v.r}" placeholder="구절 출처" style="width:100%;font:inherit;font-weight:700;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><input id="et" value="${v.t}" placeholder="주제 제목" style="width:100%;font:inherit;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><textarea id="ed" style="width:100%;height:170px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box">${tv(v)}</textarea><textarea id="ee" placeholder="NIV 본문" style="${TA}height:120px;margin-top:6px">${he(en(v))}</textarea></div><div class="big">${B('저장','sv()','on')}${B('원본으로','rv()')}${v.u?B('삭제','dv()'):''}${B('취소','S.ed=false;R()')}</div>`}else if(S.mode=='card'){
 const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}</span>`;
-h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}</div></div>`;
+h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}<br><span>구절 주소도 누르면 가려지고, 다시 누르면 보여요</span></div></div>`;
 h+=`<div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`;
 }else{
 h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div><div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div><div class="big">${B('새로 가리기','S.seed=Date.now()%1000;R()')}</div>`}
