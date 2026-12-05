@@ -413,7 +413,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.4',
+  version:'1.8.5',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -634,7 +634,12 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','조지 뮬러':'George Müller','간증':'testimony',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen',
+'“나 여호와는 변하지 아니하나니” — 스무 살의 스펄전이 런던에서 전한 설교집 1번 설교. 변치 않으시는 하나님을 묵상하는 위로':'“For I am the LORD, I change not” — sermon No. 1, preached in London by the 20-year-old Spurgeon; the comfort of contemplating the unchanging God.',
+'“길과 산울타리 가로 나가서 사람을 강권하여 데려다가 내 집을 채우라” — 복음의 잔치로 오라고 간절히 초청하는 스펄전의 대표 전도 설교':'“Go out into the highways and hedges, and compel them to come in” — Spurgeon’s great evangelistic appeal to come to the gospel feast.',
+'“밤에 노래를 주시는 자가 어디 계시냐” — 고난과 어둠의 밤에도 하나님이 주시는 노래를 부르게 하는 설교':'“Who giveth songs in the night?” — on the songs God gives in the dark nights of trouble.',
+'“그러므로 믿는 너희에게는 보배이나” — 그리스도가 왜 믿는 자에게 가장 귀한 보배인지 풀어낸 설교':'“Unto you therefore which believe he is precious” — why Christ is the dearest treasure to those who believe.',
+'조지 뮬러':'George Müller','간증':'testimony',
 '사람에게 알리지 않고 오직 기도로만 고아 수천 명을 먹이고 길러 낸 뮬러의 일기에서 기도 응답 이야기를 모은 책':'Stories of answered prayer from the journals of Müller, who fed and raised thousands of orphans by prayer alone, telling no one of his needs.',
 '브리스톨 고아원을 세우고 하나님만 신뢰하며 살아간 뮬러의 간증 기록':'Müller’s own account of founding the Bristol orphanages and living by trust in God alone.','토마스 왓슨':'Thomas Watson',
 '“하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라” — 고난과 기쁨이 모두 성도에게 유익이 됨을 풀어낸 위로의 책 (원제 「거룩한 강장제」)':'“All things work together for good to them that love God, to them who are the called according to his purpose” — a book of comfort showing how both trials and blessings work for the believer’s good.',
@@ -1228,6 +1233,10 @@ const LIB_SERMONS = [
   ['믿음에 의한 구원','Salvation by Faith','존 웨슬리 · 1738 · 에베소서 2:8','올더스게이트 체험 직후 옥스퍼드 대학에서 전한 설교 — “너희가 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니”','https://ccel.org/ccel/wesley/sermons.v.i.html'],
   ['성경적 구원의 길','The Scripture Way of Salvation','존 웨슬리 · 1765 · 에베소서 2:8','“믿음과 구원, 이 두 단어에 성경 전체의 핵심이 담겨 있다”','https://www.wordsofwesley.com/libtext.cfm?srm=43'],
   ['다 이루었다','It Is Finished!','스펄전 · 1861 · 요한복음 19:30','십자가 위 주님의 마지막 외침을 풀어낸 스펄전의 대표 설교',SPS('it-is-finished')],
+  ['변치 않으시는 하나님','The Immutability of God','스펄전 · 1855 · 말라기 3:6','“나 여호와는 변하지 아니하나니” — 스무 살의 스펄전이 런던에서 전한 설교집 1번 설교. 변치 않으시는 하나님을 묵상하는 위로','https://www.blueletterbible.org/Comm/spurgeon_charles/sermons/0001.cfm'],
+  ['강권하여 데려오라','Compel Them to Come In','스펄전 · 1858 · 누가복음 14:23','“길과 산울타리 가로 나가서 사람을 강권하여 데려다가 내 집을 채우라” — 복음의 잔치로 오라고 간절히 초청하는 스펄전의 대표 전도 설교','https://www.blueletterbible.org/Comm/spurgeon_charles/sermons/0227.cfm'],
+  ['밤의 노래','Songs in the Night','스펄전 · 욥기 35:10','“밤에 노래를 주시는 자가 어디 계시냐” — 고난과 어둠의 밤에도 하나님이 주시는 노래를 부르게 하는 설교',SPS('songs-in-the-night')],
+  ['믿는 자에게 보배이신 그리스도','Christ Precious to Believers','스펄전 · 1859 · 베드로전서 2:7','“그러므로 믿는 너희에게는 보배이나” — 그리스도가 왜 믿는 자에게 가장 귀한 보배인지 풀어낸 설교',SPS('christ-precious-to-believers')],
   ['참된 회심의 표지','Marks of a True Conversion','조지 휫필드 · 18세기 · 마태복음 18:3','“너희가 돌이켜 어린 아이들과 같이 되지 아니하면” — 참으로 거듭난 사람의 표지를 묻는 휫필드의 설교','https://www.monergism.com/marks-true-conversion'],
   ['휫필드 설교 선집','Selected Sermons of George Whitefield','조지 휫필드 · 1차 대각성 운동','「은혜의 방법」(예레미야 6:14) 등 대각성 운동을 이끈 휫필드의 대표 설교 모음','https://ccel.org/ccel/whitefield/sermons'],
   ['칭의의 방법과 열매','The Method and Fruits of Justification','마르틴 루터 · 16세기 · 갈라디아서 4:1-7','오직 믿음으로 의롭게 됨 — 종교개혁의 심장을 담은 루터의 대표 설교','https://www.cslewisinstitute.org/resources/the-method-and-fruits-of-justification/'],
