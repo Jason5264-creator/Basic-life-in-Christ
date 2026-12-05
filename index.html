@@ -204,6 +204,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 
 #appNote .brow{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 #appNote .brow .dict{margin:0}
+#appNote .bplan.memo60{padding:14px 13px}#appNote .bplan.memo60 b{font-size:18px}#appNote .bplan.memo60 .mut{font-size:15px;white-space:nowrap}
 #appNote .bplan{margin-top:10px;background:#f4f7fb;border:1px solid #dde6f1;border-radius:12px;padding:9px 11px;cursor:pointer}
 
 /* ===== 말씀 보기 ===== */
@@ -413,7 +414,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.9',
+  version:'1.9.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2215,7 +2216,7 @@ function planHTML(d){
 }
 function memoCard(){
   const s = HUB.memo && HUB.memo.stats(); if(!s) return '';
-  return `<div class="bplan" data-a="memo60"><div class="row between"><b class="small">📚 성경암송 60 · 180구절 복습</b><span class="small mut">열기 ›</span></div><div class="small mut" style="margin-top:2px">60구절 ${s['60'].d}/${s['60'].n} · 180구절 ${s['180'].d}/${s['180'].n}${s.U.n?` · 내 구절 ${s.U.d}/${s.U.n}`:''} 암송 완료</div></div>`;
+  return `<div class="bplan memo60" data-a="memo60"><div class="row between"><b>📚 성경암송 60 · 180구절 복습</b><span class="mut" style="font-size:22px">›</span></div></div>`;
 }
 function refBtns(r,fd){
   if(!((r.cat==='word'&&fd.k==='ref')||(r.cat==='fellow'&&fd.k==='word'))) return '';
