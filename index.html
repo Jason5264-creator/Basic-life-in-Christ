@@ -346,9 +346,16 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #recStop{padding:9px 14px;border-radius:10px;background:#ff5a45;color:#fff;font-weight:700}
 
 /* 녹음·듣기 버튼 */
-#appBible #dock{position:fixed;left:0;right:0;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 70px);z-index:25;display:flex;justify-content:center;gap:10px;padding:0 14px;pointer-events:none}
-#appBible #dock button{pointer-events:auto;flex:1;max-width:220px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:30px;font-size:16px;font-weight:700;background:var(--paper);color:var(--accent);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(60,40,20,.18)}
-#appBible #dock .rdot{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
+#appBible #dock{position:fixed;left:0;right:0;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 64px);z-index:25;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 14px;pointer-events:none}
+#appBible #dock .drow{display:flex;justify-content:center;gap:10px;width:100%}
+#appBible #dockHint{font-size:11px;letter-spacing:-.2px;line-height:1.35;color:var(--muted);text-align:center;background:rgba(246,242,234,.94);border-radius:10px;padding:2px 9px;max-width:100%}
+#appBible #dockHint b{color:var(--ink);font-weight:700}
+#appBible #dockHint:empty{display:none}
+#appBible #hintBox{display:none}
+#appBible #vReader.swl{animation:swl .22s ease-out}#appBible #vReader.swr{animation:swr .22s ease-out}
+@keyframes swl{from{transform:translateX(36px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-36px);opacity:.35}to{transform:none;opacity:1}}
+#appBible #dock button{pointer-events:auto;flex:1;max-width:160px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:24px;font-size:14px;font-weight:700;background:var(--paper);color:var(--accent);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(60,40,20,.18)}
+#appBible #dock .rdot{width:11px;height:11px;border-radius:50%;background:var(--red);flex:none}
 #appBible #dockRec.on{background:var(--red);color:#fff;border-color:var(--red)}
 #appBible #dockRec.on .rdot{background:#fff;animation:blink 1s infinite}
 #appBible #dockPlay.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -494,7 +501,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.2',
+  version:'2.3.3',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1104,7 +1111,7 @@ HUB.t = (s, kind) => {
   </section>
 </main>
 
-<div id="dock"><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 이 장 듣기</span></button></div>
+<div id="dock"><div class="drow"><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 이 장 듣기</span></button></div><div id="dockHint" data-noi18n></div></div>
 <div id="selbar" class="hidden" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
@@ -1882,7 +1889,8 @@ function guideHTML_EN(back){
       <li>Tap the brown <b>🎤 Say verse</b> button at the top and say "John chapter 3 verse 16" to open it.</li>
       <li>Use ‹ › for the previous · next chapter.</li></ul>
     <h4>Reading · Meditation</h4>
-    <ul><li>Tap a verse <b>once</b> to mark it read (the verse number turns orange).</li>
+    <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (the ‹ › buttons work too).</li>
+      <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
     <h4>📋 Copy verses · 🖼 Verse card</h4>
     <ul><li><b>Long-press</b> a verse to select it. Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
@@ -2112,7 +2120,8 @@ function guideHTML(){
       <li>위쪽 갈색 <b>🎤 장절말로</b>를 누르고 "요한복음 3장 16절"처럼 말하면 그 장절이 바로 열려요.</li>
       <li>‹ › 로 이전 · 다음 장으로 가요.</li></ul>
     <h4>읽기 · 묵상</h4>
-    <ul><li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색).</li>
+    <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (‹ › 버튼도 돼요).</li>
+      <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 이 장 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
     <h4>📋 구절 복사 · 🖼 말씀 카드</h4>
     <ul><li>마음에 드는 구절을 <b>길게 누르면</b> 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
@@ -3373,6 +3382,9 @@ function sectionHTML(s,i,ctx,showHead){
   html+=`<div class="secfoot" data-foot="${i}">${footHTML(i)}</div>`;
   return html+'</div>';
 }
+function paintHint(){ const d=document.getElementById('dockHint'); if(!d) return; const en=HUB.en;
+  d.innerHTML = RECMODE ? (en?'<b style="color:var(--red)">● Record mode</b> · tap a verse to record, tap again to stop':'<b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지')
+    : (en?'Tap <b>read</b> · 2× <b>note</b> · hold <b>copy·card</b>'+(st.mode==='free'?' · swipe <b>chapters</b>':''):'누르면 <b>읽음</b> · 두 번 <b>메모</b> · 길게 <b>복사·카드</b>'+(st.mode==='free'?' · 밀면 <b>앞뒤 장</b>':'')); }
 const hintHTML=()=>RECMODE?`<p class="hint"><b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지 (${esc(trName(TRID))})</p>`:`<p class="hint">구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 <b>묵상 메모</b> · 길게 누르면 <b>복사 · 말씀 카드</b><br>아래 <b>● 녹음</b>을 켜고 구절을 누르면 내 목소리로 녹음돼요</p>`;
 function findVerseEl(b,c,v){
   let el=document.getElementById(`v${b}_${c}_${v}`); if(el) return el;
@@ -3386,10 +3398,10 @@ function openChapter(b,c,v){
   if(c<1||c>max){toast(`${BOOKS[b].ko}은(는) ${max}${unitOf(b)}까지 있어요`);c=Math.min(Math.max(c,1),max);}
   st.mode='free'; st.b=b; st.c=c; st.ctx=today(); LS.set('mv-pos',{b,c});
   st.sections=[{b,c1:c,c2:c}];
-  const nav=`<div class="chapnav"><button data-act="prev" aria-label="이전 장">‹</button><span class="ct">${esc(BOOKS[b].ko)} ${c}${unitOf(b)}<small>${esc(trName(TRID))}</small></span><button data-act="next" aria-label="다음 장">›</button></div>`;
+  const nav=`<div class="chapnav"><button data-act="prev" aria-label="이전 장">‹</button><button data-act="next" aria-label="다음 장">›</button></div>`;
   $('#vReader').innerHTML = nav + `<div id="hintBox">${hintHTML()}</div>` + sectionHTML(st.sections[0],0,st.ctx,false) + nav;
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
-  setPlayUI(); selSync();
+  setPlayUI(); selSync(); paintHint();
   if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
   else window.scrollTo(0,0);
 }
@@ -3405,7 +3417,7 @@ function openPlanDay(date,jump){
   st.sections.forEach((s,i)=>html+=sectionHTML(s,i,date,true));
   $('#vReader').innerHTML=html;
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
-  setPlayUI(); selSync();
+  setPlayUI(); selSync(); paintHint();
   if(jump!=null) setTimeout(()=>$('#sec'+jump)?.scrollIntoView({behavior:'smooth'}),60); else window.scrollTo(0,0);
 }
 function refreshSection(i){
@@ -3469,7 +3481,7 @@ $('#recStop').onclick=()=>recStop();
 function setRecMode(on){
   RECMODE=on; ROOT.classList.toggle('recmode',on);
   $('#dockRec').classList.toggle('on',on); $('#dockRecTxt').textContent=on?'녹음 모드 끄기':'녹음';
-  const hb=document.getElementById('hintBox'); if(hb) hb.innerHTML=hintHTML();
+  const hb=document.getElementById('hintBox'); if(hb) hb.innerHTML=hintHTML(); paintHint();
   if(!on&&REC&&REC.kind==='verse') recStop();
   if(on){ stopPlayback(); toast('녹음 모드: 읽을 구절을 누르면 녹음, 다시 누르면 정지해요',3000); }
 }
@@ -3704,6 +3716,23 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='copy'){ const ok=await copyText(selCopyText(SEL)); toast(ok?TT('복사했어요. 원하는 곳에 붙여 넣으세요','Copied. Paste it anywhere'):TT('복사하지 못했어요','Couldn’t copy')); if(ok) selClose(); return; }
   if(a==='card'){ openCard([...SEL]); return; }
 });
+
+/* 좌우로 밀어 앞뒤 장 */
+let SW=null;
+vr.addEventListener('touchstart',e=>{ if(e.touches.length!==1||st.mode!=='free'||e.target.closest('.memo,textarea,input')){ SW=null; return; } const t=e.touches[0]; SW={x:t.clientX,y:t.clientY,t:Date.now()}; },{passive:true});
+vr.addEventListener('touchend',e=>{
+  if(!SW) return; const t=e.changedTouches[0], dx=t.clientX-SW.x, dy=t.clientY-SW.y, dt=Date.now()-SW.t; SW=null;
+  if(dt>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||LPfired) return;
+  if(document.getSelection&&String(document.getSelection()).length) return;
+  let {b,c}=st;
+  if(dx<0){ if(c<BIBLE[b].length) c++; else if(b<65){b++;c=1;} else return; }
+  else { if(c>1) c--; else if(b>0){b--;c=BIBLE[b].length||1;} else return; }
+  if(tapT){ clearTimeout(tapT); tapT=null; tapK=null; }
+  if(SEL) selClose();
+  openChapter(b,c);
+  vr.classList.remove('swl','swr'); void vr.offsetWidth; vr.classList.add(dx<0?'swl':'swr');
+},{passive:true});
+vr.addEventListener('animationend',()=>vr.classList.remove('swl','swr'));
 
 /* 말씀 카드 */
 const CARD_BG=[
