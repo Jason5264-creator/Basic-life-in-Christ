@@ -240,6 +240,12 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .hidden{display:none!important}
 #appBible header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 12px 17px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(246,242,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 #appBible #titleBtn{flex:1;text-align:left;font-size:19px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible #trBtn{flex:none;max-width:96px;padding:7px 10px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-4px}
+#appBible .trp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:16px;border-bottom:1px solid var(--line)}
+#appBible .trp small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+#appBible .trp .ck{flex:none;width:22px;color:var(--accent);font-weight:800}
+#appBible .trp.on{background:var(--bg);font-weight:700}
+#appBible .trpmore{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);color:var(--accent);font-weight:700;font-size:15px}
 #appBible #titleBtn small{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}
 #appBible .micBtn{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(138,79,36,.35);flex:none}
 #appBible .micBtn svg{width:24px;height:24px}
@@ -488,7 +494,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.1',
+  version:'2.3.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1037,6 +1043,7 @@ HUB.t = (s, kind) => {
 <div id="appBible" class="app-off">
 <header>
   <button id="titleBtn">말씀 보기</button>
+  <button id="trBtn" class="hidden" data-noi18n aria-label="역본 바꾸기"></button>
   <button class="srchBtn" id="srchBtn" aria-label="구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><small>성구찾기</small></button>
   <button class="micBtn" id="micBtn" aria-label="음성으로 구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>장절말로</small></button>
 </header>
@@ -1108,6 +1115,7 @@ HUB.t = (s, kind) => {
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
 </nav>
 
+<div id="trPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="trPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-trpx>✕</button></div><div id="trPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="cardView" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="cardTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-cardx>✕</button></div><div id="cardBody" style="overflow:auto;padding:8px 16px 18px"></div></div></div>
 <div id="impView" class="modal hidden"><div class="sheet"><div class="sheethead"><b style="flex:1;font-size:17px;align-self:center">📥 성경책 가져오기</b><button class="x" data-impx>✕</button></div><div id="impBody" style="overflow:auto;padding:6px 16px 18px"></div></div></div>
 <div id="picker" class="modal hidden">
@@ -1897,6 +1905,7 @@ function guideHTML_EN(back){
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
     <h4>⚙︎ Bible settings</h4>
     <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below).</li>
+      <li><b>Switching quickly</b>: tap the translation button next to the book and chapter at the top (e.g. <b>KJV ▾</b>) and pick another — you stay on the same chapter.</li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
       <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
   ${sec('📥','Import a Bible (e-Sword · theWord · txt)',`
@@ -2126,6 +2135,7 @@ function guideHTML(){
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.
     <h4>⚙︎ 성경 설정</h4>
     <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고).</li>
+      <li><b>역본 바로 바꾸기</b>: 맨 위 책 · 장 옆의 역본 버튼(예: <b>개역개정 ▾</b>)을 누르고 다른 역본을 고르면, 보던 장 그대로 그 역본으로 바뀌어요. 내가 가져온 성경도 목록에 나와요.</li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
       <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
   ${sec('📥','성경책 가져오기 (e-Sword · theWord · txt)',`
@@ -3316,12 +3326,19 @@ function showTab(id){
   $('#dock').classList.toggle('hidden',id!=='vReader'||!!SEL);
   updateTitle(); window.scrollTo(0,0);
 }
+function trShort(id){
+  if(id==='krv') return HUB.en?'KRV':'개역개정';
+  if(BUILTIN_TR[id]){ const m=BUILTIN_TR[id].name.match(/\(([^)]+)\)\s*$/); return m?m[1]:BUILTIN_TR[id].name; }
+  return trName(id);
+}
 function updateTitle(){
-  const t=$('#titleBtn');
+  const t=$('#titleBtn'), tb=$('#trBtn');
+  tb.classList.toggle('hidden',st.tab!=='vReader'); tb.textContent=trShort(TRID)+' ▾';
   if(st.tab==='vPlan'){t.innerHTML='성경 읽기표';return;}
   if(st.tab==='vSet'){t.innerHTML='설정';return;}
   if(st.mode==='plan') t.innerHTML=`${fmtMD(st.date)} 읽기<small>▾ 책 찾기</small>`;
-  else t.innerHTML=`${BOOKS[st.b].ko} ${st.c}${unitOf(st.b)}<small>▾</small>`;
+  else{ t.innerHTML=`${BOOKS[st.b].ko} ${st.c}${unitOf(st.b)}<small>▾</small>`;
+    if(t.scrollWidth>t.clientWidth+1){ const ab=HUB.en?BOOKS[st.b].en:BOOKS[st.b].ab; t.innerHTML=`${esc(ab)} ${st.c}${HUB.en?'':unitOf(st.b)}<small>▾</small>`; } }
 }
 function verseText(t){
   return String(t).split(' ').map((p,i)=>{ if(!i) return esc(p); let h=''; p=p.replace(/^\u0001([^\u0002]*)\u0002/,(m,x)=>{h=x;return '';}); return `<span class="cont">${h?`<span class="hd">${esc(h)}</span>`:''}${esc(p)}</span>`; }).join('');
@@ -4023,6 +4040,28 @@ function renderSettings(){
   BFONTS.forEach(loadBFont); rdLabels();
   $('#storeStat').textContent=`${esc(trName(TRID))} 녹음 ${Object.keys((RECS_ALL&&RECS_ALL[TRID])||{}).length}절 · 묵상 메모 ${Object.keys(MEMOS).length}개 (이 폰에 저장)`;
 }
+
+/* 맨 위 역본 버튼 → 바로 바꾸기 */
+function openTrPick(){
+  const en=HUB.en;
+  const rows=[{id:'krv',name:'개역개정',note:en?'Korean · built in':'한국어 · 앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:en?t.en:t.ko})),...TRS.map(t=>({id:t.id,name:t.name,note:en?'Added':'내가 가져온 성경'}))];
+  $('#trPickTitle').textContent=en?'📖 Choose a translation':'📖 역본 고르기';
+  $('#trPickBody').innerHTML=rows.map(r=>`<button class="trp${TRID===r.id?' on':''}" data-trp="${r.id}"><span class="ck">${TRID===r.id?'✓':''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span></button>`).join('')+`<button class="trpmore" data-trpmore>📥 ${en?'Import another Bible':'다른 성경 가져오기'}</button>`;
+  $('#trPick').classList.remove('hidden'); history.pushState({vtr:1},'');
+}
+function closeTrPickNow(){ $('#trPick').classList.add('hidden'); }
+function closeTrPick(){ if(history.state&&history.state.vtr) history.back(); else closeTrPickNow(); }
+window.addEventListener('popstate',()=>{ if(!$('#trPick').classList.contains('hidden')) closeTrPickNow(); });
+$('#trBtn').onclick=openTrPick;
+$('#trPick').addEventListener('click',async e=>{
+  if(e.target===$('#trPick')||e.target.closest('[data-trpx]')){ closeTrPick(); return; }
+  if(e.target.closest('[data-trpmore]')){ closeTrPick(); showTab('vSet'); setTimeout(()=>$('#trFile').closest('label').scrollIntoView({block:'center',behavior:'smooth'}),80); return; }
+  const b=e.target.closest('[data-trp]'); if(!b) return;
+  const id=b.dataset.trp; closeTrPick(); if(id===TRID) return;
+  if(REC) await recStop(); stopPlayback();
+  const y=window.scrollY; await useTranslation(id); rerender(); window.scrollTo(0,y);
+  toast(HUB.en?`Switched to ${trName(TRID)}`:`${trName(TRID)}(으)로 바꿨어요`);
+});
 $('#trList').addEventListener('change',async e=>{ if(e.target.name==='tr'){ if(REC) await recStop(); stopPlayback(); await useTranslation(e.target.value); toast(`${trName(TRID)}(으)로 바꿨어요`); rerender(); showTab('vSet'); } });
 $('#trList').addEventListener('click',async e=>{
   const d=e.target.closest('[data-trdel]'); if(!d) return; e.preventDefault();
