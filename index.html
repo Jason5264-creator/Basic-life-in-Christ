@@ -413,7 +413,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.8',
+  version:'1.8.9',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3774,7 +3774,8 @@ h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag"
 h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
 h+=`<div class="row" style="margin-top:24px">`+B('구절 추가',`S.ad=!S.ad;S.msg='';R()`)+B('백업·복원',`S.bk=!S.bk;S.msg='';R()`)+B('배경 설정','S.bg=!S.bg;R()')+B('분류 이름 수정','S.ce=!S.ce;R()')+(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?B('제목·본문 수정','S.ed=true;R()'):'')+B(S.rs?'정말 초기화할까요?':'진도 초기화',`if(S.rs){M={};save();S.rs=false}else S.rs=true;R()`)+`</div>`;
 h+=S.pk?pkp():'';
-document.getElementById('memoApp').innerHTML=h}
+document.getElementById('memoApp').innerHTML=h;
+if(n&&d[S.pos])try{localStorage.setItem('last61',JSON.stringify({sr:S.sr,i:d[S.pos].i}))}catch(e){}}
 let X={};try{X=JSON.parse(localStorage.getItem('x61')||'{}')}catch(e){}
 const sx=()=>{try{localStorage.setItem('x61',JSON.stringify(X))}catch(e){}};
 let H={};try{H=JSON.parse(localStorage.getItem('h61')||'{}')}catch(e){}
@@ -3857,7 +3858,10 @@ function se2(){try{localStorage.setItem('eye61',JSON.stringify({show:S.show,pct:
 function bd0(v){const p=S.pct;S.pct=0;const r=bd(v,1);S.pct=p;return r}
 function hide(){if(!S.show){const P=[100,80,60,40,20];S.pct=P[(P.indexOf(S.pct)+1)%P.length]}S.show=false;S.rev=false;S.seed=Date.now()%1000;se2();R()}
 S.sr='60';S.mode='card';S.cat='*';S.only=false;S.shuf=false;S.dir=0;
-rb2();ab();R();
+rb2();
+/* 마지막으로 보던 구절에서 다시 열기 */
+try{const L=JSON.parse(localStorage.getItem('last61')||'null');if(L&&V.some(v=>v.i==L.i&&v.sr==L.sr)){S.sr=L.sr;S.pos=Math.max(0,deck().findIndex(v=>v.i==L.i))}}catch(e){}
+ab();R();
 
 </script>
 <script>
