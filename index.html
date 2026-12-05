@@ -396,6 +396,26 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .impv{padding:8px 2px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.55}
 #appBible .impv b{color:var(--accent);margin-right:4px}
 #appBible #impBody h4{margin:16px 0 6px;font-size:14px;color:var(--muted)}
+#appBible .v.sel{background:rgba(201,138,62,.22);box-shadow:inset 3px 0 0 var(--accent);color:var(--ink)}
+#appBible #selbar{position:fixed;left:10px;right:10px;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 70px);z-index:31;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:700px;margin:0 auto}
+#appBible #selbar #selInfo{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+#appBible #selbar button{flex:none;padding:10px 11px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:700;color:var(--ink)}
+#appBible #selbar button.pri{background:var(--accent);color:#fff}
+#appBible #selbar button:disabled{opacity:.4}
+#appBible #selbar [data-sel="x"]{background:none;color:var(--muted);font-size:18px;padding:8px 6px}
+#appBible .cprev{display:flex;justify-content:center;margin:4px 0 6px}
+#appBible .cprev canvas{max-width:100%;max-height:42vh;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#appBible .clbl{margin:14px 0 7px;font-size:14px;font-weight:700;color:var(--muted)}
+#appBible .clbl span{color:var(--accent);margin-left:4px}
+#appBible .cbgs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#appBible .cbgs button,#appBible .cphoto{padding:13px 4px;border-radius:12px;font-size:14px;font-weight:700;border:2px solid transparent;text-align:center;cursor:pointer}
+#appBible .cbgs .on{border-color:var(--accent);box-shadow:0 0 0 2px var(--paper) inset}
+#appBible .cphoto{background:var(--bg);color:var(--ink)}
+#appBible .cchk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}
+#appBible .cchk input{width:20px;height:20px;accent-color:var(--accent)}
+#appBible .cbtns{display:flex;gap:8px;margin-top:16px}
+#appBible .cbtns .big{flex:1;margin:0}
+#appBible .cfoot{display:block;margin:12px auto 0;padding:8px 12px;color:var(--muted);font-size:14px;font-weight:700;background:none}
 #appBible .modal{position:fixed;inset:0;z-index:50;background:rgba(30,25,20,.45);display:flex;align-items:flex-end;justify-content:center}
 #appBible .sheet{background:var(--paper);width:100%;max-width:720px;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + var(--badge))}
 #appBible .sheethead{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
@@ -468,7 +488,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.2.2',
+  version:'2.3.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -883,12 +903,12 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🎤 Say verse at the top and say “John 3:16” to open that verse. 🔍 Search finds verses containing a word.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 이 장 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 말씀 카드(배경 · 내 사진으로 꾸며 보내기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play this chapter</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> → select it (tap more verses to add them) → 📋 Copy · 🖼 Verse card (decorate with a background or your photo and share)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🎤 Say verse at the top and say “John 3:16” to open that verse. 🔍 Search finds verses containing a word.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·추가 번역본까지 모두 들어가요.':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and added translations.',
-'구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
- 'Tap a verse to mark it read · double-tap for a <b>meditation note</b><br>Turn on <b>● Record</b> below and tap a verse to record it in your own voice',
+'구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
+ 'Tap a verse to mark it read · double-tap for a <b>meditation note</b> · long-press to <b>copy or make a verse card</b><br>Turn on <b>● Record</b> below and tap a verse to record it in your own voice',
 '백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 더 최근에 고친 쪽이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다.':
  'One backup file holds your Notes entries and recordings, 📜 Bible recordings, meditation notes, read marks, added translations and reading settings, and 📚 Scripture-memory progress, your verses and notes. When imported on another device, <b>the more recently edited version</b> of each entry is kept, missing entries are added and deleted entries are removed.',
 '아이폰: Safari 아래쪽 공유 버튼(□↑) → 홈 화면에 추가 → 추가':'iPhone: in Safari tap the <b>Share button (□↑)</b> at the bottom → <b>Add to Home Screen</b> → <b>Add</b>',
@@ -1056,6 +1076,7 @@ HUB.t = (s, kind) => {
       <b>▶ 이 장 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
+      <b>구절 길게 누르기</b> → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 말씀 카드(배경 · 내 사진으로 꾸며 보내기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요.<br>
@@ -1077,6 +1098,7 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="dock"><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 이 장 듣기</span></button></div>
+<div id="selbar" class="hidden" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
 <nav class="tabs">
@@ -1086,6 +1108,7 @@ HUB.t = (s, kind) => {
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
 </nav>
 
+<div id="cardView" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="cardTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-cardx>✕</button></div><div id="cardBody" style="overflow:auto;padding:8px 16px 18px"></div></div></div>
 <div id="impView" class="modal hidden"><div class="sheet"><div class="sheethead"><b style="flex:1;font-size:17px;align-self:center">📥 성경책 가져오기</b><button class="x" data-impx>✕</button></div><div id="impBody" style="overflow:auto;padding:6px 16px 18px"></div></div></div>
 <div id="picker" class="modal hidden">
   <div class="sheet">
@@ -1853,6 +1876,15 @@ function guideHTML_EN(back){
     <h4>Reading · Meditation</h4>
     <ul><li>Tap a verse <b>once</b> to mark it read (the verse number turns orange).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
+    <h4>📋 Copy verses · 🖼 Verse card</h4>
+    <ul><li><b>Long-press</b> a verse to select it. Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
+      <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
+      <li><b>🖼 Verse card</b> turns the verses into an image.
+        <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, or <b>📷 My photo</b> (with darkening).</li>
+          <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
+          <li><b>Show verse numbers</b>, and add <b>“Your name’s Basic Life”</b> at the bottom (from ⚙️ Settings › My name).</li>
+          <li><b>📤 Share</b> sends it straight to a messaging app, or <b>💾 Save image</b> keeps it. Your background and font choices are remembered.</li></ul></li>
+      <li>Tap ✕ or the phone’s back button to clear the selection.</li></ul>
     <h4>Reading aloud</h4>
     <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
       <li><b>▶ Play this chapter</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
@@ -2071,6 +2103,15 @@ function guideHTML(){
     <h4>읽기 · 묵상</h4>
     <ul><li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
+    <h4>📋 구절 복사 · 🖼 말씀 카드</h4>
+    <ul><li>마음에 드는 구절을 <b>길게 누르면</b> 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
+      <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
+      <li><b>🖼 말씀 카드</b>: 구절을 그림으로 만들어요.
+        <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(사진 어둡게 조절).</li>
+          <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
+          <li><b>절 번호 넣기</b>, 아래에 <b>“○○○의 베이식 Life”</b> 넣기 (⚙️ 설정의 내 이름).</li>
+          <li><b>📤 보내기</b>로 카톡 · 문자 · 인스타 등으로 바로 보내거나, <b>💾 사진으로 저장</b>해요. 고른 배경 · 글꼴은 다음에도 그대로예요.</li></ul></li>
+      <li>✕ 또는 폰의 뒤로 가기를 누르면 선택이 풀려요.</li></ul>
     <h4>낭독 녹음</h4>
     <ul><li>아래 <b>● 녹음</b>을 켠 뒤 구절을 누르면 그 구절 녹음 시작, 다시 누르면 정지. 다음 구절을 누르면 이어서 녹음돼요.</li>
       <li><b>▶ 이 장 듣기</b>: 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요.</li></ul>
@@ -3248,7 +3289,8 @@ function showTab(id){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
   if(id==='vPlan') renderPlan();
   if(id==='vSet') renderSettings();
-  $('#dock').classList.toggle('hidden',id!=='vReader');
+  if(id!=='vReader'&&SEL) selClose();
+  $('#dock').classList.toggle('hidden',id!=='vReader'||!!SEL);
   updateTitle(); window.scrollTo(0,0);
 }
 function updateTitle(){
@@ -3286,12 +3328,12 @@ function sectionHTML(s,i,ctx,showHead){
   for(const x of vs){
     if(s.c2>s.c1 && x.c!==lastC){ html+=`<div class="chsub">${esc(BOOKS[s.b].ko)} ${x.c}${unitOf(s.b)}</div>`; lastC=x.c; }
     if(x.h) html+=`<div class="hd">${esc(x.h)}</div>`;
-    html+=`<p class="v${isRead(ctx,x.k)?' read':''}${REC&&REC.kind==='verse'&&REC.k===x.k?' rec':''}" id="v${x.k.replace(/\./g,'_')}" data-k="${x.k}" data-s="${i}"${x.ve?` data-ve="${x.ve}"`:''}><span class="n">${x.v}${x.ve?'-'+x.ve:''}</span>${verseText(x.t)}${iconsHTML(x.k)}</p>`+memoPrevHTML(x.k);
+    html+=`<p class="v${isRead(ctx,x.k)?' read':''}${SEL&&SEL.has(x.k)?' sel':''}${REC&&REC.kind==='verse'&&REC.k===x.k?' rec':''}" id="v${x.k.replace(/\./g,'_')}" data-k="${x.k}" data-s="${i}"${x.ve?` data-ve="${x.ve}"`:''}><span class="n">${x.v}${x.ve?'-'+x.ve:''}</span>${verseText(x.t)}${iconsHTML(x.k)}</p>`+memoPrevHTML(x.k);
   }
   html+=`<div class="secfoot" data-foot="${i}">${footHTML(i)}</div>`;
   return html+'</div>';
 }
-const hintHTML=()=>RECMODE?`<p class="hint"><b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지 (${esc(trName(TRID))})</p>`:`<p class="hint">구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 <b>묵상 메모</b><br>아래 <b>● 녹음</b>을 켜고 구절을 누르면 내 목소리로 녹음돼요</p>`;
+const hintHTML=()=>RECMODE?`<p class="hint"><b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지 (${esc(trName(TRID))})</p>`:`<p class="hint">구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 <b>묵상 메모</b> · 길게 누르면 <b>복사 · 말씀 카드</b><br>아래 <b>● 녹음</b>을 켜고 구절을 누르면 내 목소리로 녹음돼요</p>`;
 function findVerseEl(b,c,v){
   let el=document.getElementById(`v${b}_${c}_${v}`); if(el) return el;
   for(const e of document.querySelectorAll(`.v[data-ve][data-k^="${b}.${c}."]`)){ const s=+e.dataset.k.split('.')[2]; if(v>=s&&v<=+e.dataset.ve) return e; }
@@ -3307,7 +3349,7 @@ function openChapter(b,c,v){
   const nav=`<div class="chapnav"><button data-act="prev" aria-label="이전 장">‹</button><span class="ct">${esc(BOOKS[b].ko)} ${c}${unitOf(b)}<small>${esc(trName(TRID))}</small></span><button data-act="next" aria-label="다음 장">›</button></div>`;
   $('#vReader').innerHTML = nav + `<div id="hintBox">${hintHTML()}</div>` + sectionHTML(st.sections[0],0,st.ctx,false) + nav;
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
-  setPlayUI();
+  setPlayUI(); selSync();
   if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
   else window.scrollTo(0,0);
 }
@@ -3323,7 +3365,7 @@ function openPlanDay(date,jump){
   st.sections.forEach((s,i)=>html+=sectionHTML(s,i,date,true));
   $('#vReader').innerHTML=html;
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
-  setPlayUI();
+  setPlayUI(); selSync();
   if(jump!=null) setTimeout(()=>$('#sec'+jump)?.scrollIntoView({behavior:'smooth'}),60); else window.scrollTo(0,0);
 }
 function refreshSection(i){
@@ -3554,6 +3596,208 @@ $('#vReader').addEventListener('click',async e=>{
     if(x.dataset.act==='next'){ if(c<BIBLE[b].length) c++; else if(b<65){b++;c=1;} else return; }
     if(x.dataset.act==='prev'){ if(c>1) c--; else if(b>0){b--;c=BIBLE[b].length||1;} else return; }
     openChapter(b,c);
+  }
+});
+
+/* ───────── 구절 선택 · 복사 · 말씀 카드 ───────── */
+const TT=(k,e)=>HUB.en?e:k;
+let SEL=null, LP=null, LPfired=false;
+function verseEntry(k){ const [b,c,v]=k.split('.').map(Number); return (BIBLE&&BIBLE[b]&&BIBLE[b][c-1]||[]).find(x=>x[0]===v); }
+const plainText=t=>String(t||'').replace(/\u0001[^\u0002]*\u0002/g,'').replace(/\s+/g,' ').trim();
+function sortKeys(keys){ return [...keys].sort((a,b)=>{const A=a.split('.').map(Number),B=b.split('.').map(Number);return A[0]-B[0]||A[1]-B[1]||A[2]-B[2];}); }
+function selRef(keys){
+  const out=[]; let lastB=null;
+  const groups=[]; for(const k of sortKeys(keys)){ const [b,c,v]=k.split('.').map(Number), e=verseEntry(k), ve=(e&&e[3])||v; const g=groups[groups.length-1]; if(g&&g.b===b&&g.c===c) g.vs.push([v,ve]); else groups.push({b,c,vs:[[v,ve]]}); }
+  for(const g of groups){
+    const runs=[]; for(const [v,ve] of g.vs){ const r=runs[runs.length-1]; if(r&&v===r[1]+1) r[1]=ve; else runs.push([v,ve]); }
+    const rs=runs.map(([a,z])=>a===z?a:`${a}-${z}`).join(', ');
+    out.push(g.b===lastB?`${g.c}:${rs}`:`${BOOKS[g.b].ko} ${g.c}:${rs}`); lastB=g.b;
+  }
+  return out.join('; ');
+}
+function selTexts(keys){ return sortKeys(keys).map(k=>{const e=verseEntry(k);return {k,v:+k.split('.')[2],ve:e&&e[3],t:plainText(e&&e[1])};}).filter(x=>x.t); }
+function selPaint(){ document.querySelectorAll('#vReader .v').forEach(el=>el.classList.toggle('sel',!!(SEL&&SEL.has(el.dataset.k)))); }
+function selBar(){
+  const bar=$('#selbar');
+  if(!SEL){ bar.classList.add('hidden'); $('#dock').classList.toggle('hidden',st.tab!=='vReader'); return; }
+  $('#dock').classList.add('hidden'); bar.classList.remove('hidden');
+  $('#selInfo').textContent=SEL.size?`${selRef(SEL)}`:TT('구절을 눌러 고르세요','Tap verses to select');
+  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('말씀 카드','Verse card');
+}
+function selStart(k){
+  if(tapT){ clearTimeout(tapT); tapT=null; tapK=null; }
+  if(!SEL){ SEL=new Set(); history.pushState({vsel:1},''); }
+  SEL.add(k); selPaint(); selBar(); try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}
+}
+function selToggle(k){ if(SEL.has(k)) SEL.delete(k); else SEL.add(k); selPaint(); selBar(); }
+function selEnd(){ SEL=null; selPaint(); selBar(); }
+function selClose(){ if(history.state&&history.state.vsel) history.back(); else selEnd(); }
+function selSync(){ if(!SEL) return; const have=new Set([...document.querySelectorAll('#vReader .v')].map(e=>e.dataset.k)); for(const k of [...SEL]) if(!have.has(k)) SEL.delete(k); if(!SEL.size) selClose(); else { selPaint(); selBar(); } }
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(_){} ta.remove(); return ok; }
+}
+function selCopyText(keys){
+  const xs=selTexts(keys), many=xs.length>1;
+  return xs.map(x=>(many?`${x.v}${x.ve?'-'+x.ve:''} `:'')+x.t).join('\n')+`\n\n— ${selRef(keys)} (${trName(TRID)})`;
+}
+const vr=$('#vReader');
+vr.addEventListener('pointerdown',e=>{
+  const v=e.target.closest('.v'); if(!v||e.target.closest('button')||RECMODE||e.button>0) return;
+  LPfired=false; clearTimeout(LP&&LP.t);
+  LP={x:e.clientX,y:e.clientY,t:setTimeout(()=>{ LPfired=true; if(SEL) selToggle(v.dataset.k); else selStart(v.dataset.k); },520)};
+});
+const lpCancel=()=>{ if(LP){ clearTimeout(LP.t); LP=null; } };
+vr.addEventListener('pointermove',e=>{ if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>10) lpCancel(); });
+['pointerup','pointercancel','pointerleave'].forEach(t=>vr.addEventListener(t,lpCancel));
+vr.addEventListener('contextmenu',e=>{ if(e.target.closest('.v')) e.preventDefault(); });
+vr.addEventListener('click',e=>{
+  const v=e.target.closest('.v'); if(!v||e.target.closest('button')) return;
+  if(LPfired){ LPfired=false; e.stopImmediatePropagation(); return; }
+  if(SEL){ e.stopImmediatePropagation(); selToggle(v.dataset.k); }
+},true);
+$('#selbar').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-sel]'); if(!b||!SEL) return;
+  const a=b.dataset.sel;
+  if(a==='x'){ selClose(); return; }
+  if(a==='copy'){ const ok=await copyText(selCopyText(SEL)); toast(ok?TT('복사했어요. 원하는 곳에 붙여 넣으세요','Copied. Paste it anywhere'):TT('복사하지 못했어요','Couldn’t copy')); if(ok) selClose(); return; }
+  if(a==='card'){ openCard([...SEL]); return; }
+});
+
+/* 말씀 카드 */
+const CARD_BG=[
+  {id:'dawn', n:['새벽','Dawn'], g:['#f9e0c7','#eaa9a2'], dark:false},
+  {id:'sky',  n:['하늘','Sky'],  g:['#e8f1fa','#a9c9e8'], dark:false},
+  {id:'paper',n:['종이','Paper'],g:['#fbf6ea','#efe4cc'], dark:false},
+  {id:'night',n:['밤','Night'],  g:['#1d2747','#45558a'], dark:true},
+  {id:'forest',n:['숲','Forest'],g:['#24493f','#79a088'], dark:true},
+  {id:'sunset',n:['노을','Sunset'],g:['#ff9d5c','#6e3566'], dark:true},
+  {id:'gold', n:['금빛','Gold'], g:['#d9b56c','#7f5226'], dark:true},
+  {id:'black',n:['검정','Black'],g:['#151515','#2c2c2c'], dark:true},
+];
+const CARD_FONTS=[
+  {id:'serif',n:['명조','Serif'],css:'"Nanum Myeongjo","Noto Serif KR",serif',g:'Nanum+Myeongjo:wght@400;700;800',w:700,fam:'Nanum Myeongjo'},
+  {id:'gbt',n:['바탕','Batang'],css:'"Gowun Batang","Noto Serif KR",serif',g:'Gowun+Batang:wght@400;700',w:700,fam:'Gowun Batang'},
+  {id:'sans',n:['고딕','Sans'],css:'"Noto Sans KR","Apple SD Gothic Neo",sans-serif',g:'Noto+Sans+KR:wght@400;700',w:700,fam:'Noto Sans KR'},
+  {id:'pen',n:['손글씨','Handwriting'],css:'"Nanum Pen Script",cursive',g:'Nanum+Pen+Script',w:400,fam:'Nanum Pen Script',k:1.35},
+];
+const CARD_SIZES=[{id:'sq',n:['정사각','Square'],w:1080,h:1080},{id:'pt',n:['세로','Portrait'],w:1080,h:1350},{id:'st',n:['배경화면','Wallpaper'],w:1080,h:1920}];
+let CARD=null;
+function cardPrefs(){ return Object.assign({bg:'dawn',font:'serif',size:'sq',dim:35,scale:100,name:false,num:false},LS.get('mv-card',{})); }
+function openCard(keys){
+  CARD=Object.assign(cardPrefs(),{keys,photo:null});
+  if(CARD.bg==='photo') CARD.bg='dawn';
+  $('#cardTitle').textContent='🖼 '+TT('말씀 카드','Verse card');
+  renderCardUI(); $('#cardView').classList.remove('hidden'); history.pushState({vcard:1},''); drawCard();
+}
+function closeCardNow(){ $('#cardView').classList.add('hidden'); CARD=null; }
+function closeCard(){ if(history.state&&history.state.vcard) history.back(); else closeCardNow(); }
+window.addEventListener('popstate',()=>{ if(CARD){ closeCardNow(); return; } if(SEL) selEnd(); });
+function saveCardPrefs(){ const {bg,font,size,dim,scale,name,num}=CARD; LS.set('mv-card',{bg:bg==='photo'?'dawn':bg,font,size,dim,scale,name,num}); }
+function renderCardUI(){
+  const c=CARD, L=x=>HUB.en?x[1]:x[0];
+  $('#cardBody').innerHTML=`<div class="cprev"><canvas id="cardCv"></canvas></div>
+  <div class="clbl">${TT('배경','Background')}</div>
+  <div class="cbgs">${CARD_BG.map(b=>`<button data-cbg="${b.id}" class="${c.bg===b.id?'on':''}" style="background:linear-gradient(135deg,${b.g[0]},${b.g[1]});color:${b.dark?'#fff':'#4a3a2c'}">${L(b.n)}</button>`).join('')}
+    <label class="cphoto ${c.bg==='photo'?'on':''}">📷 ${TT('내 사진','My photo')}<input type="file" accept="image/*" id="cardPhoto" hidden></label></div>
+  ${c.bg==='photo'?`<div class="clbl">${TT('사진 어둡게','Darken photo')} <span>${c.dim}%</span></div><input type="range" class="rdrange" min="0" max="75" step="5" value="${c.dim}" data-crange="dim">`:''}
+  <div class="clbl">${TT('글꼴','Font')}</div>
+  <div class="fontchips">${CARD_FONTS.map(f=>`<button data-cfont="${f.id}" class="${c.font===f.id?'on':''}" style="font-family:${f.css}">${L(f.n)}</button>`).join('')}</div>
+  <div class="clbl">${TT('글자 크기','Text size')} <span>${c.scale}%</span></div><input type="range" class="rdrange" min="70" max="130" step="5" value="${c.scale}" data-crange="scale">
+  <div class="clbl">${TT('모양','Shape')}</div>
+  <div class="fontchips">${CARD_SIZES.map(s=>`<button data-csize="${s.id}" class="${c.size===s.id?'on':''}">${L(s.n)}</button>`).join('')}</div>
+  <label class="cchk"><input type="checkbox" data-cchk="num" ${c.num?'checked':''}> ${TT('절 번호 넣기','Show verse numbers')}</label>
+  <label class="cchk"><input type="checkbox" data-cchk="name" ${c.name?'checked':''}> ${TT('아래에 “','Add “')}${esc(cardSign())}${TT('” 넣기','” at the bottom')}</label>
+  <div class="cbtns"><button class="big ghost" data-cact="save">💾 ${TT('사진으로 저장','Save image')}</button><button class="big" data-cact="share">📤 ${TT('보내기','Share')}</button></div>
+  <button class="cfoot" data-cact="copy">📋 ${TT('글로 복사','Copy as text')}</button>`;
+}
+function cardSign(){ const n=(HUB.name&&HUB.name())||''; return n?(HUB.en?`${n}’s Basic Life`:`${n}의 베이식 Life`):(HUB.en?'Basic Life':'베이식 Life'); }
+async function cardFont(f){
+  if(f.g&&!document.getElementById('gf-c'+f.id)){ const l=document.createElement('link'); l.id='gf-c'+f.id; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family='+f.g+'&display=swap'; document.head.appendChild(l); }
+  try{ await Promise.race([document.fonts.load(`${f.w} 40px "${f.fam}"`,'가나다Abc'),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
+}
+function wrapLines(ctx,text,maxW){
+  const lines=[]; let line='';
+  for(const w of text.split(/\s+/).filter(Boolean)){
+    const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width<=maxW){ line=t; continue; }
+    if(line) lines.push(line);
+    if(ctx.measureText(w).width<=maxW){ line=w; continue; }
+    let part=''; for(const ch of w){ if(ctx.measureText(part+ch).width>maxW&&part){ lines.push(part); part=ch; } else part+=ch; } line=part;
+  }
+  if(line) lines.push(line); return lines;
+}
+let drawSeq=0;
+async function drawCard(){
+  if(!CARD) return; const seq=++drawSeq, c=CARD;
+  const f=CARD_FONTS.find(x=>x.id===c.font)||CARD_FONTS[0], sz=CARD_SIZES.find(x=>x.id===c.size)||CARD_SIZES[0];
+  await cardFont(f); if(seq!==drawSeq||!CARD) return;
+  const cv=$('#cardCv'); if(!cv) return; const W=sz.w,H=sz.h; cv.width=W; cv.height=H;
+  const x=cv.getContext('2d'); let dark=true;
+  if(c.bg==='photo'&&c.photo){
+    const im=c.photo, r=Math.max(W/im.width,H/im.height), iw=im.width*r, ih=im.height*r;
+    x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih); x.fillStyle=`rgba(0,0,0,${c.dim/100})`; x.fillRect(0,0,W,H);
+  }else{
+    const b=CARD_BG.find(y=>y.id===c.bg)||CARD_BG[0]; dark=b.dark;
+    const gr=x.createLinearGradient(0,0,W,H); gr.addColorStop(0,b.g[0]); gr.addColorStop(1,b.g[1]); x.fillStyle=gr; x.fillRect(0,0,W,H);
+    if(b.id==='paper'){ x.strokeStyle='rgba(140,100,60,.35)'; x.lineWidth=4; x.strokeRect(40,40,W-80,H-80); }
+  }
+  const ink=dark?'#ffffff':'#3b2c20';
+  if(c.bg==='photo'){ x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=14; x.shadowOffsetY=2; }
+  const xs=selTexts(c.keys), many=xs.length>1;
+  const body=xs.map(v=>(c.num&&many?`${v.v}${v.ve?'-'+v.ve:''} `:'')+v.t).join(' ');
+  const ref=`${selRef(c.keys)}  ·  ${trName(TRID)}`;
+  const maxW=W*0.8, boxH=H*(H>W*1.5?0.58:0.6), k=f.k||1;
+  let s=Math.round(W*0.074*k), lines;
+  for(;;){ x.font=`${f.w} ${s}px ${f.css}`; lines=wrapLines(x,body,maxW); if(lines.length*s*1.62<=boxH||s<=18) break; s-=2; }
+  const s2=Math.round(s*c.scale/100);
+  if(s2!==s){ x.font=`${f.w} ${s2}px ${f.css}`; const l2=wrapLines(x,body,maxW); if(l2.length*s2*1.62<=H*0.8){ s=s2; lines=l2; } else x.font=`${f.w} ${s}px ${f.css}`; }
+  const lh=s*1.62, refS=Math.max(Math.round(W*0.03*(f.k?1.2:1)),Math.round(s*0.5)), qS=Math.round(W*0.14);
+  const total=qS*0.55+lines.length*lh+refS*2.6;
+  let y=(H-total)/2;
+  x.textAlign='center'; x.textBaseline='top'; x.fillStyle=ink;
+  x.globalAlpha=.35; x.font=`700 ${qS}px Georgia,"Times New Roman",serif`; x.fillText('“',W/2,y-qS*0.25); x.globalAlpha=1;
+  y+=qS*0.55; x.font=`${f.w} ${s}px ${f.css}`;
+  for(const l of lines){ x.fillText(l,W/2,y+(lh-s)/2); y+=lh; }
+  y+=refS*1.1; x.globalAlpha=.88; x.font=`${f.id==='pen'?400:600} ${refS}px ${f.id==='pen'?f.css:'"Noto Sans KR","Apple SD Gothic Neo",sans-serif'}`; x.fillText('— '+selRef(c.keys)+' —',W/2,y);
+  x.globalAlpha=.7; const tS=Math.round(refS*0.72); x.font=`500 ${tS}px "Noto Sans KR","Apple SD Gothic Neo",sans-serif`; x.fillText(trName(TRID),W/2,y+refS*1.45);
+  if(c.name){ x.globalAlpha=.75; x.font=`600 ${Math.round(W*0.026)}px "Noto Sans KR","Apple SD Gothic Neo",sans-serif`; x.fillText(cardSign(),W/2,H-W*0.085); }
+  x.globalAlpha=1; x.shadowColor='transparent';
+}
+function cardBlob(){ return new Promise(r=>$('#cardCv').toBlob(r,'image/jpeg',.92)); }
+function cardFileName(){ const [b,c,v]=sortKeys(CARD.keys)[0].split('.').map(Number); return `verse-${String(BOOKS[b].en||b+1).replace(/\s+/g,'')}-${c}-${v}.jpg`; }
+function downloadBlob(b,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+$('#cardView').addEventListener('click',async e=>{
+  if(e.target===$('#cardView')||e.target.closest('[data-cardx]')){ closeCard(); return; }
+  if(!CARD) return; let t;
+  if((t=e.target.closest('[data-cbg]'))){ CARD.bg=t.dataset.cbg; saveCardPrefs(); renderCardUI(); drawCard(); return; }
+  if((t=e.target.closest('[data-cfont]'))){ CARD.font=t.dataset.cfont; saveCardPrefs(); renderCardUI(); drawCard(); return; }
+  if((t=e.target.closest('[data-csize]'))){ CARD.size=t.dataset.csize; saveCardPrefs(); renderCardUI(); drawCard(); return; }
+  if((t=e.target.closest('[data-cact]'))){
+    const a=t.dataset.cact;
+    if(a==='copy'){ const ok=await copyText(selCopyText(CARD.keys)); toast(ok?TT('글로 복사했어요','Copied as text'):TT('복사하지 못했어요','Couldn’t copy')); return; }
+    await drawCard(); const b=await cardBlob(); if(!b){ toast(TT('그림을 만들지 못했어요','Couldn’t make the image')); return; }
+    const name=cardFileName();
+    if(a==='share'){
+      const file=new File([b],name,{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); }catch(err){ if(err&&err.name!=='AbortError') toast(TT('보내지 못했어요','Couldn’t share')); } return; }
+      downloadBlob(b,name); toast(TT('이 기기는 바로 보내기를 지원하지 않아 사진으로 저장했어요','This device can’t share directly, so the image was saved')); return;
+    }
+    downloadBlob(b,name); toast(TT('사진으로 저장했어요 (다운로드 폴더)','Image saved (Downloads)'));
+  }
+});
+$('#cardView').addEventListener('input',e=>{
+  const r=e.target.closest('[data-crange]'); if(r&&CARD){ CARD[r.dataset.crange]=+r.value; const sp=r.previousElementSibling&&r.previousElementSibling.querySelector('span'); if(sp) sp.textContent=r.value+'%'; saveCardPrefs(); drawCard(); }
+});
+$('#cardView').addEventListener('change',e=>{
+  const ck=e.target.closest('[data-cchk]'); if(ck&&CARD){ CARD[ck.dataset.cchk]=ck.checked; saveCardPrefs(); drawCard(); return; }
+  if(e.target.id==='cardPhoto'&&CARD){
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    const url=URL.createObjectURL(f), im=new Image();
+    im.onload=()=>{ if(!CARD) return; CARD.photo=im; CARD.bg='photo'; renderCardUI(); drawCard(); };
+    im.onerror=()=>toast(TT('이 사진을 열지 못했어요','Couldn’t open this photo'));
+    im.src=url;
   }
 });
 
