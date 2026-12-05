@@ -425,7 +425,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.9.7',
+  version:'1.9.8',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1419,10 +1419,17 @@ function renderList(){
 /* ========= 시트 (전체 화면, 안드로이드 뒤로가기 지원) ========= */
 let sheetOnClose = null;
 function openSheet(html, onClose){ const s=$('#sheet'); s.innerHTML=html; s.classList.remove('hidden'); s.scrollTop=0; sheetOnClose=onClose||null; history.pushState({sheet:1},''); }
-function closeSheet(){ if(history.state && history.state.sheet) history.back(); else finishClose(); }
-window.addEventListener('popstate', () => { if(!$('#picView').classList.contains('hidden')){ hidePic(); return; } if(!$('#sheet').classList.contains('hidden')) finishClose(); });
+function closeSheet(){ const n=DS.length; DS.length=0; if(history.state && history.state.sheet) history.go(-(n+1)); else finishClose(); }
+/* 펼친 항목(+)도 뒤로 버튼 한 번에 하나씩 접히게 */
+const DS=[]; let dsUser=null, dsIgnore=0;
+document.addEventListener('click', e => { const sm=e.target.closest('#sheet summary'); dsUser = sm ? sm.parentElement : null; }, true);
+document.addEventListener('toggle', e => { const el=e.target; if(el!==dsUser || !el.closest('#sheet')) return; dsUser=null;
+  if(el.open){ DS.push(el); history.pushState({sheet:1,det:1},''); }
+  else { const i=DS.lastIndexOf(el); if(i>=0){ DS.splice(i,1); dsIgnore++; history.back(); } } }, true);
+window.addEventListener('popstate', () => { if(dsIgnore){ dsIgnore--; return; } if(!$('#picView').classList.contains('hidden')){ hidePic(); return; }
+  if(DS.length && !$('#sheet').classList.contains('hidden')){ const el=DS.pop(); el.open=false; return; } if(!$('#sheet').classList.contains('hidden')) finishClose(); });
 function hidePic(){ $('#picView').classList.add('hidden'); $('#picView').innerHTML=''; }
-async function finishClose(){ const f=sheetOnClose; sheetOnClose=null; if(f) await f(); const s=$('#sheet'); s.classList.add('hidden'); s.innerHTML=''; render(); }
+async function finishClose(){ DS.length=0; const f=sheetOnClose; sheetOnClose=null; if(f) await f(); const s=$('#sheet'); s.classList.add('hidden'); s.innerHTML=''; render(); }
 
 /* ========= 편집기 ========= */
 let ED = null, saveT = null;
