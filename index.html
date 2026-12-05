@@ -349,8 +349,9 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .v.playing{background:#e4efe0;box-shadow:inset 3px 0 0 var(--ok);color:var(--ink)}
 #appBible.recmode .v{outline:1px dashed #e4b9ae;outline-offset:2px}
 /* 통독표 */
-#appBible .plansel{display:flex;gap:6px;margin-bottom:14px}
-#appBible .plansel button{flex:1;padding:10px 4px;border-radius:10px;background:var(--bg);font-size:14px;font-weight:700;color:var(--muted)}
+#appBible .plansel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#appBible .plandesc{margin:-4px 0 10px;font-size:13px}
+#appBible .plansel button{flex:1 1 30%;padding:10px 4px;border-radius:10px;background:var(--bg);font-size:14px;font-weight:700;color:var(--muted)}
 #appBible .plansel button.on{background:var(--accent);color:#fff}
 #appBible .startrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:-4px 0 12px}
 #appBible .startrow input{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -467,7 +468,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.2.0',
+  version:'2.2.1',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -797,7 +798,7 @@ Object.assign(D, {
 '찾을 구절을 말해 주세요':'Say the verse you want','다시 말하기':'Try again','‹ 베이식 Life':'‹ Basic Life','· 말씀 · 암송':'· Word · Memory',
 '성경 본문을 여는 중이에요…':'Opening the Bible…','잠시만 기다려 주세요.':'Please wait a moment.','이전 장':'Previous chapter','다음 장':'Next chapter',
 '개역개정':'Korean (KRV)','앱에 들어 있음':'built in','구약':'Old Testament','신약':'New Testament','‹ 목록':'‹ Books','▾ 책 찾기':'▾ Find a book','‹ 읽기표':'‹ Plan',
-'맥체인':'M’Cheyne','3개월 통독':'3-month plan','6개월 통독':'6-month plan','3개월':'3 months','6개월':'6 months','오늘 말씀 읽기':'Read today’s passages','성경 읽기표':'Bible reading plan',
+'맥체인':'M’Cheyne','3개월 통독':'3-month plan','6개월 통독':'6-month plan','3개월':'3 months','6개월':'6 months','1년 통독':'1-year plan','시간순 1년':'Chronological','1년':'1 year','성경 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 다윗의 시편은 그 생애 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요.':'Read the Bible in the order events happened: Job within Genesis, David’s psalms within his life, the prophets within Kings and Chronicles, the letters within Acts.','오늘 말씀 읽기':'Read today’s passages','성경 읽기표':'Bible reading plan',
 '기본 명조':'Default serif','나눔명조':'Nanum Myeongjo','고운바탕':'Gowun Batang','본명조':'Noto Serif','나눔고딕':'Nanum Gothic','고운돋움':'Gowun Dodum','기본 고딕':'Default sans',
 '없음':'none','✓ 다 읽음':'✓ Done','✓ 읽음':'✓ Read','✓ 다 읽었어요 (누르면 취소)':'✓ All read (tap to undo)','이 본문 모두 읽음으로 표시':'Mark this passage as read',
 '오늘은 읽기 기간이 아니에요. 시작일을 바꿔 보세요.':'Today is outside the plan. Try changing the start date.','시작일':'Start',
@@ -1856,6 +1857,11 @@ function guideHTML_EN(back){
     <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
       <li><b>▶ Play this chapter</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
     <h4>📅 Reading plan</h4>
+    Choose a plan at the top.
+    <ul><li><b>M’Cheyne</b>: four chapters a day from January 1 — the Old Testament once and the New Testament and Psalms twice a year.</li>
+      <li><b>3-month · 6-month · 1-year plan</b>: Genesis to Revelation in Bible order, split into days of similar length.</li>
+      <li><b>Chronological</b> (1 year): read in the order events happened — Job within Genesis, David’s psalms within Samuel, the prophets within Kings and Chronicles, the letters within Acts.</li>
+      <li>Every plan except M’Cheyne lets you set a <b>start date</b> — today or an earlier day.</li></ul>
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
     <h4>⚙︎ Bible settings</h4>
     <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below).</li>
@@ -2069,6 +2075,11 @@ function guideHTML(){
     <ul><li>아래 <b>● 녹음</b>을 켠 뒤 구절을 누르면 그 구절 녹음 시작, 다시 누르면 정지. 다음 구절을 누르면 이어서 녹음돼요.</li>
       <li><b>▶ 이 장 듣기</b>: 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요.</li></ul>
     <h4>📅 읽기표</h4>
+    위에서 읽기표를 골라요.
+    <ul><li><b>맥체인</b>: 1월 1일부터 하루 4장씩, 1년에 구약 1번 · 신약과 시편 2번.</li>
+      <li><b>3개월 · 6개월 · 1년 통독</b>: 창세기부터 요한계시록까지 성경 순서대로. 하루 분량이 비슷하게 나뉘어요.</li>
+      <li><b>시간순 1년</b>: 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 다윗의 시편은 사무엘서 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요.</li>
+      <li>맥체인 말고는 <b>시작일</b>을 정할 수 있어요. 오늘부터 시작하거나 지난 날짜로 바꿔도 돼요.</li></ul>
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.
     <h4>⚙︎ 성경 설정</h4>
     <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고).</li>
@@ -3117,6 +3128,7 @@ let MEMOS = LS.get('mv-memos',{});   // 메모가 있는 구절 {구절: {p:미�
 let TRS = LS.get('mv-trs',[]);       // 추가한 번역본
 let TRID = LS.get('mv-tr', HUB.en?'web':'krv');
 let PL = LS.get('mv-plan',{id:'mc',start:{}});
+if(!PL.start) PL.start={};
 let saveT=null;
 const saveRead=()=>{clearTimeout(saveT);saveT=setTimeout(()=>LS.set('mv-read',READ),250);};
 const isRead=(ctx,k)=>!!(READ[ctx]&&READ[ctx][k]);
@@ -3132,12 +3144,31 @@ function dayDiff(a,b){const A=dateParts(a),B=dateParts(b);return Math.round((Dat
 function addDays(s,n){const p=dateParts(s);return ymd(new Date(p.y,p.m-1,p.d+n));}
 const fmtMD=s=>{const p=dateParts(s);return HUB.en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p.m-1]} ${p.d}`:`${p.m}월 ${p.d}일`;};
 
-/* ───────── 읽기표: 맥체인 / 성경 순서대로 3개월 · 6개월 ───────── */
-const PLANS={mc:{name:'맥체인',short:'맥체인'},s90:{name:'3개월 통독',short:'3개월',days:90},s180:{name:'6개월 통독',short:'6개월',days:180}};
+/* ───────── 읽기표: 맥체인 / 성경 순서대로 3개월 · 6개월 · 1년 / 시간순 1년 ───────── */
+const PLANS={mc:{name:'맥체인',short:'맥체인'},s90:{name:'3개월 통독',short:'3개월',days:90},s180:{name:'6개월 통독',short:'6개월',days:180},
+  s365:{name:'1년 통독',short:'1년',days:365},c365:{name:'시간순 1년',short:'시간순',days:365,order:'chrono'}};
+/* 시간순(역사 순서): 욥기는 창세기 사이에, 다윗의 시편은 그 생애 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에.
+   "시*" = 따로 놓지 않은 나머지 시편 */
+const CHRONO='창1-11 욥 창12-50 출 레 민 신 시90 수 삿 룻 삼상1-19 시59 삼상20-21 시56 시34 삼상22 시52 시142 시57 삼상23-24 시54 시63 삼상25-31 삼하1-4 대상1-10 삼하5 대상11-12 삼하6 대상13-16 시96 시105 시106 삼하7 대상17 삼하8-10 대상18-19 삼하11-12 시51 시32 삼하13-15 시3 삼하16-24 대상20-29 시* 왕상1-4 시72 잠 왕상5-8 대하1-7 시127 아 왕상9-11 대하8-9 전 왕상12-14 대하10-12 왕상15 대하13-16 왕상16-22 대하17-20 왕하1-8 대하21-22 옵 왕하9-11 대하23-24 욜 왕하12-14 대하25 욘 암 왕하15-16 대하26-28 호 미 사1-39 왕하17-20 대하29-32 사40-66 왕하21 대하33 나 왕하22-23 대하34-35 습 렘1-29 합 왕하24-25 대하36 렘30-52 애 시137 겔 단 스1-6 시126 학 슥 에 스7-10 느 말 마 막 눅 요 행1-14 약 갈 행15-17 살전 살후 행18-19 고전 고후 롬 행20-28 엡 빌 골 몬 딤전 딛 벧전 딤후 벧후 히 유 요일 요이 요삼 계';
+function planOrder(kind){
+  const all=[]; BASE.forEach((bk,b)=>bk.forEach((ch,ci)=>all.push({b,c:ci+1,n:Math.max(1,ch.length)})));
+  if(kind!=='chrono') return all;
+  const ab={}; BOOKS.forEach((x,i)=>ab[x.ab]=i);
+  const at=(b,c)=>all.find(x=>x.b===b&&x.c===c), used=new Set(), out=[], ps=ab['시'];
+  const toks=CHRONO.split(' ');
+  toks.forEach(t=>{ if(t==='시*') return; const m=t.match(/^(\D+)(\d+)?(?:-(\d+))?$/), b=ab[m[1]]; if(b===ps&&m[2]&&!m[3]) used.add(+m[2]); });
+  for(const t of toks){
+    if(t==='시*'){ for(let c=1;c<=BASE[ps].length;c++) if(!used.has(c)) out.push(at(ps,c)); continue; }
+    const m=t.match(/^(\D+)(\d+)?(?:-(\d+))?$/), b=ab[m[1]];
+    const c1=m[2]?+m[2]:1, c2=m[3]?+m[3]:(m[2]?+m[2]:BASE[b].length);
+    for(let c=c1;c<=c2;c++) out.push(at(b,c));
+  }
+  return out.filter(Boolean);
+}
 const SEQ_CACHE={};
-function buildSeq(N){
-  if(SEQ_CACHE[N]) return SEQ_CACHE[N];
-  const chs=[]; BASE.forEach((bk,b)=>bk.forEach((ch,ci)=>chs.push({b,c:ci+1,n:Math.max(1,ch.length)})));
+function buildSeq(id){
+  if(SEQ_CACHE[id]) return SEQ_CACHE[id];
+  const N=PLANS[id].days, chs=planOrder(PLANS[id].order);
   const total=chs.reduce((a,x)=>a+x.n,0);
   const days=[]; let i=0,cum=0;
   for(let d=1;d<=N;d++){
@@ -3147,14 +3178,14 @@ function buildSeq(N){
     for(const x of day){ const l=segs[segs.length-1]; if(l&&l.b===x.b&&l.c2===x.c-1) l.c2=x.c; else segs.push({b:x.b,c1:x.c,c2:x.c}); }
     days.push(segs);
   }
-  return SEQ_CACHE[N]=days;
+  return SEQ_CACHE[id]=days;
 }
 function planInfo(date){
   if(PL.id==='mc'){ const {m,d}=dateParts(date); return {segs:PLAN[planIndex(m,d)]}; }
   const N=PLANS[PL.id].days, start=PL.start[PL.id]||today();
   const dn=dayDiff(start,date)+1;
   if(dn<1||dn>N) return {segs:[],dn,N,start};
-  return {segs:buildSeq(N)[dn-1],dn,N,start};
+  return {segs:buildSeq(PL.id)[dn-1],dn,N,start};
 }
 const planFor=date=>planInfo(date).segs;
 
@@ -3531,7 +3562,8 @@ function renderPlan(){
   let card=`<div class="plansel">${Object.entries(PLANS).map(([id,p])=>`<button data-plan="${id}" class="${PL.id===id?'on':''}">${p.name}</button>`).join('')}</div>`;
   if(PL.id!=='mc'){
     const start=PL.start[PL.id], end=addDays(start,info.N-1);
-    card+=`<div class="startrow">시작일 <input type="date" id="startDate" value="${start}"> ~ ${fmtMD(end)} (${info.N}일)</div>`;
+    card+=`<div class="startrow">시작일 <input type="date" id="startDate" value="${start}"> ~ ${fmtMD(end)} (${info.N}${HUB.en?' days':'일'})</div>`;
+    if(PLANS[PL.id].order==='chrono') card+=`<p class="note plandesc">성경 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 다윗의 시편은 그 생애 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요.</p>`;
   }
   if(info.segs.length){
     card+=`<h3>오늘 ${tp.m}월 ${tp.d}일 (${DOW[tp.w]})${info.dn?` · ${info.dn}일차`:''}</h3><div class="rlist">`;
