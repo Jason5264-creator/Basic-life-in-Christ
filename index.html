@@ -413,7 +413,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.7',
+  version:'1.8.8',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -634,7 +634,11 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','마틴 로이드 존스':'Martyn Lloyd-Jones','연속 설교':'sermon series','1955~1968':'1955–1968',
+'“내 영혼아 네가 어찌하여 낙심하며” — 그리스도인이 겪는 낙심 · 두려움 · 의심을 말씀으로 진단하고 치료하는 26편의 연속 설교 (영어 음성)':'Twenty-six sermons diagnosing and treating the discouragement, fear and doubt Christians face (English audio).',
+'웨스트민스터 채플에서 13년 동안 금요일 저녁마다 전한 366편의 로마서 강해 설교 (영어 음성)':'The 366 sermons on Romans preached on Friday evenings at Westminster Chapel over thirteen years (English audio).',
+'20세기 최고의 강해 설교자로 불리는 로이드 존스의 설교 1,600여 편을 무료로 들을 수 있는 공식 재단 사이트 (영어 음성)':'The official trust site where some 1,600 sermons of the 20th century’s great expository preacher can be heard free (English audio).',
+
 '“네가 적은 말로 나를 권하여 그리스도인이 되게 하려 하는도다” — 겉모양만 갖춘 “거의 그리스도인”과 참 그리스도인을 가르는 옥스퍼드 대학 설교':'“Almost thou persuadest me to be a Christian” — preached at Oxford, distinguishing the “almost Christian” from the altogether Christian.',
 '“네 마음이 내 마음을 향하여 진실함과 같이 네 마음도 진실하냐 … 그러면 나와 손을 잡자” — 생각이 달라도 사랑으로 하나 되는 그리스도인의 넓은 마음':'“Is thine heart right, as my heart is with thy heart? … If it be, give me thine hand” — on loving fellow believers despite differences of opinion.',
 '“할 수 있는 대로 벌고, 할 수 있는 대로 아끼고, 할 수 있는 대로 주라” — 그리스도인의 돈 사용에 대한 웨슬리의 유명한 세 가지 원칙':'“Gain all you can, save all you can, give all you can” — Wesley’s famous three rules for the Christian use of money.',
@@ -1279,6 +1283,9 @@ const LIB_SERMONS = [
   ['회개','The Doctrine of Repentance','토마스 왓슨 · 1668 · 사도행전 26:20','“회개하고 하나님께로 돌아와서 회개에 합당한 일을 하라” — 거짓 회개와 참된 회개를 나누고, 참된 회개의 길을 쉽고 따뜻하게 가르쳐요','https://www.gracegems.org/Watson/repentance1.htm'],
   ['기도 응답','Answers to Prayer','조지 뮬러 · 19세기 · 간증','사람에게 알리지 않고 오직 기도로만 고아 수천 명을 먹이고 길러 낸 뮬러의 일기에서 기도 응답 이야기를 모은 책','https://www.gutenberg.org/ebooks/25891'],
   ['믿음의 생활','The Life of Trust','조지 뮬러 · 1861 · 간증','브리스톨 고아원을 세우고 하나님만 신뢰하며 살아간 뮬러의 간증 기록','https://www.gutenberg.org/ebooks/27288'],
+  ['영적 침체','Spiritual Depression','마틴 로이드 존스 · 1954 · 연속 설교','“내 영혼아 네가 어찌하여 낙심하며” — 그리스도인이 겪는 낙심 · 두려움 · 의심을 말씀으로 진단하고 치료하는 26편의 연속 설교 (영어 음성)','https://www.mljtrust.org/sermons/spiritual-depression/'],
+  ['로마서 강해','Book of Romans','마틴 로이드 존스 · 1955~1968 · 연속 설교','웨스트민스터 채플에서 13년 동안 금요일 저녁마다 전한 366편의 로마서 강해 설교 (영어 음성)','https://www.mljtrust.org/sermons/book-of-romans/'],
+  ['로이드 존스 설교 전체 듣기','Sermons of Dr. Martyn Lloyd-Jones','마틴 로이드 존스 · MLJ Trust','20세기 최고의 강해 설교자로 불리는 로이드 존스의 설교 1,600여 편을 무료로 들을 수 있는 공식 재단 사이트 (영어 음성)','https://mljtrust.org/sermons/'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
@@ -1657,7 +1664,7 @@ function guideHTML_EN(back){
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
       <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
-      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, Thomas Watson, John Knox, George Müller, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, Thomas Watson, John Knox, George Müller, Martyn Lloyd-Jones, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
     <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
@@ -1834,7 +1841,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 토마스 왓슨, 존 녹스, 조지 뮬러, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 토마스 왓슨, 존 녹스, 조지 뮬러, 마틴 로이드 존스, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
