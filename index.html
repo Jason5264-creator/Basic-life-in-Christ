@@ -468,7 +468,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.2.1',
+  version:'2.2.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -798,7 +798,7 @@ Object.assign(D, {
 '찾을 구절을 말해 주세요':'Say the verse you want','다시 말하기':'Try again','‹ 베이식 Life':'‹ Basic Life','· 말씀 · 암송':'· Word · Memory',
 '성경 본문을 여는 중이에요…':'Opening the Bible…','잠시만 기다려 주세요.':'Please wait a moment.','이전 장':'Previous chapter','다음 장':'Next chapter',
 '개역개정':'Korean (KRV)','앱에 들어 있음':'built in','구약':'Old Testament','신약':'New Testament','‹ 목록':'‹ Books','▾ 책 찾기':'▾ Find a book','‹ 읽기표':'‹ Plan',
-'맥체인':'M’Cheyne','3개월 통독':'3-month plan','6개월 통독':'6-month plan','3개월':'3 months','6개월':'6 months','1년 통독':'1-year plan','시간순 1년':'Chronological','1년':'1 year','성경 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 다윗의 시편은 그 생애 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요.':'Read the Bible in the order events happened: Job within Genesis, David’s psalms within his life, the prophets within Kings and Chronicles, the letters within Acts.','오늘 말씀 읽기':'Read today’s passages','성경 읽기표':'Bible reading plan',
+'맥체인':'M’Cheyne','3개월 통독':'3-month plan','6개월 통독':'6-month plan','3개월':'3 months','6개월':'6 months','1년 통독':'1-year plan','시간순 1년':'Chronological','1년':'1 year','성경 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에, 시편은 그 시가 쓰인 장면마다 나눠 들어 있어요.':'Read the Bible in the order events happened: Job within Genesis, the prophets within Kings and Chronicles, the letters within Acts, and each psalm with the scene it was written in.','오늘 말씀 읽기':'Read today’s passages','성경 읽기표':'Bible reading plan',
 '기본 명조':'Default serif','나눔명조':'Nanum Myeongjo','고운바탕':'Gowun Batang','본명조':'Noto Serif','나눔고딕':'Nanum Gothic','고운돋움':'Gowun Dodum','기본 고딕':'Default sans',
 '없음':'none','✓ 다 읽음':'✓ Done','✓ 읽음':'✓ Read','✓ 다 읽었어요 (누르면 취소)':'✓ All read (tap to undo)','이 본문 모두 읽음으로 표시':'Mark this passage as read',
 '오늘은 읽기 기간이 아니에요. 시작일을 바꿔 보세요.':'Today is outside the plan. Try changing the start date.','시작일':'Start',
@@ -1860,7 +1860,7 @@ function guideHTML_EN(back){
     Choose a plan at the top.
     <ul><li><b>M’Cheyne</b>: four chapters a day from January 1 — the Old Testament once and the New Testament and Psalms twice a year.</li>
       <li><b>3-month · 6-month · 1-year plan</b>: Genesis to Revelation in Bible order, split into days of similar length.</li>
-      <li><b>Chronological</b> (1 year): read in the order events happened — Job within Genesis, David’s psalms within Samuel, the prophets within Kings and Chronicles, the letters within Acts.</li>
+      <li><b>Chronological</b> (1 year): read in the order events happened — Job within Genesis, the prophets within Kings and Chronicles, the letters within Acts. The <b>Psalms</b> are spread across the year instead of read in one block: David’s psalms right after the scene they come from (e.g. Psalm 51 after 2 Samuel 11–12), laments of the exile after Lamentations, the Songs of Ascents with Nehemiah.</li>
       <li>Every plan except M’Cheyne lets you set a <b>start date</b> — today or an earlier day.</li></ul>
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
     <h4>⚙︎ Bible settings</h4>
@@ -2078,7 +2078,7 @@ function guideHTML(){
     위에서 읽기표를 골라요.
     <ul><li><b>맥체인</b>: 1월 1일부터 하루 4장씩, 1년에 구약 1번 · 신약과 시편 2번.</li>
       <li><b>3개월 · 6개월 · 1년 통독</b>: 창세기부터 요한계시록까지 성경 순서대로. 하루 분량이 비슷하게 나뉘어요.</li>
-      <li><b>시간순 1년</b>: 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 다윗의 시편은 사무엘서 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요.</li>
+      <li><b>시간순 1년</b>: 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요. <b>시편</b>은 한꺼번에 읽지 않고 1년 동안 나눠 읽어요. 다윗의 시는 그 일이 일어난 장면 바로 뒤에(예: 사무엘하 11–12장 뒤 시편 51편), 포로기 탄식시는 예레미야애가 뒤에, 순례의 노래는 느헤미야 때 읽어요.</li>
       <li>맥체인 말고는 <b>시작일</b>을 정할 수 있어요. 오늘부터 시작하거나 지난 날짜로 바꿔도 돼요.</li></ul>
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.
     <h4>⚙︎ 성경 설정</h4>
@@ -3147,16 +3147,17 @@ const fmtMD=s=>{const p=dateParts(s);return HUB.en?`${['Jan','Feb','Mar','Apr','
 /* ───────── 읽기표: 맥체인 / 성경 순서대로 3개월 · 6개월 · 1년 / 시간순 1년 ───────── */
 const PLANS={mc:{name:'맥체인',short:'맥체인'},s90:{name:'3개월 통독',short:'3개월',days:90},s180:{name:'6개월 통독',short:'6개월',days:180},
   s365:{name:'1년 통독',short:'1년',days:365},c365:{name:'시간순 1년',short:'시간순',days:365,order:'chrono'}};
-/* 시간순(역사 순서): 욥기는 창세기 사이에, 다윗의 시편은 그 생애 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에.
-   "시*" = 따로 놓지 않은 나머지 시편 */
-const CHRONO='창1-11 욥 창12-50 출 레 민 신 시90 수 삿 룻 삼상1-19 시59 삼상20-21 시56 시34 삼상22 시52 시142 시57 삼상23-24 시54 시63 삼상25-31 삼하1-4 대상1-10 삼하5 대상11-12 삼하6 대상13-16 시96 시105 시106 삼하7 대상17 삼하8-10 대상18-19 삼하11-12 시51 시32 삼하13-15 시3 삼하16-24 대상20-29 시* 왕상1-4 시72 잠 왕상5-8 대하1-7 시127 아 왕상9-11 대하8-9 전 왕상12-14 대하10-12 왕상15 대하13-16 왕상16-22 대하17-20 왕하1-8 대하21-22 옵 왕하9-11 대하23-24 욜 왕하12-14 대하25 욘 암 왕하15-16 대하26-28 호 미 사1-39 왕하17-20 대하29-32 사40-66 왕하21 대하33 나 왕하22-23 대하34-35 습 렘1-29 합 왕하24-25 대하36 렘30-52 애 시137 겔 단 스1-6 시126 학 슥 에 스7-10 느 말 마 막 눅 요 행1-14 약 갈 행15-17 살전 살후 행18-19 고전 고후 롬 행20-28 엡 빌 골 몬 딤전 딛 벧전 딤후 벧후 히 유 요일 요이 요삼 계';
+/* 시간순(역사 순서): 욥기는 창세기 사이에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에.
+   시편은 150편을 배경에 맞춰 나눠 넣음: 다윗의 시는 그 생애 장면에, 성전 찬양은 역대상에, 고라·아삽의 시는 히스기야 때,
+   포로기 탄식시는 예레미야애가 뒤에, 순례의 노래(120–134)와 할렐 찬양은 귀환·느헤미야 때. "시*" = 따로 놓지 않은 나머지 시편 */
+const CHRONO='창1-11 욥 창12-50 출 레 민 신 시90 수 삿 룻 삼상1-17 시1 시8 시19 시23 시29 삼상18-19 시59 삼상20-21 시56 시34 삼상22 시52 시142 시57 삼상23-24 시54 시63 시7 시11 시17 시31 시35 삼상25-31 시13 시140 시141 시143 삼하1-4 시9 시10 시12 시14 시16 대상1-10 삼하5 대상11-12 시22 시25 시26 시27 시28 삼하6 대상13-16 시15 시24 시68 시91-95 시96 시97-100 시105 시106 삼하7 대상17 시2 시110 시132 삼하8-10 대상18-19 시20 시21 시60 시108 시33 시36 시37 삼하11-12 시51 시32 시6 시38 시39 시40 시41 삼하13-15 시3 시4 시5 시55 삼하16-18 시61 시62 시64 시69 시70 시71 시109 삼하19-22 시18 삼하23-24 대상20-22 시30 시53 시58 시65 시66 시67 대상23-25 시50 시73 시77 시78 대상26-29 시86 시101 시103 시104 시138 시139 시144 시145 왕상1-4 시72 잠 왕상5-8 대하1-7 시127 아 시45 왕상9-11 대하8-9 전 시49 왕상12-14 대하10-12 왕상15 대하13-16 왕상16-22 대하17-20 시81 시82 시83 왕하1-8 대하21-22 옵 왕하9-11 대하23-24 욜 왕하12-14 대하25 욘 암 왕하15-16 대하26-28 호 미 사1-39 왕하17-20 대하29-32 시42 시43 시46 시47 시48 시75 시76 시80 시84 시87 사40-66 왕하21 대하33 나 왕하22-23 대하34-35 습 렘1-29 합 왕하24-25 대하36 렘30-52 애 시74 시79 시137 시44 시89 시102 시88 겔 단 스1-6 시126 시85 시107 시111-114 학 슥 에 스7-10 시119 느1-7 시120-125 시128-131 시133-134 느8-13 시115-118 시135 시136 시146-150 말 마 막 눅 요 행1-14 약 갈 행15-17 살전 살후 행18-19 고전 고후 롬 행20-28 엡 빌 골 몬 딤전 딛 벧전 딤후 벧후 히 유 요일 요이 요삼 계';
 function planOrder(kind){
   const all=[]; BASE.forEach((bk,b)=>bk.forEach((ch,ci)=>all.push({b,c:ci+1,n:Math.max(1,ch.length)})));
   if(kind!=='chrono') return all;
   const ab={}; BOOKS.forEach((x,i)=>ab[x.ab]=i);
   const at=(b,c)=>all.find(x=>x.b===b&&x.c===c), used=new Set(), out=[], ps=ab['시'];
   const toks=CHRONO.split(' ');
-  toks.forEach(t=>{ if(t==='시*') return; const m=t.match(/^(\D+)(\d+)?(?:-(\d+))?$/), b=ab[m[1]]; if(b===ps&&m[2]&&!m[3]) used.add(+m[2]); });
+  toks.forEach(t=>{ if(t==='시*') return; const m=t.match(/^(\D+)(\d+)?(?:-(\d+))?$/), b=ab[m[1]]; if(b===ps&&m[2]) for(let c=+m[2];c<=+(m[3]||m[2]);c++) used.add(c); });
   for(const t of toks){
     if(t==='시*'){ for(let c=1;c<=BASE[ps].length;c++) if(!used.has(c)) out.push(at(ps,c)); continue; }
     const m=t.match(/^(\D+)(\d+)?(?:-(\d+))?$/), b=ab[m[1]];
@@ -3563,7 +3564,7 @@ function renderPlan(){
   if(PL.id!=='mc'){
     const start=PL.start[PL.id], end=addDays(start,info.N-1);
     card+=`<div class="startrow">시작일 <input type="date" id="startDate" value="${start}"> ~ ${fmtMD(end)} (${info.N}${HUB.en?' days':'일'})</div>`;
-    if(PLANS[PL.id].order==='chrono') card+=`<p class="note plandesc">성경 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 다윗의 시편은 그 생애 속에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요.</p>`;
+    if(PLANS[PL.id].order==='chrono') card+=`<p class="note plandesc">성경 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에, 시편은 그 시가 쓰인 장면마다 나눠 들어 있어요.</p>`;
   }
   if(info.segs.length){
     card+=`<h3>오늘 ${tp.m}월 ${tp.d}일 (${DOW[tp.w]})${info.dn?` · ${info.dn}일차`:''}</h3><div class="rlist">`;
