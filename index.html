@@ -21,7 +21,7 @@ body.app-memo{background:#faf8f4}
 .app-off{display:none!important}
 /* ===== 베이식 Life ===== */
 
-#appNote{--navy:#1f3a5f;--bg:#f5f3ee;--card:#fff;--ink:#22252b;--mut:#7a7f88;--line:#e6e2d9;--red:#d64545;--badge:0px}
+#appNote{--navy:#1f3a5f;--bg:var(--userbg,#f5f3ee);--card:#fff;--ink:#22252b;--mut:#7a7f88;--line:#e6e2d9;--red:#d64545;--badge:0px}
 #appNote *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appNote{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.45}
 #appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
@@ -44,6 +44,7 @@ body.app-memo{background:#faf8f4}
 #appNote .small{font-size:13px}#appNote .mut{color:var(--mut)}#appNote .center{text-align:center}#appNote .right{text-align:right}
 #appNote .ctitle{font-weight:800;font-size:16px;color:var(--c,var(--ink))}
 #appNote .chips{display:flex;flex-wrap:wrap;gap:6px}
+#appNote .bgsw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin-right:6px}
 #appNote .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
 #appNote .chip.sm{padding:5px 11px;font-size:13px}
 #appNote .chip.on{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff;font-weight:700}
@@ -424,6 +425,9 @@ window.HUB = {
     off(){ clearTimeout(this.t); this.busy=false; if(this.s){ this.s.getTracks().forEach(t=>t.stop()); this.s=null; } }
   },
   zoom(){ let z=100; try{ z=+localStorage.getItem('hub-zoom')||100; }catch(e){} return z; },
+  BGS:[['ivory','아이보리','#f5f3ee'],['white','흰색','#ffffff'],['sky','하늘','#dcebf8'],['mint','연두','#e0efd8'],['pink','분홍','#f8e0e5'],['lavender','라벤더','#e6e0f5'],['beige','베이지','#eee0c4'],['gray','회색','#e1e4e8']],
+  bg(){ let v='ivory'; try{ v=localStorage.getItem('hub-bg')||'ivory'; }catch(e){} return HUB.BGS.some(b=>b[0]===v)?v:'ivory'; },
+  setBg(id){ try{ localStorage.setItem('hub-bg', id); }catch(e){} const b=HUB.BGS.find(x=>x[0]===id)||HUB.BGS[0]; document.documentElement.style.setProperty('--userbg', b[2]); },
   setZoom(z){ try{ localStorage.setItem('hub-zoom', z); }catch(e){} document.body.style.zoom = z===100 ? '' : (z/100); },
   showApp(n){
     if(n===this.cur) return;
@@ -450,7 +454,7 @@ HUB.applyUpdate = async () => {
   location.reload();
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
-HUB.setZoom(HUB.zoom());
+HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg());
 </script>
 <script>
 /* ===== 사용 언어 (한국어 / English) =====
@@ -601,7 +605,7 @@ Object.assign(D, {
 '💾 백업':'💾 Backup','📤 백업 바로 보내기 (카톡 · 드라이브 · 메일)':'📤 Send backup now (messenger · Drive · email)','💾 백업 파일로 저장하기':'💾 Save backup file','📂 백업 파일 가져오기':'📂 Import backup file','📝 글로만 내보내기 (읽기용 .txt)':'📝 Export as text only (.txt for reading)',
 '⏰ 백업 알림':'⏰ Backup reminder','마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.':'If this much time passes after your last backup, the home screen will remind you.',
 '앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.':'Changes the size of all text and buttons. 📜 Bible text can be enlarged separately in Bible ⚙ Settings.',
-'작게':'Small','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
+'작게':'Small','🎨 배경색':'🎨 Background color','노트 화면 바탕색을 골라요.':'Choose the background color of the Notes screens.','아이보리':'Ivory','흰색':'White','하늘':'Sky','연두':'Mint','분홍':'Pink','라벤더':'Lavender','베이지':'Beige','회색':'Gray','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
 '🔄 앱 버전':'🔄 App version','지금 버전':'Current version','✓ 최신 버전이에요':'✓ You have the latest version','🔍 새 버전 확인':'🔍 Check for updates','확인 중…':'Checking…',
 '📲 앱으로 설치':'📲 Install as app','홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.':'Add an icon to your home screen and open it like an app. Once opened, it works without internet.',
 '📲 홈 화면에 설치하기':'📲 Install on home screen','✓ 앱으로 설치되어 있어요':'✓ Installed as an app',
@@ -1553,6 +1557,10 @@ async function openSettings(inPlace){
       <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
       <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
     </div>
+    <div class="card"><div class="ctitle">🎨 배경색</div>
+      <div class="small mut mt">노트 화면 바탕색을 골라요.</div>
+      <div class="chips mt" id="bgChips">${HUB.BGS.map(([id,n,c]) => `<button class="chip sm ${HUB.bg()===id?'on':''}" data-a="bg" data-v="${id}"><span class="bgsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
+    </div>
     <div class="card"><div class="ctitle">🔄 앱 버전</div>
       <div class="small mt">지금 버전 <b>${HUB.version}</b></div>
       <div id="verBox">${verBoxHTML()}</div>
@@ -1602,7 +1610,7 @@ function guideHTML_EN(back){
       <li><b>Last 7 days</b>: a colored dot for each area you recorded. Tap a weekday to jump to it.</li></ul>
     <h4>Bottom tabs</h4>
     🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🕊️ Witness · 🤝 Fellowship · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each list.
-    <h4>⚙️ at the top right</h4> Settings · Language · Backup · App version · Install · this guide`)}
+    <h4>⚙️ at the top right</h4> Settings · Language · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
       <li>The verse changes with the date. Move the date to see that day's verse.</li>
@@ -1779,7 +1787,7 @@ function guideHTML(){
       <li><b>최근 7일</b>: 분야별로 기록한 날에 색 점이 찍혀요. 요일을 누르면 그날로 옮겨가요.</li></ul>
     <h4>아래 탭</h4>
     🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🕊️ 증거 · 🤝 교제 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 목록으로 바로 가요.
-    <h4>오른쪽 위 ⚙️</h4> 설정 · 백업 · 앱 버전 · 설치 · 이 설명서`)}
+    <h4>오른쪽 위 ⚙️</h4> 설정 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
       <li>말씀은 날짜마다 바뀌어요. 날짜를 옮기면 그날의 말씀이 나와요.</li>
@@ -2106,6 +2114,7 @@ document.addEventListener('click', async e => {
     case 'rv-restart': RV.i=0; RV.shown=false; renderReview(); break;
     case 'rv-play': { if(RVaudio){ RVaudio.pause(); RVaudio=null; break; } const r=RV.cards[RV.i]; const au=await get('audios', r.audios[0]);
       if(au){ RVaudio=new Audio(URL.createObjectURL(au.blob)); RVaudio.onended=()=>RVaudio=null; RVaudio.play(); } break; }
+    case 'bg': HUB.setBg(v); document.querySelectorAll('#bgChips .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); break;
     case 'zoom': HUB.setZoom(+v); document.querySelectorAll('#zoomChips .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); break;
     case 'memo60': HUB.showApp('memo'); break;
     case 'bplan': HUB.showApp('bible'); HUB.bible.openDay(v); break;
