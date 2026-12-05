@@ -414,7 +414,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.9.1',
+  version:'1.9.2',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -590,6 +590,7 @@ Object.assign(D, {
 '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.':'Take photos of the people you met with, the place, or your notes on the Word you shared.',
 '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.':'Take photos of study pages, assignments or your meeting together.',
 '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.':'Take photos of today’s scenery, the people you were with and moments you want to remember.',
+'기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남겨 보세요.':'Take photos of the people you pray for, your prayer notes or moments of answered prayer.',
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
@@ -1059,7 +1060,7 @@ const CATS = {
   word:    {name:'말씀', icon:'📖', color:'#2f6db5', desc:'날마다 말씀을 읽고, 외우고, 묵상하며 삶에 적용합니다.',
             subs:[['read','읽기'],['memo','암송'],['qt','QT'],['med','묵상']]},
   prayer:  {name:'기도', icon:'🙏', color:'#7b52b8', desc:'찬양 · 자백 · 감사 · 중보 · 간구로 하나님께 나아갑니다.',
-            subs:[['praise','찬양'],['confess','자백'],['thanks','감사'],['inter','중보'],['petition','간구']]},
+            subs:[['praise','찬양'],['confess','자백'],['thanks','감사'],['inter','중보'],['petition','간구']], photos:true},
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[], photos:true},
   fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[], photos:true},
   disciple:{name:'양육', icon:'🌱', color:'#a8822a', desc:'양육하고 양육받는 만남, 교재, 과제를 기록합니다.', subs:[], photos:true},
@@ -1467,7 +1468,7 @@ async function addPhotos(files){
 async function renderPics(){
   const box=$('#pics'); if(!box || !ED) return;
   const ids = ED.r.photos || [];
-  if(!ids.length){ box.innerHTML = `<div class="small mut">${ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : ED.r.cat==='fellow' ? '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.' : ED.r.cat==='witness' ? '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.' : ED.r.cat==='disciple' ? '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
+  if(!ids.length){ box.innerHTML = `<div class="small mut">${ED.r.cat==='prayer' ? '기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남겨 보세요.' : ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : ED.r.cat==='fellow' ? '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.' : ED.r.cat==='witness' ? '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.' : ED.r.cat==='disciple' ? '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
   const out = [];
   for(const id of ids){ const ph = await get('photos', id); if(!ph || !ED) continue;
     const u = URL.createObjectURL(ph.blob); ED.urls.push(u);
@@ -1696,6 +1697,7 @@ function guideHTML_EN(back){
   ${sec('🙏','Prayer and answers',`
     <ul><li>Prayer has five kinds: <b>Adoration · Confession · Thanksgiving · Intercession · Petition</b>.</li>
       <li><b>Intercession · Petition</b> work as a prayer list. When a prayer is answered, open it, check <b>🙌 Answered</b>, and write the date and how it was answered.</li>
+      <li>Under <b>📷 Photos › + Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li>
       <li>Filter the list with <b>All / Praying / Answered</b>.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › + Add photo</b>.</li>
@@ -1872,6 +1874,7 @@ function guideHTML(){
   ${sec('🙏','기도 기록과 응답',`
     <ul><li>기도는 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 다섯 가지로 적어요.</li>
       <li><b>중보 · 간구</b>는 기도 제목 목록이에요. 응답받으면 기록을 열어 <b>🙌 응답받았어요</b>에 체크하고, 응답 날짜와 내용을 적어요.</li>
+      <li>아래 <b>📷 사진 › + 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li>
       <li>목록 위의 <b>전체 / 기도 중 / 응답받음</b>으로 걸러 볼 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
     <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진 › + 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
