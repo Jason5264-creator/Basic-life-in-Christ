@@ -446,7 +446,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.0.6',
+  version:'2.0.7',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1721,14 +1721,17 @@ function guideHTML_EN(back){
       <li><b>Journal</b>: write today's journal, view journal list</li>
       <li><b>Reading</b>: record today's book, 📖 continue reading, view reading log</li></ul>
     <h4>Home screen (🏠 Today)</h4>
-    <ul><li><b>Morning · Evening Word</b> card</li>
-      <li><b>Date</b>: move a day at a time with ‹ ›, or tap the date to pick from a calendar.</li>
+    <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture.</li>
+      <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to pick from a calendar. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
       <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
-      <li><b>Last 7 days</b>: a colored dot for each area you recorded. Tap a weekday to jump to it.</li></ul>
+      <li><b>Last 7 days</b>: a colored dot for each area you recorded. Tap a weekday to jump to it. <b>Swipe left/right or tap ‹ ›</b> to move a week at a time; <b>Back to latest</b> returns to this week.</li></ul>
+    <h4>The phone's Back button</h4>
+    <ul><li>Closes one thing at a time: an enlarged photo first, and in the library or this guide, any section you opened with +.</li>
+      <li><b>🏠 Back to Home</b> at the bottom of the library and this guide goes straight to the home screen.</li></ul>
     <h4>Bottom tabs</h4>
     🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🕊️ Witness · 🤝 Fellowship · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each list.
-    <h4>⚙️ at the top right</h4> Settings · Language · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
+    <h4>⚙️ at the top right</h4> Settings · Language · 👤 My name · logo · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
       <li>The verse changes with the date. Move the date to see that day's verse.</li>
@@ -1766,6 +1769,8 @@ function guideHTML_EN(back){
     Open it from Word › 🃏 Scripture memory 60·180 in the top row.
     <ul><li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
       <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
+      <li><b>Swipe the card left/right</b> for the previous · next verse (◀ ▶ also work).</li>
+      <li>It reopens at <b>the verse you were on last</b>.</li>
       <li>Add your own verses with <b>Add verse</b>.</li>
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer and answers',`
@@ -1780,7 +1785,7 @@ function guideHTML_EN(back){
   ${sec('📔','Journal',`
     <ul><li>Tap <b>Journal › 📔 Write today's journal</b> in the top row. If you already wrote one today, it opens again.</li>
       <li>Write a title, <b>today's mood</b> (joy · peace · thankful · sad · worried · tired), your journal, today's grace and tomorrow's resolution.</li>
-      <li><b>📷 Photos</b>: <b>+ Add photo</b> takes a picture or adds several from your album. Tap to enlarge, ✕ to remove.</li>
+      <li><b>📷 Photos</b>: <b>+ Add photo</b> takes a picture or adds several from your album. Tap to enlarge (close with <b>‹ Back</b> at the top left or the phone's Back button), ✕ to remove.</li>
       <li><b>🎙 Recording</b>: you can also keep your day in your own voice.</li>
       <li>See past entries in <b>View journal list</b> or the 📔 Journal tab. Entries with photos show 📷.</li></ul>`)}
   ${sec('📚','Reading log',`
@@ -1824,6 +1829,7 @@ function guideHTML_EN(back){
       <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
   ${sec('📲','Install as an app',`
     Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
+    <div class="tip">💡 The first time you open it in a phone browser, it asks whether to <b>install it as an app or keep using the browser</b>. If you opened it inside KakaoTalk or another app, tap <b>🌐 Open in Chrome</b> (Safari on iPhone) — it can't be installed there and notes may be lost.</div>
     <h4>Android (Chrome)</h4>
     <ol><li>Open the address above in Chrome.</li><li>⚙️ Settings › 📲 Install as an app › <b>Install to home screen</b>.<br>(If nothing appears, use Chrome's ⋮ menu › <b>Install app</b> or <b>Add to Home screen</b>.)</li></ol>
     <h4>iPhone (Safari)</h4>
@@ -1874,7 +1880,7 @@ function guideHTML_EN(back){
     <h4>I can't see a new feature</h4> Check for and install a new version in ⚙️ Settings › 🔄 App version.
     <h4>It won't open in private mode</h4> Private (incognito) mode can't use storage. Open it in a normal window.
     <h4>How do I switch back to Korean?</h4> ⚙️ Settings › 🌐 Language › 한국어.`)}
-  <button class="btn full mt homebtn" data-a="gohome">🏠 첫 화면으로</button>
+  <button class="btn full mt homebtn" data-a="gohome">🏠 Back to Home</button>
   </div>`;
 }
 function guideHTML(){
@@ -1901,14 +1907,17 @@ function guideHTML(){
       <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li>
       <li><b>독서</b>: 오늘 읽은 책 기록, 📖 이어 읽기, 독서 기록 보기</li></ul>
     <h4>첫 화면 (🏠 오늘)</h4>
-    <ul><li><b>아침 · 저녁 말씀</b> 카드</li>
-      <li><b>날짜</b>: ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요.</li>
+    <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요.</li>
+      <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
-      <li><b>최근 7일</b>: 분야별로 기록한 날에 색 점이 찍혀요. 요일을 누르면 그날로 옮겨가요.</li></ul>
+      <li><b>최근 7일</b>: 분야별로 기록한 날에 색 점이 찍혀요. 요일을 누르면 그날로 옮겨가요. 표를 <b>좌우로 밀거나 ‹ ›</b>를 누르면 한 주씩 넘어가고, <b>최근으로</b>를 누르면 이번 주로 돌아와요.</li></ul>
+    <h4>폰의 뒤로 버튼</h4>
+    <ul><li>열린 화면을 하나씩 닫아요. 사진을 크게 볼 때는 사진만, 묵상 서재 · 설명서에서 + 로 펼친 칸이 있으면 그 칸부터 접혀요.</li>
+      <li>묵상 서재 · 설명서 맨 아래 <b>🏠 첫 화면으로</b>를 누르면 한 번에 첫 화면으로 가요.</li></ul>
     <h4>아래 탭</h4>
     🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🕊️ 증거 · 🤝 교제 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 목록으로 바로 가요.
-    <h4>오른쪽 위 ⚙️</h4> 설정 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 설치 · 이 설명서`)}
+    <h4>오른쪽 위 ⚙️</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
       <li>말씀은 날짜마다 바뀌어요. 날짜를 옮기면 그날의 말씀이 나와요.</li>
@@ -1945,6 +1954,8 @@ function guideHTML(){
     <h4>📚 성경암송 60 · 180구절</h4>
     맨 윗줄 말씀 › 🃏 성경암송 60·180에서 열어요.
     <ul><li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
+      <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (◀ ▶ 버튼도 돼요)</li>
+      <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
       <li><b>외웠어요 ✓</b>로 진도를 기록하고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
       <li><b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li></ul>`)}
   ${sec('🙏','기도 기록과 응답',`
@@ -1959,7 +1970,7 @@ function guideHTML(){
   ${sec('📔','일기장',`
     <ul><li>맨 윗줄 <b>일기장 › 📔 오늘 일기 쓰기</b>를 누르면 오늘 일기가 열려요. 이미 썼다면 그 일기가 다시 열려요.</li>
       <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요.</li>
-      <li><b>📷 사진</b>: 아래 <b>+ 사진 추가</b>로 카메라로 찍거나 앨범에서 여러 장을 넣어요. 누르면 크게 보이고 ✕ 로 지워요.</li>
+      <li><b>📷 사진</b>: 아래 <b>+ 사진 추가</b>로 카메라로 찍거나 앨범에서 여러 장을 넣어요. 누르면 크게 보이고(왼쪽 위 <b>‹ 돌아가기</b>나 폰의 뒤로 버튼으로 닫아요) ✕ 로 지워요.</li>
       <li><b>🎙 녹음</b>: 하루를 목소리로 남길 수도 있어요.</li>
       <li>지난 일기는 <b>일기 목록 보기</b> 또는 아래 탭 📔 일기에서 봐요. 사진이 있는 일기는 목록에 📷 표시가 붙어요.</li></ul>`)}
   ${sec('📚','독서 기록장',`
@@ -2003,6 +2014,7 @@ function guideHTML(){
       <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
   ${sec('📲','앱으로 설치',`
     주소: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
+    <div class="tip">💡 폰 브라우저로 처음 열면 <b>앱으로 설치할지, 브라우저로 볼지</b> 물어봐요. 카카오톡 안에서 열었다면 <b>🌐 크롬으로 열기</b>(아이폰은 Safari)를 눌러 주세요 — 카카오톡 안에서는 설치가 안 되고 기록이 사라질 수 있어요.</div>
     <h4>안드로이드 (크롬)</h4>
     <ol><li>위 주소를 크롬으로 열어요.</li><li>⚙️ 설정 › 📲 앱으로 설치 › <b>홈 화면에 설치하기</b>.<br>(창이 안 뜨면 크롬 메뉴 ⋮ › <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>)</li></ol>
     <h4>아이폰 (Safari)</h4>
