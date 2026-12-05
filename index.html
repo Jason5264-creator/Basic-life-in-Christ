@@ -488,7 +488,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.0',
+  version:'2.3.1',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -809,8 +809,8 @@ Object.assign(D, {
 '말씀 보기':'Bible','음성으로 구절 찾기':'Find a verse by voice','추가할 번역본 이름 (예: 새번역)':'Name of translation to add (e.g. NIV)',
 '줄 간격':'Line spacing','절 사이 간격':'Space between verses','▶ 이 장 듣기':'▶ Play this chapter','▶ 오늘 본문 듣기':'▶ Play today’s passages','■ 듣기 멈추기':'■ Stop playback',
 '예: 요3:16, 시편 23편':'e.g. John 3:16, Psalm 23','예: 요3:16, 시편 23편, 사랑':'e.g. John 3:16, Psalm 23, love','찾기':'Find','성구찾기':'Search','장절말로':'Say verse','바로가기':'Go','날짜를 누르면 그날 본문이 바로 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.':'Tap a date to open that day’s passages. Green = finished, dot = in progress.',
-'번역본':'Translation','번역본 txt 파일 추가하기':'Add a translation from a .txt file','📥 성경책 가져오기 (txt · e-Sword · theWord · MySword)':'📥 Import a Bible (txt · e-Sword · theWord · MySword)','📥 성경책 가져오기':'📥 Import a Bible',
-'txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can pick txt ("Gen 1:1 text" etc.), theWord (.ont · .ot · .nt), e-Sword (.bblx), MySword (.mybible), MyBible (.SQLite3), or a .zip of these. You will see a preview before adding. Added translations are stored on this phone only. Recordings are kept per translation, and meditation notes stay on the same verse when you switch.',
+'번역본':'Translation','번역본 txt 파일 추가하기':'Add a translation from a .txt file','📥 성경책 가져오기 (txt · e-Sword · theWord · MySword · 베들레헴)':'📥 Import a Bible (txt · e-Sword · theWord · MySword · Bethlehem)','📥 성경책 가져오기':'📥 Import a Bible',
+'txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 베들레헴(.bdb), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can pick txt ("Gen 1:1 text" etc.), theWord (.ont · .ot · .nt), e-Sword (.bblx), MySword (.mybible), MyBible (.SQLite3), Bethlehem (.bdb), or a .zip of these. You will see a preview before adding. Added translations are stored on this phone only. Recordings are kept per translation, and meditation notes stay on the same verse when you switch.',
 '"창1:1 본문" 또는 "창세기 1:1 본문" 형식의 txt 파일이면 추가할 수 있어요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can add a .txt file in the form “Gen 1:1 text”. Added translations are stored only on this phone. Recordings are kept per translation; meditation notes stay with the verse whichever translation you use.',
 '읽기 설정':'Reading settings','가':'A','글꼴':'Font','기본값으로 되돌리기':'Reset to defaults','글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.':'A font is downloaded once the first time you choose it, then works offline.',
 '사용 방법':'How to use','📘 전체 사용 설명서 보기':'📘 Open the full user guide','🧭 베이식 Life와 함께':'🧭 With Basic Life','백업하러 가기':'Go to backup',
@@ -1053,8 +1053,8 @@ HUB.t = (s, kind) => {
     <div class="card">
       <h3>번역본</h3>
       <div id="trList"></div>
-      <label class="big ghost" style="cursor:pointer">📥 성경책 가져오기 (txt · e-Sword · theWord · MySword)<input type="file" id="trFile" hidden></label>
-      <p class="note">txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
+      <label class="big ghost" style="cursor:pointer">📥 성경책 가져오기 (txt · e-Sword · theWord · MySword · 베들레헴)<input type="file" id="trFile" hidden></label>
+      <p class="note">txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 베들레헴(.bdb), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
     </div>
     <div class="card">
       <h3>읽기 설정</h3>
@@ -1909,10 +1909,12 @@ function guideHTML_EN(back){
     <ul><li><b>e-Sword</b>: <b>.bblx</b> (Bible modules for e-Sword 9 and later)</li>
       <li><b>theWord</b>: <b>.ont</b> (whole Bible) · <b>.ot</b> (OT) · <b>.nt</b> (NT)</li>
       <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
+      <li><b>Bethlehem Bible</b>: <b>.bdb</b> Bible files (section headings come along too; commentary .cdb files can't be used)</li>
       <li><b>txt</b>: "Gen 1:1 text", "창1:1 text", lines with only a verse number under a chapter heading, <b>book [tab] chapter [tab] verse [tab] text</b>, or one verse per line (31,102 lines)</li>
       <li>A <b>.zip</b> containing one of these also works.</li></ul>
     <h4>Where to get free modules (on a computer)</h4>
     <ul><li>The official e-Sword · theWord · MySword sites and module collections such as <b>BibleSupport.com</b> offer free Bible modules.</li>
+      <li><b>Bethlehem Bible</b>: download the <b>additional data</b> from the setup page on the official site (bethlehembible.org) and unzip it — each translation is a <b>.bdb</b> file.</li>
       <li><b>.exe</b> installers can't be used on a phone — download the module file itself (<b>.bblx · .ont · .zip</b>). If e-Sword or theWord is installed on your computer, you can also use the files in its module folder.</li></ul>
     <h4>Moving it to your phone</h4>
     <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
@@ -2136,10 +2138,12 @@ function guideHTML(){
     <ul><li><b>e-Sword</b>: <b>.bblx</b> (e-Sword 9 이후 성경 모듈)</li>
       <li><b>theWord</b>: <b>.ont</b>(신구약) · <b>.ot</b>(구약) · <b>.nt</b>(신약)</li>
       <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
+      <li><b>베들레헴 성경</b>: 역본 파일 <b>.bdb</b> (소제목도 같이 가져와요. 주석 .cdb는 안 돼요)</li>
       <li><b>txt</b>: "창1:1 본문", "창세기 1:1 본문", "Gen 1:1 text", 장 제목 아래 "1 본문"처럼 절 번호만 있는 줄, <b>책 [탭] 장 [탭] 절 [탭] 본문</b> 표 형식, 한 줄에 한 절씩 31,102줄인 파일</li>
       <li>위 파일을 묶은 <b>.zip</b>도 바로 골라도 돼요.</li></ul>
     <h4>무료 모듈 받는 곳 (컴퓨터에서)</h4>
     <ul><li>e-Sword · theWord · MySword 프로그램의 공식 사이트와 <b>BibleSupport.com</b> 같은 모듈 모음 사이트에 무료 성경 모듈이 있어요.</li>
+      <li><b>베들레헴 성경</b>: 베들레헴 공식 사이트(bethlehembible.org) 설치 안내의 <b>추가 데이터</b>를 받아 압축을 풀면 역본마다 <b>.bdb</b> 파일이 있어요.</li>
       <li><b>.exe</b> 설치 파일은 폰에서 쓸 수 없어요. <b>.bblx · .ont · .zip</b> 같은 모듈 파일 자체를 받아 주세요. 컴퓨터에 e-Sword · theWord가 설치돼 있다면 그 프로그램의 모듈 폴더에 있는 파일을 써도 돼요.</li></ul>
     <h4>폰으로 옮기기</h4>
     <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
@@ -2617,6 +2621,21 @@ const MYB_NUM=[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,190,220,23
 const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
 const deEnt=t=>t.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,x)=>x[0]==='#'?String.fromCodePoint(x[1]==='x'||x[1]==='X'?parseInt(x.slice(2),16):+x.slice(1)):(ENT[x.toLowerCase()]??m));
 const tidy=t=>deEnt(t).replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
+function cleanBDB(t){           // 베들레헴: [제1권] <소제목> 본문 … <소제목> 본문
+  let h=''; t=String(t||'').trim(); const add=x=>{ x=tidy(x); if(x) h=h?h+' · '+x:x; };
+  for(let m;(m=t.match(/^\s*(?:\[([^\]]{1,24})\]|<([^<>]{1,160})>)/));){ add(m[1]||m[2]); t=t.slice(m[0].length); }
+  const parts=t.split(/<([^<>]{1,160})>/); let out=tidy(parts[0]);
+  for(let i=1;i<parts.length;i+=2){ const hh=tidy(parts[i]), rest=tidy(parts[i+1]||''); if(!rest){ continue; } out+= out ? '\u2029'+(hh?'\u0001'+hh+'\u0002':'')+rest : rest; }
+  return [h,out];
+}
+function sqlCols(db,tab){ try{ const r=db.exec(`PRAGMA table_info("${tab}")`); return r[0]?r[0].values.map(v=>String(v[1])):[]; }catch(e){ return []; } }
+function findVerseTable(db,tabs){            // 이름이 달라도 책 · 장 · 절 · 본문 칸이 있는 표 찾기
+  const pick=(cols,names)=>cols.find(c=>names.includes(c.toLowerCase()));
+  for(const t of tabs){ const cols=sqlCols(db,t);
+    const b=pick(cols,['book','book_number','booknum','bnumber','b']), c=pick(cols,['chapter','chapternum','cnumber','c']), v=pick(cols,['verse','versenum','vnumber','v']), x=pick(cols,['scripture','btext','text','content','vtext','verse_text','t']);
+    if(b&&c&&v&&x) return {t,b,c,v,x}; }
+  return null;
+}
 function cleanTW(t){            // theWord · MySword 꼬리표
   let h=''; t=String(t||'');
   t=t.replace(/<TS\d?>([\s\S]*?)<Ts>/gi,(m,x)=>{ x=tidy(x.replace(/<[^>]*>/g,'')); if(x) h=h?h+' · '+x:x; return ' '; });
@@ -2665,11 +2684,14 @@ async function parseSqlite(buf){
       const info=Object.fromEntries(q('SELECT name,value FROM info').map(r=>[String(r[0]).toLowerCase(),r[1]]));
       return B.done('MyBible',info.description||'');
     }
-    const bt=has('bible');
-    if(bt){                                  // e-Sword (.bblx) · MySword (.mybible)
-      const rows=q(`SELECT Book,Chapter,Verse,Scripture FROM ${bt}`);
+    const vt=findVerseTable(db,[has('bible'),...tabs].filter(Boolean));
+    if(vt){                                  // e-Sword (.bblx) · MySword (.mybible) · 베들레헴 (.bdb) · 그 밖의 SQLite 성경
+      const rows=q(`SELECT "${vt.b}","${vt.c}","${vt.v}","${vt.x}" FROM "${vt.t}"`);
       const rtf=rows.slice(0,200).some(r=>/\\[a-z]+/.test(String(r[3]||'')));
-      for(const [b,c,v,t] of rows){ const [h,tt]=(rtf?cleanRTF:cleanTW)(t); B.put(+b-1,+c,+v,tt,h); }
+      const bdb=!rtf && vt.x.toLowerCase()==='btext';
+      const maxB=rows.reduce((m,r)=>Math.max(m,+r[0]||0),0), myb=maxB>66, idx=new Map(MYB_NUM.map((n,i)=>[n,i]));
+      for(const [b,c,v,t] of rows){ const [h,tt]=(rtf?cleanRTF:bdb?cleanBDB:cleanTW)(t); B.put(myb?(idx.has(+b)?idx.get(+b):-1):+b-1,+c,+v,tt,h); }
+      if(bdb) return B.done(HUB.en?'Bethlehem Bible':'베들레헴 성경','');
       const d=has('details'); let title='';
       if(d){ const r=db.exec(`SELECT * FROM ${d} LIMIT 1`)[0]; if(r){ const o=Object.fromEntries(r.columns.map((c,i)=>[c.toLowerCase(),r.values[0][i]])); title=o.abbreviation||o.title||o.description||''; } }
       return B.done(rtf?'e-Sword':'MySword',String(title||''));
@@ -2684,7 +2706,7 @@ async function unzipFirst(buf){              // zip 안의 첫 성경 파일 꺼
   let p=dv.getUint32(e+16,true); const n=dv.getUint16(e+10,true), files=[];
   for(let k=0;k<n;k++){ const meth=dv.getUint16(p+10,true), csz=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
     const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)); files.push({name,meth,csz,off}); p+=46+nl+xl+cl; }
-  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|txt)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
+  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|bdb|txt)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
   if(!f) throw new Error('zip');
   const lo=f.off, start=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true), data=u.slice(start,start+f.csz);
   const out = f.meth===0 ? data.buffer : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
@@ -2695,11 +2717,12 @@ async function readModule(file){
   if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; u=new Uint8Array(buf.slice(0,16)); }
   else if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); name=name.replace(/\.gz$/i,''); u=new Uint8Array(buf.slice(0,16)); }
   const ext=(name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||'';
-  const base=name.replace(/\.(bbl\.mybible|mybible|sqlite3|bblx|ont|ot|nt|txt|db)$/i,'');
+  let base=name.replace(/\.(bbl\.mybible|mybible|sqlite3|bblx|bdb|sdb|ont|ot|nt|txt|db)$/i,'');
+  if(!/[\p{L}\p{N}]/u.test(base)) base='';
   if(/^(ontx|otx|ntx)$/.test(ext)) throw new Error(HUB.en?'.ontx / .otx / .ntx modules are locked. Please use the free .ont / .ot / .nt version.':'.ontx · .otx · .ntx 모듈은 잠겨 있어서 읽을 수 없어요. 무료 .ont · .ot · .nt 판을 받아 주세요.');
   if(/^bbl$/.test(ext) && new TextDecoder().decode(u.slice(0,15))!=='SQLite format 3') throw new Error(HUB.en?'Old e-Sword (.bbl) modules can\'t be read. Please use the .bblx version (e-Sword 9 or later).':'예전 e-Sword(.bbl) 모듈은 읽을 수 없어요. e-Sword 9 이후의 .bblx 판을 받아 주세요.');
   let r; const isSql=new TextDecoder().decode(u.slice(0,15))==='SQLite format 3';
-  if(!isSql && /^(bblx|mybible|sqlite3|db)$/.test(ext)) throw new Error(HUB.en?'This module is locked (encrypted) or damaged. Only free, unlocked modules can be read.':'잠긴(암호가 걸린) 모듈이거나 손상된 파일이에요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.');
+  if(!isSql && /^(bblx|mybible|sqlite3|db|bdb|sdb|cdb)$/.test(ext)) throw new Error(HUB.en?'This module is locked (encrypted) or damaged. Only free, unlocked modules can be read.':'잠긴(암호가 걸린) 모듈이거나 손상된 파일이에요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.');
   if(isSql) r=await parseSqlite(buf);
   else {
     const text=decodeBuffer(buf);
@@ -4027,7 +4050,7 @@ $('#trFile').onchange=async e=>{
       <h4>${en?'Name to show':'번역본 이름'}</h4><input class="txtin" id="impName" value="${esc((r.title||r.base||'').slice(0,30))}" placeholder="${en?'e.g. NIV':'예) 새번역'}">
       <p class="note">${en?'Check the sample verses look right before adding. It is stored on this phone only.':'미리보기 본문이 바르게 보이는지 확인하고 추가해 주세요. 이 폰에만 저장돼요.'}</p>
       <div style="display:flex;gap:8px;margin-top:6px"><button class="big ghost" data-impx style="flex:1">${en?'Cancel':'취소'}</button><button class="big" id="impGo" style="flex:1.4">${en?'Add translation':'추가하기'}</button></div>`
-      : `<p style="margin:16px 0">${en?`Only ${r.count} verses were found, so this doesn't look like a Bible file.`:`본문을 ${r.count}절밖에 찾지 못해서 성경 파일이 아닌 것 같아요.`}</p><p class="note">${en?'Supported: txt ("Gen 1:1 text"), theWord .ont/.ot/.nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, or a .zip of these.':'읽을 수 있는 형식: txt("창1:1 본문"), theWord .ont · .ot · .nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, 또는 그 파일의 .zip'}</p><button class="big ghost" data-impx>${en?'Close':'닫기'}</button>`;
+      : `<p style="margin:16px 0">${en?`Only ${r.count} verses were found, so this doesn't look like a Bible file.`:`본문을 ${r.count}절밖에 찾지 못해서 성경 파일이 아닌 것 같아요.`}</p><p class="note">${en?'Supported: txt ("Gen 1:1 text"), theWord .ont/.ot/.nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, Bethlehem .bdb, or a .zip of these.':'읽을 수 있는 형식: txt("창1:1 본문"), theWord .ont · .ot · .nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, 베들레헴 .bdb, 또는 그 파일의 .zip'}</p><button class="big ghost" data-impx>${en?'Close':'닫기'}</button>`;
     $('#impView').classList.remove('hidden'); toast('',1);
   }catch(err){ toast((en?'Could not read the file: ':'파일을 읽지 못했어요: ')+err.message,6000); }
 };
