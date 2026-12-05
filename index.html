@@ -245,7 +245,15 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .srchBtn svg{width:22px;height:22px}
 #appBible .srchips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 #appBible .srchips button{padding:7px 13px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:600}
-#appBible .srchips button.on{background:var(--accent);color:#fff}
+#appBible .srchips button.on,#appBible .srchips select.on{background:var(--accent);color:#fff}
+#appBible .srchips select{padding:7px 10px;border-radius:999px;background:var(--bg);font:inherit;font-size:14px;font-weight:600;border:0;color:inherit;max-width:150px}
+#appBible .sheethead .rmic{width:44px;flex:none;border-radius:10px;background:var(--bg);color:var(--accent);display:grid;place-items:center;border:1px solid var(--line)}
+#appBible .sheethead .rmic svg{width:22px;height:22px}
+#appBible .sheethead .rmic.on{background:#d9452b;color:#fff;border-color:#d9452b;animation:rmicp 1s infinite}
+@keyframes rmicp{50%{opacity:.6}}
+#appBible .srper{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-top:-2px}
+#appBible .srper button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;white-space:nowrap}
+#appBible .srper i{font-style:normal;color:var(--accent);font-weight:700;margin-left:2px}
 #appBible .srref{display:block;width:100%;text-align:left;margin-top:10px;padding:11px 12px;border-radius:10px;background:#fff3e2;color:var(--accent);font-weight:700;font-size:15px}
 #appBible .srnone{color:var(--muted);margin:18px 2px}
 #appBible .sres{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6;cursor:pointer}
@@ -446,7 +454,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.0.7',
+  version:'2.0.8',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1068,6 +1076,7 @@ HUB.t = (s, kind) => {
   <div class="sheet">
     <div class="sheethead">
       <input id="refInput" placeholder="예: 요3:16, 시편 23편, 사랑" enterkeyhint="search" autocomplete="off">
+      <button class="rmic" id="refMic" aria-label="말로 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button class="go" id="refGo">찾기</button>
       <button class="x" data-close>✕</button>
     </div>
@@ -1811,7 +1820,9 @@ function guideHTML_EN(back){
       <li>Works in Chrome and similar browsers and <b>needs an internet connection</b>. It can't be used while recording.</li></ul>`)}
   ${sec('📜','Reading the Bible',`
     <h4>Finding a chapter</h4>
-    <ul><li>Tap the <b>🔍</b> button at the top and type a word (e.g. <b>love</b>, or <b>god love</b>) to find every verse containing it. Narrow it with <b>All / OT / NT / this book</b>, and tap a result to open it.</li>
+    <ul><li>Tap the <b>🔍</b> button at the top and type a word (e.g. <b>love</b>, or <b>god love</b>) to find every verse containing it. You can also tap the <b>🎤</b> next to the box and say it.</li>
+      <li>Choose where to look: <b>All / Old Testament / New Testament / 📚 By book</b> (any of the 66). Tap a <b>book name · count</b> above the results to see just that book. Tap a result to open it.</li>
+      <li>Saying a word (not a reference) to the brown 🎤 at the top also searches for it.</li>
       <li>Tap the <b>title at the top (e.g. Genesis 1 ▾)</b> to pick a book and chapter, or type something like <b>"John 3:16"</b> or <b>"Ps 23"</b>.</li>
       <li>Tap the brown <b>🎤 microphone</b> and say "John chapter 3 verse 16".</li>
       <li>Use ‹ › for the previous · next chapter.</li></ul>
@@ -1996,7 +2007,9 @@ function guideHTML(){
       <li>크롬 등에서 되고, <b>인터넷 연결이 필요</b>해요. 녹음 중에는 쓸 수 없어요.</li></ul>`)}
   ${sec('📜','성경 보기',`
     <h4>장 찾기 · 구절 찾기</h4>
-    <ul><li>위쪽 <b>🔍</b> 버튼을 누르고 <b>사랑</b>, <b>하나님 사랑</b>처럼 낱말을 넣으면 그 낱말이 들어간 구절을 모두 찾아요. <b>전체 / 구약 / 신약 / 이 책</b>으로 좁히고, 결과를 누르면 그 구절이 열려요.</li>
+    <ul><li>위쪽 <b>🔍</b> 버튼을 누르고 <b>사랑</b>, <b>하나님 사랑</b>처럼 낱말을 넣으면 그 낱말이 들어간 구절을 모두 찾아요. 찾기 칸 옆 <b>🎤</b>를 누르고 말해도 돼요("믿음 찾아줘").</li>
+      <li>찾을 범위는 <b>전체 / 구약 / 신약 / 📚 책별</b>(66권 중 고르기)로 정해요. 결과 위의 <b>책 이름 · 개수</b>를 누르면 그 책 결과만 봐요. 결과를 누르면 그 구절이 열려요.</li>
+      <li>위쪽 갈색 🎤에 구절 주소가 아닌 낱말을 말해도 바로 찾아 줘요.</li>
       <li>위쪽 <b>제목(예: 창세기 1장 ▾)</b>을 누르면 책 · 장을 고르거나 <b>"요3:16", "시편 23편"</b>처럼 입력해 열어요.</li>
       <li>갈색 <b>🎤 마이크</b>를 누르고 "요한복음 3장 16절"처럼 말해도 열려요.</li>
       <li>‹ › 로 이전 · 다음 장으로 가요.</li></ul>
@@ -3365,7 +3378,7 @@ $('#vPlan').addEventListener('click',e=>{
 
 /* ───────── 책·장 고르기 ───────── */
 function openPicker(){ $('#picker').classList.remove('hidden'); $('#refInput').value=''; pickBooks(); }
-function closeModals(){ $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); stopListen(); }
+function closeModals(){ if(typeof wsMicStop==='function') wsMicStop(); $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); stopListen(); }
 function pickBooks(){
   const btn=(b,i)=>`<button data-pb="${i}" class="${i===st.b&&st.mode==='free'?'cur':''}">${esc(b.ko)}</button>`;
   $('#pickBody').innerHTML=`<h4>구약</h4><div class="bgrid">${BOOKS.slice(0,39).map((b,i)=>btn(b,i)).join('')}</div><h4>신약</h4><div class="bgrid">${BOOKS.slice(39).map((b,i)=>btn(b,i+39)).join('')}</div>`;
@@ -3382,38 +3395,72 @@ $('#picker').addEventListener('click',e=>{
   const pc=e.target.closest('[data-pc]'); if(pc){closeModals();openChapter(+pc.dataset.b,+pc.dataset.pc);}
   const sr=e.target.closest('[data-sr]'); if(sr){const [b,c,v]=sr.dataset.sr.split(',').map(Number);closeModals();openChapter(b,c,v);return;}
   const sc=e.target.closest('[data-scope]'); if(sc){WS.scope=sc.dataset.scope;wordSearch();return;}
+  const sbk=e.target.closest('[data-sbook]'); if(sbk){WS.scope='book';WS.book=+sbk.dataset.sbook;wordSearch();return;}
   const so=e.target.closest('[data-sref]'); if(so){goRef(WS.q);return;}
 });
 /* ───────── 낱말로 구절 찾기 ───────── */
-const WS={q:'',scope:'all'};
+const WS={q:'',scope:'all',book:0};
+const cleanQ=t=>String(t||'').replace(/(을|를)?\s*(찾아\s*줘|찾아\s*주세요|찾아|검색\s*해\s*줘|검색|찾기)\s*$/,'').replace(/^(search( for)?|find)\s+/i,'').trim();
+function refLike(q){ const n=norm(q); return /\d|[일이삼사오육칠팔구십백]\s*(장|편|절)|\d\s*(장|편|절)/.test(q) || VOICE_ALIASES.some(([a])=>a===n); }
 function findGo(text){
-  const q=String(text||'').trim(); if(!q) return;
-  if(/\d/.test(q)){ goRef(q); return; }                         // 숫자가 있으면 구절 주소
-  const n=norm(q); if(VOICE_ALIASES.some(([a])=>a===n)){ goRef(q); return; }   // 책 이름만 쓰면 그 책 1장
-  WS.q=q; wordSearch();
+  const q=cleanQ(text); if(!q) return;
+  if(refLike(q) && parseRef(q)){ goRef(q); return; }        // 구절 주소 · 책 이름
+  WS.q=q; $('#refInput').value=q; wordSearch();
+}
+function scopeHTML(){
+  const en=HUB.en, chip=(k,n)=>`<button data-scope="${k}" class="${WS.scope===k?'on':''}">${n}</button>`;
+  const opt=(b,i)=>`<option value="${i}" ${WS.scope==='book'&&WS.book===i?'selected':''}>${esc(b.ko)}</option>`;
+  return `<div class="srchips">${chip('all',en?'All':'전체')}${chip('ot',en?'Old Testament':'구약')}${chip('nt',en?'New Testament':'신약')}
+    <select id="srBook" class="${WS.scope==='book'?'on':''}"><option value="-1">${en?'📚 By book ▾':'📚 책별 ▾'}</option><optgroup label="${en?'Old Testament':'구약'}">${BOOKS.slice(0,39).map(opt).join('')}</optgroup><optgroup label="${en?'New Testament':'신약'}">${BOOKS.slice(39).map((b,i)=>opt(b,i+39)).join('')}</optgroup></select></div>`;
+}
+function searchIntro(){
+  const en=HUB.en;
+  $('#pickBody').innerHTML=scopeHTML()+`<p class="srnone">${en?'Type a word (e.g. <b>love</b>) and tap <b>Find</b>, or tap 🎤 and say it. First choose where to look: all, Old / New Testament, or one book.':'낱말(예: <b>사랑</b>)을 넣고 <b>찾기</b>를 누르거나, 🎤를 누르고 말해 보세요. 먼저 찾을 범위(전체 · 구약 · 신약 · 책별)를 골라도 돼요.'}<br><br>${en?'A reference like <b>John 3:16</b> opens that verse.':'<b>요3:16</b>, <b>시편 23편</b>처럼 주소를 넣으면 그 구절이 열려요.'}</p><h4>${en?'Or pick a book':'또는 책 고르기'}</h4>`;
+  const bx=document.createElement('div'); $('#pickBody').appendChild(bx);
+  const btn=(b,i)=>`<button data-pb="${i}">${esc(b.ko)}</button>`;
+  bx.innerHTML=`<div class="bgrid">${BOOKS.map(btn).join('')}</div>`;
 }
 function wordSearch(){
   if(!BIBLE){needBible();return;}
+  if(!WS.q){ searchIntro(); return; }
   const en=HUB.en, words=WS.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const R={all:[0,65],ot:[0,38],nt:[39,65],book:[st.b,st.b]}[WS.scope]||[0,65];
-  const out=[]; let total=0;
-  for(let b=R[0];b<=R[1];b++) (BIBLE[b]||[]).forEach((ch,ci)=>{ for(const [v,t] of (ch||[])){ const lt=String(t).toLowerCase(); if(words.every(w=>lt.includes(w))){ total++; if(out.length<300) out.push([b,ci+1,v,t]); } } });
+  const R={all:[0,65],ot:[0,38],nt:[39,65],book:[WS.book,WS.book]}[WS.scope]||[0,65];
+  const out=[], per={}; let total=0;
+  for(let b=R[0];b<=R[1];b++) (BIBLE[b]||[]).forEach((ch,ci)=>{ for(const [v,t] of (ch||[])){ const lt=String(t).toLowerCase(); if(words.every(w=>lt.includes(w))){ total++; per[b]=(per[b]||0)+1; if(out.length<300) out.push([b,ci+1,v,t]); } } });
   const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
   const hl=t=>esc(String(t)).replace(re,'<mark>$1</mark>');
-  const chip=(k,n)=>`<button data-scope="${k}" class="${WS.scope===k?'on':''}">${n}</button>`;
-  const ref=parseRef(WS.q);
-  let h=`<div class="srchips">${chip('all',en?'All':'전체')}${chip('ot',en?'OT':'구약')}${chip('nt',en?'NT':'신약')}${chip('book',esc(BOOKS[st.b].ko))}</div>`;
-  if(ref) h+=`<button class="srref" data-sref>📖 ${esc(BOOKS[ref.b].ko)} ${ref.c}${unitOf(ref.b)}${ref.v?' '+ref.v+(en?'':'절'):''} ${en?'open':'열기'} ›</button>`;
-  h+=`<h4>“${esc(WS.q)}” · ${en?`${total.toLocaleString()} verse${total===1?'':'s'}`:`${total.toLocaleString()}절`}${total>300?(en?' (showing first 300)':' (처음 300절만 보여요)'):''}</h4>`;
-  if(!total) h+=`<p class="srnone">${en?'No verses found. Try another word, or fewer words.':'찾은 구절이 없어요. 다른 낱말이나 더 짧게 넣어 보세요.'}</p>`;
+  const ref=refLike(WS.q)?null:parseRef(WS.q);
+  const where={all:en?'whole Bible':'성경 전체',ot:en?'Old Testament':'구약',nt:en?'New Testament':'신약',book:BOOKS[WS.book].ko}[WS.scope];
+  let h=scopeHTML();
+  if(ref && norm(WS.q).length>1 && VOICE_ALIASES.some(([a,i])=>i===ref.b&&norm(WS.q).includes(a)&&a.length>1)) h+=`<button class="srref" data-sref>📖 ${esc(BOOKS[ref.b].ko)} ${en?'open':'열기'} ›</button>`;
+  h+=`<h4>“${esc(WS.q)}” · ${esc(where)} · ${en?`${total.toLocaleString()} verse${total===1?'':'s'}`:`${total.toLocaleString()}절`}${total>300?(en?' (showing first 300)':' (처음 300절만 보여요)'):''}</h4>`;
+  const bk=Object.keys(per).map(Number);
+  if(WS.scope!=='book' && bk.length>1) h+=`<div class="srper">${bk.map(b=>`<button data-sbook="${b}">${esc(BOOKS[b].ko)} <i>${per[b]}</i></button>`).join('')}</div>`;
+  if(!total) h+=`<p class="srnone">${en?'No verses found. Try another word, fewer words, or a wider range.':'찾은 구절이 없어요. 다른 낱말이나 더 짧게, 또는 범위를 넓혀 보세요.'}</p>`;
   h+=`<div class="srlist" data-noi18n>${out.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${hl(t)}</div>`).join('')}</div>`;
   $('#pickBody').innerHTML=h; $('#pickBody').scrollTop=0;
 }
-function openSearch(){ openPicker(); setTimeout(()=>$('#refInput').focus(),50); }
+function openSearch(){ openPicker(); WS.q=''; searchIntro(); setTimeout(()=>$('#refInput').focus(),50); }
+/* 찾기 칸의 🎤: 말로 낱말 · 구절 찾기 */
+let wsRec=null;
+function wsMicStop(){ if(wsRec){ try{wsRec.abort();}catch(e){} wsRec=null; } $('#refMic').classList.remove('on'); }
+function wsMic(){
+  if(wsRec){ wsMicStop(); return; }
+  if(!SR){ toast(HUB.en?'This browser does not support voice input':'이 브라우저는 음성 인식을 지원하지 않아요'); return; }
+  HUB.mic.off(); stopListen();
+  const inp=$('#refInput'), ph=inp.placeholder; inp.value=''; inp.placeholder=HUB.en?'Listening… say a word or a verse':'듣는 중… 낱말이나 구절을 말해 주세요';
+  wsRec=new SR(); wsRec.lang=HUB.en?'en-US':'ko-KR'; wsRec.interimResults=true; wsRec.maxAlternatives=3;
+  wsRec.onresult=e=>{ const r=e.results[e.results.length-1]; inp.value=r[0].transcript; if(r.isFinal){ const t=r[0].transcript; wsMicStop(); inp.placeholder=ph; findGo(t); } };
+  wsRec.onerror=e=>{ wsMicStop(); inp.placeholder=ph; toast(e.error==='not-allowed'||e.error==='service-not-allowed'?(HUB.en?'Microphone permission is needed':'마이크 권한이 필요해요'):e.error==='no-speech'?(HUB.en?'I didn’t hear anything':'아무 말도 들리지 않았어요'):e.error==='network'?(HUB.en?'Internet connection needed':'인터넷 연결이 필요해요'):(HUB.en?'Voice input error':'음성 인식 오류')); };
+  wsRec.onend=()=>{ if(wsRec){ wsMicStop(); inp.placeholder=ph; } };
+  try{ wsRec.start(); $('#refMic').classList.add('on'); }catch(err){ wsMicStop(); inp.placeholder=ph; }
+}
 function goRef(text){ const r=parseRef(text); if(!r){toast('구절을 알아듣지 못했어요. 예: 요한복음 3장 16절');return false;} closeModals(); openChapter(r.b,r.c,r.v); return true; }
 $('#refGo').onclick=()=>findGo($('#refInput').value);
 $('#refInput').addEventListener('keydown',e=>{if(e.key==='Enter')findGo(e.target.value);});
 $('#srchBtn').onclick=openSearch;
+$('#refMic').onclick=wsMic;
+$('#picker').addEventListener('change',e=>{ if(e.target.id==='srBook'){ const v=+e.target.value; if(v<0) return; WS.scope='book'; WS.book=v; wordSearch(); } });
 $('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker(); else if(st.tab==='vPlan') showTab('vReader'); };
 
 /* ───────── 말로 구절 찾기 ───────── */
@@ -3436,7 +3483,8 @@ async function listen(){
     vt.innerHTML=esc(res[0].transcript)+'<small>듣는 중…</small>';
     if(res.isFinal){
       done=true;
-      for(let i=0;i<res.length;i++){ const r=parseRef(res[i].transcript); if(r){ vt.innerHTML=`${esc(BOOKS[r.b].ko)} ${r.c}${unitOf(r.b)}${r.v?' '+r.v+'절':''}<small>여는 중…</small>`; setTimeout(()=>{closeModals();openChapter(r.b,r.c,r.v);},350); return; } }
+      for(let i=0;i<res.length;i++){ const r=refLike(res[i].transcript)&&parseRef(res[i].transcript); if(r){ vt.innerHTML=`${esc(BOOKS[r.b].ko)} ${r.c}${unitOf(r.b)}${r.v?' '+r.v+'절':''}<small>여는 중…</small>`; setTimeout(()=>{closeModals();openChapter(r.b,r.c,r.v);},350); return; } }
+      const said=cleanQ(res[0].transcript); if(said){ $('#voice').classList.add('hidden'); stopListen(); openPicker(); $('#refInput').value=said; WS.q=said; WS.scope='all'; wordSearch(); return; }
       vt.innerHTML=`"${esc(res[0].transcript)}"<small>성경 구절로 알아듣지 못했어요. 다시 말해 주세요.</small>`;
     }
   };
