@@ -389,6 +389,12 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .txtin{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:10px 0 8px}
 
 /* 모달 */
+#appBible .impst{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+#appBible .impst span{color:var(--muted);flex:none}
+#appBible .impst b{text-align:right}
+#appBible .impv{padding:8px 2px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.55}
+#appBible .impv b{color:var(--accent);margin-right:4px}
+#appBible #impBody h4{margin:16px 0 6px;font-size:14px;color:var(--muted)}
 #appBible .modal{position:fixed;inset:0;z-index:50;background:rgba(30,25,20,.45);display:flex;align-items:flex-end;justify-content:center}
 #appBible .sheet{background:var(--paper);width:100%;max-width:720px;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + var(--badge))}
 #appBible .sheethead{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
@@ -461,7 +467,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.1.2',
+  version:'2.2.0',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -782,7 +788,8 @@ Object.assign(D, {
 '말씀 보기':'Bible','음성으로 구절 찾기':'Find a verse by voice','추가할 번역본 이름 (예: 새번역)':'Name of translation to add (e.g. NIV)',
 '줄 간격':'Line spacing','절 사이 간격':'Space between verses','▶ 이 장 듣기':'▶ Play this chapter','▶ 오늘 본문 듣기':'▶ Play today’s passages','■ 듣기 멈추기':'■ Stop playback',
 '예: 요3:16, 시편 23편':'e.g. John 3:16, Psalm 23','예: 요3:16, 시편 23편, 사랑':'e.g. John 3:16, Psalm 23, love','찾기':'Find','성구찾기':'Search','장절말로':'Say verse','바로가기':'Go','날짜를 누르면 그날 본문이 바로 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.':'Tap a date to open that day’s passages. Green = finished, dot = in progress.',
-'번역본':'Translation','번역본 txt 파일 추가하기':'Add a translation from a .txt file',
+'번역본':'Translation','번역본 txt 파일 추가하기':'Add a translation from a .txt file','📥 성경책 가져오기 (txt · e-Sword · theWord · MySword)':'📥 Import a Bible (txt · e-Sword · theWord · MySword)','📥 성경책 가져오기':'📥 Import a Bible',
+'txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can pick txt ("Gen 1:1 text" etc.), theWord (.ont · .ot · .nt), e-Sword (.bblx), MySword (.mybible), MyBible (.SQLite3), or a .zip of these. You will see a preview before adding. Added translations are stored on this phone only. Recordings are kept per translation, and meditation notes stay on the same verse when you switch.',
 '"창1:1 본문" 또는 "창세기 1:1 본문" 형식의 txt 파일이면 추가할 수 있어요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.':'You can add a .txt file in the form “Gen 1:1 text”. Added translations are stored only on this phone. Recordings are kept per translation; meditation notes stay with the verse whichever translation you use.',
 '읽기 설정':'Reading settings','가':'A','글꼴':'Font','기본값으로 되돌리기':'Reset to defaults','글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.':'A font is downloaded once the first time you choose it, then works offline.',
 '사용 방법':'How to use','📘 전체 사용 설명서 보기':'📘 Open the full user guide','🧭 베이식 Life와 함께':'🧭 With Basic Life','백업하러 가기':'Go to backup',
@@ -1025,9 +1032,8 @@ HUB.t = (s, kind) => {
     <div class="card">
       <h3>번역본</h3>
       <div id="trList"></div>
-      <input class="txtin" id="trName" placeholder="추가할 번역본 이름 (예: 새번역)">
-      <label class="big ghost" style="cursor:pointer">번역본 txt 파일 추가하기<input type="file" id="trFile" accept=".txt,text/plain" hidden></label>
-      <p class="note">"창1:1 본문" 또는 "창세기 1:1 본문" 형식의 txt 파일이면 추가할 수 있어요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
+      <label class="big ghost" style="cursor:pointer">📥 성경책 가져오기 (txt · e-Sword · theWord · MySword)<input type="file" id="trFile" hidden></label>
+      <p class="note">txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
     </div>
     <div class="card">
       <h3>읽기 설정</h3>
@@ -1079,6 +1085,7 @@ HUB.t = (s, kind) => {
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
 </nav>
 
+<div id="impView" class="modal hidden"><div class="sheet"><div class="sheethead"><b style="flex:1;font-size:17px;align-self:center">📥 성경책 가져오기</b><button class="x" data-impx>✕</button></div><div id="impBody" style="overflow:auto;padding:6px 16px 18px"></div></div></div>
 <div id="picker" class="modal hidden">
   <div class="sheet">
     <div class="sheethead">
@@ -1851,9 +1858,31 @@ function guideHTML_EN(back){
     <h4>📅 Reading plan</h4>
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
     <h4>⚙︎ Bible settings</h4>
-    <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. You can add other translations from a txt file in "Gen1:1 text" format.</li>
+    <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below).</li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
       <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
+  ${sec('📥','Import a Bible (e-Sword · theWord · txt)',`
+    Bring in other translations from a file, then read, search and record them in the Bible screen.
+    <h4>How to import</h4>
+    <ol><li>📜 Bible › <b>⚙︎ Settings</b> at the bottom › tap <b>📥 Import a Bible</b> in the Translation card.</li>
+      <li>Pick the file saved on your phone.</li>
+      <li>In the <b>preview</b>, check the format, number of books and verses, missing books and a few sample verses. Give it a name and tap <b>Add translation</b>.</li></ol>
+    <h4>Files it can read</h4>
+    <ul><li><b>e-Sword</b>: <b>.bblx</b> (Bible modules for e-Sword 9 and later)</li>
+      <li><b>theWord</b>: <b>.ont</b> (whole Bible) · <b>.ot</b> (OT) · <b>.nt</b> (NT)</li>
+      <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
+      <li><b>txt</b>: "Gen 1:1 text", "창1:1 text", lines with only a verse number under a chapter heading, <b>book [tab] chapter [tab] verse [tab] text</b>, or one verse per line (31,102 lines)</li>
+      <li>A <b>.zip</b> containing one of these also works.</li></ul>
+    <h4>Where to get free modules (on a computer)</h4>
+    <ul><li>The official e-Sword · theWord · MySword sites and module collections such as <b>BibleSupport.com</b> offer free Bible modules.</li>
+      <li><b>.exe</b> installers can't be used on a phone — download the module file itself (<b>.bblx · .ont · .zip</b>). If e-Sword or theWord is installed on your computer, you can also use the files in its module folder.</li></ul>
+    <h4>Moving it to your phone</h4>
+    <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
+    <h4>What doesn't work</h4>
+    <ul><li><b>Locked (paid / copyrighted) modules</b>: theWord .ontx · .otx · .ntx and encrypted e-Sword modules can't be read.</li>
+      <li>Old e-Sword <b>.bbl</b> (version 8 or earlier), and commentary or dictionary modules (they aren't Bible text).</li>
+      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). Import again on another phone.</li></ul>
+    <div class="tip">💡 Please use only freely available Bibles, for personal devotion. Copyrighted translations may be used only with the rights holder's permission.</div>`)}
   ${sec('📲','Install as an app',`
     Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
     <div class="tip">💡 The first time you open it in a phone browser, it asks whether to <b>install it as an app or keep using the browser</b>. If you opened it inside KakaoTalk or another app, tap <b>🌐 Open in Chrome</b> (Safari on iPhone) — it can't be installed there and notes may be lost.</div>
@@ -2042,9 +2071,31 @@ function guideHTML(){
     <h4>📅 읽기표</h4>
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.
     <h4>⚙︎ 성경 설정</h4>
-    <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). "창1:1 본문" 형식의 txt 파일로 다른 번역본을 추가할 수 있어요.</li>
+    <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고).</li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
       <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
+  ${sec('📥','성경책 가져오기 (e-Sword · theWord · txt)',`
+    다른 번역본을 파일로 가져와 성경 화면에서 읽고, 찾고, 녹음할 수 있어요.
+    <h4>가져오는 법</h4>
+    <ol><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b>를 눌러요.</li>
+      <li>폰에 받아 둔 파일을 골라요.</li>
+      <li><b>미리보기</b>에서 형식 · 권수 · 절수 · 빠진 책과 본문 몇 구절을 확인해요. 이름을 정하고 <b>추가하기</b>를 누르면 끝이에요.</li></ol>
+    <h4>읽을 수 있는 파일</h4>
+    <ul><li><b>e-Sword</b>: <b>.bblx</b> (e-Sword 9 이후 성경 모듈)</li>
+      <li><b>theWord</b>: <b>.ont</b>(신구약) · <b>.ot</b>(구약) · <b>.nt</b>(신약)</li>
+      <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
+      <li><b>txt</b>: "창1:1 본문", "창세기 1:1 본문", "Gen 1:1 text", 장 제목 아래 "1 본문"처럼 절 번호만 있는 줄, <b>책 [탭] 장 [탭] 절 [탭] 본문</b> 표 형식, 한 줄에 한 절씩 31,102줄인 파일</li>
+      <li>위 파일을 묶은 <b>.zip</b>도 바로 골라도 돼요.</li></ul>
+    <h4>무료 모듈 받는 곳 (컴퓨터에서)</h4>
+    <ul><li>e-Sword · theWord · MySword 프로그램의 공식 사이트와 <b>BibleSupport.com</b> 같은 모듈 모음 사이트에 무료 성경 모듈이 있어요.</li>
+      <li><b>.exe</b> 설치 파일은 폰에서 쓸 수 없어요. <b>.bblx · .ont · .zip</b> 같은 모듈 파일 자체를 받아 주세요. 컴퓨터에 e-Sword · theWord가 설치돼 있다면 그 프로그램의 모듈 폴더에 있는 파일을 써도 돼요.</li></ul>
+    <h4>폰으로 옮기기</h4>
+    <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
+    <h4>안 되는 것</h4>
+    <ul><li><b>잠긴(유료 · 저작권) 모듈</b>: theWord의 .ontx · .otx · .ntx, 암호가 걸린 e-Sword 모듈은 읽을 수 없어요.</li>
+      <li>예전 e-Sword <b>.bbl</b>(버전 8 이하), 주석 · 사전 모듈은 성경 본문이 아니라서 안 돼요.</li>
+      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 다른 폰에서는 다시 가져와 주세요.</li></ul>
+    <div class="tip">💡 무료로 공개된 성경만 개인 묵상용으로 써 주세요. 저작권이 있는 번역본은 권리자가 허락한 경우에만 쓸 수 있어요.</div>`)}
   ${sec('📲','앱으로 설치',`
     주소: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
     <div class="tip">💡 폰 브라우저로 처음 열면 <b>앱으로 설치할지, 브라우저로 볼지</b> 물어봐요. 카카오톡 안에서 열었다면 <b>🌐 크롬으로 열기</b>(아이폰은 Safari)를 눌러 주세요 — 카카오톡 안에서는 설치가 안 되고 기록이 사라질 수 있어요.</div>
@@ -2506,6 +2557,118 @@ function parseBible(text){
   books.forEach(bk=>{ for(let i=0;i<bk.length;i++) if(!bk[i]) bk[i]=[]; });
   const missing = BOOKS.filter((b,i)=>!books[i].length).map(b=>b.ko);
   return {books,count,missing};
+}
+
+/* ───────── 성경책 가져오기: txt · theWord · e-Sword · MySword · MyBible ───────── */
+const KJV_VC='31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26;22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38;17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34;54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13;46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12;18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33;36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25;22,23,18,22;28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13;27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25;53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53;18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30;54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30;17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23;11,70,13,24,17,22,28,36,15,44;11,20,32,23,19,19,73,18,38,39,36,47,31;22,23,15,17,14,14,10,17,32,3;22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17;6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6;33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31;18,26,22,16,20,12,29,17,18,20,10,14;17,17,11,16,16,13,13,14;31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24;19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34;22,22,66,22,22;28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35;21,49,30,37,31,28,28,27,27,21,45,13;11,23,5,19,15,11,16,14,17,15,12,14,16,9;20,32,21;15,16,15,13,27,14,17,14,15;21;17,10,10,11;16,13,12,13,15,16,20;15,13,19;17,20,19;18,15,20;15,23;21,13,10,14,11,15,14,23,17,12,17,14,9,21;14,17,18,6;25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20;45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20;80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53;51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25;26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31;32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27;31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24;24,17,18,18,21,18,16,24,15,18,33,21,14;24,21,29,31,26,18;23,22,21,32,33,24;30,30,21,23;29,23,25,18;10,20,13,18,28;12,17,18;20,15,16,16,25,21;18,26,17,22;16,15,15;25;14,18,19,16,14,20,28,13,28,39,40,29,25;27,26,18,17,20;25,25,22,19,14;21,22,18;10,29,24,21,21;13;14;25;20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21'.split(';').map(x=>x.split(',').map(Number));
+const MYB_NUM=[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,190,220,230,240,250,260,290,300,310,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470,480,490,500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,660,670,680,690,700,710,720,730];
+const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
+const deEnt=t=>t.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,x)=>x[0]==='#'?String.fromCodePoint(x[1]==='x'||x[1]==='X'?parseInt(x.slice(2),16):+x.slice(1)):(ENT[x.toLowerCase()]??m));
+const tidy=t=>deEnt(t).replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
+function cleanTW(t){            // theWord · MySword 꼬리표
+  let h=''; t=String(t||'');
+  t=t.replace(/<TS\d?>([\s\S]*?)<Ts>/gi,(m,x)=>{ x=tidy(x.replace(/<[^>]*>/g,'')); if(x) h=h?h+' · '+x:x; return ' '; });
+  t=t.replace(/<RF[^>]*>[\s\S]*?<Rf>/gi,' ').replace(/<RX[^>]*>/gi,'').replace(/<W[GHT][^>]*>/gi,'').replace(/<sup>[\s\S]*?<\/sup>/gi,'');
+  t=t.replace(/<(CM|CL|CI|PF\d?|PI\d?|br\s*\/?)>/gi,' ').replace(/<[^>]*>/g,'');
+  return [h,tidy(t)];
+}
+function cleanRTF(t){           // e-Sword (RTF)
+  t=String(t||'').replace(/\\u(-?\d+)\??/g,(m,n)=>String.fromCharCode(n<0?+n+65536:+n));
+  t=t.replace(/\\super\b[\s\S]*?\\nosupersub/g,'').replace(/\{\\\*[^{}]*\}/g,'');
+  t=t.replace(/\\(par|line)\b ?/g,' ').replace(/\\'([0-9a-f]{2})/gi,(m,x)=>String.fromCharCode(parseInt(x,16))).replace(/\\[a-zA-Z]+-?\d* ?/g,'').replace(/[{}]/g,'');
+  return ['',tidy(t.replace(/<[^>]*>/g,''))];
+}
+function cleanMyB(t){           // MyBible
+  t=String(t||'').replace(/<S>[\s\S]*?<\/S>/g,'').replace(/<f>[\s\S]*?<\/f>/g,'').replace(/<n>[\s\S]*?<\/n>/g,'').replace(/<(br|pb)\s*\/?>/gi,' ').replace(/<[^>]*>/g,'');
+  return ['',tidy(t)];
+}
+function newBooks(){ const books=BOOKS.map(()=>[]); let count=0; const seen=new Set();
+  const put=(b,c,v,t,h)=>{ if(b<0||b>65||!c||!v||!t) return; const k=b+'.'+c+'.'+v; if(seen.has(k)) return; seen.add(k); const ch=books[b][c-1]||(books[b][c-1]=[]); ch.push(h?[v,t,h]:[v,t]); count++; };
+  const done=(fmt,title)=>{ books.forEach(bk=>{ for(let i=0;i<bk.length;i++){ if(!bk[i]) bk[i]=[]; else bk[i].sort((a,b)=>a[0]-b[0]); } }); return {books,count,missing:BOOKS.filter((b,i)=>!books[i].length).map(b=>b.ko),fmt,title}; };
+  return {put,done}; }
+function parseTheWord(text,part){
+  const lines=text.replace(/^﻿/,'').split(/\r?\n/);
+  const [b0,b1]=part==='ot'?[0,38]:part==='nt'?[39,65]:[0,65];
+  const N=KJV_VC.slice(b0,b1+1).flat().reduce((a,x)=>a+x,0);
+  const B=newBooks(); let li=0;
+  for(let b=b0;b<=b1;b++) KJV_VC[b].forEach((n,ci)=>{ for(let v=1;v<=n;v++){ const raw=lines[li++]||''; const [h,t]=cleanTW(raw); B.put(b,ci+1,v,t,h); } });
+  const meta={}; for(const l of lines.slice(N)){ const m=l.match(/^\s*([\w.]+)\s*=\s*(.+)$/); if(m) meta[m[1].toLowerCase()]=m[2].trim(); }
+  return B.done('theWord',meta['short.title']||meta['title']||meta['abbrev']||'');
+}
+let SQLP=null;
+function loadSql(){ if(SQLP) return SQLP; SQLP=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='lib/sql-wasm.js'; s.onload=()=>initSqlJs({locateFile:f=>'lib/'+f}).then(ok,no); s.onerror=()=>{SQLP=null;no(new Error(HUB.en?'Could not load the reader (internet needed the first time)':'모듈 읽기 도구를 불러오지 못했어요 (처음 한 번은 인터넷이 필요해요)'));}; document.head.appendChild(s); }); return SQLP; }
+async function parseSqlite(buf){
+  const SQL=await loadSql(); let db;
+  try{ db=new SQL.Database(new Uint8Array(buf)); db.exec('SELECT 1 FROM sqlite_master LIMIT 1'); }
+  catch(e){ throw new Error(HUB.en?'This module is locked (encrypted) or not a Bible module. Only free, unlocked modules can be read.':'잠긴(암호가 걸린) 모듈이거나 성경 모듈이 아니에요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.'); }
+  try{
+    const q=(sql)=>{ try{ const r=db.exec(sql); return r[0]?r[0].values:[]; }catch(e){ return []; } };
+    const tabs=q("SELECT name FROM sqlite_master WHERE type='table'").map(r=>String(r[0]));
+    const has=n=>tabs.find(t=>t.toLowerCase()===n);
+    const B=newBooks();
+    if(has('verses')){                       // MyBible
+      const idx=new Map(MYB_NUM.map((n,i)=>[n,i])), H=new Map();
+      if(has('stories')) for(const [bn,c,v,tt] of q('SELECT book_number,chapter,verse,title FROM stories')){ const k=idx.get(+bn)+'.'+c+'.'+v; const x=cleanMyB(tt)[1]; if(x) H.set(k,H.has(k)?H.get(k)+' · '+x:x); }
+      for(const [bn,c,v,t] of q('SELECT book_number,chapter,verse,text FROM verses')){ const b=idx.get(+bn); if(b===undefined) continue; B.put(b,+c,+v,cleanMyB(t)[1],H.get(b+'.'+c+'.'+v)); }
+      const info=Object.fromEntries(q('SELECT name,value FROM info').map(r=>[String(r[0]).toLowerCase(),r[1]]));
+      return B.done('MyBible',info.description||'');
+    }
+    const bt=has('bible');
+    if(bt){                                  // e-Sword (.bblx) · MySword (.mybible)
+      const rows=q(`SELECT Book,Chapter,Verse,Scripture FROM ${bt}`);
+      const rtf=rows.slice(0,200).some(r=>/\\[a-z]+/.test(String(r[3]||'')));
+      for(const [b,c,v,t] of rows){ const [h,tt]=(rtf?cleanRTF:cleanTW)(t); B.put(+b-1,+c,+v,tt,h); }
+      const d=has('details'); let title='';
+      if(d){ const r=db.exec(`SELECT * FROM ${d} LIMIT 1`)[0]; if(r){ const o=Object.fromEntries(r.columns.map((c,i)=>[c.toLowerCase(),r.values[0][i]])); title=o.abbreviation||o.title||o.description||''; } }
+      return B.done(rtf?'e-Sword':'MySword',String(title||''));
+    }
+    throw new Error(HUB.en?'No Bible text found in this file (it may be a commentary or dictionary module).':'이 파일에서 성경 본문을 찾지 못했어요 (주석 · 사전 모듈일 수 있어요).');
+  } finally { db.close(); }
+}
+async function unzipFirst(buf){              // zip 안의 첫 성경 파일 꺼내기
+  const u=new Uint8Array(buf), dv=new DataView(buf); let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--) if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0) throw new Error('zip');
+  let p=dv.getUint32(e+16,true); const n=dv.getUint16(e+10,true), files=[];
+  for(let k=0;k<n;k++){ const meth=dv.getUint16(p+10,true), csz=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)); files.push({name,meth,csz,off}); p+=46+nl+xl+cl; }
+  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|txt)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
+  if(!f) throw new Error('zip');
+  const lo=f.off, start=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true), data=u.slice(start,start+f.csz);
+  const out = f.meth===0 ? data.buffer : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+  return {name:f.name.split('/').pop(), buf:out};
+}
+async function readModule(file){
+  let name=file.name, buf=await file.arrayBuffer(), u=new Uint8Array(buf.slice(0,16));
+  if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; u=new Uint8Array(buf.slice(0,16)); }
+  else if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); name=name.replace(/\.gz$/i,''); u=new Uint8Array(buf.slice(0,16)); }
+  const ext=(name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||'';
+  const base=name.replace(/\.(bbl\.mybible|mybible|sqlite3|bblx|ont|ot|nt|txt|db)$/i,'');
+  if(/^(ontx|otx|ntx)$/.test(ext)) throw new Error(HUB.en?'.ontx / .otx / .ntx modules are locked. Please use the free .ont / .ot / .nt version.':'.ontx · .otx · .ntx 모듈은 잠겨 있어서 읽을 수 없어요. 무료 .ont · .ot · .nt 판을 받아 주세요.');
+  if(/^bbl$/.test(ext) && new TextDecoder().decode(u.slice(0,15))!=='SQLite format 3') throw new Error(HUB.en?'Old e-Sword (.bbl) modules can\'t be read. Please use the .bblx version (e-Sword 9 or later).':'예전 e-Sword(.bbl) 모듈은 읽을 수 없어요. e-Sword 9 이후의 .bblx 판을 받아 주세요.');
+  let r; const isSql=new TextDecoder().decode(u.slice(0,15))==='SQLite format 3';
+  if(!isSql && /^(bblx|mybible|sqlite3|db)$/.test(ext)) throw new Error(HUB.en?'This module is locked (encrypted) or damaged. Only free, unlocked modules can be read.':'잠긴(암호가 걸린) 모듈이거나 손상된 파일이에요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.');
+  if(isSql) r=await parseSqlite(buf);
+  else {
+    const text=decodeBuffer(buf);
+    if(/^(ont|ot|nt)$/.test(ext)) r=parseTheWord(text,ext);
+    else {
+      r=parseBible(text); r.fmt='txt';
+      const lc=text.split(/\r?\n/).length;
+      if(r.count<1000 || /^[^\n]*\t[^\n]*\t[^\n]*\t/.test(text)){ const tb=parseTabbed(text); if(tb && tb.count>r.count) r=tb; }
+      if(r.count<1000 && lc>=31102 && lc<31102+400){ r=parseTheWord(text,'ont'); }
+      else if(r.count<1000 && lc>=23145 && lc<23145+400){ r=parseTheWord(text,'ot'); }
+      else if(r.count<1000 && lc>=7957 && lc<7957+400){ r=parseTheWord(text,'nt'); }
+    }
+  }
+  r.base=base; return r;
+}
+function parseTabbed(text){                 // 책 [탭] 장 [탭] 절 [탭] 본문 (또는 쉼표)
+  const B=newBooks(), alias=new Map(BASE_ALIAS); let ok=0;
+  for(const line of text.split(/\r?\n/)){ const c=line.split(/\t|\|/); if(c.length<4) continue;
+    let b=/^\d+$/.test(c[0].trim())?+c[0]-1:alias.get(norm(c[0])); if(b===undefined) continue;
+    const [h,t]=cleanTW(c.slice(3).join(' ')); B.put(b,+c[1],+c[2],t,h); ok++; }
+  return ok>1000?B.done('txt',''):null;
 }
 
 /* ───────── 말한 구절 해석 ───────── */
@@ -3570,22 +3733,38 @@ $('#trList').addEventListener('click',async e=>{
   if(TRID===id){ await useTranslation('krv'); rerender(); }
   renderSettings();
 });
+let IMP=null;
 $('#trFile').onchange=async e=>{
-  const f=e.target.files[0]; if(!f) return;
-  toast('번역본을 읽는 중…',6000);
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const en=HUB.en; toast(en?'Reading the file…':'파일을 읽는 중…',8000);
   try{
-    const r=parseBible(decodeBuffer(await f.arrayBuffer()));
-    if(r.count<1000){ toast('성경 구절 형식을 찾지 못했어요. "창1:1 본문" 형식인지 확인해 주세요.',5000); return; }
-    const name=($('#trName').value.trim())||f.name.replace(/\.txt$/i,'')||'추가 번역본';
-    const id='t'+Date.now().toString(36);
-    await idbSet('tr:'+id,r.books);
-    TRS.push({id,name,count:r.count,missing:r.missing.length}); LS.set('mv-trs',TRS);
-    $('#trName').value='';
-    await useTranslation(id); renderSettings(); rerender(); showTab('vSet');
-    toast(`${name}: ${66-r.missing.length}권 ${r.count.toLocaleString()}절을 추가했어요`,3500);
-  }catch(err){ toast('파일을 읽지 못했어요: '+err.message,5000); }
-  e.target.value='';
+    const r=await readModule(f); IMP=r;
+    const fmtN={txt:'txt','theWord':'theWord','e-Sword':'e-Sword (.bblx)','MySword':'MySword','MyBible':'MyBible'}[r.fmt]||r.fmt;
+    const books=66-r.missing.length, ok=r.count>=500;
+    const sample=[[0,1,1],[18,23,1],[42,3,16],[45,13,4]].map(([b,c,v])=>{ const x=(r.books[b][c-1]||[]).find(y=>y[0]===v); return x?`<div class="impv"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b> ${esc(x[1])}</div>`:''; }).join('');
+    const miss=r.missing.length? (r.missing.length===27&&!r.books[39].length?(en?'New Testament missing (Old Testament only)':'신약이 없어요 (구약만 있는 파일)'):r.missing.length===39&&!r.books[0].length?(en?'Old Testament missing (New Testament only)':'구약이 없어요 (신약만 있는 파일)'):(en?'Missing: ':'빠진 책: ')+r.missing.slice(0,12).join(', ')+(r.missing.length>12?' …':'')) : (en?'All 66 books ✓':'66권 모두 있어요 ✓');
+    $('#impBody').innerHTML = ok ? `<div class="impst"><span>${en?'Format':'형식'}</span><b>${esc(fmtN)}</b></div>
+      <div class="impst"><span>${en?'Found':'찾은 본문'}</span><b>${en?`${books} books · ${r.count.toLocaleString()} verses`:`${books}권 · ${r.count.toLocaleString()}절`}</b></div>
+      <div class="impst"><span>${en?'Books':'책'}</span><b>${esc(miss)}</b></div>
+      <h4>${en?'Sample verses':'본문 미리보기'}</h4>${sample||`<p class="note">${en?'(Genesis 1:1 · John 3:16 not found)':'(창세기 1:1 · 요한복음 3:16이 없어요)'}</p>`}
+      <h4>${en?'Name to show':'번역본 이름'}</h4><input class="txtin" id="impName" value="${esc((r.title||r.base||'').slice(0,30))}" placeholder="${en?'e.g. NIV':'예) 새번역'}">
+      <p class="note">${en?'Check the sample verses look right before adding. It is stored on this phone only.':'미리보기 본문이 바르게 보이는지 확인하고 추가해 주세요. 이 폰에만 저장돼요.'}</p>
+      <div style="display:flex;gap:8px;margin-top:6px"><button class="big ghost" data-impx style="flex:1">${en?'Cancel':'취소'}</button><button class="big" id="impGo" style="flex:1.4">${en?'Add translation':'추가하기'}</button></div>`
+      : `<p style="margin:16px 0">${en?`Only ${r.count} verses were found, so this doesn't look like a Bible file.`:`본문을 ${r.count}절밖에 찾지 못해서 성경 파일이 아닌 것 같아요.`}</p><p class="note">${en?'Supported: txt ("Gen 1:1 text"), theWord .ont/.ot/.nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, or a .zip of these.':'읽을 수 있는 형식: txt("창1:1 본문"), theWord .ont · .ot · .nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, 또는 그 파일의 .zip'}</p><button class="big ghost" data-impx>${en?'Close':'닫기'}</button>`;
+    $('#impView').classList.remove('hidden'); toast('',1);
+  }catch(err){ toast((en?'Could not read the file: ':'파일을 읽지 못했어요: ')+err.message,6000); }
 };
+$('#impView').addEventListener('click',async e=>{
+  if(e.target===$('#impView')||e.target.closest('[data-impx]')){ $('#impView').classList.add('hidden'); IMP=null; return; }
+  if(e.target.closest('#impGo') && IMP){
+    const r=IMP, name=$('#impName').value.trim()||r.base||(HUB.en?'Added translation':'추가 번역본'), id='t'+Date.now().toString(36);
+    try{ await idbSet('tr:'+id,r.books); }catch(err){ toast((HUB.en?'Not enough storage: ':'저장 공간이 부족해요: ')+err.message,5000); return; }
+    TRS.push({id,name,count:r.count,missing:r.missing.length}); LS.set('mv-trs',TRS);
+    $('#impView').classList.add('hidden'); IMP=null;
+    await useTranslation(id); renderSettings(); rerender(); showTab('vSet');
+    toast(HUB.en?`${name}: added ${66-r.missing.length} books, ${r.count.toLocaleString()} verses`:`${name}: ${66-r.missing.length}권 ${r.count.toLocaleString()}절을 추가했어요`,3500);
+  }
+});
 $('#fsRange').oninput=e=>{ROOT.style.setProperty('--fs',e.target.value+'px');LS.set('mv-fs',+e.target.value);rdLabels();};
 function rdLabels(){ $('#fsVal').textContent=LS.get('mv-fs',19)+'px'; $('#lhVal').textContent=(+LS.get('mv-lh',RD_DEF.lh)).toFixed(2)+'배'; const v=+LS.get('mv-vg',RD_DEF.vg); $('#vgVal').textContent=v?v.toFixed(1)+'줄':'없음'; }
 $('#lhRange').oninput=e=>{LS.set('mv-lh',+e.target.value);applyReading();rdLabels();};
