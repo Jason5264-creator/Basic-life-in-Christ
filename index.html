@@ -415,7 +415,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.9.4',
+  version:'1.9.5',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1350,7 +1350,8 @@ function verseHTML(d){
 
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
-  let h = verseHTML(d) + backupBannerHTML() + `<div class="card row between">
+  const ph = planHTML(d);
+  let h = verseHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + backupBannerHTML() + `<div class="card row between">
     <button class="iconbtn dark" data-a="day" data-v="-1">‹</button>
     <label class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b><input type="date" id="dayPick" value="${d}"></label>
     <button class="iconbtn dark" data-a="day" data-v="1">›</button></div>`;
@@ -1358,7 +1359,6 @@ function renderToday(){
     <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div>
     <div class="small mut right">${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수</div></div>
     <div class="mstat">${Object.entries(CATS).map(([c,C]) => `<div><b style="color:${C.color}">${RECS.filter(r=>r.cat===c&&r.date.startsWith(ym)).length}</b><span>${C.name}</span></div>`).join('')}</div></div>`;
-  const ph = planHTML(d); if(ph) h += `<div style="--c:${CATS.word.color};margin:-6px 0 12px">${ph}</div>`;
   const days = [...Array(7)].map((_,i) => addDays(d, i-6));
   h += `<div class="card"><div class="ctitle">최근 7일</div><div class="week mt"><div></div>
     ${days.map(x => `<div class="wd ${x===d?'cur':''}" data-a="goto" data-v="${x}">${WD[new Date(x+'T00:00').getDay()]}<br><small>${+x.slice(8)}</small></div>`).join('')}
