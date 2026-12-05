@@ -411,7 +411,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.8.0',
+  version:'1.7.9',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -629,9 +629,7 @@ Object.assign(D, {
 /* ── 묵상 서재: 저자 · 설명 조각 ── */
 '스펄전':'Spurgeon','스펄전 센터 글':'Spurgeon Center article','매일 아침 · 저녁':'every morning · evening','매일 1편':'one a day',
 '조나단 에드워즈':'Jonathan Edwards','존 웨슬리':'John Wesley','조지 휫필드':'George Whitefield','마르틴 루터':'Martin Luther','존 칼빈':'John Calvin','D. L. 무디':'D. L. Moody','디트리히 본회퍼':'Dietrich Bonhoeffer',
-'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','찰스 피니':'Charles Finney','2차 대각성 운동':'Second Great Awakening',
-'“마음과 영을 새롭게 할지어다 … 너희가 어찌 죽고자 하느냐” — 지금 돌이켜 결단하라고 강하게 촉구한 2차 대각성 운동의 대표 설교':'“Make you a new heart and a new spirit: for why will ye die?” — Finney’s defining sermon of the Second Great Awakening, urging hearers to turn and decide now.',
-'부흥은 무엇이며 어떻게 준비하는가 — 뉴욕 교회에서 전한 강연 모음. 기도와 회개, 전도에 대한 피니의 가르침':'What revival is and how to prepare for it — lectures given at his New York church on prayer, repentance and evangelism.','리처드 백스터':'Richard Baxter',
+'토마스 아 켐피스':'Thomas à Kempis','아우구스티누스':'Augustine','앤드류 머레이':'Andrew Murray','존 번연':'John Bunyan','존 오웬':'John Owen','리처드 백스터':'Richard Baxter',
 '“그런즉 안식할 때가 하나님의 백성에게 남아 있도다” — 죽음의 문턱에서 천국의 안식을 묵상하며 쓴 백스터의 대표작':'“There remaineth therefore a rest to the people of God” — Baxter’s masterpiece, written while near death, meditating on the rest of heaven.',
 '“악인이 그의 길에서 돌이켜 떠나 사는 것을 기뻐하노라 … 돌이키고 돌이키라” — 수많은 사람을 회심으로 이끈 복음 설교':'“I have no pleasure in the death of the wicked … turn ye, turn ye” — a gospel appeal that led countless people to conversion.',
 '“여러분은 자기를 위하여 또는 온 양 떼를 위하여 삼가라” — 목회자 모임에서 전한 설교. 먼저 자신을 살피고 양 떼를 돌보라고 권면해요':'“Take heed therefore unto yourselves, and to all the flock” — prepared for a meeting of ministers; watch over yourself first, then care for the flock.','요한 크리소스톰':'John Chrysostom',
@@ -1241,8 +1239,6 @@ const LIB_SERMONS = [
   ['성도의 영원한 안식','The Saints’ Everlasting Rest','리처드 백스터 · 1650 · 히브리서 4:9','“그런즉 안식할 때가 하나님의 백성에게 남아 있도다” — 죽음의 문턱에서 천국의 안식을 묵상하며 쓴 백스터의 대표작','https://ccel.org/ccel/baxter/saints_rest'],
   ['회개하지 않은 자들을 향한 부르심','A Call to the Unconverted','리처드 백스터 · 1658 · 에스겔 33:11','“악인이 그의 길에서 돌이켜 떠나 사는 것을 기뻐하노라 … 돌이키고 돌이키라” — 수많은 사람을 회심으로 이끈 복음 설교','https://ccel.org/ccel/baxter/unconverted'],
   ['참 목자상','The Reformed Pastor','리처드 백스터 · 1656 · 사도행전 20:28','“여러분은 자기를 위하여 또는 온 양 떼를 위하여 삼가라” — 목회자 모임에서 전한 설교. 먼저 자신을 살피고 양 떼를 돌보라고 권면해요','https://ccel.org/ccel/baxter/pastor'],
-  ['죄인은 스스로 마음을 바꿔야 한다','Sinners Bound to Change Their Own Hearts','찰스 피니 · 1836 · 에스겔 18:31','“마음과 영을 새롭게 할지어다 … 너희가 어찌 죽고자 하느냐” — 지금 돌이켜 결단하라고 강하게 촉구한 2차 대각성 운동의 대표 설교','https://wesley.nnu.edu/related-traditions/oberlin-theology/charles-g-finney-sermons-on-important-topics/sermon-i-sinners-bound-to-change-their-own-hearts/'],
-  ['부흥에 관한 강연','Lectures on Revivals of Religion','찰스 피니 · 1835 · 2차 대각성 운동','부흥은 무엇이며 어떻게 준비하는가 — 뉴욕 교회에서 전한 강연 모음. 기도와 회개, 전도에 대한 피니의 가르침','https://ccel.org/ccel/finney/revivals'],
   ['누가 굳게 서는가','Who Stands Fast? (Wer hält stand?)','디트리히 본회퍼 · 1942 · 「10년 후에」','나치 치하에서 동료들에게 쓴 글. 하나님 앞에서 책임지는 용기와 신앙을 묻는 본회퍼의 대표 문장','https://germanhistorydocs.org/en/nazi-germany-1933-1945/pastor-dietrich-bonhoeffer-who-can-resist-temptation-december-1942'],
 ];
 const LIB_BOOKS = [
@@ -1617,7 +1613,7 @@ function guideHTML_EN(back){
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
       <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
-      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, M’Cheyne, Charles Finney, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
+      <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
     <ol><li>Choose an area from the top menu or the bottom tabs and tap <b>+ New entry</b>.</li>
@@ -1794,7 +1790,7 @@ function guideHTML(){
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
       <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
-      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 맥체인, 찰스 피니, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
+      <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
     <ol><li>맨 윗줄 메뉴나 아래 탭에서 분야를 고르고 <b>+ 새 기록</b>을 눌러요.</li>
