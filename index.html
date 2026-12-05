@@ -106,6 +106,7 @@ body.app-memo{background:#faf8f4}
 #appNote .pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;cursor:pointer}
 #appNote #picView{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
 #appNote #picView.hidden{display:none}
+#appNote #picView .pvback{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;background:rgba(255,255,255,.92);color:#222;border:0;border-radius:20px;padding:9px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #appNote #picView img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 #appNote .vnotes{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 /* 상단 펼침 메뉴 */
@@ -414,7 +415,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'1.9.2',
+  version:'1.9.3',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -815,7 +816,7 @@ Object.assign(D, {
 '⬇️ 지금 업데이트하기':'⬇️ Update now','기록 · 녹음 · 성경 메모는 그대로 남아요.':'Your entries, recordings and Bible notes are kept.','업데이트':'Update',
 '백업 알림을 껐어요':'Backup reminder turned off','자동 삭제 방지가 설정됐어요':'Protection from automatic clearing is on','브라우저가 요청을 거절했어요. 백업을 꼭 해 주세요':'The browser declined the request. Please be sure to back up.',
 '노트 저장소가 아직 열리지 않았어요':'Notes storage isn’t open yet','저장소를 열 수 없어요. 시크릿 모드가 아닌 일반 창에서 열어 주세요.':'Can’t open storage. Please use a normal (not private/incognito) window.',
-'⏳ 백업 파일 만드는 중…':'⏳ Creating backup file…','확인하는 중…':'Checking…','📷 사진 삭제':'📷 Delete photo','사진 삭제':'Delete photo',
+'⏳ 백업 파일 만드는 중…':'⏳ Creating backup file…','확인하는 중…':'Checking…','📷 사진 삭제':'📷 Delete photo','‹ 돌아가기':'‹ Back','사진 삭제':'Delete photo',
 '🌐 언어 / Language':'🌐 Language','한국어':'한국어','앱 화면 글자를 영어로 바꿔요. 영어로 바꾸면 성경도 영어(WEB)로 보여요.':'Choose the language of the app. In English, the Bible shows in English (WEB).',
 });
 /* 굵은 글씨가 섞인 문단 */
@@ -1393,7 +1394,8 @@ function renderList(){
 let sheetOnClose = null;
 function openSheet(html, onClose){ const s=$('#sheet'); s.innerHTML=html; s.classList.remove('hidden'); s.scrollTop=0; sheetOnClose=onClose||null; history.pushState({sheet:1},''); }
 function closeSheet(){ if(history.state && history.state.sheet) history.back(); else finishClose(); }
-window.addEventListener('popstate', () => { if(!$('#sheet').classList.contains('hidden')) finishClose(); });
+window.addEventListener('popstate', () => { if(!$('#picView').classList.contains('hidden')){ hidePic(); return; } if(!$('#sheet').classList.contains('hidden')) finishClose(); });
+function hidePic(){ $('#picView').classList.add('hidden'); $('#picView').innerHTML=''; }
 async function finishClose(){ const f=sheetOnClose; sheetOnClose=null; if(f) await f(); const s=$('#sheet'); s.classList.add('hidden'); s.innerHTML=''; render(); }
 
 /* ========= 편집기 ========= */
@@ -2175,8 +2177,8 @@ document.addEventListener('click', async e => {
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
     case 'export': exportJSON(); break;
     case 'readcont': { const src=RECS.find(x=>x.id===v); if(!src) break; const r=newRec('reading','',today()); r.f.book=src.f.book; r.f.author=src.f.author||''; openEditor(r, true); break; }
-    case 'viewpic': { const pv=$('#picView'); pv.innerHTML=`<img src="${v}" alt="사진">`; pv.classList.remove('hidden'); break; }
-    case 'closepic': $('#picView').classList.add('hidden'); $('#picView').innerHTML=''; break;
+    case 'viewpic': { const pv=$('#picView'); pv.innerHTML=`<button class="pvback" data-a="closepic">‹ 돌아가기</button><img src="${v}" alt="사진">`; pv.classList.remove('hidden'); history.pushState({pic:1},''); break; }
+    case 'closepic': if(history.state && history.state.pic) history.back(); else hidePic(); break;
     case 'delpic': if(confirm('이 사진을 삭제할까요?')){ await del('photos', v); ED.r.photos=(ED.r.photos||[]).filter(x=>x!==v); await saveRec(ED.r); renderPics(); } break;
     case 'share': shareBackup(); break;
     case 'bksnooze': localStorage.setItem('bn-backup-snooze', Date.now()+3*864e5); toast('3일 뒤에 다시 알려 드릴게요'); render(); break;
