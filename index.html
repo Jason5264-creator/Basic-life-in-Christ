@@ -509,7 +509,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.9',
+  version:'2.3.10',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1949,6 +1949,7 @@ function guideHTML_EN(back){
       <li><b>theWord</b>: <b>.ont</b> (whole Bible) · <b>.ot</b> (OT) · <b>.nt</b> (NT)</li>
       <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
       <li><b>Bethlehem Bible</b>: <b>.bdb</b> Bible files (section headings come along too; commentary .cdb files can't be used)</li>
+      <li>Line-break and font tags such as <b>&lt;br&gt;</b> inside the text are removed automatically. Bibles imported earlier that showed "br" lines are fixed when you open that translation.</li>
       <li><b>txt</b>: "Gen 1:1 text", "창1:1 text", lines with only a verse number under a chapter heading, <b>book [tab] chapter [tab] verse [tab] text</b>, or one verse per line (31,102 lines)</li>
       <li>A <b>.zip</b> containing one of these also works.</li></ul>
     <h4>Where to get free modules (on a computer)</h4>
@@ -2190,6 +2191,7 @@ function guideHTML(){
       <li><b>theWord</b>: <b>.ont</b>(신구약) · <b>.ot</b>(구약) · <b>.nt</b>(신약)</li>
       <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
       <li><b>베들레헴 성경</b>: 역본 파일 <b>.bdb</b> (소제목도 같이 가져와요. 주석 .cdb는 안 돼요)</li>
+      <li>본문 속 <b>&lt;br&gt;</b> 같은 줄바꿈 · 글꼴 꼬리표는 저절로 걷어내요. 예전에 가져와서 "br" 줄이 보이던 성경도 그 번역본을 열면 고쳐져요.</li>
       <li><b>txt</b>: "창1:1 본문", "창세기 1:1 본문", "Gen 1:1 text", 장 제목 아래 "1 본문"처럼 절 번호만 있는 줄, <b>책 [탭] 장 [탭] 절 [탭] 본문</b> 표 형식, 한 줄에 한 절씩 31,102줄인 파일</li>
       <li>위 파일을 묶은 <b>.zip</b>도 바로 골라도 돼요.</li></ul>
     <h4>무료 모듈 받는 곳 (컴퓨터에서)</h4>
@@ -2687,9 +2689,10 @@ const KJV_VC='31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,
 const MYB_NUM=[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,190,220,230,240,250,260,290,300,310,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470,480,490,500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,660,670,680,690,700,710,720,730];
 const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
 const deEnt=t=>t.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,x)=>x[0]==='#'?String.fromCodePoint(x[1]==='x'||x[1]==='X'?parseInt(x.slice(2),16):+x.slice(1)):(ENT[x.toLowerCase()]??m));
-const tidy=t=>deEnt(t).replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
+const HTML_TAG=/<\s*\/?\s*(?:br|p|div|font|span)(?:\s+[a-z-]+\s*=[^<>]*)?\s*\/?\s*>|<\s*\/?\s*(?:i|b|u|em|strong|sup|sub|small|big)\s*>/gi;   // <br> 같은 HTML 꼬리표
+const tidy=t=>deEnt(t).replace(HTML_TAG,' ').replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
 function cleanBDB(t){           // 베들레헴: [제1권] <소제목> 본문 … <소제목> 본문
-  let h=''; t=String(t||'').trim(); const add=x=>{ x=tidy(x); if(x) h=h?h+' · '+x:x; };
+  let h=''; t=deEnt(String(t||'')).replace(HTML_TAG,' ').trim(); const add=x=>{ x=tidy(x); if(x) h=h?h+' · '+x:x; };
   for(let m;(m=t.match(/^\s*(?:\[([^\]]{1,24})\]|<([^<>]{1,160})>)/));){ add(m[1]||m[2]); t=t.slice(m[0].length); }
   const parts=t.split(/<([^<>]{1,160})>/); let out=tidy(parts[0]);
   for(let i=1;i<parts.length;i+=2){ const hh=tidy(parts[i]), rest=tidy(parts[i+1]||''); if(!rest){ continue; } out+= out ? '\u2029'+(hh?'\u0001'+hh+'\u0002':'')+rest : rest; }
@@ -4105,9 +4108,17 @@ async function loadHomeEn(){
   if(HOME_EN||homeEnLoading) return; homeEnLoading=true;
   try{ HOME_EN=await idbGet('tr:web') || await fetchBuiltin('web'); if(HUB.note) HUB.note.refresh(); }catch(e){} homeEnLoading=false;
 }
+function fixTags(books){          // 예전에 가져온 성경에 남은 <br> · "br" 소제목 걷어내기
+  const bad=/^\/?\s*(br|p|div|font|span|i|b|u|em|strong|sup|sub|small|big)\s*\/?$/i; let n=0;
+  const fx=t=>String(t).replace(/\u2029\u0001([^\u0002]*)\u0002/g,(m,x)=>{ const k=x.split(' · ').filter(y=>!bad.test(y.trim())); return k.length?'\u2029\u0001'+k.join(' · ')+'\u0002':' '; }).replace(/&lt;\s*\/?\s*br\s*\/?\s*&gt;/gi,' ').replace(HTML_TAG,' ').replace(/ {2,}/g,' ').replace(/ \u2029/g,'\u2029').trim();
+  for(const bk of books||[]) for(const ch of bk||[]) for(const x of ch||[]){ if(!x) continue;
+    if(/[<&\u0001]/.test(x[1])){ const t=fx(x[1]); if(t!==x[1]){ x[1]=t; n++; } }
+    if(x[2]){ const k=String(x[2]).split(' · ').filter(y=>!bad.test(y.trim())).join(' · '); if(k!==x[2]){ if(k) x[2]=k; else x.length=2; n++; } } }
+  return n; }
 async function useTranslation(id){
   try{
     BIBLE = id==='krv' ? BASE : await idbGet('tr:'+id);
+    if(BIBLE && TRS.some(t=>t.id===id) && fixTags(BIBLE)) idbSet('tr:'+id,BIBLE).catch(()=>{});
     if(!BIBLE && BUILTIN_TR[id]){ toast(HUB.en?'Downloading '+trName(id)+'…':trName(id)+' 받는 중…',8000); BIBLE=await fetchBuiltin(id); toast(HUB.en?'Ready ✓':'다 받았어요 ✓'); }
     if(!BIBLE) throw new Error('저장된 번역본을 찾지 못했어요');
     TRID=id; LS.set('mv-tr',id);
