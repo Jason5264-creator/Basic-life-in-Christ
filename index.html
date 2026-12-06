@@ -422,10 +422,13 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .cprev canvas{max-width:100%;max-height:42vh;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 #appBible .clbl{margin:14px 0 7px;font-size:14px;font-weight:700;color:var(--muted)}
 #appBible .clbl span{color:var(--accent);margin-left:4px}
-#appBible .cbgs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#appBible .cbgs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 #appBible .cbgs button,#appBible .cphoto{padding:13px 4px;border-radius:12px;font-size:14px;font-weight:700;border:2px solid transparent;text-align:center;cursor:pointer}
 #appBible .cbgs .on{border-color:var(--accent);box-shadow:0 0 0 2px var(--paper) inset}
 #appBible .cphoto{background:var(--bg);color:var(--ink)}
+#appBible .cphrow{display:flex;gap:7px;margin-top:7px}
+#appBible .cphrow .cphoto{flex:1}
+#appBible .cphoto.on{border-color:var(--accent)}
 #appBible .cchk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}
 #appBible .cchk input{width:20px;height:20px;accent-color:var(--accent)}
 #appBible .cbtns{display:flex;gap:8px;margin-top:16px}
@@ -503,7 +506,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.4',
+  version:'2.3.5',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -682,7 +685,7 @@ Object.assign(D, {
 /* ── 편집기: 버튼 ── */
 '📅 읽기표 본문 넣기':'📅 Insert today’s plan','🗣 말로 입력':'🗣 Dictate','🎙 육성 기록':'🎙 Voice recording','저장하고 닫기':'Save and close','✍️ 구절 본문 채우기':'✍️ Fill in verse text',
 '아직 녹음이 없어요. 말씀 낭독, 기도, 묵상, 나눔을 육성으로 남겨 보세요.':'No recordings yet. Record Scripture reading, prayer, meditation or sharing in your own voice.',
-'🙌 응답받았어요':'🙌 Answered','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos',
+'🙌 응답받았어요':'🙌 Answered','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos','📸 찍기':'📸 Camera',
 '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.':'Take photos of where you shared the gospel, or the tract / drawing you used (e.g. the Bridge illustration).',
 '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.':'Take photos of the people you met with, the place, or your notes on the Word you shared.',
 '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.':'Take photos of study pages, assignments or your meeting together.',
@@ -1568,7 +1571,7 @@ function renderEditor(){
     h += `</div>`;
   }
   if(r.cat==='word' && r.sub==='memo') h += `<div class="hint">🃏 복습 ${r.review?.count||0}회${r.review?.last?' · 마지막 '+fmtDate(r.review.last):''}</div>`;
-  if(C.photos) h += `<div class="audio"><div class="row between"><b>📷 사진</b><label class="btn" for="photoIn">+ 사진 추가</label><input type="file" id="photoIn" accept="image/*" multiple hidden></div>
+  if(C.photos) h += `<div class="audio"><div class="row between"><b>📷 사진</b><span class="row" style="gap:6px"><label class="btn" for="camIn">📸 찍기</label><label class="btn" for="photoIn">+ 사진 추가</label></span><input type="file" id="camIn" accept="image/*" capture="environment" hidden><input type="file" id="photoIn" accept="image/*" multiple hidden></div>
     <div id="pics" class="pics mt"></div></div>`;
   h += `<div class="audio"><div class="row between"><b>🎙 육성 기록</b><button class="btn rec ${REC?'on':''}" id="recBtn" data-a="rec">● 녹음</button></div><div id="clips" class="mt"></div></div>
     <button class="btn primary full mt" data-a="close">저장하고 닫기</button></div>`;
@@ -1848,16 +1851,16 @@ function guideHTML_EN(back){
   ${sec('🙏','Prayer and answers',`
     <ul><li>Prayer has five kinds: <b>Adoration · Confession · Thanksgiving · Intercession · Petition</b>.</li>
       <li><b>Intercession · Petition</b> work as a prayer list. When a prayer is answered, open it, check <b>🙌 Answered</b>, and write the date and how it was answered.</li>
-      <li>Under <b>📷 Photos › + Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li>
+      <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li>
       <li>Filter the list with <b>All / Praying / Answered</b>.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
-    <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › + Add photo</b>.</li>
+    <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
       <li><b>Witness</b>: the person, place · method (e.g. the Bridge illustration), what you shared, their response, next steps · prayer. Photos can be added too.</li>
       <li><b>Discipleship</b>: the person and role (discipling / being discipled), material · topic, content, homework · next meeting. Photos can be added too.</li></ul>`)}
   ${sec('📔','Journal',`
     <ul><li>Tap <b>Journal › 📔 Write today's journal</b> in the top row. If you already wrote one today, it opens again.</li>
       <li>Write a title, <b>today's mood</b> (joy · peace · thankful · sad · worried · tired), your journal, today's grace and tomorrow's resolution.</li>
-      <li><b>📷 Photos</b>: <b>+ Add photo</b> takes a picture or adds several from your album. Tap to enlarge (close with <b>‹ Back</b> at the top left or the phone's Back button), ✕ to remove.</li>
+      <li><b>📷 Photos</b>: <b>📸 Camera</b> opens the camera right away and adds the picture you take; <b>+ Add photos</b> adds several from your album. Tap to enlarge (close with <b>‹ Back</b> at the top left or the phone's Back button), ✕ to remove.</li>
       <li><b>🎙 Recording</b>: you can also keep your day in your own voice.</li>
       <li>See past entries in <b>View journal list</b> or the 📔 Journal tab. Entries with photos show 📷.</li></ul>`)}
   ${sec('📚','Reading log',`
@@ -1868,7 +1871,7 @@ function guideHTML_EN(back){
       <li>Write <b>sentences that stayed with you</b>, <b>thoughts · meditation</b> and <b>how to apply it</b>. 🗣 Voice input works too.</li>
       <li>When you finish the book, set <b>Status</b> to <b>Finished</b>. The list shows ✓ Finished.</li></ol>
     <h4>📷 Photos</h4>
-    <ul><li><b>+ Add photo</b> takes a picture or picks several from your album — great for covers and underlined pages.</li>
+    <ul><li><b>📸 Camera</b> takes a picture right away; <b>+ Add photos</b> picks several from your album — great for covers and underlined pages.</li>
       <li>Photos are saved at a smaller size. Tap to enlarge, tap again to close, ✕ to remove.</li></ul>
     <h4>🎙 Voice</h4> Use <b>● Record</b> below an entry to keep what you read or meditated on in your own voice.
     <h4>📖 Continue reading</h4> If a book is still "Reading", the Reading menu shows <b>📖 Continue · book title</b>. Tap it to open a new entry with the title and author filled in.
@@ -1898,7 +1901,7 @@ function guideHTML_EN(back){
     <ul><li><b>Long-press</b> a verse to select it. Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
       <li><b>🖼 Verse card</b> turns the verses into an image.
-        <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, or <b>📷 My photo</b> (with darkening).</li>
+        <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, <b>📷 My photo</b> (from your album) or <b>📸 Take a photo</b> (opens the camera), with darkening.</li>
           <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
           <li><b>Show verse numbers</b>, and add <b>“Your name’s Basic Life”</b> at the bottom (from ⚙️ Settings › My name).</li>
           <li><b>📤 Share</b> sends it straight to a messaging app, or <b>💾 Save image</b> keeps it. Your background and font choices are remembered.</li></ul></li>
@@ -2079,16 +2082,16 @@ function guideHTML(){
   ${sec('🙏','기도 기록과 응답',`
     <ul><li>기도는 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 다섯 가지로 적어요.</li>
       <li><b>중보 · 간구</b>는 기도 제목 목록이에요. 응답받으면 기록을 열어 <b>🙌 응답받았어요</b>에 체크하고, 응답 날짜와 내용을 적어요.</li>
-      <li>아래 <b>📷 사진 › + 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li>
+      <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li>
       <li>목록 위의 <b>전체 / 기도 중 / 응답받음</b>으로 걸러 볼 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
-    <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진 › + 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
-      <li><b>증거</b>: 대상자, 장소 · 방법(예: 다리 예화), 나눈 내용, 반응, 다음 단계 · 기도 제목. 아래 <b>📷 사진 › + 사진 추가</b>로 전한 장소나 그림 설명을 사진으로 남길 수 있어요.</li>
-      <li><b>양육</b>: 대상과 구분(양육함 / 양육받음), 교재 · 주제, 내용, 과제 · 다음 만남. 아래 <b>📷 사진 › + 사진 추가</b>로 교재 페이지나 과제를 사진으로 남길 수 있어요.</li></ul>`)}
+    <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
+      <li><b>증거</b>: 대상자, 장소 · 방법(예: 다리 예화), 나눈 내용, 반응, 다음 단계 · 기도 제목. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 전한 장소나 그림 설명을 사진으로 남길 수 있어요.</li>
+      <li><b>양육</b>: 대상과 구분(양육함 / 양육받음), 교재 · 주제, 내용, 과제 · 다음 만남. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 교재 페이지나 과제를 사진으로 남길 수 있어요.</li></ul>`)}
   ${sec('📔','일기장',`
     <ul><li>맨 윗줄 <b>일기장 › 📔 오늘 일기 쓰기</b>를 누르면 오늘 일기가 열려요. 이미 썼다면 그 일기가 다시 열려요.</li>
       <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요.</li>
-      <li><b>📷 사진</b>: 아래 <b>+ 사진 추가</b>로 카메라로 찍거나 앨범에서 여러 장을 넣어요. 누르면 크게 보이고(왼쪽 위 <b>‹ 돌아가기</b>나 폰의 뒤로 버튼으로 닫아요) ✕ 로 지워요.</li>
+      <li><b>📷 사진</b>: <b>📸 찍기</b>를 누르면 바로 카메라가 열려 찍은 사진이 들어가요. <b>+ 사진 추가</b>로는 앨범에서 여러 장을 골라 넣어요. 누르면 크게 보이고(왼쪽 위 <b>‹ 돌아가기</b>나 폰의 뒤로 버튼으로 닫아요) ✕ 로 지워요.</li>
       <li><b>🎙 녹음</b>: 하루를 목소리로 남길 수도 있어요.</li>
       <li>지난 일기는 <b>일기 목록 보기</b> 또는 아래 탭 📔 일기에서 봐요. 사진이 있는 일기는 목록에 📷 표시가 붙어요.</li></ul>`)}
   ${sec('📚','독서 기록장',`
@@ -2099,7 +2102,7 @@ function guideHTML(){
       <li><b>마음에 남은 문장</b>, <b>느낀 점 · 묵상</b>, <b>삶에 적용할 것</b>을 적어요. 🗣 말로 입력도 돼요.</li>
       <li>책을 다 읽은 날에는 <b>읽기 상태</b>를 <b>다 읽음</b>으로 바꿔요. 목록에 ✓ 다 읽음이 표시돼요.</li></ol>
     <h4>📷 사진</h4>
-    <ul><li><b>+ 사진 추가</b>를 누르면 카메라로 찍거나 앨범에서 여러 장을 고를 수 있어요. 책 표지, 밑줄 그은 페이지를 남기기 좋아요.</li>
+    <ul><li><b>📸 찍기</b>를 누르면 바로 카메라로 찍어 넣고, <b>+ 사진 추가</b>로는 앨범에서 여러 장을 고를 수 있어요. 책 표지, 밑줄 그은 페이지를 남기기 좋아요.</li>
       <li>사진은 용량을 줄여 저장해요. 누르면 크게 보이고, 화면을 다시 누르면 닫혀요. ✕ 로 지워요.</li></ul>
     <h4>🎙 목소리</h4> 기록 아래 <b>● 녹음</b>으로 읽은 내용이나 묵상을 목소리로 남겨요.
     <h4>📖 이어 읽기</h4> 아직 "읽는 중"인 책이 있으면 독서 메뉴에 <b>📖 이어 읽기 · 책 제목</b>이 보여요. 누르면 제목과 저자가 채워진 새 기록이 열려요.
@@ -2129,7 +2132,7 @@ function guideHTML(){
     <ul><li>마음에 드는 구절을 <b>길게 누르면</b> 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>🖼 말씀 카드</b>: 구절을 그림으로 만들어요.
-        <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(사진 어둡게 조절).</li>
+        <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(앨범에서) · <b>📸 찍어서 배경</b>(바로 카메라로 찍기). 사진은 어둡기를 조절할 수 있어요.</li>
           <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
           <li><b>절 번호 넣기</b>, 아래에 <b>“○○○의 베이식 Life”</b> 넣기 (⚙️ 설정의 내 이름).</li>
           <li><b>📤 보내기</b>로 카톡 · 문자 · 인스타 등으로 바로 보내거나, <b>💾 사진으로 저장</b>해요. 고른 배경 · 글꼴은 다음에도 그대로예요.</li></ul></li>
@@ -2473,7 +2476,7 @@ document.addEventListener('change', async e => {
     }catch(e){ toast('이 그림은 열 수 없어요'); } return; }
   if(t.id==='dayPick'){ if(t.value){ S.date=t.value; render(); } return; }
   if(t.id==='importFile'){ if(t.files[0]) importJSON(t.files[0]); return; }
-  if(t.id==='photoIn'){ if(t.files.length) await addPhotos([...t.files]); t.value=''; return; }
+  if(t.id==='photoIn'||t.id==='camIn'){ if(t.files.length) await addPhotos([...t.files]); t.value=''; return; }
   if(t.id==='ansChk' && ED){ ED.r.answered=t.checked; if(t.checked && !ED.r.answerDate) ED.r.answerDate=today(); await saveRec(ED.r); renderEditor(); return; }
   if(t.dataset.clip){ const a=await get('audios', t.dataset.clip); if(a){ a.label=t.value; await put('audios', a); } }
 });
@@ -3777,7 +3780,7 @@ function renderCardUI(){
   $('#cardBody').innerHTML=`<div class="cprev"><canvas id="cardCv"></canvas></div>
   <div class="clbl">${TT('배경','Background')}</div>
   <div class="cbgs">${CARD_BG.map(b=>`<button data-cbg="${b.id}" class="${c.bg===b.id?'on':''}" style="background:linear-gradient(135deg,${b.g[0]},${b.g[1]});color:${b.dark?'#fff':'#4a3a2c'}">${L(b.n)}</button>`).join('')}
-    <label class="cphoto ${c.bg==='photo'?'on':''}">📷 ${TT('내 사진','My photo')}<input type="file" accept="image/*" id="cardPhoto" hidden></label></div>
+    </div><div class="cphrow"><label class="cphoto ${c.bg==='photo'?'on':''}">📷 ${TT('내 사진','My photo')}<input type="file" accept="image/*" id="cardPhoto" hidden></label><label class="cphoto">📸 ${TT('찍어서 배경','Take a photo')}<input type="file" accept="image/*" capture="environment" id="cardCam" hidden></label></div>
   ${c.bg==='photo'?`<div class="clbl">${TT('사진 어둡게','Darken photo')} <span>${c.dim}%</span></div><input type="range" class="rdrange" min="0" max="75" step="5" value="${c.dim}" data-crange="dim">`:''}
   <div class="clbl">${TT('글꼴','Font')}</div>
   <div class="fontchips">${CARD_FONTS.map(f=>`<button data-cfont="${f.id}" class="${c.font===f.id?'on':''}" style="font-family:${f.css}">${L(f.n)}</button>`).join('')}</div>
@@ -3869,7 +3872,7 @@ $('#cardView').addEventListener('input',e=>{
 });
 $('#cardView').addEventListener('change',e=>{
   const ck=e.target.closest('[data-cchk]'); if(ck&&CARD){ CARD[ck.dataset.cchk]=ck.checked; saveCardPrefs(); drawCard(); return; }
-  if(e.target.id==='cardPhoto'&&CARD){
+  if((e.target.id==='cardPhoto'||e.target.id==='cardCam')&&CARD){
     const f=e.target.files&&e.target.files[0]; if(!f) return;
     const url=URL.createObjectURL(f), im=new Image();
     im.onload=()=>{ if(!CARD) return; CARD.photo=im; CARD.bg='photo'; renderCardUI(); drawCard(); };
