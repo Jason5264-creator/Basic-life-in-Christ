@@ -508,7 +508,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.12',
+  version:'2.3.13',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1074,7 +1074,8 @@ HUB.t = (s, kind) => {
     <div class="card">
       <h3>번역본</h3>
       <div id="trList"></div>
-      <label class="big ghost" style="cursor:pointer">📥 성경책 가져오기 (txt · e-Sword · theWord · MySword · 베들레헴)<input type="file" id="trFile" hidden></label>
+      <label class="big ghost" style="cursor:pointer">📥 성경책 가져오기 (txt · e-Sword · theWord · MySword · 베들레헴)<input type="file" id="trFile" multiple hidden></label>
+      <div id="trSaveBox" data-noi18n></div>
       <p class="note">txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 베들레헴(.bdb), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
     </div>
     <div class="card">
@@ -1956,10 +1957,15 @@ function guideHTML_EN(back){
       <li><b>.exe</b> installers can't be used on a phone — download the module file itself (<b>.bblx · .ont · .zip</b>). If e-Sword or theWord is installed on your computer, you can also use the files in its module folder.</li></ul>
     <h4>Moving it to your phone</h4>
     <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
+    <h4>💾 Save imported Bibles as files</h4>
+    <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
+      <li>On a phone, tap <b>[Download]</b> if a Download prompt appears, and <b>[Allow]</b> if asked about multiple downloads.</li>
+      <li>Keep them on your computer or new phone and pick them in <b>📥 Import a Bible</b> — the name and section headings come back. You can pick several files at once; each gets its own preview.</li>
+      <li>The button appears only when you have imported a Bible. Keep copyrighted Bibles for your own devices only.</li></ul>
     <h4>What doesn't work</h4>
     <ul><li><b>Locked (paid / copyrighted) modules</b>: theWord .ontx · .otx · .ntx and encrypted e-Sword modules can't be read.</li>
       <li>Old e-Sword <b>.bbl</b> (version 8 or earlier), and commentary or dictionary modules (they aren't Bible text).</li>
-      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). Import again on another phone.</li></ul>
+      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). To keep a copy, use <b>💾 Save my imported Bibles as files</b> above.</li></ul>
     <div class="tip">💡 Please use only freely available Bibles, for personal devotion. Copyrighted translations may be used only with the rights holder's permission.</div>`)}
   ${sec('📲','Install as an app',`
     Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
@@ -1993,7 +1999,7 @@ function guideHTML_EN(back){
       <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
     <h4>Other buttons</h4>
     <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included). On Android a <b>Download</b> prompt appears at the bottom — tap <b>[Download]</b> to save it to your Downloads folder.</li>
-      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone.</li>
+      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be kept as files with <b>💾 Save my imported Bibles as files</b> in 📜 Bible › ⚙︎ Settings.</li>
       <li>If <b>📤 Send backup now</b> doesn't open the share sheet and the button changes to <b>“Ready — tap again to share”</b>, just tap it once more.</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
@@ -2190,10 +2196,15 @@ function guideHTML(){
       <li><b>.exe</b> 설치 파일은 폰에서 쓸 수 없어요. <b>.bblx · .ont · .zip</b> 같은 모듈 파일 자체를 받아 주세요. 컴퓨터에 e-Sword · theWord가 설치돼 있다면 그 프로그램의 모듈 폴더에 있는 파일을 써도 돼요.</li></ul>
     <h4>폰으로 옮기기</h4>
     <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
+    <h4>💾 가져온 성경 파일로 저장하기</h4>
+    <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
+      <li>폰에서는 "다운로드" 창이 뜨면 <b>[다운로드]</b>를, "여러 파일 다운로드" 허용을 물으면 <b>[허용]</b>을 눌러요.</li>
+      <li>컴퓨터나 새 폰으로 옮겨 두었다가 <b>📥 성경책 가져오기</b>로 고르면 이름 · 소제목까지 그대로 다시 들어와요. 여러 파일을 한꺼번에 골라도 하나씩 미리보기가 나와요.</li>
+      <li>이 버튼은 내가 가져온 성경이 있을 때만 보여요. 저작권이 있는 성경은 내 기기에 보관하는 용도로만 써 주세요.</li></ul>
     <h4>안 되는 것</h4>
     <ul><li><b>잠긴(유료 · 저작권) 모듈</b>: theWord의 .ontx · .otx · .ntx, 암호가 걸린 e-Sword 모듈은 읽을 수 없어요.</li>
       <li>예전 e-Sword <b>.bbl</b>(버전 8 이하), 주석 · 사전 모듈은 성경 본문이 아니라서 안 돼요.</li>
-      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 다른 폰에서는 다시 가져와 주세요.</li></ul>
+      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 파일로 보관하려면 위의 <b>💾 가져온 성경 모두 저장</b>을 써요.</li></ul>
     <div class="tip">💡 무료로 공개된 성경만 개인 묵상용으로 써 주세요. 저작권이 있는 번역본은 권리자가 허락한 경우에만 쓸 수 있어요.</div>`)}
   ${sec('📲','앱으로 설치',`
     주소: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
@@ -2227,7 +2238,7 @@ function guideHTML(){
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
     <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요) 안드로이드에서는 화면 아래 <b>다운로드</b> 창이 뜨는데, 거기서 <b>[다운로드]</b>를 눌러야 폰의 다운로드 폴더에 저장돼요.</li>
-      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요.</li>
+      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정의 <b>💾 가져온 성경 모두 저장</b>으로 따로 보관할 수 있어요.</li>
       <li><b>📤 바로 보내기</b>를 눌렀는데 보내기 창이 안 뜨고 버튼이 <b>"준비됐어요 — 한 번 더 눌러 보내기"</b>로 바뀌면, 한 번 더 누르면 돼요.</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
@@ -4112,6 +4123,7 @@ function rerender(){ if(st.mode==='plan') openPlanDay(st.date); else openChapter
 function renderSettings(){
   const rows=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
+  renderTrSave();
   $('#fsRange').value=LS.get('mv-fs',19);
   $('#lhRange').value=LS.get('mv-lh',RD_DEF.lh); $('#vgRange').value=LS.get('mv-vg',RD_DEF.vg);
   const fid=LS.get('mv-font',RD_DEF.font);
@@ -4151,9 +4163,34 @@ $('#trList').addEventListener('click',async e=>{
   if(TRID===id){ await useTranslation('krv'); rerender(); }
   renderSettings();
 });
-let IMP=null;
-$('#trFile').onchange=async e=>{
-  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+/* 가져온 성경을 파일로 저장 (내 컴퓨터 · 폰에 보관) — 📥 성경책 가져오기로 그대로 다시 읽을 수 있는 txt (책 [탭] 장 [탭] 절 [탭] 본문) */
+async function trExportFile(id){
+  const books=await idbGet('tr:'+id); if(!books) throw new Error(HUB.en?'Translation text not found':'번역본 본문을 찾지 못했어요');
+  const flat=x=>String(x||'').replace(/\u2029(?:\u0001([^\u0002]*)\u0002)?/g,(m,h)=>`<MH>${h||''}<Mh>`).replace(/[\u0001\u0002]/g,'').replace(/[\t\r\n\u2028|]+/g,' ').trim();
+  const out=[];
+  books.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(x=>{ if(!x||!x[1]) return; out.push(`${b+1}\t${ci+1}\t${x[0]}\t${x[2]?`<TS>${flat(x[2])}<Ts>`:''}${flat(x[1])}`); })));
+  out.push(`#title\t\t\t${flat(trName(id))}`, `#from\t\t\tBasic Life ${today()}`);
+  const nm=String(trName(id)).replace(/[^A-Za-z0-9.-]+/g,'_').replace(/^[_.]+|[_.]+$/g,'').slice(0,40) || 'bible-'+(TRS.findIndex(t=>t.id===id)+1);   // 한글 파일 이름은 "download"로 바뀌는 폰이 있어 영문으로 (이름은 파일 안에 들어 있어요)
+  return new File([out.join('\n')+'\n'], `${nm}-BasicLife.txt`, {type:'text/plain'});
+}
+function renderTrSave(){
+  const en=HUB.en, box=$('#trSaveBox'); if(!box) return;
+  box.innerHTML = TRS.length ? `<button class="big ghost" id="trSaveAll">💾 ${en?`Save my imported Bibles as files (${TRS.length})`:`가져온 성경 모두 저장 (${TRS.length}개)`}</button>
+    <p class="note">${en?'Keep a copy on your computer or phone (Downloads folder). Pick the files with 📥 Import a Bible to bring them back — several at once is fine.':'내 컴퓨터나 폰(다운로드 폴더)에 보관해 두세요. 나중에 📥 성경책 가져오기로 고르면 그대로 다시 들어와요 (여러 개를 한꺼번에 골라도 돼요).'}</p>` : '';
+}
+$('#trSaveBox').addEventListener('click',async e=>{
+  const b=e.target.closest('#trSaveAll'); if(!b) return; const en=HUB.en, lab=b.textContent;
+  b.disabled=true; b.textContent='⏳ '+(en?'Making files…':'파일 만드는 중…');
+  try{
+    for(let i=0;i<TRS.length;i++){ const f=await trExportFile(TRS[i].id); downloadBlob(f,f.name); if(i<TRS.length-1) await new Promise(r=>setTimeout(r,900)); }
+    toast(en?`Saved ${TRS.length} file(s) to Downloads. If a "Download" prompt appears, tap [Download] (and allow multiple downloads if asked).`:`파일 ${TRS.length}개를 다운로드 폴더에 저장했어요. "다운로드" 창이 뜨면 [다운로드]를, "여러 파일 다운로드" 허용을 물으면 [허용]을 눌러 주세요`,7000);
+  }catch(err){ toast((en?'Could not save: ':'저장하지 못했어요: ')+err.message,5000); }
+  b.disabled=false; b.textContent=lab;
+});
+let IMP=null, IMPQ=[];   // IMPQ: 여러 개 고른 파일 — 하나씩 미리보기하고 추가
+$('#trFile').onchange=e=>{ const fs=[...e.target.files]; e.target.value=''; if(!fs.length) return; IMPQ=fs.slice(1); impOne(fs[0]); };
+function impNext(){ if(IMPQ.length) setTimeout(()=>impOne(IMPQ.shift()),350); }
+async function impOne(f){
   const en=HUB.en; toast(en?'Reading the file…':'파일을 읽는 중…',8000);
   try{
     const r=await readModule(f); IMP=r;
@@ -4169,11 +4206,12 @@ $('#trFile').onchange=async e=>{
       <p class="note">${en?'Check the sample verses look right before adding. It is stored on this phone only.':'미리보기 본문이 바르게 보이는지 확인하고 추가해 주세요. 이 폰에만 저장돼요.'}</p>
       <div style="display:flex;gap:8px;margin-top:6px"><button class="big ghost" data-impx style="flex:1">${en?'Cancel':'취소'}</button><button class="big" id="impGo" style="flex:1.4">${en?'Add translation':'추가하기'}</button></div>`
       : `<p style="margin:16px 0">${en?`Only ${r.count} verses were found, so this doesn't look like a Bible file.`:`본문을 ${r.count}절밖에 찾지 못해서 성경 파일이 아닌 것 같아요.`}</p><p class="note">${en?'Supported: txt ("Gen 1:1 text"), theWord .ont/.ot/.nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, Bethlehem .bdb, or a .zip of these.':'읽을 수 있는 형식: txt("창1:1 본문"), theWord .ont · .ot · .nt, e-Sword .bblx, MySword .mybible, MyBible .SQLite3, 베들레헴 .bdb, 또는 그 파일의 .zip'}</p><button class="big ghost" data-impx>${en?'Close':'닫기'}</button>`;
+    if(IMPQ.length) $('#impBody').insertAdjacentHTML('afterbegin',`<p class="note" style="margin:0 0 6px">${en?`${IMPQ.length} more file(s) after this one`:`이 파일 다음에 ${IMPQ.length}개가 더 있어요`}</p>`);
     $('#impView').classList.remove('hidden'); toast('',1);
-  }catch(err){ toast((en?'Could not read the file: ':'파일을 읽지 못했어요: ')+err.message,6000); }
-};
+  }catch(err){ toast((en?'Could not read the file: ':'파일을 읽지 못했어요: ')+err.message,6000); impNext(); }
+}
 $('#impView').addEventListener('click',async e=>{
-  if(e.target===$('#impView')||e.target.closest('[data-impx]')){ $('#impView').classList.add('hidden'); IMP=null; return; }
+  if(e.target===$('#impView')||e.target.closest('[data-impx]')){ $('#impView').classList.add('hidden'); IMP=null; impNext(); return; }
   if(e.target.closest('#impGo') && IMP){
     const r=IMP, name=$('#impName').value.trim()||r.base||(HUB.en?'Added translation':'추가 번역본'), id='t'+Date.now().toString(36);
     try{ await idbSet('tr:'+id,r.books); }catch(err){ toast((HUB.en?'Not enough storage: ':'저장 공간이 부족해요: ')+err.message,5000); return; }
@@ -4181,6 +4219,7 @@ $('#impView').addEventListener('click',async e=>{
     $('#impView').classList.add('hidden'); IMP=null;
     await useTranslation(id); renderSettings(); rerender(); showTab('vSet');
     toast(HUB.en?`${name}: added ${66-r.missing.length} books, ${r.count.toLocaleString()} verses`:`${name}: ${66-r.missing.length}권 ${r.count.toLocaleString()}절을 추가했어요`,3500);
+    impNext();
   }
 });
 $('#fsRange').oninput=e=>{ROOT.style.setProperty('--fs',e.target.value+'px');LS.set('mv-fs',+e.target.value);rdLabels();};
