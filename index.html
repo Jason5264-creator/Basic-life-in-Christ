@@ -508,7 +508,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.7',
+  version:'2.3.8',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -687,7 +687,7 @@ Object.assign(D, {
 /* ── 편집기: 버튼 ── */
 '📅 읽기표 본문 넣기':'📅 Insert today’s plan','🗣 말로 입력':'🗣 Dictate','🎙 육성 기록':'🎙 Voice recording','저장하고 닫기':'Save and close','✍️ 구절 본문 채우기':'✍️ Fill in verse text',
 '아직 녹음이 없어요. 말씀 낭독, 기도, 묵상, 나눔을 육성으로 남겨 보세요.':'No recordings yet. Record Scripture reading, prayer, meditation or sharing in your own voice.',
-'🙌 응답받았어요':'🙌 Answered','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos','📸 찍기':'📸 Camera',
+'🙌 응답받았어요':'🙌 Answered','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos','📤 준비됐어요 — 한 번 더 눌러 보내기':'📤 Ready — tap again to share','백업 파일이 준비됐어요. 📤 버튼을 한 번 더 눌러 주세요':'Your backup file is ready. Tap 📤 once more to share it','화면 아래 "다운로드" 창이 뜨면 [다운로드]를 눌러 주세요. 폰의 다운로드 폴더에 저장돼요':'If a “Download” prompt appears at the bottom, tap [Download]. The file is saved to your phone’s Downloads folder','📸 찍기':'📸 Camera',
 '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.':'Take photos of where you shared the gospel, or the tract / drawing you used (e.g. the Bridge illustration).',
 '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.':'Take photos of the people you met with, the place, or your notes on the Word you shared.',
 '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.':'Take photos of study pages, assignments or your meeting together.',
@@ -925,12 +925,12 @@ Object.assign(D, {
 Object.assign(H, {
 '아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 말씀 카드(배경 · 내 사진으로 꾸며 보내기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
  '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> → select it (tap more verses to add them) → 📋 Copy · 🖼 Verse card (decorate with a background or your photo and share)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🎤 Say verse at the top and say “John 3:16” to open that verse. 🔍 Search finds verses containing a word.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
-'묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·추가 번역본까지 모두 들어가요.':
- 'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and added translations.',
+'묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
+ 'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
  'Tap a verse to mark it read · double-tap for a <b>meditation note</b> · long-press to <b>copy or make a verse card</b><br>Turn on <b>● Record</b> below and tap a verse to record it in your own voice',
-'백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 더 최근에 고친 쪽이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다.':
- 'One backup file holds your Notes entries and recordings, 📜 Bible recordings, meditation notes, read marks, added translations and reading settings, and 📚 Scripture-memory progress, your verses and notes. When imported on another device, <b>the more recently edited version</b> of each entry is kept, missing entries are added and deleted entries are removed.',
+'백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 더 최근에 고친 쪽이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다. 성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 빼요 — 새 폰에서 다시 받거나 가져오면 돼요.':
+ 'One backup file holds your Notes entries and recordings, 📜 Bible recordings, meditation notes, read marks and reading settings, and 📚 Scripture-memory progress, your verses and notes. When imported on another device, <b>the more recently edited version</b> of each entry is kept, missing entries are added and deleted entries are removed. Bible translation files (English Bibles, imported Bibles) are left out because they are large — download or import them again on a new phone.',
 '아이폰: Safari 아래쪽 공유 버튼(□↑) → 홈 화면에 추가 → 추가':'iPhone: in Safari tap the <b>Share button (□↑)</b> at the bottom → <b>Add to Home Screen</b> → <b>Add</b>',
 });
 /* ── 성경 책 이름 (한국어 → 영어) ── */
@@ -1107,7 +1107,7 @@ HUB.t = (s, kind) => {
     </div>
     <div class="card">
       <h3>🧭 베이식 Life와 함께</h3>
-      <p class="note">묵상 메모장에서 <b>🧭 노트에 저장</b>을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.<br>백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·추가 번역본까지 모두 들어가요.</p>
+      <p class="note">묵상 메모장에서 <b>🧭 노트에 저장</b>을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.<br>백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).</p>
       <button class="big ghost" id="goBackup">백업하러 가기</button>
     </div>
     <div class="card">
@@ -1740,7 +1740,7 @@ async function openSettings(inPlace){
       <button class="btn" data-a="export">💾 백업 파일로 저장하기</button>
       <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
       <button class="btn" data-a="exporttxt">📝 글로만 내보내기 (읽기용 .txt)</button>
-      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·추가 번역본·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 <b>더 최근에 고친 쪽</b>이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다.</div>
+      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 <b>더 최근에 고친 쪽</b>이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다. 성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 빼요 — 새 폰에서 다시 받거나 가져오면 돼요.</div>
       <div class="ctitle" style="font-size:14.5px;margin-top:14px">⏰ 백업 알림</div>
       <div class="small mut" style="margin-top:2px">마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.</div>
       <div class="chips mt" id="bkEvery">${[[3,'3일'],[7,'7일'],[14,'14일'],[30,'30일'],[0,'끄기']].map(([d,n]) => `<button class="chip sm ${bkEvery()===d?'on':''}" data-a="bkevery" data-v="${d}">${n}</button>`).join('')}</div>
@@ -1777,6 +1777,7 @@ async function openSettings(inPlace){
     </div>
   </div>`;
   if(inPlace){ const sh=$('#sheet'); sh.innerHTML=html; sh.scrollTop=0; } else openSheet(html);
+  BK_READY = null; setTimeout(prepBackup, 400);
 }
 /* ========= 사용 설명서 ========= */
 let GUIDE_FROM = null;
@@ -1991,7 +1992,9 @@ function guideHTML_EN(back){
       <li>Choose 3 · 7 · 14 · 30 days or off in ⚙️ Settings › 💾 Backup › <b>⏰ Backup reminder</b>.</li>
       <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
     <h4>Other buttons</h4>
-    <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included).</li>
+    <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included). On Android a <b>Download</b> prompt appears at the bottom — tap <b>[Download]</b> to save it to your Downloads folder.</li>
+      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone.</li>
+      <li>If <b>📤 Send backup now</b> doesn't open the share sheet and the button changes to <b>“Ready — tap again to share”</b>, just tap it once more.</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
     <h4>Tips for using several devices</h4>
@@ -2223,7 +2226,9 @@ function guideHTML(){
       <li>기간은 ⚙️ 설정 › 💾 백업 › <b>⏰ 백업 알림</b>에서 3일 · 7일 · 14일 · 30일 · 끄기 중에 골라요.</li>
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
-    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요)</li>
+    <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요) 안드로이드에서는 화면 아래 <b>다운로드</b> 창이 뜨는데, 거기서 <b>[다운로드]</b>를 눌러야 폰의 다운로드 폴더에 저장돼요.</li>
+      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요.</li>
+      <li><b>📤 바로 보내기</b>를 눌렀는데 보내기 창이 안 뜨고 버튼이 <b>"준비됐어요 — 한 번 더 눌러 보내기"</b>로 바뀌면, 한 번 더 누르면 돼요.</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
     <h4>여러 기기에서 쓸 때 요령</h4>
@@ -2273,11 +2278,18 @@ async function buildBackup(){
 }
 async function exportJSON(){
   toast('백업 파일을 만드는 중…');
-  download(`베이식Life-백업-${today()}.json`, new Blob([await buildBackup()], {type:'application/json'}));
+  const data = BK_READY && Date.now()-BK_AT < 180000 ? await BK_READY.text() : await buildBackup();
+  download(`베이식Life-백업-${today()}.json`, new Blob([data], {type:'application/json'}));
   markBackup();
+  toast('화면 아래 "다운로드" 창이 뜨면 [다운로드]를 눌러 주세요. 폰의 다운로드 폴더에 저장돼요',6000);
 }
 /* ---- 백업 바로 보내기 · 백업 알림 ---- */
-let BK_READY = null;
+let BK_READY = null, BK_AT = 0, BK_BUSY = null;
+async function prepBackup(){            // 설정을 열 때 미리 만들어 두면, 📤 를 누르자마자 보내기 창이 떠요
+  if(BK_BUSY) return BK_BUSY;
+  BK_BUSY = (async()=>{ try{ BK_READY = new File([await buildBackup()], `베이식Life-백업-${today()}.txt`, {type:'text/plain'}); BK_AT = Date.now(); } catch(e){ BK_READY = null; } finally { BK_BUSY = null; } })();
+  return BK_BUSY;
+}
 const bkEvery = () => { const v = localStorage.getItem('bn-backup-every'); return v==null ? 7 : +v; };
 const bkLast = () => +localStorage.getItem('bn-lastbackup') || 0;
 function bkLastText(){
@@ -2304,7 +2316,7 @@ function backupBannerHTML(){
 }
 function setShareBtns(label){ document.querySelectorAll('[data-a="share"]').forEach(b => { if(!b._orig) b._orig = b.textContent; b.textContent = label || b._orig; }); }
 async function shareBackup(){
-  let file = BK_READY;
+  let file = BK_READY && Date.now()-BK_AT < 180000 ? BK_READY : null;
   if(!file){
     setShareBtns('⏳ 백업 파일 만드는 중…');
     try { file = new File([await buildBackup()], `베이식Life-백업-${today()}.txt`, {type:'text/plain'}); }
@@ -2317,10 +2329,10 @@ async function shareBackup(){
   }
   try {
     await navigator.share({files:[file], title:'베이식 Life 백업'});
-    BK_READY = null; setShareBtns(); markBackup(); toast('백업 파일을 보냈어요 ✓');
+    BK_READY = null; setShareBtns(); markBackup(); toast('백업 파일을 보냈어요 ✓'); setTimeout(prepBackup, 1500);
     if(S.tab==='today' && $('#sheet').classList.contains('hidden')) render();
   } catch(e){
-    if(e.name==='NotAllowedError'){ BK_READY = file; setShareBtns('📤 준비됐어요 — 눌러서 보내기'); return; }
+    if(e.name==='NotAllowedError'){ BK_READY = file; BK_AT = Date.now(); setShareBtns('📤 준비됐어요 — 한 번 더 눌러 보내기'); toast('백업 파일이 준비됐어요. 📤 버튼을 한 번 더 눌러 주세요',4000); return; }
     BK_READY = null; setShareBtns();
     if(e.name!=='AbortError') toast('보내지 못했어요: '+e.message);
   }
@@ -4255,10 +4267,12 @@ HUB.bible={
     LS.set('mv-read',READ);
     for(const k in OPEN_MEMOS){ const m=OPEN_MEMOS[k]; clearTimeout(m._t); await saveMemo(k,m); }
     const ls={}; for(const k of MV_KEYS){ const v=localStorage.getItem(k); if(v!=null) ls[k]=v; }
+    // 성경 번역본 본문(tr:…)은 백업에서 빼요: 크고(수십 MB) 다시 받거나 가져오면 되니까요
+    delete ls['mv-trs']; if(ls['mv-tr'] && !/^"?(krv|web|kjv|ben)"?$/.test(ls['mv-tr'])) delete ls['mv-tr'];
     const d=await db();
     const [keys,vals]=await new Promise((res,rej)=>{ const s=d.transaction('kv').objectStore('kv'); const a=s.getAllKeys(), g=s.getAll(); g.onsuccess=()=>res([a.result,g.result]); g.onerror=()=>rej(g.error); });
     const kv=[];
-    for(let i=0;i<keys.length;i++){ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
+    for(let i=0;i<keys.length;i++){ if(String(keys[i]).startsWith('tr:')) continue; let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
   async importData(B){
