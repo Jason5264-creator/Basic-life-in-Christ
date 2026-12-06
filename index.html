@@ -509,7 +509,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.10',
+  version:'2.3.11',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1949,7 +1949,6 @@ function guideHTML_EN(back){
       <li><b>theWord</b>: <b>.ont</b> (whole Bible) · <b>.ot</b> (OT) · <b>.nt</b> (NT)</li>
       <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
       <li><b>Bethlehem Bible</b>: <b>.bdb</b> Bible files (section headings come along too; commentary .cdb files can't be used)</li>
-      <li>Line-break and font tags such as <b>&lt;br&gt;</b> inside the text are removed automatically. Bibles imported earlier that showed "br" lines are fixed when you open that translation.</li>
       <li><b>txt</b>: "Gen 1:1 text", "창1:1 text", lines with only a verse number under a chapter heading, <b>book [tab] chapter [tab] verse [tab] text</b>, or one verse per line (31,102 lines)</li>
       <li>A <b>.zip</b> containing one of these also works.</li></ul>
     <h4>Where to get free modules (on a computer)</h4>
@@ -2191,7 +2190,6 @@ function guideHTML(){
       <li><b>theWord</b>: <b>.ont</b>(신구약) · <b>.ot</b>(구약) · <b>.nt</b>(신약)</li>
       <li><b>MySword</b>: <b>.mybible</b> · <b>MyBible</b>: <b>.SQLite3</b></li>
       <li><b>베들레헴 성경</b>: 역본 파일 <b>.bdb</b> (소제목도 같이 가져와요. 주석 .cdb는 안 돼요)</li>
-      <li>본문 속 <b>&lt;br&gt;</b> 같은 줄바꿈 · 글꼴 꼬리표는 저절로 걷어내요. 예전에 가져와서 "br" 줄이 보이던 성경도 그 번역본을 열면 고쳐져요.</li>
       <li><b>txt</b>: "창1:1 본문", "창세기 1:1 본문", "Gen 1:1 text", 장 제목 아래 "1 본문"처럼 절 번호만 있는 줄, <b>책 [탭] 장 [탭] 절 [탭] 본문</b> 표 형식, 한 줄에 한 절씩 31,102줄인 파일</li>
       <li>위 파일을 묶은 <b>.zip</b>도 바로 골라도 돼요.</li></ul>
     <h4>무료 모듈 받는 곳 (컴퓨터에서)</h4>
