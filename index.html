@@ -262,6 +262,10 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #trBtn{flex:none;max-width:96px;padding:7px 10px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-4px}
 #appBible .trp .ck.pk{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
 #appBible .trp:not(.on) .ck.pk{background:none;border:1.5px solid var(--line)}
+#appBible .cmpbar{display:flex;align-items:center;gap:8px;margin:4px 0 10px;padding:8px 10px 8px 12px;border-radius:12px;background:rgba(138,79,36,.08);font-size:14px;color:var(--muted)}
+#appBible .cmpbar span{flex:1;min-width:0}
+#appBible .cmpbar b{color:var(--accent)}
+#appBible .cmpbar button{flex:none;padding:6px 11px;border-radius:14px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:13px}
 #appBible .trph{margin:18px 2px 4px;font-size:14px;color:var(--accent)}
 #appBible .trp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:16px;border-bottom:1px solid var(--line)}
 #appBible .trp small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -534,7 +538,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.35',
+  version:'2.3.36',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1994,6 +1998,7 @@ function guideHTML_EN(back){
       <li><b>🔀 Compare tab</b> (bottom, between Bible and Plan): shows the same passage in several translations. Under each verse of your main translation come the translations you picked, in order.
         <ul><li>Pick them in the translation window (tap the translation button) under <b>🔀 Compare</b> — <b>as many as you like</b>. Tap to add (numbered ①②③ in the order shown), tap again to remove, or <b>Clear all</b>. The window stays open while you choose.</li>
           <li>The button then reads e.g. <b>WEB ▾ + KJV +1</b>. The <b>📜 Bible</b> tab still shows one translation only, so you can switch between plain reading and comparing.</li>
+          <li>The top of the Compare screen shows what you're comparing (e.g. <b>🔀 WEB · KJV · KRV</b>). Tap <b>✎ Choose</b> next to it — or tap the <b>🔀 Compare</b> tab again — to add or remove translations.</li>
           <li>Your choices are remembered. If you haven't picked any yet, tapping 🔀 Compare opens the window for you.</li></ul></li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
       <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
@@ -2244,6 +2249,7 @@ function guideHTML(){
       <li><b>🔀 대조 탭</b> (아래 성경과 읽기표 사이): 같은 본문을 여러 역본으로 함께 봐요. 기본 역본의 구절마다 그 아래에 고른 역본들이 차례로 나와요.
         <ul><li>역본 버튼을 누른 창의 <b>🔀 대조 보기</b>에서 함께 볼 역본을 <b>원하는 만큼</b> 골라요. 누르면 들어가고(①②③ 나오는 순서), 다시 누르면 빠져요. <b>모두 빼기</b>도 있어요. 고르는 동안 창은 열려 있어요.</li>
           <li>역본 버튼은 <b>개역개정 ▾ + KJV +1</b>처럼 바뀌어요. <b>📜 성경</b> 탭은 그대로 한 역본만 보여서, 그냥 읽기와 대조 보기를 탭으로 오갈 수 있어요.</li>
+          <li>대조 화면 맨 위에 <b>🔀 개역개정 · KJV · WEB</b>처럼 함께 보는 역본이 나와요. 옆의 <b>✎ 역본 고르기</b>를 누르거나, 대조 화면에서 <b>🔀 대조</b> 탭을 한 번 더 누르면 역본을 넣고 뺄 수 있어요.</li>
           <li>고른 것은 다음에도 그대로예요. 아직 고른 역본이 없으면 🔀 대조 탭을 누를 때 고르는 창이 열려요.</li></ul></li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
       <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
@@ -3616,6 +3622,10 @@ async function loadPar(){          // 고른 대조 역본을 모두 불러와�
   if(ok.length!==PARS.length){ PARS=ok; LS.set('mv-pars',PARS); }
 }
 function setCmp(on){ CMP=on; LS.set('mv-cmp',on); }
+function cmpBarHTML(){             // 대조 화면 맨 위: 지금 함께 보는 역본 · 고르기
+  if(!CMP) return ''; const en=HUB.en, po=parOn();
+  return `<div class="cmpbar" data-noi18n><span>🔀 ${po.length?`<b>${esc(trShort(TRID))}</b> · ${po.map(id=>esc(trShort(id))).join(' · ')}`:(en?'Pick translations to compare':'함께 볼 역본을 골라 주세요')}</span><button data-cmppick>✎ ${en?'Choose':'역본 고르기'}</button></div>`;
+}
 function sectionHTML(s,i,ctx,showHead){
   const vs=segVerses(s); let html=`<div class="sec" id="sec${i}">`;
   const p=segProgress(s,ctx);
@@ -3672,7 +3682,7 @@ function openChapter(b,c,v){
   navRec({b,c,v});
   st.mode='free'; st.b=b; st.c=c; st.ctx=today(); LS.set('mv-pos',{b,c});
   st.sections=[{b,c1:c,c2:c}];
-  $('#vReader').innerHTML = `<div id="hintBox">${hintHTML()}</div><div class="chtop"></div>` + sectionHTML(st.sections[0],0,st.ctx,false);
+  $('#vReader').innerHTML = cmpBarHTML()+`<div id="hintBox">${hintHTML()}</div><div class="chtop"></div>` + sectionHTML(st.sections[0],0,st.ctx,false);
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
   setPlayUI(); selSync(); paintHint();
   if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
@@ -3685,7 +3695,7 @@ function openPlanDay(date,jump){
   navRec({p:date});
   st.mode='plan'; st.date=date; st.ctx=date; st.sections=info.segs;
   const p=dateParts(date);
-  let html=`<div class="chips"><button class="chip back" data-act="cal">‹ 읽기표</button>`;
+  let html=cmpBarHTML()+`<div class="chips"><button class="chip back" data-act="cal">‹ 읽기표</button>`;
   st.sections.forEach((s,i)=>{const pr=segProgress(s,date);html+=`<button class="chip${pr.n&&pr.r===pr.n?' done':''}" data-jump="${i}">${pr.n&&pr.r===pr.n?'✓ ':''}${esc(segLabel(s))}</button>`;});
   html+=`</div><p class="note" style="margin:6px 0 0">${p.y}년 ${p.m}월 ${p.d}일 (${DOW[p.w]}) · ${PLANS[PL.id].name}${info.dn?` ${info.dn}일차/${info.N}일`:''} · ${esc(trName(TRID))}</p><div id="hintBox">${hintHTML()}</div>`;
   st.sections.forEach((s,i)=>html+=sectionHTML(s,i,date,true));
@@ -3916,6 +3926,7 @@ $('#vReader').addEventListener('click',async e=>{
   if((x=q('[data-all]'))){ const i=+x.dataset.all; const vs=segVerses(st.sections[i]); const p=segProgress(st.sections[i],st.ctx); const on=p.r<p.n;
     vs.forEach(y=>setRead(st.ctx,y.k,on)); document.querySelectorAll(`.v[data-s="${i}"]`).forEach(el=>el.classList.toggle('read',on)); refreshSection(i);
     if(on&&st.mode==='plan'){const d=dayProgress(st.date);if(d.n&&d.r===d.n)toast('오늘 본문을 모두 읽었어요 🙏');} return; }
+  if(q('[data-cmppick]')){ openTrPick(); return; }
   if((x=q('[data-jump]'))){ $('#sec'+x.dataset.jump).scrollIntoView({behavior:'smooth'}); return; }
   if((x=q('[data-act]'))){
     if(x.dataset.act==='cal'){showTab('vPlan');return;}
@@ -4597,10 +4608,10 @@ $('#clearAll').onclick=()=>{ if(confirm('모든 날짜의 읽음 표시를 지�
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==='note'){ HUB.showApp('note'); HUB.note.home(); return; }
   if(b.dataset.tab==='vCmp'){       // 🔀 대조 탭: 같은 본문을 여러 역본으로
-    const was=CMP; setCmp(true);
+    const was=CMP, here=st.tab==='vReader'; setCmp(true);
     if(st.tab!=='vReader') showTab('vReader'); else showTab('vReader',true);
     if(!was){ const y=window.scrollY; rerender(); window.scrollTo(0,y); }
-    if(!PARS.filter(x=>x!==TRID).length){ openTrPick(); setTimeout(()=>$('#trParH')&&$('#trParH').scrollIntoView({block:'start'}),60); toast(HUB.en?'Pick translations to compare':'함께 볼 역본을 골라 주세요',3000); }
+    if((was&&here) || !PARS.filter(x=>x!==TRID).length){ openTrPick(); setTimeout(()=>$('#trParH')&&$('#trParH').scrollIntoView({block:'start'}),60); if(!PARS.filter(x=>x!==TRID).length) toast(HUB.en?'Pick translations to compare':'함께 볼 역본을 골라 주세요',3000); }
     return; }
   if(b.dataset.tab==='vReader'&&CMP){ setCmp(false); if(st.tab==='vReader'){ showTab('vReader',true); const y=window.scrollY; rerender(); window.scrollTo(0,y); return; } }
   if(b.dataset.tab==='vReader'&&st.tab==='vReader'&&st.mode==='plan'){openChapter(st.b,st.c);return;}
