@@ -515,7 +515,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.14',
+  version:'2.3.15',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -694,7 +694,7 @@ Object.assign(D, {
 /* ── 편집기: 버튼 ── */
 '📅 읽기표 본문 넣기':'📅 Insert today’s plan','🗣 말로 입력':'🗣 Dictate','🎙 육성 기록':'🎙 Voice recording','저장하고 닫기':'Save and close','✍️ 구절 본문 채우기':'✍️ Fill in verse text',
 '아직 녹음이 없어요. 말씀 낭독, 기도, 묵상, 나눔을 육성으로 남겨 보세요.':'No recordings yet. Record Scripture reading, prayer, meditation or sharing in your own voice.',
-'🙌 응답받았어요':'🙌 Answered','🙌 기도 응답':'🙌 Answered prayer','응답 내용':'Answer','기도 내용':'Prayer','📒 기도노트 보기':'📒 Prayer journal','📒 기도노트':'📒 Prayer journal','모두':'All','아직 기도 기록이 없어요.':'No prayer entries yet.','🙌 응답 내용':'🙌 Answer','예) 김OO 형제의 회복, 우리 캠퍼스':'e.g. John’s recovery, our campus','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos','📤 준비됐어요 — 한 번 더 눌러 보내기':'📤 Ready — tap again to share','백업 파일이 준비됐어요. 📤 버튼을 한 번 더 눌러 주세요':'Your backup file is ready. Tap 📤 once more to share it','화면 아래 "다운로드" 창이 뜨면 [다운로드]를 눌러 주세요. 폰의 다운로드 폴더에 저장돼요':'If a “Download” prompt appears at the bottom, tap [Download]. The file is saved to your phone’s Downloads folder','📸 찍기':'📸 Camera',
+'🙌 응답받았어요':'🙌 Answered','🙌 기도 응답':'🙌 Answered prayer','기도 종류':'Kind of prayer','예) 하나님의 신실하심':'e.g. God’s faithfulness','예) 미움, 게으름':'e.g. resentment, laziness','예) 오늘 받은 도움':'e.g. help I received today','응답 내용':'Answer','기도 내용':'Prayer','📒 기도노트 보기':'📒 Prayer journal','📒 기도노트':'📒 Prayer journal','모두':'All','아직 기도 기록이 없어요.':'No prayer entries yet.','🙌 응답 내용':'🙌 Answer','예) 김OO 형제의 회복, 우리 캠퍼스':'e.g. John’s recovery, our campus','📷 사진':'📷 Photos','+ 사진 추가':'+ Add photos','📤 준비됐어요 — 한 번 더 눌러 보내기':'📤 Ready — tap again to share','백업 파일이 준비됐어요. 📤 버튼을 한 번 더 눌러 주세요':'Your backup file is ready. Tap 📤 once more to share it','화면 아래 "다운로드" 창이 뜨면 [다운로드]를 눌러 주세요. 폰의 다운로드 폴더에 저장돼요':'If a “Download” prompt appears at the bottom, tap [Download]. The file is saved to your phone’s Downloads folder','📸 찍기':'📸 Camera',
 '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.':'Take photos of where you shared the gospel, or the tract / drawing you used (e.g. the Bridge illustration).',
 '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.':'Take photos of the people you met with, the place, or your notes on the Word you shared.',
 '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.':'Take photos of study pages, assignments or your meeting together.',
@@ -1192,9 +1192,9 @@ const SCHEMA = {
   'word.memo':  [F('ref','구절 주소','line','예) 고린도후서 5:17'), F('topic','주제','line','예) 그리스도 안의 새 생명'), F('verse','구절 본문','area','외울 구절을 적어 주세요'), F('text','메모')],
   'word.qt':    [F('ref','QT 본문','line','예) 시편 23편'), F('observe','관찰 — 본문은 무엇을 말씀하는가'), F('insight','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가'), F('apply','적용 — 구체적으로 무엇을 할 것인가'), F('pray','기도')],
   'word.med':   [F('ref','묵상 구절','line','예) 여호수아 1:8'), F('verse','구절 본문'), F('text','묵상')],
-  'prayer.praise':  [F('text','찬양 — 하나님은 어떤 분이신가')],
-  'prayer.confess': [F('text','자백 — 하나님 앞에 고백할 것')],
-  'prayer.thanks':  [F('text','감사 — 오늘 감사한 일')],
+  'prayer.praise':  [F('target','기도 제목','line','예) 하나님의 신실하심'), F('text','기도 내용')],
+  'prayer.confess': [F('target','기도 제목','line','예) 미움, 게으름'), F('text','기도 내용')],
+  'prayer.thanks':  [F('target','기도 제목','line','예) 오늘 받은 도움'), F('text','기도 내용')],
   'prayer.inter':   [F('target','기도 제목','line','예) 김OO 형제의 회복, 우리 캠퍼스'), F('text','기도 내용')],
   'prayer.petition':[F('target','기도 제목','line','예) 진로, 건강, 관계'), F('text','기도 내용')],
   'witness':  [F('person','대상자','line','이름'), F('place','장소 · 방법','line','예) 학교 식당, 다리 예화'), F('text','나눈 내용'), F('response','반응'), F('next','다음 단계 · 기도 제목')],
@@ -1573,7 +1573,8 @@ function renderEditor(){
     <div class="etitle">${C.icon} ${label(r)}</div><span id="saved" class="small"></span>
     <button class="iconbtn" data-a="delrec" aria-label="삭제">🗑</button></div><div class="ebody" style="--c:${C.color}">`;
   h += `<label class="f">날짜</label><input type="date" data-meta="date" value="${r.date}">`;
-  if(C.subs.length) h += `<label class="f">종류</label><div class="chips">${C.subs.map(([s,n]) => `<button class="chip ${s===r.sub?'on':''}" data-a="esub" data-v="${s}">${n}</button>`).join('')}</div>`;
+  const subChips = lab => `<label class="f">${lab}</label><div class="chips">${C.subs.map(([s,n]) => `<button class="chip ${s===r.sub?'on':''}" data-a="esub" data-v="${s}">${n}</button>`).join('')}</div>`;
+  if(C.subs.length && r.cat!=='prayer') h += subChips('종류');
   if(HINT[key(r)]) h += `<div class="hint">💡 ${HINT[key(r)]}</div>`;
   for(const fd of schemaOf(r)){
     const v = r.f[fd.k] ?? '';
@@ -1581,6 +1582,7 @@ function renderEditor(){
     else if(fd.type==='select') h += `<label class="f">${fd.label}</label><div class="chips">${fd.ph.map(o => `<button class="chip ${v===o?'on':''}" data-a="sel" data-v="${fd.k}|${o}">${o}</button>`).join('')}</div>`;
     else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(fd.ph)}"${r.cat==='prayer'&&fd.k==='text'?' class="tall"':''}>${esc(v)}</textarea>`;
   }
+  if(r.cat==='prayer') h += subChips('기도 종류');   // 기도: 내용을 적은 뒤 종류를 고르고, 언제든 바꿀 수 있어요
   if(isPrayList(r)){
     h += `<div class="ansbox"><label class="row"><input type="checkbox" id="ansChk" ${r.answered?'checked':''}><b>🙌 기도 응답</b></label>`;
     if(r.answered) h += `<label class="f">응답 날짜</label><input type="date" data-meta="answerDate" value="${r.answerDate||today()}">`;
@@ -1892,8 +1894,9 @@ function guideHTML_EN(back){
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer and answers',`
     <ul><li>Prayer has five kinds: <b>Adoration · Confession · Thanksgiving · Intercession · Petition</b>.</li>
-      <li><b>Intercession · Petition</b>: write the <b>prayer request</b> and the <b>prayer</b> itself (the prayer box is extra large).</li>
-      <li>Check <b>🙌 Answered prayer</b> below to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
+      <li>Each entry has a <b>prayer request</b> and the <b>prayer</b> itself (the prayer box is extra large).</li>
+      <li>Below the prayer, choose the <b>Kind of prayer</b>: Adoration · Confession · Thanksgiving · Intercession · Petition. You can <b>change it any time</b> by opening the entry.</li>
+      <li>Intercession · Petition also have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Tap <b>📒 Prayer journal</b> on the Prayer screen to see all your prayer entries <b>together</b>, by date. Filter by kind (Adoration · Confession · Thanksgiving · Intercession · Petition) and <b>All / Praying / Answered</b>; tap an entry to open and edit it.</li>
       <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li>
       <li>Filter the list with <b>All / Praying / Answered</b>.</li></ul>`)}
@@ -2133,8 +2136,9 @@ function guideHTML(){
       <li><b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li></ul>`)}
   ${sec('🙏','기도 기록과 응답',`
     <ul><li>기도는 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 다섯 가지로 적어요.</li>
-      <li><b>중보 · 간구</b>는 <b>기도 제목</b>과 <b>기도 내용</b>을 적어요. 기도 내용 칸은 넉넉하게 커요.</li>
-      <li>그 아래 <b>🙌 기도 응답</b>에 체크하면 응답 날짜가 나와요. <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
+      <li>기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적어요. 기도 내용 칸은 넉넉하게 커요.</li>
+      <li>기도 내용 아래 <b>기도 종류</b>에서 찬양 · 자백 · 감사 · 중보 · 간구를 골라요. 저장한 뒤에도 기록을 열어 <b>언제든 바꿀 수 있어요</b>.</li>
+      <li>중보 · 간구에는 그 아래 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나와요. <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
       <li>기도 화면의 <b>📒 기도노트 보기</b>를 누르면 기도 기록을 날짜순으로 <b>한꺼번에 모아</b> 볼 수 있어요. 종류(찬양 · 자백 · 감사 · 중보 · 간구)와 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 기록을 누르면 바로 열어 고칠 수 있어요.</li>
       <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li>
       <li>목록 위의 <b>전체 / 기도 중 / 응답받음</b>으로 걸러 볼 수 있어요.</li></ul>`)}
