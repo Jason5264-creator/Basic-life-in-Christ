@@ -515,7 +515,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.15',
+  version:'2.3.16',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1621,7 +1621,7 @@ async function addPhotos(files){
 async function renderPics(){
   const box=$('#pics'); if(!box || !ED) return;
   const ids = ED.r.photos || [];
-  if(!ids.length){ box.innerHTML = `<div class="small mut">${ED.r.cat==='prayer' ? '기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남겨 보세요.' : ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : ED.r.cat==='fellow' ? '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.' : ED.r.cat==='witness' ? '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.' : ED.r.cat==='disciple' ? '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
+  if(!ids.length){ box.innerHTML = ED.r.cat==='prayer' ? '' : `<div class="small mut">${ED.r.cat==='prayer' ? '기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남겨 보세요.' : ED.r.cat==='reading' ? '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.' : ED.r.cat==='fellow' ? '함께한 지체들, 모임 장소, 나눈 말씀 노트를 사진으로 남겨 보세요.' : ED.r.cat==='witness' ? '복음을 전한 장소, 함께 나눈 전도지 · 그림 설명(다리 예화 등)을 사진으로 남겨 보세요.' : ED.r.cat==='disciple' ? '양육 교재 페이지, 과제, 함께한 만남을 사진으로 남겨 보세요.' : '오늘의 풍경, 함께한 사람, 기억하고 싶은 순간을 사진으로 남겨 보세요.'}</div>`; return; }
   const out = [];
   for(const id of ids){ const ph = await get('photos', id); if(!ph || !ED) continue;
     const u = URL.createObjectURL(ph.blob); ED.urls.push(u);
@@ -1632,7 +1632,7 @@ async function renderClips(){
   const box=$('#clips'); if(!box || !ED) return;
   ED.urls.forEach(u => URL.revokeObjectURL(u)); ED.urls=[];
   const ids = ED.r.audios || [];
-  if(!ids.length){ box.innerHTML = '<div class="small mut">아직 녹음이 없어요. 말씀 낭독, 기도, 묵상, 나눔을 육성으로 남겨 보세요.</div>'; return; }
+  if(!ids.length){ box.innerHTML = ED&&ED.r.cat==='prayer' ? '' : '<div class="small mut">아직 녹음이 없어요. 말씀 낭독, 기도, 묵상, 나눔을 육성으로 남겨 보세요.</div>'; return; }   // 기도: 설명 없이 깔끔하게
   const rows=[]; let n=0;
   for(const id of ids){
     const a = await get('audios', id); if(!a || !ED) continue; n++;
