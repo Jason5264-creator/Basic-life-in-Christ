@@ -519,7 +519,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.29',
+  version:'2.3.30',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -4361,6 +4361,7 @@ function fixTags(books){          // 예전에 가져온 성경에 남은 <br> �
   const fx=t=>String(t).replace(/\u2029\u0001([^\u0002]*)\u0002/g,(m,x)=>{ const k=x.split(' · ').filter(y=>!bad.test(y.trim())); return k.length?'\u2029\u0001'+k.join(' · ')+'\u0002':' '; }).replace(/&lt;\s*\/?\s*br\s*\/?\s*&gt;/gi,' ').replace(HTML_TAG,' ').replace(/ {2,}/g,' ').replace(/ \u2029/g,'\u2029').trim();
   for(const bk of books||[]) for(const ch of bk||[]) for(const x of ch||[]){ if(!x) continue;
     if(/[<&\u0001]/.test(x[1])){ const t=fx(x[1]); if(t!==x[1]){ x[1]=t; n++; } }
+    if(/[가-힣]\d{1,2}\)/.test(x[1])){ x[1]=x[1].replace(/([가-힣])\d{1,2}\)/g,'$1'); n++; }   // 각주 번호 3) 걷어내기
     if(x[2]){ const k=String(x[2]).split(' · ').filter(y=>!bad.test(y.trim())).join(' · '); if(k!==x[2]){ if(k) x[2]=k; else x.length=2; n++; } } }
   return n; }
 async function useTranslation(id){
@@ -4500,7 +4501,7 @@ async function loadEmbedded(){
   const bin=atob(b64), u8=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const stream=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return JSON.parse(await new Response(stream).text());
+  const B=JSON.parse(await new Response(stream).text()); fixTags(B); return B;
 }
 (async()=>{
   needBible(); updateTitle();
