@@ -469,7 +469,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #vText{font-size:20px;font-weight:700;min-height:56px;word-break:keep-all}
 #appBible #vText small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
 #appBible .vbtns{display:flex;gap:8px;margin-top:18px}
-#appBible .vbtns button{flex:1;padding:12px;border-radius:12px;background:var(--bg);font-weight:700}
+#appBible .vbtns button{flex:1 1 auto;padding:12px 8px;border-radius:12px;background:var(--bg);font-weight:700;white-space:nowrap;font-size:14.5px}
 #appBible #toast{position:fixed;left:50%;bottom:calc(200px + var(--badge));transform:translateX(-50%);z-index:60;background:rgba(28,26,23,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:88vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
 #appBible #toast.show{opacity:1}
 #appBible .empty{text-align:center;padding:50px 10px}
@@ -517,7 +517,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.23',
+  version:'2.3.24',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -854,7 +854,7 @@ Object.assign(D, {
 '녹음 모드 끄기':'Recording mode off','내 녹음 듣기':'Play my recording','메모 보기':'View note','🎙 음성 메모':'🎙 Voice memo','🗣 말로 받아쓰기':'🗣 Dictate','메모 삭제':'Delete note','🧭 노트에 저장':'🧭 Save to Notes',
 '이 말씀에 대한 묵상이나 메모를 적어 보세요':'Write your meditation or notes on this verse','저장됨':'Saved','적으면 자동으로 저장돼요':'Saved automatically as you type','저장 중…':'Saving…','음성 메모 저장됨':'Voice memo saved','■ 녹음 정지':'■ Stop recording','■ 받아쓰기 멈춤':'■ Stop dictation',
 '듣는 중…':'Listening…','여는 중…':'Opening…','성경 구절로 알아듣지 못했어요. 다시 말해 주세요.':'I couldn’t recognise a Bible reference. Please try again.',
-'마이크 권한이 필요해요':'Microphone permission needed','주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.':'Tap the lock icon in the address bar → Permissions → allow the microphone. The page must use https.',
+'마이크 권한이 필요해요':'Microphone permission needed','⌨ 직접 입력':'⌨ Type it','주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.':'Tap the lock icon in the address bar → Permissions → allow the microphone. The page must use https.',
 '아무 말도 들리지 않았어요':'I didn’t hear anything','"다시 말하기"를 눌러 주세요':'Tap “Try again”','인터넷 연결이 필요해요':'Internet connection needed','음성 인식은 온라인에서 동작해요':'Voice recognition works online','음성 인식 오류':'Voice recognition error','잘 듣지 못했어요':'I didn’t catch that','음성 인식을 시작하지 못했어요':'Couldn’t start voice recognition',
 '이 브라우저는 음성 인식을 지원하지 않아요':'This browser doesn’t support voice recognition','제목을 눌러 직접 입력해 주세요':'Tap the title to type it instead','성경 본문을 여는 중이에요':'Opening the Bible','잠시 후 다시 눌러 주세요':'Please tap again in a moment',
 '예: "요한복음 3장 16절", "시편 23편"':'e.g. “John 3:16”, “Psalm 23”','예: "요한복음 3장 16절"':'e.g. “John 3:16”',
@@ -1159,7 +1159,7 @@ HUB.t = (s, kind) => {
   <div class="vbox">
     <div class="pulse" id="pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
     <div id="vText">찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절"</small></div>
-    <div class="vbtns"><button id="vAgain">다시 말하기</button><button id="vClose">닫기</button></div>
+    <div class="vbtns"><button id="vAgain">다시 말하기</button><button id="vType">⌨ 직접 입력</button><button id="vClose">닫기</button></div>
   </div>
 </div>
 
@@ -1940,6 +1940,7 @@ function guideHTML_EN(back){
       <li>Saying a word (not a reference) to the brown <b>🎤 Say verse</b> button at the top also searches for it.</li>
       <li>Tap the <b>title at the top (e.g. Genesis 1 ▾)</b> to pick a book and chapter, or type something like <b>"John 3:16"</b> or <b>"Ps 23"</b>.</li>
       <li>Tap the brown <b>🎤 Say verse</b> button at the top and say "John chapter 3 verse 16" to open it.</li>
+      <li><b>If voice doesn't work on a computer (Chrome)</b>: the window shows why and how to fix it. Click the icon at the left of the address bar → <b>Site settings</b> → allow the Microphone, then reload. On Windows, turn on "Let desktop apps access your microphone" in <b>Settings › Privacy › Microphone</b>; on a Mac, turn on Chrome in <b>System Settings › Privacy & Security › Microphone</b>. Speech recognition needs the internet and works in Chrome (or Edge). Otherwise tap <b>⌨ Type it</b> and type the passage.</li>
       <li>Use ‹ › for the previous · next chapter.</li></ul>
     <h4>Reading · Meditation</h4>
     <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (or tap ‹ › at both ends of the bottom bar).</li>
@@ -2182,6 +2183,7 @@ function guideHTML(){
       <li>위쪽 갈색 <b>🎤 장절말로</b>에 구절 주소가 아닌 낱말을 말해도 바로 성구 찾기를 해 줘요.</li>
       <li>위쪽 <b>제목(예: 창세기 1장 ▾)</b>을 누르면 책 · 장을 고르거나 <b>"요3:16", "시편 23편"</b>처럼 입력해 열어요.</li>
       <li>위쪽 갈색 <b>🎤 장절말로</b>를 누르고 "요한복음 3장 16절"처럼 말하면 그 장절이 바로 열려요.</li>
+      <li><b>컴퓨터(크롬)에서 말이 안 들어갈 때</b>: 창에 이유와 고치는 법이 나와요. 주소창 왼쪽 아이콘 → <b>사이트 설정</b>에서 마이크를 <b>허용</b>하고 새로고침해요. 윈도우는 <b>설정 › 개인 정보 › 마이크</b>에서 "데스크톱 앱이 마이크에 액세스하도록 허용"을, 맥은 <b>시스템 설정 › 개인정보 보호 및 보안 › 마이크</b>에서 Chrome을 켜요. 음성 인식은 인터넷이 필요하고, 크롬(또는 엣지)에서 돼요. 그래도 안 되면 <b>⌨ 직접 입력</b>을 눌러 구절을 적어요.</li>
       <li>‹ › 로 이전 · 다음 장으로 가요.</li></ul>
     <h4>읽기 · 묵상</h4>
     <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (아래 줄 양 끝의 ‹ › 버튼도 돼요).</li>
@@ -4098,6 +4100,19 @@ $('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker(); else if(st.tab
 /* ───────── 말로 구절 찾기 ───────── */
 const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
 let srec=null;
+const DESK=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints>1 && /Mac/.test(navigator.platform));
+function micErrHTML(k){   // 음성 인식이 안 될 때: 이유와 고치는 법 (컴퓨터 · 폰)
+  const en=HUB.en, mac=/Mac/.test(navigator.platform);
+  const os = !DESK ? '' : mac ? TT('맥: 시스템 설정 › 개인정보 보호 및 보안 › 마이크에서 Google Chrome을 켜 주세요.','Mac: System Settings › Privacy & Security › Microphone — turn on Google Chrome.')
+                            : TT('윈도우: 설정 › 개인 정보 › 마이크에서 "마이크 액세스"와 "데스크톱 앱이 마이크에 액세스하도록 허용"을 켜 주세요.','Windows: Settings › Privacy › Microphone — turn on "Microphone access" and "Let desktop apps access your microphone".');
+  if(k==='not-allowed'||k==='service-not-allowed') return TT('마이크 권한이 필요해요','Microphone permission needed')+'<small>'+(DESK
+    ? TT('주소창 왼쪽 아이콘 → <b>사이트 설정</b> → 마이크 <b>허용</b>으로 바꾸고 페이지를 새로고침해 주세요. ','Click the icon at the left of the address bar → <b>Site settings</b> → set Microphone to <b>Allow</b>, then reload. ')+os
+    : TT('주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.','Tap the lock icon in the address bar → Permissions → allow the microphone. The page must be opened over https.'))+'</small>';
+  if(k==='no-mic') return TT('마이크를 찾지 못했어요','No microphone found')+'<small>'+TT('컴퓨터에 마이크(헤드셋 · 웹캠 마이크)가 연결돼 있는지 확인해 주세요. 여러 개라면 주소창 왼쪽 아이콘 → 사이트 설정에서 쓸 마이크를 골라요.','Check that a microphone (headset or webcam mic) is connected. If you have several, choose one in Site settings (icon at the left of the address bar).')+'</small>';
+  if(k==='audio-capture') return TT('마이크 소리를 받지 못했어요','The microphone isn’t sending sound')+'<small>'+TT('다른 프로그램(줌 등)이 마이크를 쓰고 있으면 닫아 주세요. ','Close other apps (e.g. Zoom) that may be using the mic. ')+os+'</small>';
+  if(k==='network') return TT('음성 인식 서버에 연결하지 못했어요','Couldn’t reach the speech service')+'<small>'+TT('크롬 음성 인식은 인터넷(구글 서버)을 써요. 인터넷 연결을 확인하고, VPN · 회사 방화벽이 있으면 끄거나 다른 네트워크에서 해 보세요. 크롬이 아닌 브라우저(브레이브 · 크로미움 등)에서는 안 될 수 있어요.','Chrome’s speech recognition uses Google’s servers. Check your connection; turn off VPN or try another network. Browsers other than Chrome (Brave, Chromium…) may not support it.')+'</small>';
+  return '';
+}
 function stopListen(){ if(srec){try{srec.abort();}catch(e){} srec=null;} $('#pulse').classList.remove('on'); }
 async function listen(){
   if(REC) await recStop();
@@ -4108,8 +4123,14 @@ async function listen(){
   if(!BIBLE){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
   stopListen();
   vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
-  HUB.mic.off(); srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
-  let done=false;
+  HUB.mic.off();
+  if(DESK){   // 컴퓨터: 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요
+    try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
+    catch(err){ vt.innerHTML=micErrHTML(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; }
+    if(!$('#voice').classList.contains('hidden')) vt.innerHTML=TT('찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>','Say the passage to find<small>e.g. "John 3:16", "Psalm 23"</small>'); else return;
+  }
+  srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
+  let done=false; const t0=Date.now();
   srec.onresult=e=>{
     const res=e.results[e.results.length-1];
     vt.innerHTML=esc(res[0].transcript)+'<small>듣는 중…</small>';
@@ -4121,13 +4142,14 @@ async function listen(){
     }
   };
   srec.onerror=e=>{ done=true; $('#pulse').classList.remove('on');
-    vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed' ? '마이크 권한이 필요해요<small>주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.</small>'
+    vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network' ? micErrHTML(e.error)
       : e.error==='no-speech' ? '아무 말도 들리지 않았어요<small>"다시 말하기"를 눌러 주세요</small>'
-      : e.error==='network' ? '인터넷 연결이 필요해요<small>음성 인식은 온라인에서 동작해요</small>' : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
-  srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done) vt.innerHTML='잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
+      : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
+  srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done) vt.innerHTML = DESK&&Date.now()-t0<1500 ? micErrHTML('audio-capture') : '잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
   try{ srec.start(); $('#pulse').classList.add('on'); }catch(err){ vt.innerHTML='음성 인식을 시작하지 못했어요<small>'+esc(err.message)+'</small>'; }
 }
 $('#micBtn').onclick=listen;
+$('#vType').onclick=()=>{ stopListen(); closeModals(); openPicker(); setTimeout(()=>$('#refInput')&&$('#refInput').focus(),120); };
 $('#vAgain').onclick=listen;
 $('#vClose').onclick=closeModals;
 $('#voice').addEventListener('click',e=>{if(e.target===$('#voice'))closeModals();});
