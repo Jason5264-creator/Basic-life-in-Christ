@@ -210,6 +210,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .ebody input:not([type=checkbox]),#appNote .ebody textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink)}
 #appNote .ebody textarea{min-height:96px;resize:vertical;line-height:1.6}
 #appNote .ebody textarea.tall{min-height:192px}
+#appNote .ebody textarea[data-k]{overflow:hidden}
 #appNote .hint{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:#555;margin-top:14px}
 #appNote .audio,#appNote .ansbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:18px}
 #appNote .ansbox input[type=checkbox]{width:20px;height:20px}
@@ -515,7 +516,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.20',
+  version:'2.3.21',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1560,6 +1561,8 @@ function openEditor(r, isNew){
   });
   renderEditor();
 }
+/* 글이 길어지면 칸도 따라 커져요 */
+function growTA(t){ if(!t) return; t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
 function renderEditor(){
   const r=ED.r, C=CATS[r.cat], sheet=$('#sheet'), top=sheet.scrollTop;
   let h = `<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button>
@@ -1573,7 +1576,7 @@ function renderEditor(){
     const v = r.f[fd.k] ?? '';
     if(fd.type==='line') h += `<label class="f">${fd.label}</label><input data-k="${fd.k}" value="${esc(v)}" placeholder="${esc(fd.ph)}">` + refBtns(r,fd);
     else if(fd.type==='select') h += `<label class="f">${fd.label}</label><div class="chips">${fd.ph.map(o => `<button class="chip ${v===o?'on':''}" data-a="sel" data-v="${fd.k}|${o}">${o}</button>`).join('')}</div>`;
-    else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(fd.ph)}"${r.cat==='prayer'&&fd.k==='text'?' class="tall"':''}>${esc(v)}</textarea>`;
+    else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(fd.ph)}"${fd.k==='text'&&['prayer','diary','reading'].includes(r.cat)?' class="tall"':''}>${esc(v)}</textarea>`;
   }
   if(r.cat==='prayer') h += subChips('기도 종류');   // 기도: 내용을 적은 뒤 종류를 고르고, 언제든 바꿀 수 있어요
   if(isPrayList(r)){
@@ -1587,7 +1590,7 @@ function renderEditor(){
     <div id="pics" class="pics mt"></div></div>`;
   h += `<div class="audio"><div class="row between"><b>🎙 육성 기록</b><button class="btn rec ${REC?'on':''}" id="recBtn" data-a="rec">● 녹음</button></div><div id="clips" class="mt"></div></div>
     <button class="btn primary full mt" data-a="close">저장하고 닫기</button></div>`;
-  sheet.innerHTML = h; sheet.scrollTop = top;
+  sheet.innerHTML = h; sheet.querySelectorAll('textarea[data-k]').forEach(growTA); sheet.scrollTop = top;
   updRecBtn(); renderClips(); if(C.photos) renderPics();
 }
 function queueSave(){ const r=ED.r; clearTimeout(saveT); saveT=setTimeout(async () => { if(isEmpty(r)) return; await saveRec(r); const s=$('#saved'); if(s){ s.textContent='저장됨 ✓'; setTimeout(()=>{ if(s) s.textContent=''; },1200); } }, 400); }
@@ -1681,7 +1684,7 @@ function dictate(k, btn){
   s.onresult = e => { for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal){
     const t=e.results[i][0].transcript.trim(); if(!t) continue;
     ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t;
-    ED.r.f[k] = ta.value; queueSave(); } };
+    ED.r.f[k] = ta.value; queueSave(); growTA(ta); } };
   s.onerror = e => { if(e.error==='not-allowed') toast('마이크 권한을 허용해 주세요'); else if(e.error==='network') toast('말로 입력은 인터넷 연결이 필요해요'); };
   s.onend = () => { SRnow=null; btn.classList.remove('on'); btn.textContent='🗣 말로 입력'; };
   s.start(); SRnow=s; btn.classList.add('on'); btn.textContent='■ 그만';
@@ -1887,7 +1890,7 @@ function guideHTML_EN(back){
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer and answers',`
     <ul><li>Prayer has five kinds: <b>Adoration · Confession · Thanksgiving · Intercession · Petition</b>.</li>
-      <li>Each entry has a <b>prayer request</b> and the <b>prayer</b> itself (the prayer box is extra large).</li>
+      <li>Each entry has a <b>prayer request</b> and the <b>prayer</b> itself. The prayer box is extra large and grows as you write.</li>
       <li>Below the prayer, choose the <b>Kind of prayer</b>: Adoration · Confession · Thanksgiving · Intercession · Petition. You can <b>change it any time</b> by opening the entry.</li>
       <li>Intercession · Petition also have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Tap <b>📒 Prayer journal</b> on the Prayer screen to see all your prayer entries <b>together</b>, by date. Filter by kind (Adoration · Confession · Thanksgiving · Intercession · Petition) and <b>All / Praying / Answered</b>; tap an entry to open and edit it.</li>
@@ -1899,7 +1902,7 @@ function guideHTML_EN(back){
       <li><b>Discipleship</b>: the person and role (discipling / being discipled), material · topic, content, homework · next meeting. Photos can be added too.</li></ul>`)}
   ${sec('📔','Journal',`
     <ul><li>Tap <b>Journal › 📔 Write today's journal</b> in the top row. If you already wrote one today, it opens again.</li>
-      <li>Write a title, <b>today's mood</b> (joy · peace · thankful · sad · worried · tired), your journal, today's grace and tomorrow's resolution.</li>
+      <li>Write a title, <b>today's mood</b> (joy · peace · thankful · sad · worried · tired), your journal, today's grace and tomorrow's resolution. The <b>journal</b> box is extra large, and every text box grows as you write.</li>
       <li><b>📷 Photos</b>: <b>📸 Camera</b> opens the camera right away and adds the picture you take; <b>+ Add photos</b> adds several from your album. Tap to enlarge (close with <b>‹ Back</b> at the top left or the phone's Back button), ✕ to remove.</li>
       <li><b>🎙 Recording</b>: you can also keep your day in your own voice.</li>
       <li>See past entries in <b>View journal list</b> or the 📔 Journal tab. Entries with photos show 📷.</li></ul>`)}
@@ -1908,7 +1911,7 @@ function guideHTML_EN(back){
     <h4>Recording</h4>
     <ol><li>Tap <b>Reading › 📚 Record today's book</b> in the top row.</li>
       <li>Enter the <b>title · author · pages read</b> (e.g. ch. 1–3, pp. 12–58).</li>
-      <li>Write <b>sentences that stayed with you</b>, <b>thoughts · meditation</b> and <b>how to apply it</b>. 🗣 Voice input works too.</li>
+      <li>Write <b>sentences that stayed with you</b>, <b>thoughts · meditation</b> and <b>how to apply it</b>. 🗣 Voice input works too. The thoughts box is extra large, and boxes grow as you write.</li>
       <li>When you finish the book, set <b>Status</b> to <b>Finished</b>. The list shows ✓ Finished.</li></ol>
     <h4>📷 Photos</h4>
     <ul><li><b>📸 Camera</b> takes a picture right away; <b>+ Add photos</b> picks several from your album — great for covers and underlined pages.</li>
@@ -2129,7 +2132,7 @@ function guideHTML(){
       <li><b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li></ul>`)}
   ${sec('🙏','기도 기록과 응답',`
     <ul><li>기도는 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 다섯 가지로 적어요.</li>
-      <li>기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적어요. 기도 내용 칸은 넉넉하게 커요.</li>
+      <li>기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적어요. 기도 내용 칸은 넉넉하게 크고, 글이 길어지면 칸도 따라 커져요.</li>
       <li>기도 내용 아래 <b>기도 종류</b>에서 찬양 · 자백 · 감사 · 중보 · 간구를 골라요. 저장한 뒤에도 기록을 열어 <b>언제든 바꿀 수 있어요</b>.</li>
       <li>중보 · 간구에는 그 아래 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나와요. <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
       <li>기도 화면의 <b>📒 기도노트 보기</b>를 누르면 기도 기록을 날짜순으로 <b>한꺼번에 모아</b> 볼 수 있어요. 종류(찬양 · 자백 · 감사 · 중보 · 간구)와 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 기록을 누르면 바로 열어 고칠 수 있어요.</li>
@@ -2141,7 +2144,7 @@ function guideHTML(){
       <li><b>양육</b>: 대상과 구분(양육함 / 양육받음), 교재 · 주제, 내용, 과제 · 다음 만남. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 교재 페이지나 과제를 사진으로 남길 수 있어요.</li></ul>`)}
   ${sec('📔','일기장',`
     <ul><li>맨 윗줄 <b>일기장 › 📔 오늘 일기 쓰기</b>를 누르면 오늘 일기가 열려요. 이미 썼다면 그 일기가 다시 열려요.</li>
-      <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요.</li>
+      <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요. <b>오늘의 일기</b> 칸은 넉넉하게 크고, 모든 글 칸은 글이 길어지면 따라 커져요.</li>
       <li><b>📷 사진</b>: <b>📸 찍기</b>를 누르면 바로 카메라가 열려 찍은 사진이 들어가요. <b>+ 사진 추가</b>로는 앨범에서 여러 장을 골라 넣어요. 누르면 크게 보이고(왼쪽 위 <b>‹ 돌아가기</b>나 폰의 뒤로 버튼으로 닫아요) ✕ 로 지워요.</li>
       <li><b>🎙 녹음</b>: 하루를 목소리로 남길 수도 있어요.</li>
       <li>지난 일기는 <b>일기 목록 보기</b> 또는 아래 탭 📔 일기에서 봐요. 사진이 있는 일기는 목록에 📷 표시가 붙어요.</li></ul>`)}
@@ -2150,7 +2153,7 @@ function guideHTML(){
     <h4>기록하기</h4>
     <ol><li>맨 윗줄 <b>독서 › 📚 오늘 읽은 책 기록</b>을 눌러요.</li>
       <li><b>책 제목 · 저자 · 읽은 범위</b>(예: 1–3장, 12–58쪽)를 적어요.</li>
-      <li><b>마음에 남은 문장</b>, <b>느낀 점 · 묵상</b>, <b>삶에 적용할 것</b>을 적어요. 🗣 말로 입력도 돼요.</li>
+      <li><b>마음에 남은 문장</b>, <b>느낀 점 · 묵상</b>, <b>삶에 적용할 것</b>을 적어요. 🗣 말로 입력도 돼요. 느낀 점 · 묵상 칸은 넉넉하게 크고, 글이 길어지면 칸도 따라 커져요.</li>
       <li>책을 다 읽은 날에는 <b>읽기 상태</b>를 <b>다 읽음</b>으로 바꿔요. 목록에 ✓ 다 읽음이 표시돼요.</li></ol>
     <h4>📷 사진</h4>
     <ul><li><b>📸 찍기</b>를 누르면 바로 카메라로 찍어 넣고, <b>+ 사진 추가</b>로는 앨범에서 여러 장을 고를 수 있어요. 책 표지, 밑줄 그은 페이지를 남기기 좋아요.</li>
@@ -2533,7 +2536,7 @@ document.addEventListener('input', e => {
   const t=e.target;
   if(t.id==='q'){ S.q=t.value; renderList(); return; }
   if(!ED) return;
-  if(t.dataset.k!==undefined){ ED.r.f[t.dataset.k]=t.value; queueSave(); }
+  if(t.dataset.k!==undefined){ ED.r.f[t.dataset.k]=t.value; queueSave(); if(t.tagName==='TEXTAREA') growTA(t); }
   else if(t.dataset.meta){ if(t.value){ ED.r[t.dataset.meta]=t.value; queueSave(); } }
 });
 document.addEventListener('change', async e => {
