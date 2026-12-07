@@ -517,7 +517,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.22',
+  version:'2.3.23',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1564,8 +1564,8 @@ function openEditor(r, isNew){
 }
 /* 글이 길어지면 칸도 따라 커져요 */
 function taCls(r,fd){   // 큰 글 칸: 일기 본문은 4배, 기도 · 독서는 2배
-  if(r.cat==='diary'&&fd.k==='text') return ' class="xtall"';
-  if((fd.k==='text'&&['prayer','reading'].includes(r.cat)) || (r.cat==='reading'&&fd.k==='quote')) return ' class="tall"';
+  if((r.cat==='diary'&&fd.k==='text') || (r.cat==='reading'&&fd.k==='quote')) return ' class="xtall"';
+  if(fd.k==='text'&&['prayer','reading'].includes(r.cat)) return ' class="tall"';
   return ''; }
 function growTA(t){ if(!t) return; t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
 function renderEditor(){
@@ -1916,7 +1916,7 @@ function guideHTML_EN(back){
     <h4>Recording</h4>
     <ol><li>Tap <b>Reading › 📚 Record today's book</b> in the top row.</li>
       <li>Enter the <b>title · author · pages read</b> (e.g. ch. 1–3, pp. 12–58).</li>
-      <li>Write <b>sentences that stayed with you</b>, <b>thoughts · meditation</b> and <b>how to apply it</b>. 🗣 Voice input works too. The sentences and thoughts boxes are extra large, and boxes grow as you write.</li>
+      <li>Write <b>sentences that stayed with you</b>, <b>thoughts · meditation</b> and <b>how to apply it</b>. 🗣 Voice input works too. The sentences box is very large and the thoughts box extra large, and boxes grow as you write.</li>
       <li>When you finish the book, set <b>Status</b> to <b>Finished</b>. The list shows ✓ Finished.</li></ol>
     <h4>📷 Photos</h4>
     <ul><li><b>📸 Camera</b> takes a picture right away; <b>+ Add photos</b> picks several from your album — great for covers and underlined pages.</li>
@@ -2158,7 +2158,7 @@ function guideHTML(){
     <h4>기록하기</h4>
     <ol><li>맨 윗줄 <b>독서 › 📚 오늘 읽은 책 기록</b>을 눌러요.</li>
       <li><b>책 제목 · 저자 · 읽은 범위</b>(예: 1–3장, 12–58쪽)를 적어요.</li>
-      <li><b>마음에 남은 문장</b>, <b>느낀 점 · 묵상</b>, <b>삶에 적용할 것</b>을 적어요. 🗣 말로 입력도 돼요. 마음에 남은 문장 · 느낀 점 · 묵상 칸은 넉넉하게 크고, 글이 길어지면 칸도 따라 커져요.</li>
+      <li><b>마음에 남은 문장</b>, <b>느낀 점 · 묵상</b>, <b>삶에 적용할 것</b>을 적어요. 🗣 말로 입력도 돼요. 마음에 남은 문장 칸은 아주 넉넉하고 느낀 점 · 묵상 칸도 넉넉하게 크며, 글이 길어지면 칸도 따라 커져요.</li>
       <li>책을 다 읽은 날에는 <b>읽기 상태</b>를 <b>다 읽음</b>으로 바꿔요. 목록에 ✓ 다 읽음이 표시돼요.</li></ol>
     <h4>📷 사진</h4>
     <ul><li><b>📸 찍기</b>를 누르면 바로 카메라로 찍어 넣고, <b>+ 사진 추가</b>로는 앨범에서 여러 장을 고를 수 있어요. 책 표지, 밑줄 그은 페이지를 남기기 좋아요.</li>
