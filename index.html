@@ -517,7 +517,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.27',
+  version:'2.3.28',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -932,8 +932,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 말씀 카드(배경 · 내 사진으로 꾸며 보내기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> → select it (tap more verses to add them) → 📋 Copy · 🖼 Verse card (decorate with a background or your photo and share)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🎤 Say verse at the top and say “John 3:16” to open that verse. 🔍 Search finds verses containing a word.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🎤 Say verse at the top and say “John 3:16” to open that verse. 🔍 Search finds verses containing a word.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1107,7 +1107,7 @@ HUB.t = (s, kind) => {
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
-      <b>구절 길게 누르기</b> → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 말씀 카드(배경 · 내 사진으로 꾸며 보내기)<br>
+      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🎤 장절말로를 누르고 "요한복음 3장 16절"처럼 말하면 그 구절이 열려요. 🔍 성구찾기로 낱말이 들어간 구절을 찾아요.<br>
@@ -1129,7 +1129,8 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="dock"><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
-<div id="selbar" class="hidden" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="selbar" class="hidden" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="aiPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="aiPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-aix>✕</button></div><div id="aiPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
 <nav class="tabs">
@@ -1947,10 +1948,11 @@ function guideHTML_EN(back){
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
-    <h4>📋 Copy verses · 🖼 Verse card</h4>
-    <ul><li><b>Long-press</b> a verse to select it. Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
+    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI</h4>
+    <ul><li><b>Long-press</b> a verse to select it (on a computer, <b>right-click</b> it). Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
-      <li><b>🖼 Verse card</b> turns the verses into an image.
+      <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty (e.g. Gemini, or a phone app), just paste it. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
+      <li><b>🖼 Card</b> turns the verses into an image.
         <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, <b>📷 My photo</b> (from your album) or <b>📸 Take a photo</b> (opens the camera), with darkening.</li>
           <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
           <li><b>Show verse numbers</b>, and add <b>“Your name’s Basic Life”</b> at the bottom (from ⚙️ Settings › My name).</li>
@@ -2190,10 +2192,11 @@ function guideHTML(){
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
-    <h4>📋 구절 복사 · 🖼 말씀 카드</h4>
-    <ul><li>마음에 드는 구절을 <b>길게 누르면</b> 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
+    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기</h4>
+    <ul><li>마음에 드는 구절을 <b>길게 누르면</b>(컴퓨터는 <b>마우스 오른쪽 클릭</b>) 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
-      <li><b>🖼 말씀 카드</b>: 구절을 그림으로 만들어요.
+      <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
+      <li><b>🖼 카드</b>: 구절을 그림으로 만들어요.
         <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(앨범에서) · <b>📸 찍어서 배경</b>(바로 카메라로 찍기). 사진은 어둡기를 조절할 수 있어요.</li>
           <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
           <li><b>절 번호 넣기</b>, 아래에 <b>“○○○의 베이식 Life”</b> 넣기 (⚙️ 설정의 내 이름).</li>
@@ -3784,8 +3787,8 @@ function selBar(){
   if(!SEL){ bar.classList.add('hidden'); $('#dock').classList.toggle('hidden',st.tab!=='vReader'); return; }
   $('#dock').classList.add('hidden'); bar.classList.remove('hidden');
   $('#selInfo').textContent=SEL.size?`${selRef(SEL)}`:TT('구절을 눌러 고르세요','Tap verses to select');
-  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"]').forEach(b=>b.disabled=!SEL.size);
-  bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('말씀 카드','Verse card');
+  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('카드','Card'); bar.querySelector('[data-sel="ai"] .sl').textContent='AI';
 }
 function selStart(k){
   if(tapT){ clearTimeout(tapT); tapT=null; tapK=null; }
@@ -3813,7 +3816,10 @@ vr.addEventListener('pointerdown',e=>{
 const lpCancel=()=>{ if(LP){ clearTimeout(LP.t); LP=null; } };
 vr.addEventListener('pointermove',e=>{ if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>10) lpCancel(); });
 ['pointerup','pointercancel','pointerleave'].forEach(t=>vr.addEventListener(t,lpCancel));
-vr.addEventListener('contextmenu',e=>{ if(e.target.closest('.v')) e.preventDefault(); });
+let lastPT='';
+vr.addEventListener('pointerdown',e=>{ lastPT=e.pointerType; },true);
+vr.addEventListener('contextmenu',e=>{ const v=e.target.closest('.v'); if(!v) return; e.preventDefault();
+  if(lastPT==='mouse' && !RECMODE){ if(SEL) selToggle(v.dataset.k); else selStart(v.dataset.k); } });   // 컴퓨터: 오른쪽 클릭으로 구절 고르기
 vr.addEventListener('click',e=>{
   const v=e.target.closest('.v'); if(!v||e.target.closest('button')) return;
   if(LPfired){ LPfired=false; e.stopImmediatePropagation(); return; }
@@ -3825,6 +3831,45 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='x'){ selClose(); return; }
   if(a==='copy'){ const ok=await copyText(selCopyText(SEL)); toast(ok?TT('복사했어요. 원하는 곳에 붙여 넣으세요','Copied. Paste it anywhere'):TT('복사하지 못했어요','Couldn’t copy')); if(ok) selClose(); return; }
   if(a==='card'){ openCard([...SEL]); return; }
+  if(a==='ai'){ openAiPick([...SEL]); return; }
+});
+
+/* 🤖 AI에게 묻기: 고른 구절의 뜻 · 원어를 Claude · ChatGPT · Gemini에서 풀어 보기 */
+let AIK=null;
+function aiPrompt(keys){
+  const xs=selTexts(keys), ot=keys.some(k=>+k.split('.')[0]<39), nt=keys.some(k=>+k.split('.')[0]>=39);
+  const orig=HUB.en ? (ot&&nt?'Hebrew/Greek':ot?'Hebrew (or Aramaic)':'Greek') : (ot&&nt?'히브리어 · 헬라어':ot?'히브리어(또는 아람어)':'헬라어');
+  const body=xs.map(x=>`${xs.length>1?x.v+(x.ve?'-'+x.ve:'')+' ':''}${x.t}`).join('\n').slice(0,5000);
+  return HUB.en
+    ? `Please help me understand this Bible passage.\n\n${selRef(keys)} (${trName(TRID)})\n${body}\n\n1. Context and background\n2. Key words in the original ${orig}: the original word, transliteration and meaning\n3. What the passage means, explained simply\n4. How I can apply it today`
+    : `다음 성경 본문을 이해하도록 도와주세요.\n\n${selRef(keys)} (${trName(TRID)})\n${body}\n\n1. 문맥과 배경\n2. 핵심 단어의 ${orig} 원어 (원어 · 음역 · 뜻)\n3. 본문의 뜻을 쉽게 풀이\n4. 오늘 내 삶에 적용할 점\n\n한국어로 답해 주세요.`;
+}
+function openAiPick(keys){
+  AIK=keys; const en=HUB.en;
+  $('#aiPickTitle').textContent=`🤖 ${en?'Ask AI':'AI에게 묻기'} · ${selRef(keys)}`;
+  const row=(id,name,note)=>`<button class="trp" data-ai="${id}"><span class="ck"></span><span>${name}<small>${note}</small></span></button>`;
+  $('#aiPickBody').innerHTML=`<p class="note" style="margin:4px 2px 8px">${en?'Opens the AI with a question about the meaning and the original-language words of this passage. The question is also copied, so you can paste it if needed.':'이 본문의 뜻과 원어(히브리어 · 헬라어)를 묻는 질문이 담긴 채로 AI가 열려요. 질문은 복사도 되어 있어서, 비어 있으면 붙여 넣으면 돼요.'}</p>`
+    +row('claude','Claude',en?'claude.ai':'claude.ai에서 열기')
+    +row('chatgpt','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')
+    +row('gemini','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')
+    +(navigator.share?row('share',en?'📤 Share to another app':'📤 다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):'')
+    +row('copy',en?'📋 Copy the question only':'📋 질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요');
+  $('#aiPick').classList.remove('hidden'); history.pushState({vai:1},'');
+}
+function closeAiNow(){ $('#aiPick').classList.add('hidden'); }
+function closeAi(){ if(history.state&&history.state.vai) history.back(); else closeAiNow(); }
+window.addEventListener('popstate',()=>{ if(!$('#aiPick').classList.contains('hidden')) closeAiNow(); });
+$('#aiPick').addEventListener('click',async e=>{
+  if(e.target===$('#aiPick')||e.target.closest('[data-aix]')){ closeAi(); return; }
+  const b=e.target.closest('[data-ai]'); if(!b||!AIK) return;
+  const id=b.dataset.ai, q=aiPrompt(AIK), en=HUB.en;
+  if(id==='share'){ try{ await navigator.share({text:q}); }catch(err){ if(err.name!=='AbortError') toast((en?'Could not share: ':'보내지 못했어요: ')+err.message); } return; }
+  const URLS={claude:'https://claude.ai/new?q='+encodeURIComponent(q), chatgpt:'https://chatgpt.com/?q='+encodeURIComponent(q), gemini:'https://gemini.google.com/app'};
+  if(URLS[id]) window.open(URLS[id],'_blank','noopener');
+  const ok=await copyText(q);
+  toast(id==='copy' ? (ok?TT('질문을 복사했어요. AI 입력창에 붙여 넣어 주세요','Question copied. Paste it into any AI'):TT('복사하지 못했어요','Couldn’t copy'))
+    : id==='gemini' ? TT('Gemini가 열려요. 입력창에 붙여 넣어(Ctrl+V · 길게 눌러 붙여넣기) 보내 주세요','Gemini opens — paste the question (Ctrl+V or long-press › Paste) and send')
+    : TT('AI가 열려요. 질문이 비어 있으면 붙여 넣어 주세요 (복사해 두었어요)','The AI opens. If the question is empty, paste it (it’s copied)'),5000);
 });
 
 /* 좌우로 밀어 앞뒤 장 */
@@ -3878,7 +3923,7 @@ function openCard(keys){
 }
 function closeCardNow(){ $('#cardView').classList.add('hidden'); CARD=null; }
 function closeCard(){ if(history.state&&history.state.vcard) history.back(); else closeCardNow(); }
-window.addEventListener('popstate',()=>{ if(CARD){ closeCardNow(); return; } if(SEL) selEnd(); });
+window.addEventListener('popstate',()=>{ if(CARD){ closeCardNow(); return; } if(SEL && !(history.state&&history.state.vsel)) selEnd(); });
 function saveCardPrefs(){ const {bg,font,size,dim,scale,name,num}=CARD; LS.set('mv-card',{bg:bg==='photo'?'dawn':bg,font,size,dim,scale,name,num}); }
 function renderCardUI(){
   const c=CARD, L=x=>HUB.en?x[1]:x[0];
