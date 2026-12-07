@@ -517,7 +517,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.25',
+  version:'2.3.26',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2668,7 +2668,7 @@ function parseBible(text){
     curCh=c;
     if(seen.has(key)){ last=null; return; }            // 같은 본문이 두 번 들어 있는 파일은 앞의 것만 사용
     seen.add(key);
-    let [h,tt]=takeHead(t);
+    let [h,tt]=takeHead(t.replace(HTML_TAG,' '));
     if(pendH){ h=h?pendH+' · '+h:pendH; pendH=''; }
     const ch = books[b][c-1] || (books[b][c-1]=[]);
     last=[v,tt,h]; if(ve&&ve>v) last[3]=ve;
@@ -2724,7 +2724,7 @@ const KJV_VC='31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,
 const MYB_NUM=[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,190,220,230,240,250,260,290,300,310,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470,480,490,500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,660,670,680,690,700,710,720,730];
 const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
 const deEnt=t=>t.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,x)=>x[0]==='#'?String.fromCodePoint(x[1]==='x'||x[1]==='X'?parseInt(x.slice(2),16):+x.slice(1)):(ENT[x.toLowerCase()]??m));
-const HTML_TAG=/<\s*\/?\s*(?:br|p|div|font|span)(?:\s+[a-z-]+\s*=[^<>]*)?\s*\/?\s*>|<\s*\/?\s*(?:i|b|u|em|strong|sup|sub|small|big)\s*>/gi;   // <br> 같은 HTML 꼬리표
+const HTML_TAG=/<\s*\/?\s*(?:br|p|div|font|span)(?:\s+[a-z-]+\s*=[^<>]*)?\s*\/?\s*>|<\s*\/?\s*(?:i|b|u|em|strong|sup|sub|small|big)\s*>|<\s*\/?\s*[A-Za-z]{1,2}\d?\s*\/?\s*>/gi;   // <br> 같은 HTML 꼬리표, <J> 같은 한두 글자 꼬리표(예수님 말씀 표시 등)
 const tidy=t=>deEnt(t).replace(HTML_TAG,' ').replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
 function cleanBDB(t){           // 베들레헴: [제1권] <소제목> 본문 … <소제목> 본문
   let h=''; t=deEnt(String(t||'')).replace(HTML_TAG,' ').trim(); const add=x=>{ x=tidy(x); if(x) h=h?h+' · '+x:x; };
@@ -4167,7 +4167,7 @@ async function loadHomeEn(){
   try{ HOME_EN=await idbGet('tr:web') || await fetchBuiltin('web'); if(HUB.note) HUB.note.refresh(); }catch(e){} homeEnLoading=false;
 }
 function fixTags(books){          // 예전에 가져온 성경에 남은 <br> · "br" 소제목 걷어내기
-  const bad=/^\/?\s*(br|p|div|font|span|i|b|u|em|strong|sup|sub|small|big)\s*\/?$/i; let n=0;
+  const bad=/^\/?\s*(br|p|div|font|span|i|b|u|em|strong|sup|sub|small|big|[a-z]{1,2}\d?)\s*\/?$/i; let n=0;
   const fx=t=>String(t).replace(/\u2029\u0001([^\u0002]*)\u0002/g,(m,x)=>{ const k=x.split(' · ').filter(y=>!bad.test(y.trim())); return k.length?'\u2029\u0001'+k.join(' · ')+'\u0002':' '; }).replace(/&lt;\s*\/?\s*br\s*\/?\s*&gt;/gi,' ').replace(HTML_TAG,' ').replace(/ {2,}/g,' ').replace(/ \u2029/g,'\u2029').trim();
   for(const bk of books||[]) for(const ch of bk||[]) for(const x of ch||[]){ if(!x) continue;
     if(/[<&\u0001]/.test(x[1])){ const t=fx(x[1]); if(t!==x[1]){ x[1]=t; n++; } }
