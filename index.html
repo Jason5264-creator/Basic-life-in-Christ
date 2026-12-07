@@ -248,8 +248,19 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #appBible .hidden{display:none!important}
 #appBible header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 12px 17px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(246,242,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#appBible #trBtn small{display:block;font-size:11px;line-height:1.15;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#appBible .navarr{display:flex;flex:none;margin:0 -4px}
+#appBible .navarr button{width:27px;height:40px;display:grid;place-items:center;color:var(--accent);border-radius:10px;padding:0}
+#appBible .navarr button svg{width:21px;height:21px}
+#appBible .navarr button:disabled{opacity:.22}
+#appBible .navarr button:not(:disabled):active{background:rgba(138,79,36,.12)}
+#appBible .v2{display:block;margin:.25em 0 .1em;padding:.15em 0 .15em .7em;border-left:3px solid var(--accent2);font-size:.86em;line-height:1.6;color:var(--muted)}
+#appBible .v2 b{font-family:"Noto Sans KR",sans-serif;font-size:.68em;color:var(--accent);margin-right:4px;letter-spacing:.2px}
+#appBible .v2.bn{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",serif}
+@media (max-width:420px){ #appBible header{gap:7px} #appBible #trBtn{max-width:82px;padding:7px 8px} }
 #appBible #titleBtn{flex:1;text-align:left;font-size:19px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #appBible #trBtn{flex:none;max-width:96px;padding:7px 10px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-4px}
+#appBible .trph{margin:18px 2px 4px;font-size:14px;color:var(--accent)}
 #appBible .trp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:16px;border-bottom:1px solid var(--line)}
 #appBible .trp small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 #appBible .trp .ck{flex:none;width:22px;color:var(--accent);font-weight:800}
@@ -519,7 +530,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.30',
+  version:'2.3.31',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1068,6 +1079,7 @@ HUB.t = (s, kind) => {
 <div id="appBible" class="app-off">
 <header>
   <button id="titleBtn">말씀 보기</button>
+  <span id="navArr" class="navarr hidden"><button id="navBack" aria-label="이전 보던 곳" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="navFwd" aria-label="다시 앞으로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
   <button id="trBtn" class="hidden" data-noi18n aria-label="역본 바꾸기"></button>
   <button class="srchBtn" id="srchBtn" aria-label="구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><small>성구찾기</small></button>
   <button class="micBtn" id="micBtn" aria-label="음성으로 구절 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>장절말로</small></button>
@@ -1946,7 +1958,8 @@ function guideHTML_EN(back){
       <li><b>🤖 Smart guessing</b>: it understands slightly wrong or misheard references too — "Jon 3 16", "John three sixteen", "Philipians 4 13", "Psalm twenty three". Run-together numbers are split sensibly ("John 316" → John 3:16). When the voice engine hears several possibilities, it picks the one that is a real passage.</li>
       <li>If no verse has your exact words, it shows <b>🤖 Closest verses (best guess)</b> — say or type the verse the way you remember it (e.g. "come to me all who are weary") and it finds the nearest verses. A misspelled word gets <b>Did you mean …?</b> suggestions you can tap.</li>
       <li><b>If voice doesn't work on a computer (Chrome)</b>: the window shows why and how to fix it. Click the icon at the left of the address bar → <b>Site settings</b> → allow the Microphone, then reload. On Windows, turn on "Let desktop apps access your microphone" in <b>Settings › Privacy › Microphone</b>; on a Mac, turn on Chrome in <b>System Settings › Privacy & Security › Microphone</b>. Speech recognition uses only the computer's <b>default input device</b> — if recording works but this doesn't, set your mic as the default in <b>Settings › System › Sound › Input</b> (Mac: <b>System Settings › Sound › Input</b>). It needs the internet and works in Chrome (or Edge). Otherwise tap <b>⌨ Type it</b> and type the passage.</li>
-      <li>Use ‹ › for the previous · next chapter.</li></ul>
+      <li>Use ‹ › for the previous · next chapter.</li>
+      <li><b>← →</b> next to the book and chapter at the top: <b>←</b> goes back to where you were reading before (e.g. after jumping to John 3:16 from a search, back to Genesis 3), at the same scroll position. <b>→</b> goes forward again. Turning chapters one by one counts as one place, so you go straight back to the place you jumped from.</li></ul>
     <h4>Reading · Meditation</h4>
     <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (or tap ‹ › at both ends of the bottom bar).</li>
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
@@ -1975,6 +1988,7 @@ function guideHTML_EN(back){
     <h4>⚙︎ Bible settings</h4>
     <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list is ordered <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text.</li>
       <li><b>Switching quickly</b>: tap the translation button next to the book and chapter at the top (e.g. <b>KJV ▾</b>) and pick another — you stay on the same chapter.</li>
+      <li><b>🔀 Parallel view</b>: in the same window, under <b>Parallel view</b>, pick a second translation (e.g. KJV). Each verse then shows that translation's text underneath, and the button reads <b>WEB ▾ + KJV</b>. Choose <b>Off</b> to go back to one translation. Your choice is remembered.</li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
       <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
   ${sec('📥','Import a Bible (e-Sword · theWord · txt)',`
@@ -2192,7 +2206,8 @@ function guideHTML(){
       <li><b>🤖 알아서 추측해요</b>: 책 이름을 조금 다르게 말하거나 잘못 들려도 가장 가까운 책으로 찾아요 ("요안복음", "시변 23편", "로마써", "고린도 전서", "요한 1서"). "요한복음 316"처럼 숫자가 붙어 있으면 3장 16절로 나눠 봐요. 음성 인식이 여러 후보를 들으면 실제로 있는 장절을 골라요.</li>
       <li>낱말이 꼭 맞는 구절이 없으면 <b>🤖 비슷한 구절 (추측)</b>을 보여 줘요. 기억나는 대로 말하거나 적어 보세요 ("여호와는 나에 목자 시니" → 시편 23:1). "사랑을"처럼 조사가 붙어도 "사랑"으로 다시 찾고, 글자가 틀리면 <b>혹시 이 낱말인가요?</b>로 비슷한 낱말을 골라 줘요.</li>
       <li><b>컴퓨터(크롬)에서 말이 안 들어갈 때</b>: 창에 이유와 고치는 법이 나와요. 주소창 왼쪽 아이콘 → <b>사이트 설정</b>에서 마이크를 <b>허용</b>하고 새로고침해요. 윈도우는 <b>설정 › 개인 정보 › 마이크</b>에서 "데스크톱 앱이 마이크에 액세스하도록 허용"을, 맥은 <b>시스템 설정 › 개인정보 보호 및 보안 › 마이크</b>에서 Chrome을 켜요. 음성 인식은 컴퓨터의 <b>기본 입력 장치</b>만 써요. 녹음은 되는데 이것만 안 되면 윈도우 <b>설정 › 시스템 › 소리 › 입력</b>(맥은 <b>시스템 설정 › 사운드 › 입력</b>)에서 쓰는 마이크를 기본으로 골라요. 인터넷이 필요하고, 크롬(또는 엣지)에서 돼요. 그래도 안 되면 <b>⌨ 직접 입력</b>을 눌러 구절을 적어요.</li>
-      <li>‹ › 로 이전 · 다음 장으로 가요.</li></ul>
+      <li>‹ › 로 이전 · 다음 장으로 가요.</li>
+      <li>맨 위 책 · 장 옆의 <b>← →</b>: <b>←</b>는 <b>이전에 보던 곳</b>으로 돌아가요 (예: 창세기 3장을 읽다 찾기로 요한복음 3:16에 갔다면 다시 창세기 3장, 읽던 위치 그대로). <b>→</b>는 다시 앞으로 가요. 한 장씩 넘긴 것은 한 곳으로 쳐서, 바로 뛰어오기 전 자리로 돌아가요.</li></ul>
     <h4>읽기 · 묵상</h4>
     <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (아래 줄 양 끝의 ‹ › 버튼도 돼요).</li>
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
@@ -2221,6 +2236,7 @@ function guideHTML(){
     <h4>⚙︎ 성경 설정</h4>
     <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요.</li>
       <li><b>역본 바로 바꾸기</b>: 맨 위 책 · 장 옆의 역본 버튼(예: <b>개역개정 ▾</b>)을 누르고 다른 역본을 고르면, 보던 장 그대로 그 역본으로 바뀌어요. 내가 가져온 성경도 목록에 나와요.</li>
+      <li><b>🔀 대조 보기</b>: 같은 창 아래쪽 <b>대조 보기</b>에서 함께 볼 역본(예: KJV)을 고르면, 구절마다 그 역본 본문이 바로 아래에 나와요. 역본 버튼은 <b>개역개정 ▾ + KJV</b>처럼 바뀌어요. <b>끄기</b>를 누르면 한 역본만 봐요. 고른 것은 다음에도 그대로예요.</li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
       <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
   ${sec('📥','성경책 가져오기 (e-Sword · theWord · txt)',`
@@ -3381,6 +3397,7 @@ let RECMODE=false;
 let MEMOS = LS.get('mv-memos',{});   // 메모가 있는 구절 {구절: {p:미리보기, n:음성메모 수}}
 let TRS = LS.get('mv-trs',[]);       // 추가한 번역본
 let TRID = LS.get('mv-tr', HUB.en?'web':'krv');
+let PAR = LS.get('mv-par',''), BIBLE2=null, BIBLE2ID='';   // 🔀 대조 보기: 함께 볼 역본
 let PL = LS.get('mv-plan',{id:'mc',start:{}});
 if(!PL.start) PL.start={};
 let saveT=null;
@@ -3535,12 +3552,13 @@ function trShort(id){
 }
 function updateTitle(){
   const t=$('#titleBtn'), tb=$('#trBtn');
-  tb.classList.toggle('hidden',st.tab!=='vReader'); tb.textContent=trShort(TRID)+' ▾';
+  tb.classList.toggle('hidden',st.tab!=='vReader'); tb.innerHTML=esc(trShort(TRID))+' ▾'+(PAR&&BIBLE2&&PAR!==TRID?`<small>+ ${esc(trShort(PAR))}</small>`:''); navUI();
   if(st.tab==='vPlan'){t.innerHTML='성경 읽기표';return;}
   if(st.tab==='vSet'){t.innerHTML='설정';return;}
   if(st.mode==='plan') t.innerHTML=`${fmtMD(st.date)} 읽기<small>▾ 책 찾기</small>`;
-  else{ t.innerHTML=`${BOOKS[st.b].ko} ${st.c}${unitOf(st.b)}<small>▾</small>`;
-    if(t.scrollWidth>t.clientWidth+1){ const ab=HUB.en?BOOKS[st.b].en:BOOKS[st.b].ab; t.innerHTML=`${esc(ab)} ${st.c}${HUB.en?'':unitOf(st.b)}<small>▾</small>`; } }
+  else{ t.innerHTML=`${BOOKS[st.b].ko} ${st.c}${unitOf(st.b)}<small>▾</small>`; t.style.fontSize='';
+    if(t.scrollWidth>t.clientWidth+1) t.style.fontSize='16px';      // 좁으면 글자를 조금 줄이고, 그래도 넘치면 줄임말
+    if(t.scrollWidth>t.clientWidth+1){ t.style.fontSize=''; const ab=HUB.en?BOOKS[st.b].en:BOOKS[st.b].ab; t.innerHTML=`${esc(ab)} ${st.c}${HUB.en?'':unitOf(st.b)}<small>▾</small>`; } }
 }
 function verseText(t){
   return String(t).split(' ').map((p,i)=>{ if(!i) return esc(p); let h=''; p=p.replace(/^\u0001([^\u0002]*)\u0002/,(m,x)=>{h=x;return '';}); return `<span class="cont">${h?`<span class="hd">${esc(h)}</span>`:''}${esc(p)}</span>`; }).join('');
@@ -3560,6 +3578,24 @@ function footHTML(i){
   const p=segProgress(s,st.ctx), done=p.r===p.n;
   return `<button class="allbtn${done?' done':''}" data-all="${i}">${done?'✓ 다 읽었어요 (누르면 취소)':'이 본문 모두 읽음으로 표시'}</button>`;
 }
+function parHTML(b,x){             // 대조 역본의 같은 절
+  if(!BIBLE2||!PAR||PAR===TRID) return '';
+  const ch=BIBLE2[b]&&BIBLE2[b][x.c-1]; if(!ch) return '';
+  const end=x.ve||x.v, t=ch.filter(y=>(y[3]||y[0])>=x.v&&y[0]<=end).map(y=>String(y[1]).replace(/\u2029\u0001[^\u0002]*\u0002/g,' ').replace(/\u2029/g,' ')).join(' ').trim();
+  return t?`<span class="v2${PAR==='ben'?' bn':''}"><b>${esc(trShort(PAR))}</b>${esc(t)}</span>`:'';
+}
+async function loadPar(){
+  if(!PAR||PAR===TRID){ return; }
+  if(BIBLE2&&BIBLE2ID===PAR) return;
+  BIBLE2=null;
+  try{ if(PAR==='krv') BIBLE2=BASE;
+    else{ BIBLE2=await idbGet('tr:'+PAR);
+      if(!BIBLE2&&BUILTIN_TR[PAR]){ toast(HUB.en?'Downloading '+trName(PAR)+'…':trName(PAR)+' 받는 중…',8000); BIBLE2=await fetchBuiltin(PAR); }
+      if(BIBLE2&&TRS.some(t=>t.id===PAR)) fixTags(BIBLE2); }
+  }catch(e){ BIBLE2=null; }
+  if(BIBLE2){ BIBLE2ID=PAR; if(PAR==='ben'&&!document.getElementById('gf-bn')){ const l=document.createElement('link'); l.id='gf-bn'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap'; document.head.appendChild(l); } }
+  else { toast(HUB.en?'Couldn’t open the parallel translation':'대조 역본을 열지 못했어요'); PAR=''; LS.set('mv-par',''); }
+}
 function sectionHTML(s,i,ctx,showHead){
   const vs=segVerses(s); let html=`<div class="sec" id="sec${i}">`;
   const p=segProgress(s,ctx);
@@ -3569,7 +3605,7 @@ function sectionHTML(s,i,ctx,showHead){
   for(const x of vs){
     if(s.c2>s.c1 && x.c!==lastC){ html+=`<div class="chsub">${esc(BOOKS[s.b].ko)} ${x.c}${unitOf(s.b)}</div>`; lastC=x.c; }
     if(x.h) html+=`<div class="hd">${esc(x.h)}</div>`;
-    html+=`<p class="v${isRead(ctx,x.k)?' read':''}${SEL&&SEL.has(x.k)?' sel':''}${REC&&REC.kind==='verse'&&REC.k===x.k?' rec':''}" id="v${x.k.replace(/\./g,'_')}" data-k="${x.k}" data-s="${i}"${x.ve?` data-ve="${x.ve}"`:''}><span class="n">${x.v}${x.ve?'-'+x.ve:''}</span>${verseText(x.t)}${iconsHTML(x.k)}</p>`+memoPrevHTML(x.k);
+    html+=`<p class="v${isRead(ctx,x.k)?' read':''}${SEL&&SEL.has(x.k)?' sel':''}${REC&&REC.kind==='verse'&&REC.k===x.k?' rec':''}" id="v${x.k.replace(/\./g,'_')}" data-k="${x.k}" data-s="${i}"${x.ve?` data-ve="${x.ve}"`:''}><span class="n">${x.v}${x.ve?'-'+x.ve:''}</span>${verseText(x.t)}${iconsHTML(x.k)}${parHTML(s.b,x)}</p>`+memoPrevHTML(x.k);
   }
   html+=`<div class="secfoot" data-foot="${i}">${footHTML(i)}</div>`;
   return html+'</div>';
@@ -3584,10 +3620,36 @@ function findVerseEl(b,c,v){
   return null;
 }
 function needBible(){ $('#vReader').innerHTML=`<div class="empty"><p style="font-size:40px;margin:0">📖</p><p><b>성경 본문을 여는 중이에요…</b><br>잠시만 기다려 주세요.</p></div>`; }
+/* ← → 이전에 보던 곳 · 다시 앞으로 (장을 한 장씩 넘기는 건 한 곳으로 쳐요) */
+let NAVH=LS.get('mv-navh',{l:[],i:-1}), NAVNO=false;
+if(!Array.isArray(NAVH.l)) NAVH={l:[],i:-1};
+const sameLoc=(a,b)=>a&&b&&((a.p&&a.p===b.p)||(a.b!=null&&a.b===b.b&&a.c===b.c));
+function navSave(){ LS.set('mv-navh',NAVH); navUI(); }
+function navRec(loc){
+  if(NAVNO) return; const H=NAVH, cur=H.l[H.i];
+  if(cur && $('#vReader').childElementCount) cur.y=Math.round(window.scrollY);
+  if(sameLoc(cur,loc)) return;
+  if(cur && cur.b!=null && loc.b!=null && cur.b===loc.b && Math.abs(cur.c-loc.c)===1 && !loc.v){ H.l[H.i]={b:loc.b,c:loc.c}; navSave(); return; }
+  H.l=H.l.slice(0,H.i+1); H.l.push({b:loc.b,c:loc.c,p:loc.p}); if(H.l.length>50) H.l.shift(); H.i=H.l.length-1; navSave();
+}
+function navGo(d){
+  const H=NAVH, j=H.i+d; if(j<0||j>=H.l.length) return;
+  if(H.l[H.i]) H.l[H.i].y=Math.round(window.scrollY);
+  H.i=j; const e=H.l[j]; NAVNO=true;
+  try{ if(e.p) openPlanDay(e.p); else openChapter(e.b,e.c); } finally{ NAVNO=false; }
+  setTimeout(()=>window.scrollTo(0,e.y||0),40); navSave();
+  const lb=e.p?fmtMD(e.p):`${BOOKS[e.b].ko} ${e.c}${unitOf(e.b)}`; toast((d<0?'← ':'→ ')+lb,1200);
+}
+function navUI(){ const a=$('#navArr'); if(!a) return; a.classList.toggle('hidden',st.tab!=='vReader');
+  $('#navBack').disabled=NAVH.i<=0; $('#navFwd').disabled=NAVH.i>=NAVH.l.length-1;
+  $('#navBack').title=HUB.en?'Back to where you were':'이전 보던 곳'; $('#navFwd').title=HUB.en?'Forward again':'다시 앞으로'; }
+$('#navBack').onclick=()=>navGo(-1); $('#navFwd').onclick=()=>navGo(1);
+
 function openChapter(b,c,v){
   if(!BIBLE){needBible();return;}
   const max=BIBLE[b].length||BOOKS[b].n;
   if(c<1||c>max){toast(`${BOOKS[b].ko}은(는) ${max}${unitOf(b)}까지 있어요`);c=Math.min(Math.max(c,1),max);}
+  navRec({b,c,v});
   st.mode='free'; st.b=b; st.c=c; st.ctx=today(); LS.set('mv-pos',{b,c});
   st.sections=[{b,c1:c,c2:c}];
   $('#vReader').innerHTML = `<div id="hintBox">${hintHTML()}</div><div class="chtop"></div>` + sectionHTML(st.sections[0],0,st.ctx,false);
@@ -3600,6 +3662,7 @@ function openPlanDay(date,jump){
   if(!BIBLE){needBible();return;}
   const info=planInfo(date);
   if(!info.segs.length){toast(`${fmtMD(date)}은 ${PLANS[PL.id].name} 기간이 아니에요`);return;}
+  navRec({p:date});
   st.mode='plan'; st.date=date; st.ctx=date; st.sections=info.segs;
   const p=dateParts(date);
   let html=`<div class="chips"><button class="chip back" data-act="cal">‹ 읽기표</button>`;
@@ -4371,6 +4434,7 @@ async function useTranslation(id){
     if(!BIBLE && BUILTIN_TR[id]){ toast(HUB.en?'Downloading '+trName(id)+'…':trName(id)+' 받는 중…',8000); BIBLE=await fetchBuiltin(id); toast(HUB.en?'Ready ✓':'다 받았어요 ✓'); }
     if(!BIBLE) throw new Error('저장된 번역본을 찾지 못했어요');
     TRID=id; LS.set('mv-tr',id);
+    await loadPar();
   }catch(e){ toast(e.message); BIBLE=BASE; TRID='krv'; LS.set('mv-tr','krv'); }
   bnFont();
 }
@@ -4396,7 +4460,10 @@ function openTrPickBody(){
   const en=HUB.en;
   const rows=sortTr([{id:'krv',name:'개역개정',note:en?'Korean · built in':'한국어 · 앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:en?t.en:t.ko})),...TRS.map(t=>({id:t.id,name:t.name,note:en?'Added':'내가 가져온 성경'}))]);
   $('#trPickTitle').textContent=en?'📖 Choose a translation':'📖 역본 고르기';
-  $('#trPickBody').innerHTML=rows.map(r=>`<button class="trp${TRID===r.id?' on':''}" data-trp="${r.id}"><span class="ck">${TRID===r.id?'✓':''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span></button>`).join('')+`<button class="trpmore" data-trpmore>📥 ${en?'Import another Bible':'다른 성경 가져오기'}</button>`;
+  const par=`<h4 class="trph">🔀 ${en?'Parallel view — show a second translation under each verse':'대조 보기 — 구절마다 다른 역본을 함께 보기'}</h4>`
+    +`<button class="trp${!PAR?' on':''}" data-par=""><span class="ck">${!PAR?'✓':''}</span><span>${en?'Off':'끄기'}<small>${en?'Show one translation only':'한 역본만 보기'}</small></span></button>`
+    +rows.filter(r=>r.id!==TRID).map(r=>`<button class="trp${PAR===r.id?' on':''}" data-par="${r.id}"><span class="ck">${PAR===r.id?'✓':''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span></button>`).join('');
+  $('#trPickBody').innerHTML=rows.map(r=>`<button class="trp${TRID===r.id?' on':''}" data-trp="${r.id}"><span class="ck">${TRID===r.id?'✓':''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span></button>`).join('')+`<button class="trpmore" data-trpmore>📥 ${en?'Import another Bible':'다른 성경 가져오기'}</button>`+par;
 }
 function closeTrPickNow(){ $('#trPick').classList.add('hidden'); }
 function closeTrPick(){ if(history.state&&history.state.vtr) history.back(); else closeTrPickNow(); }
@@ -4405,6 +4472,10 @@ $('#trBtn').onclick=openTrPick;
 $('#trPick').addEventListener('click',async e=>{
   if(e.target===$('#trPick')||e.target.closest('[data-trpx]')){ closeTrPick(); return; }
   if(e.target.closest('[data-trpmore]')){ closeTrPick(); showTab('vSet'); setTimeout(()=>$('#trFile').closest('label').scrollIntoView({block:'center',behavior:'smooth'}),80); return; }
+  const pb=e.target.closest('[data-par]');
+  if(pb){ const id=pb.dataset.par; closeTrPick(); if(id===PAR) return; PAR=id; LS.set('mv-par',id); BIBLE2=null; BIBLE2ID='';
+    if(id) await loadPar(); const y=window.scrollY; rerender(); window.scrollTo(0,y);
+    toast(PAR?(HUB.en?`Parallel: ${trName(PAR)}`:`🔀 ${trName(PAR)}와(과) 함께 봐요`):(HUB.en?'Parallel view off':'대조 보기를 껐어요')); return; }
   const b=e.target.closest('[data-trp]'); if(!b) return;
   const id=b.dataset.trp; closeTrPick(); if(id===TRID) return;
   if(REC) await recStop(); stopPlayback();
@@ -4511,7 +4582,7 @@ async function loadEmbedded(){
     for(const k of Object.keys(old)){ try{ const r=await idbGet('rec:'+k); if(r){ await idbSet(recKey(k,'krv'),r); await idbDel('rec:'+k); (RECS_ALL.krv||(RECS_ALL.krv={}))[k]=1; } }catch(e){} }
     LS.set('mv-recs2',RECS_ALL);
   }
-  if(TRID!=='krv') await useTranslation(TRID); else BIBLE=BASE;
+  if(TRID!=='krv') await useTranslation(TRID); else { BIBLE=BASE; await loadPar(); }
   if(st.tab==='vReader') openChapter(st.b,st.c); else if(st.tab==='vPlan') renderPlan(); else renderSettings();
   if(HUB.note) HUB.note.refresh();
 })();
@@ -4542,7 +4613,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-par','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
