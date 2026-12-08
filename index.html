@@ -259,6 +259,10 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .pnk{font-size:12.5px;color:var(--mut,#888);margin-bottom:4px}
 #appNote .pnt{font-weight:700;font-size:16px;margin-bottom:4px}
 #appNote .pnx{line-height:1.65;white-space:normal}
+#appNote .ptag{display:inline-block;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700}
+#appNote .plast .pnitem{margin-bottom:0}
+#appNote .plast .pnx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#appNote .plink{border:0;background:none;color:var(--c);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0}
 #appNote .pna{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);line-height:1.6;font-size:15px}
 #appNote .clip{border-top:1px solid var(--line);padding:8px 0}
 #appNote .clip:first-child{border-top:0}
@@ -579,7 +583,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.44',
+  version:'2.3.45',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -800,7 +804,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','응답받음':'Answered',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1277,7 +1281,7 @@ H4sIAAAAAAACA6y963IaWbI2fCuEf707wm+Ez3a/f74L2bHvBaGSGhvUQm2QSjLQqIUM8uBxWSrbaDee
 const CATS = {
   word:    {name:'말씀', icon:'📖', color:'#2f6db5', desc:'날마다 말씀을 읽고, 외우고, 묵상하며 삶에 적용합니다.',
             subs:[['read','읽기'],['memo','암송'],['qt','QT'],['med','묵상']]},
-  prayer:  {name:'기도', icon:'🙏', color:'#7b52b8', desc:'찬양 · 자백 · 감사 · 중보 · 간구로 하나님께 나아갑니다.',
+  prayer:  {name:'기도', icon:'🙏', color:'#7b52b8', desc:'기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.',
             subs:[['praise','찬양'],['confess','자백'],['thanks','감사'],['inter','중보'],['petition','간구']], photos:true},
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[], photos:true},
   fellow:  {name:'교제', icon:'🤝', color:'#2e9a6f', desc:'지체들과 함께 나눈 말씀과 삶을 기록합니다.', subs:[], photos:true},
@@ -1291,7 +1295,8 @@ const SCHEMA = {
   'word.memo':  [F('ref','구절 주소','line','예) 고린도후서 5:17'), F('topic','주제','line','예) 그리스도 안의 새 생명'), F('verse','구절 본문','area','외울 구절을 적어 주세요'), F('text','메모')],
   'word.qt':    [F('ref','QT 본문','line','예) 시편 23편'), F('observe','관찰 — 본문은 무엇을 말씀하는가'), F('insight','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가'), F('apply','적용 — 구체적으로 무엇을 할 것인가'), F('pray','기도')],
   'word.med':   [F('ref','묵상 구절','line','예) 여호수아 1:8'), F('verse','구절 본문'), F('text','묵상')],
-  'prayer.praise':  [F('target','기도 제목','line','예) 하나님의 신실하심'), F('text','기도 내용')],
+  'prayer':         [F('target','기도 제목','line','예) 가족, 진로, 감사한 일'), F('text','기도 내용')],
+'prayer.praise':  [F('target','기도 제목','line','예) 하나님의 신실하심'), F('text','기도 내용')],
   'prayer.confess': [F('target','기도 제목','line','예) 미움, 게으름'), F('text','기도 내용')],
   'prayer.thanks':  [F('target','기도 제목','line','예) 오늘 받은 도움'), F('text','기도 내용')],
   'prayer.inter':   [F('target','기도 제목','line','예) 김OO 형제의 회복, 우리 캠퍼스'), F('text','기도 내용')],
@@ -1323,7 +1328,7 @@ const key = r => r.sub ? r.cat+'.'+r.sub : r.cat;
 const schemaOf = r => SCHEMA[key(r)] || SCHEMA[r.cat] || [];
 const subName = (c,s) => (CATS[c].subs.find(x => x[0]===s) || [,''])[1];
 const label = r => CATS[r.cat].name + (r.sub ? ' · '+subName(r.cat,r.sub) : '');
-const isPrayList = r => r.cat==='prayer' && (r.sub==='inter' || r.sub==='petition');
+const isPrayList = r => r.cat==='prayer' && !['praise','confess','thanks'].includes(r.sub);
 function toast(m){ const t=$('#toast'); t.textContent=m; t.style.opacity=1; clearTimeout(t._h); t._h=setTimeout(()=>t.style.opacity=0, 2200); }
 function download(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); }
 const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
@@ -1365,6 +1370,7 @@ function menuLinks(c){
     const cur = RECS.filter(r => r.cat==='reading' && r.f.book && r.f.status!=='다 읽음').sort((a,b) => b.date.localeCompare(a.date) || (b.updated||0)-(a.updated||0))[0];
     return [['📚 오늘 읽은 책 기록','new','reading|',1], ...(cur ? [[`📖 이어 읽기 · ${esc(cur.f.book)}`,'readcont',cur.id,1]] : []), ['📒 독서 기록 보기','gosub','reading|']];
   }
+  if(c==='prayer') return [['✍️ 기도 노트 작성','new','prayer|',1],['📒 기도노트 보기','gosub','prayer|']];
   let L = C.subs.length ? C.subs.map(([s,n]) => [n,'gosub',`${c}|${s}`]) : [[`${C.icon} ${C.name} 기록 보기`,'gosub',`${c}|`]];
   L.push([`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?S.sub[c]:''}`,1]);
   if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']);
@@ -1569,10 +1575,17 @@ function verseHTML(d){
   </div>`;
 }
 
+function lastPrayerHTML(){
+  const C=CATS.prayer, r=RECS.filter(x=>x.cat==='prayer').sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
+  return `<div class="card plast pnote" style="--c:${C.color}"><div class="row between"><div class="ctitle" style="margin:0">🙏 최근 기도노트</div><button class="plink" data-a="gosub" data-v="prayer|">기도노트 ›</button></div>
+    ${r ? `<div class="pnday" style="margin-top:8px">${fmtDateLong(r.date)}</div>${pnItemHTML(r,'ppopen')}`
+        : `<div class="small mut mt">아직 기도 노트가 없어요.</div>`}
+    <button class="btn full mt" data-a="new" data-v="prayer|">✍️ 기도 노트 작성</button></div>`;
+}
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
   const ph = planHTML(d);
-  let h = verseHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + backupBannerHTML();
+  let h = verseHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
   h += `<div class="card hero"><div class="row between"><div><div class="big">🔥 ${streak()}일</div>
     <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div>
     <div class="small mut right">${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수</div></div>
@@ -1603,6 +1616,7 @@ function weekShift(v){
 
 /* ========= 화면: 분야별 ========= */
 function renderCat(c){
+  if(c==='prayer') return renderPrayer();
   const C=CATS[c], sub=C.subs.length?S.sub[c]:'';
   let h = `<div class="card" style="--c:${C.color}"><div class="ctitle">${C.icon} ${C.name}</div><div class="small mut">${C.desc}</div>`;
   if(C.subs.length) h += `<div class="chips mt">${C.subs.map(([s,n]) => `<button class="chip ${s===sub?'on':''}" data-a="sub" data-v="${c}|${s}">${n}</button>`).join('')}</div>`;
@@ -1614,7 +1628,35 @@ function renderCat(c){
   $('#main').innerHTML = h;
   renderList();
 }
+function renderPrayer(){
+  const C=CATS.prayer, P=S.pn||(S.pn={sub:'all',ans:'all'});
+  $('#main').innerHTML = `<div class="card" style="--c:${C.color}"><div class="ctitle">📒 기도노트</div>
+    <button class="btn primary full mt" data-a="new" data-v="prayer|${P.sub==='all'||P.sub==='none'?'':P.sub}">✍️ 기도 노트 작성</button>
+    <div class="chips mt">${[['all','전체'],...C.subs,['none','태그 없음']].map(([k,n])=>`<button class="chip sm ${P.sub===k?'on':''}" data-a="ppsub" data-v="${k}">${n}</button>`).join('')}</div>
+    <div class="chips mt">${[['all','모두'],['open','기도 중'],['ans','응답받음']].map(([k,n])=>`<button class="chip sm ${P.ans===k?'on':''}" data-a="ppans" data-v="${k}">${n}</button>`).join('')}</div></div>
+    <input class="search" id="q" placeholder="🔍 기도노트 검색" value="${esc(S.q)}"><div id="list" class="pnote" style="--c:${C.color}"></div>`;
+  renderList();
+}
+const pkind = r => r.sub ? subName('prayer',r.sub) : '';
+function pnItemHTML(r, act){
+  const nl=t=>esc(t).replace(/\n/g,'<br>'), t=(r.f.target||'').trim(), x=(r.f.text||'').trim(), a=(r.f.answer||'').trim(), k=pkind(r);
+  const tags=[k?`<span class="ptag">${k}</span>`:'', r.answered?`🙌 응답${r.answerDate?' '+fmtDate(r.answerDate):''}`:''].filter(Boolean).join(' · ');
+  return `<div class="pnitem" data-a="${act}" data-v="${r.id}">${tags?`<div class="pnk">${tags}</div>`:''}
+    ${t?`<div class="pnt" data-noi18n>${nl(t)}</div>`:''}${x?`<div class="pnx" data-noi18n>${nl(x)}</div>`:''}
+    ${a?`<div class="pna"><b>🙌 응답 내용</b><br><span data-noi18n>${nl(a)}</span></div>`:''}</div>`;
+}
 function renderList(){
+  if(S.tab==='prayer'){
+    const P=S.pn||(S.pn={sub:'all',ans:'all'}), q=S.q.trim().toLowerCase();
+    let L=RECS.filter(r=>r.cat==='prayer' && (P.sub==='all' || (P.sub==='none'?!r.sub:r.sub===P.sub)));
+    if(P.ans==='open') L=L.filter(r=>isPrayList(r)&&!r.answered); if(P.ans==='ans') L=L.filter(r=>r.answered);
+    if(q) L=L.filter(r=>(Object.values(r.f||{}).join(' ')+' '+r.date).toLowerCase().includes(q));
+    L.sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+    let h=`<div class="small mut cnt">${L.length}개</div>`, cur='';
+    for(const r of L){ if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; } h+=pnItemHTML(r,'ppopen'); }
+    $('#list').innerHTML = L.length ? h : `<div class="empty" data-noi18n>${HUB.en?'No prayers yet.<br>Tap <b>✍️ Write a prayer</b> above to write your first one.':'아직 기도 노트가 없어요.<br>위의 <b>✍️ 기도 노트 작성</b>으로 첫 기도를 적어 보세요.'}</div>`;
+    return;
+  }
   const c=S.tab, C=CATS[c], sub=C.subs.length?S.sub[c]:'', q=S.q.trim().toLowerCase();
   let L = RECS.filter(r => r.cat===c && (!sub || r.sub===sub));
   if(c==='prayer' && (sub==='inter'||sub==='petition')){ if(S.pfilter==='open') L=L.filter(r=>!r.answered); if(S.pfilter==='ans') L=L.filter(r=>r.answered); }
@@ -1680,7 +1722,7 @@ function renderEditor(){
     else if(fd.type==='select') h += `<label class="f">${fd.label}</label><div class="chips">${fd.ph.map(o => `<button class="chip ${v===o?'on':''}" data-a="sel" data-v="${fd.k}|${o}">${o}</button>`).join('')}</div>`;
     else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(fd.ph)}"${taCls(r,fd)}>${esc(v)}</textarea>`;
   }
-  if(r.cat==='prayer') h += subChips('기도 종류');   // 기도: 내용을 적은 뒤 종류를 고르고, 언제든 바꿀 수 있어요
+  if(r.cat==='prayer') h += subChips('태그') + `<div class="small mut" style="margin-top:4px">${HUB.en?'Optional · tap again to remove':'고르지 않아도 돼요 · 다시 누르면 빠져요'}</div>`;   // 기도: 내용을 적은 뒤 종류를 고르고, 언제든 바꿀 수 있어요
   if(isPrayList(r)){
     h += `<div class="ansbox"><label class="row"><input type="checkbox" id="ansChk" ${r.answered?'checked':''}><b>🙌 기도 응답</b></label>`;
     if(r.answered) h += `<label class="f">응답 날짜</label><input type="date" data-meta="answerDate" value="${r.answerDate||today()}">`;
@@ -1809,10 +1851,7 @@ function renderPNote(){
   let cur='';
   for(const r of L){
     if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; }
-    const t=(r.f.target||'').trim(), x=(r.f.text||'').trim(), a=(r.f.answer||'').trim();
-    h+=`<div class="pnitem" data-a="pnopen" data-v="${r.id}"><div class="pnk">${subName('prayer',r.sub)}${r.answered?` · 🙌 응답${r.answerDate?' '+fmtDate(r.answerDate):''}`:''}</div>
-      ${t?`<div class="pnt">${nl(t)}</div>`:''}${x?`<div class="pnx">${nl(x)}</div>`:''}
-      ${a?`<div class="pna"><b>🙌 응답 내용</b><br>${nl(a)}</div>`:''}</div>`;
+    h+=pnItemHTML(r,'pnopen');
   }
   if(!L.length) h+=`<div class="empty">아직 기도 기록이 없어요.</div>`;
   h+=`</div>`;
@@ -1950,7 +1989,7 @@ function guideHTML_EN(back){
     <h4>Top menu row</h4>
     Tap Word · Prayer · Fellowship · Witness · Discipleship · Journal · Reading to open shortcuts below it. Tap again, or tap outside, to close.
     <ul><li><b>Word</b>: Reading · Memory · QT · Meditation, new entry, 📜 Read the Bible, 📅 Today's plan, 🃏 Scripture memory 60·180</li>
-      <li><b>Prayer</b>: Adoration · Confession · Thanksgiving · Intercession · Petition, new entry</li>
+      <li><b>Prayer</b>: ✍️ Write a prayer, 📒 Prayer journal</li>
       <li><b>Fellowship · Witness · Discipleship</b>: view entries, new entry</li>
       <li><b>Journal</b>: write today's journal, view journal list</li>
       <li><b>Reading</b>: record today's book, 📖 continue reading, view reading log</li></ul>
@@ -2009,14 +2048,14 @@ function guideHTML_EN(back){
       <li>It reopens at <b>the verse you were on last</b>.</li>
       <li>Add your own verses with <b>Add verse</b>.</li>
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
-  ${sec('🙏','Prayer and answers',`
-    <ul><li>Prayer has five kinds: <b>Adoration · Confession · Thanksgiving · Intercession · Petition</b>.</li>
-      <li>Each entry has a <b>prayer request</b> and the <b>prayer</b> itself. The prayer box is extra large and grows as you write.</li>
-      <li>Below the prayer, choose the <b>Kind of prayer</b>: Adoration · Confession · Thanksgiving · Intercession · Petition. You can <b>change it any time</b> by opening the entry.</li>
-      <li>Intercession · Petition also have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
-      <li>Tap <b>📒 Prayer journal</b> on the Prayer screen to see all your prayer entries <b>together</b>, by date. Filter by kind (Adoration · Confession · Thanksgiving · Intercession · Petition) and <b>All / Praying / Answered</b>; tap an entry to open and edit it.</li>
-      <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li>
-      <li>Filter the list with <b>All / Praying / Answered</b>.</li></ul>`)}
+  ${sec('🙏','Prayer journal and answers',`
+    <ul><li>Tap <b>Prayer</b> at the bottom of the home screen to go straight to your <b>📒 Prayer journal</b>, with your prayers gathered by date.</li>
+      <li>Tap <b>✍️ Write a prayer</b> at the top of the journal to add one. Each entry has a <b>prayer request</b> and the <b>prayer</b> itself; the prayer box grows as you write.</li>
+      <li>Below the prayer, you can pick a <b>Tag</b>: <b>Praise · Confession · Thanksgiving · Intercession · Petition</b>. A tag is optional; tap the same tag again to remove it. You can change it any time.</li>
+      <li>Prayers other than Praise · Confession · Thanksgiving (Intercession, Petition or untagged) have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
+      <li>Filter the journal with the tag chips (<b>All · Praise · Confession · Thanksgiving · Intercession · Petition · No tag</b>) and <b>All / Praying / Answered</b>, or use 🔍 search. Tap an entry to open and edit it.</li>
+      <li>On the home screen, <b>🙏 Latest prayer</b> appears below the <b>M’Cheyne plan</b>. Tap it to open that prayer, or <b>Prayer journal ›</b> to see them all.</li>
+      <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
       <li><b>Witness</b>: the person, place · method (e.g. the Bridge illustration), what you shared, their response, next steps · prayer. Photos can be added too.</li>
@@ -2205,7 +2244,7 @@ function guideHTML(){
     <h4>맨 윗줄 메뉴</h4>
     말씀 · 기도 · 교제 · 증거 · 양육 · 일기장 · 독서를 누르면 아래로 바로가기가 펼쳐져요. 다시 누르거나 바깥을 누르면 닫혀요.
     <ul><li><b>말씀</b>: 읽기 · 암송 · QT · 묵상, 새 기록, 📜 성경 읽기, 📅 오늘 읽기표, 🃏 성경암송 60·180</li>
-      <li><b>기도</b>: 찬양 · 자백 · 감사 · 중보 · 간구, 새 기록</li>
+      <li><b>기도</b>: ✍️ 기도 노트 작성, 📒 기도노트 보기</li>
       <li><b>교제 · 증거 · 양육</b>: 기록 보기, 새 기록</li>
       <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li>
       <li><b>독서</b>: 오늘 읽은 책 기록, 📖 이어 읽기, 독서 기록 보기</li></ul>
@@ -2263,14 +2302,14 @@ function guideHTML(){
       <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
       <li><b>외웠어요 ✓</b>로 진도를 기록하고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
       <li><b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li></ul>`)}
-  ${sec('🙏','기도 기록과 응답',`
-    <ul><li>기도는 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 다섯 가지로 적어요.</li>
-      <li>기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적어요. 기도 내용 칸은 넉넉하게 크고, 글이 길어지면 칸도 따라 커져요.</li>
-      <li>기도 내용 아래 <b>기도 종류</b>에서 찬양 · 자백 · 감사 · 중보 · 간구를 골라요. 저장한 뒤에도 기록을 열어 <b>언제든 바꿀 수 있어요</b>.</li>
-      <li>중보 · 간구에는 그 아래 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나와요. <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
-      <li>기도 화면의 <b>📒 기도노트 보기</b>를 누르면 기도 기록을 날짜순으로 <b>한꺼번에 모아</b> 볼 수 있어요. 종류(찬양 · 자백 · 감사 · 중보 · 간구)와 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 기록을 누르면 바로 열어 고칠 수 있어요.</li>
-      <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li>
-      <li>목록 위의 <b>전체 / 기도 중 / 응답받음</b>으로 걸러 볼 수 있어요.</li></ul>`)}
+  ${sec('🙏','기도노트와 응답',`
+    <ul><li>첫 화면 아래 <b>기도</b>를 누르면 바로 <b>📒 기도노트</b>가 보여요. 내가 적은 기도가 날짜순으로 모여 있어요.</li>
+      <li>기도노트 맨 위의 <b>✍️ 기도 노트 작성</b>을 눌러 새 기도를 적어요. 기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적고, 기도 내용 칸은 글이 길어지면 따라 커져요.</li>
+      <li>기도 내용 아래 <b>태그</b>에서 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 중 하나를 고를 수 있어요. 고르지 않아도 되고, 같은 태그를 다시 누르면 빠져요. 저장한 뒤에도 언제든 바꿀 수 있어요.</li>
+      <li>찬양 · 자백 · 감사가 아닌 기도(중보 · 간구 · 태그 없음)에는 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나오고, <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
+      <li>기도노트 위의 태그 칩(<b>전체 · 찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없음</b>)과 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 🔍 검색으로 찾을 수 있어요. 기록을 누르면 바로 열려 고칠 수 있어요.</li>
+      <li>첫 화면 <b>맥체인 읽기표</b> 아래에 <b>🙏 최근 기도노트</b>가 보여요. 누르면 그 기도가 열리고, <b>기도노트 ›</b>로 전체를 볼 수 있어요.</li>
+      <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
     <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
       <li><b>증거</b>: 대상자, 장소 · 방법(예: 다리 예화), 나눈 내용, 반응, 다음 단계 · 기도 제목. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 전한 장소나 그림 설명을 사진으로 남길 수 있어요.</li>
@@ -2614,6 +2653,9 @@ document.addEventListener('click', async e => {
     case 'review': openReview(); break;
     case 'pnote': PN={sub:'all',ans:'all'}; openSheet(''); renderPNote(); break;
     case 'pnsub': PN.sub=v; renderPNote(); break;
+    case 'ppsub': S.pn.sub=v; render(); break;
+    case 'ppans': S.pn.ans=v; render(); break;
+    case 'ppopen': { const r=RECS.find(x=>x.id===v); if(r) openEditor(r); break; }
     case 'pnans': PN.ans=v; renderPNote(); break;
     case 'pnopen': { const r=RECS.find(x=>x.id===v); if(r){ PN=null; closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
     case 'settings': openSettings(); break;
@@ -2626,7 +2668,7 @@ document.addEventListener('click', async e => {
     case 'copylink': { const u='https://jason5264-creator.github.io/Basic-life-in-Christ/'; try{ await navigator.clipboard.writeText(u); toast(HUB.en?'Link copied':'링크를 복사했어요'); }catch(e){ prompt(HUB.en?'Copy this link':'이 링크를 복사하세요', u); } break; }
     case 'gohome': S.tab='today'; S.wk=0; S.q=''; closeSheet(); window.scrollTo(0,0); break;
     case 'delrec': if(confirm('이 기록과 녹음을 삭제할까요?')){ ED.deleted=true; closeSheet(); } break;
-    case 'esub': ED.r.sub=v; queueSave(); renderEditor(); break;
+    case 'esub': ED.r.sub = (ED.r.cat==='prayer' && ED.r.sub===v) ? '' : v; queueSave(); renderEditor(); break;
     case 'sel': { const [k,o]=v.split('|'); ED.r.f[k]=o; queueSave(); renderEditor(); break; }
     case 'dict': dictate(v, t); break;
     case 'rec': if(REC){ await stopRec(); renderClips(); } else startRec(); break;
