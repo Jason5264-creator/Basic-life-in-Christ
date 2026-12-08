@@ -259,6 +259,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appNote .pnk{font-size:12.5px;color:var(--mut,#888);margin-bottom:4px}
 #appNote .pnt{font-weight:700;font-size:16px;margin-bottom:4px}
 #appNote .pnx{line-height:1.65;white-space:normal}
+#appNote .rnl{font-size:12.5px;color:var(--c);font-weight:700}
 #appNote .ptag{display:inline-block;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700}
 #appNote .plast .pnitem{margin-bottom:0}
 #appNote .plast .pnx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -589,7 +590,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.49',
+  version:'2.3.50',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -818,7 +819,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1639,7 +1640,7 @@ function renderCat(c){
   if(c==='prayer' && (sub==='inter'||sub==='petition'))
     h += `<div class="chips mt">${[['all','전체'],['open','기도 중'],['ans','응답받음']].map(([k,n]) => `<button class="chip sm ${S.pfilter===k?'on':''}" data-a="pf" data-v="${k}">${n}</button>`).join('')}</div>`;
   h += `<div class="row mt"><button class="btn primary grow" data-a="new" data-v="${c}|${sub}">+ 새 ${sub?subName(c,sub):C.name} 기록</button>
-    ${c==='word'&&sub==='memo' ? '<button class="btn" data-a="review">🃏 복습</button>' : ''}${c==='prayer' ? '<button class="btn" data-a="pnote">📒 기도노트 보기</button>' : ''}</div>${c==='word'&&sub==='memo' ? memoCard() : ''}</div>
+    ${c==='word'&&sub==='memo' ? '<button class="btn" data-a="review">🃏 복습</button>' : ''}${c==='word'&&RN_SUBS.includes(sub) ? `<button class="btn" data-a="rnote" data-v="${sub}">📒 기록 보기</button>` : ''}${c==='prayer' ? '<button class="btn" data-a="pnote">📒 기도노트 보기</button>' : ''}</div>${c==='word'&&sub==='memo' ? memoCard() : ''}</div>
     <input class="search" id="q" placeholder="🔍 ${C.name} 기록 검색" value="${esc(S.q)}"><div id="list"></div>`;
   $('#main').innerHTML = h;
   renderList();
@@ -1854,6 +1855,25 @@ function dictate(k, btn){
 let RV = null, RVaudio = null;
 /* 기도노트: 기도 기록을 한꺼번에 모아 보기 */
 let PN=null;
+/* 📒 말씀 기록 보기: 읽기 · QT · 묵상 기록을 날짜순으로 내용까지 모아 보기 */
+const RN_SUBS=['read','qt','med'];
+let RN=null;
+function renderRNote(){
+  const C=CATS.word, sheet=$('#sheet'), nl=t=>esc(t).replace(/\n/g,'<br>');
+  const L=RECS.filter(r=>r.cat==='word' && r.sub===RN.sub).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  let h=`<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📒 ${subName('word',RN.sub)} 기록</div></div><div class="ebody pnote" style="--c:${C.color}">
+    <div class="chips">${RN_SUBS.map(k=>`<button class="chip ${RN.sub===k?'on':''}" data-a="rnsub" data-v="${k}">${subName('word',k)}</button>`).join('')}</div>
+    <div class="small mut mt">${L.length}개</div>`;
+  let cur='';
+  for(const r of L){
+    if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; }
+    const fs=schemaOf(r), f=r.f||{}, head=fs[0]&&fs[0].type==='line' ? String(f[fs[0].k]||'').trim() : '';
+    const body=fs.slice(head||(fs[0]&&fs[0].type==='line')?1:0).map(x=>{ const v=typeof f[x.k]==='string'?f[x.k].trim():''; return v?`<div class="pnx"><b class="rnl">${x.label.split(' — ')[0]}</b><br><span data-noi18n>${nl(v)}</span></div>`:''; }).join('');
+    h+=`<div class="pnitem" data-a="pnopen" data-v="${r.id}">${head?`<div class="pnt" data-noi18n>${nl(head)}</div>`:''}${body}</div>`;
+  }
+  if(!L.length) h+=`<div class="empty">아직 기록이 없어요.</div>`;
+  sheet.innerHTML=h+`</div>`;
+}
 function renderPNote(){
   const C=CATS.prayer, sheet=$('#sheet');
   let L=RECS.filter(r=>r.cat==='prayer' && (PN.sub==='all'||r.sub===PN.sub));
@@ -2055,6 +2075,7 @@ function guideHTML_EN(back){
       <li><b>Memory</b>: reference · topic · text. Type just the reference and tap <b>✍️ Fill in verse text</b> to bring in the text from the Bible.</li>
       <li><b>QT</b>: write Observation → Insight → Application → Prayer.</li>
       <li><b>Meditation</b>: what you meditated on from one verse.</li>
+      <li>On the Reading · QT · Meditation screens, tap <b>📒 View entries</b> to the right of <b>+ New entry</b> to see all your entries by date, <b>with their full content</b>. Switch with the Reading · QT · Meditation chips at the top; tap an entry to open and edit it.</li>
       <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li></ul>`)}
   ${sec('🃏','Memory review',`
     <h4>Reviewing your own memory verses</h4>
@@ -2312,6 +2333,7 @@ function guideHTML(){
       <li><b>암송</b>: 구절 주소 · 주제 · 본문. <b>✍️ 구절 본문 채우기</b>로 주소만 적으면 본문을 성경에서 가져와요.</li>
       <li><b>QT</b>: 관찰 → 깨달음 → 적용 → 기도 순서로 적어요.</li>
       <li><b>묵상</b>: 한 구절을 붙잡고 묵상한 내용.</li>
+      <li>읽기 · QT · 묵상 화면에서 <b>+ 새 기록</b> 오른쪽의 <b>📒 기록 보기</b>를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 읽기 · QT · 묵상 칩으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
       <li>주소 칸 아래 <b>📖 성경에서 열기</b>로 그 구절을 바로 열어요.</li></ul>`)}
   ${sec('🃏','암송 복습',`
     <h4>내가 기록한 암송 구절 복습</h4>
@@ -2677,12 +2699,14 @@ document.addEventListener('click', async e => {
     case 'pf': S.pfilter=v; render(); break;
     case 'review': openReview(); break;
     case 'pnote': PN={sub:'all',ans:'all'}; openSheet(''); renderPNote(); break;
+    case 'rnote': RN={sub:v}; openSheet(''); renderRNote(); break;
+    case 'rnsub': RN.sub=v; renderRNote(); $('#sheet').scrollTop=0; break;
     case 'pnsub': PN.sub=v; renderPNote(); break;
     case 'ppsub': S.pn.sub=v; render(); break;
     case 'ppans': S.pn.ans=v; render(); break;
     case 'ppopen': { const r=RECS.find(x=>x.id===v); if(r) openEditor(r); break; }
     case 'pnans': PN.ans=v; renderPNote(); break;
-    case 'pnopen': { const r=RECS.find(x=>x.id===v); if(r){ PN=null; closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
+    case 'pnopen': { const r=RECS.find(x=>x.id===v); if(r){ PN=null; RN=null; closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
     case 'settings': openSettings(); break;
     case 'lang': if(v===HUB.lang) break; HUB.setLang(v);
       try{ const cur=localStorage.getItem('mv-tr'), en=['"web"','"kjv"'].includes(cur); if(v==='en' && !en) localStorage.setItem('mv-tr','"web"'); if(v==='ko' && en) localStorage.setItem('mv-tr','"krv"'); }catch(e){}
