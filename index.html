@@ -19,6 +19,11 @@ body.app-bible{background:#f6f2ea}
 body.app-memo{background:#faf8f4}
 @media(prefers-color-scheme:dark){body.app-memo{background:#17181a}}
 .app-off{display:none!important}
+html.fc #appNote{--navy:var(--frame)}
+html.fc #appBible{--accent:var(--frame)}
+@media(prefers-color-scheme:light){html.fc #appMemo{--ac:var(--frame)}}
+html.uf #appNote,html.uf #appBible,html.uf #appMemo,html.uf #instAsk{font-family:var(--ufont)!important}
+.fcsw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:5px;vertical-align:-3px;box-shadow:0 0 0 1.5px #fff}
 #bgPic{position:fixed;inset:0;z-index:-1;pointer-events:none;background-attachment:scroll}
 #bgPic::after{content:'';position:absolute;inset:0}
 body.app-bible #bgPic::after{background:rgba(255,253,248,.62)}
@@ -546,7 +551,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.41',
+  version:'2.3.42',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -586,6 +591,20 @@ window.HUB = {
     let pic=document.getElementById('bgPic'); if(!pic){ pic=document.createElement('div'); pic.id='bgPic'; document.body.prepend(pic); }
     if(!t){ el.classList.remove('thm'); pic.style.background=''; HUB.setBg(HUB.bg()); return; }
     el.classList.add('thm'); pic.style.background=t[3]+','+t[2]; el.style.setProperty('--userbg', t[4]); },
+  FRAMES:[['navy','남색','#1f3a5f'],['walnut','호두나무','#5a3a22'],['wine','포도주','#6d2638'],['forest','숲 초록','#2f5d3a'],['purple','보라','#4b3a72'],['teal','청록','#1f5f66'],['blue','파랑','#2d5f9a'],['ink','먹색','#2b2d31']],
+  UFONTS:[['sys','기본 고딕','-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif',''],['nsk','본고딕','"Noto Sans KR",sans-serif','Noto+Sans+KR:wght@400;700;800'],['ngt','나눔고딕','"Nanum Gothic",sans-serif','Nanum+Gothic:wght@400;700;800'],['gdd','고운돋움','"Gowun Dodum",sans-serif','Gowun+Dodum'],['ibm','IBM 플렉스','"IBM Plex Sans KR",sans-serif','IBM+Plex+Sans+KR:wght@400;600;700'],['jua','주아 (둥근)','"Jua",sans-serif','Jua'],['nmj','나눔명조','"Nanum Myeongjo",serif','Nanum+Myeongjo:wght@400;700;800'],['gbt','고운바탕','"Gowun Batang",serif','Gowun+Batang:wght@400;700'],['gaegu','개구 (손글씨)','"Gaegu",sans-serif','Gaegu:wght@400;700']],
+  pref(k,d,list){ let v=d; try{ v=localStorage.getItem(k)||d; }catch(e){} return list.some(x=>x[0]===v)?v:d; },
+  frame(){ return HUB.pref('hub-frame','navy',HUB.FRAMES); },
+  ufont(){ return HUB.pref('hub-ufont','sys',HUB.UFONTS); },
+  frameColor(){ return (HUB.FRAMES.find(x=>x[0]===HUB.frame())||HUB.FRAMES[0])[2]; },
+  loadUFont(f){ if(!f||!f[3]||document.getElementById('uf-'+f[0])) return; const l=document.createElement('link'); l.id='uf-'+f[0]; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family='+f[3]+'&display=swap'; document.head.appendChild(l); },
+  setFrame(id){ try{ localStorage.setItem('hub-frame', id); }catch(e){} HUB.paintLook(); },
+  setUFont(id){ try{ localStorage.setItem('hub-ufont', id); }catch(e){} HUB.paintLook(); },
+  paintLook(){ const el=document.documentElement, fr=HUB.frame(), uf=HUB.UFONTS.find(x=>x[0]===HUB.ufont());
+    el.classList.toggle('fc', fr!=='navy'); el.style.setProperty('--frame', HUB.frameColor());
+    el.classList.toggle('uf', uf[0]!=='sys'); el.style.setProperty('--ufont', uf[2]); HUB.loadUFont(uf);
+    const m=document.querySelector('meta[name=theme-color]'); if(m && HUB.cur && HUB.cur!=='bible') m.content=HUB.tc(HUB.cur); },
+  tc(n){ return n==='bible' ? '#f6f2ea' : (HUB.frame()!=='navy' ? HUB.frameColor() : (n==='memo' ? '#2f6f5e' : '#1f3a5f')); },
   bg(){ let v='ivory'; try{ v=localStorage.getItem('hub-bg')||'ivory'; }catch(e){} return HUB.BGS.some(b=>b[0]===v)?v:'ivory'; },
   setBg(id){ try{ localStorage.setItem('hub-bg', id); }catch(e){} const b=HUB.BGS.find(x=>x[0]===id)||HUB.BGS[0]; document.documentElement.style.setProperty('--userbg', b[2]); },
   setZoom(z){ try{ localStorage.setItem('hub-zoom', z); }catch(e){} document.body.style.zoom = z===100 ? '' : (z/100); },
@@ -596,7 +615,7 @@ window.HUB = {
     const IDS={note:'appNote',bible:'appBible',memo:'appMemo'}, TC={note:'#1f3a5f',bible:'#f6f2ea',memo:'#2f6f5e'};
     for(const k in IDS) document.getElementById(IDS[k]).classList.toggle('app-off', n!==k);
     document.body.className='app-'+n;
-    document.querySelector('meta[name=theme-color]').content = TC[n];
+    document.querySelector('meta[name=theme-color]').content = HUB.tc(n);
     this.cur=n; try{ localStorage.setItem('hub-app', n); }catch(e){}
     if(n==='note' && this.note) this.note.refresh();
     if(n==='bible' && this.bible) this.bible.refresh();
@@ -614,7 +633,7 @@ HUB.applyUpdate = async () => {
   location.reload();
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
-HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg()); HUB.paintTheme();
+HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg()); HUB.paintTheme(); HUB.paintLook();
 </script>
 <script>
 /* ===== 사용 언어 (한국어 / English) =====
@@ -766,7 +785,7 @@ Object.assign(D, {
 '💾 백업':'💾 Backup','📤 백업 바로 보내기 (카톡 · 드라이브 · 메일)':'📤 Send backup now (messenger · Drive · email)','💾 백업 파일로 저장하기':'💾 Save backup file','📂 백업 파일 가져오기':'📂 Import backup file','📝 글로만 내보내기 (읽기용 .txt)':'📝 Export as text only (.txt for reading)',
 '⏰ 백업 알림':'⏰ Backup reminder','마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.':'If this much time passes after your last backup, the home screen will remind you.',
 '앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.':'Changes the size of all text and buttons. 📜 Bible text can be enlarged separately in Bible ⚙ Settings.',
-'작게':'Small','구절 주소도 누르면 가려지고, 다시 누르면 보여요':'Tap the reference to hide it, tap again to show it','🎨 배경색':'🎨 Background color','🖼 배경 그림':'🖼 Background picture','✨ 자동':'✨ Auto','계절':'Seasons','교회 절기':'Church seasons','봄':'Spring','여름':'Summer','가을':'Autumn','겨울':'Winter','대림절':'Advent','성탄절':'Christmas','주현절':'Epiphany','사순절':'Lent','부활절':'Easter','성령강림절':'Pentecost','창조절':'Creation season','추수감사절':'Thanksgiving','노트 화면 바탕색을 골라요.':'Choose the background color of the Notes screens.','아이보리':'Ivory','흰색':'White','하늘':'Sky','연두':'Mint','분홍':'Pink','라벤더':'Lavender','베이지':'Beige','회색':'Gray','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
+'작게':'Small','구절 주소도 누르면 가려지고, 다시 누르면 보여요':'Tap the reference to hide it, tap again to show it','🎨 배경색':'🎨 Background color','🖌 앱 테두리 색':'🖌 App frame color','남색':'Navy','호두나무':'Walnut','포도주':'Wine','숲 초록':'Forest green','청록':'Teal','보라':'Purple','파랑':'Blue','먹색':'Charcoal','🔤 글씨체':'🔤 Typeface','기본 고딕':'Default sans','본고딕':'Noto Sans','나눔고딕':'Nanum Gothic','고운돋움':'Gowun Dodum','IBM 플렉스':'IBM Plex','주아 (둥근)':'Jua (round)','나눔명조':'Nanum Myeongjo','고운바탕':'Gowun Batang','개구 (손글씨)':'Gaegu (handwriting)','🖼 배경 그림':'🖼 Background picture','✨ 자동':'✨ Auto','계절':'Seasons','교회 절기':'Church seasons','봄':'Spring','여름':'Summer','가을':'Autumn','겨울':'Winter','대림절':'Advent','성탄절':'Christmas','주현절':'Epiphany','사순절':'Lent','부활절':'Easter','성령강림절':'Pentecost','창조절':'Creation season','추수감사절':'Thanksgiving','노트 화면 바탕색을 골라요.':'Choose the background color of the Notes screens.','아이보리':'Ivory','흰색':'White','하늘':'Sky','연두':'Mint','분홍':'Pink','라벤더':'Lavender','베이지':'Beige','회색':'Gray','보통':'Normal','크게':'Large','🧭 베이식 Life':'🧭 Basic Life','베이식 Life':'Basic Life','더 크게':'Larger','아주 크게':'Largest','🔠 글자 크기':'🔠 Text size','글자 크기':'Text size',
 '🔄 앱 버전':'🔄 App version','지금 버전':'Current version','✓ 최신 버전이에요':'✓ You have the latest version','🔍 새 버전 확인':'🔍 Check for updates','확인 중…':'Checking…',
 '📲 앱으로 설치':'📲 Install as app','홈 화면에 아이콘을 만들어 앱처럼 열 수 있어요. 한 번 열어 두면 인터넷이 없어도 쓸 수 있어요.':'Add an icon to your home screen and open it like an app. Once opened, it works without internet.',
 '📲 홈 화면에 설치하기':'📲 Install on home screen','✓ 앱으로 설치되어 있어요':'✓ Installed as an app',
@@ -1850,6 +1869,14 @@ async function openSettings(inPlace){
       <div class="chips" id="thChips3">${HUB.THEMES.slice(4).map(t=>`<button class="chip sm ${HUB.theme()===t[0]?'on':''}" data-a="theme" data-v="${t[0]}"><span class="thsw" style='background:${t[3]},${t[2]}'></span>${t[1]}</button>`).join('')}</div>
       <div class="small mut mt" id="thNow" data-noi18n>${HUB.theme()==='auto'?(n=>HUB.en?`Today: <b>${HUB.I18N[n]||n}</b>`:`오늘은 <b>${n}</b> 그림이에요.`)((HUB.THEMES.find(t=>t[0]===HUB.autoTheme())||['',''])[1]):''}</div>
     </div>
+    <div class="card"><div class="ctitle">🖌 앱 테두리 색</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Color of the top bar, buttons and tabs in the whole app.':'앱 전체의 맨 윗줄 · 단추 · 탭 색을 바꿔요.'}</div>
+      <div class="chips mt" id="frChips">${HUB.FRAMES.map(([id,n,c])=>`<button class="chip sm ${HUB.frame()===id?'on':''}" data-a="frame" data-v="${id}"><span class="fcsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
+    </div>
+    <div class="card"><div class="ctitle">🔤 글씨체</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Typeface of the whole app. (The Bible text keeps its own typeface in Bible › Settings.) Other typefaces download once, so the first time needs the internet.':'앱 전체 글씨체를 바꿔요. (성경 본문 글씨체는 성경 › 설정에서 따로 골라요.) 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.'}</div>
+      <div class="chips mt" id="ufChips">${HUB.UFONTS.map(f=>(HUB.loadUFont(f),`<button class="chip sm ${HUB.ufont()===f[0]?'on':''}" data-a="ufont" data-v="${f[0]}" style='font-family:${f[2]}'>${f[1]}</button>`)).join('')}</div>
+    </div>
     <div class="card"><div class="ctitle">🔄 앱 버전</div>
       <div class="small mt">지금 버전 <b>${HUB.version}</b></div>
       <div id="verBox">${verBoxHTML()}</div>
@@ -1902,6 +1929,7 @@ function guideHTML_EN(back){
     <h4>Home screen (🏠 Today)</h4>
     <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture. The default logo is the wheel “The Obedient Christian in Action”: <b>Christ Jesus at the center</b>, with the Word, prayer, fellowship and witnessing as its four spokes. <b>Default</b> brings it back.</li>
     <li><b>🖼 Background picture</b>: in ⚙️ Settings, choose a picture under the whole app (Notes · Bible · Memory): the seasons (spring · summer · autumn · winter) and the church seasons (Advent · Christmas · Epiphany · Lent · Easter · Pentecost · Creation season · Thanksgiving). <b>✨ Auto</b> switches by itself to the church season or season for today (Easter is worked out each year). <b>None</b> uses only the 🎨 background color.</li>
+    <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons and tabs in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to pick from a calendar. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
       <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
@@ -2156,6 +2184,7 @@ function guideHTML(){
     <h4>첫 화면 (🏠 오늘)</h4>
     <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요. 기본 로고는 "순종하는 그리스도인의 삶(The Obedient Christian in Action)" 수레바퀴예요. <b>가운데 그리스도 예수</b>, 네 바퀴살은 말씀 · 기도 · 교제 · 증거예요. <b>기본으로</b>를 누르면 다시 이 로고가 돼요.</li>
     <li><b>🖼 배경 그림</b>: ⚙️ 설정에서 앱 전체(노트 · 성경 · 암송) 바탕 그림을 골라요. 계절(봄 · 여름 · 가을 · 겨울)과 교회 절기(대림절 · 성탄절 · 주현절 · 사순절 · 부활절 · 성령강림절 · 창조절 · 추수감사절)가 있어요. <b>✨ 자동</b>을 고르면 오늘 날짜에 맞춰 절기나 계절 그림으로 저절로 바뀌어요 (부활절 날짜도 해마다 계산해요). <b>없음</b>을 고르면 🎨 배경색만 써요.</li>
+    <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
@@ -2586,6 +2615,8 @@ document.addEventListener('click', async e => {
     case 'setname': HUB.setName($('#nameIn').value); toast(HUB.name()?'이름을 저장했어요':'이름을 지웠어요'); break;
     case 'bg': HUB.setTheme('none'); HUB.setBg(v); openSettings(true); break;
     case 'theme': HUB.setTheme(v); openSettings(true); break;
+    case 'frame': HUB.setFrame(v); openSettings(true); break;
+    case 'ufont': HUB.setUFont(v); openSettings(true); break;
     case 'zoom': HUB.setZoom(+v); document.querySelectorAll('#zoomChips .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); break;
     case 'memo60': HUB.showApp('memo'); break;
     case 'bplan': HUB.showApp('bible'); HUB.bible.openDay(v); break;
