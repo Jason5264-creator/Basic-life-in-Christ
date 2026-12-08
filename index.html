@@ -583,7 +583,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.46',
+  version:'2.3.47',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1380,7 +1380,8 @@ function menuLinks(c){
   }
   if(c==='prayer') return [['✍️ 기도 노트 작성','new','prayer|',1],['📒 기도노트 보기','gosub','prayer|']];
   let L = C.subs.length ? C.subs.map(([s,n]) => [n,'gosub',`${c}|${s}`]) : [[`${C.icon} ${C.name} 기록 보기`,'gosub',`${c}|`]];
-  L.push([`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?S.sub[c]:''}`,1]);
+  const nw=[`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?S.sub[c]:''}`,1];
+  if(C.subs.length) L.push(nw); else L.unshift(nw);   // 교제 · 증거 · 양육: 새 기록이 왼쪽
   if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']);
   return L;
 }
@@ -2003,7 +2004,7 @@ function guideHTML_EN(back){
     Tap Word · Prayer · Fellowship · Witness · Discipleship · Journal · Reading to open shortcuts below it. Tap again, or tap outside, to close.
     <ul><li><b>Word</b>: Reading · Memory · QT · Meditation, new entry, 📜 Read the Bible, 📅 Today's plan, 🃏 Scripture memory 60·180</li>
       <li><b>Prayer</b>: ✍️ Write a prayer, 📒 Prayer journal</li>
-      <li><b>Fellowship · Witness · Discipleship</b>: view entries, new entry</li>
+      <li><b>Fellowship · Witness · Discipleship</b>: new entry, view entries</li>
       <li><b>Journal</b>: write today's journal, view journal list</li>
       <li><b>Reading</b>: record today's book, 📖 continue reading, view reading log</li></ul>
     <h4>Home screen (🏠 Today)</h4>
@@ -2259,7 +2260,7 @@ function guideHTML(){
     말씀 · 기도 · 교제 · 증거 · 양육 · 일기장 · 독서를 누르면 아래로 바로가기가 펼쳐져요. 다시 누르거나 바깥을 누르면 닫혀요.
     <ul><li><b>말씀</b>: 읽기 · 암송 · QT · 묵상, 새 기록, 📜 성경 읽기, 📅 오늘 읽기표, 🃏 성경암송 60·180</li>
       <li><b>기도</b>: ✍️ 기도 노트 작성, 📒 기도노트 보기</li>
-      <li><b>교제 · 증거 · 양육</b>: 기록 보기, 새 기록</li>
+      <li><b>교제 · 증거 · 양육</b>: 새 기록, 기록 보기</li>
       <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li>
       <li><b>독서</b>: 오늘 읽은 책 기록, 📖 이어 읽기, 독서 기록 보기</li></ul>
     <h4>첫 화면 (🏠 오늘)</h4>
