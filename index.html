@@ -540,7 +540,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.37',
+  version:'2.3.38',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2032,7 +2032,7 @@ function guideHTML_EN(back){
     <h4>What doesn't work</h4>
     <ul><li><b>Locked (paid / copyrighted) modules</b>: theWord .ontx · .otx · .ntx and encrypted e-Sword modules can't be read.</li>
       <li>Old e-Sword <b>.bbl</b> (version 8 or earlier), and commentary or dictionary modules (they aren't Bible text).</li>
-      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). To keep a copy, use <b>💾 Save my imported Bibles as files</b> above.</li></ul>
+      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). To keep a copy, use <b>💾 Save my imported Bibles as files</b> above, or the <b>💾</b> next to each translation to save just one.</li></ul>
     <div class="tip">💡 Please use only freely available Bibles, for personal devotion. Copyrighted translations may be used only with the rights holder's permission.</div>`)}
   ${sec('📲','Install as an app',`
     Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
@@ -2066,7 +2066,7 @@ function guideHTML_EN(back){
       <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
     <h4>Other buttons</h4>
     <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included). On Android a <b>Download</b> prompt appears at the bottom — tap <b>[Download]</b> to save it to your Downloads folder.</li>
-      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be kept as files with <b>💾 Save my imported Bibles as files</b> in 📜 Bible › ⚙︎ Settings.</li>
+      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be kept as files with <b>💾 Save my imported Bibles as files</b> (or the <b>💾</b> next to each translation) in 📜 Bible › ⚙︎ Settings.</li>
       <li>If <b>📤 Send backup now</b> doesn't open the share sheet and the button changes to <b>“Ready — tap again to share”</b>, just tap it once more.</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
@@ -2284,7 +2284,7 @@ function guideHTML(){
     <h4>안 되는 것</h4>
     <ul><li><b>잠긴(유료 · 저작권) 모듈</b>: theWord의 .ontx · .otx · .ntx, 암호가 걸린 e-Sword 모듈은 읽을 수 없어요.</li>
       <li>예전 e-Sword <b>.bbl</b>(버전 8 이하), 주석 · 사전 모듈은 성경 본문이 아니라서 안 돼요.</li>
-      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 파일로 보관하려면 위의 <b>💾 가져온 성경 모두 저장</b>을 써요.</li></ul>
+      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 파일로 보관하려면 위의 <b>💾 가져온 성경 모두 저장</b>이나, 역본마다 있는 <b>💾</b>로 하나씩 저장해요.</li></ul>
     <div class="tip">💡 무료로 공개된 성경만 개인 묵상용으로 써 주세요. 저작권이 있는 번역본은 권리자가 허락한 경우에만 쓸 수 있어요.</div>`)}
   ${sec('📲','앱으로 설치',`
     주소: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
@@ -2318,7 +2318,7 @@ function guideHTML(){
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
     <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요) 안드로이드에서는 화면 아래 <b>다운로드</b> 창이 뜨는데, 거기서 <b>[다운로드]</b>를 눌러야 폰의 다운로드 폴더에 저장돼요.</li>
-      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정의 <b>💾 가져온 성경 모두 저장</b>으로 따로 보관할 수 있어요.</li>
+      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정의 <b>💾 가져온 성경 모두 저장</b>(또는 역본마다 있는 <b>💾</b>)으로 따로 보관할 수 있어요.</li>
       <li><b>📤 바로 보내기</b>를 눌렀는데 보내기 창이 안 뜨고 버튼이 <b>"준비됐어요 — 한 번 더 눌러 보내기"</b>로 바뀌면, 한 번 더 누르면 돼요.</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
