@@ -178,6 +178,34 @@ html[lang=en] #appNote #topmenu button{flex:0 0 auto;font-size:14px;padding:8px 
 #appNote .mevtext{cursor:pointer;position:relative;margin:22px 4px 0!important;padding:4px 0;font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-size:21px;line-height:1.75;font-weight:700;word-break:keep-all;text-align:center;letter-spacing:-.2px}
 #appNote .mevtext::before{content:'“';position:absolute;left:-8px;top:-30px;font-size:64px;line-height:1;opacity:.18;font-family:Georgia,serif}
 #appNote .mevref{text-align:center!important;margin-top:14px!important}
+html[data-frame=walnut] #appNote .mev.morning{background:linear-gradient(160deg,#fbf1e4 0%,#f3dcc0 55%,#e7c39c 100%);color:#4a2c14}
+html[data-frame=walnut] #appNote .mev.morning .mevtabs button.on{color:#7a4a22}
+html[data-frame=walnut] #appNote .mev.evening{background:linear-gradient(160deg,#6a4529 0%,#4a2e1a 55%,#2e1b0e 100%)}
+html[data-frame=walnut] #appNote .evening .mevtabs button.on{color:#4a2e1a}
+html[data-frame=wine] #appNote .mev.morning{background:linear-gradient(160deg,#fdf0f2 0%,#f7d6dd 55%,#efbcc8 100%);color:#5a1a2a}
+html[data-frame=wine] #appNote .mev.morning .mevtabs button.on{color:#8a2a42}
+html[data-frame=wine] #appNote .mev.evening{background:linear-gradient(160deg,#7a2c40 0%,#57192b 55%,#3a0f1c 100%)}
+html[data-frame=wine] #appNote .evening .mevtabs button.on{color:#57192b}
+html[data-frame=forest] #appNote .mev.morning{background:linear-gradient(160deg,#f2f8ec 0%,#dcedcf 55%,#c4e0b1 100%);color:#22401f}
+html[data-frame=forest] #appNote .mev.morning .mevtabs button.on{color:#2f5d3a}
+html[data-frame=forest] #appNote .mev.evening{background:linear-gradient(160deg,#3a6b46 0%,#24452c 55%,#14291a 100%)}
+html[data-frame=forest] #appNote .evening .mevtabs button.on{color:#24452c}
+html[data-frame=purple] #appNote .mev.morning{background:linear-gradient(160deg,#f5f0fb 0%,#e5daf4 55%,#d3c3ec 100%);color:#36265a}
+html[data-frame=purple] #appNote .mev.morning .mevtabs button.on{color:#4b3a72}
+html[data-frame=purple] #appNote .mev.evening{background:linear-gradient(160deg,#574484 0%,#392b5e 55%,#22193b 100%)}
+html[data-frame=purple] #appNote .evening .mevtabs button.on{color:#392b5e}
+html[data-frame=teal] #appNote .mev.morning{background:linear-gradient(160deg,#eef8f8 0%,#d3ecec 55%,#b8dfe0 100%);color:#143f44}
+html[data-frame=teal] #appNote .mev.morning .mevtabs button.on{color:#1f5f66}
+html[data-frame=teal] #appNote .mev.evening{background:linear-gradient(160deg,#26717a 0%,#184a50 55%,#0d2d31 100%)}
+html[data-frame=teal] #appNote .evening .mevtabs button.on{color:#184a50}
+html[data-frame=blue] #appNote .mev.morning{background:linear-gradient(160deg,#eef5fd 0%,#d6e6f8 55%,#bcd5f2 100%);color:#1c3c66}
+html[data-frame=blue] #appNote .mev.morning .mevtabs button.on{color:#2d5f9a}
+html[data-frame=blue] #appNote .mev.evening{background:linear-gradient(160deg,#3568a6 0%,#22477a 55%,#132b4d 100%)}
+html[data-frame=blue] #appNote .evening .mevtabs button.on{color:#22477a}
+html[data-frame=ink] #appNote .mev.morning{background:linear-gradient(160deg,#f6f5f2 0%,#e6e4df 55%,#d3d0c9 100%);color:#2b2d31}
+html[data-frame=ink] #appNote .mev.morning .mevtabs button.on{color:#2b2d31}
+html[data-frame=ink] #appNote .mev.evening{background:linear-gradient(160deg,#4a4d54 0%,#2f3136 55%,#18191c 100%)}
+html[data-frame=ink] #appNote .evening .mevtabs button.on{color:#2f3136}
 html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdprev p{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",var(--bfont,serif);word-break:normal}
 #appNote .mevload{font-size:15px;opacity:.7;font-weight:400}
 #appNote .mevref{position:relative;text-align:right;font-weight:800;font-size:14.5px;margin-top:10px}
@@ -551,7 +579,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.42',
+  version:'2.3.43',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -601,7 +629,7 @@ window.HUB = {
   setFrame(id){ try{ localStorage.setItem('hub-frame', id); }catch(e){} HUB.paintLook(); },
   setUFont(id){ try{ localStorage.setItem('hub-ufont', id); }catch(e){} HUB.paintLook(); },
   paintLook(){ const el=document.documentElement, fr=HUB.frame(), uf=HUB.UFONTS.find(x=>x[0]===HUB.ufont());
-    el.classList.toggle('fc', fr!=='navy'); el.style.setProperty('--frame', HUB.frameColor());
+    el.classList.toggle('fc', fr!=='navy'); el.dataset.frame=fr; el.style.setProperty('--frame', HUB.frameColor());
     el.classList.toggle('uf', uf[0]!=='sys'); el.style.setProperty('--ufont', uf[2]); HUB.loadUFont(uf);
     const m=document.querySelector('meta[name=theme-color]'); if(m && HUB.cur && HUB.cur!=='bible') m.content=HUB.tc(HUB.cur); },
   tc(n){ return n==='bible' ? '#f6f2ea' : (HUB.frame()!=='navy' ? HUB.frameColor() : (n==='memo' ? '#2f6f5e' : '#1f3a5f')); },
@@ -1870,7 +1898,7 @@ async function openSettings(inPlace){
       <div class="small mut mt" id="thNow" data-noi18n>${HUB.theme()==='auto'?(n=>HUB.en?`Today: <b>${HUB.I18N[n]||n}</b>`:`오늘은 <b>${n}</b> 그림이에요.`)((HUB.THEMES.find(t=>t[0]===HUB.autoTheme())||['',''])[1]):''}</div>
     </div>
     <div class="card"><div class="ctitle">🖌 앱 테두리 색</div>
-      <div class="small mut mt" data-noi18n>${HUB.en?'Color of the top bar, buttons and tabs in the whole app.':'앱 전체의 맨 윗줄 · 단추 · 탭 색을 바꿔요.'}</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Color of the top bar, buttons, tabs and the Morning · Evening card in the whole app.':'앱 전체의 맨 윗줄 · 단추 · 탭 · 아침 · 저녁 말씀 카드 색을 바꿔요.'}</div>
       <div class="chips mt" id="frChips">${HUB.FRAMES.map(([id,n,c])=>`<button class="chip sm ${HUB.frame()===id?'on':''}" data-a="frame" data-v="${id}"><span class="fcsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
     </div>
     <div class="card"><div class="ctitle">🔤 글씨체</div>
@@ -1929,7 +1957,7 @@ function guideHTML_EN(back){
     <h4>Home screen (🏠 Today)</h4>
     <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture. The default logo is the wheel “The Obedient Christian in Action”: <b>Christ Jesus at the center</b>, with the Word, prayer, fellowship and witnessing as its four spokes. <b>Default</b> brings it back.</li>
     <li><b>🖼 Background picture</b>: in ⚙️ Settings, choose a picture under the whole app (Notes · Bible · Memory): the seasons (spring · summer · autumn · winter) and the church seasons (Advent · Christmas · Epiphany · Lent · Easter · Pentecost · Creation season · Thanksgiving). <b>✨ Auto</b> switches by itself to the church season or season for today (Easter is worked out each year). <b>None</b> uses only the 🎨 background color.</li>
-    <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons and tabs in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
+    <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to pick from a calendar. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
       <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
@@ -2184,7 +2212,7 @@ function guideHTML(){
     <h4>첫 화면 (🏠 오늘)</h4>
     <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요. 기본 로고는 "순종하는 그리스도인의 삶(The Obedient Christian in Action)" 수레바퀴예요. <b>가운데 그리스도 예수</b>, 네 바퀴살은 말씀 · 기도 · 교제 · 증거예요. <b>기본으로</b>를 누르면 다시 이 로고가 돼요.</li>
     <li><b>🖼 배경 그림</b>: ⚙️ 설정에서 앱 전체(노트 · 성경 · 암송) 바탕 그림을 골라요. 계절(봄 · 여름 · 가을 · 겨울)과 교회 절기(대림절 · 성탄절 · 주현절 · 사순절 · 부활절 · 성령강림절 · 창조절 · 추수감사절)가 있어요. <b>✨ 자동</b>을 고르면 오늘 날짜에 맞춰 절기나 계절 그림으로 저절로 바뀌어요 (부활절 날짜도 해마다 계산해요). <b>없음</b>을 고르면 🎨 배경색만 써요.</li>
-    <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
+    <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
