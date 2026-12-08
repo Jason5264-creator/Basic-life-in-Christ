@@ -583,7 +583,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.45',
+  version:'2.3.46',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -639,6 +639,13 @@ window.HUB = {
   tc(n){ return n==='bible' ? '#f6f2ea' : (HUB.frame()!=='navy' ? HUB.frameColor() : (n==='memo' ? '#2f6f5e' : '#1f3a5f')); },
   bg(){ let v='ivory'; try{ v=localStorage.getItem('hub-bg')||'ivory'; }catch(e){} return HUB.BGS.some(b=>b[0]===v)?v:'ivory'; },
   setBg(id){ try{ localStorage.setItem('hub-bg', id); }catch(e){} const b=HUB.BGS.find(x=>x[0]===id)||HUB.BGS[0]; document.documentElement.style.setProperty('--userbg', b[2]); },
+  full(){ try{ return localStorage.getItem('hub-full')==='1'; }catch(e){ return false; } },
+  canFull(){ const d=document.documentElement; return !!(d.requestFullscreen||d.webkitRequestFullscreen); },
+  isFull(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); },
+  goFull(){ if(HUB.isFull()||!HUB.canFull()) return; const d=document.documentElement;
+    try{ const p=d.requestFullscreen ? d.requestFullscreen({navigationUI:'hide'}) : d.webkitRequestFullscreen(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} },
+  setFull(on){ try{ localStorage.setItem('hub-full', on?'1':'0'); }catch(e){}
+    if(on) HUB.goFull(); else if(HUB.isFull()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){} } },
   setZoom(z){ try{ localStorage.setItem('hub-zoom', z); }catch(e){} document.body.style.zoom = z===100 ? '' : (z/100); },
   showApp(n){
     if(n===this.cur) return;
@@ -666,6 +673,7 @@ HUB.applyUpdate = async () => {
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg()); HUB.paintTheme(); HUB.paintLook();
+addEventListener('pointerup', ()=>{ if(HUB.full()) HUB.goFull(); }, true);
 </script>
 <script>
 /* ===== 사용 언어 (한국어 / English) =====
@@ -804,7 +812,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1944,6 +1952,11 @@ async function openSettings(inPlace){
       <div class="small mut mt" data-noi18n>${HUB.en?'Typeface of the whole app. (The Bible text keeps its own typeface in Bible › Settings.) Other typefaces download once, so the first time needs the internet.':'앱 전체 글씨체를 바꿔요. (성경 본문 글씨체는 성경 › 설정에서 따로 골라요.) 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.'}</div>
       <div class="chips mt" id="ufChips">${HUB.UFONTS.map(f=>(HUB.loadUFont(f),`<button class="chip sm ${HUB.ufont()===f[0]?'on':''}" data-a="ufont" data-v="${f[0]}" style='font-family:${f[2]}'>${f[1]}</button>`)).join('')}</div>
     </div>
+    <div class="card"><div class="ctitle">📱 전체 화면</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Hides the phone’s status bar (clock · battery) and the bottom navigation buttons, so the app fills the whole screen. When on, the app goes full screen as soon as you touch it after opening. To leave for a moment, swipe in from the top or bottom edge, or press Back.':'폰 맨 위 상태 표시줄(시계 · 배터리)과 아래 탐색 버튼을 숨겨 앱이 화면 전체를 차지해요. 켜 두면 앱을 연 뒤 화면을 한 번 누르는 순간 전체 화면이 돼요. 잠깐 빠져나오려면 화면 위나 아래 끝에서 쓸어 내리거나 뒤로 가기를 누르세요.'}</div>
+      ${HUB.canFull() ? `<div class="chips mt" id="fullChips">${[['1','켜기'],['0','끄기']].map(([k,n])=>`<button class="chip ${(HUB.full()?'1':'0')===k?'on':''}" data-a="full" data-v="${k}">${n}</button>`).join('')}</div>`
+        : `<div class="small mt" data-noi18n style="color:#b5651d">${HUB.en?'This phone’s browser doesn’t allow full screen (iPhone). Adding the app to the Home Screen gives the most screen space.':'이 폰의 브라우저(아이폰)는 전체 화면을 허락하지 않아요. 홈 화면에 앱으로 설치해 열면 화면을 가장 넓게 쓸 수 있어요.'}</div>`}
+    </div>
     <div class="card"><div class="ctitle">🔄 앱 버전</div>
       <div class="small mt">지금 버전 <b>${HUB.version}</b></div>
       <div id="verBox">${verBoxHTML()}</div>
@@ -1996,6 +2009,7 @@ function guideHTML_EN(back){
     <h4>Home screen (🏠 Today)</h4>
     <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture. The default logo is the wheel “The Obedient Christian in Action”: <b>Christ Jesus at the center</b>, with the Word, prayer, fellowship and witnessing as its four spokes. <b>Default</b> brings it back.</li>
     <li><b>🖼 Background picture</b>: in ⚙️ Settings, choose a picture under the whole app (Notes · Bible · Memory): the seasons (spring · summer · autumn · winter) and the church seasons (Advent · Christmas · Epiphany · Lent · Easter · Pentecost · Creation season · Thanksgiving). <b>✨ Auto</b> switches by itself to the church season or season for today (Easter is worked out each year). <b>None</b> uses only the 🎨 background color.</li>
+    <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to pick from a calendar. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
@@ -2251,6 +2265,7 @@ function guideHTML(){
     <h4>첫 화면 (🏠 오늘)</h4>
     <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요. 기본 로고는 "순종하는 그리스도인의 삶(The Obedient Christian in Action)" 수레바퀴예요. <b>가운데 그리스도 예수</b>, 네 바퀴살은 말씀 · 기도 · 교제 · 증거예요. <b>기본으로</b>를 누르면 다시 이 로고가 돼요.</li>
     <li><b>🖼 배경 그림</b>: ⚙️ 설정에서 앱 전체(노트 · 성경 · 암송) 바탕 그림을 골라요. 계절(봄 · 여름 · 가을 · 겨울)과 교회 절기(대림절 · 성탄절 · 주현절 · 사순절 · 부활절 · 성령강림절 · 창조절 · 추수감사절)가 있어요. <b>✨ 자동</b>을 고르면 오늘 날짜에 맞춰 절기나 계절 그림으로 저절로 바뀌어요 (부활절 날짜도 해마다 계산해요). <b>없음</b>을 고르면 🎨 배경색만 써요.</li>
+    <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
@@ -2687,6 +2702,7 @@ document.addEventListener('click', async e => {
     case 'theme': HUB.setTheme(v); openSettings(true); break;
     case 'frame': HUB.setFrame(v); openSettings(true); break;
     case 'ufont': HUB.setUFont(v); openSettings(true); break;
+    case 'full': HUB.setFull(v==='1'); document.querySelectorAll('#fullChips .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); toast(v==='1'?'전체 화면을 켰어요':'전체 화면을 껐어요'); break;
     case 'zoom': HUB.setZoom(+v); document.querySelectorAll('#zoomChips .chip').forEach(b => b.classList.toggle('on', b.dataset.v===v)); break;
     case 'memo60': HUB.showApp('memo'); break;
     case 'bplan': HUB.showApp('bible'); HUB.bible.openDay(v); break;
