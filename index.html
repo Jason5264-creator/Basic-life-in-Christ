@@ -434,6 +434,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .trrow span{flex:1}
 #appBible .trrow small{color:var(--muted);font-size:12px}
 #appBible .trrow button{font-size:13px;color:var(--red);padding:4px 8px}
+#appBible .trrow .trsv{font-size:17px;padding:4px 6px;color:inherit;border-radius:8px}
+#appBible .trrow .trsv:active{background:rgba(138,79,36,.12)}
 #appBible .txtin{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:10px 0 8px}
 
 /* 모달 */
@@ -538,7 +540,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.36',
+  version:'2.3.37',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2023,6 +2025,7 @@ function guideHTML_EN(back){
     <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
+      <li><b>Save one at a time</b>: every translation in the list — the built-in ones (개역개정 · KJV · WEB · Bengali IRV) and the ones you imported — has its own <b>💾</b> button. Tap it to save just that translation as a txt file.</li>
       <li>On a phone, tap <b>[Download]</b> if a Download prompt appears, and <b>[Allow]</b> if asked about multiple downloads.</li>
       <li>Keep them on your computer or new phone and pick them in <b>📥 Import a Bible</b> — the name and section headings come back. You can pick several files at once; each gets its own preview.</li>
       <li>The button appears only when you have imported a Bible. Keep copyrighted Bibles for your own devices only.</li></ul>
@@ -2274,6 +2277,7 @@ function guideHTML(){
     <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
+      <li><b>하나씩 저장</b>: 번역본 목록의 역본마다 <b>💾</b> 버튼이 있어요. 앱에 들어 있는 역본(개역개정 · KJV · WEB · 방글라 IRV)도, 내가 가져온 성경도 그 역본 하나만 txt 파일로 저장해요.</li>
       <li>폰에서는 "다운로드" 창이 뜨면 <b>[다운로드]</b>를, "여러 파일 다운로드" 허용을 물으면 <b>[허용]</b>을 눌러요.</li>
       <li>컴퓨터나 새 폰으로 옮겨 두었다가 <b>📥 성경책 가져오기</b>로 고르면 이름 · 소제목까지 그대로 다시 들어와요. 여러 파일을 한꺼번에 골라도 하나씩 미리보기가 나와요.</li>
       <li>이 버튼은 내가 가져온 성경이 있을 때만 보여요. 저작권이 있는 성경은 내 기기에 보관하는 용도로만 써 주세요.</li></ul>
@@ -4485,7 +4489,7 @@ function renderSettings(){
   fillTrLangs();
   const rows0=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   const rows=sortTr(rows0);
-  $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
+  $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span><button class="trsv" data-trsave="${r.id}" title="${HUB.en?'Save as a file':'파일로 저장'}">💾</button>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
   renderTrSave();
   $('#fsRange').value=LS.get('mv-fs',19);
   $('#lhRange').value=LS.get('mv-lh',RD_DEF.lh); $('#vgRange').value=LS.get('mv-vg',RD_DEF.vg);
@@ -4530,6 +4534,13 @@ $('#trPick').addEventListener('click',async e=>{
 });
 $('#trList').addEventListener('change',async e=>{ if(e.target.name==='tr'){ if(REC) await recStop(); stopPlayback(); await useTranslation(e.target.value); toast(`${trName(TRID)}(으)로 바꿨어요`); rerender(); showTab('vSet'); } });
 $('#trList').addEventListener('click',async e=>{
+  const sv=e.target.closest('[data-trsave]');
+  if(sv){ e.preventDefault(); const en=HUB.en, id=sv.dataset.trsave; if(sv.disabled) return; sv.disabled=true; sv.textContent='⏳';
+    if(BUILTIN_TR[id] && !(await idbGet('tr:'+id))) toast(en?'Downloading '+trName(id)+'…':trName(id)+' 받는 중…',8000);
+    try{ const f=await trExportFile(id); downloadBlob(f,f.name);
+      toast(en?`Saved “${trName(id)}” to Downloads (${f.name}). Bring it back any time with 📥 Import a Bible.`:`“${trName(id)}”을(를) 다운로드 폴더에 저장했어요 (${f.name}). 📥 성경책 가져오기로 다시 넣을 수 있어요.`,5000); }
+    catch(err){ toast((en?'Could not save: ':'저장하지 못했어요: ')+err.message,5000); }
+    sv.disabled=false; sv.textContent='💾'; return; }
   const d=e.target.closest('[data-trdel]'); if(!d) return; e.preventDefault();
   const id=d.dataset.trdel; if(!confirm(`${trName(id)} 번역본과 그 번역본으로 녹음한 것을 지울까요? (묵상 메모는 남아요)`)) return;
   for(const k of Object.keys(RECS_ALL[id]||{})) await idbDel(recKey(k,id));
@@ -4540,12 +4551,15 @@ $('#trList').addEventListener('click',async e=>{
 });
 /* 가져온 성경을 파일로 저장 (내 컴퓨터 · 폰에 보관) — 📥 성경책 가져오기로 그대로 다시 읽을 수 있는 txt (책 [탭] 장 [탭] 절 [탭] 본문) */
 async function trExportFile(id){
-  const books=await idbGet('tr:'+id); if(!books) throw new Error(HUB.en?'Translation text not found':'번역본 본문을 찾지 못했어요');
+  let books = id==='krv' ? BASE : await idbGet('tr:'+id);       // 앱에 든 역본도 저장할 수 있어요
+  if(!books && BUILTIN_TR[id]) books=await fetchBuiltin(id);
+  if(!books) throw new Error(HUB.en?'Translation text not found':'번역본 본문을 찾지 못했어요');
   const flat=x=>String(x||'').replace(/\u2029(?:\u0001([^\u0002]*)\u0002)?/g,(m,h)=>`<MH>${h||''}<Mh>`).replace(/[\u0001\u0002]/g,'').replace(/[\t\r\n\u2028|]+/g,' ').trim();
   const out=[];
   books.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(x=>{ if(!x||!x[1]) return; out.push(`${b+1}\t${ci+1}\t${x[0]}\t${x[2]?`<TS>${flat(x[2])}<Ts>`:''}${flat(x[1])}`); })));
   out.push(`#title\t\t\t${flat(trName(id))}`, `#from\t\t\tBasic Life ${today()}`);
-  const nm=String(trName(id)).replace(/[^A-Za-z0-9.-]+/g,'_').replace(/^[_.]+|[_.]+$/g,'').slice(0,40) || 'bible-'+(TRS.findIndex(t=>t.id===id)+1);   // 한글 파일 이름은 "download"로 바뀌는 폰이 있어 영문으로 (이름은 파일 안에 들어 있어요)
+  const BUILT_NM={krv:'KRV-Korean',kjv:'KJV',web:'WEB',ben:'Bengali-IRV'};
+  const nm=BUILT_NM[id] || String(trName(id)).replace(/[^A-Za-z0-9.-]+/g,'_').replace(/^[_.]+|[_.]+$/g,'').slice(0,40) || 'bible-'+(TRS.findIndex(t=>t.id===id)+1);   // 한글 파일 이름은 "download"로 바뀌는 폰이 있어 영문으로 (이름은 파일 안에 들어 있어요)
   return new File([out.join('\n')+'\n'], `${nm}-BasicLife.txt`, {type:'text/plain'});
 }
 function renderTrSave(){
