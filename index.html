@@ -540,7 +540,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.38',
+  version:'2.3.39',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1074,7 +1074,7 @@ HUB.t = (s, kind) => {
 </script>
 <div id="appNote">
 <header>
-  <h1><span id="hlogo"><svg class="wlogo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.2" fill="none" stroke="currentColor" stroke-width="2.6"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="10.3"/><line x1="16" y1="21.7" x2="16" y2="29"/><line x1="3" y1="16" x2="10.3" y2="16"/><line x1="21.7" y1="16" x2="29" y2="16"/></g><circle cx="16" cy="16" r="5.6" fill="#f2c14e"/><path d="M16 12.6v6.8M13.4 15h5.2" stroke="#1f3a5f" stroke-width="1.7" stroke-linecap="round"/></svg></span><span id="hname">베이식 Life</span><small>그리스도 안에서 기본 삶</small></h1>
+  <h1><span id="hlogo"><svg class="wlogo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="wlW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e1b4"/><stop offset=".55" stop-color="#dcb171"/><stop offset="1" stop-color="#b98440"/></linearGradient></defs><path d="M17 3h6v14h14v6H23v14h-6V23H3v-6h14z" fill="url(#wlW)" stroke="#6b4420" stroke-width="1.1" stroke-linejoin="round"/><circle cx="20" cy="20" r="17" fill="none" stroke="#6b4420" stroke-width="5.6"/><circle cx="20" cy="20" r="17" fill="none" stroke="url(#wlW)" stroke-width="3.6"/><circle cx="20" cy="20" r="8" fill="url(#wlW)" stroke="#6b4420" stroke-width="1.1"/><circle cx="20" cy="20" r="6.2" fill="none" stroke="#9a6a35" stroke-width=".6"/><path d="M20 15.6v8.8M16.8 18.6h6.4" stroke="#1f3a5f" stroke-width="1.9" stroke-linecap="round"/></svg></span><span id="hname">베이식 Life</span><small>그리스도 안에서 기본 삶</small></h1>
   <button class="iconbtn" data-a="settings" aria-label="설정">⚙️</button>
   <div id="topmenu"></div>
   <div id="topdrop"></div>
@@ -1866,7 +1866,7 @@ function guideHTML_EN(back){
       <li><b>Journal</b>: write today's journal, view journal list</li>
       <li><b>Reading</b>: record today's book, 📖 continue reading, view reading log</li></ul>
     <h4>Home screen (🏠 Today)</h4>
-    <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture.</li>
+    <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture. The default logo is a wooden wheel: <b>Christ at the center</b> (the cross in the hub), held by four spokes — the Word, prayer, fellowship and witnessing. <b>Default</b> brings it back.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to pick from a calendar. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
       <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
@@ -2119,7 +2119,7 @@ function guideHTML(){
       <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li>
       <li><b>독서</b>: 오늘 읽은 책 기록, 📖 이어 읽기, 독서 기록 보기</li></ul>
     <h4>첫 화면 (🏠 오늘)</h4>
-    <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요.</li>
+    <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요. 기본 로고는 나무색 수레바퀴예요. <b>가운데 그리스도</b>(바퀴 중심의 십자가)를 말씀 · 기도 · 교제 · 증거의 네 바퀴살이 붙들고 있는 모양이에요. <b>기본으로</b>를 누르면 다시 이 로고가 돼요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
