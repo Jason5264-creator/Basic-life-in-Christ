@@ -259,6 +259,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appNote .pnk{font-size:12.5px;color:var(--mut,#888);margin-bottom:4px}
 #appNote .pnt{font-weight:700;font-size:16px;margin-bottom:4px}
 #appNote .pnx{line-height:1.65;white-space:normal}
+#appNote .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
+#appNote .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
 #appNote .rnl{font-size:12.5px;color:var(--c);font-weight:700}
 #appNote .ptag{display:inline-block;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700}
 #appNote .plast .pnitem{margin-bottom:0}
@@ -314,6 +316,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible #selbar.four{flex-wrap:wrap;row-gap:6px}
 #appBible #selbar.four #selInfo{flex:1 0 calc(100% - 44px);order:-2}
 #appBible #selbar.four [data-sel="x"]{order:-1}
+#appBible .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
+#appBible .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
 #appBible .trw{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 4px}
 #appBible .trw button{padding:8px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:16px;color:var(--ink)}
 #appBible .trw button:active{background:var(--accent);color:#fff}
@@ -590,7 +594,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.50',
+  version:'2.3.51',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -681,6 +685,26 @@ HUB.applyUpdate = async () => {
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg()); HUB.paintTheme(); HUB.paintLook();
 addEventListener('pointerup', ()=>{ if(HUB.full()) HUB.goFull(); }, true);
+HUB.DESK=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints>1 && /Mac/.test(navigator.platform));
+HUB.micErrHTML=function(k){ const TT=(a,b)=>HUB.en?b:a, DESK=HUB.DESK;   // 음성 인식이 안 될 때: 이유와 고치는 법 (컴퓨터 · 폰)
+  const en=HUB.en, mac=/Mac/.test(navigator.platform);
+  const os = !DESK ? '' : mac ? TT('맥: 시스템 설정 › 개인정보 보호 및 보안 › 마이크에서 Google Chrome을 켜 주세요.','Mac: System Settings › Privacy & Security › Microphone — turn on Google Chrome.')
+                            : TT('윈도우: 설정 › 개인 정보 › 마이크에서 "마이크 액세스"와 "데스크톱 앱이 마이크에 액세스하도록 허용"을 켜 주세요.','Windows: Settings › Privacy › Microphone — turn on "Microphone access" and "Let desktop apps access your microphone".');
+  if(k==='not-allowed'||k==='service-not-allowed') return TT('마이크 권한이 필요해요','Microphone permission needed')+'<small>'+(DESK
+    ? TT('주소창 왼쪽 아이콘 → <b>사이트 설정</b> → 마이크 <b>허용</b>으로 바꾸고 페이지를 새로고침해 주세요. ','Click the icon at the left of the address bar → <b>Site settings</b> → set Microphone to <b>Allow</b>, then reload. ')+os
+    : TT('주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.','Tap the lock icon in the address bar → Permissions → allow the microphone. The page must be opened over https.'))+'</small>';
+  const defIn = mac ? TT('맥: 시스템 설정 › 사운드 › 입력에서 지금 쓰는 마이크를 골라 주세요.','Mac: System Settings › Sound › Input — pick the mic you use.')
+                    : TT('윈도우: 설정 › 시스템 › 소리 › 입력에서 지금 쓰는 마이크를 "기본 장치"로 골라 주세요.','Windows: Settings › System › Sound › Input — choose the mic you use as the default device.');
+  if(k==='no-speech') return TT('아무 말도 들리지 않았어요','I didn’t hear anything')+'<small>'+TT('크롬 음성 인식은 컴퓨터의 <b>기본 입력 장치</b>만 써요 (녹음은 되는데 이것만 안 되면 대개 이 때문이에요). ','Chrome’s speech recognition only uses the computer’s <b>default input device</b> (if recording works but this doesn’t, this is usually why). ')+defIn+'</small>';
+  if(k==='no-mic') return TT('마이크를 찾지 못했어요','No microphone found')+'<small>'+TT('컴퓨터에 마이크(헤드셋 · 웹캠 마이크)가 연결돼 있는지 확인해 주세요. 여러 개라면 주소창 왼쪽 아이콘 → 사이트 설정에서 쓸 마이크를 골라요.','Check that a microphone (headset or webcam mic) is connected. If you have several, choose one in Site settings (icon at the left of the address bar).')+'</small>';
+  if(k==='audio-capture') return TT('마이크 소리를 받지 못했어요','The microphone isn’t sending sound')+'<small>'+TT('다른 프로그램(줌 등)이 마이크를 쓰고 있으면 닫아 주세요. 크롬 음성 인식은 <b>기본 입력 장치</b>만 써요. ','Close other apps (e.g. Zoom) that may be using the mic. Speech recognition only uses the <b>default input device</b>. ')+defIn+' '+os+'</small>';
+  if(k==='network') return TT('음성 인식 서버에 연결하지 못했어요','Couldn’t reach the speech service')+'<small>'+TT('크롬 음성 인식은 인터넷(구글 서버)을 써요. 인터넷 연결을 확인하고, VPN · 회사 방화벽이 있으면 끄거나 다른 네트워크에서 해 보세요. 크롬이 아닌 브라우저(브레이브 · 크로미움 등)에서는 안 될 수 있어요.','Chrome’s speech recognition uses Google’s servers. Check your connection; turn off VPN or try another network. Browsers other than Chrome (Brave, Chromium…) may not support it.')+'</small>';
+  return '';
+};
+/* 컴퓨터: 말로 입력 전에 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요 */
+HUB.micCheck=async function(){ if(!HUB.DESK) return ''; if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return 'not-allowed';
+  try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); return ''; }
+  catch(err){ return err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'; } };
 </script>
 <script>
 /* ===== 사용 언어 (한국어 / English) =====
@@ -1836,19 +1860,43 @@ async function stopRec(){ if(!REC) return; const R=REC; clearInterval(R.timer); 
 /* ========= 말로 입력 (음성 받아쓰기) ========= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let SRnow = null;
-function dictate(k, btn){
-  if(!SR){ toast('이 브라우저는 말로 입력을 지원하지 않아요 (Chrome 권장)'); return; }
-  if(SRnow){ SRnow.stop(); return; }
+function dictErr(k, ta){   // 말로 입력이 안 될 때: 칸 아래에 이유와 고치는 법
+  const box=ta && ta.nextElementSibling && ta.nextElementSibling.classList.contains('dicterr') ? ta.nextElementSibling : null;
+  const html=HUB.micErrHTML(k) || (HUB.en?'Voice typing stopped<small>Error: ':'말로 입력이 멈췄어요<small>오류: ')+esc(k)+'</small>';
+  if(!ta){ toast(html.replace(/<small>[\s\S]*/,'')); return; }
+  const el=box||document.createElement('div'); el.className='dicterr'; el.setAttribute('data-noi18n',''); el.innerHTML=html; if(!box) ta.after(el);
+}
+async function dictate(k, btn){
+  if(!SR){ toast(HUB.en?'This browser can’t do voice typing. Please open it in Chrome or Edge.':'이 브라우저는 말로 입력을 지원하지 않아요. 크롬이나 엣지에서 열어 주세요'); return; }
+  if(SRnow){ const o=SRnow; SRnow=null; try{ o.stop(); }catch(e){} return; }
   if(REC){ toast('녹음 중에는 말로 입력을 쓸 수 없어요'); return; }
-  const ta = $(`textarea[data-k="${k}"]`);
-  HUB.mic.off(); const s = new SR(); s.lang=HUB.en?'en-US':'ko-KR'; s.continuous=true; s.interimResults=false;
-  s.onresult = e => { for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal){
-    const t=e.results[i][0].transcript.trim(); if(!t) continue;
-    ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t;
-    ED.r.f[k] = ta.value; queueSave(); growTA(ta); } };
-  s.onerror = e => { if(e.error==='not-allowed') toast('마이크 권한을 허용해 주세요'); else if(e.error==='network') toast('말로 입력은 인터넷 연결이 필요해요'); };
-  s.onend = () => { SRnow=null; btn.classList.remove('on'); btn.textContent='🗣 말로 입력'; };
-  s.start(); SRnow=s; btn.classList.add('on'); btn.textContent='■ 그만';
+  const ta = $(`textarea[data-k="${k}"]`); if(!ta) return;
+  const old=ta.nextElementSibling; if(old && old.classList.contains('dicterr')) old.remove();
+  HUB.mic.off();
+  btn.classList.add('on'); btn.textContent='…';
+  const pre=await HUB.micCheck(); if(pre){ btn.classList.remove('on'); btn.textContent='🗣 말로 입력'; dictErr(pre, ta); return; }
+  const s = new SR(); s.lang=HUB.en?'en-US':'ko-KR'; s.continuous=true; s.interimResults=true;
+  let start = ta.value && !/\s$/.test(ta.value) ? ta.value+' ' : ta.value, heard=false, quiet=0, t0=Date.now(), err='';
+  const save = () => { if(ED && ED.r){ ED.r.f[k] = ta.value; queueSave(); } growTA(ta); };
+  s.onresult = e => { let fin='', tmp='';
+    for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t; else tmp+=t; }
+    if(!fin && !tmp) return; heard=true; quiet=0;
+    if(fin.trim()) start += fin.trim()+' ';
+    ta.value = start + tmp; save(); };
+  s.onerror = e => { if(e.error==='no-speech'){ quiet++; return; } if(e.error!=='aborted') err=e.error; };
+  s.onend = () => {
+    if(SRnow===s){
+      if(err){ SRnow=null; dictErr(err, ta); }
+      else if(!heard && Date.now()-t0<1500 && HUB.DESK){ SRnow=null; dictErr('audio-capture', ta); }   // 컴퓨터: 바로 끝나면 마이크 문제
+      else if(!heard && quiet>=1 && HUB.DESK){ SRnow=null; dictErr('no-speech', ta); }
+      else if(quiet<3){ t0=Date.now(); try{ s.start(); return; }catch(x){ SRnow=null; } }          // 잠깐 쉬어도 계속 듣기
+      else SRnow=null;
+    }
+    ta.value = ta.value.replace(/ +$/,''); start = ta.value; save();
+    btn.classList.remove('on'); btn.textContent='🗣 말로 입력';
+  };
+  try{ s.start(); SRnow=s; btn.textContent='■ 그만'; }
+  catch(e){ btn.classList.remove('on'); btn.textContent='🗣 말로 입력'; dictErr('start', ta); }
 }
 
 /* ========= 암송 복습 ========= */
@@ -2128,8 +2176,9 @@ function guideHTML_EN(back){
       <li>Record Scripture reading, prayers or testimonies and listen again later.</li>
       <li>Microphone permission is asked only once. The microphone turns off after 5 minutes of no use or when you switch apps.</li></ul>
     <h4>🗣 Voice input (dictation)</h4>
-    <ul><li>Tap <b>🗣 Voice input</b> above a field and speak; your words are typed. Tap again to stop.</li>
-      <li>Works in Chrome and similar browsers and <b>needs an internet connection</b>. It can't be used while recording.</li></ul>`)}
+    <ul><li>Tap <b>🗣 Voice input</b> above a field and speak; your words are typed as you speak, and it keeps listening through short pauses. Tap again (<b>■ Stop</b>) to stop.</li>
+      <li>Works in Chrome and Edge and <b>needs an internet connection</b>. It can't be used while recording.</li>
+      <li><b>On a computer</b>, if it doesn't work, the reason and the fix appear below the field. Common fixes: icon at the left of the address bar › <b>Site settings</b> › allow the microphone; allow the browser to use the mic in Windows · Mac settings; make the mic you use the <b>default input device</b> (Chrome's speech recognition only uses the default); close other apps like Zoom.</li></ul>`)}
   ${sec('📜','Reading the Bible',`
     <h4>Finding a chapter</h4>
     <ul><li>Tap the brown <b>🔍 Find</b> button at the top — one place for both references and words. Type a word (e.g. <b>love</b>, or <b>god love</b>) to find every verse containing it, or a reference to open it. When the window opens the <b>🎤 is already listening</b> — just say it. To type instead, tap the box (or simply start typing on a computer) and the mic turns off; tap 🎤 to listen again.</li>
@@ -2385,8 +2434,9 @@ function guideHTML(){
       <li>말씀 낭독, 기도, 간증을 목소리로 남겨 두면 다시 들으며 은혜를 되새길 수 있어요.</li>
       <li>마이크 허용은 처음 한 번만 물어요. 녹음 후 5분 동안 쓰지 않거나 다른 앱으로 가면 마이크가 꺼져요.</li></ul>
     <h4>🗣 말로 입력 (받아쓰기)</h4>
-    <ul><li>칸 위의 <b>🗣 말로 입력</b>을 누르고 말하면 글로 적혀요. 다시 누르면 멈춰요.</li>
-      <li>크롬 등에서 되고, <b>인터넷 연결이 필요</b>해요. 녹음 중에는 쓸 수 없어요.</li></ul>`)}
+    <ul><li>칸 위의 <b>🗣 말로 입력</b>을 누르고 말하면 글로 적혀요. 말하는 동안 글자가 바로 나타나고, 잠깐 쉬어도 계속 들어요. 다시 누르면(<b>■ 그만</b>) 멈춰요.</li>
+      <li>크롬 · 엣지에서 되고, <b>인터넷 연결이 필요</b>해요. 녹음 중에는 쓸 수 없어요.</li>
+      <li><b>컴퓨터에서</b> 안 되면 칸 아래에 이유와 고치는 법이 나와요. 흔한 경우: 주소창 왼쪽 아이콘 › <b>사이트 설정</b>에서 마이크 <b>허용</b>, 윈도우 · 맥 설정에서 브라우저의 마이크 사용 허용, 쓰는 마이크를 <b>기본 입력 장치</b>로 고르기(크롬 음성 인식은 기본 장치만 써요), 줌 같은 다른 프로그램 닫기.</li></ul>`)}
   ${sec('📜','성경 보기',`
     <h4>장 찾기 · 구절 찾기</h4>
     <ul><li>위쪽 갈색 <b>🔍 장절·성구</b> 버튼 하나로 장절 찾기와 성구 찾기를 함께 해요. <b>사랑</b>, <b>하나님 사랑</b>처럼 낱말을 넣으면 그 낱말이 들어간 구절을 모두 찾고, 장절을 넣으면 그 구절이 열려요. 버튼을 누르면 <b>🎤가 바로 켜져 듣고 있어요</b>. 그냥 말하면 돼요("믿음 찾아줘", "요한복음 3장 16절"). 글로 적고 싶으면 칸을 누르면(컴퓨터는 바로 글자를 치면) 마이크가 꺼져요. 다시 들으려면 🎤를 눌러요.</li>
@@ -4066,19 +4116,33 @@ async function memoVoice(k,btn){
 }
 let DICT=null;
 function stopDictation(){ if(DICT){ try{DICT.r.stop();}catch(e){} DICT.btn.classList.remove('on'); DICT.btn.textContent='🗣 말로 받아쓰기'; DICT=null; } }
+function memoDictErr(k,e){   // 받아쓰기가 안 될 때: 메모 칸 아래에 이유와 고치는 법
+  const ta=document.querySelector(`[data-mtext="${k}"]`); if(!ta){ toast(e); return; }
+  let el=ta.parentElement.querySelector('.dicterr'); if(!el){ el=document.createElement('div'); el.className='dicterr'; el.setAttribute('data-noi18n',''); ta.after(el); }
+  el.innerHTML=HUB.micErrHTML(e) || TT('받아쓰기가 멈췄어요<small>오류: ','Dictation stopped<small>Error: ')+esc(e)+'</small>';
+}
 async function memoDictate(k,btn){
   if(DICT&&DICT.k===k){ stopDictation(); return; }
   stopDictation();
   if(!SR){ toast('이 브라우저는 받아쓰기를 지원하지 않아요'); return; }
   if(REC) await recStop();
   const ta=document.querySelector(`[data-mtext="${k}"]`);
-  HUB.mic.off(); const r=new SR(); r.lang=HUB.en?'en-US':'ko-KR'; r.continuous=true; r.interimResults=true;
+  HUB.mic.off();
+  ta&&ta.parentElement.querySelector('.dicterr')?.remove();
+  const pre=await HUB.micCheck(); if(pre){ memoDictErr(k,pre); return; }
+  const r=new SR(); r.lang=HUB.en?'en-US':'ko-KR'; r.continuous=true; r.interimResults=true;
   const base=()=>ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value;
   let start=base();
   r.onresult=e=>{ let fin='',tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t; else tmp+=t; }
     if(fin){ start=start+fin.trim()+' '; } ta.value=start+tmp; memoTyped(k,ta.value); };
-  r.onerror=e=>{ if(e.error==='not-allowed') toast('마이크 권한이 필요해요'); };
-  r.onend=()=>{ if(DICT&&DICT.r===r){ try{r.start();}catch(e){stopDictation();} } };
+  let heard=false, quiet=0, t0=Date.now(), err='';
+  const r0=r.onresult; r.onresult=e=>{ heard=true; quiet=0; r0(e); };
+  r.onerror=e=>{ if(e.error==='no-speech'){ quiet++; return; } if(e.error!=='aborted') err=e.error; };
+  r.onend=()=>{ if(!(DICT&&DICT.r===r)) return;
+    if(err){ stopDictation(); memoDictErr(k,err); return; }
+    if(HUB.DESK && !heard && (Date.now()-t0<1500 || quiet>=1)){ stopDictation(); memoDictErr(k, Date.now()-t0<1500?'audio-capture':'no-speech'); return; }
+    if(quiet>=3){ stopDictation(); return; }
+    t0=Date.now(); try{r.start();}catch(e){stopDictation();} };
   DICT={k,r,btn}; btn.classList.add('on'); btn.textContent='■ 받아쓰기 멈춤';
   try{ r.start(); }catch(e){ stopDictation(); }
 }
@@ -4612,22 +4676,8 @@ $('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker(); else if(st.tab
 /* ───────── 말로 구절 찾기 ───────── */
 const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
 let srec=null;
-const DESK=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints>1 && /Mac/.test(navigator.platform));
-function micErrHTML(k){   // 음성 인식이 안 될 때: 이유와 고치는 법 (컴퓨터 · 폰)
-  const en=HUB.en, mac=/Mac/.test(navigator.platform);
-  const os = !DESK ? '' : mac ? TT('맥: 시스템 설정 › 개인정보 보호 및 보안 › 마이크에서 Google Chrome을 켜 주세요.','Mac: System Settings › Privacy & Security › Microphone — turn on Google Chrome.')
-                            : TT('윈도우: 설정 › 개인 정보 › 마이크에서 "마이크 액세스"와 "데스크톱 앱이 마이크에 액세스하도록 허용"을 켜 주세요.','Windows: Settings › Privacy › Microphone — turn on "Microphone access" and "Let desktop apps access your microphone".');
-  if(k==='not-allowed'||k==='service-not-allowed') return TT('마이크 권한이 필요해요','Microphone permission needed')+'<small>'+(DESK
-    ? TT('주소창 왼쪽 아이콘 → <b>사이트 설정</b> → 마이크 <b>허용</b>으로 바꾸고 페이지를 새로고침해 주세요. ','Click the icon at the left of the address bar → <b>Site settings</b> → set Microphone to <b>Allow</b>, then reload. ')+os
-    : TT('주소창 왼쪽 자물쇠 → 권한 → 마이크 허용. https 주소에서 열어야 해요.','Tap the lock icon in the address bar → Permissions → allow the microphone. The page must be opened over https.'))+'</small>';
-  const defIn = mac ? TT('맥: 시스템 설정 › 사운드 › 입력에서 지금 쓰는 마이크를 골라 주세요.','Mac: System Settings › Sound › Input — pick the mic you use.')
-                    : TT('윈도우: 설정 › 시스템 › 소리 › 입력에서 지금 쓰는 마이크를 "기본 장치"로 골라 주세요.','Windows: Settings › System › Sound › Input — choose the mic you use as the default device.');
-  if(k==='no-speech') return TT('아무 말도 들리지 않았어요','I didn’t hear anything')+'<small>'+TT('크롬 음성 인식은 컴퓨터의 <b>기본 입력 장치</b>만 써요 (녹음은 되는데 이것만 안 되면 대개 이 때문이에요). ','Chrome’s speech recognition only uses the computer’s <b>default input device</b> (if recording works but this doesn’t, this is usually why). ')+defIn+'</small>';
-  if(k==='no-mic') return TT('마이크를 찾지 못했어요','No microphone found')+'<small>'+TT('컴퓨터에 마이크(헤드셋 · 웹캠 마이크)가 연결돼 있는지 확인해 주세요. 여러 개라면 주소창 왼쪽 아이콘 → 사이트 설정에서 쓸 마이크를 골라요.','Check that a microphone (headset or webcam mic) is connected. If you have several, choose one in Site settings (icon at the left of the address bar).')+'</small>';
-  if(k==='audio-capture') return TT('마이크 소리를 받지 못했어요','The microphone isn’t sending sound')+'<small>'+TT('다른 프로그램(줌 등)이 마이크를 쓰고 있으면 닫아 주세요. 크롬 음성 인식은 <b>기본 입력 장치</b>만 써요. ','Close other apps (e.g. Zoom) that may be using the mic. Speech recognition only uses the <b>default input device</b>. ')+defIn+' '+os+'</small>';
-  if(k==='network') return TT('음성 인식 서버에 연결하지 못했어요','Couldn’t reach the speech service')+'<small>'+TT('크롬 음성 인식은 인터넷(구글 서버)을 써요. 인터넷 연결을 확인하고, VPN · 회사 방화벽이 있으면 끄거나 다른 네트워크에서 해 보세요. 크롬이 아닌 브라우저(브레이브 · 크로미움 등)에서는 안 될 수 있어요.','Chrome’s speech recognition uses Google’s servers. Check your connection; turn off VPN or try another network. Browsers other than Chrome (Brave, Chromium…) may not support it.')+'</small>';
-  return '';
-}
+const DESK=HUB.DESK;
+const micErrHTML=HUB.micErrHTML;
 function stopListen(){ if(srec){try{srec.abort();}catch(e){} srec=null;} $('#pulse').classList.remove('on'); }
 async function listen(){
   if(REC) await recStop();
