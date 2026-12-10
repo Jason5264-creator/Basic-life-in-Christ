@@ -316,8 +316,28 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible #selbar.four{flex-wrap:wrap;row-gap:6px}
 #appBible #selbar.four #selInfo{flex:1 0 calc(100% - 44px);order:-2}
 #appBible #selbar.four [data-sel="x"]{order:-1}
+#appBible #selbar.four button:not([data-sel="x"]){padding:9px 7px;font-size:13.5px}
+#appBible #selbar.four{column-gap:5px}
 #appBible .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
 #appBible .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
+#appBible .orv{margin:10px 0 4px}
+#appBible .orv h5{margin:0 0 6px;font-size:14px;color:var(--accent)}
+#appBible .orws{display:flex;flex-wrap:wrap;gap:6px}
+#appBible .orws.he{direction:rtl}
+#appBible .orw{direction:ltr;display:flex;flex-direction:column;align-items:center;min-width:54px;padding:6px 8px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:center;color:var(--ink)}
+#appBible .orw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#appBible .orw .o{font-size:22px;line-height:1.5}
+#appBible .orws.he .orw .o{font-family:"Noto Serif Hebrew","SBL Hebrew","Ezra SIL","Times New Roman",serif;font-size:25px;direction:rtl}
+#appBible .orw .t{font-size:11.5px;color:var(--muted);font-style:italic}
+#appBible .orw .g{font-size:12.5px;margin-top:1px;max-width:110px}
+#appBible .ordet{margin:8px 0 4px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;line-height:1.6}
+#appBible .ordet .seg+.seg{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+#appBible .ordet .lm{font-size:22px}
+#appBible .ordet .he{font-family:"Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif;direction:rtl;unicode-bidi:isolate}
+#appBible .ordet .mp{color:var(--accent);font-weight:700}
+#appBible .ordet .df{white-space:pre-line;font-size:13.5px;color:var(--muted);margin-top:4px}
+#appBible .ordet .row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#appBible .ordet .row2 button{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
 #appBible .trw{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 4px}
 #appBible .trw button{padding:8px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:16px;color:var(--ink)}
 #appBible .trw button:active{background:var(--accent);color:#fff}
@@ -594,7 +614,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.51',
+  version:'2.3.52',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1070,8 +1090,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🌐 Translate (look up a word)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🌐 Translate (look up a word) · 🔤 Original (Hebrew · Greek word by word)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1245,7 +1265,7 @@ HUB.t = (s, kind) => {
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
-      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻)<br>
+      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요.<br>
@@ -1267,7 +1287,8 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="dock"><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
-<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="tr">🌐 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="tr">🌐 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="xlPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="xlPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-trx>✕</button></div><div id="xlPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="aiPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="aiPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-aix>✕</button></div><div id="aiPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
@@ -2196,11 +2217,14 @@ function guideHTML_EN(back){
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
-    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🌐 Translate</h4>
+    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🌐 Translate · 🔤 Original</h4>
     <ul><li><b>Long-press</b> a verse to select it (on a computer, <b>right-click</b> it). Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
       <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty (e.g. Gemini, or a phone app), just paste it. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
       <li><b>🌐 Translate</b> helps with words you don’t know in a foreign-language Bible (WEB · KJV · Bengali, etc.). The words of the selected verses appear as buttons; <b>tap a word</b> and Google Translate opens with its meaning. In English mode, words are shown in English; Korean words are shown in English, English words in Korean. Internet needed; if the Google Translate app is installed, the phone may open it in the app.</li>
+      <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
+        <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
+          <li>The New Testament follows the <b>Textus Receptus</b> (like the KJV). Data: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0.</li></ul></li>
       <li><b>🖼 Card</b> turns the verses into an image.
         <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, <b>📷 My photo</b> (from your album) or <b>📸 Take a photo</b> (opens the camera), with darkening.</li>
           <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
@@ -2454,11 +2478,14 @@ function guideHTML(){
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
-    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🌐 번역</h4>
+    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🌐 번역 · 🔤 원어</h4>
     <ul><li>마음에 드는 구절을 <b>길게 누르면</b>(컴퓨터는 <b>마우스 오른쪽 클릭</b>) 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
       <li><b>🌐 번역</b>: 외국어 성경(WEB · KJV · 방글라어 등)에서 모르는 단어를 찾아봐요. 고른 구절의 단어가 단추로 나오고, <b>모르는 단어를 누르면</b> Google 번역이 열려 한국어 뜻을 보여 줘요. 한국어 성경을 고르면 영어 뜻을 보여 줘요. 인터넷이 필요하고, 폰에 Google 번역 앱이 있으면 앱으로 열릴 수 있어요.</li>
+      <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요. <b>🌐 뜻 한국어로 보기</b>를 누르면 Google 번역으로 한국어 뜻을 볼 수 있어요.
+        <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
+          <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
       <li><b>🖼 카드</b>: 구절을 그림으로 만들어요.
         <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(앨범에서) · <b>📸 찍어서 배경</b>(바로 카메라로 찍기). 사진은 어둡기를 조절할 수 있어요.</li>
           <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
@@ -4216,7 +4243,8 @@ function selBar(){
   if(!SEL){ bar.classList.add('hidden'); $('#dock').classList.toggle('hidden',st.tab!=='vReader'); return; }
   $('#dock').classList.add('hidden'); bar.classList.remove('hidden');
   $('#selInfo').textContent=SEL.size?`${selRef(SEL)}`:TT('구절을 눌러 고르세요','Tap verses to select');
-  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="tr"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="tr"],[data-sel="or"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelector('[data-sel="or"] .sl').textContent=TT('원어','Original');
   bar.querySelector('[data-sel="tr"] .sl').textContent=TT('번역','Translate');
   bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('카드','Card'); bar.querySelector('[data-sel="ai"] .sl').textContent='AI';
 }
@@ -4263,6 +4291,7 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='card'){ openCard([...SEL]); return; }
   if(a==='ai'){ openAiPick([...SEL]); return; }
   if(a==='tr'){ openXlPick([...SEL]); return; }
+  if(a==='or'){ openOrPick([...SEL]); return; }
 });
 
 /* 🌐 번역: 고른 구절의 단어를 눌러 Google 번역에서 뜻 보기 */
@@ -4286,6 +4315,88 @@ window.addEventListener('popstate',()=>{ if(!$('#xlPick').classList.contains('hi
 $('#xlPick').addEventListener('click',e=>{
   if(e.target===$('#xlPick')||e.target.closest('[data-trx]')){ closeXl(); return; }
   const w=e.target.closest('[data-trw]'); if(w){ window.open(xlURL('google',w.dataset.trw),'_blank','noopener'); return; }
+});
+
+/* 🔤 원어: 히브리어(구약) · 헬라어(신약) 단어마다 음역 · 뜻 · 스트롱 번호 · 문법 분석 (STEPBible TAHOT · TAGNT, CC BY 4.0) */
+const OR={books:{},lex:{},morph:null};
+const ORKO={Function:{Adjective:'형용사',Adverb:'부사','Adverb or adverb and particle combined':'부사',Conjunction:'접속사','Correlative or Interrogative pronoun':'상관 · 의문 대명사','Correlative pronoun':'상관 대명사','Definite article':'정관사','Demonstrative pronoun':'지시 대명사','Indefinite pronoun':'부정 대명사',Interjection:'감탄사','Interrogative Particle':'의문 불변사','Interrogative pronoun':'의문 대명사','Negative Particle':'부정 불변사',Noun:'명사',Particle:'불변사','Particle or Disjunctive':'불변사','Personal pronoun':'인칭 대명사','Possessive pronoun':'소유 대명사',Preposition:'전치사',Pronoun:'대명사','Reciprocal pronoun':'상호 대명사','Reflexive pronoun':'재귀 대명사','Relative pronoun':'관계 대명사',Suffix:'접미사',Verb:'동사'},
+  Case:{Accusative:'대격(목적격)',Dative:'여격',Genitive:'속격',Nominative:'주격',Vocative:'호격'},
+  Number:{Dual:'쌍수',Plural:'복수',Singular:'단수'},
+  Gender:{'Either gender':'남 · 여성',Feminine:'여성',Masculine:'남성',Neuter:'중성',Location:'지명',Title:'칭호'},
+  Extra:{'Attic Greek form':'앗티카 형태',Comparative:'비교급','Contracted form':'축약형','Indeclinable Letter':'불변 문자',Interrogative:'의문',Negative:'부정',Superlative:'최상급'},
+  'Name type':{Gentilic:'민족 이름',Individual:'사람 이름','Individual Gentilic':'사람 · 민족 이름',Location:'땅 이름','Location Gentilic':'땅 · 민족 이름','Person Gentilic':'민족 이름',Title:'칭호'},
+  'Adj.Numb.':{'Indeclinable Numeral':'불변 수사'},
+  Person:{'1st':'1인칭','1st Person':'1인칭',First:'1인칭','2nd':'2인칭','2nd Person':'2인칭',Second:'2인칭','2nd Singular':'2인칭 단수','3rd':'3인칭',Third:'3인칭'},
+  'Original language':{'Title Transcribed from Aramaic':'아람어 칭호 음역','Transcribed from Aramaic':'아람어 음역','Transcribed from Hebrew':'히브리어 음역'},
+  Tense:{'2nd Aorist':'제2부정과거','2nd Future':'제2미래','2nd Perfect':'제2완료','2nd Pluperfect':'제2과거완료',Aorist:'부정과거',Future:'미래',Imperfect:'미완료',Perfect:'완료',Pluperfect:'과거완료',Present:'현재'},
+  Voice:{Active:'능동태',Middle:'중간태','Middle Deponent':'중간태 디포넌트(뜻은 능동)','Middle or Passive':'중간 · 수동태','Middle or Passive Deponent':'중간 · 수동 디포넌트(뜻은 능동)',Passive:'수동태','Passive Deponent':'수동 디포넌트(뜻은 능동)'},
+  Mood:{Imperative:'명령법',Indicative:'직설법',Optative:'희구법',Subjunctive:'가정법'},
+  Form:{Common:'보통',Conditional:'조건',Consecutive:'연속','Conjunction+Imperfect':'접속사 + 미완료','Consecutive Imperfect':'와우 연속 미완료','Consecutive Perfect':'와우 연속 완료',Definite:'한정','Definite article (Aramaic)':'정관사(아람어)','Definite article (Hebrew)':'정관사',Demonstrative:'지시',Directional:'방향의 헤',Gentilic:'민족 이름',Imperative:'명령형',Imperfect:'미완료',Infinitive:'부정사',Interjection:'감탄',Interrogative:'의문',Negative:'부정',Numerical:'수사','Numerical position':'서수','Object indicator':'목적어 표지','Paragogic Hé':'덧붙인 헤','Paragogic Nun':'덧붙인 눈',Participle:'분사','Participle passive':'수동 분사',Perfect:'완료',Personal:'인칭',Proper:'고유',Relative:'관계',Title:'칭호'},
+  State:{Absolute:'절대형',Construct:'연계형',Definite:'한정형'},
+  Stem:{Aphel:'아펠',Haphel:'하펠',Hiphil:'히필(사역)',Hishtaphel:'히스타펠',Hithpael:'히트파엘(재귀 · 강조)',Hitpaal:'히트파알',Hitpael:'히트파엘(재귀 · 강조)',Hitpeel:'히트페엘',Hophal:'호팔(사역 수동)',Hothpaal:'호트파알',Ishtaphel:'이스타펠',Niphal:'니팔(수동 · 재귀)',Nithpael:'니트파엘',Pael:'파엘',Peal:'페알',Peil:'페일',Piel:'피엘(강조)',Pual:'푸알(강조 수동)',Qal:'칼(기본)',Shaphel:'샤펠',Tiphil:'티필'}};
+const orMorph = code => { const p=OR.morph&&OR.morph[code]; if(!p) return code||'';
+  return p.map(([k,v])=>HUB.en?v:((ORKO[k]||{})[v]||v)).filter(Boolean).join(' · '); };
+async function orGet(key,file){
+  let v=await idbGet('orig:'+key).catch(()=>null); if(v) return v;
+  const r=await fetch('bible/orig/'+file); if(!r.ok) throw new Error('HTTP '+r.status);
+  v=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
+  idbSet('orig:'+key,v).catch(()=>{}); return v; }
+function orFont(){ if(document.getElementById('gf-he')) return; const l=document.createElement('link'); l.id='gf-he'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700&display=swap'; document.head.appendChild(l); }
+let ORK=null, ORW=null;
+async function openOrPick(keys){
+  ORK=sortKeys(keys).slice(0,6); ORW=null; const en=HUB.en;
+  $('#orPickTitle').textContent=`🔤 ${en?'Original':'원어'} · ${selRef(keys)}`;
+  $('#orPickBody').innerHTML=`<p class="note">${en?'Loading the original text… (first time only, internet needed)':'원어 자료를 받는 중이에요… (처음 한 번만, 인터넷 필요)'}</p>`;
+  $('#orPick').classList.remove('hidden'); history.pushState({vor:1},'');
+  const bs=[...new Set(ORK.map(k=>+k.split('.')[0]))];
+  try{
+    if(bs.some(b=>b<39)) orFont();
+    const L=[...new Set(bs.map(b=>b<39?'h':'g'))];
+    [OR.morph]=await Promise.all([OR.morph||orGet('morph','morph.json.gz'), ...bs.map(async b=>{ OR.books[b]=OR.books[b]||await orGet('b'+b,b+'.json.gz'); }), ...L.map(async l=>{ OR.lex[l]=OR.lex[l]||await orGet('lex-'+l,'lex-'+l+'.json.gz'); })]);
+  }catch(e){ $('#orPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the original text. Check the internet and try again.':'원어 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; }
+  orRender();
+}
+function orWords(k){ const [b,c,v]=k.split('.').map(Number); return ((OR.books[b]||[])[c-1]||[])[v-1]||[]; }
+const orClean = t => String(t||'').replace(/\//g,'');
+function orRender(){
+  const en=HUB.en;
+  let h=`<p class="note" style="margin:2px 2px 6px">${en?'<b>Tap a word</b> for its dictionary form, meaning and grammar.':'<b>단어를 누르면</b> 사전형 · 뜻 · 문법 분석이 나와요.'}</p>`;
+  for(const k of ORK){
+    const [b,c,v]=k.split('.').map(Number), ws=orWords(k), he=b<39;
+    h+=`<div class="orv"><h5>${esc(selRef([k]))} · ${he?(en?'Hebrew':'히브리어'):(en?'Greek':'헬라어')}</h5>`;
+    if(!ws.length){ h+=`<p class="note">${en?'No original-language data for this verse.':'이 구절은 원어 자료가 없어요.'}</p></div>`; continue; }
+    h+=`<div class="orws${he?' he':''}">${ws.map((w,i)=>`<button class="orw${ORW&&ORW.k===k&&ORW.i===i?' on':''}" data-orw="${k}|${i}"><span class="o">${esc(orClean(w[0]))}</span><span class="t">${esc(orClean(w[1]))}</span><span class="g">${esc(orClean(w[2]))}</span></button>`).join('')}</div>`;
+    if(ORW&&ORW.k===k) h+=orDetail(ws[ORW.i], he);
+    h+=`</div>`;
+  }
+  h+=`<p class="note" style="margin-top:14px;font-size:12px">${en?'Original text: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0. New Testament follows the Textus Receptus.':'원어 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0. 신약은 공인본문(TR) 기준이에요.'}</p>`;
+  $('#orPickBody').innerHTML=h;
+}
+function orDetail(w, he){
+  const en=HUB.en, lex=OR.lex[he?'h':'g']||{};
+  const words=String(w[0]).split('/'), sts=String(w[3]).split('/'), ms=String(w[4]).split('/'), lang=he&&ms[0]?ms[0][0]:'';
+  let segs='';
+  sts.forEach((sraw,i)=>{
+    const sid=(sraw.match(/[HG]\d+[A-Za-z]?/)||[''])[0], L=lex[sid]||[], main=/\{/.test(sraw)||sts.length===1;
+    const mc=ms[i]? (i===0||!he?ms[i]:lang+ms[i]) : '';
+    segs+=`<div class="seg">${he&&words.length>1?`<span class="he" style="font-size:20px">${esc(words[i]||'')}</span> `:''}<b class="lm${he?' he':''}">${esc(L[0]||'')}</b> <i>${esc(L[1]||'')}</i>
+      <div>${sid?`<b>${esc(sid)}</b> · `:''}${esc(L[2]||'')}${main&&sts.length>1?` <small>(${en?'main word':'중심 단어'})</small>`:''}</div>
+      ${mc?`<div class="mp">${esc(orMorph(mc))}</div>`:''}
+      ${main&&L[3]?`<div class="df">${esc(String(L[3]).replace(/_{2,}/g,''))}</div>`:''}</div>`;
+  });
+  const q=[...new Set(sts.map(x=>{const L=lex[(x.match(/[HG]\d+[A-Za-z]?/)||[''])[0]];return L&&L[2];}).filter(Boolean))].join('; ')||orClean(w[2]);
+  return `<div class="ordet">${segs}<div class="row2"><button data-orxl="${esc(q)}">🌐 ${en?'Meaning in Korean':'뜻 한국어로 보기'}</button><button data-orxl="${esc(orClean(w[0]))}">🌐 ${en?'Translate the word':'원어 단어 번역'}</button></div></div>`;
+}
+function closeOrNow(){ $('#orPick').classList.add('hidden'); }
+function closeOr(){ if(history.state&&history.state.vor) history.back(); else closeOrNow(); }
+window.addEventListener('popstate',()=>{ if(!$('#orPick').classList.contains('hidden')) closeOrNow(); });
+$('#orPick').addEventListener('click',e=>{
+  if(e.target===$('#orPick')||e.target.closest('[data-orx]')){ closeOr(); return; }
+  const x=e.target.closest('[data-orxl]'); if(x){ const t=x.dataset.orxl; window.open(`https://translate.google.com/?sl=auto&tl=${HUB.en?'en':'ko'}&text=${encodeURIComponent(t.slice(0,300))}&op=translate`,'_blank','noopener'); return; }
+  const b=e.target.closest('[data-orw]'); if(!b) return;
+  const [k,i]=b.dataset.orw.split('|'); ORW = ORW&&ORW.k===k&&ORW.i===+i ? null : {k,i:+i};
+  const top=$('#orPickBody').scrollTop; orRender(); $('#orPickBody').scrollTop=top;
+  const d=$('#orPickBody .ordet'); if(d) d.scrollIntoView({block:'nearest'});
 });
 
 /* 🤖 AI에게 묻기: 고른 구절의 뜻 · 원어를 Claude · ChatGPT · Gemini에서 풀어 보기 */
