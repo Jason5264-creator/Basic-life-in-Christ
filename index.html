@@ -406,7 +406,16 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
 #appBible .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
 #appBible #mhPickTitle{display:flex;align-items:center;gap:6px;min-width:0}
-#appBible #mhSrcSel{flex:1;min-width:0;max-width:100%;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-overflow:ellipsis}
+#appBible #mhSrcBtn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left}
+#appBible #mhSrcBtn span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#appBible #mhPick .sheet{position:relative}
+#appBible .mhmenu{position:absolute;left:10px;right:10px;top:58px;z-index:5;background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);max-height:62%;overflow:auto;padding:8px 8px 6px}
+#appBible .mhmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 10px;border-radius:10px;font-size:15.5px;color:var(--ink);border-bottom:1px solid var(--line)}
+#appBible .mhmenu button:last-child{border-bottom:0}
+#appBible .mhmenu button.on{font-weight:800}
+#appBible .mhmenu .ck{width:18px;color:var(--accent);font-weight:800;flex:none}
+#appBible .mhmenu button span:nth-child(2){flex:1;min-width:0}
+#appBible .mhmenu b{color:var(--muted);font-weight:400;font-size:18px}
 #appBible .mhtabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
 #appBible .mhtabs button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #appBible .mhtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -446,6 +455,11 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .ordet .he{font-family:"Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif;direction:rtl;unicode-bidi:isolate}
 #appBible .ordet .mp{color:var(--accent);font-weight:700}
 #appBible .ordet .df{white-space:pre-line;font-size:13.5px;color:var(--muted);margin-top:4px}
+#appBible #trpList .trp span:nth-child(2){flex:1;min-width:0}
+#appBible #trpList .dh{color:var(--muted);font-weight:400;font-size:18px;flex:none}
+#appBible .dshint{margin:2px 2px 8px;font-size:12.5px;color:var(--muted)}
+#appBible #trpList .trp,#appBible .mhmenu button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#appBible .dsort .dragging{background:var(--paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;border-radius:12px;outline:2px solid var(--accent)}
 #appBible .trp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:16px;border-bottom:1px solid var(--line)}
 #appBible .trp small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 #appBible .trp .ck{flex:none;width:22px;color:var(--accent);font-weight:800}
@@ -766,7 +780,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.72',
+  version:'2.3.73',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2624,7 +2638,7 @@ function guideHTML_EN(back){
       <li>Every plan except M’Cheyne lets you set a <b>start date</b> — today or an earlier day.</li></ul>
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress. Holidays show in red; holiday and church-day names and the 1st and 15th of each lunar month appear in small type (following the 📅 Calendar display options).
     <h4>⚙︎ Bible settings</h4>
-    <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list is ordered <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text.</li>
+    <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list starts in the order <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text. In the list from the translation button at the top, <b>press and hold a translation and drag it up or down</b> to set your own order (the Settings list follows it).</li>
       <li><b>Switching quickly</b>: tap the translation button next to the book and chapter at the top (e.g. <b>KJV ▾</b>) and pick another — you stay on the same chapter.</li>
       <li><b>🔀 Compare tab</b> (bottom, between Bible and Plan): shows the same passage in several translations. Under each verse of your main translation come the translations you picked, in order.
         <ul><li>Pick them in the translation window (tap the translation button) under <b>🔀 Compare</b> — <b>as many as you like</b>. Tap to add (numbered ①②③ in the order shown), tap again to remove, or <b>Clear all</b>. The window stays open while you choose.</li>
@@ -2657,7 +2671,7 @@ function guideHTML_EN(back){
       <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> / <b>.gz</b> containing one.</li>
       <li>While importing, the progress — and, if it fails, the reason — stays under the import button.</li>
       <li>Korean text written in older (ANSI) form is read as Korean, and Korean book names (e.g. 요 3:16) link in English mode too.</li>
-      <li>Select verses and tap <b>📚 Notes</b> — pick the commentary (Matthew Henry or one you imported) from the <b>menu at the top of the window</b>; it stays there while you scroll.</li>
+      <li>Select verses and tap <b>📚 Notes</b> — pick the commentary (Matthew Henry or one you imported) from the <b>menu at the top of the window</b>; it stays there while you scroll. Open the menu and <b>press and hold a commentary, then drag it up or down</b> to change the order.</li>
       <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading. A bare number like 3:2 in a Genesis commentary means Genesis 3:2; right after a named book (e.g. Rom 5:8, 9:3) it means that book. <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
       <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
       <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. A large commentary (tens of thousands of notes) can take some tens of seconds — wait while “Reading the commentary… n” shows. Internet is needed only the first time, to load the reader. Use copyrighted commentaries for personal study only.</li>
@@ -2913,7 +2927,7 @@ function guideHTML(){
       <li>맥체인 말고는 <b>시작일</b>을 정할 수 있어요. 오늘부터 시작하거나 지난 날짜로 바꿔도 돼요.</li></ul>
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요. 공휴일은 빨간 숫자로, 공휴일 · 교회력 절기 이름과 음력 1일 · 15일은 작은 글씨로 보여요(📅 달력의 표시 설정을 따라요).
     <h4>⚙︎ 성경 설정</h4>
-    <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요.</li>
+    <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 처음에 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요. 맨 위 역본 버튼을 눌러 나오는 목록에서 역본을 <b>꾹 눌러 위아래로 끌면</b> 순서를 내 마음대로 바꿀 수 있어요(설정의 목록도 같은 순서가 돼요).</li>
       <li><b>역본 바로 바꾸기</b>: 맨 위 책 · 장 옆의 역본 버튼(예: <b>개역개정 ▾</b>)을 누르고 다른 역본을 고르면, 보던 장 그대로 그 역본으로 바뀌어요. 내가 가져온 성경도 목록에 나와요.</li>
       <li><b>🔀 대조 탭</b> (아래 성경과 읽기표 사이): 같은 본문을 여러 역본으로 함께 봐요. 기본 역본의 구절마다 그 아래에 고른 역본들이 차례로 나와요.
         <ul><li>역본 버튼을 누른 창의 <b>🔀 대조 보기</b>에서 함께 볼 역본을 <b>원하는 만큼</b> 골라요. 누르면 들어가고(①②③ 나오는 순서), 다시 누르면 빠져요. <b>모두 빼기</b>도 있어요. 고르는 동안 창은 열려 있어요.</li>
@@ -2946,7 +2960,7 @@ function guideHTML(){
       <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b> · <b>.gz</b></li>
       <li>가져오는 동안 진행 상황과, 실패하면 그 이유가 가져오기 버튼 아래에 계속 보여요.</li>
       <li>옛 방식(ANSI)으로 저장된 한국어 글도 한국어로 읽어요. 이상한 로마자 같은 글자가 보이던 주석은 지우고 다시 가져와 주세요.</li>
-      <li>구절을 고르고 <b>📚 주석</b>을 누르면 창 <b>맨 위 메뉴</b>에서 주석(매튜 헨리 · 가져온 주석)을 바로 골라요. 아래로 내려 읽어도 메뉴는 위에 그대로 있어요.</li>
+      <li>구절을 고르고 <b>📚 주석</b>을 누르면 창 <b>맨 위 메뉴</b>에서 주석(매튜 헨리 · 가져온 주석)을 바로 골라요. 아래로 내려 읽어도 메뉴는 위에 그대로 있어요. 메뉴를 열고 주석을 <b>꾹 눌러 위아래로 끌면</b> 순서를 바꿀 수 있어요.</li>
       <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 책 이름 없이 숫자로만 쓴 주소(예: 창세기 주석의 3:2)는 그 주석의 책으로 알아봐요. 바로 앞에 책 이름이 있으면(예: 롬 5:8, 9:3) 그 책으로 봐요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
       <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
       <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 해설이 수만 개인 큰 주석은 읽는 데 수십 초 걸릴 수 있어요("주석을 읽는 중… 몇 개"가 보이는 동안 기다려 주세요). 인터넷은 처음 한 번 읽기 도구를 받을 때만 필요해요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
@@ -4238,7 +4252,29 @@ function textLang(books){            // 본문으로 언어 알아내기
 }
 const nameLang=n=>/[가-힣]/.test(n)?'ko':/^[\x00-\x7f]+$/.test(n)?'en':'xx';
 const trLang=id=>BUILTIN_LANG[id]||((TRS.find(t=>t.id===id)||{}).lang)||nameLang(trName(id));
+/* 꾹 눌러 끌어서 순서 바꾸기 (손가락 · 마우스): box 안의 sel 줄을 옮기고, 놓으면 done(새 순서 id 목록) */
+function dragSort(box,sel,idOf,done){
+  let it=null, tm=null, x0=0, y0=0, on=false, sc=null, ly=0, raf=0;
+  const scroller=()=>{ let n=box; while(n&&n!==document.body){ if(n.scrollHeight>n.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowY)) return n; n=n.parentElement; } return null; };
+  const stop=()=>{ clearTimeout(tm); cancelAnimationFrame(raf); if(!on){ it=null; return; } on=false; box.classList.remove('dsort'); if(it){ it.classList.remove('dragging'); }
+    const eat=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; box.addEventListener('click',eat,{capture:true,once:true}); setTimeout(()=>box.removeEventListener('click',eat,{capture:true}),350);
+    const ids=[...box.querySelectorAll(sel)].map(idOf); it=null; done(ids); };
+  const tick=()=>{ if(!on||!sc) return; const r=sc.getBoundingClientRect(), z=48; if(ly<r.top+z) sc.scrollTop-=10; else if(ly>r.bottom-z) sc.scrollTop+=10; raf=requestAnimationFrame(tick); };
+  box.addEventListener('contextmenu',e=>{ if(e.target.closest(sel)) e.preventDefault(); });
+  box.addEventListener('pointerdown',e=>{ const t=e.target.closest(sel); if(!t||e.button>0) return; it=t; x0=e.clientX; y0=e.clientY; ly=y0; clearTimeout(tm);
+    tm=setTimeout(()=>{ if(!it) return; on=true; sc=scroller(); box.classList.add('dsort'); it.classList.add('dragging'); try{ box.setPointerCapture(e.pointerId); }catch(_){} if(navigator.vibrate) navigator.vibrate(15); raf=requestAnimationFrame(tick); },380); });
+  box.addEventListener('pointermove',e=>{ if(!it) return; ly=e.clientY;
+    if(!on){ if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8){ clearTimeout(tm); it=null; } return; }
+    e.preventDefault();
+    for(const o of box.querySelectorAll(sel)){ if(o===it) continue; const r=o.getBoundingClientRect(); if(e.clientY>r.top&&e.clientY<r.bottom){ const before=e.clientY<r.top+r.height/2; if(before&&o.previousElementSibling!==it) o.before(it); else if(!before&&o.nextElementSibling!==it) o.after(it); break; } } });
+  box.addEventListener('touchmove',e=>{ if(on) e.preventDefault(); },{passive:false});
+  box.addEventListener('pointerup',stop); box.addEventListener('pointercancel',stop);
+}
 function sortTr(rows){
+  const R={ko:0,en:1}, O=LS.get('mv-trord',null);
+  if(Array.isArray(O)&&O.length){ const ix=id=>{ const i=O.indexOf(id); return i<0?1e6:i; }; const base=sortTr0(rows); return base.slice().sort((a,b)=>ix(a.id)-ix(b.id)||base.indexOf(a)-base.indexOf(b)); }
+  return sortTr0(rows); }
+function sortTr0(rows){
   const R={ko:0,en:1};
   return rows.slice().sort((a,b)=>{ const la=trLang(a.id), lb=trLang(b.id), ra=R[la]??2, rb=R[lb]??2;
     return ra-rb || (ra===2&&la!==lb ? la.localeCompare(lb) : 0) || a.name.localeCompare(b.name, ra===0?'ko':'en', {numeric:true, sensitivity:'base'}); });
@@ -4899,8 +4935,7 @@ async function importCommentary(file){
 function cmtCard(){
   const el=$('#cmtCard'); if(!el) return; const L=cmtList();
   el.innerHTML=`<h3>${TT('📚 주석','📚 Commentaries')}</h3>
-    <div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>
-    ${L.map(c=>`<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`).join('')}
+    ${cmtAll().map(x=>{ if(x.id==='mh') return `<div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>`; const c=L.find(y=>y.id===x.id); return `<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`; }).join('')}
     <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord)')}<input type="file" id="cmtFile" hidden></label>
     <p id="cmtStat" class="note cmtstat" hidden></p>
     <p class="note">${TT('e-Sword(.cmtx), MySword(.cmt.mybible), MyBible(.commentaries.SQLite3), theWord(.cmt.twm) 주석 파일과 그 .zip을 고를 수 있어요. 가져온 주석은 이 폰에만 저장되고, 구절을 고른 뒤 <b>📚 주석</b>을 누르면 창 맨 위 메뉴에서 골라 볼 수 있어요. 잠긴(유료) 모듈은 읽을 수 없고, 저작권이 있는 주석은 개인 공부용으로만 써 주세요. 백업 파일에는 들어가지 않으니 원래 파일을 잘 보관해 주세요.','Choose e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary files, or a .zip of one. Imported commentaries stay on this phone and can be picked from the menu at the top of the window when you select a verse and tap <b>📚 Notes</b>. Locked (paid) modules can’t be read; use copyrighted commentaries for personal study only. They are not included in backups, so keep the original file.')}</p>`;
@@ -4998,10 +5033,18 @@ $('#vrPop').addEventListener('click',e=>{
 });
 /* 팝업 맨 위(고정 줄)에서 주석 책을 바로 골라요 */
 function cmtTabs(){ return ''; }
-function mhTitle(){ const L=cmtList(), en=HUB.en, el=$('#mhPickTitle'); if(!el) return;
-  const all=[{id:'mh',name:en?'Matthew Henry':'매튜 헨리'},...L];
+function cmtAll(){ const en=HUB.en, A=[{id:'mh',name:en?'Matthew Henry':'매튜 헨리'},...cmtList()], O=LS.get('mv-cmtord',null);
+  if(!Array.isArray(O)) return A; const ix=id=>{ const k=O.indexOf(id); return k<0?1e6:k; }; return A.slice().sort((a,b)=>ix(a.id)-ix(b.id)||A.indexOf(a)-A.indexOf(b)); }
+function mhTitle(){ const L=cmtList(), en=HUB.en, el=$('#mhPickTitle'); if(!el) return; mhMenuClose();
   if(!L.length){ el.textContent=`📚 ${en?'Commentary · Matthew Henry':'주석 · 매튜 헨리'}`; return; }
-  el.innerHTML=`📚 <select id="mhSrcSel" aria-label="${en?'Commentary':'주석'}">${all.map(x=>`<option value="${esc(x.id)}"${MHS&&MHS.src===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`; }
+  const cur=cmtAll().find(x=>MHS&&x.id===MHS.src)||cmtAll()[0];
+  el.innerHTML=`📚 <button id="mhSrcBtn" data-mhmenu aria-haspopup="listbox"><span>${esc(cur.name)}</span><i>▾</i></button>`; }
+function mhMenuEl(){ let m=$('#mhMenu'); if(!m){ m=document.createElement('div'); m.id='mhMenu'; m.className='mhmenu'; m.hidden=true; $('#mhPick .sheet').appendChild(m);
+    dragSort(m,'#mhmList > button',x=>x.dataset.mhsrc,ids=>{ LS.set('mv-cmtord',ids); toast(HUB.en?'Order saved':'순서를 바꿨어요'); if(typeof cmtCard==='function') cmtCard(); }); } return m; }
+function mhMenuOpen(){ const m=mhMenuEl(), en=HUB.en;
+  m.innerHTML=`<p class="dshint">↕ ${en?'Tap to choose · press and hold, then drag to change the order':'눌러서 고르기 · 꾹 눌러 끌면 순서를 바꿔요'}</p><div id="mhmList">${cmtAll().map(x=>`<button class="${MHS&&MHS.src===x.id?'on':''}" data-mhsrc="${esc(x.id)}"><span class="ck">${MHS&&MHS.src===x.id?'✓':''}</span><span>${esc(x.name)}</span><b>≡</b></button>`).join('')}</div>`;
+  m.hidden=false; }
+function mhMenuClose(){ const m=$('#mhMenu'); if(m) m.hidden=true; }
 const CMT={};
 async function cmtRender(jump){
   const {b,c,v,src}=MHS, en=HUB.en, info=cmtList().find(x=>x.id===src), body=$('#mhPickBody');
@@ -5027,11 +5070,12 @@ async function mhShow(jump){
 function closeMhNow(){ $('#mhPick').classList.add('hidden'); }
 function closeMh(){ if(history.state&&history.state.vmh) history.back(); else closeMhNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#mhPick').classList.contains('hidden')&&!(history.state&&(history.state.vmh||history.state.vrp))) closeMhNow(); });
-$('#mhPick').addEventListener('change',async e=>{ if(e.target.id!=='mhSrcSel') return; MHS.src=e.target.value; LS.set('mv-cmtsel',MHS.src); await mhShow(true); });
 $('#mhPick').addEventListener('click',async e=>{
   if(e.target===$('#mhPick')||e.target.closest('[data-mhx]')){ closeMh(); return; }
   const vr=e.target.closest('[data-vr]'); if(vr){ e.preventDefault(); openVr(vr.dataset.vr); return; }
-  const sb=e.target.closest('[data-mhsrc]'); if(sb){ MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
+  if(e.target.closest('[data-mhmenu]')){ const m=$('#mhMenu'); if(m&&!m.hidden) mhMenuClose(); else mhMenuOpen(); return; }
+  if(!e.target.closest('#mhMenu')) mhMenuClose();
+  const sb=e.target.closest('[data-mhsrc]'); if(sb){ mhMenuClose(); MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
   const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; await mhShow(false); return; }
 });
 
@@ -5605,12 +5649,13 @@ function openTrPickBody(){
   const par=`<h4 class="trph" id="trParH">🔀 ${en?'Compare — translations shown under each verse in the 🔀 Compare tab (pick as many as you like)':'대조 보기 — 아래 🔀 대조 탭에서 구절마다 함께 볼 역본 (여러 개 고를 수 있어요)'}</h4>`
     +rows.filter(r=>r.id!==TRID).map(r=>{ const k=PARS.indexOf(r.id); return `<button class="trp${k>=0?' on':''}" data-par="${r.id}"><span class="ck pk">${k>=0?(PARS.filter(x=>x!==TRID).indexOf(r.id)+1):''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span></button>`; }).join('')
     +(PARS.length?`<button class="trpmore" data-parclr>${en?'Clear all':'모두 빼기'}</button>`:'');
-  $('#trPickBody').innerHTML=rows.map(r=>`<button class="trp${TRID===r.id?' on':''}" data-trp="${r.id}"><span class="ck">${TRID===r.id?'✓':''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span></button>`).join('')+`<button class="trpmore" data-trpmore>📥 ${en?'Import another Bible':'다른 성경 가져오기'}</button>`+par;
+  $('#trPickBody').innerHTML=`<p class="dshint">↕ ${en?'Press and hold a translation, then drag to change the order':'역본을 꾹 눌러 끌면 순서를 바꿀 수 있어요'}</p><div id="trpList">`+rows.map(r=>`<button class="trp${TRID===r.id?' on':''}" data-trp="${r.id}"><span class="ck">${TRID===r.id?'✓':''}</span><span>${esc(r.name)}<small>${esc(r.note)}</small></span><b class="dh">≡</b></button>`).join('')+'</div>'+`<button class="trpmore" data-trpmore>📥 ${en?'Import another Bible':'다른 성경 가져오기'}</button>`+par;
 }
 function closeTrPickNow(){ $('#trPick').classList.add('hidden'); }
 function closeTrPick(){ if(history.state&&history.state.vtr) history.back(); else closeTrPickNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#trPick').classList.contains('hidden')) closeTrPickNow(); });
 $('#trBtn').onclick=openTrPick;
+dragSort($('#trPickBody'),'#trpList > .trp',x=>x.dataset.trp,ids=>{ LS.set('mv-trord',ids); if(st.tab==='vSet') renderSettings(); toast(HUB.en?'Order saved':'순서를 바꿨어요'); });
 $('#trPick').addEventListener('click',async e=>{
   if(e.target===$('#trPick')||e.target.closest('[data-trpx]')){ closeTrPick(); return; }
   if(e.target.closest('[data-trpmore]')){ closeTrPick(); showTab('vSet'); setTimeout(()=>$('#trFile').closest('label').scrollIntoView({block:'center',behavior:'smooth'}),80); return; }
