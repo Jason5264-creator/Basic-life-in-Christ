@@ -492,6 +492,24 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .ntchips.w button{color:#2f6db5;border-color:#a9c3e6}
 #appBible .ntchips.p button{color:#7b52b8;border-color:#cbb7e6}
 #appBible .ntchips button:active{transform:scale(.96)}
+#appBible .hyseg{display:flex;gap:6px;margin:6px 0 10px}
+#appBible .hyseg button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px;color:var(--muted)}
+#appBible .hyseg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible .hyq{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:16px;margin-bottom:8px}
+#appBible .hyl{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);font-size:16px}
+#appBible .hyl b{flex:none;min-width:44px;color:var(--accent);font-variant-numeric:tabular-nums}
+#appBible .hyl small{display:block;color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible .hyl span{flex:1;min-width:0}
+#appBible .hynav{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
+#appBible .hynav button{padding:8px 13px;border-radius:14px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px}
+#appBible .hynav .sp{flex:1}
+#appBible .hyt{font-size:calc(var(--fs) + 3px);font-weight:800;margin:10px 0 14px;line-height:1.4}
+#appBible .hyt small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+#appBible .hytx{font-size:var(--fs);line-height:1.85;font-family:var(--bfont,serif)}
+#appBible .hytx b{color:var(--accent)}
+#appBible .hytx .hyr{color:#2b4f86;font-weight:700}
+#appBible .hytx small{color:var(--muted);font-size:.78em}
+#appBible .hyv{margin:0 0 1.1em}
 #appBible .dshint{margin:2px 2px 8px;font-size:12.5px;color:var(--muted)}
 #appBible #trpList .trp,#appBible .mhmenu button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #appBible .dsort .dragging{background:var(--paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;border-radius:12px;outline:2px solid var(--accent)}
@@ -815,7 +833,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.78',
+  version:'2.3.79',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1500,6 +1518,7 @@ HUB.t = (s, kind) => {
     <div class="calgrid" id="calGrid"></div>
     <p class="note" style="margin-top:14px">날짜를 누르면 그날 본문이 바로 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.</p>
   </section>
+  <section id="vHym" class="hidden" data-noi18n></section>
   <section id="vSet" class="hidden">
     <div class="card">
       <h3>번역본</h3>
@@ -1509,6 +1528,7 @@ HUB.t = (s, kind) => {
       <p class="note">txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 베들레헴(.bdb), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
     </div>
     <div class="card" id="cmtCard" data-noi18n></div>
+    <div class="card" id="hymCard" data-noi18n></div>
     <div class="card">
       <h3>읽기 설정</h3>
       <div class="rdlab">글자 크기 <b id="fsVal"></b></div>
@@ -1563,6 +1583,7 @@ HUB.t = (s, kind) => {
   <button data-tab="vReader" class="on"><b>📜</b>성경</button>
   <button data-tab="vCmp"><b>🔀</b>대조</button>
   <button data-tab="vPlan"><b>📅</b>읽기표</button>
+  <button data-tab="vHym"><b>🎵</b>찬송가</button>
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
 </nav>
 
@@ -2733,6 +2754,11 @@ function guideHTML_EN(back){
       <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. A large commentary (tens of thousands of notes) can take some tens of seconds — wait while “Reading the commentary… n” shows. Internet is needed only the first time, to load the reader. Use copyrighted commentaries for personal study only.</li>
       <li>If a note shows <b>⚠️ This note can’t be read</b>, the module is locked or was imported with an older version. Delete it in ⚙︎ Settings › 📚 Commentaries and import it again.</li>
       <li>Imported commentaries are stored on this phone only and are <b>not in backup files</b> — keep the original file. Remove one with <b>Delete</b> in the list.</li></ul>
+    <h4>🎵 Hymns</h4>
+    <ul><li>The <b>🎵 Hymns</b> tab at the bottom of 📜 Bible shows hymns and responsive readings. The first time, tap <b>📥 Import a hymnal file (.hdb)</b> and pick a hymnal file you have (e.g. the Bethlehem Bible hymnal: Korean New Hymnal 1–645 · responsive readings 1–137). You can also import or remove it in the <b>🎵 Hymnal</b> card in ⚙︎ Settings.</li>
+      <li>Switch between <b>Hymns · Readings</b> at the top, and type a <b>number</b> (e.g. 305) or <b>part of the title or words</b> in the search box. Press Enter to open the top result.</li>
+      <li>Hymns are shown verse by verse in the same text size as the Bible. Use <b>‹ Prev · Next ›</b> to move, and <b>‹ List</b> or your phone's back button to return. In responsive readings the congregation's lines are in bold colour. <b>↻ Last opened</b> above the list reopens the last hymn you viewed.</li>
+      <li>The hymnal file stays <b>on this phone only</b> — it is not part of the app or your backups. Hymn lyrics are copyrighted; use them for personal use only.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
       <li><b>Save one at a time</b>: every translation in the list — the built-in ones (개역개정 · KJV · WEB · Bengali IRV) and the ones you imported — has its own <b>💾</b> button. Tap it to save just that translation as a txt file.</li>
@@ -3030,6 +3056,11 @@ function guideHTML(){
       <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 해설이 수만 개인 큰 주석은 읽는 데 수십 초 걸릴 수 있어요("주석을 읽는 중… 몇 개"가 보이는 동안 기다려 주세요). 인터넷은 처음 한 번 읽기 도구를 받을 때만 필요해요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
       <li>해설 대신 <b>⚠️ 글자를 읽을 수 없어요</b>가 나오면 잠긴 모듈이거나 예전 버전으로 가져온 주석이에요. ⚙︎ 설정 › 📚 주석에서 지우고 다시 가져와 보세요.</li>
       <li>가져온 주석은 이 폰에만 저장되고 <b>백업 파일에는 들어가지 않아요</b>. 원래 파일을 잘 보관하고, 필요 없으면 목록의 <b>삭제</b>로 지워요.</li></ul>
+    <h4>🎵 찬송가</h4>
+    <ul><li>📜 성경 아래 <b>🎵 찬송가</b> 탭에서 찬송가와 교독문을 봐요. 처음 한 번 <b>📥 찬송가 파일 가져오기 (.hdb)</b>로 갖고 계신 찬송가 파일(베들레헴 성경의 찬송가 파일: 새찬송가 1–645장 · 교독문 1–137번)을 골라 주세요. ⚙︎ 설정의 <b>🎵 찬송가</b> 카드에서도 가져오거나 지울 수 있어요.</li>
+      <li>위의 <b>찬송가 · 교독문</b>으로 바꾸고, 찾기 칸에 <b>장 번호</b>(예: 305)나 <b>제목 · 가사 일부</b>(예: 은혜 놀라워)를 적으면 바로 찾아요. 찾기 칸에서 완료(엔터)를 누르면 맨 위 찬송이 열려요.</li>
+      <li>찬송가는 절마다 나뉘어 성경과 같은 글자 크기로 보여요. <b>‹ 이전 · 다음 ›</b>으로 넘기고, <b>‹ 목록</b>이나 폰의 뒤로 가기로 목록에 돌아가요. 교독문의 회중이 읽는 부분은 굵은 색 글씨로 보여요. 목록 위 <b>↻ 최근에 본 곳</b>으로 마지막에 본 찬송을 다시 열어요.</li>
+      <li>찬송가 파일은 <b>이 폰에만</b> 저장되고 앱이나 백업 파일에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
       <li><b>하나씩 저장</b>: 번역본 목록의 역본마다 <b>💾</b> 버튼이 있어요. 앱에 들어 있는 역본(개역개정 · KJV · WEB · 방글라 IRV)도, 내가 가져온 성경도 그 역본 하나만 txt 파일로 저장해요.</li>
@@ -4402,7 +4433,8 @@ function toast(msg,ms=2200){const t=$('#btoast');t.textContent=msg;t.classList.a
 function hiTabs(){ const id=st.tab==='vReader'&&CMP?'vCmp':st.tab; document.querySelectorAll('#appBible nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id)); }
 function showTab(id,keep){
   st.tab=id;
-  ['vReader','vPlan','vSet'].forEach(v=>$('#'+v).classList.toggle('hidden',v!==id));
+  ['vReader','vPlan','vSet','vHym'].forEach(v=>$('#'+v).classList.toggle('hidden',v!==id));
+  if(id==='vHym') renderHym();
   hiTabs();
   if(id==='vPlan') renderPlan();
   if(id==='vSet') renderSettings();
@@ -4419,6 +4451,7 @@ function updateTitle(){
   const t=$('#titleBtn'), tb=$('#trBtn');
   tb.classList.toggle('hidden',st.tab!=='vReader'); $('#bmBtn').classList.toggle('hidden',st.tab!=='vReader'); bmIcon(); const po=parOn(); hiTabs(); tb.innerHTML=esc(trShort(TRID))+' ▾'+(po.length?`<small>+ ${esc(trShort(po[0]))}${po.length>1?` +${po.length-1}`:''}</small>`:''); navUI();
   if(st.tab==='vPlan'){t.innerHTML='성경 읽기표';return;}
+  if(st.tab==='vHym'){t.innerHTML=HY.open?`${HY.open.k==='r'?TT('교독문 ','Reading '):''}${HY.open.n}${HY.open.k==='r'?TT('번',''):TT('장','')}<small>${esc(HY.open.t)}</small>`:TT('🎵 찬송가','🎵 Hymns');return;}
   if(st.tab==='vSet'){t.innerHTML='설정';return;}
   if(st.mode==='plan') t.innerHTML=`${fmtMD(st.date)} 읽기<small>▾ 책 찾기</small>`;
   else{ t.innerHTML=`${BOOKS[st.b].ko} ${st.c}${unitOf(st.b)}<small>▾</small>`; t.style.fontSize='';
@@ -5708,7 +5741,7 @@ async function useTranslation(id){
 }
 function rerender(){ if(st.mode==='plan') openPlanDay(st.date); else openChapter(st.b,st.c); }
 function renderSettings(){
-  fillTrLangs();
+  fillTrLangs(); hymCard();
   const rows0=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   const rows=sortTr(rows0);
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span><button class="trsv" data-trsave="${r.id}" title="${HUB.en?'Save as a file':'파일로 저장'}">💾</button>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
@@ -5720,6 +5753,72 @@ function renderSettings(){
   BFONTS.forEach(loadBFont); rdLabels();
   $('#storeStat').textContent=`${esc(trName(TRID))} 녹음 ${Object.keys((RECS_ALL&&RECS_ALL[TRID])||{}).length}절 · 묵상 메모 ${Object.keys(MEMOS).length}개 (이 폰에 저장)`;
 }
+
+/* 🎵 찬송가: 내 폰에 가진 찬송가 파일(.hdb: 새찬송가 1–645장 · 교독문)을 가져와 이 폰에서만 봐요 (백업 · 앱 파일에는 넣지 않아요) */
+var HY={k:'h', q:'', open:null, data:null, loading:null};
+function hymClean(h){                 // 파일 속 글자 모양: 굵게 · 줄바꿈 · 작은 글씨 · 색(교독문 회중 응답)만 남겨요
+  return String(h||'').replace(/<(\/?)(\w+)([^>]*)>/g,(m,cl,tg,at)=>{ tg=tg.toLowerCase();
+    if(tg==='br') return '<br>'; if(tg==='b'||tg==='strong') return cl?'</b>':'<b>'; if(tg==='small') return cl?'</small>':'<small>';
+    if(tg==='font'||tg==='span') return cl?'</span>':'<span class="hyr">'; return ''; }).replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g,'&amp;'); }
+async function hymLoad(){ if(HY.data) return HY.data; if(!HY.loading) HY.loading=idbGet('hym:data').then(d=>(HY.data=d||null)).finally(()=>{HY.loading=null;}); return HY.loading; }
+async function hymImport(file){
+  const st0=$('#hymStat'); const say=(t,k)=>{ if(st0){ st0.textContent=t; st0.className='note '+(k||''); } };
+  try{ say(TT('찬송가 파일을 읽는 중…','Reading the hymnal file…'));
+    const SQL=await loadSql(), d=new SQL.Database(new Uint8Array(await file.arrayBuffer()));
+    let rows=[];
+    try{ const r=d.exec('SELECT chapter,title,htext FROM hymnal ORDER BY chapter'); rows=r[0]?r[0].values:[]; }
+    catch(e){ throw new Error(TT('찬송가 파일이 아니에요 (hymnal 표가 없어요)','Not a hymnal file (no hymnal table)')); }
+    finally{ d.close(); }
+    const h=[], r=[];
+    for(const [ch,ti,tx] of rows){ const n=+ch, t=String(ti||'').trim(); if(!n||!tx||t==='안내') continue;
+      if(n>=701&&n<=900) r.push([n-700,t,hymClean(tx)]); else if(n<700) h.push([n,t,hymClean(tx)]); }
+    if(!h.length&&!r.length) throw new Error(TT('찬송가가 들어 있지 않아요','No hymns found in the file'));
+    HY.data={name:file.name.replace(/\.[^.]+$/,''), h, r, t:Date.now()}; await idbSet('hym:data',HY.data);
+    say(TT(`✓ 찬송가 ${h.length}장 · 교독문 ${r.length}개를 가져왔어요`,`✓ Imported ${h.length} hymns · ${r.length} readings`),'ok');
+    toast(TT('🎵 찬송가를 가져왔어요','🎵 Hymnal imported')); if(st.tab==='vHym') renderHym();
+  }catch(e){ say('⚠️ '+(e.message||e),'err'); }
+}
+function hymImportBtn(){ return `<label class="big ghost" style="cursor:pointer;display:block;text-align:center">📥 ${TT('찬송가 파일 가져오기 (.hdb)','Import a hymnal file (.hdb)')}<input type="file" class="hymFile" hidden></label><p class="note" id="hymStat"></p>`; }
+document.addEventListener('change',e=>{ const f=e.target.closest&&e.target.closest('#appBible input.hymFile'); if(f&&f.files[0]) hymImport(f.files[0]).then(()=>{ f.value=''; if(st.tab==='vSet') hymCard(); }); });
+async function hymCard(){ const c=$('#hymCard'); if(!c) return; const D=await hymLoad();
+  c.innerHTML=`<h3>🎵 ${TT('찬송가','Hymnal')}</h3>${D?`<p class="note">✓ ${esc(D.name)} · ${TT(`찬송가 ${D.h.length}장 · 교독문 ${D.r.length}개`,`${D.h.length} hymns · ${D.r.length} readings`)}</p><button class="big ghost" data-hymdel style="margin-bottom:8px">${TT('찬송가 지우기','Remove the hymnal')}</button>`:''}${hymImportBtn()}
+  <p class="note">${TT('갖고 계신 찬송가 파일(베들레헴 성경 등의 .hdb)을 고르면 아래 <b>🎵 찬송가</b> 탭에서 장 번호 · 제목 · 가사로 찾아볼 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.','Pick a hymnal file you have (.hdb, e.g. from Bethlehem Bible) to browse it in the <b>🎵 Hymns</b> tab by number, title or words. It stays on this phone and is not included in backups. Hymn lyrics are copyrighted — personal use only.')}</p>`; }
+document.addEventListener('click',async e=>{ if(!e.target.closest('#hymCard [data-hymdel]')) return; if(!confirm(TT('가져온 찬송가를 이 폰에서 지울까요?','Remove the imported hymnal from this phone?'))) return; await idbDel('hym:data'); HY.data=null; HY.open=null; hymCard(); toast(TT('지웠어요','Removed')); });
+function hymList(){ const D=HY.data, L=HY.k==='r'?D.r:D.h, q=HY.q.trim();
+  if(!q) return L;
+  const n=+q.replace(/[^\d]/g,''); const qq=q.replace(/\s+/g,'').toLowerCase(), plain=t=>t.replace(/<[^>]+>/g,'').replace(/\s+/g,'').toLowerCase();
+  if(/^\d+\s*(장|번)?$/.test(q)) return L.filter(x=>String(x[0]).startsWith(String(n)));
+  const a=L.filter(x=>x[1].replace(/\s+/g,'').toLowerCase().includes(qq)), b=L.filter(x=>!a.includes(x)&&plain(x[2]).includes(qq));
+  return a.concat(b); }
+function hymListHTML(){ const L=hymList(), q=HY.q.trim().replace(/\s+/g,'').toLowerCase();
+  if(!L.length) return `<p class="note" style="text-align:center;margin:24px 0">${TT('찾는 찬송이 없어요','Nothing found')}</p>`;
+  return L.slice(0,400).map(x=>{ let sn=''; if(q&&!/^\d/.test(q)&&!x[1].replace(/\s+/g,'').toLowerCase().includes(q)){ const p=x[2].replace(/<[^>]+>/g,' ').replace(/\s+/g,' '); const i=p.replace(/\s/g,'').toLowerCase().indexOf(q); sn=p.slice(Math.max(0,i-4),i+40); }
+    return `<button class="hyl" data-hy="${x[0]}"><b>${x[0]}</b><span>${esc(x[1])}${sn?`<small>…${esc(sn)}…</small>`:''}</span></button>`; }).join(''); }
+async function renderHym(){
+  const box=$('#vHym'); const D=await hymLoad(); if(st.tab!=='vHym') return;
+  if(!D){ HY.open=null; updateTitle(); box.innerHTML=`<div class="card"><h3>🎵 ${TT('찬송가','Hymns')}</h3><p class="note">${TT('갖고 계신 찬송가 파일을 한 번 가져오면 여기서 장 번호 · 제목 · 가사로 찾아 부를 수 있어요. 베들레헴 성경의 찬송가 파일(.hdb: 새찬송가 · 교독문)을 읽어요. 파일은 이 폰에만 저장돼요.','Import a hymnal file you have once, then find hymns here by number, title or words. Reads hymnal files (.hdb) such as the Bethlehem Bible one. The file stays on this phone.')}</p>${hymImportBtn()}</div>`; return; }
+  if(HY.open){ const L=HY.open.k==='r'?D.r:D.h, i=L.findIndex(x=>x[0]===HY.open.n), x=L[i]; if(!x){ HY.open=null; return renderHym(); }
+    HY.open.t=x[1]; updateTitle();
+    const body=x[2].split(/(?:<br>\s*){2,}/).filter(v=>v.replace(/<[^>]+>/g,'').trim()).map(v=>`<div class="hyv">${v.replace(/^(\s*<br>)+|(<br>\s*)+$/g,'')}</div>`).join('');
+    box.innerHTML=`<div class="hynav"><button data-hylist>‹ ${TT('목록','List')}</button><span class="sp"></span><button data-hymv="-1" ${i?'':'disabled'}>‹ ${TT('이전','Prev')}</button><button data-hymv="1" ${i<L.length-1?'':'disabled'}>${TT('다음','Next')} ›</button></div>
+      <div class="hyt"><small>${HY.open.k==='r'?TT(`교독문 ${x[0]}번`,`Responsive reading ${x[0]}`):TT(`새찬송가 ${x[0]}장`,`Hymn ${x[0]}`)}</small>${esc(x[1])}</div><div class="hytx">${body}</div>
+      <div class="hynav" style="margin-top:18px"><span class="sp"></span><button data-hymv="-1" ${i?'':'disabled'}>‹ ${TT('이전','Prev')}</button><button data-hymv="1" ${i<L.length-1?'':'disabled'}>${TT('다음','Next')} ›</button></div>`;
+    LS.set('mv-hym-last',{k:HY.open.k,n:x[0]}); return; }
+  updateTitle();
+  box.innerHTML=`<div class="hyseg"><button data-hyk="h" class="${HY.k==='h'?'on':''}">${TT('찬송가','Hymns')} <small>${D.h.length}</small></button>${D.r.length?`<button data-hyk="r" class="${HY.k==='r'?'on':''}">${TT('교독문','Readings')} <small>${D.r.length}</small></button>`:''}</div>
+    <input class="hyq" id="hyQ" type="search" inputmode="search" placeholder="${TT('장 번호나 제목 · 가사로 찾기','Find by number, title or words')}" value="${esc(HY.q)}">
+    ${(()=>{ const l=LS.get('mv-hym-last',null); return l&&!HY.q?`<button class="hyl" data-hy="${l.n}" data-hk="${l.k}" style="border:none;color:var(--muted);font-size:14px">↻ ${TT('최근에 본 곳','Last opened')}: ${l.k==='r'?TT('교독문 ','Reading '):''}${l.n}${l.k==='r'?TT('번',''):TT('장','')}</button>`:''; })()}
+    <div id="hyList">${hymListHTML()}</div>`; }
+$('#vHym').addEventListener('input',e=>{ if(e.target.id!=='hyQ') return; HY.q=e.target.value; $('#hyList').innerHTML=hymListHTML(); });
+$('#vHym').addEventListener('keydown',e=>{ if(e.target.id!=='hyQ'||e.key!=='Enter') return; const L=hymList(); if(L.length){ e.target.blur(); hymOpen(HY.k,L[0][0]); } });
+function hymOpen(k,n){ HY.open={k,n,t:''}; history.pushState({vhy:1},''); renderHym(); window.scrollTo(0,0); }
+window.addEventListener('popstate',()=>{ if(HY.open&&st.tab==='vHym'&&!(history.state&&history.state.vhy)){ HY.open=null; renderHym(); } });
+$('#vHym').addEventListener('click',e=>{
+  const k=e.target.closest('[data-hyk]'); if(k){ HY.k=k.dataset.hyk; HY.q=''; renderHym(); return; }
+  const it=e.target.closest('[data-hy]'); if(it){ hymOpen(it.dataset.hk||HY.k,+it.dataset.hy); return; }
+  if(e.target.closest('[data-hylist]')){ if(history.state&&history.state.vhy) history.back(); else { HY.open=null; renderHym(); } return; }
+  const mv=e.target.closest('[data-hymv]'); if(mv&&HY.open){ const L=HY.open.k==='r'?HY.data.r:HY.data.h, i=L.findIndex(x=>x[0]===HY.open.n)+(+mv.dataset.hymv); if(L[i]){ HY.open.n=L[i][0]; renderHym(); window.scrollTo(0,0); } }
+});
 
 /* 📝 노트에 적기: 고른 구절을 말씀 · 기도 노트의 새 기록으로 (세부 태그를 골라서) */
 let NTKEYS=null;
@@ -6022,7 +6121,7 @@ HUB.bible={
     const d=await db();
     const [keys,vals]=await new Promise((res,rej)=>{ const s=d.transaction('kv').objectStore('kv'); const a=s.getAllKeys(), g=s.getAll(); g.onsuccess=()=>res([a.result,g.result]); g.onerror=()=>rej(g.error); });
     const kv=[];
-    for(let i=0;i<keys.length;i++){ if(String(keys[i]).startsWith('tr:')) continue; let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
+    for(let i=0;i<keys.length;i++){ if(String(keys[i]).startsWith('tr:')||String(keys[i]).startsWith('hym:')) continue; let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
   async importData(B){
