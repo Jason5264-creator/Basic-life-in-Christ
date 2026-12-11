@@ -517,6 +517,10 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .hysc{overflow-x:auto;margin:0 -12px;padding:0 12px;-webkit-overflow-scrolling:touch}
 #appBible .hysc img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:0 0 10px}
 #appBible .hysc.big img{width:190%;max-width:none}
+#appBible .hysc img{cursor:zoom-in}
+#appBible #scFull{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-out;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#appBible #scFull img{display:block;width:100%;height:auto;margin:0 auto}
+@media (orientation:portrait){ #appBible #scFull img:only-child{max-height:100vh;width:auto;max-width:100%;margin:auto;position:relative;top:50%;transform:translateY(-50%)} }
 #appBible .dshint{margin:2px 2px 8px;font-size:12.5px;color:var(--muted)}
 #appBible #trpList .trp,#appBible .mhmenu button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #appBible .dsort .dragging{background:var(--paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;border-radius:12px;outline:2px solid var(--accent)}
@@ -840,7 +844,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.81',
+  version:'2.3.82',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1594,6 +1598,7 @@ HUB.t = (s, kind) => {
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
 </nav>
 
+<div id="scFull" class="hidden" data-noi18n></div>
 <div id="ntPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="ntPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-ntx>✕</button></div><div id="ntPickBody" style="overflow:auto;padding:4px 16px 20px"></div></div></div>
 <div id="bmPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="bmPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-bmpx>✕</button></div><div id="bmPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="trPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="trPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-trpx>✕</button></div><div id="trPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
@@ -2765,7 +2770,7 @@ function guideHTML_EN(back){
     <ul><li>The <b>🎵 Hymns</b> tab at the bottom of 📜 Bible shows hymns and responsive readings. The first time, tap <b>📥 Import a hymnal file (.hdb)</b> and pick a hymnal file you have (e.g. the Bethlehem Bible hymnal: Korean New Hymnal 1–645 · responsive readings 1–137). You can also import or remove it in the <b>🎵 Hymnal</b> card in ⚙︎ Settings.</li>
       <li>Switch between <b>Hymns · Readings</b> at the top, and type a <b>number</b> (e.g. 305) or <b>part of the title or words</b> in the search box. Press Enter to open the top result.</li>
       <li>Hymns are shown verse by verse in the same text size as the Bible. Use <b>‹ Prev · Next ›</b> to move, and <b>‹ List</b> or your phone's back button to return. In responsive readings the congregation's lines are in bold colour. <b>↻ Last opened</b> above the list reopens the last hymn you viewed.</li>
-      <li><b>🎼 Scores</b>: in ⚙︎ Settings › 🎵 Hymnal, tap <b>🎼 Import a score file (.cmp · .zip)</b> and pick a zip of score images. Then switch between <b>Words · 🎼 Score</b> at the top of an open hymn. Hymn numbers come from the numbers in the image file names; hymns with several pages show them in order. <b>🔍 Bigger</b> enlarges the score so you can slide it sideways. Your last choice of Words or Score is remembered. Scores work even without the lyrics file (find them by number). The score file stays on this phone only and is not backed up. If hymns are mismatched or you see “No score images found”, tell us what the message says.</li>
+      <li><b>🎼 Scores</b>: in ⚙︎ Settings › 🎵 Hymnal, tap <b>🎼 Import a score file (.cmp · .zip)</b> and pick a zip of score images. Then switch between <b>Words · 🎼 Score</b> at the top of an open hymn. Hymn numbers come from the numbers in the image file names; hymns with several pages show them in order. <b>Tap the score to fill the whole screen</b>; <b>tap again</b> (or go back) to return. Scroll up and down for more pages. <b>🔍 Bigger</b> enlarges the score so you can slide it sideways. Your last choice of Words or Score is remembered. Scores work even without the lyrics file (find them by number). The score file stays on this phone only and is not backed up. If hymns are mismatched or you see “No score images found”, tell us what the message says.</li>
       <li>Tap <b>📝 Write</b> at the top of an open hymn or reading, pick a Word tag (Reading · Listening · Memory · Study · Meditation) or a Prayer tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag), and a <b>new entry</b> opens with the number, title and all the words filled in. Delete the verses you don't need and go on writing what touched you or your prayer.</li>
       <li>The hymnal file stays <b>on this phone only</b> — it is not part of the app or your backups. Hymn lyrics are copyrighted; use them for personal use only.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
@@ -3069,7 +3074,7 @@ function guideHTML(){
     <ul><li>📜 성경 아래 <b>🎵 찬송가</b> 탭에서 찬송가와 교독문을 봐요. 처음 한 번 <b>📥 찬송가 파일 가져오기 (.hdb)</b>로 갖고 계신 찬송가 파일(베들레헴 성경의 찬송가 파일: 새찬송가 1–645장 · 교독문 1–137번)을 골라 주세요. ⚙︎ 설정의 <b>🎵 찬송가</b> 카드에서도 가져오거나 지울 수 있어요.</li>
       <li>위의 <b>찬송가 · 교독문</b>으로 바꾸고, 찾기 칸에 <b>장 번호</b>(예: 305)나 <b>제목 · 가사 일부</b>(예: 은혜 놀라워)를 적으면 바로 찾아요. 찾기 칸에서 완료(엔터)를 누르면 맨 위 찬송이 열려요.</li>
       <li>찬송가는 절마다 나뉘어 성경과 같은 글자 크기로 보여요. <b>‹ 이전 · 다음 ›</b>으로 넘기고, <b>‹ 목록</b>이나 폰의 뒤로 가기로 목록에 돌아가요. 교독문의 회중이 읽는 부분은 굵은 색 글씨로 보여요. 목록 위 <b>↻ 최근에 본 곳</b>으로 마지막에 본 찬송을 다시 열어요.</li>
-      <li><b>🎼 악보</b>: ⚙︎ 설정의 🎵 찬송가 카드에서 <b>🎼 악보 파일 가져오기 (.cmp · .zip)</b>로 악보 그림이 든 압축 파일을 고르면, 찬송가를 열었을 때 위의 <b>가사 · 🎼 악보</b>로 바꿔 볼 수 있어요. 그림 파일 이름에 있는 숫자로 장을 맞추고, 한 장이 여러 쪽이면 차례로 보여요. <b>🔍 크게</b>를 누르면 악보가 커지고 옆으로 밀어 볼 수 있어요. 마지막에 고른 가사 · 악보 보기는 다음에도 그대로예요. 가사 파일 없이 악보만 가져와도 장 번호로 찾아볼 수 있어요. 악보 파일도 이 폰에만 저장되고 백업에는 들어가지 않아요. 장이 어긋나거나 「악보 그림을 찾지 못했어요」가 나오면 그 안내 문구를 알려 주세요.</li>
+      <li><b>🎼 악보</b>: ⚙︎ 설정의 🎵 찬송가 카드에서 <b>🎼 악보 파일 가져오기 (.cmp · .zip)</b>로 악보 그림이 든 압축 파일을 고르면, 찬송가를 열었을 때 위의 <b>가사 · 🎼 악보</b>로 바꿔 볼 수 있어요. 그림 파일 이름에 있는 숫자로 장을 맞추고, 한 장이 여러 쪽이면 차례로 보여요. <b>악보 그림을 누르면 폰 화면 전체</b>로 크게 보이고, <b>다시 누르면</b>(또는 뒤로 가기) 원래대로 돌아와요. 여러 쪽이면 위아래로 밀어 봐요. <b>🔍 크게</b>를 누르면 악보가 커지고 옆으로 밀어 볼 수 있어요. 마지막에 고른 가사 · 악보 보기는 다음에도 그대로예요. 가사 파일 없이 악보만 가져와도 장 번호로 찾아볼 수 있어요. 악보 파일도 이 폰에만 저장되고 백업에는 들어가지 않아요. 장이 어긋나거나 「악보 그림을 찾지 못했어요」가 나오면 그 안내 문구를 알려 주세요.</li>
       <li>찬송가 · 교독문을 연 화면 위의 <b>📝 노트에 적기</b>를 누르면 말씀(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 기도(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 태그를 골라, 장 번호 · 제목과 가사 전체가 들어간 <b>새 기록</b>을 열어요. 필요 없는 절은 지우고 은혜받은 점이나 기도를 이어서 적으면 돼요.</li>
       <li>찬송가 파일은 <b>이 폰에만</b> 저장되고 앱이나 백업 파일에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
@@ -5886,10 +5891,20 @@ async function renderHym(){
     <div id="hyList">${hymListHTML()}</div>`; }
 $('#vHym').addEventListener('input',e=>{ if(e.target.id!=='hyQ') return; HY.q=e.target.value; $('#hyList').innerHTML=hymListHTML(); });
 $('#vHym').addEventListener('keydown',e=>{ if(e.target.id!=='hyQ'||e.key!=='Enter') return; const L=hymList(); if(L.length){ e.target.blur(); hymOpen(HY.k,L[0][0]); } });
+/* 악보를 누르면 폰 화면 가득 · 다시 누르면 원래대로 (뒤로 가기로도 닫혀요) */
+function scFullOpen(){ const imgs=[...document.querySelectorAll('#hyScore img')]; if(!imgs.length) return; const f=$('#scFull');
+  f.innerHTML=imgs.map(i=>`<img src="${i.src}" alt="">`).join(''); f.classList.remove('hidden'); f.scrollTop=0; document.body.style.overflow='hidden';
+  history.pushState({vscf:1},''); const el=document.documentElement;
+  try{ if(!document.fullscreenElement&&el.requestFullscreen){ const pr=el.requestFullscreen({navigationUI:'hide'}); if(pr&&pr.catch) pr.catch(()=>{}); HY.fs=true; } }catch(_){ } }
+function scFullCloseNow(){ const f=$('#scFull'); if(f.classList.contains('hidden')) return; f.classList.add('hidden'); f.innerHTML=''; document.body.style.overflow='';
+  if(HY.fs){ HY.fs=false; try{ if(document.fullscreenElement&&!(HUB.isFull&&localStorage.getItem('hub-full')==='1')) document.exitFullscreen().catch(()=>{}); }catch(_){ } } }
+$('#scFull').addEventListener('click',()=>{ if(history.state&&history.state.vscf) history.back(); else scFullCloseNow(); });
+window.addEventListener('popstate',()=>scFullCloseNow());
 function hymOpen(k,n){ HY.open={k,n,t:''}; history.pushState({vhy:1},''); renderHym(); window.scrollTo(0,0); }
 window.addEventListener('popstate',()=>{ if(HY.open&&st.tab==='vHym'&&!(history.state&&history.state.vhy)){ HY.open=null; renderHym(); } });
 $('#vHym').addEventListener('click',e=>{
   const vw=e.target.closest('[data-hyview]'); if(vw){ HY.view=vw.dataset.hyview; LS.set('mv-hym-view',HY.view); renderHym(); return; }
+  const sim=e.target.closest('#hyScore img'); if(sim){ scFullOpen(); return; }
   if(e.target.closest('[data-hyzoom]')){ HY.zoom=!HY.zoom; const b=e.target.closest('[data-hyzoom]'); b.classList.toggle('on',HY.zoom); b.textContent='🔍 '+(HY.zoom?TT('작게','Smaller'):TT('크게','Bigger')); $('#hyScore')?.classList.toggle('big',HY.zoom); return; }
   const k=e.target.closest('[data-hyk]'); if(k){ HY.k=k.dataset.hyk; HY.q=''; renderHym(); return; }
   const it=e.target.closest('[data-hy]'); if(it){ hymOpen(it.dataset.hk||HY.k,+it.dataset.hy); return; }
