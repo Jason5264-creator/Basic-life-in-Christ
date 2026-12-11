@@ -207,6 +207,57 @@ html[data-frame=ink] #appNote .mev.morning .mevtabs button.on{color:#2b2d31}
 html[data-frame=ink] #appNote .mev.evening{background:linear-gradient(160deg,#4a4d54 0%,#2f3136 55%,#18191c 100%)}
 html[data-frame=ink] #appNote .evening .mevtabs button.on{color:#2f3136}
 html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw button,html.tr-bn #appBible .rdprev p{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",var(--bfont,serif);word-break:normal}
+#appNote .calnav{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+#appNote .calnav b{flex:1;text-align:center;font-size:18px}
+#appNote .calnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;color:var(--navy);cursor:pointer}
+#appNote .calnav .tod{width:auto;padding:0 12px;font-size:13.5px;font-weight:700;border-radius:999px}
+#appNote .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#appNote .calg .cw{text-align:center;font-size:12px;color:var(--mut);padding:2px 0}
+#appNote .calg .cw.sun{color:#c8372d}#appNote .calg .cw.sat{color:#2d62b0}
+#appNote .calg .cc{position:relative;min-height:62px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px 2px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-family:inherit;cursor:pointer;overflow:hidden;color:var(--ink);text-align:left}
+#appNote .calg .cc.blank{visibility:hidden}
+#appNote .calg .cc b{font-size:14.5px;padding-left:3px}
+#appNote .calg .cc.red b{color:#c8372d}#appNote .calg .cc.sat b{color:#2d62b0}
+#appNote .calg .cc.today{border:2px solid var(--navy)}
+#appNote .calg .cc.sel{background:#fff6e3;border-color:#d9a441}
+#appNote .calg .cc .lu{position:absolute;top:4px;right:3px;font-style:normal;font-size:9.5px;color:#8a8f99}
+#appNote .calg .cc em{font-style:normal;font-size:9.5px;line-height:1.15;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px}
+#appNote .calg .cc .hl{color:#c8372d;font-weight:700}
+#appNote .calg .cc .chl{color:#6b3fa0;font-weight:700}
+#appNote .calg .cc s{text-decoration:none;font-size:10px;line-height:1}
+#appNote .calg .cc u{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:.85}
+#appNote .calday .cdh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#appNote .calday .cdh b{font-size:17px}#appNote .calday .cdh small{color:var(--mut)}
+#appNote .calday .cdl{margin-top:6px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#appNote .calday .cdl.hol{color:#c8372d;font-weight:700}
+#appNote .calday .cdot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+#appNote .calday textarea{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;resize:vertical}
+#appNote .calmb{display:flex;gap:8px;margin-top:8px}
+#appNote .calmb button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--navy)}
+#appNote .calmb button.on{background:#c8372d;color:#fff;border-color:#c8372d}
+#appNote .calh{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#appNote .calhi{position:relative;width:calc(50% - 4px)}
+#appNote .calhi img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+#appNote .calhi button,#appNote .calai button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+#appNote .calai{position:relative;display:flex;align-items:center;gap:6px;margin-top:6px;padding-right:34px}
+#appNote .calai audio{flex:1;min-width:0;height:36px}
+#appNote .calai button{top:4px}
+#appNote .calset summary{font-weight:700;cursor:pointer;padding:6px 0}
+#appNote .calopts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#appNote .caltg{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14.5px;cursor:pointer;color:var(--ink);text-align:left}
+#appNote .caltg i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--mut);border-radius:999px;padding:3px 10px;background:#eef0f4}
+#appNote .caltg.on i{background:var(--navy);color:#fff}
+#calDraw{position:fixed;inset:0;z-index:200;background:rgba(10,20,40,.6);display:flex;align-items:center;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#calDraw .cdbox{background:#fff;border-radius:16px;padding:10px;max-width:100%}
+#calDraw .cdt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#calDraw .cdt .pc{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+#calDraw .cdt .pc.on{box-shadow:0 0 0 2px #1d2433}
+#calDraw .cdt button:not(.pc){border:1px solid #d5d9e0;background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer}
+#calDraw .cdt button.on:not(.pc){background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#calDraw canvas{display:block;border:1px solid #d5d9e0;border-radius:10px;touch-action:none;background:#fff}
+#calDraw .cdb{display:flex;gap:8px;margin-top:8px}
+#calDraw .cdb button{flex:1;border:1px solid #d5d9e0;background:#fff;border-radius:12px;padding:11px;font-size:15px;font-weight:700;cursor:pointer}
+#calDraw .cdb .save{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
 #appNote .mmv{padding:14px 16px 16px;border-radius:20px}
 #appNote .mmhead{border:0;background:none;padding:0;font-family:inherit;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;text-align:left}
 #appNote .mmhead small{font-size:12.5px;font-weight:600;color:var(--mut)}
@@ -533,10 +584,10 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible .calhead{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
 #appBible .calhead button{width:42px;height:42px;font-size:24px;color:var(--accent);border-radius:50%;background:var(--paper);border:1px solid var(--line)}
 #appBible #calTitle{font-size:19px;font-weight:700}
-#appBible .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#appBible .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 #appBible .dow{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
 #appBible .dow:first-child{color:#b5472f}
-#appBible .day{aspect-ratio:1/1.05;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px}
+#appBible .day{min-width:0;aspect-ratio:1/1.05;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px}
 #appBible .day.sun span{color:#b5472f}
 #appBible .day.today{border:2px solid var(--accent);font-weight:800}
 #appBible .day i{width:7px;height:7px;border-radius:50%;background:transparent;font-style:normal}
@@ -545,6 +596,11 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible .day i.full{width:auto;height:auto;border-radius:0;font-size:11px;color:var(--ok);background:none}
 #appBible .day.off{opacity:.35}
 #appBible .day.blank{visibility:hidden}
+#appBible .day.hol span{color:#b5472f}
+#appBible .day em{display:block;min-width:0;font-style:normal;font-size:9px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
+#appBible .day em.hl{color:#b5472f}
+#appBible .day em.chl{color:#7b4fa8}
+#appBible .day em.lu{color:var(--mut,#888)}
 #appBible .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 #appBible .card h3{margin:0 0 10px;font-size:16px}
 #appBible .rlist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
@@ -668,7 +724,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.59',
+  version:'2.3.60',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -779,6 +835,67 @@ HUB.micErrHTML=function(k){ const TT=(a,b)=>HUB.en?b:a, DESK=HUB.DESK;   // 음�
 HUB.micCheck=async function(){ if(!HUB.DESK) return ''; if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return 'not-allowed';
   try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); return ''; }
   catch(err){ return err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'; } };
+/* ───── 📅 달력 자료: 음력(한국천문연구원 기준) · 한국 공휴일 · 개신교 교회력 ─────
+   음력표는 korean-lunar-calendar(MIT, usingsky)에서 1900–2049 음력 해만 뽑아 줄였어요.
+   해마다 [달 크기 비트(큰달=1, 윤달 포함 순서) | 윤달<<13], 1900년 설날 = 1900-01-31 */
+HUB.cal=(()=>{
+  const LY0=1900, LT='1j2q,1g2,2w5,100a,18r,23f,thy,12i,28p,h8y,1g2,17ad,279,217,za3,23x,12i,ew9,2ax,1dn6,2oi,2lh,10st,1ue,j9,tkd,1ck,2p5,ihe,2vm,14iu,10n,21j,zau,256,1ck,lux,1ft,1cpf,237,10r,13yz,1v1,296,uok,2as,289,hw3,239,1cff,10t,23x,zu2,2pe,2p0,oqx,2mi,1jth,23a,11y,141h,251,1ci,s6d,2w5,2tm,lg6,23f,1cgm,12i,28p,107m,1g2,1et,tor,217,1i97,j1,12j,146h,2p5,2oi,un9,2lh,1wel,21i,ja,167h,1ck,2p5,11g2,2vm,2li,l06,21j,1i9i,28q,1ck,yix,1ft,1ar,tgn,10r,21n,guy,oa,1dn9,2as,289,10ur,239,10t,l0d,23x,1p62,15e,2p1,11e2,2mi,239,tgt,11y,245,gx6,1ci,14th,2w5,2tm,y3a,2hn,122,l3p,295,224y,1g2,279,16bv,217,x7,wnv,12l,295,i1e,2oi,1e05,2lh,219,zot,ja,14l'.split(',').map(x=>parseInt(x,36));
+  const DN=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5), DS=n=>new Date(n*864e5).toISOString().slice(0,10), D0=DN(1900,1,31);
+  const YS=[]; { let s=D0; for(const v of LT){ YS.push(s); const n=12+((v>>13)?1:0); for(let k=0;k<n;k++) s+=(v>>k)&1?30:29; } YS.push(s); }
+  const months=y=>{ const v=LT[y-LY0], lp=v>>13, out=[]; let m=1; for(let k=0;k<12+(lp?1:0);k++){ const leap=lp&&k===lp; out.push({m:leap?lp:m,leap,len:(v>>k)&1?30:29}); if(!leap) m++; } return out; };
+  function lunar(ds){ const [y,m,d]=ds.split('-').map(Number), n=DN(y,m,d); if(n<YS[0]||n>=YS[YS.length-1]) return null;
+    let i=0; while(YS[i+1]<=n) i++; let s=YS[i]; for(const M of months(LY0+i)){ if(n<s+M.len) return {y:LY0+i,m:M.m,d:n-s+1,leap:M.leap,len:M.len}; s+=M.len; } return null; }
+  function solar(y,m,d,leap){ if(y<LY0||y>=LY0+LT.length) return null; let s=YS[y-LY0]; for(const M of months(y)){ if(M.m===m&&!!M.leap===!!leap) return DS(s+d-1); s+=M.len; } return null; }
+  const add=(ds,k)=>DS(DN(...ds.split('-').map(Number))+k), wd=ds=>new Date(ds+'T00:00Z').getUTCDay();
+  /* 한국 공휴일 (관공서의 공휴일에 관한 규정 · 대체공휴일 포함) */
+  const TEMP={'2022-03-09':'대통령선거일','2022-06-01':'지방선거일','2023-10-02':'임시공휴일','2024-04-10':'국회의원선거일','2024-10-01':'국군의 날(임시)','2025-01-27':'임시공휴일','2025-06-03':'대통령선거일','2026-06-03':'지방선거일'};
+  const HC={};
+  function holidays(y){ if(HC[y]) return HC[y]; const H={}, put=(ds,n)=>{ if(ds) (H[ds]=H[ds]||[]).push(n); };
+    const fx=[['01-01','신정'],['03-01','삼일절'],['05-05','어린이날'],['06-06','현충일'],['08-15','광복절'],['10-03','개천절'],['10-09','한글날'],['12-25','성탄절']];
+    if(y>=2026) fx.push(['05-01','노동절'],['07-17','제헌절']);
+    for(const [md,n] of fx) put(y+'-'+md,n);
+    const ny=solar(y,1,1), cs=solar(y,8,15), bd=solar(y,4,8);
+    const sl=ny?[add(ny,-1),ny,add(ny,1)]:[], ch=cs?[add(cs,-1),cs,add(cs,1)]:[];
+    sl.forEach(d=>put(d,'설날')); ch.forEach(d=>put(d,'추석')); put(bd,'부처님오신날');
+    for(const [d,n] of Object.entries(TEMP)) if(d.startsWith(y+'-')) put(d,n);
+    const isH=d=>!!H[d], free=d=>{ while(isH(d)||wd(d)===0||wd(d)===6) d=add(d,1); return d; };
+    if(y>=2014) for(const g of [sl,ch]) if(g.length&&g.some(d=>wd(d)===0||H[d].length>1)) put(free(add(g[2],1)),'대체공휴일');
+    const B=[['05-05',2014],['03-01',2022],['08-15',2021],['10-03',2021],['10-09',2021],['12-25',2023],['07-17',2026],['05-01',2026]];
+    if(bd&&y>=2023) B.push([bd.slice(5),2023]);
+    const done=new Set();   // 같은 날 두 공휴일이 겹쳐도 대체공휴일은 하루
+    for(const [md,from] of B){ const d=y+'-'+md; if(y<from||!H[d]||done.has(d)) continue; if(wd(d)===0||wd(d)===6||H[d].length>1){ done.add(d); put(free(add(d,1)),'대체공휴일'); } }
+    return HC[y]=H; }
+  /* 개신교 교회력 */
+  function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return DS(DN(y,mo,da)); }
+  const advent=y=>{ const c=y+'-12-25', w=wd(c); return add(c,-(w||7)-21); };
+  const nthSun=(y,m,n)=>{ const f=y+'-'+String(m).padStart(2,'0')+'-01'; return add(f,((7-wd(f))%7)+7*(n-1)); };
+  const lastSun=(y,m)=>{ const nx=m===12?(y+1)+'-01-01':y+'-'+String(m+1).padStart(2,'0')+'-01', l=add(nx,-1); return add(l,-wd(l)); };
+  const COL={purple:['보라','Purple','#7b4fa8'],white:['흰색','White','#d8b54a'],green:['초록','Green','#3f8f4e'],red:['빨강','Red','#c8372d']};
+  const CC={};
+  function church(ds){ if(CC[ds]) return CC[ds]; const y=+ds.slice(0,4), E=easter(y), A=advent(y), Ap=advent(y-1);
+    const dd=(a,b)=>DN(...b.split('-').map(Number))-DN(...a.split('-').map(Number)), sun=wd(ds)===0;
+    const ash=add(E,-46), pent=add(E,49); let s, col, day=null, wk=0;
+    if(ds>=A&&ds<y+'-12-25'){ s=['대림절','Advent']; col='purple'; wk=Math.floor(dd(A,ds)/7)+1; }
+    else if(ds>=y+'-12-25'||ds<=y+'-01-05'){ s=['성탄절','Christmas']; col='white'; }
+    else if(ds<ash){ s=['주현절 후','after Epiphany']; col='green'; wk=Math.floor(dd(add(y+'-01-06',(7-wd(y+'-01-06'))%7||7),ds)/7)+1; }
+    else if(ds<E){ s=['사순절','Lent']; col='purple'; wk=Math.floor(dd(add(ash,4),ds)/7)+1; }
+    else if(ds<pent){ s=['부활절','Easter']; col='white'; wk=Math.floor(dd(E,ds)/7)+1; }
+    else { s=['성령강림절 후','after Pentecost']; col='green'; wk=Math.floor(dd(pent,ds)/7); }
+    const SP={}; const sp=(d,ko,en,c)=>{ SP[d]=[ko,en,c]; };
+    sp(y+'-01-06','주현절','Epiphany','white'); sp(add(ash,-3),'산상변모주일','Transfiguration Sunday','white'); sp(ash,'재의 수요일','Ash Wednesday','purple');
+    sp(add(E,-7),'종려주일','Palm Sunday','red'); for(let k=-6;k<=-1;k++) if(k!==-3&&k!==-2) sp(add(E,k),'고난주간','Holy Week','purple');
+    sp(add(E,-3),'세족목요일','Maundy Thursday','purple'); sp(add(E,-2),'성금요일','Good Friday','purple');
+    sp(E,'부활주일','Easter Sunday','white'); sp(add(E,39),'승천일','Ascension Day','white'); sp(pent,'성령강림주일','Pentecost','red'); sp(add(E,56),'삼위일체주일','Trinity Sunday','white');
+    sp(nthSun(y,5,1),'어린이주일','Children’s Sunday',null); sp(nthSun(y,5,2),'어버이주일','Parents’ Sunday',null); sp(nthSun(y,7,1),'맥추감사주일','Firstfruits Thanksgiving',null);
+    sp(nthSun(y,10,1),'세계성찬주일','World Communion Sunday',null); sp(lastSun(y,10),'종교개혁주일','Reformation Sunday','red'); sp(y+'-10-31','종교개혁기념일','Reformation Day','red');
+    sp(nthSun(y,11,3),'추수감사주일','Thanksgiving Sunday',null); sp(add(A,-7),'왕국주일','Christ the King Sunday','white');
+    sp(y+'-12-24','성탄 전야','Christmas Eve','white'); sp(y+'-12-25','성탄절','Christmas Day','white'); sp(y+'-12-31','송구영신','New Year’s Eve',null);
+    if(SP[ds]){ day=SP[ds]; if(day[2]) col=day[2]; }
+    const lab=sun&&wk>0&&!day?[s[0]+' 제'+wk+'주', (s[1].startsWith('after')?'Sunday '+wk+' '+s[1]:s[1]+' '+wk)]:null;
+    return CC[ds]={season:s,color:COL[col],day:day?[day[0],day[1]]:null,sunday:lab}; }
+  const on=k=>localStorage.getItem('bn-cal-'+k)!=='0';
+  return {lunar,solar,holidays,church,easter,on,set:(k,v)=>localStorage.setItem('bn-cal-'+k,v?'1':'0')};
+})();
 </script>
 <script>
 /* ===== 사용 언어 (한국어 / English) =====
@@ -874,7 +991,7 @@ Object.assign(D, {
 '양육하고 양육받는 만남, 교재, 과제를 기록합니다.':'Record discipling meetings, study materials and assignments — whether you disciple or are discipled.',
 '하루를 돌아보며 하나님과 동행한 이야기를 적습니다.':'Look back on the day and write about walking with God.',
 '신앙 도서를 읽으며 마음에 남은 문장과 깨달음, 삶의 적용을 기록합니다.':'Record the lines that stayed with you, insights and applications from Christian books.',
-'📔 오늘 일기 쓰기':'📔 Write today’s diary','📒 일기 목록 보기':'📒 View diary entries','📚 오늘 읽은 책 기록':'📚 Log today’s reading','📒 독서 기록 보기':'📒 View reading log',
+'📔 오늘 일기 쓰기':'📔 Write today’s diary','📅 달력 · 날짜 메모':'📅 Calendar · memos','📒 일기 목록 보기':'📒 View diary entries','📚 오늘 읽은 책 기록':'📚 Log today’s reading','📒 독서 기록 보기':'📒 View reading log',
 /* ── 편집기: 칸 이름 ── */
 '읽은 본문':'Passage read','깨달은 점 · 마음에 닿은 구절':'Insights · a verse that touched me','구절 주소':'Reference','구절 본문':'Verse text','외울 구절을 적어 주세요':'Write the verse to memorize',
 'QT 본문':'QT passage','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
@@ -1483,7 +1600,7 @@ function render(){
 }
 function menuLinks(c){
   const C=CATS[c];
-  if(c==='diary') return [['📔 오늘 일기 쓰기','diarytoday','',1],['📒 일기 목록 보기','gosub','diary|']];
+  if(c==='diary') return [['📔 오늘 일기 쓰기','diarytoday','',1],['📒 일기 목록 보기','gosub','diary|'],['📅 달력 · 날짜 메모','cal','']];
   if(c==='reading'){
     const cur = RECS.filter(r => r.cat==='reading' && r.f.book && r.f.status!=='다 읽음').sort((a,b) => b.date.localeCompare(a.date) || (b.updated||0)-(a.updated||0))[0];
     return [['📚 오늘 읽은 책 기록','new','reading|',1], ...(cur ? [[`📖 이어 읽기 · ${esc(cur.f.book)}`,'readcont',cur.id,1]] : []), ['📒 독서 기록 보기','gosub','reading|']];
@@ -1736,6 +1853,105 @@ function memoDayHTML(d){
     <div class="mevbtns"><button data-a="mmbible" data-v="${esc(mmRef(v.r))}">📖 ${en?'Open in Bible':'성경에서 보기'}</button><button data-a="mmmed" data-v="${w}">✍️ ${en?'Write a meditation':'묵상 기록하기'}</button></div>
   </div>`;
 }
+/* ========= 📅 달력: 공휴일 · 개신교 교회력 · 음력 · 날짜 메모(글 · 손글씨 · 음성) ========= */
+const CAL={y:0,m:0,sel:null};
+let CALM=null, CREC=null;
+const calM=()=>{ if(!CALM){ try{ CALM=JSON.parse(localStorage.getItem('bn-calmemo')||'{}'); }catch(e){ CALM={}; } } return CALM; };
+const calSave=()=>{ try{ localStorage.setItem('bn-calmemo',JSON.stringify(CALM)); }catch(e){ toast(HUB.en?'Couldn’t save the memo':'메모를 저장하지 못했어요'); } };
+const calMemo=d=>{ const m=calM()[d]; return m&&!m.del?{t:m.t||'',a:[...(m.a||[])],h:[...(m.h||[])]}:{t:'',a:[],h:[]}; };
+function calPut(d,m){ const e=!String(m.t||'').trim()&&!m.a.length&&!m.h.length; calM()[d]=e?{del:1,u:Date.now()}:{t:m.t,a:m.a,h:m.h,u:Date.now()}; calSave(); }
+const calHas=d=>{ const m=calM()[d]; return m&&!m.del?m:null; };
+const CAL_OPTS=[['hol','🎌 공휴일','🎌 Public holidays'],['church','✝️ 개신교 교회력','✝️ Church calendar'],['lunar','🌙 음력','🌙 Lunar dates'],['memo','📝 달력 메모 (글 · 손글씨 · 음성)','📝 Calendar memos (text · handwriting · voice)']];
+function calOptsHTML(){ const en=HUB.en;
+  return `<div class="calopts" data-noi18n>${CAL_OPTS.map(([k,ko,e])=>{ const on=HUB.cal.on(k); return `<button class="caltg ${on?'on':''}" data-a="caltog" data-v="${k}"><span>${en?e:ko}</span><i>${on?(en?'On':'켜짐'):(en?'Off':'꺼짐')}</i></button>`; }).join('')}</div>`; }
+function calInfo(ds){ const C=HUB.cal, o={};
+  if(C.on('hol')){ const h=C.holidays(+ds.slice(0,4))[ds]; if(h) o.hol=h; }
+  if(C.on('church')) o.ch=C.church(ds);
+  if(C.on('lunar')) o.lu=C.lunar(ds);
+  return o; }
+const HOL_EN={'신정':'New Year’s Day','설날':'Seollal','삼일절':'Independence Movement Day','노동절':'Labor Day','어린이날':'Children’s Day','부처님오신날':'Buddha’s Birthday','현충일':'Memorial Day','제헌절':'Constitution Day','광복절':'Liberation Day','추석':'Chuseok','개천절':'National Foundation Day','한글날':'Hangeul Day','성탄절':'Christmas','대체공휴일':'Substitute holiday','임시공휴일':'Temporary holiday','대통령선거일':'Presidential election','지방선거일':'Local election','국회의원선거일':'General election','국군의 날(임시)':'Armed Forces Day'};
+const holName=n=>HUB.en?(HOL_EN[n]||n):n; HUB.calHolName=holName;
+function calHTML(){
+  const en=HUB.en, t=today(), {y,m}=CAL, first=new Date(y,m-1,1).getDay(), days=new Date(y,m,0).getDate(), sel=CAL.sel;
+  const W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
+  let g=W.map((w,i)=>`<div class="cw${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('');
+  for(let i=0;i<first;i++) g+='<div class="cc blank"></div>';
+  for(let d=1;d<=days;d++){ const ds=`${y}-${pad(m)}-${pad(d)}`, w=(first+d-1)%7, I=calInfo(ds), mm=HUB.cal.on('memo')&&calHas(ds);
+    const cls='cc'+(w===0||I.hol?' red':w===6?' sat':'')+(ds===t?' today':'')+(ds===sel?' sel':'');
+    const lu=I.lu?`<i class="lu">${I.lu.leap?(en?'L':'윤'):''}${I.lu.d===1||d===1?I.lu.m+'.'+I.lu.d:I.lu.d}</i>`:'';
+    const lab=I.hol?`<em class="hl">${esc(holName(I.hol[0]))}</em>`:I.ch&&(I.ch.day||I.ch.sunday)?`<em class="chl">${esc((I.ch.day||I.ch.sunday)[en?1:0])}</em>`:'';
+    const bar=I.ch?`<u style="background:${I.ch.color[2]}"></u>`:'';
+    const mk=mm?`<s>${[mm.t&&mm.t.trim()?'✏️':'',(mm.h||[]).length?'🖊':'',(mm.a||[]).length?'🎙':''].join('')}</s>`:'';
+    g+=`<button class="${cls}" data-a="calsel" data-v="${ds}"><b>${d}</b>${lu}${lab}${mk}${bar}</button>`; }
+  const mon=en?`${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`:`${y}년 ${m}월`;
+  let h=`<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📅 ${en?'Calendar':'달력'}</div></div>
+  <div class="ebody calv" data-noi18n>
+    <div class="calnav"><button data-a="calmv" data-v="-1" aria-label="prev">‹</button><b>${mon}</b><button data-a="calmv" data-v="1" aria-label="next">›</button><button class="tod" data-a="caltoday">${en?'Today':'오늘'}</button></div>
+    <div class="calg">${g}</div>`;
+  if(sel) h+=calDayHTML(sel);
+  h+=`<details class="calset mt" ${CAL.opts?'open':''}><summary>⚙️ ${en?'Display options':'표시 설정 (켜고 끄기)'}</summary>${calOptsHTML()}</details>
+    ${HUB.cal.on('church')?`<div class="small mut mt">${en?'Church colors: purple · white · green · red bar under each day. Season names follow common Korean Protestant use.':'날짜 아래 색 줄은 교회력 색(보라 · 흰색 · 초록 · 빨강)이에요. 절기 이름은 한국 개신교에서 흔히 쓰는 이름을 따랐어요.'}</div>`:''}
+  </div>`;
+  return h; }
+function calDayHTML(ds){
+  const en=HUB.en, I=calInfo(ds), dt=new Date(ds+'T00:00'), W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
+  let h=`<div class="card calday mt"><div class="cdh"><b>${en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]} ${dt.getDate()} (${W[dt.getDay()]})`:`${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`}</b>
+    ${I.lu?`<small>${en?`Lunar ${I.lu.leap?'leap ':''}${I.lu.m}/${I.lu.d}`:`음력 ${I.lu.leap?'윤':''}${I.lu.m}월 ${I.lu.d}일`}</small>`:''}</div>`;
+  if(I.hol) h+=`<div class="cdl hol">🎌 ${I.hol.map(n=>esc(holName(n))).join(' · ')}</div>`;
+  if(I.ch){ const c=I.ch; h+=`<div class="cdl"><i class="cdot" style="background:${c.color[2]}"></i>${c.day?`<b>${esc(c.day[en?1:0])}</b> · `:''}${c.sunday?esc(c.sunday[en?1:0]):esc(en?(c.season[1].startsWith('after')?'Season '+c.season[1]:c.season[1]):c.season[0]+(c.season[0].endsWith('후')?'':' 절기'))} · ${en?c.color[1]:c.color[0]}</div>`; }
+  h+=`<button class="btn full mt" data-a="calgo" data-v="${ds}">🏠 ${en?'Records of this day':'이날 기록 보기'}</button>`;
+  if(HUB.cal.on('memo')){ const mm=calMemo(ds), rec=CREC&&CREC.d===ds;
+    h+=`<div class="ctitle mt">📝 ${en?'Memo':'메모'}</div>
+      <textarea id="calTxt" data-cd="${ds}" rows="3" placeholder="${en?'Write a memo for this day':'이날 메모를 적어 보세요'}">${esc(mm.t)}</textarea>
+      <div class="calmb"><button data-a="caldraw" data-v="${ds}">🖊 ${en?'Handwriting':'손글씨'}</button><button id="calRecBtn" class="${rec?'on':''}" data-a="calrec" data-v="${ds}">${rec?'■ '+(en?'Stop':'정지'):'🎙 '+(en?'Voice memo':'음성 메모')}</button></div>
+      <div class="calh">${mm.h.map(id=>`<div class="calhi"><img data-ph="${id}" alt=""><button data-a="calhdel" data-v="${ds}|${id}" aria-label="delete">✕</button></div>`).join('')}</div>
+      <div class="cala">${mm.a.map((id,k)=>`<div class="calai"><span>🎙 ${k+1}</span><audio controls preload="none" data-au="${id}"></audio><button data-a="caladel" data-v="${ds}|${id}" aria-label="delete">✕</button></div>`).join('')}</div>`; }
+  return h+'</div>'; }
+async function calFill(){ const sh=$('#sheet');
+  for(const im of sh.querySelectorAll('img[data-ph]')){ const p=await get('photos',im.dataset.ph).catch(()=>null); if(p&&p.blob) im.src=URL.createObjectURL(p.blob); }
+  for(const au of sh.querySelectorAll('audio[data-au]')){ const a=await get('audios',au.dataset.au).catch(()=>null); if(a&&a.blob) au.src=URL.createObjectURL(a.blob); } }
+function calRender(){ const sh=$('#sheet'); if(!sh.querySelector('.calv')) return; const y=sh.scrollTop, od=sh.querySelector('details.calset'); if(od) CAL.opts=od.open; sh.innerHTML=calHTML(); sh.scrollTop=y; calFill(); }
+function openCal(ds){ const d=ds||S.date||today(); CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; openSheet(calHTML(), ()=>{ if(CREC) CREC.mr.stop(); }); calFill(); }
+let calT=null;
+document.addEventListener('input',e=>{ const ta=e.target.closest&&e.target.closest('#calTxt'); if(!ta) return; clearTimeout(calT);
+  calT=setTimeout(()=>{ const d=ta.dataset.cd, m=calMemo(d); m.t=ta.value; calPut(d,m); const c=$(`#sheet .cc[data-v="${d}"]`); if(c){ const mm=calHas(d); let s=c.querySelector('s'); const v=mm?[mm.t&&mm.t.trim()?'✏️':'',(mm.h||[]).length?'🖊':'',(mm.a||[]).length?'🎙':''].join(''):''; if(!s&&v){ s=document.createElement('s'); c.insertBefore(s,c.querySelector('u')); } if(s) s.textContent=v; } },400); });
+async function calRec(d){
+  if(CREC){ CREC.mr.stop(); return; }
+  if(!navigator.mediaDevices||!window.MediaRecorder){ toast(HUB.en?'Recording isn’t available here.':'여기서는 녹음할 수 없어요. https 주소로 열어 주세요.'); return; }
+  let stream; try{ stream=await HUB.mic.get(); }catch(e){ toast(HUB.en?'Please allow the microphone':'마이크 권한을 허용해 주세요'); return; }
+  const mime=pickMime(), mr=new MediaRecorder(stream,mime?{mimeType:mime}:{}), chunks=[], t0=Date.now();
+  mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  mr.onstop=async()=>{ HUB.mic.done(); clearInterval(CREC&&CREC.timer); CREC=null; const blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'});
+    if(blob.size){ const a={id:uid(),rid:'cal:'+d,blob,mime:blob.type,dur:Math.round((Date.now()-t0)/1000),created:Date.now(),label:''}; await put('audios',a); const m=calMemo(d); m.a.push(a.id); calPut(d,m); }
+    calRender(); };
+  mr.start(1000); CREC={mr,d,t0,timer:setInterval(()=>{ const b=$('#calRecBtn'); if(b) b.textContent=`■ ${HUB.en?'Stop':'정지'} ${fmtDur(Math.floor((Date.now()-t0)/1000))}`; },500)}; calRender(); }
+/* 🖊 손글씨: 화면 위에 그리는 칸을 띄워 PNG로 저장 (사진 저장소에 넣어 백업에도 들어가요) */
+function calDraw(d){ const en=HUB.en, o=document.createElement('div'); o.id='calDraw'; o.setAttribute('data-noi18n','');
+  o.innerHTML=`<div class="cdbox"><div class="cdt">${['#1d2433','#1f5fa8','#c8372d','#2e7d32'].map((c,i)=>`<button class="pc${i?'':' on'}" data-c="${c}" style="background:${c}"></button>`).join('')}<button class="pw on" data-w="3">${en?'Fine':'가늘게'}</button><button class="pw" data-w="7">${en?'Bold':'굵게'}</button><button class="pe" data-e>${en?'Eraser':'지우개'}</button><button class="pclr" data-clr>${en?'Clear':'모두 지우기'}</button></div>
+    <canvas></canvas><div class="cdb"><button data-cancel>${en?'Cancel':'취소'}</button><button class="save" data-save>${en?'Save':'저장'}</button></div></div>`;
+  document.body.appendChild(o); const cv=o.querySelector('canvas'), r=devicePixelRatio||1, W=Math.min(innerWidth-24,640), H=Math.min(Math.round(innerHeight*0.55),520);
+  cv.style.width=W+'px'; cv.style.height=H+'px'; cv.width=W*r; cv.height=H*r; const x=cv.getContext('2d'); x.scale(r,r); x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.lineCap=x.lineJoin='round';
+  let col='#1d2433', lw=3, er=false, dn=false, last=null, drew=false;
+  const pt=e=>{ const b=cv.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top]; };
+  cv.addEventListener('pointerdown',e=>{ dn=true; last=pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener('pointermove',e=>{ if(!dn) return; const p=pt(e); x.strokeStyle=er?'#fff':col; x.lineWidth=er?22:lw*(e.pressure&&e.pointerType==='pen'?0.5+e.pressure:1); x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); last=p; drew=true; e.preventDefault(); });
+  const up=()=>{ dn=false; }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+  o.addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.c){ col=b.dataset.c; er=false; o.querySelectorAll('.pc,.pe').forEach(z=>z.classList.toggle('on',z===b)); }
+    else if(b.dataset.w){ lw=+b.dataset.w; o.querySelectorAll('.pw').forEach(z=>z.classList.toggle('on',z===b)); }
+    else if(b.hasAttribute('data-e')){ er=!er; b.classList.toggle('on',er); }
+    else if(b.hasAttribute('data-clr')){ x.fillStyle='#fff'; x.fillRect(0,0,W,H); drew=false; }
+    else if(b.hasAttribute('data-cancel')) o.remove();
+    else if(b.hasAttribute('data-save')){ if(!drew){ o.remove(); return; } const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+      const ph={id:uid(),rid:'cal:'+d,blob,mime:'image/png',created:Date.now()}; await put('photos',ph); const m=calMemo(d); m.h.push(ph.id); calPut(d,m); o.remove(); calRender(); toast(en?'Handwriting saved':'손글씨를 저장했어요'); } }); }
+/* 백업 · 가져오기 */
+async function calExport(){ return calM(); }
+async function calImport(data, AUD, PH){ const L=calM(); let n=0;
+  for(const [d,m] of Object.entries(data||{})){ const loc=L[d]; if(loc&&(loc.u||0)>=(m.u||0)) continue;
+    if(!m.del){ for(const id of m.a||[]) if(AUD.has(id)&&!(await get('audios',id))){ const {data:x,...rest}=AUD.get(id); await put('audios',{...rest,blob:await (await fetch(x)).blob()}); }
+      for(const id of m.h||[]) if(PH.has(id)&&!(await get('photos',id))){ const {data:x,...rest}=PH.get(id); await put('photos',{...rest,blob:await (await fetch(x)).blob()}); } }
+    L[d]=m; n++; }
+  if(n) calSave(); return n; }
 function lastPrayerHTML(){
   const C=CATS.prayer, r=RECS.filter(x=>x.cat==='prayer').sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
   return `<div class="card plast pnote" style="--c:${C.color}"><div class="row between"><div class="ctitle" style="margin:0">🙏 최근 기도노트</div><button class="plink" data-a="gosub" data-v="prayer|">기도노트 ›</button></div>
@@ -1759,7 +1975,7 @@ function renderToday(){
     <div class="small mut" style="text-align:center;margin-top:2px">${HUB.en?'Swipe left or right to change the week':'좌우로 밀면 한 주씩 넘어가요'}</div><div class="week mt"><div></div>
     ${days.map(x => `<div class="wd ${x===d?'cur':''}" data-a="goto" data-v="${x}">${WD[new Date(x+'T00:00').getDay()]}<br><small>${+x.slice(8)}</small></div>`).join('')}
     ${Object.entries(CATS).map(([c,C]) => `<div class="wl">${C.name}</div>` + days.map(x => { const n=has(x,c).length; return `<div><div class="dot" style="${n?'background:'+C.color:''}">${n>1?n:''}</div></div>`; }).join('')).join('')}
-    </div></div>`;
+    </div><button class="btn full mt" data-a="cal">📅 ${HUB.en?'Calendar · memos':'달력 · 날짜 메모'}</button></div>`;
   $('#main').innerHTML = h;
 }
 
@@ -2099,6 +2315,9 @@ async function openSettings(inPlace){
     <div class="card"><div class="ctitle">🌐 언어 / Language</div>
       <div class="small mut mt">${HUB.en ? 'Choose the language of the app. In English, the Bible shows in English (WEB).' : '앱 화면 글자를 영어로 바꿔요. 영어로 바꾸면 성경도 영어(WEB)로 보여요. · Switch the app to English.'}</div>
       <div class="chips mt" data-noi18n>${[['ko','한국어'],['en','English']].map(([l,n]) => `<button class="chip ${HUB.lang===l?'on':''}" data-a="lang" data-v="${l}">${n}</button>`).join('')}</div></div>
+    <div class="card" data-noi18n><div class="ctitle">📅 ${HUB.en?'Calendar':'달력'}</div>
+      <div class="small mut mt">${HUB.en?'Turn on or off what the 📅 Calendar shows: Korean public holidays, the Protestant church calendar, lunar dates and date memos (text · handwriting · voice).':'📅 달력에 보일 것을 켜고 꺼요. 한국 공휴일, 개신교 교회력, 음력, 날짜 메모(글 · 손글씨 · 음성).'}</div>
+      ${calOptsHTML()}<button class="btn full mt" data-a="cal">📅 ${HUB.en?'Open the calendar':'달력 열기'}</button></div>
     <div class="card"><div class="ctitle">내 기록</div>
       <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 · 사진 ${nP}장 ${est?' · '+est:''}</div>
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
@@ -2225,6 +2444,15 @@ function guideHTML_EN(back){
       <li><b>Tap the verse text</b> to open that day's reading of Spurgeon's <i>Morning and Evening</i> on BibleGateway.</li>
       <li><b>✍️ Write a meditation</b>: opens Word › Meditation with the reference and text filled in.</li>
       <li>The text follows the app language: in English it uses your English Bible (WEB, or KJV if you chose it in Bible settings).</li></ul>
+    <h4>📅 Calendar · date memos</h4>
+    Open it with <b>📅 Calendar · memos</b> on the home weekly card, from the Diary menu, or ⚙️ Settings › 📅 Calendar › <b>Open the calendar</b>.
+    <ul><li><b>Korean public holidays</b>: red dates with names (Seollal, Chuseok, substitute and temporary holidays included). Labor Day (5/1) and Constitution Day (7/17), public holidays from 2026, are included. Temporary holidays announced later appear after an app update.</li>
+      <li><b>Protestant church calendar</b>: the seasons (Advent · Christmas · after Epiphany · Lent · Easter · after Pentecost), Sunday names (e.g. Advent 2), and days such as Ash Wednesday, Palm Sunday, Holy Week, Easter, Ascension, Pentecost, Reformation Sunday and Thanksgiving Sunday. The bar under each date is the church color (purple · white · green · red).</li>
+      <li><b>Lunar dates</b>: the small number at the top right of each date; the 1st of a lunar month shows as "month.day" (KASI standard data via korean-lunar-calendar, MIT).</li>
+      <li>Tap a date to see its lunar date, holiday and church day below; <b>🏠 Records of this day</b> opens that day's records.</li>
+      <li><b>Date memos</b>: <b>📝 Text</b> (saved as you type), <b>🖊 Handwriting</b> (colors · width · eraser) and <b>🎙 Voice memo</b> (■ Stop saves it). Days with memos show ✏️ 🖊 🎙 marks. Delete handwriting or voice with 🗑.</li>
+      <li><b>⚙️ Display options</b>: below the calendar or in ⚙️ Settings › 📅 Calendar, turn <b>holidays · church calendar · lunar dates · date memos</b> on or off one by one. Turning memos off doesn't delete them.</li>
+      <li>Date memos (text · handwriting · voice) are included in your <b>backup</b> file.</li></ul>
     <h4>📚 Devotional library (great sermons · church seasons)</h4>
     <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
@@ -2342,7 +2570,7 @@ function guideHTML_EN(back){
       <li><b>3-month · 6-month · 1-year plan</b>: Genesis to Revelation in Bible order, split into days of similar length.</li>
       <li><b>Chronological</b> (1 year): read in the order events happened — Job within Genesis, the prophets within Kings and Chronicles, the letters within Acts. The <b>Psalms</b> are spread across the year instead of read in one block: David’s psalms right after the scene they come from (e.g. Psalm 51 after 2 Samuel 11–12), laments of the exile after Lamentations, the Songs of Ascents with Nehemiah.</li>
       <li>Every plan except M’Cheyne lets you set a <b>start date</b> — today or an earlier day.</li></ul>
-    Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress.
+    Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress. Holidays show in red; holiday and church-day names and the 1st and 15th of each lunar month appear in small type (following the 📅 Calendar display options).
     <h4>⚙︎ Bible settings</h4>
     <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list is ordered <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text.</li>
       <li><b>Switching quickly</b>: tap the translation button next to the book and chapter at the top (e.g. <b>KJV ▾</b>) and pick another — you stay on the same chapter.</li>
@@ -2498,6 +2726,15 @@ function guideHTML(){
       <li><b>말씀 글자를 누르면</b> 스펄전 『아침과 저녁』 그날의 묵상 원문 사이트(BibleGateway)가 열려요. 크롬 ⋮ › 번역으로 한국어로 볼 수 있어요.</li>
       <li><b>✍️ 묵상 기록하기</b>: 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
       <li>본문은 언어에 맞춰 보여요. 한국어로 쓸 때는 성경 앱의 번역본과 상관없이 늘 <b>개역개정</b>으로 나와요.</li></ul>
+    <h4>📅 달력 · 날짜 메모</h4>
+    첫 화면 주간 카드의 <b>📅 달력 · 날짜 메모</b>, 일기 메뉴, 또는 ⚙️ 설정 › 📅 달력 › <b>달력 열기</b>로 열어요.
+    <ul><li><b>한국 공휴일</b>: 빨간 날짜와 이름(설날 · 추석 · 대체공휴일 · 임시공휴일 포함). 2026년부터 공휴일이 된 노동절(5/1) · 제헌절(7/17)도 들어 있어요. 앞으로 새로 정해지는 임시공휴일은 앱을 업데이트해야 나와요.</li>
+      <li><b>개신교 교회력</b>: 대림절 · 성탄절 · 주현절 후 · 사순절 · 부활절 · 성령강림절 후 절기와 주일 이름(예: 대림절 제2주), 재의 수요일 · 종려주일 · 고난주간 · 부활주일 · 승천일 · 성령강림주일 · 맥추감사주일 · 종교개혁주일 · 추수감사주일 등. 날짜 아래 색 줄은 교회력 색(보라 · 흰색 · 초록 · 빨강)이에요.</li>
+      <li><b>음력</b>: 날짜 오른쪽 위 작은 숫자. 음력 1일은 "월.일"로 보여요(한국천문연구원 기준 자료, korean-lunar-calendar · MIT).</li>
+      <li>날짜를 누르면 아래에 그날의 음력 · 공휴일 · 교회력이 나오고, <b>🏠 이날 기록 보기</b>로 그날 기록 화면으로 가요.</li>
+      <li><b>날짜 메모</b>: <b>📝 글</b>(적으면 바로 저장), <b>🖊 손글씨</b>(색 · 굵기 · 지우개), <b>🎙 음성 메모</b>(■ 정지로 저장). 메모가 있는 날은 달력에 ✏️ 🖊 🎙 표시가 붙어요. 손글씨 · 음성은 🗑로 지워요.</li>
+      <li><b>⚙️ 표시 설정 (켜고 끄기)</b>: 달력 아래나 ⚙️ 설정 › 📅 달력에서 <b>공휴일 · 교회력 · 음력 · 날짜 메모</b>를 하나씩 켜고 꺼요. 메모를 꺼도 적어 둔 메모는 지워지지 않아요.</li>
+      <li>날짜 메모(글 · 손글씨 · 음성)도 <b>백업</b> 파일에 함께 들어가요.</li></ul>
     <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
     <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
@@ -2617,7 +2854,7 @@ function guideHTML(){
       <li><b>3개월 · 6개월 · 1년 통독</b>: 창세기부터 요한계시록까지 성경 순서대로. 하루 분량이 비슷하게 나뉘어요.</li>
       <li><b>시간순 1년</b>: 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요. <b>시편</b>은 한꺼번에 읽지 않고 1년 동안 나눠 읽어요. 다윗의 시는 그 일이 일어난 장면 바로 뒤에(예: 사무엘하 11–12장 뒤 시편 51편), 포로기 탄식시는 예레미야애가 뒤에, 순례의 노래는 느헤미야 때 읽어요.</li>
       <li>맥체인 말고는 <b>시작일</b>을 정할 수 있어요. 오늘부터 시작하거나 지난 날짜로 바꿔도 돼요.</li></ul>
-    달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요.
+    달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요. 공휴일은 빨간 숫자로, 공휴일 · 교회력 절기 이름과 음력 1일 · 15일은 작은 글씨로 보여요(📅 달력의 표시 설정을 따라요).
     <h4>⚙︎ 성경 설정</h4>
     <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요.</li>
       <li><b>역본 바로 바꾸기</b>: 맨 위 책 · 장 옆의 역본 버튼(예: <b>개역개정 ▾</b>)을 누르고 다른 역본을 고르면, 보던 장 그대로 그 역본으로 바뀌어요. 내가 가져온 성경도 목록에 나와요.</li>
@@ -2744,6 +2981,7 @@ async function buildBackup(){
   for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
   if(HUB.bible) out.bible = await HUB.bible.exportData();
   if(HUB.memo) out.memo = HUB.memo.exportData();
+  out.cal = await calExport();
   out.profile = {name: HUB.name(), logo: HUB.logo()};
   return JSON.stringify(out);
 }
@@ -2848,6 +3086,7 @@ async function importJSON(file){
     RECS = await all('records');
     if(data.bible && HUB.bible){ try { await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
     if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
+    if(data.cal) await calImport(data.cal, AUD, PH);
     const pf = data.profile || {};
     if(pf.name && typeof pf.name==='string') HUB.setName(pf.name);
     if(pf.logo && typeof pf.logo==='string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo)) HUB.setLogo(pf.logo);
@@ -2883,6 +3122,16 @@ document.addEventListener('click', async e => {
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
     case 'mev': S.mev = v; render(); break;
     case 'mmv': S.mmv = v; render(); break;
+    case 'cal': openCal(v||S.date); break;
+    case 'calmv': CAL.m+=+v; if(CAL.m<1){ CAL.m=12; CAL.y--; } if(CAL.m>12){ CAL.m=1; CAL.y++; } calRender(); break;
+    case 'caltoday': { const d=today(); CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; calRender(); break; }
+    case 'calsel': CAL.sel=v; calRender(); { const c=$('#sheet .calday'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); } break;
+    case 'caltog': HUB.cal.set(v,!HUB.cal.on(v)); if($('#sheet .calv')) calRender(); else { const on=HUB.cal.on(v); t.classList.toggle('on',on); t.querySelector('i').textContent=on?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐'); } if(HUB.bible&&HUB.bible.refresh) HUB.bible.refresh(); break;
+    case 'calgo': S.date=v; S.tab='today'; closeSheet(); break;
+    case 'caldraw': calDraw(v); break;
+    case 'calrec': calRec(v); break;
+    case 'calhdel': case 'caladel': { const [d,id]=v.split('|'); if(!confirm(HUB.en?'Delete this?':'지울까요?')) break; const m=calMemo(d);
+      if(a==='calhdel'){ m.h=m.h.filter(x=>x!==id); await del('photos',id); } else { m.a=m.a.filter(x=>x!==id); await del('audios',id); } calPut(d,m); calRender(); break; }
     case 'mmw': case 'mmrh': t.classList.toggle('h'); if(a==='mmrh') S.mmrh=t.classList.contains('h'); break;
     case 'mmshow': MMV.show=true; try{ localStorage.setItem('mv-mmshow','1'); }catch(e){} render(); break;
     case 'mmhide': { if(!MMV.show){ const P=[100,80,60,40,20]; MMV.pct=P[(P.indexOf(MMV.pct)+1)%P.length]; } MMV.show=false; MMV.seed=Date.now()%1000;
@@ -4990,7 +5239,12 @@ function renderPlan(){
     let cls='day'+(w===0?' sun':'')+(ds===t?' today':''), mark='<i></i>';
     if(!planFor(ds).length) cls+=' off';
     else if(BIBLE){const p=dayProgress(ds); if(p.n&&p.r===p.n){cls+=' full';mark='<i class="full">✓</i>';} else if(p.r) mark='<i class="part"></i>';}
-    g+=`<button class="${cls}" data-date="${ds}"><span>${d}</span>${mark}</button>`;
+    const C=HUB.cal; let lab='';
+    if(C){ const h=C.on('hol')&&C.holidays(st.calY)[ds], ch=C.on('church')&&C.church(ds), lu=C.on('lunar')&&C.lunar(ds);
+      if(h){ cls+=' hol'; lab=`<em class="hl">${esc(HUB.calHolName?HUB.calHolName(h[0]):h[0])}</em>`; }
+      else if(ch&&ch.day) lab=`<em class="chl">${esc(ch.day[HUB.en?1:0])}</em>`;
+      else if(lu&&(lu.d===1||lu.d===15)) lab=`<em class="lu">${HUB.en?'L':'음'}${lu.m}.${lu.d}</em>`; }
+    g+=`<button class="${cls}" data-date="${ds}"><span>${d}</span>${mark}${lab}</button>`;
   }
   $('#calGrid').innerHTML=g;
 }
