@@ -211,6 +211,17 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .calnav{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
 #appNote .calnav b{flex:1;text-align:center;font-size:18px}
 #appNote .calnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;color:var(--navy);cursor:pointer}
+#appNote .calnav .calym{cursor:pointer;padding:6px 4px;border-radius:10px}
+#appNote .calnav .calym i{font-style:normal;font-size:12px;color:var(--muted)}
+#appNote .calnav .calym.on{background:rgba(31,58,95,.08)}
+#appNote .calymp{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin:0 0 12px}
+#appNote .calyy{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+#appNote .calyy input{width:96px;text-align:center;font-size:20px;font-weight:700;padding:6px;border:1.5px solid var(--line);border-radius:10px}
+#appNote .calyy span{font-size:17px;font-weight:700}
+#appNote .calyy button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--navy)}
+#appNote .calmg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+#appNote .calmg button{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600}
+#appNote .calmg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 #appNote .calnav .tod{width:auto;padding:0 12px;font-size:13.5px;font-weight:700;border-radius:999px}
 #appNote .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 #appNote .calg .cw{text-align:center;font-size:12px;color:var(--mut);padding:2px 0}
@@ -844,7 +855,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.82',
+  version:'2.3.83',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2021,7 +2032,10 @@ function calHTML(){
   const mon=en?`${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`:`${y}년 ${m}월`;
   let h=`<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📅 ${en?'Calendar':'달력'}</div></div>
   <div class="ebody calv" data-noi18n>
-    <div class="calnav"><button data-a="calmv" data-v="-1" aria-label="prev">‹</button><b>${mon}</b><button data-a="calmv" data-v="1" aria-label="next">›</button><button class="tod" data-a="caltoday">${en?'Today':'오늘'}</button></div>${CAL.pick?`<div class="calpickhint">${en?'Tap a date to go to that day':'날짜를 누르면 그날로 가요'}</div>`:''}
+    <div class="calnav"><button data-a="calmv" data-v="-1" aria-label="prev">‹</button><b class="calym${CAL.ym?' on':''}" data-a="calym" role="button">${mon} <i>▾</i></b><button data-a="calmv" data-v="1" aria-label="next">›</button><button class="tod" data-a="caltoday">${en?'Today':'오늘'}</button></div>
+    ${CAL.ym?`<div class="calymp"><div class="calyy"><button data-a="calyy" data-v="-1" aria-label="prev year">‹</button><input id="calY" type="number" inputmode="numeric" min="1900" max="2100" value="${y}"><span>${en?'':'년'}</span><button data-a="calyy" data-v="1" aria-label="next year">›</button></div>
+      <div class="calmg">${Array.from({length:12},(_,i)=>`<button class="${i+1===m?'on':''}" data-a="calymm" data-v="${i+1}">${en?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i]:(i+1)+'월'}</button>`).join('')}</div>
+      <div class="small mut">${en?'Type a year, then tap a month':'연도를 적거나 ‹ ›로 바꾸고, 달을 누르세요'}</div></div>`:''}${CAL.pick?`<div class="calpickhint">${en?'Tap a date to go to that day':'날짜를 누르면 그날로 가요'}</div>`:''}
     <div class="calg">${g}</div>`;
   if(sel) h+=calDayHTML(sel);
   h+=`<details class="calset mt" ${CAL.opts?'open':''}><summary>⚙️ ${en?'Display options':'표시 설정 (켜고 끄기)'}</summary>${calOptsHTML()}</details>
@@ -2046,7 +2060,16 @@ async function calFill(){ const sh=$('#sheet');
   for(const im of sh.querySelectorAll('img[data-ph]')){ const p=await get('photos',im.dataset.ph).catch(()=>null); if(p&&p.blob) im.src=URL.createObjectURL(p.blob); }
   for(const au of sh.querySelectorAll('audio[data-au]')){ const a=await get('audios',au.dataset.au).catch(()=>null); if(a&&a.blob) au.src=URL.createObjectURL(a.blob); } }
 function calRender(){ const sh=$('#sheet'); if(!sh.querySelector('.calv')) return; const y=sh.scrollTop, od=sh.querySelector('details.calset'); if(od) CAL.opts=od.open; sh.innerHTML=calHTML(); sh.scrollTop=y; calFill(); }
-function openCal(ds){ const d=ds||S.date||today(); CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; openSheet(calHTML(), ()=>{ if(CREC) CREC.mr.stop(); }); calFill(); }
+/* 달력: 좌우로 밀면 이전 달 · 다음 달 */
+(()=>{ let x0=null,y0=0;
+  document.addEventListener('touchstart',e=>{ const g=e.target.closest&&e.target.closest('#sheet .calg'); x0=g&&e.touches.length===1?e.touches[0].clientX:null; if(g) y0=e.touches[0].clientY; },{passive:true});
+  document.addEventListener('touchend',e=>{ if(x0==null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5) return; CAL.ym=false; CAL.calSwiped=Date.now();
+    CAL.m+=dx<0?1:-1; if(CAL.m<1){ CAL.m=12; CAL.y--; } if(CAL.m>12){ CAL.m=1; CAL.y++; } calRender(); },{passive:true});
+  document.addEventListener('click',e=>{ if(CAL.calSwiped&&Date.now()-CAL.calSwiped<400&&e.target.closest&&e.target.closest('#sheet .calg')){ e.stopPropagation(); e.preventDefault(); } },true);
+  document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='calY'){ e.preventDefault(); const b=document.querySelector('#sheet .calmg button.on')||document.querySelector('#sheet .calmg button'); b&&b.click(); } });
+})();
+function openCal(ds){ const d=ds||S.date||today(); CAL.ym=false; CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; openSheet(calHTML(), ()=>{ if(CREC) CREC.mr.stop(); }); calFill(); }
 let calT=null;
 document.addEventListener('input',e=>{ const ta=e.target.closest&&e.target.closest('#calTxt'); if(!ta) return; clearTimeout(calT);
   calT=setTimeout(()=>{ const d=ta.dataset.cd, m=calMemo(d); m.t=ta.value; calPut(d,m); const c=$(`#sheet .cc[data-v="${d}"]`); if(c){ const mm=calHas(d); let s=c.querySelector('s'); const v=mm?[mm.t&&mm.t.trim()?'✏️':'',(mm.h||[]).length?'🖊':'',(mm.a||[]).length?'🎙':''].join(''):''; if(!s&&v){ s=document.createElement('s'); c.insertBefore(s,c.querySelector('u')); } if(s) s.textContent=v; } },400); });
@@ -2597,6 +2620,7 @@ function guideHTML_EN(back){
     <ul><li><b>Korean public holidays</b>: red dates with names (Seollal, Chuseok, substitute and temporary holidays included). Labor Day (5/1) and Constitution Day (7/17), public holidays from 2026, are included. Temporary holidays announced later appear after an app update.</li>
       <li><b>Protestant church calendar</b>: the seasons (Advent · Christmas · after Epiphany · Lent · Easter · after Pentecost), Sunday names (e.g. Advent 2), and days such as Ash Wednesday, Palm Sunday, Holy Week, Easter, Ascension, Pentecost, Reformation Sunday and Thanksgiving Sunday. The bar under each date is the church color (purple · white · green · red).</li>
       <li><b>Lunar dates</b>: the small number at the top right of each date; the 1st of a lunar month shows as "month.day" (KASI standard data via korean-lunar-calendar, MIT).</li>
+      <li><b>Swipe left</b> on the calendar for the <b>next month</b>, <b>right</b> for the <b>previous month</b> (or tap ‹ ›). Tap <b>“December 2026 ▾”</b> at the top to type a year (or change it with ‹ ›) and <b>tap a month</b> to jump there. <b>Today</b> brings you back to this month.</li>
       <li>Tap a date to see its lunar date, holiday and church day below; <b>🏠 Records of this day</b> opens that day's records.</li>
       <li><b>Date memos</b>: <b>📝 Text</b> (saved as you type), <b>🖊 Handwriting</b> (colors · width · eraser) and <b>🎙 Voice memo</b> (■ Stop saves it). Days with memos show ✏️ 🖊 🎙 marks. Delete handwriting or voice with 🗑.</li>
       <li><b>⚙️ Display options</b>: below the calendar or in ⚙️ Settings › 📅 Calendar, turn <b>holidays · church calendar · lunar dates · date memos</b> on or off one by one. Turning memos off doesn't delete them.</li>
@@ -2899,6 +2923,7 @@ function guideHTML(){
     <ul><li><b>한국 공휴일</b>: 빨간 날짜와 이름(설날 · 추석 · 대체공휴일 · 임시공휴일 포함). 2026년부터 공휴일이 된 노동절(5/1) · 제헌절(7/17)도 들어 있어요. 앞으로 새로 정해지는 임시공휴일은 앱을 업데이트해야 나와요.</li>
       <li><b>개신교 교회력</b>: 대림절 · 성탄절 · 주현절 후 · 사순절 · 부활절 · 성령강림절 후 절기와 주일 이름(예: 대림절 제2주), 재의 수요일 · 종려주일 · 고난주간 · 부활주일 · 승천일 · 성령강림주일 · 맥추감사주일 · 종교개혁주일 · 추수감사주일 등. 날짜 아래 색 줄은 교회력 색(보라 · 흰색 · 초록 · 빨강)이에요.</li>
       <li><b>음력</b>: 날짜 오른쪽 위 작은 숫자. 음력 1일은 "월.일"로 보여요(한국천문연구원 기준 자료, korean-lunar-calendar · MIT).</li>
+      <li>달력을 <b>왼쪽으로 밀면 다음 달</b>, <b>오른쪽으로 밀면 이전 달</b>로 넘어가요(위의 ‹ ›도 돼요). 맨 위 <b>「2026년 12월 ▾」</b>를 누르면 연도를 적거나 ‹ ›로 바꾸고 <b>달을 눌러</b> 바로 그 달로 가요. <b>오늘</b>은 이번 달로 돌아와요.</li>
       <li>날짜를 누르면 아래에 그날의 음력 · 공휴일 · 교회력이 나오고, <b>🏠 이날 기록 보기</b>로 그날 기록 화면으로 가요.</li>
       <li><b>날짜 메모</b>: <b>📝 글</b>(적으면 바로 저장), <b>🖊 손글씨</b>(색 · 굵기 · 지우개), <b>🎙 음성 메모</b>(■ 정지로 저장). 메모가 있는 날은 달력에 ✏️ 🖊 🎙 표시가 붙어요. 손글씨 · 음성은 🗑로 지워요.</li>
       <li><b>⚙️ 표시 설정 (켜고 끄기)</b>: 달력 아래나 ⚙️ 설정 › 📅 달력에서 <b>공휴일 · 교회력 · 음력 · 날짜 메모</b>를 하나씩 켜고 꺼요. 메모를 꺼도 적어 둔 메모는 지워지지 않아요.</li>
@@ -3312,7 +3337,10 @@ document.addEventListener('click', async e => {
     case 'mmv': S.mmv = v; render(); break;
     case 'cal': CAL.pick=0; openCal(v||S.date); break;
     case 'calpick': CAL.pick=1; openCal(v||S.date); break;
-    case 'calmv': CAL.m+=+v; if(CAL.m<1){ CAL.m=12; CAL.y--; } if(CAL.m>12){ CAL.m=1; CAL.y++; } calRender(); break;
+    case 'calym': CAL.ym=!CAL.ym; calRender(); if(CAL.ym) setTimeout(()=>$('#calY')?.select(),30); break;
+    case 'calyy': { const i=$('#calY'); if(i){ i.value=Math.min(2100,Math.max(1900,(+i.value||CAL.y)+(+v))); } break; }
+    case 'calymm': { const i=$('#calY'), yy=Math.round(+((i&&i.value)||CAL.y)); if(yy<1900||yy>2100){ toast(HUB.en?'Enter a year between 1900 and 2100':'1900–2100년 사이로 적어 주세요'); break; } CAL.y=yy; CAL.m=+v; CAL.ym=false; calRender(); break; }
+    case 'calmv': CAL.ym=false; CAL.m+=+v; if(CAL.m<1){ CAL.m=12; CAL.y--; } if(CAL.m>12){ CAL.m=1; CAL.y++; } calRender(); break;
     case 'caltoday': { const d=today(); CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; calRender(); break; }
     case 'calsel': if(CAL.pick){ S.date=v; S.tab='today'; closeSheet(); break; } CAL.sel=v; calRender(); { const c=$('#sheet .calday'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); } break;
     case 'caltog': HUB.cal.set(v,!HUB.cal.on(v)); if($('#sheet .calv')) calRender(); else { const on=HUB.cal.on(v); t.classList.toggle('on',on); t.querySelector('i').textContent=on?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐'); } if(HUB.bible&&HUB.bible.refresh) HUB.bible.refresh(); break;
