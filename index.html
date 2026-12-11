@@ -594,6 +594,9 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .day i.full{width:auto;height:auto;border-radius:0;font-size:11px;color:var(--ok);background:none}
 #appBible .day.off{opacity:.35}
 #appBible .day.blank{visibility:hidden}
+#appBible .cmtstat{margin-top:8px;font-weight:700;word-break:break-all}
+#appBible .cmtstat.err{color:#b5472f}
+#appBible .cmtstat.ok{color:var(--ok,#3f8f4e)}
 #appBible .day.hol span{color:#b5472f}
 #appBible .day em{display:block;min-width:0;font-style:normal;font-size:9px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
 #appBible .day em.hl{color:#b5472f}
@@ -722,7 +725,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.66',
+  version:'2.3.67',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2598,7 +2601,9 @@ function guideHTML_EN(back){
     <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
     <h4>📥 Import commentary files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
-      <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> containing one.</li>
+      <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> / <b>.gz</b> containing one.</li>
+      <li>While importing, the progress — and, if it fails, the reason — stays under the import button.</li>
+      <li>Korean text written in older (ANSI) form is read as Korean, and Korean book names (e.g. 요 3:16) link in English mode too.</li>
       <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry.</li>
       <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading. A bare number like 3:2 in a Genesis commentary means Genesis 3:2; right after a named book (e.g. Rom 5:8, 9:3) it means that book. <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
       <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
@@ -2882,7 +2887,9 @@ function guideHTML(){
     <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
     <h4>📥 주석 파일 가져오기</h4>
     <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
-      <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b></li>
+      <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b> · <b>.gz</b></li>
+      <li>가져오는 동안 진행 상황과, 실패하면 그 이유가 가져오기 버튼 아래에 계속 보여요.</li>
+      <li>옛 방식(ANSI)으로 저장된 한국어 글도 한국어로 읽어요. 이상한 로마자 같은 글자가 보이던 주석은 지우고 다시 가져와 주세요.</li>
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요.</li>
       <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 책 이름 없이 숫자로만 쓴 주소(예: 창세기 주석의 3:2)는 그 주석의 책으로 알아봐요. 바로 앞에 책 이름이 있으면(예: 롬 5:8, 9:3) 그 책으로 봐요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
       <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
@@ -4696,6 +4703,11 @@ function htmlToText(t){ t=String(t||'');
   t=t.replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/tr)\s*\/?>/gi,'\n').replace(/<\s*li[^>]*>/gi,'• ').replace(/<[^>]*>/g,'');
   return deEnt(t).replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
 function rtfGroupEnd(t,i){ let d=0; for(;i<t.length;i++){ const ch=t[i]; if(ch==='\\'){ i++; continue; } if(ch==='{') d++; else if(ch==='}'){ d--; if(!d) return i; } } return t.length-1; }
+/* 옛 방식(ANSI) 글자: 한국어(CP949) 바이트이면 한국어로, 아니면 원래 코드페이지로 */
+function ansiText(b,dec,kor){ if(!b.length) return '';
+  if(b.some(x=>x>=0x80)){ try{ const k=new TextDecoder('euc-kr',{fatal:true}).decode(b), na=k.replace(/[\x00-\x7f]/g,''), h=(na.match(/[가-힣]/g)||[]).length;
+    if(h&&(kor||h>=na.length*0.6)) return k; }catch(e){} }
+  return dec.decode(b); }
 function rtfToText(t){ t=String(t||''); if(!/^\s*\{?\\rtf|\\[a-z]+\d*[ \\{}]/.test(t)) return htmlToText(t);
   const cp=(t.match(/\\ansicpg(\d+)/)||[])[1], enc=cp==='949'?'euc-kr':cp==='936'?'gbk':cp==='932'?'shift_jis':cp==='1251'?'windows-1251':'windows-1252';
   let dec; try{ dec=new TextDecoder(enc); }catch(e){ dec=new TextDecoder('windows-1252'); }
@@ -4704,9 +4716,16 @@ function rtfToText(t){ t=String(t||''); if(!/^\s*\{?\\rtf|\\[a-z]+\d*[ \\{}]/.te
     const r=g.indexOf('{\\fldrslt'), lab=r>=0?g.slice(r+9,rtfGroupEnd(g,r)):'';
     const rep=/tw:\/\/bible|id=\d+\.\d+\.\d+/.test(u)?twRef(u,'{'+lab+'}'):'{'+lab+'}'; t=t.slice(0,i)+rep+t.slice(e+1); k=i+rep.length; }
   t=t.replace(/\{\\\*[^{}]*\}/g,'').replace(/\{\\(fonttbl|colortbl|stylesheet|info)[\s\S]*?\}\s*\}/g,'');
-  const uc0=/\\uc0\b/.test(t);
-  t=t.replace(/\\u(-?\d+)\s?(\\'[0-9a-f]{2}|\?)?/gi,(m,n,r)=>String.fromCharCode(n<0?+n+65536:+n)+(uc0&&r&&r!=='?'?r:''));
-  t=t.replace(/((?:\\'[0-9a-f]{2})+)/gi,m=>dec.decode(new Uint8Array(m.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)))));
+  // \uN 유니코드 글자 뒤에는 대체 글자가 \ucN 개(기본 1) 붙어요 — 한국어는 보통 \uc2라 2바이트를 건너뛰어야 해요
+  { let o='', uc=1, i=0; const re=/\\uc(\d+) ?|\\u(-?\d+) ?/g; let m;
+    while((m=re.exec(t))){ o+=t.slice(i,m.index); i=re.lastIndex;
+      if(m[1]!=null){ uc=+m[1]; continue; }
+      const n=+m[2]; o+=String.fromCharCode(n<0?n+65536:n);
+      for(let k=0;k<uc&&i<t.length;k++){ if(t.startsWith("\\'",i)) i+=4; else if(t[i]==='\\'||t[i]==='{'||t[i]==='}') break; else i++; }
+      re.lastIndex=i; }
+    t=o+t.slice(i); }
+  const kor=/\\fcharset129|\\lang1042/.test(t);
+  t=t.replace(/((?:\\'[0-9a-f]{2})+)/gi,m=>ansiText(new Uint8Array(m.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16))),dec,kor));
   t=t.replace(/\\(par|line)\b ?/g,'\n').replace(/\\tab\b ?/g,' ').replace(/\\[a-zA-Z]+-?\d* ?/g,'').replace(/\\([{}\\])/g,'$1').replace(/[{}]/g,'');
   return htmlToText(t.replace(/</g,'&lt;').replace(/>/g,'&gt;')); }
 /* theWord 편집기(TRichView) 형식: 항목 머리줄 "글꼴 줄수 문단 옵션 방식 꼬리표" 다음에 글자(옵션 8이면 UTF-16, 줄 끝 U+2029) */
@@ -4718,7 +4737,7 @@ function rvfToText(u){
     const lines=[];
     for(let k=0;k<n;k++){
       if(opt&8){ let q=p; while(q+1<u.length&&!(u[q]===0x29&&u[q+1]===0x20)) q+=2; lines.push(d16.decode(u.subarray(p,q))); p=q+2; }
-      else { let q=s.indexOf('\r\n',p); if(q<0) q=s.length; lines.push(d8.decode(u.subarray(p,q))); p=q+2; } }
+      else { let q=s.indexOf('\r\n',p); if(q<0) q=s.length; const b=u.subarray(p,q); let x; try{ x=new TextDecoder('utf-8',{fatal:true}).decode(b); }catch(e){ x=ansiText(b,d8,false); } lines.push(x); p=q+2; } }
     let txt=lines.join('\n'); if(tag[0]==='"'&&/tw:\/\/bible/.test(tag)) txt=twRef(tag,txt);
     out+=((opt&1)?'':'\n')+txt; H.lastIndex=p-2; }
   return out.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
@@ -4779,7 +4798,7 @@ async function parseCommentary(buf){
       let bad=0, good=0;
       const txt=t=>t&&t.bad?(bad++,''):typeof t==='object'?t.rvf:rtfToText(t), body=new Map();
       await loadFflate(); let k=0;
-      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ if(++k%3000===0){ toast(TT(`주석을 읽는 중… ${k.toLocaleString()}개`,`Reading the commentary… ${k.toLocaleString()}`),8000); await new Promise(r=>setTimeout(r)); } let t=txt(blobText(r[1])); if(!String(t).trim()) t=txt(blobText(r[2])); if(String(t).trim()) good++; body.set(+r[0],t); }
+      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ if(++k%3000===0){ cmtProg(TT(`주석을 읽는 중… ${k.toLocaleString()}개`,`Reading the commentary… ${k.toLocaleString()}`)); await new Promise(r=>setTimeout(r)); } let t=txt(blobText(r[1])); if(!String(t).trim()) t=txt(blobText(r[2])); if(String(t).trim()) good++; body.set(+r[0],t); }
       if(!good&&bad) throw new Error(TT('이 theWord 주석은 잠긴(암호가 걸린 유료) 모듈이라 글자를 읽을 수 없어요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.','This theWord commentary is a locked (encrypted, paid) module, so its text can’t be read. Only free, unlocked modules can be read.'));
       const fv=rcols.includes('fvi')?'fvi':rcols.includes('vi')?'vi':'NULL', tv=rcols.includes('tvi')?'tvi':fv;
       for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,body.get(+tid)||'');
@@ -4789,19 +4808,24 @@ async function parseCommentary(buf){
     return {books,intro,count:n,fmt,title:tidy(String(title||'')).slice(0,60)};
   } finally { db.close(); }
 }
+/* 가져오는 동안 · 실패했을 때 주석 카드 안에 계속 보여 줘요 (알림은 몇 초 뒤 사라지니까) */
+function cmtProg(msg,kind){ toast(msg,kind==='err'?9000:8000); const el=$('#cmtStat'); if(el){ el.textContent=msg; el.className='note cmtstat'+(kind?' '+kind:''); el.hidden=!msg; } }
 async function importCommentary(file){
-  const en=HUB.en; toast(TT('주석 파일을 읽는 중…','Reading the commentary…'),8000);
+  const en=HUB.en; cmtProg(TT(`주석 파일을 읽는 중… (${file.name}, ${(file.size/1048576).toFixed(1)}MB)`,`Reading the commentary… (${file.name}, ${(file.size/1048576).toFixed(1)} MB)`));
   try{
-    let name=file.name, buf=await file.arrayBuffer(), u=new Uint8Array(buf.slice(0,4));
-    if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; }
+    let name=file.name, buf, u;
+    try{ buf=await file.arrayBuffer(); }catch(e){ throw new Error(TT('폰에서 파일을 열지 못했어요. 파일을 "내 파일 · 다운로드" 폴더에 내려받은 뒤 거기서 골라 주세요.','Couldn’t open the file on this phone. Download it to your Downloads folder first and pick it from there.')); }
+    u=new Uint8Array(buf.slice(0,4));
+    if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; u=new Uint8Array(buf.slice(0,4)); }
+    if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); name=name.replace(/\.gz$/i,''); }
     if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('주석 모듈 파일이 아니거나 잠긴 파일이에요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) 파일을 골라 주세요.','Not a commentary module, or it is locked. Please choose an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) file.'));
     const r=await parseCommentary(buf);
     if(!r.count) throw new Error(TT('주석 내용을 찾지 못했어요.','No commentary entries were found.'));
-    const id='c'+Date.now().toString(36), nm=r.title||name.replace(/\.(cmtx|cmt\.mybible|mybible|commentaries\.sqlite3|sqlite3|cmt\.twm|twm|zip)$/i,'');
+    const id='c'+Date.now().toString(36), nm=r.title||name.replace(/\.(cmtx|cmt\.mybible|mybible|commentaries\.sqlite3|sqlite3|cmt\.twm|twm|zip|gz)$/i,'');
     for(let b=0;b<66;b++) if(r.books[b].length||r.intro[b]) await idbSet(`cmt:${id}:${b}`,{e:r.books[b],i:r.intro[b]});
     const L=cmtList(); L.push({id,name:nm,fmt:r.fmt,count:r.count,books:r.books.map((x,i)=>x.length||r.intro[i]?1:0).join('')}); LS.set('mv-cmts',L); LS.set('mv-cmtsel',id);
-    cmtCard(); toast(TT(`주석을 가져왔어요: ${nm} (${r.count.toLocaleString()}개 해설)`,`Commentary added: ${nm} (${r.count.toLocaleString()} notes)`),5000);
-  }catch(e){ toast(e.message,7000); }
+    cmtCard(); cmtProg(TT(`✅ 주석을 가져왔어요: ${nm} (${r.count.toLocaleString()}개 해설)`,`✅ Commentary added: ${nm} (${r.count.toLocaleString()} notes)`),'ok');
+  }catch(e){ cmtProg('⚠️ '+TT('가져오지 못했어요: ','Import failed: ')+(e&&e.message||e),'err'); }
 }
 function cmtCard(){
   const el=$('#cmtCard'); if(!el) return; const L=cmtList();
@@ -4809,6 +4833,7 @@ function cmtCard(){
     <div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>
     ${L.map(c=>`<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`).join('')}
     <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord)')}<input type="file" id="cmtFile" hidden></label>
+    <p id="cmtStat" class="note cmtstat" hidden></p>
     <p class="note">${TT('e-Sword(.cmtx), MySword(.cmt.mybible), MyBible(.commentaries.SQLite3), theWord(.cmt.twm) 주석 파일과 그 .zip을 고를 수 있어요. 가져온 주석은 이 폰에만 저장되고, 구절을 고른 뒤 <b>📚 주석</b>을 누르면 매튜 헨리 옆 탭으로 보여요. 잠긴(유료) 모듈은 읽을 수 없고, 저작권이 있는 주석은 개인 공부용으로만 써 주세요. 백업 파일에는 들어가지 않으니 원래 파일을 잘 보관해 주세요.','Choose e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary files, or a .zip of one. Imported commentaries stay on this phone and appear as tabs next to Matthew Henry when you select a verse and tap <b>📚 Notes</b>. Locked (paid) modules can’t be read; use copyrighted commentaries for personal study only. They are not included in backups, so keep the original file.')}</p>`;
   $('#cmtFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) importCommentary(f); };
 }
@@ -4863,7 +4888,7 @@ const EN_AB='Gen Ge Gn|Exod Ex Exo|Lev Le Lv|Num Nu Nm Nb|Deut Dt De|Josh Jos Js
 let VRN=null, VRRE=null;
 function vrRe(){ if(VRRE) return VRRE; VRN={};
   const put=(n,b)=>{ n=String(n||'').trim(); if(!n) return; VRN[n]=b; const m=n.match(/^([1-3])\s?(\D.*)$/); if(m){ VRN[m[1]+' '+m[2]]=b; VRN[m[1]+m[2]]=b; } };
-  BOOKS.forEach((B,b)=>{ [B.ko,B.ab,...B.al,B.en,B.eng,...EN_AB[b].split(' ')].forEach(n=>put(n,b)); });
+  BOOKS.forEach((B,b)=>{ [B.ko,B.kr,B.ab,...B.al,B.en,B.eng,...EN_AB[b].split(' ')].forEach(n=>put(n,b)); });
   put('Song of Solomon',21); put('Song of Songs',21); put('Revelation',65); put('Psalms',18);
   const names=Object.keys(VRN).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s?'));
   return VRRE=new RegExp(`(?<![\\p{L}\\d])(${names.join('|')})\\.?\\s?(\\d{1,3})\\s?:\\s?(\\d{1,3})(?:\\s?[-–~]\\s?(\\d{1,3})(?!\\s?:))?`,'gu'); }
