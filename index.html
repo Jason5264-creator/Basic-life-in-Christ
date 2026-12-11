@@ -799,7 +799,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.75',
+  version:'2.3.76',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1057,7 +1057,7 @@ Object.assign(D, {
 '일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat',
 /* ── 분야 설명 · 메뉴 ── */
 '날마다 말씀을 읽고, 외우고, 묵상하며 삶에 적용합니다.':'Read, memorize and meditate on the Word every day, and apply it to life.',
-'읽기':'Reading','암송':'Memory','QT':'QT','묵상':'Meditation',
+'읽기':'Reading','듣기':'Listening','암송':'Memory','QT':'QT','공부':'Study','묵상':'Meditation',
 '📜 성경 읽기':'📜 Read the Bible','📅 오늘 읽기표':'📅 Today’s reading plan','🃏 성경암송 60·180':'🃏 Scripture memory 60·180','📚 묵상 서재 (명설교·절기)':'📚 Devotional library (sermons · seasons)',
 '찬양 · 자백 · 감사 · 중보 · 간구로 하나님께 나아갑니다.':'Come to God with praise, confession, thanksgiving, intercession and petition.',
 '찬양':'Praise','자백':'Confession','감사':'Thanksgiving','중보':'Intercession','간구':'Petition',
@@ -1069,7 +1069,7 @@ Object.assign(D, {
 '📔 오늘 일기 쓰기':'📔 Write today’s diary','📅 달력 · 날짜 메모':'📅 Calendar · memos','📒 일기 목록 보기':'📒 View diary entries','📚 오늘 읽은 책 기록':'📚 Log today’s reading','📒 독서 기록 보기':'📒 View reading log',
 /* ── 편집기: 칸 이름 ── */
 '읽은 본문':'Passage read','깨달은 점 · 마음에 닿은 구절':'Insights · a verse that touched me','구절 주소':'Reference','구절 본문':'Verse text','외울 구절을 적어 주세요':'Write the verse to memorize',
-'QT 본문':'QT passage','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
+'QT 본문':'QT passage','공부 본문':'Study passage','주제 · 교재':'Topic · study guide','예) 로마서 8장':'e.g. Romans 8','예) 성령 안의 삶 · 제자훈련 3과':'e.g. Life in the Spirit · Discipleship lesson 3','들은 말씀':'What I heard','예) 주일 설교 · 요한복음 15장':'e.g. Sunday sermon · John 15','설교자 · 출처':'Preacher · source','예) 주일 예배 · 성경 듣기 앱':'e.g. Sunday service · Bible audio app','마음에 남은 말씀 · 깨달은 점':'Words that stayed with me · what I learned','적용':'Application','날마다 말씀을 읽고, 듣고, 외우고, 공부하고, 묵상하며 삶에 적용합니다.':'Read, hear, memorize, study and meditate on the Word every day, and live it out.','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
 '묵상 구절':'Verse for meditation',
 '찬양 — 하나님은 어떤 분이신가':'Praise — who is God?','자백 — 하나님 앞에 고백할 것':'Confession — what to confess before God','감사 — 오늘 감사한 일':'Thanksgiving — what I’m thankful for today',
 '기도 대상':'Praying for','중보 기도 제목':'Intercession request','기도 제목':'Prayer request','간구 내용':'Petition',
@@ -1590,8 +1590,8 @@ H4sIAAAAAAACA6y963IaWbI2fCuEf707wm+Ez3a/f74L2bHvBaGSGhvUQm2QSjLQqIUM8uBxWSrbaDee
 
 /* ========= 기본 설정 ========= */
 const CATS = {
-  word:    {name:'말씀', icon:'📖', color:'#2f6db5', desc:'날마다 말씀을 읽고, 외우고, 묵상하며 삶에 적용합니다.',
-            subs:[['read','읽기'],['memo','암송'],['qt','QT'],['med','묵상']]},
+  word:    {name:'말씀', icon:'📖', color:'#2f6db5', desc:'날마다 말씀을 읽고, 듣고, 외우고, 공부하고, 묵상하며 삶에 적용합니다.',
+            subs:[['read','읽기'],['listen','듣기'],['memo','암송'],['qt','공부'],['med','묵상']]},   // qt: 예전 QT 기록은 '공부'로 그대로 보여요
   prayer:  {name:'기도', icon:'🙏', color:'#7b52b8', desc:'기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.',
             subs:[['praise','찬양'],['confess','자백'],['thanks','감사'],['inter','중보'],['petition','간구']], photos:true},
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[], photos:true},
@@ -1604,7 +1604,8 @@ const F = (k,label,type='area',ph='') => ({k,label,type,ph});
 const SCHEMA = {
   'word.read':  [F('ref','읽은 본문','line','예) 요한복음 1–3장'), F('text','깨달은 점 · 마음에 닿은 구절')],
   'word.memo':  [F('ref','구절 주소','line','예) 고린도후서 5:17'), F('topic','주제','line','예) 그리스도 안의 새 생명'), F('verse','구절 본문','area','외울 구절을 적어 주세요'), F('text','메모')],
-  'word.qt':    [F('ref','QT 본문','line','예) 시편 23편'), F('observe','관찰 — 본문은 무엇을 말씀하는가'), F('insight','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가'), F('apply','적용 — 구체적으로 무엇을 할 것인가'), F('pray','기도')],
+  'word.listen':[F('ref','들은 말씀','line','예) 주일 설교 · 요한복음 15장'), F('src','설교자 · 출처','line','예) 주일 예배 · 성경 듣기 앱'), F('text','마음에 남은 말씀 · 깨달은 점'), F('apply','적용')],
+  'word.qt':    [F('ref','공부 본문','line','예) 로마서 8장'), F('topic','주제 · 교재','line','예) 성령 안의 삶 · 제자훈련 3과'), F('observe','관찰 — 본문은 무엇을 말씀하는가'), F('insight','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가'), F('apply','적용 — 구체적으로 무엇을 할 것인가'), F('pray','기도')],
   'word.med':   [F('ref','묵상 구절','line','예) 여호수아 1:8'), F('verse','구절 본문'), F('text','묵상')],
   'prayer':         [F('target','기도 제목','line','예) 가족, 진로, 감사한 일'), F('text','기도 내용')],
 'prayer.praise':  [F('target','기도 제목','line','예) 하나님의 신실하심'), F('text','기도 내용')],
@@ -2080,7 +2081,7 @@ function renderCat(c){
   if(c==='prayer' && (sub==='inter'||sub==='petition'))
     h += `<div class="chips mt">${[['all','전체'],['open','기도 중'],['ans','응답받음']].map(([k,n]) => `<button class="chip sm ${S.pfilter===k?'on':''}" data-a="pf" data-v="${k}">${n}</button>`).join('')}</div>`;
   h += `<div class="row mt"><button class="btn primary grow" data-a="new" data-v="${c}|${sub}">+ 새 ${sub?subName(c,sub):C.name} 기록</button>
-    ${c==='word'&&sub==='memo' ? '<button class="btn" data-a="review">🃏 복습</button>' : ''}${c==='word'&&RN_SUBS.includes(sub) ? `<button class="btn" data-a="rnote" data-v="${sub}">📒 기록 보기</button>` : ''}${c==='prayer' ? '<button class="btn" data-a="pnote">📒 기도노트 보기</button>' : ''}</div>${c==='word'&&sub==='memo' ? memoCard() : ''}</div>
+    ${c==='word'&&RN_SUBS.includes(sub) ? `<button class="btn" data-a="rnote" data-v="${sub}">📒 기록 보기</button>` : ''}${c==='prayer' ? '<button class="btn" data-a="pnote">📒 기도노트 보기</button>' : ''}</div>${c==='word'&&sub==='memo' ? '<button class="btn full mt" data-a="review">🃏 복습</button>'+memoCard() : ''}</div>
     <input class="search" id="q" placeholder="🔍 ${C.name} 기록 검색" value="${esc(S.q)}"><div id="list"></div>`;
   $('#main').innerHTML = h;
   renderList();
@@ -2319,8 +2320,8 @@ async function dictate(k, btn){
 let RV = null, RVaudio = null;
 /* 기도노트: 기도 기록을 한꺼번에 모아 보기 */
 let PN=null;
-/* 📒 말씀 기록 보기: 읽기 · QT · 묵상 기록을 날짜순으로 내용까지 모아 보기 */
-const RN_SUBS=['read','qt','med'];
+/* 📒 말씀 기록 보기: 읽기 · 듣기 · 암송 · 공부 · 묵상 기록을 날짜순으로 내용까지 모아 보기 */
+const RN_SUBS=['read','listen','memo','qt','med'];
 let RN=null;
 function renderRNote(){
   const C=CATS.word, sheet=$('#sheet'), nl=t=>esc(t).replace(/\n/g,'<br>');
@@ -2503,7 +2504,7 @@ function guideHTML_EN(back){
   ${sec('🧭','Screen layout',`
     <h4>Top menu row</h4>
     Tap Word · Prayer · Fellowship · Witness · Discipleship · Journal · Reading to open shortcuts below it. Tap again, or tap outside, to close.
-    <ul><li><b>Word</b>: Reading · Memory · QT · Meditation, new entry, 📜 Read the Bible, 📅 Today's plan, 🃏 Scripture memory 60·180</li>
+    <ul><li><b>Word</b>: Reading · Listening · Memory · Study · Meditation, new entry, 📜 Read the Bible, 📅 Today's plan, 🃏 Scripture memory 60·180</li>
       <li><b>Prayer</b>: ✍️ Write a prayer, 📒 Prayer journal</li>
       <li><b>Fellowship · Witness · Discipleship</b>: new entry, view entries</li>
       <li><b>Journal</b>: write today's journal, view journal list</li>
@@ -2557,10 +2558,11 @@ function guideHTML_EN(back){
       <li>Use <b>🔍 Search</b> above each list to find text or dates.</li></ul>`)}
   ${sec('📖','Word entries',`
     <ul><li><b>Reading</b>: the passage you read and what you learned. <b>📅 Insert today's plan</b> fills in the day's passage.</li>
+      <li><b>Listening</b>: what you heard (a sermon, Bible audio…), the preacher or source, the words that stayed with you and how to apply them.</li>
       <li><b>Memory</b>: reference · topic · text. Type just the reference and tap <b>✍️ Fill in verse text</b> to bring in the text from the Bible.</li>
-      <li><b>QT</b>: write Observation → Insight → Application → Prayer.</li>
+      <li><b>Study</b>: the passage and topic (study guide), then Observation → Insight → Application → Prayer. Your earlier <b>QT</b> entries are kept under <b>Study</b>.</li>
       <li><b>Meditation</b>: what you meditated on from one verse.</li>
-      <li>On the Reading · QT · Meditation screens, tap <b>📒 View entries</b> to the right of <b>+ New entry</b> to see all your entries by date, <b>with their full content</b>. Switch with the Reading · QT · Meditation chips at the top; tap an entry to open and edit it.</li>
+      <li>Each of the Reading · Listening · Memory · Study · Meditation screens has <b>+ New entry</b> and <b>📒 View entries</b>. 📒 View entries shows all your entries by date, <b>with their full content</b>. Switch with the chips at the top; tap an entry to open and edit it.</li>
       <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li></ul>`)}
   ${sec('🃏','Memory review',`
     <h4>Reviewing your own memory verses</h4>
@@ -2795,7 +2797,7 @@ function guideHTML(){
   ${sec('🧭','화면 구성',`
     <h4>맨 윗줄 메뉴</h4>
     말씀 · 기도 · 교제 · 증거 · 양육 · 일기장 · 독서를 누르면 아래로 바로가기가 펼쳐져요. 다시 누르거나 바깥을 누르면 닫혀요.
-    <ul><li><b>말씀</b>: 읽기 · 암송 · QT · 묵상, 새 기록, 📜 성경 읽기, 📅 오늘 읽기표, 🃏 성경암송 60·180</li>
+    <ul><li><b>말씀</b>: 읽기 · 듣기 · 암송 · 공부 · 묵상, 새 기록, 📜 성경 읽기, 📅 오늘 읽기표, 🃏 성경암송 60·180</li>
       <li><b>기도</b>: ✍️ 기도 노트 작성, 📒 기도노트 보기</li>
       <li><b>교제 · 증거 · 양육</b>: 새 기록, 기록 보기</li>
       <li><b>일기장</b>: 오늘 일기 쓰기, 일기 목록 보기</li>
@@ -2849,10 +2851,11 @@ function guideHTML(){
       <li>각 목록 위의 <b>🔍 검색</b>으로 내용 · 날짜를 찾을 수 있어요.</li></ul>`)}
   ${sec('📖','말씀 기록',`
     <ul><li><b>읽기</b>: 읽은 본문과 깨달은 점. <b>📅 읽기표 본문 넣기</b>를 누르면 그날 읽기표 본문이 채워져요.</li>
+      <li><b>듣기</b>: 설교 · 성경 듣기 등으로 들은 말씀, 설교자 · 출처, 마음에 남은 말씀과 적용.</li>
       <li><b>암송</b>: 구절 주소 · 주제 · 본문. <b>✍️ 구절 본문 채우기</b>로 주소만 적으면 본문을 성경에서 가져와요.</li>
-      <li><b>QT</b>: 관찰 → 깨달음 → 적용 → 기도 순서로 적어요.</li>
+      <li><b>공부</b>: 공부한 본문 · 주제(교재)를 적고 관찰 → 깨달음 → 적용 → 기도 순서로 적어요. 예전에 적은 <b>QT</b> 기록은 <b>공부</b>에 그대로 들어 있어요.</li>
       <li><b>묵상</b>: 한 구절을 붙잡고 묵상한 내용.</li>
-      <li>읽기 · QT · 묵상 화면에서 <b>+ 새 기록</b> 오른쪽의 <b>📒 기록 보기</b>를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 읽기 · QT · 묵상 칩으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
+      <li>읽기 · 듣기 · 암송 · 공부 · 묵상 화면마다 <b>+ 새 기록</b>과 <b>📒 기록 보기</b>가 있어요. 📒 기록 보기를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 칩으로 다른 항목으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
       <li>주소 칸 아래 <b>📖 성경에서 열기</b>로 그 구절을 바로 열어요.</li></ul>`)}
   ${sec('🃏','암송 복습',`
     <h4>내가 기록한 암송 구절 복습</h4>
