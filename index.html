@@ -316,10 +316,24 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible #selbar.four{flex-wrap:wrap;row-gap:6px}
 #appBible #selbar.four #selInfo{flex:1 0 calc(100% - 44px);order:-2}
 #appBible #selbar.four [data-sel="x"]{order:-1}
-#appBible #selbar.four button:not([data-sel="x"]){padding:9px 7px;font-size:13.5px}
-#appBible #selbar.four{column-gap:5px}
+#appBible #selbar.four{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px 8px 12px}
+#appBible #selbar.four #selInfo{grid-column:1/-1;padding-right:34px;min-height:22px}
+#appBible #selbar.four [data-sel="x"]{position:absolute;top:4px;right:6px}
+#appBible #selbar.four button:not([data-sel="x"]){padding:9px 4px;font-size:14px}
 #appBible .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
 #appBible .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
+#appBible .mhnav{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+#appBible .mhnav button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+#appBible .mhnav button:disabled{opacity:.35}
+#appBible .mhnav b{flex:1;text-align:center}
+#appBible .mhol{margin:4px 0 10px;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.6}
+#appBible .mhs{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+#appBible .mhs.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#appBible .mhs h5{margin:0 0 6px;font-size:14.5px;color:var(--accent)}
+#appBible .mhs p,#appBible .mhin p{margin:0 0 8px;font-size:15px;line-height:1.7;color:var(--ink)}
+#appBible .mhs button{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+#appBible .mhin{margin:4px 0 8px}
+#appBible .mhin summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14.5px;padding:4px 0}
 #appBible .orv{margin:10px 0 4px}
 #appBible .orv h5{margin:0 0 6px;font-size:14px;color:var(--accent)}
 #appBible .orws{display:flex;flex-wrap:wrap;gap:6px}
@@ -614,7 +628,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.52',
+  version:'2.3.53',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1090,8 +1104,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🌐 Translate (look up a word) · 🔤 Original (Hebrew · Greek word by word)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🌐 Translate (look up a word) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1265,7 +1279,7 @@ HUB.t = (s, kind) => {
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
-      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해)<br>
+      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요.<br>
@@ -1287,7 +1301,8 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="dock"><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
-<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="tr">🌐 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="tr">🌐 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="mhPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mhPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-mhx>✕</button></div><div id="mhPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="xlPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="xlPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-trx>✕</button></div><div id="xlPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="aiPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="aiPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-aix>✕</button></div><div id="aiPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
@@ -2217,7 +2232,7 @@ function guideHTML_EN(back){
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
-    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🌐 Translate · 🔤 Original</h4>
+    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🌐 Translate · 🔤 Original · 📚 Notes</h4>
     <ul><li><b>Long-press</b> a verse to select it (on a computer, <b>right-click</b> it). Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
       <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty (e.g. Gemini, or a phone app), just paste it. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
@@ -2225,6 +2240,7 @@ function guideHTML_EN(back){
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
         <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
           <li>The New Testament follows the <b>Textus Receptus</b> (like the KJV). Data: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0.</li></ul></li>
+      <li><b>📚 Notes</b> opens <b>Matthew Henry’s Concise Commentary</b> (1706) for the selected verse: the chapter outline and the notes for each group of verses (e.g. Verses 1–8), jumping straight to the note that covers your verse, outlined. Use <b>‹ ›</b> to move to the previous or next chapter, and <b>About this book</b> for the book introduction. The commentary is downloaded once per book the first time (internet needed); it is in the public domain.</li>
       <li><b>🖼 Card</b> turns the verses into an image.
         <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, <b>📷 My photo</b> (from your album) or <b>📸 Take a photo</b> (opens the camera), with darkening.</li>
           <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
@@ -2478,7 +2494,7 @@ function guideHTML(){
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
-    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🌐 번역 · 🔤 원어</h4>
+    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🌐 번역 · 🔤 원어 · 📚 주석</h4>
     <ul><li>마음에 드는 구절을 <b>길게 누르면</b>(컴퓨터는 <b>마우스 오른쪽 클릭</b>) 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
@@ -2486,6 +2502,9 @@ function guideHTML(){
       <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요. <b>🌐 뜻 한국어로 보기</b>를 누르면 Google 번역으로 한국어 뜻을 볼 수 있어요.
         <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
           <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
+      <li><b>📚 주석</b>: 고른 구절의 <b>매튜 헨리 주석</b>(간추린 주석, 1706)을 열어요. 그 장의 내용 요약과 구절 묶음별 해설(예: 1–8절)이 나오고, <b>고른 구절이 든 해설</b>로 바로 가서 테두리로 보여 줘요. 위의 <b>‹ ›</b>로 앞뒤 장 주석을 넘겨 보고, <b>이 책 소개</b>를 눌러 책 전체 소개도 읽을 수 있어요.
+        <ul><li>주석은 <b>영어 원문</b>이에요. 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 한국어로 읽을 수 있어요.</li>
+          <li>처음 볼 때 그 책 주석만 한 번 받아 폰에 저장해요(인터넷 필요). 저작권이 끝난 공개 자료예요.</li></ul></li>
       <li><b>🖼 카드</b>: 구절을 그림으로 만들어요.
         <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(앨범에서) · <b>📸 찍어서 배경</b>(바로 카메라로 찍기). 사진은 어둡기를 조절할 수 있어요.</li>
           <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
@@ -4243,7 +4262,8 @@ function selBar(){
   if(!SEL){ bar.classList.add('hidden'); $('#dock').classList.toggle('hidden',st.tab!=='vReader'); return; }
   $('#dock').classList.add('hidden'); bar.classList.remove('hidden');
   $('#selInfo').textContent=SEL.size?`${selRef(SEL)}`:TT('구절을 눌러 고르세요','Tap verses to select');
-  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="tr"],[data-sel="or"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="tr"],[data-sel="or"],[data-sel="mh"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelector('[data-sel="mh"] .sl').textContent=TT('주석','Notes');
   bar.querySelector('[data-sel="or"] .sl').textContent=TT('원어','Original');
   bar.querySelector('[data-sel="tr"] .sl').textContent=TT('번역','Translate');
   bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('카드','Card'); bar.querySelector('[data-sel="ai"] .sl').textContent='AI';
@@ -4292,6 +4312,7 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='ai'){ openAiPick([...SEL]); return; }
   if(a==='tr'){ openXlPick([...SEL]); return; }
   if(a==='or'){ openOrPick([...SEL]); return; }
+  if(a==='mh'){ openMhPick([...SEL]); return; }
 });
 
 /* 🌐 번역: 고른 구절의 단어를 눌러 Google 번역에서 뜻 보기 */
@@ -4315,6 +4336,52 @@ window.addEventListener('popstate',()=>{ if(!$('#xlPick').classList.contains('hi
 $('#xlPick').addEventListener('click',e=>{
   if(e.target===$('#xlPick')||e.target.closest('[data-trx]')){ closeXl(); return; }
   const w=e.target.closest('[data-trw]'); if(w){ window.open(xlURL('google',w.dataset.trw),'_blank','noopener'); return; }
+});
+
+/* 📚 매튜 헨리 주석 (간추린 주석 · Concise, 공개 자료 CC0) — 고른 구절이 든 해설로 바로 가요 */
+const MH={};
+let MHS=null;
+async function mhGet(b){
+  if(MH[b]) return MH[b];
+  let v=await idbGet('mhc:'+b).catch(()=>null);
+  if(!v){ const r=await fetch('bible/mhc/'+b+'.json.gz'); if(!r.ok) throw new Error('HTTP '+r.status);
+    v=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()); idbSet('mhc:'+b,v).catch(()=>{}); }
+  return MH[b]=v; }
+async function openMhPick(keys){
+  const [b,c,v]=sortKeys(keys)[0].split('.').map(Number), en=HUB.en;
+  MHS={b,c,v};
+  $('#mhPickTitle').textContent=`📚 ${en?'Matthew Henry':'매튜 헨리 주석'}`;
+  $('#mhPickBody').innerHTML=`<p class="note">${en?'Loading the commentary… (first time only, internet needed)':'주석을 받는 중이에요… (처음 한 번만, 인터넷 필요)'}</p>`;
+  $('#mhPick').classList.remove('hidden'); history.pushState({vmh:1},'');
+  try{ await mhGet(b); }catch(e){ $('#mhPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the commentary. Check the internet and try again.':'주석을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; }
+  mhRender(true);
+}
+function mhRender(jump){
+  const {b,c,v}=MHS, en=HUB.en, d=MH[b], ch=d.c[c-1], name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장');
+  const p=t=>`<p>${esc(t)}</p>`;
+  let h=`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>
+    <p class="note" style="margin:0 2px 8px">${en?'Matthew Henry’s Concise Commentary (1706). Verses with your selection are highlighted.':'매튜 헨리(1662–1714)의 간추린 주석이에요. <b>영어 원문</b>이라, 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 읽을 수 있어요. 고른 구절이 든 해설은 테두리로 보여 줘요.'}</p>`;
+  if(d.i&&d.i.length) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary>${d.i.map(p).join('')}${en?'':'<button data-mhxl="i">🌐 한국어로 보기</button>'}</details>`;
+  if(!ch){ h+=`<p class="note">${en?'No commentary for this chapter.':'이 장은 주석이 없어요.'}</p>`; }
+  else{
+    if(ch[0].length) h+=`<ol class="mhol">${ch[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+    let hit=ch[1].findIndex(([a,z])=>v>=a&&v<=z); if(v&&hit<0) ch[1].forEach(([a],i)=>{ if(a<=v) hit=i; });   // 묶음 사이 구절이면 바로 앞 해설
+    ch[1].forEach(([a,z,ps],i)=>{ const on=v&&i===hit;
+      h+=`<div class="mhs${on?' on':''}" data-mhi="${i}"><h5>${en?(a===z?'Verse '+a:'Verses '+a+'–'+z):(a===z?a+'절':a+'–'+z+'절')}</h5>${ps.map(p).join('')}${en?'':`<button data-mhxl="${i}">🌐 한국어로 보기</button>`}</div>`; });
+  }
+  h+=`<p class="note" style="margin-top:14px;font-size:12px">${en?'Text: Matthew Henry’s Concise Commentary, public domain (Markdown edition by lyteword, CC0).':'자료: Matthew Henry’s Concise Commentary — 저작권이 끝난 공개 자료 (lyteword 마크다운판, CC0).'}</p>`;
+  const body=$('#mhPickBody'); body.innerHTML=h; body.scrollTop=0;
+  if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
+}
+function closeMhNow(){ $('#mhPick').classList.add('hidden'); }
+function closeMh(){ if(history.state&&history.state.vmh) history.back(); else closeMhNow(); }
+window.addEventListener('popstate',()=>{ if(!$('#mhPick').classList.contains('hidden')) closeMhNow(); });
+$('#mhPick').addEventListener('click',async e=>{
+  if(e.target===$('#mhPick')||e.target.closest('[data-mhx]')){ closeMh(); return; }
+  const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; mhRender(false); return; }
+  const x=e.target.closest('[data-mhxl]'); if(x){ const d=MH[MHS.b], i=x.dataset.mhxl;
+    const t=(i==='i'?d.i:d.c[MHS.c-1][1][+i][2]).join('\n\n');
+    window.open(`https://translate.google.com/?sl=en&tl=${HUB.en?'ko':'ko'}&text=${encodeURIComponent(t.slice(0,4800))}&op=translate`,'_blank','noopener'); }
 });
 
 /* 🔤 원어: 히브리어(구약) · 헬라어(신약) 단어마다 음역 · 뜻 · 스트롱 번호 · 문법 분석 (STEPBible TAHOT · TAGNT, CC BY 4.0) */
