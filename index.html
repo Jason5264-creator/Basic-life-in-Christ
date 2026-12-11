@@ -724,7 +724,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.60',
+  version:'2.3.61',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2606,7 +2606,8 @@ function guideHTML_EN(back){
       <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry. If it isn't in Korean, <b>🌐 View in Korean</b> translates it with Google.</li>
       <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading; <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
       <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
-      <li>Locked (paid, encrypted) modules can't be read. Use copyrighted commentaries for personal study only.</li>
+      <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. Use copyrighted commentaries for personal study only.</li>
+      <li>If a note shows <b>⚠️ This note can’t be read</b>, the module is locked or was imported with an older version. Delete it in ⚙︎ Settings › 📚 Commentaries and import it again.</li>
       <li>Imported commentaries are stored on this phone only and are <b>not in backup files</b> — keep the original file. Remove one with <b>Delete</b> in the list.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
@@ -2890,7 +2891,8 @@ function guideHTML(){
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요. 한국어가 아닌 주석은 <b>🌐 한국어로 보기</b>로 Google 번역해 볼 수 있어요.</li>
       <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
       <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
-      <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
+      <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
+      <li>해설 대신 <b>⚠️ 글자를 읽을 수 없어요</b>가 나오면 잠긴 모듈이거나 예전 버전으로 가져온 주석이에요. ⚙︎ 설정 › 📚 주석에서 지우고 다시 가져와 보세요.</li>
       <li>가져온 주석은 이 폰에만 저장되고 <b>백업 파일에는 들어가지 않아요</b>. 원래 파일을 잘 보관하고, 필요 없으면 목록의 <b>삭제</b>로 지워요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
@@ -4749,13 +4751,25 @@ function rvfToText(u){
     let txt=lines.join('\n'); if(tag[0]==='"'&&/tw:\/\/bible/.test(tag)) txt=twRef(tag,txt);
     out+=((opt&1)?'':'\n')+txt; H.lastIndex=p-2; }
   return out.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
-async function blobText(x){                        // theWord: 압축 · 편집기 형식이면 풀어서 글자로
+async function blobText(x,depth){                        // theWord: 압축 · 편집기 형식이면 풀어서 글자로
   if(x==null) return ''; if(typeof x==='string') return x;
   const u=x instanceof Uint8Array?x:new Uint8Array(x); if(!u.length) return '';
-  if(u[0]===0x78&&(u[0]*256+u[1])%31===0){ try{ return await blobText(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())); }catch(e){} }
+  const unz=async(b,m)=>{ try{ const o=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream(m))).arrayBuffer()); return o.length?o:null; }catch(e){ return null; } };
+  if(u[0]===0x78&&(u[0]*256+u[1])%31===0){ const o=await unz(u,'deflate'); if(o) return blobText(o); }
+  if(u[0]===0x1F&&u[1]===0x8B){ const o=await unz(u,'gzip'); if(o) return blobText(o); }
   const head=new TextDecoder('latin1').decode(u.subarray(0,64));
   if(/^-8 \d+ \d+\r\n|rvsDyna/.test(head)) return {rvf:rvfToText(u)};
+  // 머리 없는 deflate 압축이면 풀어요(보통 글자는 풀기에 실패해서 그대로 둬요). 그래도 이진이면 잠긴(암호) 내용
+  if(!depth&&u.length>=8&&!/^\s*[{<]/.test(head)){ const o=await unz(u,'deflate-raw'); if(o&&!isBinary(o)) return blobText(o,1); }
+  if(isBinary(u)){
+    if(!depth&&u.length>2){ const o=await unz(u.subarray(2),'deflate-raw'); if(o&&!isBinary(o)) return blobText(o,1); }
+    return {bad:1}; }
   return decodeBuffer(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)); }
+/* 글자가 아닌 이진 자료인지: UTF-16(0 바이트가 짝/홀 한쪽에 몰림)이 아니면서 제어 문자가 많으면 */
+function isBinary(u){ const n=Math.min(u.length,4096); if(n<16) return false; let c=0,z0=0,z1=0;
+  for(let i=0;i<n;i++){ const b=u[i]; if(b===0) (i&1?z1++:z0++); else if(b<9||(b>13&&b<32)) c++; }
+  if((z0>n/8||z1>n/8)&&Math.abs(z0-z1)>n/8) return false;
+  return (c+z0+z1)/n>0.04; }
 async function parseCommentary(buf){
   const SQL=await loadSql(); let db;
   try{ db=new SQL.Database(new Uint8Array(buf)); db.exec('SELECT 1 FROM sqlite_master LIMIT 1'); }
@@ -4787,8 +4801,10 @@ async function parseCommentary(buf){
       fmt='theWord';
       const ccols=sqlCols(db,has('content')).map(x=>x.toLowerCase()), rcols=sqlCols(db,has('bible_refs')).map(x=>x.toLowerCase());
       // 글자 칸에 다른 형식이 든 경우가 있어 바이트 그대로 꺼내요
-      const txt=t=>typeof t==='object'?t.rvf:rtfToText(t), body=new Map();
-      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ let t=txt(await blobText(r[1])); if(!String(t).trim()) t=txt(await blobText(r[2])); body.set(+r[0],t); }
+      let bad=0, good=0;
+      const txt=t=>t&&t.bad?(bad++,''):typeof t==='object'?t.rvf:rtfToText(t), body=new Map();
+      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ let t=txt(await blobText(r[1])); if(!String(t).trim()) t=txt(await blobText(r[2])); if(String(t).trim()) good++; body.set(+r[0],t); }
+      if(!good&&bad) throw new Error(TT('이 theWord 주석은 잠긴(암호가 걸린 유료) 모듈이라 글자를 읽을 수 없어요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.','This theWord commentary is a locked (encrypted, paid) module, so its text can’t be read. Only free, unlocked modules can be read.'));
       const fv=rcols.includes('fvi')?'fvi':rcols.includes('vi')?'vi':'NULL', tv=rcols.includes('tvi')?'tvi':fv;
       for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,body.get(+tid)||'');
       if(has('config')){ const cf=Object.fromEntries(q('SELECT name,value FROM config').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=cf['title']||cf['short.title']||cf['abbrev']||''; }
@@ -4881,7 +4897,8 @@ function vrAuto(x){ x=String(x||''); const R=vrRe(); let h='', k=0;
     h+=esc(x.slice(k,m.index))+`<a class="vref" data-vr="${b}.${c}.${v}.${z>v?z:0}">${esc(m[0])}</a>`; k=m.index+m[0].length; }
   return h+esc(x.slice(k)); }
 function vrLabel(id,en){ const [b,c,v,z]=String(id).split('.').map(Number); return `${en?BOOKS[b].eng.replace(/^(\d)(?=\D)/,'$1 '):BOOKS[b].ko} ${c}${v?':'+v+(z>v?'-'+z:''):''}`; }
-function cmtHTML(t){ return String(t||'').split(/(\u0001[\d.]+\u0002[^\u0003]*\u0003)/).map(x=>{ const m=x.match(/^\u0001([\d.]+)\u0002([^\u0003]*)\u0003$/);
+function cmtHTML(t){ t=String(t||''); const pl=t.replace(/\u0001[\d.]+\u0002|\u0003/g,''); if(pl.length>40&&(pl.match(/[\uFFFD\u0000-\u0008\u000E-\u001F]/g)||[]).length/pl.length>0.03) return `<p class="note">${TT('⚠️ 이 해설은 글자를 읽을 수 없어요. 잠긴(유료) 모듈이거나, 예전 버전으로 가져온 주석이에요. ⚙︎ 설정 › 📚 주석에서 지우고 다시 가져와 보세요.','⚠️ This note can’t be read. The module is locked (paid), or it was imported with an older version. Delete it in ⚙︎ Settings › 📚 Commentaries and import it again.')}</p>`;
+  return t.split(/(\u0001[\d.]+\u0002[^\u0003]*\u0003)/).map(x=>{ const m=x.match(/^\u0001([\d.]+)\u0002([^\u0003]*)\u0003$/);
   return m?`<a class="vref" data-vr="${m[1]}">${esc(m[2].trim()||vrLabel(m[1],HUB.en))}</a>`:vrAuto(x); }).join(''); }
 const cmtPlain=t=>String(t||'').replace(/\u0001[\d.]+\u0002|\u0003/g,'');
 let VR=null;
