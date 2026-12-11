@@ -467,6 +467,12 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .bmgo b{color:var(--accent)}
 #appBible .bmgo small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 #appBible .bmr .dt{flex:none;font-size:12px;color:var(--muted)}
+#appBible .bmr .bmed{flex:none;padding:10px 4px;font-size:15px;opacity:.75}
+#appBible .bmr.ed{padding:8px 8px 8px 10px;gap:8px;background:rgba(138,79,36,.07);border:1.5px solid var(--accent2)}
+#appBible .bmedw{flex:1;min-width:0}
+#appBible .bmin{width:100%;box-sizing:border-box;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:var(--paper);color:var(--ink,inherit)}
+#appBible .bmedw small{display:block;font-size:12px;color:var(--muted);margin:5px 2px 0}
+#appBible .bmok{flex:none;padding:10px 13px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px}
 #appBible .bmr .bmx{flex:none;padding:10px 10px;color:var(--muted);font-size:16px}
 #appBible .bmr .dh{color:var(--muted);font-size:18px;flex:none;padding-right:6px}
 #appBible .dsort .bmr.dragging{box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -793,7 +799,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.74',
+  version:'2.3.75',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2625,6 +2631,7 @@ function guideHTML_EN(back){
       <li><b>← →</b> next to the book and chapter at the top: <b>←</b> goes back to where you were reading before (e.g. after jumping to John 3:16 from a search, back to Genesis 3), at the same scroll position. <b>→</b> goes forward again. Turning chapters one by one counts as one place, so you go straight back to the place you jumped from.</li>
       <li><b>🔖 Bookmarks</b>: tap the ribbon button next to <b>← →</b> at the top to open your bookmarks. <b>Bookmark this place</b> saves the verse at the top of the screen (or the chapter, if it is verse 1). You can also <b>long-press verses</b> and tap <b>🔖 Bookmark</b> in the bar below.
         <ul><li>Tap a bookmark to jump to that verse. <b>✕</b> removes it; <b>press and hold, then drag it up or down</b> to change the order. New bookmarks go to the top.</li>
+          <li>When you add a bookmark, a <b>name box</b> opens right away. Type <b>your own name</b> such as “Morning prayer” and tap <b>Done</b> — the list shows that name, with the reference in small text below. Leave it empty to use the reference. Rename it later with <b>✏️</b>.</li>
           <li>The ribbon is <b>filled in</b> when the chapter you are reading has a bookmark.</li>
           <li>Bookmarks are included in backups.</li></ul></li></ul>
     <h4>Reading · Meditation</h4>
@@ -2915,6 +2922,7 @@ function guideHTML(){
       <li>맨 위 책 · 장 옆의 <b>← →</b>: <b>←</b>는 <b>이전에 보던 곳</b>으로 돌아가요 (예: 창세기 3장을 읽다 찾기로 요한복음 3:16에 갔다면 다시 창세기 3장, 읽던 위치 그대로). <b>→</b>는 다시 앞으로 가요. 한 장씩 넘긴 것은 한 곳으로 쳐서, 바로 뛰어오기 전 자리로 돌아가요.</li>
       <li><b>🔖 책갈피</b>: 맨 위 <b>← →</b> 옆의 리본 모양 버튼을 누르면 책갈피 목록이 열려요. <b>여기에 책갈피 꽂기</b>를 누르면 지금 화면 맨 위에 보이는 구절(1절이면 그 장)이 꽂혀요. 구절을 <b>길게 눌러 고른 뒤</b> 아래 막대의 <b>🔖 책갈피</b>를 눌러도 돼요.
         <ul><li>목록에서 책갈피를 누르면 그 구절로 바로 가요. <b>✕</b>로 빼고, <b>꾹 눌러 위아래로 끌면</b> 순서를 바꿔요. 새로 꽂은 것은 맨 위에 와요.</li>
+          <li>책갈피를 꽂으면 <b>이름 칸</b>이 바로 열려요. "새벽 기도"처럼 <b>내가 정한 이름</b>을 적고 <b>확인</b>을 누르면 목록에 그 이름으로 보여요(장절은 그 아래 작게). 비워 두면 장절이 이름이 돼요. 이름은 나중에 <b>✏️</b>로 바꿀 수 있어요.</li>
           <li>지금 보는 장에 책갈피가 있으면 리본이 <b>색칠된 모양</b>으로 바뀌어요.</li>
           <li>책갈피는 백업 파일에도 함께 들어가요.</li></ul></li></ul>
     <h4>읽기 · 묵상</h4>
@@ -4284,7 +4292,7 @@ function dragSort(box,sel,idOf,done){
     const ids=[...box.querySelectorAll(sel)].map(idOf); it=null; done(ids); };
   const tick=()=>{ if(!on||!sc) return; const r=sc.getBoundingClientRect(), z=48; if(ly<r.top+z) sc.scrollTop-=10; else if(ly>r.bottom-z) sc.scrollTop+=10; raf=requestAnimationFrame(tick); };
   box.addEventListener('contextmenu',e=>{ if(e.target.closest(sel)) e.preventDefault(); });
-  box.addEventListener('pointerdown',e=>{ const t=e.target.closest(sel); if(!t||e.button>0) return; it=t; x0=e.clientX; y0=e.clientY; ly=y0; clearTimeout(tm);
+  box.addEventListener('pointerdown',e=>{ const t=e.target.closest(sel); if(!t||e.button>0||e.target.closest('input,textarea')) return; it=t; x0=e.clientX; y0=e.clientY; ly=y0; clearTimeout(tm);
     tm=setTimeout(()=>{ if(!it) return; on=true; sc=scroller(); box.classList.add('dsort'); it.classList.add('dragging'); try{ box.setPointerCapture(e.pointerId); }catch(_){} if(navigator.vibrate) navigator.vibrate(15); raf=requestAnimationFrame(tick); },380); });
   box.addEventListener('pointermove',e=>{ if(!it) return; ly=e.clientY;
     if(!on){ if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8){ clearTimeout(tm); it=null; } return; }
@@ -4814,7 +4822,7 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='ai'){ openAiPick([...SEL]); return; }
   if(a==='or'){ openOrPick([...SEL]); return; }
   if(a==='mh'){ openMhPick([...SEL]); return; }
-  if(a==='bm'){ const [b,c,v]=sortKeys([...SEL])[0].split('.').map(Number); bmAdd({b,c,v}); selClose(); return; }
+  if(a==='bm'){ const [b,c,v]=sortKeys([...SEL])[0].split('.').map(Number); bmAdd({b,c,v}); selClose(); setTimeout(()=>openBmPick(true),250); return; }
 });
 
 /* 📥 주석 파일 가져오기: e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm)
@@ -5674,10 +5682,13 @@ function bmHere(){                  // 화면 맨 위에 보이는 구절 (1절�
   const hb=document.querySelector('#appBible header'), top=(hb?hb.getBoundingClientRect().bottom:0)+4;
   for(const el of document.querySelectorAll('#vReader .v')){ const r=el.getBoundingClientRect(); if(r.bottom>top+8){ const [b,c,v]=el.dataset.k.split('.').map(Number); return {b,c,v:v>1?v:0}; } }
   return st.mode==='free'&&BIBLE?{b:st.b,c:st.c,v:0}:null; }
+var BMED=-1;                         // 이름을 적고 있는 책갈피 (목록에서 몇 번째)
+const bmTitle=m=>m.n||bmLab(m);
 function bmAdd(m){
-  const had=BMS.some(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0));
-  BMS=BMS.filter(x=>!(x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0)));
-  BMS.unshift({b:m.b,c:m.c,v:m.v||0,t:Date.now()}); if(BMS.length>200) BMS.length=200; bmSave(); bmIcon();
+  const old=BMS.find(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0)), had=!!old;
+  BMS=BMS.filter(x=>x!==old);
+  const nm={b:m.b,c:m.c,v:m.v||0,t:Date.now()}; if(old&&old.n) nm.n=old.n;
+  BMS.unshift(nm); if(BMS.length>200) BMS.length=200; bmSave(); bmIcon(); BMED=0;
   toast(had?TT(`🔖 ${bmLab(m)} — 이미 있어서 맨 위로 올렸어요`,`🔖 ${bmLab(m)} — already there, moved to the top`):TT(`🔖 ${bmLab(m)}에 책갈피를 꽂았어요`,`🔖 Bookmarked ${bmLab(m)}`));
   if(!$('#bmPick').classList.contains('hidden')) bmBody(); }
 function bmDate(t){ const d=new Date(t); return HUB.en?d.toLocaleDateString('en',{month:'short',day:'numeric'}):`${d.getMonth()+1}월 ${d.getDate()}일`; }
@@ -5688,19 +5699,29 @@ function bmBody(){
   if(!BMS.length) html+=`<p class="note" style="text-align:center;margin:26px 8px">${en?'No bookmarks yet.<br>Tap the button above, or long-press a verse and tap 🔖 Bookmark.':'아직 꽂은 책갈피가 없어요.<br>위 버튼을 누르거나, 구절을 길게 눌러 고른 뒤 🔖 책갈피를 누르세요.'}</p>`;
   else { if(BMS.length>1) html+=`<p class="dshint">↕ ${en?'Tap to open · press and hold, then drag to change the order':'눌러서 펼치기 · 꾹 눌러 끌면 순서를 바꿔요'}</p>`;
     html+='<div id="bmList">'+BMS.map((m,i)=>{ const e=BIBLE&&verseEntry(`${m.b}.${m.c}.${m.v||1}`), tx=e?plainText(e[1]).slice(0,70):'';
-      return `<div class="bmr" data-bm="${i}"><button class="bmgo" data-bmgo="${i}"><b>${esc(bmLab(m))}</b>${tx?`<small>${esc(tx)}</small>`:''}</button><span class="dt">${bmDate(m.t)}</span><button class="bmx" data-bmx="${i}" aria-label="${en?'Remove':'빼기'}">✕</button><b class="dh">≡</b></div>`; }).join('')+'</div>'; }
-  $('#bmPickBody').innerHTML=html; }
-function openBmPick(){ bmBody(); $('#bmPick').classList.remove('hidden'); history.pushState({vbm:1},''); }
-function closeBmNow(){ $('#bmPick').classList.add('hidden'); }
+      if(i===BMED) return `<div class="bmr ed" data-bm="${i}"><div class="bmedw"><input class="bmin" data-bmin="${i}" maxlength="40" enterkeyhint="done" value="${esc(m.n||'')}" placeholder="${en?'Name this bookmark (e.g. Morning prayer)':'책갈피 이름 (예: 새벽 기도)'}"><small>${esc(bmLab(m))} · ${en?'leave empty to show the reference':'비워 두면 장절이 이름이 돼요'}</small></div><button class="bmok" data-bmok="${i}">${en?'Done':'확인'}</button></div>`;
+      const sub=(m.n?bmLab(m)+(tx?' · ':''):'')+tx;
+      return `<div class="bmr" data-bm="${i}"><button class="bmgo" data-bmgo="${i}"><b>${esc(bmTitle(m))}</b>${sub?`<small>${esc(sub)}</small>`:''}</button><span class="dt">${bmDate(m.t)}</span><button class="bmed" data-bmed="${i}" aria-label="${en?'Rename':'이름 바꾸기'}">✏️</button><button class="bmx" data-bmx="${i}" aria-label="${en?'Remove':'빼기'}">✕</button><b class="dh">≡</b></div>`; }).join('')+'</div>'; }
+  $('#bmPickBody').innerHTML=html;
+  const inp=$('#bmPickBody .bmin'); if(inp){ setTimeout(()=>{ inp.focus(); inp.scrollIntoView({block:'nearest'}); },60);
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); bmName(); } else if(e.key==='Escape'){ BMED=-1; bmBody(); } });
+    inp.addEventListener('blur',()=>setTimeout(()=>{ if(BMED>=0&&document.activeElement!==inp&&inp.isConnected) bmName(); },150)); } }
+function bmName(){ const inp=$('#bmPickBody .bmin'); if(!inp||BMED<0) return; const m=BMS[+inp.dataset.bmin]; BMED=-1;
+  if(m){ const v=inp.value.trim(); if(v) m.n=v; else delete m.n; bmSave(); }
+  bmBody(); }
+function openBmPick(ed){ BMED=ed?0:-1; bmBody(); $('#bmPick').classList.remove('hidden'); history.pushState({vbm:1},''); }
+function closeBmNow(){ if(BMED>=0) bmName(); $('#bmPick').classList.add('hidden'); }
 function closeBmPick(){ if(history.state&&history.state.vbm) history.back(); else closeBmNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#bmPick').classList.contains('hidden')) closeBmNow(); });
-$('#bmBtn').onclick=openBmPick;
+$('#bmBtn').onclick=()=>openBmPick();
 let TTL_T=0; window.addEventListener('resize',()=>{ clearTimeout(TTL_T); TTL_T=setTimeout(()=>{ if(!$('#appBible').classList.contains('app-off')&&st.tab==='vReader') updateTitle(); },150); });
 dragSort($('#bmPickBody'),'#bmList > .bmr',x=>x.dataset.bm,ids=>{ BMS=ids.map(i=>BMS[+i]).filter(Boolean); bmSave(); bmBody(); toast(HUB.en?'Order saved':'순서를 바꿨어요'); });
 $('#bmPick').addEventListener('click',e=>{
   if(e.target===$('#bmPick')||e.target.closest('[data-bmpx]')){ closeBmPick(); return; }
   const ad=e.target.closest('[data-bmadd]'); if(ad){ const [b,c,v]=ad.dataset.bmadd.split('.').map(Number); bmAdd({b,c,v}); return; }
-  const x=e.target.closest('[data-bmx]'); if(x){ const m=BMS[+x.dataset.bmx]; BMS.splice(+x.dataset.bmx,1); bmSave(); bmIcon(); bmBody(); if(m) toast(TT(`${bmLab(m)} 책갈피를 뺐어요`,`Removed ${bmLab(m)}`)); return; }
+  if(e.target.closest('[data-bmok]')){ bmName(); return; }
+  const ed=e.target.closest('[data-bmed]'); if(ed){ if(BMED>=0) bmName(); BMED=+ed.dataset.bmed; bmBody(); return; }
+  const x=e.target.closest('[data-bmx]'); if(x){ const m=BMS[+x.dataset.bmx]; BMS.splice(+x.dataset.bmx,1); BMED=-1; bmSave(); bmIcon(); bmBody(); if(m) toast(TT(`${bmTitle(m)} 책갈피를 뺐어요`,`Removed ${bmTitle(m)}`)); return; }
   const g=e.target.closest('[data-bmgo]'); if(g){ const m=BMS[+g.dataset.bmgo]; if(!m) return; const back=!!(history.state&&history.state.vbm); closeBmNow(); if(back) history.back();
     setTimeout(()=>{ if(SEL) selEnd(); openChapter(m.b,m.c,m.v||undefined); },back?200:0); }
 });
