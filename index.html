@@ -85,7 +85,8 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .cnt{margin:4px 2px -2px}
 #appNote .search{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;margin-bottom:2px}
 #appNote .datebox{position:relative;flex:1;text-align:center;cursor:pointer}
-#appNote .datebox input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#appNote button.datebox{background:none;border:0;padding:0;font:inherit;color:inherit}
+#appNote .calpickhint{font-size:13px;color:var(--mut,#777);text-align:center;margin:-2px 0 6px}
 #appNote .hero .big{font-size:28px;font-weight:800}
 #appNote .mstat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
 #appNote .mstat b{display:block;font-size:20px}
@@ -724,7 +725,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.61',
+  version:'2.3.62',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1801,7 +1802,7 @@ function verseHTML(d){
   return `<div class="card mev ${M?'morning':'evening'}">
     <div class="mevdeco">${M ? '<span class="sun"></span>' : '<span class="moon"></span><i style="left:68%;top:9%"></i><i style="left:74%;top:22%"></i><i style="left:94%;top:8%"></i><i style="left:96%;top:26%"></i><i style="left:84%;top:5%"></i>'}</div>
     <div class="mevday"><button class="mevnav" data-a="day" data-v="-1" aria-label="이전 날">‹</button>
-      <label class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b><input type="date" id="dayPick" value="${d}"></label>
+      <button class="datebox" data-a="calpick" data-v="${d}"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b></button>
       <button class="mevnav" data-a="day" data-v="1" aria-label="다음 날">›</button></div>
     <div class="mevtabs"><button data-a="mev" data-v="m" class="${M?'on':''}">☀️ 아침 말씀</button><button data-a="mev" data-v="e" class="${M?'':'on'}">🌙 저녁 말씀</button></div>
     <div class="mevtext" data-a="spg" title="스펄전 『아침과 저녁』 원문 보기">${text}</div>
@@ -1886,7 +1887,7 @@ function calHTML(){
   const mon=en?`${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`:`${y}년 ${m}월`;
   let h=`<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📅 ${en?'Calendar':'달력'}</div></div>
   <div class="ebody calv" data-noi18n>
-    <div class="calnav"><button data-a="calmv" data-v="-1" aria-label="prev">‹</button><b>${mon}</b><button data-a="calmv" data-v="1" aria-label="next">›</button><button class="tod" data-a="caltoday">${en?'Today':'오늘'}</button></div>
+    <div class="calnav"><button data-a="calmv" data-v="-1" aria-label="prev">‹</button><b>${mon}</b><button data-a="calmv" data-v="1" aria-label="next">›</button><button class="tod" data-a="caltoday">${en?'Today':'오늘'}</button></div>${CAL.pick?`<div class="calpickhint">${en?'Tap a date to go to that day':'날짜를 누르면 그날로 가요'}</div>`:''}
     <div class="calg">${g}</div>`;
   if(sel) h+=calDayHTML(sel);
   h+=`<details class="calset mt" ${CAL.opts?'open':''}><summary>⚙️ ${en?'Display options':'표시 설정 (켜고 끄기)'}</summary>${calOptsHTML()}</details>
@@ -2426,7 +2427,7 @@ function guideHTML_EN(back){
     <li><b>🖼 Background picture</b>: in ⚙️ Settings, choose a picture under the whole app (Notes · Bible · Memory): the seasons (spring · summer · autumn · winter) and the church seasons (Advent · Christmas · Epiphany · Lent · Easter · Pentecost · Creation season · Thanksgiving). <b>✨ Auto</b> switches by itself to the church season or season for today (Easter is worked out each year). <b>None</b> uses only the 🎨 background color.</li>
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
-      <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to pick from a calendar. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
+      <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Write a meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. Tap the <b>🃏 Today’s memory verse</b> title to pick the list (<b>60 + 180 · 60 · 180 · My verses</b>) and see the order — tap any verse in the order to make it that day’s verse, or <b>Start from #1</b>.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
       <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
@@ -2606,7 +2607,7 @@ function guideHTML_EN(back){
       <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry. If it isn't in Korean, <b>🌐 View in Korean</b> translates it with Google.</li>
       <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading; <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
       <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
-      <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. Use copyrighted commentaries for personal study only.</li>
+      <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. A large commentary (tens of thousands of notes) can take some tens of seconds — wait while “Reading the commentary… n” shows. Internet is needed only the first time, to load the reader. Use copyrighted commentaries for personal study only.</li>
       <li>If a note shows <b>⚠️ This note can’t be read</b>, the module is locked or was imported with an older version. Delete it in ⚙︎ Settings › 📚 Commentaries and import it again.</li>
       <li>Imported commentaries are stored on this phone only and are <b>not in backup files</b> — keep the original file. Remove one with <b>Delete</b> in the list.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
@@ -2709,7 +2710,7 @@ function guideHTML(){
     <li><b>🖼 배경 그림</b>: ⚙️ 설정에서 앱 전체(노트 · 성경 · 암송) 바탕 그림을 골라요. 계절(봄 · 여름 · 가을 · 겨울)과 교회 절기(대림절 · 성탄절 · 주현절 · 사순절 · 부활절 · 성령강림절 · 창조절 · 추수감사절)가 있어요. <b>✨ 자동</b>을 고르면 오늘 날짜에 맞춰 절기나 계절 그림으로 저절로 바뀌어요 (부활절 날짜도 해마다 계산해요). <b>없음</b>을 고르면 🎨 배경색만 써요.</li>
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
-      <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 달력에서 골라요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
+      <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록하기</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드 제목 <b>🃏 오늘의 암송 ▾</b>을 누르면 쓸 구절 목록(<b>60구절 + 180구절 · 60구절 · 180구절 · 내 구절</b>)을 고르고 순서를 볼 수 있어요. 순서에서 구절을 누르면 그 구절이 이날의 암송이 되고, <b>1번부터 다시</b>로 처음부터 시작해요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
@@ -2891,7 +2892,7 @@ function guideHTML(){
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요. 한국어가 아닌 주석은 <b>🌐 한국어로 보기</b>로 Google 번역해 볼 수 있어요.</li>
       <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
       <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
-      <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
+      <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 해설이 수만 개인 큰 주석은 읽는 데 수십 초 걸릴 수 있어요("주석을 읽는 중… 몇 개"가 보이는 동안 기다려 주세요). 인터넷은 처음 한 번 읽기 도구를 받을 때만 필요해요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
       <li>해설 대신 <b>⚠️ 글자를 읽을 수 없어요</b>가 나오면 잠긴 모듈이거나 예전 버전으로 가져온 주석이에요. ⚙︎ 설정 › 📚 주석에서 지우고 다시 가져와 보세요.</li>
       <li>가져온 주석은 이 폰에만 저장되고 <b>백업 파일에는 들어가지 않아요</b>. 원래 파일을 잘 보관하고, 필요 없으면 목록의 <b>삭제</b>로 지워요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
@@ -3124,10 +3125,11 @@ document.addEventListener('click', async e => {
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
     case 'mev': S.mev = v; render(); break;
     case 'mmv': S.mmv = v; render(); break;
-    case 'cal': openCal(v||S.date); break;
+    case 'cal': CAL.pick=0; openCal(v||S.date); break;
+    case 'calpick': CAL.pick=1; openCal(v||S.date); break;
     case 'calmv': CAL.m+=+v; if(CAL.m<1){ CAL.m=12; CAL.y--; } if(CAL.m>12){ CAL.m=1; CAL.y++; } calRender(); break;
     case 'caltoday': { const d=today(); CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; calRender(); break; }
-    case 'calsel': CAL.sel=v; calRender(); { const c=$('#sheet .calday'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); } break;
+    case 'calsel': if(CAL.pick){ S.date=v; S.tab='today'; closeSheet(); break; } CAL.sel=v; calRender(); { const c=$('#sheet .calday'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); } break;
     case 'caltog': HUB.cal.set(v,!HUB.cal.on(v)); if($('#sheet .calv')) calRender(); else { const on=HUB.cal.on(v); t.classList.toggle('on',on); t.querySelector('i').textContent=on?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐'); } if(HUB.bible&&HUB.bible.refresh) HUB.bible.refresh(); break;
     case 'calgo': S.date=v; S.tab='today'; closeSheet(); break;
     case 'caldraw': calDraw(v); break;
@@ -4751,18 +4753,22 @@ function rvfToText(u){
     let txt=lines.join('\n'); if(tag[0]==='"'&&/tw:\/\/bible/.test(tag)) txt=twRef(tag,txt);
     out+=((opt&1)?'':'\n')+txt; H.lastIndex=p-2; }
   return out.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
-async function blobText(x,depth){                        // theWord: 압축 · 편집기 형식이면 풀어서 글자로
+/* 압축 풀기 도구(fflate, MIT) — 주석을 가져올 때만 불러요. 한 항목씩 바로(동기) 풀어서 수만 개도 빨라요 */
+let FFP=null, FF=null;
+function loadFflate(){ if(FFP) return FFP; FFP=new Promise(ok=>{ const s=document.createElement('script'); s.src='lib/fflate.js'; s.onload=()=>{ FF=window.fflate||null; ok(FF); }; s.onerror=()=>{ FFP=null; ok(null); }; document.head.appendChild(s); }); return FFP; }
+function blobText(x,depth){                        // theWord: 압축 · 편집기 형식이면 풀어서 글자로
   if(x==null) return ''; if(typeof x==='string') return x;
   const u=x instanceof Uint8Array?x:new Uint8Array(x); if(!u.length) return '';
-  const unz=async(b,m)=>{ try{ const o=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream(m))).arrayBuffer()); return o.length?o:null; }catch(e){ return null; } };
-  if(u[0]===0x78&&(u[0]*256+u[1])%31===0){ const o=await unz(u,'deflate'); if(o) return blobText(o); }
-  if(u[0]===0x1F&&u[1]===0x8B){ const o=await unz(u,'gzip'); if(o) return blobText(o); }
+  const unz=(b,f)=>{ if(!FF) return null; try{ const o=FF[f](b); return o&&o.length?o:null; }catch(e){ return null; } };
+  if(!depth&&u[0]===0x78&&(u[0]*256+u[1])%31===0){ const o=unz(u,'unzlibSync'); if(o) return blobText(o,1); }
+  if(!depth&&u[0]===0x1F&&u[1]===0x8B){ const o=unz(u,'gunzipSync'); if(o) return blobText(o,1); }
   const head=new TextDecoder('latin1').decode(u.subarray(0,64));
   if(/^-8 \d+ \d+\r\n|rvsDyna/.test(head)) return {rvf:rvfToText(u)};
-  // 머리 없는 deflate 압축이면 풀어요(보통 글자는 풀기에 실패해서 그대로 둬요). 그래도 이진이면 잠긴(암호) 내용
-  if(!depth&&u.length>=8&&!/^\s*[{<]/.test(head)){ const o=await unz(u,'deflate-raw'); if(o&&!isBinary(o)) return blobText(o,1); }
+  // 머리 없는 deflate 압축이면 풀어요(보통 글자는 첫 바이트에서 풀기에 실패해요). 풀린 것이 글자이고 원래보다 길 때만 써요. 그래도 이진이면 잠긴(암호) 내용
+  const raw=b=>{ const o=unz(b,'inflateSync'); return o&&o.length>=b.length*0.8&&!isBinary(o)?o:null; };
+  if(!depth&&u.length>=8&&!/^\s*[{<]/.test(head)){ const o=raw(u); if(o) return blobText(o,1); }
   if(isBinary(u)){
-    if(!depth&&u.length>2){ const o=await unz(u.subarray(2),'deflate-raw'); if(o&&!isBinary(o)) return blobText(o,1); }
+    if(!depth&&u.length>2){ const o=raw(u.subarray(2)); if(o) return blobText(o,1); }
     return {bad:1}; }
   return decodeBuffer(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)); }
 /* 글자가 아닌 이진 자료인지: UTF-16(0 바이트가 짝/홀 한쪽에 몰림)이 아니면서 제어 문자가 많으면 */
@@ -4803,7 +4809,8 @@ async function parseCommentary(buf){
       // 글자 칸에 다른 형식이 든 경우가 있어 바이트 그대로 꺼내요
       let bad=0, good=0;
       const txt=t=>t&&t.bad?(bad++,''):typeof t==='object'?t.rvf:rtfToText(t), body=new Map();
-      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ let t=txt(await blobText(r[1])); if(!String(t).trim()) t=txt(await blobText(r[2])); if(String(t).trim()) good++; body.set(+r[0],t); }
+      await loadFflate(); let k=0;
+      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ if(++k%3000===0){ toast(TT(`주석을 읽는 중… ${k.toLocaleString()}개`,`Reading the commentary… ${k.toLocaleString()}`),8000); await new Promise(r=>setTimeout(r)); } let t=txt(blobText(r[1])); if(!String(t).trim()) t=txt(blobText(r[2])); if(String(t).trim()) good++; body.set(+r[0],t); }
       if(!good&&bad) throw new Error(TT('이 theWord 주석은 잠긴(암호가 걸린 유료) 모듈이라 글자를 읽을 수 없어요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.','This theWord commentary is a locked (encrypted, paid) module, so its text can’t be read. Only free, unlocked modules can be read.'));
       const fv=rcols.includes('fvi')?'fvi':rcols.includes('vi')?'vi':'NULL', tv=rcols.includes('tvi')?'tvi':fv;
       for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,body.get(+tid)||'');
