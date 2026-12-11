@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <title>베이식 Life</title>
 <style>
 html,body{margin:0}
@@ -765,7 +765,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.69',
+  version:'2.3.70',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2472,7 +2472,7 @@ function guideHTML_EN(back){
       <li><b>Reading</b>: record today's book, 📖 continue reading, view reading log</li></ul>
     <h4>Home screen (🏠 Today)</h4>
     <ul><li><b>Top line</b>: your logo and “<b>Your name’s Basic Life</b>”. In ⚙️ Settings › 👤 My name · logo, enter your name and change the logo to your church or mission logo or any picture. The default logo is the wheel “The Obedient Christian in Action”: <b>Christ Jesus at the center</b>, with the Word, prayer, fellowship and witnessing as its four spokes. <b>Default</b> brings it back.</li>
-      <li><b>🕊 Start screen · My promise verse</b>: when the app opens, a start screen with the cross-and-Bible logo shows briefly (tap to skip). In ⚙️ Settings › 🕊 My promise verse, type a reference (e.g. Isa 41:10) and tap <b>Fill in the verse</b>, or type the verse yourself — it appears above the logo on the start screen. Turn it on or off with <b>Show on start screen</b>, and see it with <b>👁 Preview</b>.</li>
+      <li><b>🕊 Start screen · My promise verse</b>: when the app opens, a start screen with the cross-and-Bible logo shows briefly (tap to skip). In ⚙️ Settings › 🕊 My promise verse, type a reference (e.g. Isa 41:10) and tap <b>Fill in the verse</b>, or type the verse yourself — it appears above the logo on the start screen. Turn it on or off with <b>Show on start screen</b>, and see it with <b>👁 Preview</b>. If the old logo flashes briefly when the app opens, that is the icon your phone saved when the app was installed; the phone updates it by itself within a few days, or remove and reinstall the app to fix it right away.</li>
     <li><b>🖼 Background picture</b>: in ⚙️ Settings, choose a picture under the whole app (Notes · Bible · Memory): the seasons (spring · summer · autumn · winter) and the church seasons (Advent · Christmas · Epiphany · Lent · Easter · Pentecost · Creation season · Thanksgiving). <b>✨ Auto</b> switches by itself to the church season or season for today (Easter is worked out each year). <b>None</b> uses only the 🎨 background color.</li>
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
@@ -2757,7 +2757,7 @@ function guideHTML(){
       <li><b>독서</b>: 오늘 읽은 책 기록, 📖 이어 읽기, 독서 기록 보기</li></ul>
     <h4>첫 화면 (🏠 오늘)</h4>
     <ul><li><b>맨 윗줄</b>: 로고와 "<b>내 이름의 베이식 Life</b>". ⚙️ 설정 › 👤 내 이름 · 로고에서 이름을 적고, 내 교회 · 선교회 로고 등 원하는 그림으로 바꿀 수 있어요. 기본 로고는 "순종하는 그리스도인의 삶(The Obedient Christian in Action)" 수레바퀴예요. <b>가운데 그리스도 예수</b>, 네 바퀴살은 말씀 · 기도 · 교제 · 증거예요. <b>기본으로</b>를 누르면 다시 이 로고가 돼요.</li>
-      <li><b>🕊 시작 화면 · 나의 약속의 말씀</b>: 앱을 켜면 십자가와 성경 로고가 담긴 시작 화면이 잠깐 보여요(누르면 바로 넘어가요). ⚙️ 설정 › 🕊 나의 약속의 말씀에 구절(예: 사 41:10)을 적고 <b>본문 불러오기</b>를 누르거나 말씀을 직접 적으면, 시작 화면의 로고 위에 그 말씀이 보여요. <b>시작 화면에 보이기</b>로 켜고 끄고, <b>👁 미리보기</b>로 바로 볼 수 있어요.</li>
+      <li><b>🕊 시작 화면 · 나의 약속의 말씀</b>: 앱을 켜면 십자가와 성경 로고가 담긴 시작 화면이 잠깐 보여요(누르면 바로 넘어가요). ⚙️ 설정 › 🕊 나의 약속의 말씀에 구절(예: 사 41:10)을 적고 <b>본문 불러오기</b>를 누르거나 말씀을 직접 적으면, 시작 화면의 로고 위에 그 말씀이 보여요. <b>시작 화면에 보이기</b>로 켜고 끄고, <b>👁 미리보기</b>로 바로 볼 수 있어요. 앱을 켤 때 예전 로고가 잠깐 스쳐 보이면, 폰이 설치할 때 저장해 둔 옛 아이콘이에요. 폰이 며칠 안에 저절로 새로 받거나, 앱을 지우고 다시 설치하면 바로 없어져요.</li>
     <li><b>🖼 배경 그림</b>: ⚙️ 설정에서 앱 전체(노트 · 성경 · 암송) 바탕 그림을 골라요. 계절(봄 · 여름 · 가을 · 겨울)과 교회 절기(대림절 · 성탄절 · 주현절 · 사순절 · 부활절 · 성령강림절 · 창조절 · 추수감사절)가 있어요. <b>✨ 자동</b>을 고르면 오늘 날짜에 맞춰 절기나 계절 그림으로 저절로 바뀌어요 (부활절 날짜도 해마다 계산해요). <b>없음</b>을 고르면 🎨 배경색만 써요.</li>
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
