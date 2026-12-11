@@ -765,7 +765,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.70',
+  version:'2.3.71',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2679,7 +2679,9 @@ function guideHTML_EN(back){
     <h4>iPhone (Safari)</h4>
     <ol><li>Open the address above in <b>Safari</b>. (It won't work inside in-app browsers such as KakaoTalk.)</li><li><b>Share button (□↑)</b> at the bottom › <b>Add to Home Screen</b> › <b>Add</b>.</li></ol>
     <div class="tip">💡 Once opened, it works without the internet.</div>
-    <div class="warn">⚠️ On iPhone, Safari and the installed app keep entries separately. Export a backup in Safari before installing, then import it in the app.</div>`)}
+    <div class="warn">⚠️ On iPhone, Safari and the installed app keep entries separately. Export a backup in Safari before installing, then import it in the app.</div>
+    <h4>Reinstalling (if the icon or start logo still looks old)</h4>
+    <ol><li>Make a <b>backup</b> in ⚙️ Settings first.</li><li>Long-press the Basic Life icon on the home screen and <b>remove</b> it. If asked whether to also delete browser data, <b>leave it unchecked</b> (your entries could be erased).</li><li>Open the address above in Chrome and <b>install</b> it (if nothing appears: ⋮ › <b>Install app</b>).</li><li>Check that your entries are there in the new app. If not, import the backup from step 1 in ⚙️ Settings.</li></ol>`)}
   ${sec('🔄','Updates',`
     <ul><li>The app checks for a new version when it opens. If there is one, a green bar appears on the home screen → tap <b>Update</b>.</li>
       <li>To check yourself: <b>⚙️ Settings › 🔄 App version › 🔍 Check for updates</b>. What's new is shown too.</li>
@@ -2966,7 +2968,9 @@ function guideHTML(){
     <h4>아이폰 (Safari)</h4>
     <ol><li>위 주소를 <b>Safari</b>로 열어요. (카카오톡 안 브라우저에서는 안 돼요)</li><li>아래 <b>공유 버튼(□↑)</b> › <b>홈 화면에 추가</b> › <b>추가</b>.</li></ol>
     <div class="tip">💡 한 번 열어 두면 인터넷이 없어도 열려요.</div>
-    <div class="warn">⚠️ 아이폰은 Safari와 설치한 앱이 기록을 따로 저장해요. 설치 전에 Safari에서 백업 파일을 내보내고, 앱에서 가져오기 하세요.</div>`)}
+    <div class="warn">⚠️ 아이폰은 Safari와 설치한 앱이 기록을 따로 저장해요. 설치 전에 Safari에서 백업 파일을 내보내고, 앱에서 가져오기 하세요.</div>
+    <h4>다시 설치하기 (아이콘 · 시작 로고가 옛것으로 보일 때)</h4>
+    <ol><li>⚙️ 설정에서 <b>백업</b>을 먼저 해 두세요.</li><li>홈 화면의 베이식 Life 아이콘을 길게 눌러 <b>삭제</b>해요. "브라우저 데이터도 삭제"를 묻는 창이 나오면 <b>체크하지 마세요</b> (기록이 지워질 수 있어요).</li><li>크롬으로 위 주소를 열고 <b>설치</b>해요 (안 뜨면 ⋮ › <b>앱 설치</b>).</li><li>새 앱에서 기록이 그대로인지 확인해요. 없으면 ⚙️ 설정에서 1번의 백업 파일을 가져와요.</li></ol>`)}
   ${sec('🔄','새 버전 업데이트',`
     <ul><li>앱을 열 때 새 버전을 자동으로 확인해요. 새 버전이 있으면 첫 화면 위에 초록색 띠가 떠요 → <b>업데이트</b>를 누르면 돼요.</li>
       <li>직접 확인하려면 <b>⚙️ 설정 › 🔄 앱 버전 › 🔍 새 버전 확인</b>. 바뀐 점이 함께 보여요.</li>
