@@ -442,8 +442,6 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible .ordet .he{font-family:"Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif;direction:rtl;unicode-bidi:isolate}
 #appBible .ordet .mp{color:var(--accent);font-weight:700}
 #appBible .ordet .df{white-space:pre-line;font-size:13.5px;color:var(--muted);margin-top:4px}
-#appBible .ordet .row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-#appBible .ordet .row2 button{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
 #appBible .trw{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 4px}
 #appBible .trw button{padding:8px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:16px;color:var(--ink)}
 #appBible .trw button:active{background:var(--accent);color:#fff}
@@ -725,7 +723,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.62',
+  version:'2.3.63',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2834,7 +2832,7 @@ function guideHTML(){
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
       <li><b>🌐 번역</b>: 외국어 성경(WEB · KJV · 방글라어 등)에서 모르는 단어를 찾아봐요. 고른 구절의 단어가 단추로 나오고, <b>모르는 단어를 누르면</b> Google 번역이 열려 한국어 뜻을 보여 줘요. 한국어 성경을 고르면 영어 뜻을 보여 줘요. 인터넷이 필요하고, 폰에 Google 번역 앱이 있으면 앱으로 열릴 수 있어요.</li>
-      <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요. <b>🌐 뜻 한국어로 보기</b>를 누르면 Google 번역으로 한국어 뜻을 볼 수 있어요.
+      <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요.
         <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
           <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
       <li><b>📚 주석</b>: 고른 구절의 <b>매튜 헨리 주석</b>(간추린 주석, 1706)을 열어요. 그 장의 내용 요약과 구절 묶음별 해설(예: 1–8절)이 나오고, <b>고른 구절이 든 해설</b>로 바로 가서 테두리로 보여 줘요. 위의 <b>‹ ›</b>로 앞뒤 장 주석을 넘겨 보고, <b>이 책 소개</b>를 눌러 책 전체 소개도 읽을 수 있어요.
@@ -5027,15 +5025,13 @@ function orDetail(w, he){
       ${mc?`<div class="mp">${esc(orMorph(mc))}</div>`:''}
       ${main&&L[3]?`<div class="df">${esc(String(L[3]).replace(/_{2,}/g,''))}</div>`:''}</div>`;
   });
-  const q=[...new Set(sts.map(x=>{const L=lex[(x.match(/[HG]\d+[A-Za-z]?/)||[''])[0]];return L&&L[2];}).filter(Boolean))].join('; ')||orClean(w[2]);
-  return `<div class="ordet">${segs}<div class="row2"><button data-orxl="${esc(q)}">🌐 ${en?'Meaning in Korean':'뜻 한국어로 보기'}</button><button data-orxl="${esc(orClean(w[0]))}">🌐 ${en?'Translate the word':'원어 단어 번역'}</button></div></div>`;
+  return `<div class="ordet">${segs}</div>`;
 }
 function closeOrNow(){ $('#orPick').classList.add('hidden'); }
 function closeOr(){ if(history.state&&history.state.vor) history.back(); else closeOrNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#orPick').classList.contains('hidden')) closeOrNow(); });
 $('#orPick').addEventListener('click',e=>{
   if(e.target===$('#orPick')||e.target.closest('[data-orx]')){ closeOr(); return; }
-  const x=e.target.closest('[data-orxl]'); if(x){ const t=x.dataset.orxl; window.open(`https://translate.google.com/?sl=auto&tl=${HUB.en?'en':'ko'}&text=${encodeURIComponent(t.slice(0,300))}&op=translate`,'_blank','noopener'); return; }
   const b=e.target.closest('[data-orw]'); if(!b) return;
   const [k,i]=b.dataset.orw.split('|'); ORW = ORW&&ORW.k===k&&ORW.i===+i ? null : {k,i:+i};
   const top=$('#orPickBody').scrollTop; orRender(); $('#orPickBody').scrollTop=top;
