@@ -397,8 +397,9 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #selbar.four{flex-wrap:wrap;row-gap:6px}
 #appBible #selbar.four #selInfo{flex:1 0 calc(100% - 44px);order:-2}
 #appBible #selbar.four [data-sel="x"]{order:-1}
-#appBible #selbar.four{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px 8px 8px 12px}
-#appBible #selbar.four button{grid-column:span 2}
+#appBible #selbar.four{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:8px 8px 8px 12px}
+#appBible #selbar.four button{grid-column:span 4}
+#appBible #selbar.four [data-sel="or"],#appBible #selbar.four [data-sel="mh"],#appBible #selbar.four [data-sel="bm"],#appBible #selbar.four [data-sel="nt"]{grid-column:span 3;white-space:nowrap}
 #appBible #selbar.four #selInfo{grid-column:1/-1;padding-right:34px;min-height:22px}
 #appBible #selbar.four [data-sel="x"]{position:absolute;top:4px;right:6px}
 #appBible #selbar.four button:not([data-sel="x"]){padding:9px 4px;font-size:14px}
@@ -476,6 +477,14 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .bmr .bmx{flex:none;padding:10px 10px;color:var(--muted);font-size:16px}
 #appBible .bmr .dh{color:var(--muted);font-size:18px;flex:none;padding-right:6px}
 #appBible .dsort .bmr.dragging{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#appBible .ntref{margin:2px 0 6px;padding:10px 12px;border-radius:12px;background:rgba(138,79,36,.07);font-size:14.5px;line-height:1.6;max-height:7.5em;overflow:hidden}
+#appBible .ntref b{color:var(--accent)}
+#appBible .ntg{margin:16px 2px 8px;font-size:15px;font-weight:800}
+#appBible .ntchips{display:flex;flex-wrap:wrap;gap:8px}
+#appBible .ntchips button{padding:10px 16px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font-size:15.5px;font-weight:700}
+#appBible .ntchips.w button{color:#2f6db5;border-color:#a9c3e6}
+#appBible .ntchips.p button{color:#7b52b8;border-color:#cbb7e6}
+#appBible .ntchips button:active{transform:scale(.96)}
 #appBible .dshint{margin:2px 2px 8px;font-size:12.5px;color:var(--muted)}
 #appBible #trpList .trp,#appBible .mhmenu button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #appBible .dsort .dragging{background:var(--paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;border-radius:12px;outline:2px solid var(--accent)}
@@ -799,7 +808,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.76',
+  version:'2.3.77',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1336,8 +1345,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Bookmark<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1513,7 +1522,7 @@ HUB.t = (s, kind) => {
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
-      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피<br>
+      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요.<br>
@@ -1535,7 +1544,7 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="dock"><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
-<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
 <div id="mhPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mhPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-mhx>✕</button></div><div id="mhPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="vrPop" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="vrTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-vrx>✕</button></div><div id="vrBody" style="overflow:auto;padding:4px 16px 18px"></div></div></div>
 <div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
@@ -1550,6 +1559,7 @@ HUB.t = (s, kind) => {
   <button data-tab="vSet"><b>⚙︎</b>설정</button>
 </nav>
 
+<div id="ntPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="ntPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-ntx>✕</button></div><div id="ntPickBody" style="overflow:auto;padding:4px 16px 20px"></div></div></div>
 <div id="bmPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="bmPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-bmpx>✕</button></div><div id="bmPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="trPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="trPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-trpx>✕</button></div><div id="trPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="cardView" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="cardTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-cardx>✕</button></div><div id="cardBody" style="overflow:auto;padding:8px 16px 18px"></div></div></div>
@@ -2631,7 +2641,7 @@ function guideHTML_EN(back){
       <li><b>If voice doesn't work on a computer (Chrome)</b>: the window shows why and how to fix it. Click the icon at the left of the address bar → <b>Site settings</b> → allow the Microphone, then reload. On Windows, turn on "Let desktop apps access your microphone" in <b>Settings › Privacy › Microphone</b>; on a Mac, turn on Chrome in <b>System Settings › Privacy & Security › Microphone</b>. Speech recognition uses only the computer's <b>default input device</b> — if recording works but this doesn't, set your mic as the default in <b>Settings › System › Sound › Input</b> (Mac: <b>System Settings › Sound › Input</b>). It needs the internet and works in Chrome (or Edge). Otherwise just type the passage in the box.</li>
       <li>Use ‹ › for the previous · next chapter.</li>
       <li><b>← →</b> next to the book and chapter at the top: <b>←</b> goes back to where you were reading before (e.g. after jumping to John 3:16 from a search, back to Genesis 3), at the same scroll position. <b>→</b> goes forward again. Turning chapters one by one counts as one place, so you go straight back to the place you jumped from.</li>
-      <li><b>🔖 Bookmarks</b>: tap the ribbon button next to <b>← →</b> at the top to open your bookmarks. <b>Bookmark this place</b> saves the verse at the top of the screen (or the chapter, if it is verse 1). You can also <b>long-press verses</b> and tap <b>🔖 Bookmark</b> in the bar below.
+      <li><b>🔖 Bookmarks</b>: tap the ribbon button next to <b>← →</b> at the top to open your bookmarks. <b>Bookmark this place</b> saves the verse at the top of the screen (or the chapter, if it is verse 1). You can also <b>long-press verses</b> and tap <b>🔖 Mark</b> in the bar below.
         <ul><li>Tap a bookmark to jump to that verse. <b>✕</b> removes it; <b>press and hold, then drag it up or down</b> to change the order. New bookmarks go to the top.</li>
           <li>When you add a bookmark, a <b>name box</b> opens right away. Type <b>your own name</b> such as “Morning prayer” and tap <b>Done</b> — the list shows that name, with the reference in small text below. Leave it empty to use the reference. Rename it later with <b>✏️</b>.</li>
           <li>The ribbon is <b>filled in</b> when the chapter you are reading has a bookmark.</li>
@@ -2641,9 +2651,10 @@ function guideHTML_EN(back){
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
-    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🔤 Original · 📚 Notes · 🔖 Bookmark</h4>
+    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🔤 Original · 📚 Notes · 🔖 Bookmark · 📝 Write in Notes</h4>
     <ul><li><b>Long-press</b> a verse to select it (on a computer, <b>right-click</b> it). Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
+      <li><b>📝 Write</b> puts the selected verses straight into a Basic Life note. In the window, tap a <b>Word</b> tag (Reading · Listening · Memory · Study · Meditation) or a <b>Prayer</b> tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag): a <b>new entry</b> with that tag opens with the reference and text already filled in, so you can go on writing what you learned or your prayer. If you close it without writing more, it is still saved with the verse (delete it with 🗑 if you don’t need it).</li>
       <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty (e.g. Gemini, or a phone app), just paste it. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
         <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
@@ -2933,9 +2944,10 @@ function guideHTML(){
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
-    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🔤 원어 · 📚 주석 · 🔖 책갈피</h4>
+    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🔤 원어 · 📚 주석 · 🔖 책갈피 · 📝 노트에 적기</h4>
     <ul><li>마음에 드는 구절을 <b>길게 누르면</b>(컴퓨터는 <b>마우스 오른쪽 클릭</b>) 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
+      <li><b>📝 노트</b>: 고른 구절을 베이식 Life 노트에 바로 적어요. 창에서 <b>말씀</b>(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 <b>기도</b>(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 중 하나를 누르면, 그 태그로 <b>새 기록</b>이 열리고 장절과 본문이 미리 들어가 있어요. 이어서 깨달은 점이나 기도를 적으면 돼요. 아무것도 적지 않고 닫아도 구절이 든 기록으로 저장돼요(필요 없으면 🗑로 지워요).</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
       <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요.
         <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
@@ -3401,6 +3413,16 @@ HUB.note = {
   openSettings(){ openSettings(); },
   home(){ S.tab='today'; S.q=''; if(DB && $('#sheet').classList.contains('hidden')) render(); window.scrollTo(0,0); },
   openGuide(){ GUIDE_FROM=null; openSheet(guideHTML()); },
+  tags(){ return {word:CATS.word.subs.slice(), prayer:CATS.prayer.subs.slice()}; },
+  newFrom({cat, sub, ref, verse}){        // 성경에서 고른 구절로 새 기록 열기 (말씀 · 기도, 세부 태그까지)
+    if(!DB) throw new Error('노트 저장소가 아직 열리지 않았어요');
+    const r=newRec(cat, sub||'', today()), fs=schemaOf(r), has=k=>fs.some(x=>x.k===k);
+    if(cat==='prayer') r.f.text=`“${verse}”\n— ${ref}\n\n`;
+    else { if(has('ref')) r.f.ref=ref; if(has('verse')) r.f.verse=verse; else { const a=fs.find(x=>x.type==='area'); if(a) r.f[a.k]=verse+'\n\n'; } }
+    HUB.showApp('note'); closeMenu(); S.tab=cat; S.q='';
+    if(cat==='word'&&sub){ S.sub.word=sub; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); }
+    render(); window.scrollTo(0,0); openEditor(r, true);
+  },
   async saveMeditation({bk, ref, verse, text}){
     if(!DB) throw new Error('노트 저장소가 아직 열리지 않았어요');
     let r = RECS.find(x => x.bk===bk && x.cat==='word' && x.sub==='med'), how='update';
@@ -4775,8 +4797,9 @@ function selBar(){
   if(!SEL){ bar.classList.add('hidden'); $('#dock').classList.toggle('hidden',st.tab!=='vReader'); return; }
   $('#dock').classList.add('hidden'); bar.classList.remove('hidden');
   $('#selInfo').textContent=SEL.size?`${selRef(SEL)}`:TT('구절을 눌러 고르세요','Tap verses to select');
-  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="or"],[data-sel="mh"],[data-sel="bm"]').forEach(b=>b.disabled=!SEL.size);
-  bar.querySelector('[data-sel="bm"] .sl').textContent=TT('책갈피','Bookmark');
+  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="or"],[data-sel="mh"],[data-sel="bm"],[data-sel="nt"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelector('[data-sel="nt"] .sl').textContent=TT('노트','Write');
+  bar.querySelector('[data-sel="bm"] .sl').textContent=TT('책갈피','Mark');
   bar.querySelector('[data-sel="mh"] .sl').textContent=TT('주석','Notes');
   bar.querySelector('[data-sel="or"] .sl').textContent=TT('원어','Original');
   bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('카드','Card'); bar.querySelector('[data-sel="ai"] .sl').textContent='AI';
@@ -4825,6 +4848,7 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='ai'){ openAiPick([...SEL]); return; }
   if(a==='or'){ openOrPick([...SEL]); return; }
   if(a==='mh'){ openMhPick([...SEL]); return; }
+  if(a==='nt'){ openNtPick([...SEL]); return; }
   if(a==='bm'){ const [b,c,v]=sortKeys([...SEL])[0].split('.').map(Number); bmAdd({b,c,v}); selClose(); setTimeout(()=>openBmPick(true),250); return; }
 });
 
@@ -5674,6 +5698,31 @@ function renderSettings(){
   $('#storeStat').textContent=`${esc(trName(TRID))} 녹음 ${Object.keys((RECS_ALL&&RECS_ALL[TRID])||{}).length}절 · 묵상 메모 ${Object.keys(MEMOS).length}개 (이 폰에 저장)`;
 }
 
+/* 📝 노트에 적기: 고른 구절을 말씀 · 기도 노트의 새 기록으로 (세부 태그를 골라서) */
+let NTKEYS=null;
+const NT_EN={read:'Reading',listen:'Listening',memo:'Memory',qt:'Study',med:'Meditation',praise:'Praise',confess:'Confession',thanks:'Thanksgiving',inter:'Intercession',petition:'Petition'};
+function openNtPick(keys){
+  if(!HUB.note||!HUB.note.tags){ toast(TT('노트를 여는 중이에요. 잠시 뒤 다시 눌러 주세요','Notes are still opening — try again in a moment')); return; }
+  NTKEYS=sortKeys(keys); const en=HUB.en, T=HUB.note.tags(), xs=selTexts(NTKEYS);
+  const nm=([k,n])=>en?(NT_EN[k]||n):n;
+  $('#ntPickTitle').textContent=en?'📝 Write in Notes':'📝 노트에 적기';
+  $('#ntPickBody').innerHTML=`<div class="ntref"><b>${esc(selRef(NTKEYS))}</b> ${esc(xs.map(x=>x.t).join(' '))}</div>
+    <p class="note" style="margin:4px 2px 0">${en?'Pick where to write it — a new entry opens with this verse filled in.':'어디에 적을지 고르세요. 이 구절이 들어간 새 기록이 열려요.'}</p>
+    <div class="ntg">📖 ${en?'Word':'말씀'}</div><div class="ntchips w">${T.word.map(x=>`<button data-nt="word|${x[0]}">${esc(nm(x))}</button>`).join('')}</div>
+    <div class="ntg">🙏 ${en?'Prayer':'기도'}</div><div class="ntchips p">${T.prayer.map(x=>`<button data-nt="prayer|${x[0]}">${esc(nm(x))}</button>`).join('')}<button data-nt="prayer|">${en?'No tag':'태그 없이'}</button></div>`;
+  $('#ntPick').classList.remove('hidden'); history.pushState({vnt:1},''); }
+function closeNtNow(){ $('#ntPick').classList.add('hidden'); }
+function closeNtPick(){ if(history.state&&history.state.vnt) history.back(); else closeNtNow(); }
+window.addEventListener('popstate',()=>{ if(!$('#ntPick').classList.contains('hidden')) closeNtNow(); });
+$('#ntPick').addEventListener('click',e=>{
+  if(e.target===$('#ntPick')||e.target.closest('[data-ntx]')){ closeNtPick(); return; }
+  const b=e.target.closest('[data-nt]'); if(!b||!NTKEYS) return;
+  const [cat,sub]=b.dataset.nt.split('|'), xs=selTexts(NTKEYS), many=xs.length>1;
+  const ref=selRef(NTKEYS), verse=xs.map(x=>(many?`${x.v}${x.ve?'-'+x.ve:''} `:'')+x.t).join('\n');
+  const n=(history.state&&history.state.vnt?1:0)+(SEL?1:0); closeNtNow(); if(SEL) SEL=null, selPaint(), selBar(); if(n) history.go(-n);
+  setTimeout(()=>{ try{ HUB.note.newFrom({cat,sub,ref,verse}); }catch(err){ toast(err.message||String(err)); } },n?300:0);
+});
+
 /* 🔖 책갈피: 맨 위 리본 버튼(지금 읽는 곳) · 구절 고르기 막대(고른 구절)로 꽂고, 목록에서 누르면 그 자리로 가요 */
 var BMS=LS.get('mv-bms',[]); if(!Array.isArray(BMS)) BMS=[];      // var: 맨 위 제목이 이 줄보다 먼저 그려질 수 있어요
 const bmSave=()=>LS.set('mv-bms',BMS);
@@ -5699,7 +5748,7 @@ function bmBody(){
   const en=HUB.en, h=bmHere();
   $('#bmPickTitle').textContent=en?'🔖 Bookmarks':'🔖 책갈피';
   let html=h?`<button class="bmadd" data-bmadd="${h.b}.${h.c}.${h.v}"><span style="font-size:22px">＋</span><span>${en?'Bookmark this place':'여기에 책갈피 꽂기'}<small>${esc(bmLab(h))}</small></span></button>`:'';
-  if(!BMS.length) html+=`<p class="note" style="text-align:center;margin:26px 8px">${en?'No bookmarks yet.<br>Tap the button above, or long-press a verse and tap 🔖 Bookmark.':'아직 꽂은 책갈피가 없어요.<br>위 버튼을 누르거나, 구절을 길게 눌러 고른 뒤 🔖 책갈피를 누르세요.'}</p>`;
+  if(!BMS.length) html+=`<p class="note" style="text-align:center;margin:26px 8px">${en?'No bookmarks yet.<br>Tap the button above, or long-press a verse and tap 🔖 Mark.':'아직 꽂은 책갈피가 없어요.<br>위 버튼을 누르거나, 구절을 길게 눌러 고른 뒤 🔖 책갈피를 누르세요.'}</p>`;
   else { if(BMS.length>1) html+=`<p class="dshint">↕ ${en?'Tap to open · press and hold, then drag to change the order':'눌러서 펼치기 · 꾹 눌러 끌면 순서를 바꿔요'}</p>`;
     html+='<div id="bmList">'+BMS.map((m,i)=>{ const e=BIBLE&&verseEntry(`${m.b}.${m.c}.${m.v||1}`), tx=e?plainText(e[1]).slice(0,70):'';
       if(i===BMED) return `<div class="bmr ed" data-bm="${i}"><div class="bmedw"><input class="bmin" data-bmin="${i}" maxlength="40" enterkeyhint="done" value="${esc(m.n||'')}" placeholder="${en?'Name this bookmark (e.g. Morning prayer)':'책갈피 이름 (예: 새벽 기도)'}"><small>${esc(bmLab(m))} · ${en?'leave empty to show the reference':'비워 두면 장절이 이름이 돼요'}</small></div><button class="bmok" data-bmok="${i}">${en?'Done':'확인'}</button></div>`;
