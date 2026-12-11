@@ -322,6 +322,14 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible #selbar.four button:not([data-sel="x"]){padding:9px 4px;font-size:14px}
 #appBible .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
 #appBible .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
+#appBible .mhtabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+#appBible .mhtabs button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBible .mhtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible .mhs .ct{white-space:pre-line;font-size:15px;line-height:1.7;color:var(--ink);margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+#appBible .cmtrow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+#appBible .cmtrow span{flex:1;min-width:0}
+#appBible .cmtrow small{display:block;color:var(--muted);font-size:12.5px}
+#appBible .cmtrow button{padding:6px 10px;border-radius:10px;background:var(--bg);font-size:13px;color:var(--ink)}
 #appBible .mhnav{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
 #appBible .mhnav button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--ink)}
 #appBible .mhnav button:disabled{opacity:.35}
@@ -628,7 +636,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.53',
+  version:'2.3.54',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1104,8 +1112,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🌐 Translate (look up a word) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🌐 Translate (look up a word) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1259,6 +1267,7 @@ HUB.t = (s, kind) => {
       <div id="trSaveBox" data-noi18n></div>
       <p class="note">txt("창1:1 본문" 등), theWord(.ont · .ot · .nt), e-Sword(.bblx), MySword(.mybible), MyBible(.SQLite3), 베들레헴(.bdb), 그리고 그 파일들의 .zip을 고를 수 있어요. 가져오기 전에 미리보기로 확인해요. 추가한 번역본은 이 폰에만 저장돼요. 녹음은 번역본마다 따로 저장되고, 묵상 메모는 번역본을 바꿔도 같은 구절에 남아 있어요.</p>
     </div>
+    <div class="card" id="cmtCard" data-noi18n></div>
     <div class="card">
       <h3>읽기 설정</h3>
       <div class="rdlab">글자 크기 <b id="fsVal"></b></div>
@@ -1279,7 +1288,7 @@ HUB.t = (s, kind) => {
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
-      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리)<br>
+      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🌐 번역(모르는 단어 뜻) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요.<br>
@@ -2240,7 +2249,7 @@ function guideHTML_EN(back){
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
         <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
           <li>The New Testament follows the <b>Textus Receptus</b> (like the KJV). Data: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0.</li></ul></li>
-      <li><b>📚 Notes</b> opens <b>Matthew Henry’s Concise Commentary</b> (1706) for the selected verse: the chapter outline and the notes for each group of verses (e.g. Verses 1–8), jumping straight to the note that covers your verse, outlined. Use <b>‹ ›</b> to move to the previous or next chapter, and <b>About this book</b> for the book introduction. The commentary is downloaded once per book the first time (internet needed); it is in the public domain.</li>
+      <li><b>📚 Notes</b> opens <b>Matthew Henry’s Concise Commentary</b> (1706) for the selected verse: the chapter outline and the notes for each group of verses (e.g. Verses 1–8), jumping straight to the note that covers your verse, outlined. Use <b>‹ ›</b> to move to the previous or next chapter, and <b>About this book</b> for the book introduction. The commentary is downloaded once per book the first time (internet needed); it is in the public domain. If you import <b>your own commentary files</b>, tabs appear at the top (<b>Matthew Henry · your commentaries</b>) so you can switch between them; the last tab you used opens first next time, and notes on a whole chapter are shown as <b>Chapter notes</b> (see <b>📥 Import commentary files</b> below).</li>
       <li><b>🖼 Card</b> turns the verses into an image.
         <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, <b>📷 My photo</b> (from your album) or <b>📸 Take a photo</b> (opens the camera), with darkening.</li>
           <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
@@ -2286,6 +2295,12 @@ function guideHTML_EN(back){
       <li><b>.exe</b> installers can't be used on a phone — download the module file itself (<b>.bblx · .ont · .zip</b>). If e-Sword or theWord is installed on your computer, you can also use the files in its module folder.</li></ul>
     <h4>Moving it to your phone</h4>
     <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
+    <h4>📥 Import commentary files</h4>
+    <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
+      <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> containing one.</li>
+      <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry. If it isn't in Korean, <b>🌐 View in Korean</b> translates it with Google.</li>
+      <li>Locked (paid, encrypted) modules can't be read. Use copyrighted commentaries for personal study only.</li>
+      <li>Imported commentaries are stored on this phone only and are <b>not in backup files</b> — keep the original file. Remove one with <b>Delete</b> in the list.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
       <li><b>Save one at a time</b>: every translation in the list — the built-in ones (개역개정 · KJV · WEB · Bengali IRV) and the ones you imported — has its own <b>💾</b> button. Tap it to save just that translation as a txt file.</li>
@@ -2504,7 +2519,8 @@ function guideHTML(){
           <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
       <li><b>📚 주석</b>: 고른 구절의 <b>매튜 헨리 주석</b>(간추린 주석, 1706)을 열어요. 그 장의 내용 요약과 구절 묶음별 해설(예: 1–8절)이 나오고, <b>고른 구절이 든 해설</b>로 바로 가서 테두리로 보여 줘요. 위의 <b>‹ ›</b>로 앞뒤 장 주석을 넘겨 보고, <b>이 책 소개</b>를 눌러 책 전체 소개도 읽을 수 있어요.
         <ul><li>주석은 <b>영어 원문</b>이에요. 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 한국어로 읽을 수 있어요.</li>
-          <li>처음 볼 때 그 책 주석만 한 번 받아 폰에 저장해요(인터넷 필요). 저작권이 끝난 공개 자료예요.</li></ul></li>
+          <li>처음 볼 때 그 책 주석만 한 번 받아 폰에 저장해요(인터넷 필요). 저작권이 끝난 공개 자료예요.</li>
+          <li><b>내 주석 파일</b>을 가져오면 맨 위에 <b>매튜 헨리 · 가져온 주석</b> 탭이 생겨 눌러 바꿔 볼 수 있어요. 마지막에 본 탭이 다음에도 먼저 열려요. 장 전체 해설은 <b>이 장 해설</b>로 보여요. (가져오는 방법은 아래 <b>📥 주석 파일 가져오기</b>)</li></ul></li>
       <li><b>🖼 카드</b>: 구절을 그림으로 만들어요.
         <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(앨범에서) · <b>📸 찍어서 배경</b>(바로 카메라로 찍기). 사진은 어둡기를 조절할 수 있어요.</li>
           <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
@@ -2550,6 +2566,12 @@ function guideHTML(){
       <li><b>.exe</b> 설치 파일은 폰에서 쓸 수 없어요. <b>.bblx · .ont · .zip</b> 같은 모듈 파일 자체를 받아 주세요. 컴퓨터에 e-Sword · theWord가 설치돼 있다면 그 프로그램의 모듈 폴더에 있는 파일을 써도 돼요.</li></ul>
     <h4>폰으로 옮기기</h4>
     <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
+    <h4>📥 주석 파일 가져오기</h4>
+    <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
+      <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b></li>
+      <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요. 한국어가 아닌 주석은 <b>🌐 한국어로 보기</b>로 Google 번역해 볼 수 있어요.</li>
+      <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
+      <li>가져온 주석은 이 폰에만 저장되고 <b>백업 파일에는 들어가지 않아요</b>. 원래 파일을 잘 보관하고, 필요 없으면 목록의 <b>삭제</b>로 지워요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
       <li><b>하나씩 저장</b>: 번역본 목록의 역본마다 <b>💾</b> 버튼이 있어요. 앱에 들어 있는 역본(개역개정 · KJV · WEB · 방글라 IRV)도, 내가 가져온 성경도 그 역본 하나만 txt 파일로 저장해요.</li>
@@ -3138,7 +3160,7 @@ async function unzipFirst(buf){              // zip 안의 첫 성경 파일 꺼
   let p=dv.getUint32(e+16,true); const n=dv.getUint16(e+10,true), files=[];
   for(let k=0;k<n;k++){ const meth=dv.getUint16(p+10,true), csz=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
     const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)); files.push({name,meth,csz,off}); p+=46+nl+xl+cl; }
-  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|bdb|txt)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
+  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|bdb|txt|cmtx|twm)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
   if(!f) throw new Error('zip');
   const lo=f.off, start=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true), data=u.slice(start,start+f.csz);
   const out = f.meth===0 ? data.buffer : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
@@ -4338,6 +4360,97 @@ $('#xlPick').addEventListener('click',e=>{
   const w=e.target.closest('[data-trw]'); if(w){ window.open(xlURL('google',w.dataset.trw),'_blank','noopener'); return; }
 });
 
+/* 📥 주석 파일 가져오기: e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm)
+   가져온 주석은 이 폰에만 저장하고, 📚 주석 창에서 매튜 헨리 옆 탭으로 보여요. */
+const cmtList=()=>LS.get('mv-cmts',[]);
+const MYB_IDX=new Map(MYB_NUM.map((n,i)=>[n,i]));
+function htmlToText(t){ t=String(t||'');
+  t=t.replace(/<(script|style)[\s\S]*?<\/\1>/gi,'').replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/tr)\s*\/?>/gi,'\n').replace(/<\s*li[^>]*>/gi,'• ').replace(/<[^>]*>/g,'');
+  return deEnt(t).replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+function rtfToText(t){ t=String(t||''); if(!/^\s*\{?\\rtf|\\[a-z]+\d*[ \\{}]/.test(t)) return htmlToText(t);
+  const cp=(t.match(/\\ansicpg(\d+)/)||[])[1], enc=cp==='949'?'euc-kr':cp==='936'?'gbk':cp==='932'?'shift_jis':cp==='1251'?'windows-1251':'windows-1252';
+  let dec; try{ dec=new TextDecoder(enc); }catch(e){ dec=new TextDecoder('windows-1252'); }
+  t=t.replace(/\{\\\*[^{}]*\}/g,'').replace(/\{\\(fonttbl|colortbl|stylesheet|info)[\s\S]*?\}\s*\}/g,'');
+  t=t.replace(/((?:\\'[0-9a-f]{2})+)/gi,m=>dec.decode(new Uint8Array(m.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)))));
+  t=t.replace(/\\u(-?\d+)\??/g,(m,n)=>String.fromCharCode(n<0?+n+65536:+n));
+  t=t.replace(/\\(par|line)\b ?/g,'\n').replace(/\\tab\b ?/g,' ').replace(/\\[a-zA-Z]+-?\d* ?/g,'').replace(/\\([{}\\])/g,'$1').replace(/[{}]/g,'');
+  return htmlToText(t); }
+async function blobText(x){                        // theWord: 압축된 칸이면 풀어서 글자로
+  if(x==null) return ''; if(typeof x==='string') return x;
+  const u=x instanceof Uint8Array?x:new Uint8Array(x);
+  if(u[0]===0x78){ try{ return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); }catch(e){} }
+  return decodeBuffer(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)); }
+async function parseCommentary(buf){
+  const SQL=await loadSql(); let db;
+  try{ db=new SQL.Database(new Uint8Array(buf)); db.exec('SELECT 1 FROM sqlite_master LIMIT 1'); }
+  catch(e){ throw new Error(TT('잠긴(암호가 걸린) 모듈이거나 주석 모듈이 아니에요. 무료로 공개된 잠기지 않은 모듈만 읽을 수 있어요.','This module is locked (encrypted) or not a commentary module. Only free, unlocked modules can be read.')); }
+  try{
+    const q=sql=>{ try{ const r=db.exec(sql); return r[0]?r[0].values:[]; }catch(e){ return []; } };
+    const tabs=q("SELECT name FROM sqlite_master WHERE type='table'").map(r=>String(r[0]));
+    const has=n=>tabs.find(t=>t.toLowerCase()===n);
+    const books=BOOKS.map(()=>[]), intro=BOOKS.map(()=>'');
+    let n=0, fmt='', title='';
+    const add=(b,c1,v1,c2,v2,t)=>{ if(!(b>=0&&b<66)||!t) return; c1=+c1||0; v1=+v1||0; c2=+c2||c1; v2=+v2||(c2===c1?v1:999); if(c1<1) return; books[b].push([c1,v1,c2,v2,t]); n++; };
+    const meta=(tab)=>{ const r=db.exec(`SELECT * FROM "${tab}" LIMIT 1`)[0]; if(!r) return {}; return Object.fromEntries(r.columns.map((c,i)=>[c.toLowerCase(),r.values[0][i]])); };
+    if(has('commentaries')){                                   // MyBible
+      fmt='MyBible';
+      for(const [bn,c1,v1,c2,v2,t] of q('SELECT book_number,chapter_number_from,verse_number_from,chapter_number_to,verse_number_to,text FROM commentaries')){ const b=MYB_IDX.get(+bn); add(b===undefined?-1:b,c1,v1,c2,v2,htmlToText(t)); }
+      if(has('info')){ const info=Object.fromEntries(q('SELECT name,value FROM info').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=info.description||''; }
+    } else if(has('commentary')){                              // MySword
+      fmt='MySword'; const cols=sqlCols(db,has('commentary')).map(x=>x.toLowerCase());
+      const c2=cols.includes('tochapter')?'tochapter':'chapter';
+      for(const [b,c,fv,tc,tv,t] of q(`SELECT book,chapter,fromverse,${c2},toverse,data FROM commentary`)) add(+b-1,c,fv,tc,tv,htmlToText(t));
+      if(has('details')){ const o=meta(has('details')); title=o.title||o.abbreviation||o.description||''; }
+    } else if(has('verses')&&sqlCols(db,has('verses')).some(c=>/chapterbegin/i.test(c))){   // e-Sword
+      fmt='e-Sword';
+      for(const [b,c1,v1,c2,v2,t] of q('SELECT Book,ChapterBegin,VerseBegin,ChapterEnd,VerseEnd,Comments FROM Verses')) add(+b-1,c1,v1,c2,v2,rtfToText(t));
+      if(has('chapters')) for(const [b,c,t] of q('SELECT Book,Chapter,Comments FROM Chapters')) add(+b-1,c,0,c,0,rtfToText(t));
+      if(has('books')) for(const [b,t] of q('SELECT Book,Comments FROM Books')){ const x=rtfToText(t); if(+b>=1&&+b<=66&&x) intro[+b-1]=x; }
+      if(has('details')){ const o=meta(has('details')); title=o.title||o.abbreviation||o.description||''; }
+    } else if(has('bible_refs')&&has('content')){              // theWord
+      fmt='theWord';
+      const ccols=sqlCols(db,has('content')).map(x=>x.toLowerCase()), rcols=sqlCols(db,has('bible_refs')).map(x=>x.toLowerCase());
+      const body=new Map(); for(const r of q(`SELECT topic_id,${ccols.includes('data')?'data':'NULL'},${ccols.includes('data2')?'data2':'NULL'} FROM content`)){ let t=await blobText(r[1]); if(!t.trim()) t=await blobText(r[2]); body.set(+r[0],t); }
+      const fv=rcols.includes('fvi')?'fvi':rcols.includes('vi')?'vi':'NULL', tv=rcols.includes('tvi')?'tvi':fv;
+      for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,rtfToText(body.get(+tid)||''));
+      if(has('config')){ const cf=Object.fromEntries(q('SELECT name,value FROM config').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=cf['title']||cf['short.title']||cf['abbrev']||''; }
+    } else throw new Error(TT('이 파일에서 주석을 찾지 못했어요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) 주석 파일인지 확인해 주세요.','No commentary found in this file. Please use an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary.'));
+    books.forEach(L=>L.sort((x,y)=>x[0]-y[0]||x[1]-y[1]));
+    return {books,intro,count:n,fmt,title:tidy(String(title||'')).slice(0,60)};
+  } finally { db.close(); }
+}
+async function importCommentary(file){
+  const en=HUB.en; toast(TT('주석 파일을 읽는 중…','Reading the commentary…'),8000);
+  try{
+    let name=file.name, buf=await file.arrayBuffer(), u=new Uint8Array(buf.slice(0,4));
+    if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; }
+    if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('주석 모듈 파일이 아니거나 잠긴 파일이에요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) 파일을 골라 주세요.','Not a commentary module, or it is locked. Please choose an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) file.'));
+    const r=await parseCommentary(buf);
+    if(!r.count) throw new Error(TT('주석 내용을 찾지 못했어요.','No commentary entries were found.'));
+    const id='c'+Date.now().toString(36), nm=r.title||name.replace(/\.(cmtx|cmt\.mybible|mybible|commentaries\.sqlite3|sqlite3|cmt\.twm|twm|zip)$/i,'');
+    for(let b=0;b<66;b++) if(r.books[b].length||r.intro[b]) await idbSet(`cmt:${id}:${b}`,{e:r.books[b],i:r.intro[b]});
+    const L=cmtList(); L.push({id,name:nm,fmt:r.fmt,count:r.count,books:r.books.map((x,i)=>x.length||r.intro[i]?1:0).join('')}); LS.set('mv-cmts',L); LS.set('mv-cmtsel',id);
+    cmtCard(); toast(TT(`주석을 가져왔어요: ${nm} (${r.count.toLocaleString()}개 해설)`,`Commentary added: ${nm} (${r.count.toLocaleString()} notes)`),5000);
+  }catch(e){ toast(e.message,7000); }
+}
+function cmtCard(){
+  const el=$('#cmtCard'); if(!el) return; const L=cmtList();
+  el.innerHTML=`<h3>${TT('📚 주석','📚 Commentaries')}</h3>
+    <div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>
+    ${L.map(c=>`<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`).join('')}
+    <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord)')}<input type="file" id="cmtFile" hidden></label>
+    <p class="note">${TT('e-Sword(.cmtx), MySword(.cmt.mybible), MyBible(.commentaries.SQLite3), theWord(.cmt.twm) 주석 파일과 그 .zip을 고를 수 있어요. 가져온 주석은 이 폰에만 저장되고, 구절을 고른 뒤 <b>📚 주석</b>을 누르면 매튜 헨리 옆 탭으로 보여요. 잠긴(유료) 모듈은 읽을 수 없고, 저작권이 있는 주석은 개인 공부용으로만 써 주세요. 백업 파일에는 들어가지 않으니 원래 파일을 잘 보관해 주세요.','Choose e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary files, or a .zip of one. Imported commentaries stay on this phone and appear as tabs next to Matthew Henry when you select a verse and tap <b>📚 Notes</b>. Locked (paid) modules can’t be read; use copyrighted commentaries for personal study only. They are not included in backups, so keep the original file.')}</p>`;
+  $('#cmtFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) importCommentary(f); };
+}
+$('#vSet').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-cmtdel]'); if(!d) return;
+  const L=cmtList(), c=L.find(x=>x.id===d.dataset.cmtdel); if(!c) return;
+  if(!confirm(TT(`"${c.name}" 주석을 지울까요?`,`Delete the commentary "${c.name}"?`))) return;
+  for(let b=0;b<66;b++) await idbDel(`cmt:${c.id}:${b}`).catch(()=>{});
+  LS.set('mv-cmts',L.filter(x=>x.id!==c.id)); cmtCard(); toast(TT('주석을 지웠어요','Commentary deleted'));
+});
+cmtCard();
+
 /* 📚 매튜 헨리 주석 (간추린 주석 · Concise, 공개 자료 CC0) — 고른 구절이 든 해설로 바로 가요 */
 const MH={};
 let MHS=null;
@@ -4349,17 +4462,19 @@ async function mhGet(b){
   return MH[b]=v; }
 async function openMhPick(keys){
   const [b,c,v]=sortKeys(keys)[0].split('.').map(Number), en=HUB.en;
-  MHS={b,c,v};
-  $('#mhPickTitle').textContent=`📚 ${en?'Matthew Henry':'매튜 헨리 주석'}`;
+  const sel=LS.get('mv-cmtsel','mh');
+  MHS={b,c,v,src:sel==='mh'||cmtList().some(x=>x.id===sel)?sel:'mh'};
+  $('#mhPickTitle').textContent=`📚 ${en?'Commentary':'주석'}`;
   $('#mhPickBody').innerHTML=`<p class="note">${en?'Loading the commentary… (first time only, internet needed)':'주석을 받는 중이에요… (처음 한 번만, 인터넷 필요)'}</p>`;
   $('#mhPick').classList.remove('hidden'); history.pushState({vmh:1},'');
+  if(MHS.src!=='mh'){ await cmtRender(true); return; }
   try{ await mhGet(b); }catch(e){ $('#mhPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the commentary. Check the internet and try again.':'주석을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; }
   mhRender(true);
 }
 function mhRender(jump){
   const {b,c,v}=MHS, en=HUB.en, d=MH[b], ch=d.c[c-1], name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장');
   const p=t=>`<p>${esc(t)}</p>`;
-  let h=`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>
+  let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>
     <p class="note" style="margin:0 2px 8px">${en?'Matthew Henry’s Concise Commentary (1706). Verses with your selection are highlighted.':'매튜 헨리(1662–1714)의 간추린 주석이에요. <b>영어 원문</b>이라, 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 읽을 수 있어요. 고른 구절이 든 해설은 테두리로 보여 줘요.'}</p>`;
   if(d.i&&d.i.length) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary>${d.i.map(p).join('')}${en?'':'<button data-mhxl="i">🌐 한국어로 보기</button>'}</details>`;
   if(!ch){ h+=`<p class="note">${en?'No commentary for this chapter.':'이 장은 주석이 없어요.'}</p>`; }
@@ -4373,15 +4488,40 @@ function mhRender(jump){
   const body=$('#mhPickBody'); body.innerHTML=h; body.scrollTop=0;
   if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
 }
+function cmtTabs(){ const L=cmtList(); if(!L.length) return '';
+  return `<div class="mhtabs">${[{id:'mh',name:HUB.en?'Matthew Henry':'매튜 헨리'},...L].map(x=>`<button class="${MHS.src===x.id?'on':''}" data-mhsrc="${x.id}">${esc(x.name)}</button>`).join('')}</div>`; }
+const CMT={};
+async function cmtRender(jump){
+  const {b,c,v,src}=MHS, en=HUB.en, info=cmtList().find(x=>x.id===src), body=$('#mhPickBody');
+  const key=src+':'+b; if(!(key in CMT)) CMT[key]=await idbGet(`cmt:${src}:${b}`).catch(()=>null)||{e:[],i:''};
+  const d=CMT[key], name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장'), N=BOOKS[b].n;
+  const E=d.e.filter(x=>x[0]<=c&&c<=x[2]);
+  const inR=x=>(c>x[0]||v>=x[1])&&(c<x[2]||v<=x[3]);
+  let hit=-1, best=1e9; if(v) E.forEach((x,i)=>{ if(x[1]===0) return; const w=(x[2]-x[0])*1000+(x[3]-x[1]); if(inR(x)&&w<best){ best=w; hit=i; } });
+  const tr=t=>!en&&!/[가-힣]/.test(t.slice(0,400));
+  let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<N?'':'disabled'}>›</button></div>`;
+  if(d.i) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary><div class="ct">${esc(d.i)}</div>${tr(d.i)?'<button data-mhxl="i">🌐 한국어로 보기</button>':''}</details>`;
+  if(!E.length) h+=`<p class="note">${en?'This commentary has no notes for this chapter.':'이 주석에는 이 장의 해설이 없어요.'}</p>`;
+  E.forEach((x,i)=>{ const [c1,v1,c2,v2,t]=x;
+    const lab = v1===0 ? (en?'Chapter notes':'이 장 해설') : c1!==c2 ? (en?`${c1}:${v1}–${c2}:${v2}`:`${c1}:${v1}–${c2}:${v2}`) : (v1===v2?(en?'Verse '+v1:v1+'절'):(en?`Verses ${v1}–${v2}`:`${v1}–${v2}절`));
+    h+=`<div class="mhs${i===hit?' on':''}"><h5>${lab}</h5><div class="ct">${esc(t)}</div>${tr(t)?`<button data-mhxl="${i}">🌐 한국어로 보기</button>`:''}</div>`; });
+  h+=`<p class="note" style="margin-top:14px;font-size:12px">${esc(info?info.name:'')} · ${esc(info?info.fmt:'')} — ${en?'imported file, kept on this phone only':'가져온 파일 · 이 폰에만 저장'}</p>`;
+  MHS.E=E; body.innerHTML=h; body.scrollTop=0;
+  if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
+}
+async function mhShow(jump){
+  if(MHS.src==='mh'){ try{ await mhGet(MHS.b); }catch(e){ $('#mhPickBody').innerHTML=cmtTabs()+`<p class="note">${HUB.en?'Couldn’t load the commentary. Check the internet and try again.':'주석을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}</p>`; return; } mhRender(jump); }
+  else await cmtRender(jump); }
 function closeMhNow(){ $('#mhPick').classList.add('hidden'); }
 function closeMh(){ if(history.state&&history.state.vmh) history.back(); else closeMhNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#mhPick').classList.contains('hidden')) closeMhNow(); });
 $('#mhPick').addEventListener('click',async e=>{
   if(e.target===$('#mhPick')||e.target.closest('[data-mhx]')){ closeMh(); return; }
-  const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; mhRender(false); return; }
-  const x=e.target.closest('[data-mhxl]'); if(x){ const d=MH[MHS.b], i=x.dataset.mhxl;
-    const t=(i==='i'?d.i:d.c[MHS.c-1][1][+i][2]).join('\n\n');
-    window.open(`https://translate.google.com/?sl=en&tl=${HUB.en?'ko':'ko'}&text=${encodeURIComponent(t.slice(0,4800))}&op=translate`,'_blank','noopener'); }
+  const sb=e.target.closest('[data-mhsrc]'); if(sb){ MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
+  const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; await mhShow(false); return; }
+  const x=e.target.closest('[data-mhxl]'); if(x){ const i=x.dataset.mhxl;
+    const t = MHS.src!=='mh' ? (i==='i'?CMT[MHS.src+':'+MHS.b].i:MHS.E[+i][4]) : (()=>{ const d=MH[MHS.b]; return (i==='i'?d.i:d.c[MHS.c-1][1][+i][2]).join('\n\n'); })();
+    window.open(`https://translate.google.com/?sl=auto&tl=ko&text=${encodeURIComponent(t.slice(0,4800))}&op=translate`,'_blank','noopener'); }
 });
 
 /* 🔤 원어: 히브리어(구약) · 헬라어(신약) 단어마다 음역 · 뜻 · 스트롱 번호 · 문법 분석 (STEPBible TAHOT · TAGNT, CC BY 4.0) */
