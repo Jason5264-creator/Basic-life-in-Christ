@@ -340,6 +340,13 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .pnk{font-size:12.5px;color:var(--mut,#888);margin-bottom:4px}
 #appNote .pnt{font-weight:700;font-size:16px;margin-bottom:4px}
 #appNote .pnx{line-height:1.65;white-space:normal}
+#appNote .lkta{min-height:0;font-size:14.5px}
+#appNote .lkprev{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#appNote .lkprev:empty{display:none}
+#appNote .lkyt{display:block;position:relative;border-radius:12px;overflow:hidden;background:#000;text-decoration:none;max-width:420px}
+#appNote .lkyt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.92}
+#appNote .lkyt span{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:16px;background:#e62117;color:#fff;font-weight:700;font-size:14px}
+#appNote .lk{display:inline-block;align-self:flex-start;padding:8px 13px;border-radius:16px;border:1.5px solid var(--c,#2f6db5);color:var(--c,#2f6db5);font-weight:700;font-size:14px;text-decoration:none;word-break:break-all}
 #appNote .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
 #appNote .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
 #appNote .rnl{font-size:12.5px;color:var(--c);font-weight:700}
@@ -808,7 +815,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.77',
+  version:'2.3.78',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1078,7 +1085,7 @@ Object.assign(D, {
 '📔 오늘 일기 쓰기':'📔 Write today’s diary','📅 달력 · 날짜 메모':'📅 Calendar · memos','📒 일기 목록 보기':'📒 View diary entries','📚 오늘 읽은 책 기록':'📚 Log today’s reading','📒 독서 기록 보기':'📒 View reading log',
 /* ── 편집기: 칸 이름 ── */
 '읽은 본문':'Passage read','깨달은 점 · 마음에 닿은 구절':'Insights · a verse that touched me','구절 주소':'Reference','구절 본문':'Verse text','외울 구절을 적어 주세요':'Write the verse to memorize',
-'QT 본문':'QT passage','공부 본문':'Study passage','주제 · 교재':'Topic · study guide','예) 로마서 8장':'e.g. Romans 8','예) 성령 안의 삶 · 제자훈련 3과':'e.g. Life in the Spirit · Discipleship lesson 3','들은 말씀':'What I heard','예) 주일 설교 · 요한복음 15장':'e.g. Sunday sermon · John 15','설교자 · 출처':'Preacher · source','예) 주일 예배 · 성경 듣기 앱':'e.g. Sunday service · Bible audio app','마음에 남은 말씀 · 깨달은 점':'Words that stayed with me · what I learned','적용':'Application','날마다 말씀을 읽고, 듣고, 외우고, 공부하고, 묵상하며 삶에 적용합니다.':'Read, hear, memorize, study and meditate on the Word every day, and live it out.','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
+'QT 본문':'QT passage','🔗 유튜브 · 링크':'🔗 YouTube · link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)':'Paste a YouTube or web address (one per line for more)','📋 붙여 넣기':'📋 Paste','공부 본문':'Study passage','주제 · 교재':'Topic · study guide','예) 로마서 8장':'e.g. Romans 8','예) 성령 안의 삶 · 제자훈련 3과':'e.g. Life in the Spirit · Discipleship lesson 3','들은 말씀':'What I heard','예) 주일 설교 · 요한복음 15장':'e.g. Sunday sermon · John 15','설교자 · 출처':'Preacher · source','예) 주일 예배 · 성경 듣기 앱':'e.g. Sunday service · Bible audio app','마음에 남은 말씀 · 깨달은 점':'Words that stayed with me · what I learned','적용':'Application','날마다 말씀을 읽고, 듣고, 외우고, 공부하고, 묵상하며 삶에 적용합니다.':'Read, hear, memorize, study and meditate on the Word every day, and live it out.','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
 '묵상 구절':'Verse for meditation',
 '찬양 — 하나님은 어떤 분이신가':'Praise — who is God?','자백 — 하나님 앞에 고백할 것':'Confession — what to confess before God','감사 — 오늘 감사한 일':'Thanksgiving — what I’m thankful for today',
 '기도 대상':'Praying for','중보 기도 제목':'Intercession request','기도 제목':'Prayer request','간구 내용':'Petition',
@@ -1612,11 +1619,11 @@ const CATS = {
 };
 const F = (k,label,type='area',ph='') => ({k,label,type,ph});
 const SCHEMA = {
-  'word.read':  [F('ref','읽은 본문','line','예) 요한복음 1–3장'), F('text','깨달은 점 · 마음에 닿은 구절')],
-  'word.memo':  [F('ref','구절 주소','line','예) 고린도후서 5:17'), F('topic','주제','line','예) 그리스도 안의 새 생명'), F('verse','구절 본문','area','외울 구절을 적어 주세요'), F('text','메모')],
-  'word.listen':[F('ref','들은 말씀','line','예) 주일 설교 · 요한복음 15장'), F('src','설교자 · 출처','line','예) 주일 예배 · 성경 듣기 앱'), F('text','마음에 남은 말씀 · 깨달은 점'), F('apply','적용')],
-  'word.qt':    [F('ref','공부 본문','line','예) 로마서 8장'), F('topic','주제 · 교재','line','예) 성령 안의 삶 · 제자훈련 3과'), F('observe','관찰 — 본문은 무엇을 말씀하는가'), F('insight','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가'), F('apply','적용 — 구체적으로 무엇을 할 것인가'), F('pray','기도')],
-  'word.med':   [F('ref','묵상 구절','line','예) 여호수아 1:8'), F('verse','구절 본문'), F('text','묵상')],
+  'word.read':  [F('ref','읽은 본문','line','예) 요한복음 1–3장'), F('text','깨달은 점 · 마음에 닿은 구절'), F('link','🔗 유튜브 · 링크','link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)')],
+  'word.memo':  [F('ref','구절 주소','line','예) 고린도후서 5:17'), F('topic','주제','line','예) 그리스도 안의 새 생명'), F('verse','구절 본문','area','외울 구절을 적어 주세요'), F('text','메모'), F('link','🔗 유튜브 · 링크','link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)')],
+  'word.listen':[F('ref','들은 말씀','line','예) 주일 설교 · 요한복음 15장'), F('src','설교자 · 출처','line','예) 주일 예배 · 성경 듣기 앱'), F('text','마음에 남은 말씀 · 깨달은 점'), F('apply','적용'), F('link','🔗 유튜브 · 링크','link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)')],
+  'word.qt':    [F('ref','공부 본문','line','예) 로마서 8장'), F('topic','주제 · 교재','line','예) 성령 안의 삶 · 제자훈련 3과'), F('observe','관찰 — 본문은 무엇을 말씀하는가'), F('insight','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가'), F('apply','적용 — 구체적으로 무엇을 할 것인가'), F('pray','기도'), F('link','🔗 유튜브 · 링크','link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)')],
+  'word.med':   [F('ref','묵상 구절','line','예) 여호수아 1:8'), F('verse','구절 본문'), F('text','묵상'), F('link','🔗 유튜브 · 링크','link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)')],
   'prayer':         [F('target','기도 제목','line','예) 가족, 진로, 감사한 일'), F('text','기도 내용')],
 'prayer.praise':  [F('target','기도 제목','line','예) 하나님의 신실하심'), F('text','기도 내용')],
   'prayer.confess': [F('target','기도 제목','line','예) 미움, 게으름'), F('text','기도 내용')],
@@ -1629,6 +1636,14 @@ const SCHEMA = {
   'reading':  [F('book','책 제목','line','예) 그리스도를 본받아'), F('author','저자','line','예) 토마스 아 켐피스'), F('range','읽은 범위','line','예) 1–3장, 12–58쪽'), F('status','읽기 상태','select',['읽는 중','다 읽음']), F('quote','마음에 남은 문장','area','밑줄 그은 문장을 옮겨 적거나, 아래에서 사진으로 찍어 두세요'), F('text','느낀 점 · 묵상'), F('apply','삶에 적용할 것')],
   'disciple': [F('person','대상 (양육자/양육받는 사람)','line'), F('role','구분','select',['양육함','양육받음']), F('material','교재 · 주제','line','예) 그리스도인의 생활 1과'), F('text','내용'), F('homework','과제 · 다음 만남')],
 };
+const URL_RX=/https?:\/\/[^\s<>"']+/g;
+const ytId=u=>{ const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/); return m?m[1]:''; };
+const urlsOf=t=>(String(t||'').match(URL_RX)||[]).map(u=>u.replace(/[).,]+$/,''));
+function linkPrev(t){             // 🔗 유튜브는 미리보기 그림, 다른 주소는 링크 단추로 (누르면 새 창 · 유튜브 앱)
+  return urlsOf(t).map(u=>{ const id=ytId(u), a=`href="${esc(u)}" target="_blank" rel="noopener"`;
+    if(id) return `<a class="lkyt" ${a}><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>▶ ${HUB.en?'Watch on YouTube':'유튜브에서 보기'}</span></a>`;
+    let h=u; try{ h=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
+    return `<a class="lk" ${a}>🔗 ${esc(h)}</a>`; }).join(''); }
 const HINT = {};   // 💡 기록 화면 설명은 모두 뺐어요
 const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서']];
 const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
@@ -1672,7 +1687,7 @@ async function saveRec(r){ r.updated=Date.now(); await put('records', r); const 
 function newRec(cat,sub,date){ return {id:uid(), cat, sub:sub||'', date:date||today(), f: cat==='disciple'?{role:'양육함'}:cat==='reading'?{status:'읽는 중'}:{}, audios:[], photos:[], created:Date.now(), updated:Date.now()}; }
 function isEmpty(r){ return !Object.entries(r.f||{}).some(([k,v]) => k!=='role' && k!=='status' && String(v).trim()) && !(r.audios||[]).length && !(r.photos||[]).length; }
 function titleOf(r){ const f=r.f||{}; if(r.cat==='reading' && f.book) return f.book + (f.range ? ` · ${f.range}` : ''); return f.title || f.book || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || (HUB.en?'(Untitled)':'(제목 없음)'); }
-function snippetOf(r){ if(r.cat==='reading'){ const f=r.f||{}; return String(f.quote||f.text||f.apply||f.author||'').trim().slice(0,90); } const t=titleOf(r); for(const fd of schemaOf(r)){ const v=String(r.f[fd.k]||'').trim(); if(v && v!==t && fd.type!=='select') return v.slice(0,90); } return ''; }
+function snippetOf(r){ if(r.cat==='reading'){ const f=r.f||{}; return String(f.quote||f.text||f.apply||f.author||'').trim().slice(0,90); } const t=titleOf(r); for(const fd of schemaOf(r)){ const v=String(r.f[fd.k]||'').trim(); if(v && v!==t && fd.type!=='select' && fd.type!=='link') return v.slice(0,90); } return ''; }
 const has = (date,cat,sub) => RECS.filter(r => r.date===date && r.cat===cat && (sub==null || r.sub===sub));
 
 /* ========= 상태 ========= */
@@ -1711,7 +1726,7 @@ function closeMenu(){ if(S.menu){ S.menu=null; renderMenu(); } }
 function itemHTML(r, showCat){
   const C=CATS[r.cat], n=(r.audios||[]).length, sn=snippetOf(r);
   return `<div class="item" data-a="open" data-v="${r.id}" style="--c:${C.color}">
-    <div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${r.cat==='reading'&&r.f.status==='다 읽음'?' · ✓ 다 읽음':''}${(r.photos||[]).length?` · 📷${r.photos.length}`:''}${n?` · 🎧${n}`:''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div>
+    <div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${r.cat==='reading'&&r.f.status==='다 읽음'?' · ✓ 다 읽음':''}${(r.photos||[]).length?` · 📷${r.photos.length}`:''}${n?` · 🎧${n}`:''}${r.f&&r.f.link&&urlsOf(r.f.link).length?(urlsOf(r.f.link).some(ytId)?' · ▶':' · 🔗'):''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div>
     <div class="t" data-noi18n>${esc(titleOf(r))}</div>${sn?`<div class="s" data-noi18n>${esc(sn)}</div>`:''}</div>`;
 }
 
@@ -2187,6 +2202,7 @@ function renderEditor(){
   for(const fd of schemaOf(r)){
     const v = r.f[fd.k] ?? '';
     if(fd.type==='line') h += `<label class="f">${fd.label}</label><input data-k="${fd.k}" value="${esc(v)}" placeholder="${esc(fd.ph)}">` + refBtns(r,fd);
+    else if(fd.type==='link') h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="lkpaste">📋 붙여 넣기</button></div><textarea data-k="${fd.k}" class="lkta" rows="2" placeholder="${esc(fd.ph)}">${esc(v)}</textarea><div class="lkprev" id="lkPrev">${linkPrev(v)}</div>`;
     else if(fd.type==='select') h += `<label class="f">${fd.label}</label><div class="chips">${fd.ph.map(o => `<button class="chip ${v===o?'on':''}" data-a="sel" data-v="${fd.k}|${o}">${o}</button>`).join('')}</div>`;
     else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(fd.ph)}"${taCls(r,fd)}>${esc(v)}</textarea>`;
   }
@@ -2343,7 +2359,7 @@ function renderRNote(){
   for(const r of L){
     if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; }
     const fs=schemaOf(r), f=r.f||{}, head=fs[0]&&fs[0].type==='line' ? String(f[fs[0].k]||'').trim() : '';
-    const body=fs.slice(head||(fs[0]&&fs[0].type==='line')?1:0).map(x=>{ const v=typeof f[x.k]==='string'?f[x.k].trim():''; return v?`<div class="pnx"><b class="rnl">${x.label.split(' — ')[0]}</b><br><span data-noi18n>${nl(v)}</span></div>`:''; }).join('');
+    const body=fs.slice(head||(fs[0]&&fs[0].type==='line')?1:0).map(x=>{ const v=typeof f[x.k]==='string'?f[x.k].trim():''; return v?(x.type==='link'?`<div class="pnx lkprev">${linkPrev(v)}</div>`:`<div class="pnx"><b class="rnl">${x.label.split(' — ')[0]}</b><br><span data-noi18n>${nl(v)}</span></div>`):''; }).join('');
     h+=`<div class="pnitem" data-a="pnopen" data-v="${r.id}">${head?`<div class="pnt" data-noi18n>${nl(head)}</div>`:''}${body}</div>`;
   }
   if(!L.length) h+=`<div class="empty">아직 기록이 없어요.</div>`;
@@ -2573,7 +2589,8 @@ function guideHTML_EN(back){
       <li><b>Study</b>: the passage and topic (study guide), then Observation → Insight → Application → Prayer. Your earlier <b>QT</b> entries are kept under <b>Study</b>.</li>
       <li><b>Meditation</b>: what you meditated on from one verse.</li>
       <li>Each of the Reading · Listening · Memory · Study · Meditation screens has <b>+ New entry</b> and <b>📒 View entries</b>. 📒 View entries shows all your entries by date, <b>with their full content</b>. Switch with the chips at the top; tap an entry to open and edit it.</li>
-      <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li></ul>`)}
+      <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li>
+      <li>At the bottom of Reading · Listening · Memory · Study · Meditation entries, the <b>🔗 YouTube · link</b> box takes YouTube videos (sermons, worship songs) or web addresses. In YouTube tap <b>Share › Copy link</b>, then tap <b>📋 Paste</b> or long-press the box and paste. Put each address on its own line. YouTube addresses show a <b>preview picture</b> that opens in YouTube (the app) when tapped; other addresses show as a 🔗 link button. Entries with links get a ▶ (YouTube) or 🔗 mark in the list, and the links work in 📒 View entries too. Preview pictures need internet.</li></ul>`)}
   ${sec('🃏','Memory review',`
     <h4>Reviewing your own memory verses</h4>
     In the Word › Memory list, tap <b>🃏 Review</b> to see flashcards.
@@ -2867,7 +2884,8 @@ function guideHTML(){
       <li><b>공부</b>: 공부한 본문 · 주제(교재)를 적고 관찰 → 깨달음 → 적용 → 기도 순서로 적어요. 예전에 적은 <b>QT</b> 기록은 <b>공부</b>에 그대로 들어 있어요.</li>
       <li><b>묵상</b>: 한 구절을 붙잡고 묵상한 내용.</li>
       <li>읽기 · 듣기 · 암송 · 공부 · 묵상 화면마다 <b>+ 새 기록</b>과 <b>📒 기록 보기</b>가 있어요. 📒 기록 보기를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 칩으로 다른 항목으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
-      <li>주소 칸 아래 <b>📖 성경에서 열기</b>로 그 구절을 바로 열어요.</li></ul>`)}
+      <li>주소 칸 아래 <b>📖 성경에서 열기</b>로 그 구절을 바로 열어요.</li>
+      <li>읽기 · 듣기 · 암송 · 공부 · 묵상 기록 맨 아래 <b>🔗 유튜브 · 링크</b> 칸에 유튜브 설교 · 찬양 영상이나 웹 주소를 넣을 수 있어요. 유튜브에서 <b>공유 › 링크 복사</b>를 한 뒤 <b>📋 붙여 넣기</b>를 누르거나 칸을 길게 눌러 붙여 넣으세요. 여러 개는 줄을 바꿔 적어요. 유튜브 주소는 <b>미리보기 그림</b>으로 보이고, 누르면 유튜브(앱)에서 열려요. 다른 주소는 🔗 링크 단추로 보여요. 링크가 있는 기록은 목록에 ▶(유튜브) · 🔗 표시가 붙고, 📒 기록 보기에서도 바로 눌러 볼 수 있어요. 미리보기 그림은 인터넷이 될 때 보여요.</li></ul>`)}
   ${sec('🃏','암송 복습',`
     <h4>내가 기록한 암송 구절 복습</h4>
     말씀 › 암송 목록에서 <b>🃏 복습</b>을 누르면 카드가 나와요.
@@ -3236,6 +3254,7 @@ function exportTXT(){
 
 /* ========= 이벤트 ========= */
 document.addEventListener('click', async e => {
+  if(e.target.closest('a.lk, a.lkyt')) return;     // 링크는 링크대로 열고, 기록은 열지 않아요
   const t = e.target.closest('[data-a]');
   if(!e.target.closest('#topdrop .tdbox, #topmenu') || (t && t.dataset.a!=='menu')) closeMenu();
   if(!t) return;
@@ -3308,6 +3327,10 @@ document.addEventListener('click', async e => {
     case 'esub': ED.r.sub = (ED.r.cat==='prayer' && ED.r.sub===v) ? '' : v; queueSave(); renderEditor(); break;
     case 'sel': { const [k,o]=v.split('|'); ED.r.f[k]=o; queueSave(); renderEditor(); break; }
     case 'dict': dictate(v, t); break;
+    case 'lkpaste': { const ta=$('#sheet textarea.lkta'); if(!ta) break; let x='';
+      try{ x=(await navigator.clipboard.readText()||'').trim(); }catch(err){}
+      if(!x){ toast(HUB.en?'Long-press the box and choose Paste':'칸을 길게 눌러 붙여넣기를 눌러 주세요'); ta.focus(); break; }
+      ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+x; ta.dispatchEvent(new Event('input',{bubbles:true})); break; }
     case 'rec': if(REC){ await stopRec(); renderClips(); } else startRec(); break;
     case 'delclip':
       if(confirm('이 녹음을 삭제할까요?')){ await del('audios', v); ED.r.audios=ED.r.audios.filter(x=>x!==v); await saveRec(ED.r); renderClips(); } break;
@@ -3371,7 +3394,7 @@ document.addEventListener('input', e => {
   if(t.id==='prRef'){ prmSet({r:t.value.trim()}); return; }
   if(t.id==='prTxt'){ prmSet({t:t.value}); return; }
   if(!ED) return;
-  if(t.dataset.k!==undefined){ ED.r.f[t.dataset.k]=t.value; queueSave(); if(t.tagName==='TEXTAREA') growTA(t); }
+  if(t.dataset.k!==undefined){ ED.r.f[t.dataset.k]=t.value; queueSave(); if(t.tagName==='TEXTAREA') growTA(t); if(t.classList.contains('lkta')){ const p=$('#lkPrev'); if(p) p.innerHTML=linkPrev(t.value); } }
   else if(t.dataset.meta){ if(t.value){ ED.r[t.dataset.meta]=t.value; queueSave(); } }
 });
 document.addEventListener('change', async e => {
