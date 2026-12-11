@@ -2,9 +2,9 @@
    - 페이지(index.html)는 인터넷이 되면 항상 최신으로 받고, 안 되면 저장해 둔 것을 씁니다.
    - 아이콘 같은 나머지 파일은 저장해 둔 것을 먼저 씁니다.
    - version.json(새 버전 확인)은 항상 인터넷에서 받습니다. */
-const CACHE = 'basic-life-v2';
+const CACHE = 'basic-life-v3';
 const FONTS = 'basic-life-fonts';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
