@@ -833,7 +833,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.79',
+  version:'2.3.80',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2758,6 +2758,7 @@ function guideHTML_EN(back){
     <ul><li>The <b>🎵 Hymns</b> tab at the bottom of 📜 Bible shows hymns and responsive readings. The first time, tap <b>📥 Import a hymnal file (.hdb)</b> and pick a hymnal file you have (e.g. the Bethlehem Bible hymnal: Korean New Hymnal 1–645 · responsive readings 1–137). You can also import or remove it in the <b>🎵 Hymnal</b> card in ⚙︎ Settings.</li>
       <li>Switch between <b>Hymns · Readings</b> at the top, and type a <b>number</b> (e.g. 305) or <b>part of the title or words</b> in the search box. Press Enter to open the top result.</li>
       <li>Hymns are shown verse by verse in the same text size as the Bible. Use <b>‹ Prev · Next ›</b> to move, and <b>‹ List</b> or your phone's back button to return. In responsive readings the congregation's lines are in bold colour. <b>↻ Last opened</b> above the list reopens the last hymn you viewed.</li>
+      <li>Tap <b>📝 Write in Notes</b> at the top of an open hymn or reading, pick a Word tag (Reading · Listening · Memory · Study · Meditation) or a Prayer tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag), and a <b>new entry</b> opens with the number, title and all the words filled in. Delete the verses you don't need and go on writing what touched you or your prayer.</li>
       <li>The hymnal file stays <b>on this phone only</b> — it is not part of the app or your backups. Hymn lyrics are copyrighted; use them for personal use only.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
@@ -3060,6 +3061,7 @@ function guideHTML(){
     <ul><li>📜 성경 아래 <b>🎵 찬송가</b> 탭에서 찬송가와 교독문을 봐요. 처음 한 번 <b>📥 찬송가 파일 가져오기 (.hdb)</b>로 갖고 계신 찬송가 파일(베들레헴 성경의 찬송가 파일: 새찬송가 1–645장 · 교독문 1–137번)을 골라 주세요. ⚙︎ 설정의 <b>🎵 찬송가</b> 카드에서도 가져오거나 지울 수 있어요.</li>
       <li>위의 <b>찬송가 · 교독문</b>으로 바꾸고, 찾기 칸에 <b>장 번호</b>(예: 305)나 <b>제목 · 가사 일부</b>(예: 은혜 놀라워)를 적으면 바로 찾아요. 찾기 칸에서 완료(엔터)를 누르면 맨 위 찬송이 열려요.</li>
       <li>찬송가는 절마다 나뉘어 성경과 같은 글자 크기로 보여요. <b>‹ 이전 · 다음 ›</b>으로 넘기고, <b>‹ 목록</b>이나 폰의 뒤로 가기로 목록에 돌아가요. 교독문의 회중이 읽는 부분은 굵은 색 글씨로 보여요. 목록 위 <b>↻ 최근에 본 곳</b>으로 마지막에 본 찬송을 다시 열어요.</li>
+      <li>찬송가 · 교독문을 연 화면 위의 <b>📝 노트에 적기</b>를 누르면 말씀(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 기도(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 태그를 골라, 장 번호 · 제목과 가사 전체가 들어간 <b>새 기록</b>을 열어요. 필요 없는 절은 지우고 은혜받은 점이나 기도를 이어서 적으면 돼요.</li>
       <li>찬송가 파일은 <b>이 폰에만</b> 저장되고 앱이나 백업 파일에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
@@ -5800,7 +5802,7 @@ async function renderHym(){
   if(HY.open){ const L=HY.open.k==='r'?D.r:D.h, i=L.findIndex(x=>x[0]===HY.open.n), x=L[i]; if(!x){ HY.open=null; return renderHym(); }
     HY.open.t=x[1]; updateTitle();
     const body=x[2].split(/(?:<br>\s*){2,}/).filter(v=>v.replace(/<[^>]+>/g,'').trim()).map(v=>`<div class="hyv">${v.replace(/^(\s*<br>)+|(<br>\s*)+$/g,'')}</div>`).join('');
-    box.innerHTML=`<div class="hynav"><button data-hylist>‹ ${TT('목록','List')}</button><span class="sp"></span><button data-hymv="-1" ${i?'':'disabled'}>‹ ${TT('이전','Prev')}</button><button data-hymv="1" ${i<L.length-1?'':'disabled'}>${TT('다음','Next')} ›</button></div>
+    box.innerHTML=`<div class="hynav"><button data-hylist>‹ ${TT('목록','List')}</button><button data-hynote>📝 ${TT('노트에 적기','Write in Notes')}</button><span class="sp"></span><button data-hymv="-1" ${i?'':'disabled'}>‹ ${TT('이전','Prev')}</button><button data-hymv="1" ${i<L.length-1?'':'disabled'}>${TT('다음','Next')} ›</button></div>
       <div class="hyt"><small>${HY.open.k==='r'?TT(`교독문 ${x[0]}번`,`Responsive reading ${x[0]}`):TT(`새찬송가 ${x[0]}장`,`Hymn ${x[0]}`)}</small>${esc(x[1])}</div><div class="hytx">${body}</div>
       <div class="hynav" style="margin-top:18px"><span class="sp"></span><button data-hymv="-1" ${i?'':'disabled'}>‹ ${TT('이전','Prev')}</button><button data-hymv="1" ${i<L.length-1?'':'disabled'}>${TT('다음','Next')} ›</button></div>`;
     LS.set('mv-hym-last',{k:HY.open.k,n:x[0]}); return; }
@@ -5817,19 +5819,22 @@ $('#vHym').addEventListener('click',e=>{
   const k=e.target.closest('[data-hyk]'); if(k){ HY.k=k.dataset.hyk; HY.q=''; renderHym(); return; }
   const it=e.target.closest('[data-hy]'); if(it){ hymOpen(it.dataset.hk||HY.k,+it.dataset.hy); return; }
   if(e.target.closest('[data-hylist]')){ if(history.state&&history.state.vhy) history.back(); else { HY.open=null; renderHym(); } return; }
+  if(e.target.closest('[data-hynote]')&&HY.open){ const L=HY.open.k==='r'?HY.data.r:HY.data.h, x=L.find(y=>y[0]===HY.open.n); if(!x) return;
+    const txt=x[2].replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    openNtPick([],{ref:HY.open.k==='r'?TT(`교독문 ${x[0]}번 ${x[1]}`,`Responsive reading ${x[0]} · ${x[1]}`):TT(`새찬송가 ${x[0]}장 ${x[1]}`,`Hymn ${x[0]} · ${x[1]}`),verse:txt}); return; }
   const mv=e.target.closest('[data-hymv]'); if(mv&&HY.open){ const L=HY.open.k==='r'?HY.data.r:HY.data.h, i=L.findIndex(x=>x[0]===HY.open.n)+(+mv.dataset.hymv); if(L[i]){ HY.open.n=L[i][0]; renderHym(); window.scrollTo(0,0); } }
 });
 
 /* 📝 노트에 적기: 고른 구절을 말씀 · 기도 노트의 새 기록으로 (세부 태그를 골라서) */
-let NTKEYS=null;
+let NTKEYS=null, NTSRC=null;      // NTSRC: 찬송가처럼 성경 구절이 아닌 글 {ref, verse}
 const NT_EN={read:'Reading',listen:'Listening',memo:'Memory',qt:'Study',med:'Meditation',praise:'Praise',confess:'Confession',thanks:'Thanksgiving',inter:'Intercession',petition:'Petition'};
-function openNtPick(keys){
+function openNtPick(keys,src){
   if(!HUB.note||!HUB.note.tags){ toast(TT('노트를 여는 중이에요. 잠시 뒤 다시 눌러 주세요','Notes are still opening — try again in a moment')); return; }
-  NTKEYS=sortKeys(keys); const en=HUB.en, T=HUB.note.tags(), xs=selTexts(NTKEYS);
+  NTSRC=src||null; NTKEYS=src?[]:sortKeys(keys); const en=HUB.en, T=HUB.note.tags(), xs=src?[]:selTexts(NTKEYS);
   const nm=([k,n])=>en?(NT_EN[k]||n):n;
   $('#ntPickTitle').textContent=en?'📝 Write in Notes':'📝 노트에 적기';
-  $('#ntPickBody').innerHTML=`<div class="ntref"><b>${esc(selRef(NTKEYS))}</b> ${esc(xs.map(x=>x.t).join(' '))}</div>
-    <p class="note" style="margin:4px 2px 0">${en?'Pick where to write it — a new entry opens with this verse filled in.':'어디에 적을지 고르세요. 이 구절이 들어간 새 기록이 열려요.'}</p>
+  $('#ntPickBody').innerHTML=`<div class="ntref"><b>${esc(src?src.ref:selRef(NTKEYS))}</b> ${esc(src?src.verse.replace(/\s+/g,' '):xs.map(x=>x.t).join(' '))}</div>
+    <p class="note" style="margin:4px 2px 0">${en?'Pick where to write it — a new entry opens with this filled in.':'어디에 적을지 고르세요. 이 내용이 들어간 새 기록이 열려요.'}</p>
     <div class="ntg">📖 ${en?'Word':'말씀'}</div><div class="ntchips w">${T.word.map(x=>`<button data-nt="word|${x[0]}">${esc(nm(x))}</button>`).join('')}</div>
     <div class="ntg">🙏 ${en?'Prayer':'기도'}</div><div class="ntchips p">${T.prayer.map(x=>`<button data-nt="prayer|${x[0]}">${esc(nm(x))}</button>`).join('')}<button data-nt="prayer|">${en?'No tag':'태그 없이'}</button></div>`;
   $('#ntPick').classList.remove('hidden'); history.pushState({vnt:1},''); }
@@ -5838,9 +5843,9 @@ function closeNtPick(){ if(history.state&&history.state.vnt) history.back(); els
 window.addEventListener('popstate',()=>{ if(!$('#ntPick').classList.contains('hidden')) closeNtNow(); });
 $('#ntPick').addEventListener('click',e=>{
   if(e.target===$('#ntPick')||e.target.closest('[data-ntx]')){ closeNtPick(); return; }
-  const b=e.target.closest('[data-nt]'); if(!b||!NTKEYS) return;
-  const [cat,sub]=b.dataset.nt.split('|'), xs=selTexts(NTKEYS), many=xs.length>1;
-  const ref=selRef(NTKEYS), verse=xs.map(x=>(many?`${x.v}${x.ve?'-'+x.ve:''} `:'')+x.t).join('\n');
+  const b=e.target.closest('[data-nt]'); if(!b||!(NTKEYS||NTSRC)) return;
+  const [cat,sub]=b.dataset.nt.split('|'), xs=NTSRC?[]:selTexts(NTKEYS), many=xs.length>1;
+  const ref=NTSRC?NTSRC.ref:selRef(NTKEYS), verse=NTSRC?NTSRC.verse:xs.map(x=>(many?`${x.v}${x.ve?'-'+x.ve:''} `:'')+x.t).join('\n');
   const n=(history.state&&history.state.vnt?1:0)+(SEL?1:0); closeNtNow(); if(SEL) SEL=null, selPaint(), selBar(); if(n) history.go(-n);
   setTimeout(()=>{ try{ HUB.note.newFrom({cat,sub,ref,verse}); }catch(err){ toast(err.message||String(err)); } },n?300:0);
 });
