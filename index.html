@@ -723,7 +723,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.63',
+  version:'2.3.64',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2602,7 +2602,7 @@ function guideHTML_EN(back){
     <h4>📥 Import commentary files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
       <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> containing one.</li>
-      <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry. If it isn't in Korean, <b>🌐 View in Korean</b> translates it with Google.</li>
+      <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry.</li>
       <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading; <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
       <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
       <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. A large commentary (tens of thousands of notes) can take some tens of seconds — wait while “Reading the commentary… n” shows. Internet is needed only the first time, to load the reader. Use copyrighted commentaries for personal study only.</li>
@@ -2836,7 +2836,7 @@ function guideHTML(){
         <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
           <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
       <li><b>📚 주석</b>: 고른 구절의 <b>매튜 헨리 주석</b>(간추린 주석, 1706)을 열어요. 그 장의 내용 요약과 구절 묶음별 해설(예: 1–8절)이 나오고, <b>고른 구절이 든 해설</b>로 바로 가서 테두리로 보여 줘요. 위의 <b>‹ ›</b>로 앞뒤 장 주석을 넘겨 보고, <b>이 책 소개</b>를 눌러 책 전체 소개도 읽을 수 있어요.
-        <ul><li>주석은 <b>영어 원문</b>이에요. 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 한국어로 읽을 수 있어요.</li>
+        <ul><li>주석은 <b>영어 원문</b>이에요.</li>
           <li>처음 볼 때 그 책 주석만 한 번 받아 폰에 저장해요(인터넷 필요). 저작권이 끝난 공개 자료예요.</li>
           <li><b>내 주석 파일</b>을 가져오면 맨 위에 <b>매튜 헨리 · 가져온 주석</b> 탭이 생겨 눌러 바꿔 볼 수 있어요. 마지막에 본 탭이 다음에도 먼저 열려요. 장 전체 해설은 <b>이 장 해설</b>로 보여요. (가져오는 방법은 아래 <b>📥 주석 파일 가져오기</b>)</li></ul></li>
       <li><b>🖼 카드</b>: 구절을 그림으로 만들어요.
@@ -2887,7 +2887,7 @@ function guideHTML(){
     <h4>📥 주석 파일 가져오기</h4>
     <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
       <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b></li>
-      <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요. 한국어가 아닌 주석은 <b>🌐 한국어로 보기</b>로 Google 번역해 볼 수 있어요.</li>
+      <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요.</li>
       <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
       <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
       <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 해설이 수만 개인 큰 주석은 읽는 데 수십 초 걸릴 수 있어요("주석을 읽는 중… 몇 개"가 보이는 동안 기다려 주세요). 인터넷은 처음 한 번 읽기 도구를 받을 때만 필요해요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
@@ -4874,14 +4874,14 @@ function mhRender(jump){
   const {b,c,v}=MHS, en=HUB.en, d=MH[b], ch=d.c[c-1], name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장');
   const p=t=>`<p>${vrAuto(t)}</p>`;
   let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>
-    <p class="note" style="margin:0 2px 8px">${en?'Matthew Henry’s Concise Commentary (1706). Verses with your selection are highlighted.':'매튜 헨리(1662–1714)의 간추린 주석이에요. <b>영어 원문</b>이라, 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 읽을 수 있어요. 고른 구절이 든 해설은 테두리로 보여 줘요.'}</p>`;
-  if(d.i&&d.i.length) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary>${d.i.map(p).join('')}${en?'':'<button data-mhxl="i">🌐 한국어로 보기</button>'}</details>`;
+    <p class="note" style="margin:0 2px 8px">${en?'Matthew Henry’s Concise Commentary (1706). Verses with your selection are highlighted.':'매튜 헨리(1662–1714)의 간추린 주석이에요. <b>영어 원문</b>이에요. 고른 구절이 든 해설은 테두리로 보여 줘요.'}</p>`;
+  if(d.i&&d.i.length) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary>${d.i.map(p).join('')}</details>`;
   if(!ch){ h+=`<p class="note">${en?'No commentary for this chapter.':'이 장은 주석이 없어요.'}</p>`; }
   else{
     if(ch[0].length) h+=`<ol class="mhol">${ch[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
     let hit=ch[1].findIndex(([a,z])=>v>=a&&v<=z); if(v&&hit<0) ch[1].forEach(([a],i)=>{ if(a<=v) hit=i; });   // 묶음 사이 구절이면 바로 앞 해설
     ch[1].forEach(([a,z,ps],i)=>{ const on=v&&i===hit;
-      h+=`<div class="mhs${on?' on':''}" data-mhi="${i}"><h5>${en?(a===z?'Verse '+a:'Verses '+a+'–'+z):(a===z?a+'절':a+'–'+z+'절')}</h5>${ps.map(p).join('')}${en?'':`<button data-mhxl="${i}">🌐 한국어로 보기</button>`}</div>`; });
+      h+=`<div class="mhs${on?' on':''}" data-mhi="${i}"><h5>${en?(a===z?'Verse '+a:'Verses '+a+'–'+z):(a===z?a+'절':a+'–'+z+'절')}</h5>${ps.map(p).join('')}</div>`; });
   }
   h+=`<p class="note" style="margin-top:14px;font-size:12px">${en?'Text: Matthew Henry’s Concise Commentary, public domain (Markdown edition by lyteword, CC0).':'자료: Matthew Henry’s Concise Commentary — 저작권이 끝난 공개 자료 (lyteword 마크다운판, CC0).'}</p>`;
   const body=$('#mhPickBody'); body.innerHTML=h; body.scrollTop=0;
@@ -4931,13 +4931,12 @@ async function cmtRender(jump){
   const E=d.e.filter(x=>x[0]<=c&&c<=x[2]);
   const inR=x=>(c>x[0]||v>=x[1])&&(c<x[2]||v<=x[3]);
   let hit=-1, best=1e9; if(v) E.forEach((x,i)=>{ if(x[1]===0) return; const w=(x[2]-x[0])*1000+(x[3]-x[1]); if(inR(x)&&w<best){ best=w; hit=i; } });
-  const tr=t=>!en&&!/[가-힣]/.test(cmtPlain(t).slice(0,400));
   let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<N?'':'disabled'}>›</button></div>`;
-  if(d.i) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary><div class="ct">${cmtHTML(d.i)}</div>${tr(d.i)?'<button data-mhxl="i">🌐 한국어로 보기</button>':''}</details>`;
+  if(d.i) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary><div class="ct">${cmtHTML(d.i)}</div></details>`;
   if(!E.length) h+=`<p class="note">${en?'This commentary has no notes for this chapter.':'이 주석에는 이 장의 해설이 없어요.'}</p>`;
   E.forEach((x,i)=>{ const [c1,v1,c2,v2,t]=x;
     const lab = v1===0 ? (en?'Chapter notes':'이 장 해설') : c1!==c2 ? (en?`${c1}:${v1}–${c2}:${v2}`:`${c1}:${v1}–${c2}:${v2}`) : (v1===v2?(en?'Verse '+v1:v1+'절'):(en?`Verses ${v1}–${v2}`:`${v1}–${v2}절`));
-    h+=`<div class="mhs${i===hit?' on':''}"><h5>${lab}</h5><div class="ct">${cmtHTML(t)}</div>${tr(t)?`<button data-mhxl="${i}">🌐 한국어로 보기</button>`:''}</div>`; });
+    h+=`<div class="mhs${i===hit?' on':''}"><h5>${lab}</h5><div class="ct">${cmtHTML(t)}</div></div>`; });
   h+=`<p class="note" style="margin-top:14px;font-size:12px">${esc(info?info.name:'')} · ${esc(info?info.fmt:'')} — ${en?'imported file, kept on this phone only':'가져온 파일 · 이 폰에만 저장'}</p>`;
   MHS.E=E; body.innerHTML=h; body.scrollTop=0;
   if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
@@ -4953,9 +4952,6 @@ $('#mhPick').addEventListener('click',async e=>{
   const vr=e.target.closest('[data-vr]'); if(vr){ e.preventDefault(); openVr(vr.dataset.vr); return; }
   const sb=e.target.closest('[data-mhsrc]'); if(sb){ MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
   const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; await mhShow(false); return; }
-  const x=e.target.closest('[data-mhxl]'); if(x){ const i=x.dataset.mhxl;
-    const t = MHS.src!=='mh' ? cmtPlain(i==='i'?CMT[MHS.src+':'+MHS.b].i:MHS.E[+i][4]) : (()=>{ const d=MH[MHS.b]; return (i==='i'?d.i:d.c[MHS.c-1][1][+i][2]).join('\n\n'); })();
-    window.open(`https://translate.google.com/?sl=auto&tl=ko&text=${encodeURIComponent(t.slice(0,4800))}&op=translate`,'_blank','noopener'); }
 });
 
 /* 🔤 원어: 히브리어(구약) · 헬라어(신약) 단어마다 음역 · 뜻 · 스트롱 번호 · 문법 분석 (STEPBible TAHOT · TAGNT, CC BY 4.0) */
