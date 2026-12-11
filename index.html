@@ -599,6 +599,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .rdprev p{margin:0 0 var(--vgap);font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);word-break:keep-all;color:var(--ink)}
 #appBible .rdprev p sup{font-size:.6em;color:var(--muted);margin-right:3px;font-family:inherit}
 #appBible .hd{font-size:calc(var(--fs)*.74);color:var(--muted);font-weight:700;margin:1.1em 0 .35em;letter-spacing:-.2px}
+#appBible #vReader{touch-action:pan-x pan-y}
 #appBible .v{margin:0 0 var(--vgap);padding:2px 4px;border-radius:6px;font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);color:var(--faint);transition:color .45s,background .6s;cursor:pointer;word-break:keep-all;scroll-margin-top:140px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #appBible .v.read{color:var(--ink)}
 #appBible .v .n{font-family:"Noto Sans KR",sans-serif;font-size:.62em;font-weight:700;color:#aaa196;margin-right:5px;position:relative;top:-.35em}
@@ -855,7 +856,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.83',
+  version:'2.3.84',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1392,8 +1393,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1554,7 +1555,7 @@ HUB.t = (s, kind) => {
     <div class="card">
       <h3>읽기 설정</h3>
       <div class="rdlab">글자 크기 <b id="fsVal"></b></div>
-      <div class="row"><span style="font-size:14px">가</span><input type="range" id="fsRange" min="15" max="28" step="1"><span style="font-size:24px">가</span></div>
+      <div class="row"><span style="font-size:14px">가</span><input type="range" id="fsRange" min="14" max="36" step="1"><span style="font-size:24px">가</span></div>
       <div class="rdlab">줄 간격 <b id="lhVal"></b></div>
       <input type="range" class="rdrange" id="lhRange" min="1.4" max="2.6" step="0.05">
       <div class="rdlab">절 사이 간격 <b id="vgVal"></b></div>
@@ -1571,6 +1572,7 @@ HUB.t = (s, kind) => {
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
+      <b>두 손가락으로 벌리기 · 오므리기</b> → 글자 크게 · 작게<br>
       <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
@@ -2722,6 +2724,7 @@ function guideHTML_EN(back){
           <li>Bookmarks are included in backups.</li></ul></li></ul>
     <h4>Reading · Meditation</h4>
     <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (or tap ‹ › at both ends of the bottom bar).</li>
+      <li><b>Spread two fingers to make the text bigger, pinch to make it smaller</b> (14–36). The verse between your fingers stays in place, and the size is saved — the text size in ⚙︎ Settings follows it.</li>
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
@@ -3024,6 +3027,7 @@ function guideHTML(){
           <li>책갈피는 백업 파일에도 함께 들어가요.</li></ul></li></ul>
     <h4>읽기 · 묵상</h4>
     <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (아래 줄 양 끝의 ‹ › 버튼도 돼요).</li>
+      <li>본문을 <b>두 손가락으로 벌리면 글자가 커지고, 오므리면 작아져요</b>(14–36). 손가락 사이의 구절은 제자리에 그대로 있고, 바꾼 크기는 저장돼 ⚙︎ 설정의 글자 크기에도 똑같이 반영돼요.</li>
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
@@ -5361,11 +5365,28 @@ $('#aiPick').addEventListener('click',async e=>{
 let SW=null;
 vr.addEventListener('touchstart',e=>{ if(e.touches.length!==1||st.mode!=='free'||e.target.closest('.memo,textarea,input')){ SW=null; return; } const t=e.touches[0]; SW={x:t.clientX,y:t.clientY,t:Date.now()}; },{passive:true});
 vr.addEventListener('touchend',e=>{
-  if(!SW) return; const t=e.changedTouches[0], dx=t.clientX-SW.x, dy=t.clientY-SW.y, dt=Date.now()-SW.t; SW=null;
+  if(!SW||PZ||Date.now()-PZend<500) return; const t=e.changedTouches[0], dx=t.clientX-SW.x, dy=t.clientY-SW.y, dt=Date.now()-SW.t; SW=null;
   if(dt>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||LPfired) return;
   if(document.getSelection&&String(document.getSelection()).length) return;
   stepChapter(dx<0?1:-1);
 },{passive:true});
+/* 두 손가락으로 벌리고 오므리면 글자 크기 (화면 확대 대신) — 손가락 사이의 구절이 제자리에 머물러요 */
+const FS_MIN=14, FS_MAX=36; let PZ=null, PZend=0;
+const pzDist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+vr.addEventListener('touchstart',e=>{ if(e.touches.length!==2||e.target.closest('textarea,input')) return;
+  lpCancel(); SW=null; const mx=(e.touches[0].clientX+e.touches[1].clientX)/2, my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+  const el=(document.elementFromPoint(mx,my)||{}).closest?.('.v'), r=el&&el.getBoundingClientRect();
+  PZ={d0:pzDist(e), fs0:+LS.get('mv-fs',19), fs:+LS.get('mv-fs',19), my, el, k:r&&r.height?(my-r.top)/r.height:0, raf:0}; },{passive:true});
+vr.addEventListener('touchmove',e=>{ if(!PZ||e.touches.length!==2) return; e.preventDefault();
+  const f=Math.round(Math.min(FS_MAX,Math.max(FS_MIN,PZ.fs0*pzDist(e)/PZ.d0)));
+  if(f===PZ.fs||PZ.raf) return; PZ.fs=f;
+  PZ.raf=requestAnimationFrame(()=>{ if(!PZ) return; PZ.raf=0; ROOT.style.setProperty('--fs',PZ.fs+'px');
+    if(PZ.el&&PZ.el.isConnected){ const r=PZ.el.getBoundingClientRect(); window.scrollBy(0,r.top+PZ.k*r.height-PZ.my); }
+    toast(`${TT('글자 크기','Text size')} ${PZ.fs}`,900); }); },{passive:false});
+const pzStop=e=>{ if(!PZ||(e.touches&&e.touches.length>=2)) return; LS.set('mv-fs',PZ.fs); PZ=null; PZend=Date.now(); SW=null; if(st.tab==='vSet') rdLabels(); };
+vr.addEventListener('touchend',pzStop,{passive:true}); vr.addEventListener('touchcancel',pzStop,{passive:true});
+vr.addEventListener('click',e=>{ if(Date.now()-PZend<400){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+['gesturestart','gesturechange'].forEach(t=>vr.addEventListener(t,e=>e.preventDefault(),{passive:false}));   // 아이폰: 화면 확대 막기
 function stepChapter(d){
   if(!BIBLE||st.mode!=='free') return;
   let {b,c}=st;
