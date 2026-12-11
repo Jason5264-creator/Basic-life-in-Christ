@@ -723,7 +723,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.64',
+  version:'2.3.65',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2603,7 +2603,7 @@ function guideHTML_EN(back){
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
       <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> containing one.</li>
       <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry.</li>
-      <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading; <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
+      <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading. A bare number like 3:2 in a Genesis commentary means Genesis 3:2; right after a named book (e.g. Rom 5:8, 9:3) it means that book. <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
       <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
       <li>Locked (paid, encrypted) modules can't be read; importing one tells you it is locked. Compressed theWord commentaries are unpacked automatically. A large commentary (tens of thousands of notes) can take some tens of seconds — wait while “Reading the commentary… n” shows. Internet is needed only the first time, to load the reader. Use copyrighted commentaries for personal study only.</li>
       <li>If a note shows <b>⚠️ This note can’t be read</b>, the module is locked or was imported with an older version. Delete it in ⚙︎ Settings › 📚 Commentaries and import it again.</li>
@@ -2888,7 +2888,7 @@ function guideHTML(){
     <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
       <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b></li>
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요.</li>
-      <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
+      <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 책 이름 없이 숫자로만 쓴 주소(예: 창세기 주석의 3:2)는 그 주석의 책으로 알아봐요. 바로 앞에 책 이름이 있으면(예: 롬 5:8, 9:3) 그 책으로 봐요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
       <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
       <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 가져올 때 "잠긴 모듈"이라고 알려 줘요. 압축된 theWord 주석은 저절로 풀어서 읽어요. 해설이 수만 개인 큰 주석은 읽는 데 수십 초 걸릴 수 있어요("주석을 읽는 중… 몇 개"가 보이는 동안 기다려 주세요). 인터넷은 처음 한 번 읽기 도구를 받을 때만 필요해요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
       <li>해설 대신 <b>⚠️ 글자를 읽을 수 없어요</b>가 나오면 잠긴 모듈이거나 예전 버전으로 가져온 주석이에요. ⚙︎ 설정 › 📚 주석에서 지우고 다시 가져와 보세요.</li>
@@ -4896,11 +4896,21 @@ function vrRe(){ if(VRRE) return VRRE; VRN={};
   put('Song of Solomon',21); put('Song of Songs',21); put('Revelation',65); put('Psalms',18);
   const names=Object.keys(VRN).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s?'));
   return VRRE=new RegExp(`(?<![\\p{L}\\d])(${names.join('|')})\\.?\\s?(\\d{1,3})\\s?:\\s?(\\d{1,3})(?:\\s?[-–~]\\s?(\\d{1,3})(?!\\s?:))?`,'gu'); }
-function vrAuto(x){ x=String(x||''); const R=vrRe(); let h='', k=0;
+/* 주석 속 성경 주소를 누를 수 있게: "롬 5:8" 같은 책 이름이 있는 주소, 그리고 숫자만 있는 "3:2"는 바로 앞에 이름으로 쓴 책(예: "롬 5:8, 9:3"), 아니면 지금 보는 주석의 책 */
+const VRBARE=/(?<![\p{L}\d:.,])(\d{1,3})\s?:\s?(\d{1,3})(?:\s?[-–~]\s?(\d{1,3})(?!\s?:))?(?![\d:])/gu;
+function vrAuto(x){ x=String(x||''); const R=vrRe(), cur=typeof MHS!=='undefined'&&MHS&&MHS.b>=0?MHS.b:null; let h='', k=0, lastB=null, lastEnd=-1;
+  const link=(b,c,v,z,txt)=>`<a class="vref" data-vr="${b}.${c}.${v}.${z>v?z:0}">${esc(txt)}</a>`;
+  const ok=(b,c,v)=>b!=null&&c>=1&&c<=BOOKS[b].n&&v>=1&&v<=176;
+  const bare=(seg,off)=>{ let o='', q=0;                      // 책 이름 없는 숫자 주소
+    for(const m of seg.matchAll(VRBARE)){ const st=off+m.index;
+      const b=lastB!=null&&/^[\s,;&]*(?:(?:and|cf\.?|see|also|ver\.?|vv?\.?|및|과|와|참조|참고)[\s,;]*)*$/i.test(x.slice(lastEnd,st))?lastB:cur;
+      const c=+m[1], v=+m[2], z=+m[3]||0; if(!ok(b,c,v)) continue;
+      o+=esc(seg.slice(q,m.index))+link(b,c,v,z,m[0]); q=m.index+m[0].length; if(b===lastB) lastEnd=st+m[0].length; }
+    return o+esc(seg.slice(q)); };
   for(const m of x.matchAll(R)){ const b=VRN[m[1].replace(/\s+/g,' ')]??VRN[m[1].replace(/\s+/g,'')]; const c=+m[2], v=+m[3], z=+m[4]||0;
     if(b==null||c<1||c>BOOKS[b].n||v<1) continue;
-    h+=esc(x.slice(k,m.index))+`<a class="vref" data-vr="${b}.${c}.${v}.${z>v?z:0}">${esc(m[0])}</a>`; k=m.index+m[0].length; }
-  return h+esc(x.slice(k)); }
+    h+=bare(x.slice(k,m.index),k)+link(b,c,v,z,m[0]); k=m.index+m[0].length; lastB=b; lastEnd=k; }
+  return h+bare(x.slice(k),k); }
 function vrLabel(id,en){ const [b,c,v,z]=String(id).split('.').map(Number); return `${en?BOOKS[b].eng.replace(/^(\d)(?=\D)/,'$1 '):BOOKS[b].ko} ${c}${v?':'+v+(z>v?'-'+z:''):''}`; }
 function cmtHTML(t){ t=String(t||''); const pl=t.replace(/\u0001[\d.]+\u0002|\u0003/g,''); if(pl.length>40&&(pl.match(/[\uFFFD\u0000-\u0008\u000E-\u001F]/g)||[]).length/pl.length>0.03) return `<p class="note">${TT('⚠️ 이 해설은 글자를 읽을 수 없어요. 잠긴(유료) 모듈이거나, 예전 버전으로 가져온 주석이에요. ⚙︎ 설정 › 📚 주석에서 지우고 다시 가져와 보세요.','⚠️ This note can’t be read. The module is locked (paid), or it was imported with an older version. Delete it in ⚙︎ Settings › 📚 Commentaries and import it again.')}</p>`;
   return t.split(/(\u0001[\d.]+\u0002[^\u0003]*\u0003)/).map(x=>{ const m=x.match(/^\u0001([\d.]+)\u0002([^\u0003]*)\u0003$/);
