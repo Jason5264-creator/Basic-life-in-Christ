@@ -354,6 +354,9 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 #appBible .mhtabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
 #appBible .mhtabs button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #appBible .mhtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible a.vref{color:#1f5fa8;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:600}
+#appBible #vrBody .vv{margin:6px 0;font-size:16.5px;line-height:1.75}
+#appBible #vrBody .vv sup{color:#a0703c;font-size:11px;font-weight:700;margin-right:4px}
 #appBible .mhs .ct{white-space:pre-line;font-size:15px;line-height:1.7;color:var(--ink);margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
 #appBible .cmtrow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
 #appBible .cmtrow span{flex:1;min-width:0}
@@ -665,7 +668,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .trw b
 <body class="app-note">
 <script>
 window.HUB = {
-  version:'2.3.58',
+  version:'2.3.59',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1341,6 +1344,7 @@ HUB.t = (s, kind) => {
 <div id="dock"><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
 <div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="tr">🌐 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
 <div id="mhPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mhPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-mhx>✕</button></div><div id="mhPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
+<div id="vrPop" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="vrTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-vrx>✕</button></div><div id="vrBody" style="overflow:auto;padding:4px 16px 18px"></div></div></div>
 <div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="xlPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="xlPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-trx>✕</button></div><div id="xlPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="aiPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="aiPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-aix>✕</button></div><div id="aiPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
@@ -2372,6 +2376,8 @@ function guideHTML_EN(back){
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
       <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> containing one.</li>
       <li>Select verses and tap <b>📚 Notes</b> — the imported commentary appears as a tab next to Matthew Henry. If it isn't in Korean, <b>🌐 View in Korean</b> translates it with Google.</li>
+      <li>Tap a <b>Bible reference</b> quoted in a commentary (blue underline, e.g. John 3:16) to see the verses in a <b>popup</b>, in the translation you are reading; <b>📖 Open in Bible</b> takes you to that chapter. References in Matthew Henry work too.</li>
+      <li>theWord commentaries saved in theWord's own editor format are read too. If a theWord commentary you imported earlier showed garbled text, <b>Delete</b> it in the list and import it again.</li>
       <li>Locked (paid, encrypted) modules can't be read. Use copyrighted commentaries for personal study only.</li>
       <li>Imported commentaries are stored on this phone only and are <b>not in backup files</b> — keep the original file. Remove one with <b>Delete</b> in the list.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
@@ -2645,6 +2651,8 @@ function guideHTML(){
     <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
       <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b></li>
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 가져온 주석이 매튜 헨리 옆 탭으로 나와요. 한국어가 아닌 주석은 <b>🌐 한국어로 보기</b>로 Google 번역해 볼 수 있어요.</li>
+      <li>주석에 인용된 <b>성경 구절</b>(파란 밑줄, 예: 요 3:16 · John 3:16)을 누르면 그 말씀이 <b>팝업</b>으로 떠요. 지금 고른 번역본 본문으로 보여 주고, <b>📖 성경에서 열기</b>로 그 장으로 갈 수 있어요. 매튜 헨리 주석의 구절 주소도 누를 수 있어요.</li>
+      <li>theWord 주석은 글자가 theWord 편집기 형식으로 저장된 경우도 읽어요. 예전에 가져왔을 때 글자가 깨졌던 theWord 주석은 목록에서 <b>삭제</b>한 뒤 다시 가져와 주세요.</li>
       <li>잠긴(유료 · 암호화) 모듈은 읽을 수 없어요. 저작권이 있는 주석은 개인 공부용으로만 써 주세요.</li>
       <li>가져온 주석은 이 폰에만 저장되고 <b>백업 파일에는 들어가지 않아요</b>. 원래 파일을 잘 보관하고, 필요 없으면 목록의 <b>삭제</b>로 지워요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
@@ -4454,21 +4462,50 @@ $('#xlPick').addEventListener('click',e=>{
    가져온 주석은 이 폰에만 저장하고, 📚 주석 창에서 매튜 헨리 옆 탭으로 보여요. */
 const cmtList=()=>LS.get('mv-cmts',[]);
 const MYB_IDX=new Map(MYB_NUM.map((n,i)=>[n,i]));
+/* 주석 속 성경 구절 링크: 글 안에 \u0001책.장.절.끝절\u0002보이는 글자\u0003 표시로 남겨 두었다가 화면에서 누를 수 있는 링크로 바꿔요 (책은 0부터) */
+const VRM=(b,c,v,v2,lab)=>(b>=0&&b<66&&c>0)?`\u0001${b}.${c}.${v||0}.${v2||0}\u0002${lab}\u0003`:lab;
+function twRef(url,lab){ const m=String(url).match(/id=(\d+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.(\d+)\.)?(\d+))?/); if(!m) return lab;
+  const v2=m[6]&&(!m[4]||(+m[4]===+m[1]&&+m[5]===+m[2]))?+m[6]:0; return VRM(+m[1]-1,+m[2],+m[3],v2,lab); }
 function htmlToText(t){ t=String(t||'');
-  t=t.replace(/<(script|style)[\s\S]*?<\/\1>/gi,'').replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/tr)\s*\/?>/gi,'\n').replace(/<\s*li[^>]*>/gi,'• ').replace(/<[^>]*>/g,'');
+  t=t.replace(/<(script|style)[\s\S]*?<\/\1>/gi,'');
+  // MyBible <a href="B:500 3:16">, MySword <a href="#b43.3.16">
+  t=t.replace(/<a\s[^>]*href\s*=\s*["']?(?:B:(\d+)\s+(\d+):(\d+)(?:-(\d+))?|#b(\d+)\.(\d+)\.(\d+)(?:-(\d+))?)[^>]*>([\s\S]*?)<\/a>/gi,(m,mb,mc,mv,mz,sb,sc,sv,sz,lab)=>{
+    const L=lab.replace(/<[^>]*>/g,''); if(mb!=null){ const b=MYB_IDX.get(+mb); return b===undefined?L:VRM(b,+mc,+mv,+mz||0,L); } return VRM(+sb-1,+sc,+sv,+sz||0,L); });
+  t=t.replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/tr)\s*\/?>/gi,'\n').replace(/<\s*li[^>]*>/gi,'• ').replace(/<[^>]*>/g,'');
   return deEnt(t).replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+function rtfGroupEnd(t,i){ let d=0; for(;i<t.length;i++){ const ch=t[i]; if(ch==='\\'){ i++; continue; } if(ch==='{') d++; else if(ch==='}'){ d--; if(!d) return i; } } return t.length-1; }
 function rtfToText(t){ t=String(t||''); if(!/^\s*\{?\\rtf|\\[a-z]+\d*[ \\{}]/.test(t)) return htmlToText(t);
   const cp=(t.match(/\\ansicpg(\d+)/)||[])[1], enc=cp==='949'?'euc-kr':cp==='936'?'gbk':cp==='932'?'shift_jis':cp==='1251'?'windows-1251':'windows-1252';
   let dec; try{ dec=new TextDecoder(enc); }catch(e){ dec=new TextDecoder('windows-1252'); }
+  // 하이퍼링크 {\field{\*\fldinst HYPERLINK "tw://bible.*?id=43.3.16"}{\fldrslt 요 3:16}} → 구절 표시
+  for(let k=0,i;(i=t.indexOf('{\\field',k))>=0;){ const e=rtfGroupEnd(t,i), g=t.slice(i,e+1), u=(g.match(/HYPERLINK\s+"([^"]*)"/)||[])[1]||'';
+    const r=g.indexOf('{\\fldrslt'), lab=r>=0?g.slice(r+9,rtfGroupEnd(g,r)):'';
+    const rep=/tw:\/\/bible|id=\d+\.\d+\.\d+/.test(u)?twRef(u,'{'+lab+'}'):'{'+lab+'}'; t=t.slice(0,i)+rep+t.slice(e+1); k=i+rep.length; }
   t=t.replace(/\{\\\*[^{}]*\}/g,'').replace(/\{\\(fonttbl|colortbl|stylesheet|info)[\s\S]*?\}\s*\}/g,'');
+  const uc0=/\\uc0\b/.test(t);
+  t=t.replace(/\\u(-?\d+)\s?(\\'[0-9a-f]{2}|\?)?/gi,(m,n,r)=>String.fromCharCode(n<0?+n+65536:+n)+(uc0&&r&&r!=='?'?r:''));
   t=t.replace(/((?:\\'[0-9a-f]{2})+)/gi,m=>dec.decode(new Uint8Array(m.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)))));
-  t=t.replace(/\\u(-?\d+)\??/g,(m,n)=>String.fromCharCode(n<0?+n+65536:+n));
   t=t.replace(/\\(par|line)\b ?/g,'\n').replace(/\\tab\b ?/g,' ').replace(/\\[a-zA-Z]+-?\d* ?/g,'').replace(/\\([{}\\])/g,'$1').replace(/[{}]/g,'');
-  return htmlToText(t); }
-async function blobText(x){                        // theWord: 압축된 칸이면 풀어서 글자로
+  return htmlToText(t.replace(/</g,'&lt;').replace(/>/g,'&gt;')); }
+/* theWord 편집기(TRichView) 형식: 항목 머리줄 "글꼴 줄수 문단 옵션 방식 꼬리표" 다음에 글자(옵션 8이면 UTF-16, 줄 끝 U+2029) */
+function rvfToText(u){
+  const s=new TextDecoder('latin1').decode(u), H=/(?:\r\n|\) |^)(-?\d+) (\d+) (-?\d+) (\d+) (\d+) (\d+|"[^"\r\n]*")\r\n/g, d16=new TextDecoder('utf-16le'), d8=new TextDecoder('windows-1252');
+  let out='', m;
+  while((m=H.exec(s))){ const st=+m[1], n=+m[2], opt=+m[4], tag=m[6]; let p=m.index+m[0].length;
+    if(st<0||!n){ H.lastIndex=p-2; continue; }
+    const lines=[];
+    for(let k=0;k<n;k++){
+      if(opt&8){ let q=p; while(q+1<u.length&&!(u[q]===0x29&&u[q+1]===0x20)) q+=2; lines.push(d16.decode(u.subarray(p,q))); p=q+2; }
+      else { let q=s.indexOf('\r\n',p); if(q<0) q=s.length; lines.push(d8.decode(u.subarray(p,q))); p=q+2; } }
+    let txt=lines.join('\n'); if(tag[0]==='"'&&/tw:\/\/bible/.test(tag)) txt=twRef(tag,txt);
+    out+=((opt&1)?'':'\n')+txt; H.lastIndex=p-2; }
+  return out.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+async function blobText(x){                        // theWord: 압축 · 편집기 형식이면 풀어서 글자로
   if(x==null) return ''; if(typeof x==='string') return x;
-  const u=x instanceof Uint8Array?x:new Uint8Array(x);
-  if(u[0]===0x78){ try{ return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); }catch(e){} }
+  const u=x instanceof Uint8Array?x:new Uint8Array(x); if(!u.length) return '';
+  if(u[0]===0x78&&(u[0]*256+u[1])%31===0){ try{ return await blobText(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())); }catch(e){} }
+  const head=new TextDecoder('latin1').decode(u.subarray(0,64));
+  if(/^-8 \d+ \d+\r\n|rvsDyna/.test(head)) return {rvf:rvfToText(u)};
   return decodeBuffer(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)); }
 async function parseCommentary(buf){
   const SQL=await loadSql(); let db;
@@ -4500,9 +4537,11 @@ async function parseCommentary(buf){
     } else if(has('bible_refs')&&has('content')){              // theWord
       fmt='theWord';
       const ccols=sqlCols(db,has('content')).map(x=>x.toLowerCase()), rcols=sqlCols(db,has('bible_refs')).map(x=>x.toLowerCase());
-      const body=new Map(); for(const r of q(`SELECT topic_id,${ccols.includes('data')?'data':'NULL'},${ccols.includes('data2')?'data2':'NULL'} FROM content`)){ let t=await blobText(r[1]); if(!t.trim()) t=await blobText(r[2]); body.set(+r[0],t); }
+      // 글자 칸에 다른 형식이 든 경우가 있어 바이트 그대로 꺼내요
+      const txt=t=>typeof t==='object'?t.rvf:rtfToText(t), body=new Map();
+      for(const r of q(`SELECT topic_id,${ccols.includes('data')?'CAST(data AS BLOB)':'NULL'},${ccols.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){ let t=txt(await blobText(r[1])); if(!String(t).trim()) t=txt(await blobText(r[2])); body.set(+r[0],t); }
       const fv=rcols.includes('fvi')?'fvi':rcols.includes('vi')?'vi':'NULL', tv=rcols.includes('tvi')?'tvi':fv;
-      for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,rtfToText(body.get(+tid)||''));
+      for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,body.get(+tid)||'');
       if(has('config')){ const cf=Object.fromEntries(q('SELECT name,value FROM config').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=cf['title']||cf['short.title']||cf['abbrev']||''; }
     } else throw new Error(TT('이 파일에서 주석을 찾지 못했어요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) 주석 파일인지 확인해 주세요.','No commentary found in this file. Please use an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary.'));
     books.forEach(L=>L.sort((x,y)=>x[0]-y[0]||x[1]-y[1]));
@@ -4563,7 +4602,7 @@ async function openMhPick(keys){
 }
 function mhRender(jump){
   const {b,c,v}=MHS, en=HUB.en, d=MH[b], ch=d.c[c-1], name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장');
-  const p=t=>`<p>${esc(t)}</p>`;
+  const p=t=>`<p>${vrAuto(t)}</p>`;
   let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>
     <p class="note" style="margin:0 2px 8px">${en?'Matthew Henry’s Concise Commentary (1706). Verses with your selection are highlighted.':'매튜 헨리(1662–1714)의 간추린 주석이에요. <b>영어 원문</b>이라, 해설마다 <b>🌐 한국어로 보기</b>를 누르면 Google 번역으로 읽을 수 있어요. 고른 구절이 든 해설은 테두리로 보여 줘요.'}</p>`;
   if(d.i&&d.i.length) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary>${d.i.map(p).join('')}${en?'':'<button data-mhxl="i">🌐 한국어로 보기</button>'}</details>`;
@@ -4578,6 +4617,39 @@ function mhRender(jump){
   const body=$('#mhPickBody'); body.innerHTML=h; body.scrollTop=0;
   if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
 }
+/* 주석 글 → 화면: 구절 표시와 글 속 "요 3:16" · "John 3:16" 같은 주소를 누를 수 있는 링크로 */
+const EN_AB='Gen Ge Gn|Exod Ex Exo|Lev Le Lv|Num Nu Nm Nb|Deut Dt De|Josh Jos Jsh|Judg Jdg Jg|Ruth Ru Rth|1Sam 1Sa 1Sm|2Sam 2Sa 2Sm|1Kgs 1Ki 1Kin 1Kings|2Kgs 2Ki 2Kin 2Kings|1Chr 1Ch 1Chron|2Chr 2Ch 2Chron|Ezra Ezr|Neh Ne|Esth Est Es|Job Jb|Ps Psa Psalm Psalms Pss|Prov Pr Prv|Eccl Ecc Ec Qoh|Song Sng SS Cant|Isa Is|Jer Je Jr|Lam La|Ezek Eze Ezk|Dan Da Dn|Hos Ho|Joel Jl|Amos Am|Obad Ob|Jonah Jon Jnh|Mic Mc|Nah Na|Hab Hb|Zeph Zep Zp|Hag Hg|Zech Zec Zc|Mal Ml|Matt Mt Mat|Mark Mk Mr Mar|Luke Lk Lu Luk|John Jn Jhn Joh|Acts Ac Act|Rom Ro Rm|1Cor 1Co|2Cor 2Co|Gal Ga|Eph Ep|Phil Php Pp|Col Co|1Thess 1Th 1Thes|2Thess 2Th 2Thes|1Tim 1Ti|2Tim 2Ti|Titus Tit Ti|Phlm Phm Philem|Heb He|Jas Jm Jam|1Pet 1Pe 1Pt|2Pet 2Pe 2Pt|1John 1Jn 1Jo|2John 2Jn 2Jo|3John 3Jn 3Jo|Jude Jud Jd|Rev Re Rv'.split('|');
+let VRN=null, VRRE=null;
+function vrRe(){ if(VRRE) return VRRE; VRN={};
+  const put=(n,b)=>{ n=String(n||'').trim(); if(!n) return; VRN[n]=b; const m=n.match(/^([1-3])\s?(\D.*)$/); if(m){ VRN[m[1]+' '+m[2]]=b; VRN[m[1]+m[2]]=b; } };
+  BOOKS.forEach((B,b)=>{ [B.ko,B.ab,...B.al,B.en,B.eng,...EN_AB[b].split(' ')].forEach(n=>put(n,b)); });
+  put('Song of Solomon',21); put('Song of Songs',21); put('Revelation',65); put('Psalms',18);
+  const names=Object.keys(VRN).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s?'));
+  return VRRE=new RegExp(`(?<![\\p{L}\\d])(${names.join('|')})\\.?\\s?(\\d{1,3})\\s?:\\s?(\\d{1,3})(?:\\s?[-–~]\\s?(\\d{1,3})(?!\\s?:))?`,'gu'); }
+function vrAuto(x){ x=String(x||''); const R=vrRe(); let h='', k=0;
+  for(const m of x.matchAll(R)){ const b=VRN[m[1].replace(/\s+/g,' ')]??VRN[m[1].replace(/\s+/g,'')]; const c=+m[2], v=+m[3], z=+m[4]||0;
+    if(b==null||c<1||c>BOOKS[b].n||v<1) continue;
+    h+=esc(x.slice(k,m.index))+`<a class="vref" data-vr="${b}.${c}.${v}.${z>v?z:0}">${esc(m[0])}</a>`; k=m.index+m[0].length; }
+  return h+esc(x.slice(k)); }
+function vrLabel(id,en){ const [b,c,v,z]=String(id).split('.').map(Number); return `${en?BOOKS[b].eng.replace(/^(\d)(?=\D)/,'$1 '):BOOKS[b].ko} ${c}${v?':'+v+(z>v?'-'+z:''):''}`; }
+function cmtHTML(t){ return String(t||'').split(/(\u0001[\d.]+\u0002[^\u0003]*\u0003)/).map(x=>{ const m=x.match(/^\u0001([\d.]+)\u0002([^\u0003]*)\u0003$/);
+  return m?`<a class="vref" data-vr="${m[1]}">${esc(m[2].trim()||vrLabel(m[1],HUB.en))}</a>`:vrAuto(x); }).join(''); }
+const cmtPlain=t=>String(t||'').replace(/\u0001[\d.]+\u0002|\u0003/g,'');
+let VR=null;
+function openVr(id){ const [b,c,v,z]=String(id).split('.').map(Number), en=HUB.en; if(!(b>=0&&b<66)) return; VR={b,c,v};
+  const vs=BIBLE?versesIn(b,c,v||1,z>v?z:(v||(v===0?999:1)),BIBLE):[];
+  $('#vrTitle').textContent='📖 '+vrLabel(id,en);
+  $('#vrBody').innerHTML=(vs.length?vs.map(([n,t])=>`<p class="vv"><sup>${n}</sup>${esc(cleanT(t))}</p>`).join(''):`<p class="note">${en?'This translation has no text for this passage.':'이 번역본에는 이 구절 본문이 없어요.'}</p>`)
+    +`<p class="note" style="font-size:12px;margin:8px 0 12px">${esc(trName(TRID))}</p><button class="big" data-vrgo>📖 ${en?'Open in Bible':'성경에서 열기'}</button>`;
+  $('#vrPop').classList.remove('hidden'); $('#vrBody').scrollTop=0; history.pushState({vrp:1},''); }
+function closeVrNow(){ $('#vrPop').classList.add('hidden'); }
+window.addEventListener('popstate',()=>{ if(!$('#vrPop').classList.contains('hidden')&&!(history.state&&history.state.vrp)) closeVrNow(); });
+$('#vrPop').addEventListener('click',e=>{
+  if(e.target===$('#vrPop')||e.target.closest('[data-vrx]')){ if(history.state&&history.state.vrp) history.back(); else closeVrNow(); return; }
+  if(e.target.closest('[data-vrgo]')&&VR){ const {b,c,v}=VR, mh=!$('#mhPick').classList.contains('hidden'); let n=0;
+    if(history.state&&history.state.vrp) n++; if(mh) n++; if(SEL) n++;
+    closeVrNow(); closeMhNow(); if(n) history.go(-n); setTimeout(()=>{ if(SEL) selEnd(); openChapter(b,c,v||undefined); },n?200:0); }
+});
 function cmtTabs(){ const L=cmtList(); if(!L.length) return '';
   return `<div class="mhtabs">${[{id:'mh',name:HUB.en?'Matthew Henry':'매튜 헨리'},...L].map(x=>`<button class="${MHS.src===x.id?'on':''}" data-mhsrc="${x.id}">${esc(x.name)}</button>`).join('')}</div>`; }
 const CMT={};
@@ -4588,13 +4660,13 @@ async function cmtRender(jump){
   const E=d.e.filter(x=>x[0]<=c&&c<=x[2]);
   const inR=x=>(c>x[0]||v>=x[1])&&(c<x[2]||v<=x[3]);
   let hit=-1, best=1e9; if(v) E.forEach((x,i)=>{ if(x[1]===0) return; const w=(x[2]-x[0])*1000+(x[3]-x[1]); if(inR(x)&&w<best){ best=w; hit=i; } });
-  const tr=t=>!en&&!/[가-힣]/.test(t.slice(0,400));
+  const tr=t=>!en&&!/[가-힣]/.test(cmtPlain(t).slice(0,400));
   let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<N?'':'disabled'}>›</button></div>`;
-  if(d.i) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary><div class="ct">${esc(d.i)}</div>${tr(d.i)?'<button data-mhxl="i">🌐 한국어로 보기</button>':''}</details>`;
+  if(d.i) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary><div class="ct">${cmtHTML(d.i)}</div>${tr(d.i)?'<button data-mhxl="i">🌐 한국어로 보기</button>':''}</details>`;
   if(!E.length) h+=`<p class="note">${en?'This commentary has no notes for this chapter.':'이 주석에는 이 장의 해설이 없어요.'}</p>`;
   E.forEach((x,i)=>{ const [c1,v1,c2,v2,t]=x;
     const lab = v1===0 ? (en?'Chapter notes':'이 장 해설') : c1!==c2 ? (en?`${c1}:${v1}–${c2}:${v2}`:`${c1}:${v1}–${c2}:${v2}`) : (v1===v2?(en?'Verse '+v1:v1+'절'):(en?`Verses ${v1}–${v2}`:`${v1}–${v2}절`));
-    h+=`<div class="mhs${i===hit?' on':''}"><h5>${lab}</h5><div class="ct">${esc(t)}</div>${tr(t)?`<button data-mhxl="${i}">🌐 한국어로 보기</button>`:''}</div>`; });
+    h+=`<div class="mhs${i===hit?' on':''}"><h5>${lab}</h5><div class="ct">${cmtHTML(t)}</div>${tr(t)?`<button data-mhxl="${i}">🌐 한국어로 보기</button>`:''}</div>`; });
   h+=`<p class="note" style="margin-top:14px;font-size:12px">${esc(info?info.name:'')} · ${esc(info?info.fmt:'')} — ${en?'imported file, kept on this phone only':'가져온 파일 · 이 폰에만 저장'}</p>`;
   MHS.E=E; body.innerHTML=h; body.scrollTop=0;
   if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
@@ -4604,13 +4676,14 @@ async function mhShow(jump){
   else await cmtRender(jump); }
 function closeMhNow(){ $('#mhPick').classList.add('hidden'); }
 function closeMh(){ if(history.state&&history.state.vmh) history.back(); else closeMhNow(); }
-window.addEventListener('popstate',()=>{ if(!$('#mhPick').classList.contains('hidden')) closeMhNow(); });
+window.addEventListener('popstate',()=>{ if(!$('#mhPick').classList.contains('hidden')&&!(history.state&&(history.state.vmh||history.state.vrp))) closeMhNow(); });
 $('#mhPick').addEventListener('click',async e=>{
   if(e.target===$('#mhPick')||e.target.closest('[data-mhx]')){ closeMh(); return; }
+  const vr=e.target.closest('[data-vr]'); if(vr){ e.preventDefault(); openVr(vr.dataset.vr); return; }
   const sb=e.target.closest('[data-mhsrc]'); if(sb){ MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
   const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; await mhShow(false); return; }
   const x=e.target.closest('[data-mhxl]'); if(x){ const i=x.dataset.mhxl;
-    const t = MHS.src!=='mh' ? (i==='i'?CMT[MHS.src+':'+MHS.b].i:MHS.E[+i][4]) : (()=>{ const d=MH[MHS.b]; return (i==='i'?d.i:d.c[MHS.c-1][1][+i][2]).join('\n\n'); })();
+    const t = MHS.src!=='mh' ? cmtPlain(i==='i'?CMT[MHS.src+':'+MHS.b].i:MHS.E[+i][4]) : (()=>{ const d=MH[MHS.b]; return (i==='i'?d.i:d.c[MHS.c-1][1][+i][2]).join('\n\n'); })();
     window.open(`https://translate.google.com/?sl=auto&tl=ko&text=${encodeURIComponent(t.slice(0,4800))}&op=translate`,'_blank','noopener'); }
 });
 
@@ -4785,7 +4858,7 @@ function openCard(keys){
 }
 function closeCardNow(){ $('#cardView').classList.add('hidden'); CARD=null; }
 function closeCard(){ if(history.state&&history.state.vcard) history.back(); else closeCardNow(); }
-window.addEventListener('popstate',()=>{ if(CARD){ closeCardNow(); return; } if(SEL && !(history.state&&history.state.vsel)) selEnd(); });
+window.addEventListener('popstate',()=>{ if(CARD){ closeCardNow(); return; } if(SEL && !(history.state&&(history.state.vsel||history.state.vmh||history.state.vrp))) selEnd(); });
 function saveCardPrefs(){ const {bg,font,size,dim,scale,name,num}=CARD; LS.set('mv-card',{bg:bg==='photo'?'dawn':bg,font,size,dim,scale,name,num}); }
 function renderCardUI(){
   const c=CARD, L=x=>HUB.en?x[1]:x[0];
