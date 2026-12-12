@@ -748,7 +748,7 @@ body.prtopen{overflow:hidden}
 #appBible .inkrd{gap:8px;font-size:14px;margin:4px 0 10px;cursor:pointer}
 #appBible .inkrd input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 #appBible #inkLay canvas{position:absolute;left:0;top:0}
-#appBible #inkH{mix-blend-mode:multiply}
+#appBible #inkH,#appBible #inkL.hl{mix-blend-mode:multiply}
 #appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
 #appBible #inkBar.hidden{display:none}
 #appBible #dock #inkBar button{flex:none;max-width:none;width:32px;height:34px;padding:0;gap:0;border-radius:50%;border:2px solid transparent;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
@@ -1034,7 +1034,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.104',
+  version:'2.3.105',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1788,7 +1788,7 @@ HUB.t = (s, kind) => {
   </section>
 </main>
 
-<div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas></div>
+<div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas><canvas id="inkL"></canvas></div>
 <div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
 <div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="pr">🖨 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
@@ -6203,12 +6203,13 @@ if(INK.tool==='e') INK.tool='hl';
 const INKS=new Map();   // 장 키 → 저장된 항목들
 const inkCfg=t=>{ const d=INK_B[t]||INK_B.sg, c=INK.cfg[t]||{}; return {c:c.c||d.c, m:c.m||1, o:c.o!=null?c.o:d.o, ln:c.ln||(t==='hl'?'line':'free')}; };   // ln: 자유선 free · 일직선 line
 const inkNorm=it=>{ if(it.t==='h'){ it.t='hl'; if(it.o==null) it.o=.45; } else if(it.t==='p'){ it.t='sg'; if(it.o==null) it.o=1; } return it; };   // 예전 기록(h · p)도 그대로 보여요
-const inkLay=$('#inkLay'), inkH=$('#inkH'), inkP=$('#inkP'), inkS=document.createElement('canvas');   // inkS: 한 줄씩 그려 합치는 밑그림
+const inkLay=$('#inkLay'), inkH=$('#inkH'), inkP=$('#inkP'), inkL=$('#inkL'), inkS=document.createElement('canvas');
+let inkLx; try{ inkLx=inkL.getContext('2d',{desynchronized:true}); }catch(e){} if(!inkLx) inkLx=inkL.getContext('2d');   // 긋는 중인 줄만 따로, 바로 화면에 (지연 줄이기)   // inkS: 한 줄씩 그려 합치는 밑그림
 const inkGrain=(()=>{ const c=document.createElement('canvas'); c.width=c.height=40; const g=c.getContext('2d'); let z=11; const r=()=>(z=(z*16807)%2147483647)/2147483647;
   for(let i=0;i<520;i++){ g.fillStyle=`rgba(0,0,0,${(.3+r()*.7).toFixed(2)})`; g.fillRect(Math.floor(r()*40),Math.floor(r()*40),r()<.35?2:1,1); } return c; })();
 const inkCk=k=>{ const [b,c]=k.split('.'); return `${TRID}:${b}.${c}`; };
 function inkSize(){ const d=devicePixelRatio||1, W=innerWidth, H=innerHeight;
-  for(const c of [inkH,inkP,inkS]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.style.width=W+'px'; c.style.height=H+'px'; c.getContext('2d').setTransform(d,0,0,d,0,0); } }
+  for(const c of [inkH,inkP,inkS,inkL]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.style.width=W+'px'; c.style.height=H+'px'; c.getContext('2d').setTransform(d,0,0,d,0,0); } }
 function inkLineW(t){ const fs=+LS.get('mv-fs',19)||19, b=INK_B[t]||INK_B.sg; return Math.max(1,Math.round(b.w*fs*inkCfg(t).m*10)/10); }
 function inkLine(ctx,c,w,t,pts){
   ctx.strokeStyle=ctx.fillStyle=c; ctx.lineWidth=w; ctx.lineCap=t==='hl'?'butt':'round'; ctx.lineJoin='round';
@@ -6263,7 +6264,12 @@ function inkRedraw(){ const h=inkH.getContext('2d'), q=inkP.getContext('2d'), W=
       for(const r of g.rects){ if(r.bottom<0||r.top>H) continue; const pad=r.height*.08, hh=Math.min(r.height,(r.height)*f); h.fillRect(r.left,Math.max(r.top,r.bottom-pad-hh),r.width,hh); } h.restore(); }
     else if(g.R.bottom>-200&&g.R.top<H+200) inkPath(it.t==='hl'?h:q,it.c,g.w,it.t,g.pts,it.o); }
   for(const s of INK.strokes) inkPath(s.t==='hl'?h:q,s.c,s.w,s.t,inkScr(s),s.o);
-  const C=INK.cur; if(C&&C.t!=='e') inkPath(C.t==='hl'?h:q,C.c,C.w,C.t,inkScr(C.ln==='line'&&C.pts.length>1?{pts:inkSnap(C)}:C),C.o); }   // 일직선은 그리는 동안 고무줄처럼 보여요
+  inkLive(); }
+function inkLive(pred){   // 긋는 중인 줄: 이것만 다시 그려서 펜을 바로 따라와요 (일직선은 고무줄처럼)
+  const W=innerWidth, H=innerHeight; inkLx.clearRect(0,0,W,H); const C=INK.cur; if(!C||C.t==='e') return;
+  inkL.classList.toggle('hl',C.t==='hl');
+  let pts=inkScr(C.ln==='line'&&C.pts.length>1?{pts:inkSnap(C)}:C); if(pred&&pred.length&&C.ln!=='line') pts=pts.concat(pred);   // 펜이 갈 곳을 조금 앞서 그려요
+  inkPath(inkLx,C.c,C.w,C.t,pts,C.o); }
 /* 저장 · 불러오기 */
 const inkSaveT={};
 function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>{}); },300); }
@@ -6415,8 +6421,14 @@ inkLay.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0) return;
   try{ inkLay.setPointerCapture(e.pointerId); }catch(err){}
   const t=INK.tool, P=inkCfg(t); INK.cur={t,c:P.c,o:P.o,m:P.m,ln:P.ln,w:inkLineW(t),pts:[[e.clientX,e.clientY+scrollY]],id:e.pointerId,pt:e.pointerType};
-  if(t==='e') inkErase(e.clientX,e.clientY); else inkRedraw();
+  if(t==='e') inkErase(e.clientX,e.clientY); else inkLive();
 });
+const INK_RAW='onpointerrawupdate' in window;   // 되는 브라우저는 더 빠른 pointerrawupdate로 점을 받아요
+function inkAddPts(e){ const s=INK.cur; if(!s||s.id!==e.pointerId||s.t==='e') return false;
+  const ce=e.getCoalescedEvents?e.getCoalescedEvents():[]; for(const ev of (ce.length?ce:[e])) s.pts.push([ev.clientX,ev.clientY+scrollY]);
+  let pr=[]; try{ pr=(e.getPredictedEvents?e.getPredictedEvents():[]).slice(-2).map(ev=>[ev.clientX,ev.clientY]); }catch(err){}
+  inkLive(pr); return true; }
+if(INK_RAW) inkLay.addEventListener('pointerrawupdate',e=>{ if(INK.on&&INK.cur&&INK.cur.id===e.pointerId&&!INK.pan){ INK.cur.raw=true; inkAddPts(e); } });
 inkLay.addEventListener('pointermove',e=>{
   if(!INK.on) return;
   if(INK.fp.has(e.pointerId)){ const f=INK.fpan; if(!f) return; if(INK.cur&&INK.cur.pt==='pen'){ INK.fpan=null; return; }
@@ -6426,8 +6438,7 @@ inkLay.addEventListener('pointermove',e=>{
   if(INK.pan&&INK.ptr.size>=2){ const ps=[...INK.ptr.values()], y=(ps[0].y+ps[1].y)/2; window.scrollBy(0,INK.pan.y-y); INK.pan.y=y; return; }
   const s=INK.cur; if(!s||s.id!==e.pointerId) return;
   if(s.t==='e'){ inkErase(e.clientX,e.clientY); return; }
-  for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e])) s.pts.push([ev.clientX,ev.clientY+scrollY]);
-  inkRedraw();
+  if(!s.raw) inkAddPts(e);   // rawupdate가 안 오면 여기서
 });
 const inkUp=e=>{
   if(INK.fp.has(e.pointerId)){ INK.fp.delete(e.pointerId); const f=INK.fpan; if(!INK.fp.size){ INK.fpan=null; if(f&&e.type==='pointerup'&&performance.now()-f.t<80) inkFlick(f.v); } return; }
