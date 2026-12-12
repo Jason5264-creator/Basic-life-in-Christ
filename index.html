@@ -895,7 +895,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.90',
+  version:'2.3.91',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2830,7 +2830,7 @@ function guideHTML_EN(back){
     <ul><li>Send the file to yourself (chat app, Google Drive, email…) and <b>save/download</b> it on the phone, then pick it in 📥 Import a Bible.</li></ul>
     <h4>📥 Import commentary files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
-      <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, or a <b>.zip</b> / <b>.gz</b> containing one.</li>
+      <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b> · <b>Bethlehem Bible</b> <b>.cdb</b> (e.g. Korean commentaries such as 만나주석), or a <b>.zip</b> / <b>.gz</b> containing one.</li>
       <li>While importing, the progress — and, if it fails, the reason — stays under the import button.</li>
       <li>Korean text written in older (ANSI) form is read as Korean, and Korean book names (e.g. 요 3:16) link in English mode too.</li>
       <li>Select verses and tap <b>📚 Notes</b> — pick the commentary (Matthew Henry or one you imported) from the <b>menu at the top of the window</b>; it stays there while you scroll. Open the menu and <b>press and hold a commentary, then drag it up or down</b> to change the order.</li>
@@ -3140,7 +3140,7 @@ function guideHTML(){
     <ul><li>카카오톡 <b>나와의 채팅</b>, 구글 드라이브, 이메일 등으로 파일을 보내고 폰에 <b>저장(다운로드)</b>해요. 그다음 📥 성경책 가져오기에서 그 파일을 골라요.</li></ul>
     <h4>📥 주석 파일 가져오기</h4>
     <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
-      <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b>, 그리고 그 파일이 든 <b>.zip</b> · <b>.gz</b></li>
+      <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b> · <b>베들레헴 성경</b> <b>.cdb</b>(만나주석 같은 한국어 주석), 그리고 그 파일이 든 <b>.zip</b> · <b>.gz</b></li>
       <li>가져오는 동안 진행 상황과, 실패하면 그 이유가 가져오기 버튼 아래에 계속 보여요.</li>
       <li>옛 방식(ANSI)으로 저장된 한국어 글도 한국어로 읽어요. 이상한 로마자 같은 글자가 보이던 주석은 지우고 다시 가져와 주세요.</li>
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 창 <b>맨 위 메뉴</b>에서 주석(매튜 헨리 · 가져온 주석)을 바로 골라요. 아래로 내려 읽어도 메뉴는 위에 그대로 있어요. 메뉴를 열고 주석을 <b>꾹 눌러 위아래로 끌면</b> 순서를 바꿀 수 있어요.</li>
@@ -3803,8 +3803,10 @@ async function unzipFirst(buf){              // zip 안의 첫 성경 파일 꺼
   if(e<0) throw new Error('zip');
   let p=dv.getUint32(e+16,true); const n=dv.getUint16(e+10,true), files=[];
   for(let k=0;k<n;k++){ const meth=dv.getUint16(p+10,true), csz=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
-    const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)); files.push({name,meth,csz,off}); p+=46+nl+xl+cl; }
-  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|bdb|txt|cmtx|twm)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
+    const fl=dv.getUint16(p+8,true), nb=u.subarray(p+46,p+46+nl); let name;     // 한국어(CP949) 이름도 바르게
+    if(fl&0x800) name=new TextDecoder().decode(nb); else { try{ name=new TextDecoder('utf-8',{fatal:true}).decode(nb); }catch(_){ try{ name=new TextDecoder('euc-kr').decode(nb); }catch(__){ name=new TextDecoder().decode(nb); } } }
+    files.push({name,meth,csz,off}); p+=46+nl+xl+cl; }
+  const f=files.find(f=>/\.(ont|ot|nt|bblx|mybible|sqlite3|db|bdb|cdb|sdb|txt|cmtx|twm)$/i.test(f.name))||files.find(f=>!f.name.endsWith('/'));
   if(!f) throw new Error('zip');
   const lo=f.off, start=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true), data=u.slice(start,start+f.csz);
   const out = f.meth===0 ? data.buffer : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
@@ -5124,7 +5126,13 @@ async function parseCommentary(buf){
       const fv=rcols.includes('fvi')?'fvi':rcols.includes('vi')?'vi':'NULL', tv=rcols.includes('tvi')?'tvi':fv;
       for(const [tid,bi,ci,a,z] of q(`SELECT topic_id,bi,ci,${fv},${tv} FROM bible_refs`)) add(+bi-1,ci,a,ci,z,body.get(+tid)||'');
       if(has('config')){ const cf=Object.fromEntries(q('SELECT name,value FROM config').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=cf['title']||cf['short.title']||cf['abbrev']||''; }
-    } else throw new Error(TT('이 파일에서 주석을 찾지 못했어요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) 주석 파일인지 확인해 주세요.','No commentary found in this file. Please use an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary.'));
+    } else if(findVerseTable(db,tabs)){                                     // 베들레헴 성경 주석(.cdb): Bible(book, chapter, verse, btext) — HTML
+      fmt=TT('베들레헴','Bethlehem'); const vt=findVerseTable(db,tabs); let k=0;
+      for(const [b,c,v,t] of q(`SELECT "${vt.b}","${vt.c}","${vt.v}","${vt.x}" FROM "${vt.t}" ORDER BY "${vt.b}","${vt.c}","${vt.v}"`)){
+        if(!title&&+b===1&&+c===1){ const m=String(t||'').match(/^\s*<b>([^<]{2,40})<\/b>\s*<br>/i); if(m) title=m[1]; }
+        add(+b-1,c,v,c,v,htmlToText(t));
+        if(++k%4000===0){ cmtProg(TT(`주석을 읽는 중… ${k.toLocaleString()}개`,`Reading the commentary… ${k.toLocaleString()}`)); await new Promise(r=>setTimeout(r,0)); } }
+    } else throw new Error(TT('이 파일에서 주석을 찾지 못했어요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) · 베들레헴(.cdb) 주석 파일인지 확인해 주세요.','No commentary found in this file. Please use an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3), theWord (.cmt.twm) or Bethlehem (.cdb) commentary.'));
     books.forEach(L=>L.sort((x,y)=>x[0]-y[0]||x[1]-y[1]));
     return {books,intro,count:n,fmt,title:tidy(String(title||'')).slice(0,60)};
   } finally { db.close(); }
@@ -5140,10 +5148,10 @@ async function importCommentary(file){
     u=new Uint8Array(buf.slice(0,4));
     if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; u=new Uint8Array(buf.slice(0,4)); }
     if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); name=name.replace(/\.gz$/i,''); }
-    if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('주석 모듈 파일이 아니거나 잠긴 파일이에요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) 파일을 골라 주세요.','Not a commentary module, or it is locked. Please choose an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) file.'));
+    if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('주석 모듈 파일이 아니거나 잠긴 파일이에요. e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm) · 베들레헴(.cdb) 파일을 골라 주세요.','Not a commentary module, or it is locked. Please choose an e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3), theWord (.cmt.twm) or Bethlehem (.cdb) file.'));
     const r=await parseCommentary(buf);
     if(!r.count) throw new Error(TT('주석 내용을 찾지 못했어요.','No commentary entries were found.'));
-    const id='c'+Date.now().toString(36), nm=r.title||name.replace(/\.(cmtx|cmt\.mybible|mybible|commentaries\.sqlite3|sqlite3|cmt\.twm|twm|zip|gz)$/i,'');
+    const id='c'+Date.now().toString(36), nm=r.title||name.replace(/\.(cdb|cmtx|cmt\.mybible|mybible|commentaries\.sqlite3|sqlite3|cmt\.twm|twm|zip|gz)$/i,'');
     for(let b=0;b<66;b++) if(r.books[b].length||r.intro[b]) await idbSet(`cmt:${id}:${b}`,{e:r.books[b],i:r.intro[b]});
     const L=cmtList(); L.push({id,name:nm,fmt:r.fmt,count:r.count,books:r.books.map((x,i)=>x.length||r.intro[i]?1:0).join('')}); LS.set('mv-cmts',L); LS.set('mv-cmtsel',id);
     cmtCard(); cmtProg(TT(`✅ 주석을 가져왔어요: ${nm} (${r.count.toLocaleString()}개 해설)`,`✅ Commentary added: ${nm} (${r.count.toLocaleString()} notes)`),'ok');
@@ -5153,10 +5161,10 @@ function cmtCard(){
   const el=$('#cmtCard'); if(!el) return; const L=cmtList();
   el.innerHTML=`<h3>${TT('📚 주석','📚 Commentaries')}</h3>
     ${cmtAll().map(x=>{ if(x.id==='mh') return `<div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>`; const c=L.find(y=>y.id===x.id); return `<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`; }).join('')}
-    <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord)')}<input type="file" id="cmtFile" hidden></label>
+    <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord · 베들레헴)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord · Bethlehem)')}<input type="file" id="cmtFile" hidden></label>
     ${L.length?fbBtn('cmt'):''}
     <p id="cmtStat" class="note cmtstat" hidden></p>
-    <p class="note">${TT('e-Sword(.cmtx), MySword(.cmt.mybible), MyBible(.commentaries.SQLite3), theWord(.cmt.twm) 주석 파일과 그 .zip을 고를 수 있어요. 가져온 주석은 이 폰에만 저장되고, 구절을 고른 뒤 <b>📚 주석</b>을 누르면 창 맨 위 메뉴에서 골라 볼 수 있어요. 잠긴(유료) 모듈은 읽을 수 없고, 저작권이 있는 주석은 개인 공부용으로만 써 주세요. 백업 파일에는 들어가지 않으니 원래 파일을 잘 보관해 주세요.','Choose e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary files, or a .zip of one. Imported commentaries stay on this phone and can be picked from the menu at the top of the window when you select a verse and tap <b>📚 Notes</b>. Locked (paid) modules can’t be read; use copyrighted commentaries for personal study only. They are not included in backups, so keep the original file.')}</p>`;
+    <p class="note">${TT('e-Sword(.cmtx), MySword(.cmt.mybible), MyBible(.commentaries.SQLite3), theWord(.cmt.twm), 베들레헴 성경(.cdb) 주석 파일과 그 .zip을 고를 수 있어요. 가져온 주석은 이 폰에만 저장되고, 구절을 고른 뒤 <b>📚 주석</b>을 누르면 창 맨 위 메뉴에서 골라 볼 수 있어요. 잠긴(유료) 모듈은 읽을 수 없고, 저작권이 있는 주석은 개인 공부용으로만 써 주세요. 백업 파일에는 들어가지 않으니 원래 파일을 잘 보관해 주세요.','Choose e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3), theWord (.cmt.twm) or Bethlehem Bible (.cdb) commentary files, or a .zip of one. Imported commentaries stay on this phone and can be picked from the menu at the top of the window when you select a verse and tap <b>📚 Notes</b>. Locked (paid) modules can’t be read; use copyrighted commentaries for personal study only. They are not included in backups, so keep the original file.')}</p>`;
   $('#cmtFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) importCommentary(f); };
 }
 $('#vSet').addEventListener('click',async e=>{
