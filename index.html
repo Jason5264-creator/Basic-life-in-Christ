@@ -536,6 +536,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .dshint{margin:2px 2px 8px;font-size:12.5px;color:var(--muted)}
 #appBible #trpList .trp,#appBible .mhmenu button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #appBible .dsort .dragging{background:var(--paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;border-radius:12px;outline:2px solid var(--accent)}
+#appBible .aiq{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}#appBible .aiqh{display:flex;align-items:center;gap:4px;width:100%;text-align:left;padding:12px;font-size:15px;font-weight:600}#appBible .aiqh i{margin-left:auto;font-style:normal;font-size:12px;opacity:.6;transition:transform .2s}#appBible .aiq.open .aiqh i{transform:rotate(180deg)}#appBible .aiqst{font-weight:400;opacity:.7}#appBible .aiqb{padding:0 12px 12px}#appBible .aiqb textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;resize:vertical}#appBible .aiqrow{margin-top:8px;display:flex;justify-content:flex-end}#appBible .aiqrs{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}#appBible .aiqrs[hidden]{display:none}
 #appBible .trp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:16px;border-bottom:1px solid var(--line)}
 #appBible .trp small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 #appBible .trp .ck{flex:none;width:22px;color:var(--accent);font-weight:800}
@@ -896,7 +897,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.94',
+  version:'2.3.95',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2781,6 +2782,7 @@ function guideHTML_EN(back){
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
       <li><b>📝 Write</b> puts the selected verses straight into a Basic Life note. In the window, tap a <b>Word</b> tag (Reading · Listening · Memory · Study · Meditation) or a <b>Prayer</b> tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag): a <b>new entry</b> with that tag opens with the reference and text already filled in, so you can go on writing what you learned or your prayer. If you close it without writing more, it is still saved with the verse (delete it with 🗑 if you don’t need it).</li>
       <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty (e.g. Gemini, or a phone app), just paste it. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
+      <li><b>✏️ Write my own question</b> (top of the AI window): change the default question to your own words, e.g. "Explain this passage to a 10-year-old." The verses you picked always go in front of it. Your question is saved and used every time until you tap <b>↺ Back to the default question</b>.</li>
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
         <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
           <li>The New Testament follows the <b>Textus Receptus</b> (like the KJV). Data: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0.</li></ul></li>
@@ -3090,6 +3092,7 @@ function guideHTML(){
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>📝 노트</b>: 고른 구절을 베이식 Life 노트에 바로 적어요. 창에서 <b>말씀</b>(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 <b>기도</b>(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 중 하나를 누르면, 그 태그로 <b>새 기록</b>이 열리고 장절과 본문이 미리 들어가 있어요. 이어서 깨달은 점이나 기도를 적으면 돼요. 아무것도 적지 않고 닫아도 구절이 든 기록으로 저장돼요(필요 없으면 🗑로 지워요).</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
+      <li><b>✏️ 질문 직접 쓰기</b>(AI 창 맨 위): 기본 질문 대신 내가 쓴 질문으로 물을 수 있어요. 예) "이 본문을 초등학생도 알아듣게 설명해 주세요." 고른 구절은 늘 질문 앞에 함께 들어가요. 쓴 질문은 저장되어 다음에도 그대로 쓰이고, <b>↺ 기본 질문으로 되돌리기</b>를 누르면 다시 기본 질문이 돼요.</li>
       <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요.
         <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
           <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
@@ -5776,31 +5779,55 @@ async function fbRestore(file){
 
 /* 🤖 AI에게 묻기: 고른 구절의 뜻 · 원어를 Claude · ChatGPT · Gemini에서 풀어 보기 */
 let AIK=null;
-function aiPrompt(keys){
-  const xs=selTexts(keys), ot=keys.some(k=>+k.split('.')[0]<39), nt=keys.some(k=>+k.split('.')[0]>=39);
+function aiAsk(keys){   // 기본 질문 (본문 아래에 붙는 부분)
+  const ot=keys.some(k=>+k.split('.')[0]<39), nt=keys.some(k=>+k.split('.')[0]>=39);
   const orig=HUB.en ? (ot&&nt?'Hebrew/Greek':ot?'Hebrew (or Aramaic)':'Greek') : (ot&&nt?'히브리어 · 헬라어':ot?'히브리어(또는 아람어)':'헬라어');
-  const body=xs.map(x=>`${xs.length>1?x.v+(x.ve?'-'+x.ve:'')+' ':''}${x.t}`).join('\n').slice(0,5000);
   return HUB.en
-    ? `Please help me understand this Bible passage.\n\n${selRef(keys)} (${trName(TRID)})\n${body}\n\n1. Context and background\n2. Key words in the original ${orig}: the original word, transliteration and meaning\n3. What the passage means, explained simply\n4. How I can apply it today`
-    : `다음 성경 본문을 이해하도록 도와주세요.\n\n${selRef(keys)} (${trName(TRID)})\n${body}\n\n1. 문맥과 배경\n2. 핵심 단어의 ${orig} 원어 (원어 · 음역 · 뜻)\n3. 본문의 뜻을 쉽게 풀이\n4. 오늘 내 삶에 적용할 점\n\n한국어로 답해 주세요.`;
+    ? `1. Context and background\n2. Key words in the original ${orig}: the original word, transliteration and meaning\n3. What the passage means, explained simply\n4. How I can apply it today`
+    : `1. 문맥과 배경\n2. 핵심 단어의 ${orig} 원어 (원어 · 음역 · 뜻)\n3. 본문의 뜻을 쉽게 풀이\n4. 오늘 내 삶에 적용할 점\n\n한국어로 답해 주세요.`;
+}
+const aiMine=()=>String(LS.get('mv-aiq','')||'').trim();   // ✏️ 내가 쓴 질문 (비어 있으면 기본 질문)
+function aiPrompt(keys){
+  const xs=selTexts(keys), body=xs.map(x=>`${xs.length>1?x.v+(x.ve?'-'+x.ve:'')+' ':''}${x.t}`).join('\n').slice(0,5000);
+  const mine=aiMine(), ask=mine||aiAsk(keys);
+  return (mine ? '' : HUB.en ? 'Please help me understand this Bible passage.\n\n' : '다음 성경 본문을 이해하도록 도와주세요.\n\n')
+    + `${selRef(keys)} (${trName(TRID)})\n${body}\n\n${ask}`;
+}
+function aiQPaint(){
+  const en=HUB.en, mine=aiMine(), box=$('#aiQ'); if(!box) return;
+  box.querySelector('.aiqst').textContent = mine ? (en?'my question in use':'내 질문 쓰는 중') : (en?'Default question':'기본 질문');
+  box.querySelector('[data-aiq="reset"]').hidden = !mine;
 }
 function openAiPick(keys){
   AIK=keys; const en=HUB.en;
   $('#aiPickTitle').textContent=`🤖 ${en?'Ask AI':'AI에게 묻기'} · ${selRef(keys)}`;
   const row=(id,name,note)=>`<button class="trp" data-ai="${id}"><span class="ck"></span><span>${name}<small>${note}</small></span></button>`;
   $('#aiPickBody').innerHTML=`<p class="note" style="margin:4px 2px 8px">${en?'Opens the AI with a question about the meaning and the original-language words of this passage. The question is also copied, so you can paste it if needed.':'이 본문의 뜻과 원어(히브리어 · 헬라어)를 묻는 질문이 담긴 채로 AI가 열려요. 질문은 복사도 되어 있어서, 비어 있으면 붙여 넣으면 돼요.'}</p>`
+    +`<div id="aiQ" class="aiq" style="margin:0 0 10px"><button class="aiqh" data-aiq="toggle">✏️ ${en?'Write my own question':'질문 직접 쓰기'} · <span class="aiqst"></span> <i>▼</i></button>
+      <div class="aiqb" hidden><p class="note" style="margin:6px 2px">${en?'Write what you want to ask. The passage you picked always goes in front of it. Your question is saved and used for every passage until you go back to the default.':'AI에게 묻고 싶은 것을 적으세요. 고른 본문은 늘 질문 앞에 함께 들어가요. 적은 질문은 저장되어, 기본 질문으로 되돌릴 때까지 모든 구절에 쓰여요.'}</p>
+      <textarea id="aiQt" rows="6" placeholder="${en?'e.g. Explain this passage to a 10-year-old.':'예) 이 본문을 초등학생도 알아듣게 설명해 주세요.'}"></textarea>
+      <div class="aiqrow"><button class="aiqrs" data-aiq="reset">↺ ${en?'Back to the default question':'기본 질문으로 되돌리기'}</button></div></div></div>`
     +row('claude','Claude',en?'claude.ai':'claude.ai에서 열기')
     +row('chatgpt','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')
     +row('gemini','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')
     +(navigator.share?row('share',en?'📤 Share to another app':'📤 다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):'')
-    +row('copy',en?'📋 Copy the question only':'📋 질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요');
+    +row('copy',en?'📋 Copy the question only':'📋 질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요')
+    ;
+  $('#aiQt').value=aiMine()||aiAsk(keys); aiQPaint();
   $('#aiPick').classList.remove('hidden'); history.pushState({vai:1},'');
 }
 function closeAiNow(){ $('#aiPick').classList.add('hidden'); }
 function closeAi(){ if(history.state&&history.state.vai) history.back(); else closeAiNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#aiPick').classList.contains('hidden')) closeAiNow(); });
+$('#aiPick').addEventListener('input',e=>{ if(e.target.id!=='aiQt'||!AIK) return;
+  const v=e.target.value.trim(); LS.set('mv-aiq', v && v!==aiAsk(AIK).trim() ? e.target.value : ''); aiQPaint(); });
 $('#aiPick').addEventListener('click',async e=>{
   if(e.target===$('#aiPick')||e.target.closest('[data-aix]')){ closeAi(); return; }
+  const qa=e.target.closest('[data-aiq]');
+  if(qa){ const bx=$('#aiQ .aiqb');
+    if(qa.dataset.aiq==='toggle'){ bx.hidden=!bx.hidden; $('#aiQ').classList.toggle('open',!bx.hidden); if(!bx.hidden) $('#aiQt').focus(); }
+    else { LS.set('mv-aiq',''); $('#aiQt').value=aiAsk(AIK); aiQPaint(); toast(TT('기본 질문으로 되돌렸어요','Back to the default question')); }
+    return; }
   const b=e.target.closest('[data-ai]'); if(!b||!AIK) return;
   const id=b.dataset.ai, q=aiPrompt(AIK), en=HUB.en;
   if(id==='share'){ try{ await navigator.share({text:q}); }catch(err){ if(err.name!=='AbortError') toast((en?'Could not share: ':'보내지 못했어요: ')+err.message); } return; }
@@ -6692,7 +6719,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-cmts','mv-cmtfs','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -6746,7 +6773,7 @@ HUB.bible={
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
       LS.set('mv-cmts',cl); }
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
       if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
