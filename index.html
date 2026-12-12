@@ -696,6 +696,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #dicPop .orw .o{font-size:19px}
 #appBible #dicPop .orws.he .orw .o{font-size:21px}
 #appBible #dicPop .orw.hit{background:#fdf0d8;border-color:var(--accent2)}
+#appBible .fbsave{display:block;width:100%;margin-top:10px}
+#appBible .fbnote{margin-top:4px;font-size:12.5px}
 #appBible #dicPop .dpall{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px;text-align:center}
 #appBible #dicPop .dplks{display:flex;flex-wrap:wrap;gap:6px}
 #appBible #dicPop .dplk{padding:6px 11px;border-radius:16px;border:1px solid var(--accent2);color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--bg)}
@@ -893,7 +895,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.89',
+  version:'2.3.90',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2890,6 +2892,7 @@ function guideHTML_EN(back){
     <h4>Other buttons</h4>
     <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included). On Android a <b>Download</b> prompt appears at the bottom — tap <b>[Download]</b> to save it to your Downloads folder.</li>
       <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be kept as files with <b>💾 Save my imported Bibles as files</b> (or the <b>💾</b> next to each translation) in 📜 Bible › ⚙︎ Settings.</li>
+      <li><b>Moving your added files</b>: your <b>📚 commentaries · 🎵 hymnal (🎼 scores) · 📖 dictionaries · 🔤 word analysis</b> aren’t in the full backup either (large, copyrighted files). In 📜 Bible › ⚙︎ Settings, each card has <b>💾 Save a backup file (to move to another phone)</b>, which saves that card’s files as one .zip in Downloads. On the other phone, pick the .zip with the same card’s <b>📥 import</b> button and everything comes back (any card’s import button works — it goes to the right place). Imported commentaries are now also included in the full backup, list and all.</li>
       <li>If <b>📤 Send backup now</b> doesn't open the share sheet and the button changes to <b>“Ready — tap again to share”</b>, just tap it once more.</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
@@ -3199,6 +3202,7 @@ function guideHTML(){
     <h4>그 밖의 버튼</h4>
     <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요) 안드로이드에서는 화면 아래 <b>다운로드</b> 창이 뜨는데, 거기서 <b>[다운로드]</b>를 눌러야 폰의 다운로드 폴더에 저장돼요.</li>
       <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정의 <b>💾 가져온 성경 모두 저장</b>(또는 역본마다 있는 <b>💾</b>)으로 따로 보관할 수 있어요.</li>
+      <li><b>넣은 파일 옮기기</b>: 내가 넣은 <b>📚 주석 · 🎵 찬송가(🎼 악보) · 📖 내 사전 · 🔤 원전 분해</b>도 전체 백업에는 들어가지 않아요(크고 저작권이 있는 파일이라서요). 📜 성경 › ⚙︎ 설정의 각 카드에 있는 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면 그 카드의 파일이 .zip 하나로 다운로드 폴더에 저장돼요. 다른 폰에서는 같은 카드의 <b>📥 가져오기</b> 단추로 그 .zip을 고르면 그대로 들어와요(다른 카드의 가져오기 단추로 골라도 알아서 제자리에 들어가요). 가져온 주석은 이제 전체 백업에도 목록까지 함께 들어가요.</li>
       <li><b>📤 바로 보내기</b>를 눌렀는데 보내기 창이 안 뜨고 버튼이 <b>"준비됐어요 — 한 번 더 눌러 보내기"</b>로 바뀌면, 한 번 더 누르면 돼요.</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
@@ -5128,6 +5132,7 @@ async function parseCommentary(buf){
 /* 가져오는 동안 · 실패했을 때 주석 카드 안에 계속 보여 줘요 (알림은 몇 초 뒤 사라지니까) */
 function cmtProg(msg,kind){ toast(msg,kind==='err'?9000:8000); const el=$('#cmtStat'); if(el){ el.textContent=msg; el.className='note cmtstat'+(kind?' '+kind:''); el.hidden=!msg; } }
 async function importCommentary(file){
+  if(await fbRestore(file).catch(()=>false)) return;
   const en=HUB.en; cmtProg(TT(`주석 파일을 읽는 중… (${file.name}, ${(file.size/1048576).toFixed(1)}MB)`,`Reading the commentary… (${file.name}, ${(file.size/1048576).toFixed(1)} MB)`));
   try{
     let name=file.name, buf, u;
@@ -5149,6 +5154,7 @@ function cmtCard(){
   el.innerHTML=`<h3>${TT('📚 주석','📚 Commentaries')}</h3>
     ${cmtAll().map(x=>{ if(x.id==='mh') return `<div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>`; const c=L.find(y=>y.id===x.id); return `<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`; }).join('')}
     <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord)')}<input type="file" id="cmtFile" hidden></label>
+    ${L.length?fbBtn('cmt'):''}
     <p id="cmtStat" class="note cmtstat" hidden></p>
     <p class="note">${TT('e-Sword(.cmtx), MySword(.cmt.mybible), MyBible(.commentaries.SQLite3), theWord(.cmt.twm) 주석 파일과 그 .zip을 고를 수 있어요. 가져온 주석은 이 폰에만 저장되고, 구절을 고른 뒤 <b>📚 주석</b>을 누르면 창 맨 위 메뉴에서 골라 볼 수 있어요. 잠긴(유료) 모듈은 읽을 수 없고, 저작권이 있는 주석은 개인 공부용으로만 써 주세요. 백업 파일에는 들어가지 않으니 원래 파일을 잘 보관해 주세요.','Choose e-Sword (.cmtx), MySword (.cmt.mybible), MyBible (.commentaries.SQLite3) or theWord (.cmt.twm) commentary files, or a .zip of one. Imported commentaries stay on this phone and can be picked from the menu at the top of the window when you select a verse and tap <b>📚 Notes</b>. Locked (paid) modules can’t be read; use copyrighted commentaries for personal study only. They are not included in backups, so keep the original file.')}</p>`;
   $('#cmtFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) importCommentary(f); };
@@ -5335,6 +5341,7 @@ function wdLine(l){                    // [원어] (기본 <WH430> [기본형] �
   return [surf.trim(), sm[1]+(+sm[2]), lem.trim(), tr.trim(), cl(gram).replace(/^[,\s]+/,''), gloss]; }
 function wdProg(msg,kind){ if(msg) toast(msg,kind==='err'?9000:6000); WD.msg=[msg,kind]; const el=$('#wdStat'); if(el){ el.textContent=msg||''; el.className='note cmtstat'+(kind?' '+kind:''); el.hidden=!msg; } }
 async function wdImport(file){
+  if(await fbRestore(file).catch(()=>false)) return;
   wdProg(TT(`원전 분해 파일을 읽는 중… (${file.name}, ${(file.size/1048576).toFixed(1)}MB) 잠시만 기다려 주세요`,`Reading the word-analysis file… (${file.name}, ${(file.size/1048576).toFixed(1)} MB) Please wait`));
   try{
     let name=file.name, buf;
@@ -5372,6 +5379,7 @@ function wdCard(){ const el=$('#wdCard'); if(!el) return; const m=WD.msg||['',''
   el.innerHTML=`<h3>🔤 ${TT('원전 분해','Word analysis')}</h3>
     ${M?`<div class="cmtrow"><span>${esc(M.name)}<small>${TT(`${M.nv.toLocaleString()}절 · ${M.nw.toLocaleString()}단어`,`${M.nv.toLocaleString()} verses · ${M.nw.toLocaleString()} words`)}</small></span><button data-wddel aria-label="${TT('지우기','Delete')}">✕</button></div>`:''}
     <label class="big ghost" style="cursor:pointer;margin-top:10px;display:block;text-align:center">📥 ${M?TT('다른 원전 분해 파일로 바꾸기','Replace with another file'):TT('원전 분해 파일 넣기 (.sdb)','Add a word-analysis file (.sdb)')}<input type="file" id="wdFile" hidden></label>
+    ${M?fbBtn('wd'):''}
     <p id="wdStat" class="note cmtstat ${m[1]||''}" ${m[0]?'':'hidden'}>${esc(m[0]||'')}</p>
     <p class="note">${TT('베들레헴 성경의 원전 분해 파일(.sdb, 또는 그 .zip)을 넣으면 단어마다 원어 · 기본형 · 스트롱 번호 · 한글 음역 · 문법 · 한국어 뜻이 나와요. <b>📖 사전</b>을 켜고 한국어 성경의 단어를 누르면 그 단어와 짝인 원어를 찾아 표시해 주고, 구절을 고른 뒤 <b>🔤 원어</b>에서도 볼 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요.','Add a Bethlehem Bible word-analysis file (.sdb, or its .zip) to see each word’s original form, lemma, Strong’s number, Korean transliteration, grammar and Korean meaning. With <b>📖 Lookup</b> on, tapping a word in a Korean Bible marks its matching original word; it also shows in <b>🔤 Original</b> after selecting verses. Stored on this phone only, not in backups.')}</p>`;
   $('#wdFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) wdImport(f); }; }
@@ -5548,6 +5556,7 @@ async function dicParseXlsx(u){
   return E; }
 function dicProg(msg,kind){ if(msg) toast(msg,kind==='err'?9000:6000); const el=$('#dicStat'); if(el){ el.textContent=msg||''; el.className='note cmtstat'+(kind?' '+kind:''); el.hidden=!msg; } DIC.msg=[msg,kind]; }
 async function dicImport(file){
+  if(await fbRestore(file).catch(()=>false)) return;
   dicProg(TT(`사전 파일을 읽는 중… (${file.name}, ${(file.size/1048576).toFixed(1)}MB)`,`Reading the dictionary… (${file.name}, ${(file.size/1048576).toFixed(1)} MB)`));
   try{
     let name=file.name, buf;
@@ -5577,6 +5586,7 @@ function dicCard(){
   el.innerHTML=`<h3>📖 ${TT('내 사전','My dictionaries')}</h3>
     ${L.map(x=>`<div class="cmtrow"><span>${esc(x.name)}<small>${esc(x.fmt||'')} · ${TT(`${x.n.toLocaleString()}개 낱말`,`${x.n.toLocaleString()} entries`)}</small></span><button data-dicdel="${x.id}" aria-label="${TT('지우기','Delete')}">✕</button></div>`).join('')}
     <label class="big ghost" style="cursor:pointer;margin-top:10px;display:block;text-align:center">📥 ${TT('사전 파일 넣기','Add a dictionary file')}<input type="file" id="dicFile" multiple hidden></label>
+    ${L.length?fbBtn('dic'):''}
     <p id="dicStat" class="note cmtstat ${m[1]||''}" ${m[0]?'':'hidden'}>${esc(m[0]||'')}</p>
     <p class="note">${TT('성경 프로그램 사전(e-Sword .dcti · MySword .dct.mybible · MyBible .dictionary.SQLite3 · theWord .dct.twm)이나 직접 만든 단어장(엑셀 .xlsx · CSV · 텍스트: 한 줄에 <b>단어, 뜻</b>)을 넣을 수 있어요. 성경 화면 아래 <b>📖 사전</b>을 켜고 단어를 누르면 여기 넣은 사전에서 뜻을 찾아 줘요. 이 폰에만 저장되고 백업에는 들어가지 않아요.','Add Bible-software dictionaries (e-Sword .dcti · MySword .dct.mybible · MyBible .dictionary.SQLite3 · theWord .dct.twm) or your own word list (Excel .xlsx · CSV · text: one <b>word, meaning</b> per line). Turn on <b>📖 Lookup</b> under the Bible text and tap a word to look it up. Stored on this phone only, not in backups.')}</p>`;
   $('#dicFile').onchange=async e=>{ const fs=[...e.target.files]; e.target.value=''; for(const f of fs) await dicImport(f); };
@@ -5698,6 +5708,58 @@ document.addEventListener('pointerdown',e=>{ const p=$('#dicPop'); if(p.classLis
   dicClose(); },true);
 document.addEventListener('scroll',e=>{ const p=$('#dicPop'); if(p.classList.contains('hidden')||p.contains(e.target)) return; if(DIC.cur&&DIC.cur.r){ const r=DIC.cur.r.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) dicClose(); else { dicPlace(r); dicMore(); } } },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#dicPop').classList.contains('hidden')) dicClose(); });
+
+/* 💾 넣은 파일 백업: 주석 · 찬송가(악보) · 내 사전 · 원전 분해를 각각 파일(.zip) 하나로 저장해요.
+   다른 폰에서는 같은 카드의 가져오기 단추로 이 파일을 고르면 그대로 들어와요. (성경 번역본은 💾 가져온 성경 모두 저장이 따로 있어요) */
+const FB_KINDS={cmt:{ko:'주석',en:'Commentaries',pre:['cmt:'],ls:['mv-cmts'],file:'commentaries'},
+  hym:{ko:'찬송가 · 악보',en:'Hymnal · scores',pre:['hym:'],ls:[],file:'hymnal'},
+  dic:{ko:'내 사전',en:'My dictionaries',pre:['dic:'],ls:['mv-dics'],file:'dictionaries'},
+  wd:{ko:'원전 분해',en:'Word analysis',pre:['wd:'],ls:['mv-wd'],file:'word-analysis'}};
+async function fbKeys(pre){ const d=await db(); return new Promise((res,rej)=>{ const r=d.transaction('kv').objectStore('kv').getAllKeys(); r.onsuccess=()=>res(r.result.map(String).filter(k=>pre.some(p=>k.startsWith(p)))); r.onerror=()=>rej(r.error); }); }
+function fbBtn(kind){ return `<button class="big ghost fbsave" data-fbsave="${kind}">💾 ${TT('백업 파일로 저장 (다른 폰으로 옮기기)','Save a backup file (to move to another phone)')}</button><p class="note fbnote">${TT('전체 백업에는 들어가지 않는 파일이라 따로 저장해요. 다른 폰에서는 이 카드의 <b>📥 가져오기</b> 단추로 이 백업 파일(.zip)을 고르면 그대로 들어와요.','These files aren’t in the full backup, so save them separately. On another phone, pick this backup file (.zip) with this card’s <b>📥 import</b> button.')}</p>`; }
+async function fbSave(kind,btn){
+  const K=FB_KINDS[kind], lab=btn.innerHTML; btn.disabled=true; btn.textContent='⏳ '+TT('백업 파일을 만드는 중…','Creating the backup file…');
+  try{
+    const F=await loadFflate(); if(!F) throw new Error(TT('압축 도구를 불러오지 못했어요 (처음 한 번은 인터넷이 필요해요)','Couldn’t load the zip tool (internet needed the first time)'));
+    const keys=await fbKeys(K.pre); if(!keys.length) throw new Error(TT('백업할 파일이 없어요','Nothing to back up'));
+    const files={}, items=[];
+    for(let i=0;i<keys.length;i++){ let v=await idbGet(keys[i]); const it={k:keys[i],j:'f'+i+'.json'};
+      if(v&&v.blob instanceof Blob){ files['f'+i+'.bin']=[new Uint8Array(await v.blob.arrayBuffer()),{level:0}]; it.bin='f'+i+'.bin'; it.type=v.blob.type||''; v={...v}; delete v.blob; }
+      files[it.j]=F.strToU8(JSON.stringify(v===undefined?null:v)); items.push(it);
+      if(i%8===7) await new Promise(r=>setTimeout(r,0)); }
+    const ls={}; for(const k of K.ls){ const x=localStorage.getItem(k); if(x!=null) ls[k]=x; }
+    files['basic-life-files.json']=F.strToU8(JSON.stringify({app:'basic-life-files',v:1,kind,ls,items,date:new Date().toISOString()}));
+    await new Promise(r=>setTimeout(r,30));
+    const out=F.zipSync(files,{level:6}), d=new Date(), ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+    const name=`BasicLife-${K.file}-backup-${ds}.zip`; downloadBlob(new Blob([out],{type:'application/zip'}),name);
+    toast(TT(`💾 ${K.ko} 백업 파일(${name}, ${(out.length/1048576).toFixed(1)}MB)을 다운로드 폴더에 저장했어요. 다른 폰에 옮겨서 같은 카드의 가져오기 단추로 고르면 돼요.`,`💾 Saved ${name} (${(out.length/1048576).toFixed(1)} MB) to Downloads. On the other phone, pick it with the import button in the same card.`),9000);
+  }catch(e){ toast(TT('백업 파일을 만들지 못했어요: ','Couldn’t create the backup file: ')+(e&&e.message||e),7000); }
+  btn.disabled=false; btn.innerHTML=lab;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('#appBible [data-fbsave]'); if(b&&!b.disabled) fbSave(b.dataset.fbsave,b); });
+/* 고른 파일이 이 앱의 백업 파일이면 되살리고 true */
+async function fbRestore(file){
+  if(!file||file.size<22) return false;
+  const h=new Uint8Array(await file.slice(0,4).arrayBuffer()); if(!(h[0]===0x50&&h[1]===0x4B)) return false;
+  try{ if(!(await zipDir(file)).some(x=>x.name==='basic-life-files.json')) return false; }catch(e){ return false; }   // 끝부분 목록만 먼저 봐요
+  const F=await loadFflate(); if(!F) return false;
+  let u=new Uint8Array(await file.arrayBuffer()), man;
+  try{ const z=F.unzipSync(u,{filter:f=>f.name==='basic-life-files.json'}); if(!z['basic-life-files.json']) return false; man=JSON.parse(F.strFromU8(z['basic-life-files.json'])); }catch(e){ return false; }
+  if(!man||man.app!=='basic-life-files'||!FB_KINDS[man.kind]) return false;
+  const K=FB_KINDS[man.kind]; toast(TT(`${K.ko} 백업을 되살리는 중…`,`Restoring ${K.en}…`),8000);
+  const z=F.unzipSync(u); u=null;
+  if(man.kind==='wd') for(let b=0;b<66;b++) await idbDel('wd:b'+b).catch(()=>{});      // 원전 분해는 하나만: 바꿔 넣어요
+  for(const it of man.items||[]){ if(!z[it.j]) continue; let v=JSON.parse(F.strFromU8(z[it.j])); if(it.bin&&z[it.bin]){ v=v||{}; v.blob=new Blob([z[it.bin]],{type:it.type||''}); } await idbSet(it.k,v); }
+  const J=s=>{ try{ return JSON.parse(s); }catch(e){ return null; } }, ls=man.ls||{};
+  const merge=(key,arr)=>{ if(!Array.isArray(arr)) return; const L=LS.get(key,[]); for(const x of arr) if(x&&x.id&&!L.some(y=>y.id===x.id)) L.push(x); LS.set(key,L); };
+  if(man.kind==='cmt') merge('mv-cmts',J(ls['mv-cmts']));
+  if(man.kind==='dic'){ merge('mv-dics',J(ls['mv-dics'])); DIC.idx=null; DIC.idxP=null; }
+  if(man.kind==='wd'){ const m=J(ls['mv-wd']); if(m){ LS.set('mv-wd',m); WD.meta=m; } WD.books={}; }
+  if(man.kind==='hym'){ HY.data=null; HY.sc=undefined; HY.open=null; }
+  cmtCard(); dicCard(); wdCard(); hymCard();
+  toast(TT(`✅ ${K.ko} 백업을 되살렸어요`,`✅ ${K.en} restored`),5000);
+  return true;
+}
 
 /* 🤖 AI에게 묻기: 고른 구절의 뜻 · 원어를 Claude · ChatGPT · Gemini에서 풀어 보기 */
 let AIK=null;
@@ -6228,7 +6290,7 @@ function scoreMap(ents){            // 그림 파일 이름의 숫자로 장을 
   const ext={}; for(const e of ents){ const x=(e.name.match(/\.([^./]+)$/)||[,'(없음)'])[1].toLowerCase(); ext[x]=(ext[x]||0)+1; }
   return {map, imgs:im.length, ext}; }
 async function hymScLoad(){ if(HY.sc===undefined) HY.sc=(await idbGet('hym:score'))||null; return HY.sc; }
-async function scoreImport(file){
+async function scoreImport(file){ if(await fbRestore(file).catch(()=>false)) return;
   const say=(t,k)=>{ HY.msg.sc=[t,k||'']; const st0=$('#scStat'); if(st0){ st0.textContent=t; st0.className='note '+(k||''); } };
   try{ say(TT('악보 파일을 살펴보는 중…','Reading the score file…'));
     const ents=await zipDir(file), R=scoreMap(ents), cnt=Object.keys(R.map).length;
@@ -6259,7 +6321,7 @@ function hymClean(h){                 // 파일 속 글자 모양: 굵게 · 줄
     if(tg==='br') return '<br>'; if(tg==='b'||tg==='strong') return cl?'</b>':'<b>'; if(tg==='small') return cl?'</small>':'<small>';
     if(tg==='font'||tg==='span') return cl?'</span>':'<span class="hyr">'; return ''; }).replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g,'&amp;'); }
 async function hymLoad(){ await hymScLoad(); if(HY.data) return HY.data; if(!HY.loading) HY.loading=idbGet('hym:data').then(d=>(HY.data=d||null)).finally(()=>{HY.loading=null;}); return HY.loading; }
-async function hymImport(file){
+async function hymImport(file){ if(await fbRestore(file).catch(()=>false)) return;
   const say=(t,k)=>{ HY.msg.hy=[t,k||'']; const st0=$('#hymStat'); if(st0){ st0.textContent=t; st0.className='note '+(k||''); } };
   try{ say(TT('찬송가 파일을 읽는 중…','Reading the hymnal file…'));
     const SQL=await loadSql(), d=new SQL.Database(new Uint8Array(await file.arrayBuffer()));
@@ -6284,7 +6346,7 @@ document.addEventListener('change',e=>{ const f=e.target.closest&&e.target.close
 async function hymCard(){ const c=$('#hymCard'); if(!c) return; const D=await hymLoad();
   c.innerHTML=`<h3>🎵 ${TT('찬송가','Hymnal')}</h3>${D?`<p class="note">✓ ${esc(D.name)} · ${TT(`찬송가 ${D.h.length}장 · 교독문 ${D.r.length}개`,`${D.h.length} hymns · ${D.r.length} readings`)}</p><button class="big ghost" data-hymdel style="margin-bottom:8px">${TT('찬송가 지우기','Remove the hymnal')}</button>`:''}${hymImportBtn()}
   <h4 style="margin:16px 0 6px">🎼 ${TT('악보','Scores')}</h4>${HY.sc?`<p class="note">✓ ${esc(HY.sc.name)} · ${TT(`악보 ${Object.keys(HY.sc.map).length}장`,`${Object.keys(HY.sc.map).length} scores`)}</p><button class="big ghost" data-scdel style="margin-bottom:8px">${TT('악보 지우기','Remove the scores')}</button>`:''}${scImportBtn()}
-  <p class="note">${TT('갖고 계신 찬송가 파일(베들레헴 성경 등의 .hdb)을 고르면 아래 <b>🎵 찬송가</b> 탭에서 장 번호 · 제목 · 가사로 찾아볼 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.','Pick a hymnal file you have (.hdb, e.g. from Bethlehem Bible) to browse it in the <b>🎵 Hymns</b> tab by number, title or words. It stays on this phone and is not included in backups. Hymn lyrics are copyrighted — personal use only.')}</p><p class="note">${TT('<b>🎼 악보</b>: 악보 그림이 든 압축 파일(.cmp · .zip)을 고르면 찬송가를 열었을 때 <b>가사 · 악보</b>를 바꿔 볼 수 있어요. 그림 파일 이름의 숫자로 장을 맞춰요. 악보도 이 폰에만 저장돼요.','<b>🎼 Scores</b>: pick a zip of score images (.cmp · .zip) to switch between <b>Words · Score</b> on an open hymn. Hymn numbers come from the numbers in the image file names. Scores stay on this phone too.')}</p>`; }
+  ${D||HY.sc?fbBtn('hym'):''}<p class="note">${TT('갖고 계신 찬송가 파일(베들레헴 성경 등의 .hdb)을 고르면 아래 <b>🎵 찬송가</b> 탭에서 장 번호 · 제목 · 가사로 찾아볼 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.','Pick a hymnal file you have (.hdb, e.g. from Bethlehem Bible) to browse it in the <b>🎵 Hymns</b> tab by number, title or words. It stays on this phone and is not included in backups. Hymn lyrics are copyrighted — personal use only.')}</p><p class="note">${TT('<b>🎼 악보</b>: 악보 그림이 든 압축 파일(.cmp · .zip)을 고르면 찬송가를 열었을 때 <b>가사 · 악보</b>를 바꿔 볼 수 있어요. 그림 파일 이름의 숫자로 장을 맞춰요. 악보도 이 폰에만 저장돼요.','<b>🎼 Scores</b>: pick a zip of score images (.cmp · .zip) to switch between <b>Words · Score</b> on an open hymn. Hymn numbers come from the numbers in the image file names. Scores stay on this phone too.')}</p>`; }
 document.addEventListener('click',async e=>{ if(!e.target.closest('#hymCard [data-hymdel]')) return; if(!confirm(TT('가져온 찬송가를 이 폰에서 지울까요?','Remove the imported hymnal from this phone?'))) return; await idbDel('hym:data'); HY.data=null; HY.open=null; hymCard(); toast(TT('지웠어요','Removed')); });
 function hymList(){ const D=hymD(), L=HY.k==='r'?D.r:D.h, q=HY.q.trim();
   if(!q) return L;
@@ -6602,7 +6664,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-cmts','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -6651,6 +6713,11 @@ HUB.bible={
 
     const bm=J(ls['mv-bms']); if(Array.isArray(bm)){ for(const m of bm) if(m&&BOOKS[m.b]&&!BMS.some(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0))) BMS.push(m); bmSave(); }
     const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); LS.set('mv-trs',TRS);
+    { const cl=cmtList(), add=J(ls['mv-cmts'])||[];          // 주석: 목록도 함께 (예전 백업은 목록이 없어 이름 없이 되살려요)
+      for(const c of add) if(c&&c.id&&!cl.some(x=>x.id===c.id)) cl.push(c);
+      const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
+      for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
+      LS.set('mv-cmts',cl); }
     for(const k of ['mv-plan','mv-pos','mv-fs','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
