@@ -427,6 +427,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #mhSrcBtn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left}
 #appBible #mhSrcBtn span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #appBible #mhPick .sheet{position:relative}
+#appBible #mhPickBody{touch-action:pan-x pan-y}
 #appBible .mhmenu{position:absolute;left:10px;right:10px;top:58px;z-index:5;background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);max-height:62%;overflow:auto;padding:8px 8px 6px}
 #appBible .mhmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 10px;border-radius:10px;font-size:15.5px;color:var(--ink);border-bottom:1px solid var(--line)}
 #appBible .mhmenu button:last-child{border-bottom:0}
@@ -440,7 +441,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible a.vref{color:#1f5fa8;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:600}
 #appBible #vrBody .vv{margin:6px 0;font-size:16.5px;line-height:1.75}
 #appBible #vrBody .vv sup{color:#a0703c;font-size:11px;font-weight:700;margin-right:4px}
-#appBible .mhs .ct{white-space:pre-line;font-size:15px;line-height:1.7;color:var(--ink);margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+#appBible .mhs .ct{white-space:pre-line;font-size:var(--cfs,15px);line-height:1.7;color:var(--ink);margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
 #appBible .cmtrow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
 #appBible .cmtrow span{flex:1;min-width:0}
 #appBible .cmtrow small{display:block;color:var(--muted);font-size:12.5px}
@@ -452,8 +453,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .mhol{margin:4px 0 10px;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.6}
 #appBible .mhs{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 #appBible .mhs.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-#appBible .mhs h5{margin:0 0 6px;font-size:14.5px;color:var(--accent)}
-#appBible .mhs p,#appBible .mhin p{margin:0 0 8px;font-size:15px;line-height:1.7;color:var(--ink)}
+#appBible .mhs h5{margin:0 0 6px;font-size:calc(var(--cfs,15px) - .5px);color:var(--accent)}
+#appBible .mhs p,#appBible .mhin p{margin:0 0 8px;font-size:var(--cfs,15px);line-height:1.7;color:var(--ink)}
 #appBible .mhs button{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
 #appBible .mhin{margin:4px 0 8px}
 #appBible .mhin summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14.5px;padding:4px 0}
@@ -895,7 +896,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.91',
+  version:'2.3.92',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2831,6 +2832,7 @@ function guideHTML_EN(back){
     <h4>📥 Import commentary files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the <b>📚 Commentaries</b> card, tap <b>📥 Import a commentary file</b>.</li>
       <li>Files it can read: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b> · <b>Bethlehem Bible</b> <b>.cdb</b> (e.g. Korean commentaries such as 만나주석), or a <b>.zip</b> / <b>.gz</b> containing one.</li>
+      <li>In the commentary window, too, <b>spread two fingers for bigger text and pinch for smaller</b> (12–34). The commentary text size is saved separately from the Bible text size.</li>
       <li>While importing, the progress — and, if it fails, the reason — stays under the import button.</li>
       <li>Korean text written in older (ANSI) form is read as Korean, and Korean book names (e.g. 요 3:16) link in English mode too.</li>
       <li>Select verses and tap <b>📚 Notes</b> — pick the commentary (Matthew Henry or one you imported) from the <b>menu at the top of the window</b>; it stays there while you scroll. Open the menu and <b>press and hold a commentary, then drag it up or down</b> to change the order.</li>
@@ -3141,6 +3143,7 @@ function guideHTML(){
     <h4>📥 주석 파일 가져오기</h4>
     <ul><li>📜 성경 › 아래 <b>⚙︎ 설정</b> › <b>📚 주석</b> 카드에서 <b>📥 주석 파일 가져오기</b>를 눌러요.</li>
       <li>읽을 수 있는 파일: <b>e-Sword</b> <b>.cmtx</b> · <b>MySword</b> <b>.cmt.mybible</b> · <b>MyBible</b> <b>.commentaries.SQLite3</b> · <b>theWord</b> <b>.cmt.twm</b> · <b>베들레헴 성경</b> <b>.cdb</b>(만나주석 같은 한국어 주석), 그리고 그 파일이 든 <b>.zip</b> · <b>.gz</b></li>
+      <li>주석 창에서도 <b>두 손가락으로 벌리면 글자가 커지고, 오므리면 작아져요</b>(12–34). 주석 글자 크기는 성경 본문 글자 크기와 따로 저장돼요.</li>
       <li>가져오는 동안 진행 상황과, 실패하면 그 이유가 가져오기 버튼 아래에 계속 보여요.</li>
       <li>옛 방식(ANSI)으로 저장된 한국어 글도 한국어로 읽어요. 이상한 로마자 같은 글자가 보이던 주석은 지우고 다시 가져와 주세요.</li>
       <li>구절을 고르고 <b>📚 주석</b>을 누르면 창 <b>맨 위 메뉴</b>에서 주석(매튜 헨리 · 가져온 주석)을 바로 골라요. 아래로 내려 읽어도 메뉴는 위에 그대로 있어요. 메뉴를 열고 주석을 <b>꾹 눌러 위아래로 끌면</b> 순서를 바꿀 수 있어요.</li>
@@ -5833,6 +5836,21 @@ const pzStop=e=>{ if(!PZ||(e.touches&&e.touches.length>=2)) return; LS.set('mv-f
 vr.addEventListener('touchend',pzStop,{passive:true}); vr.addEventListener('touchcancel',pzStop,{passive:true});
 vr.addEventListener('click',e=>{ if(Date.now()-PZend<400){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
 ['gesturestart','gesturechange'].forEach(t=>vr.addEventListener(t,e=>e.preventDefault(),{passive:false}));   // 아이폰: 화면 확대 막기
+/* 📚 주석 창도 두 손가락으로 벌리면 글자가 커지고 오므리면 작아져요 (주석 글자 크기는 따로 저장) */
+{ const box=$('#mhPickBody'), CF_MIN=12, CF_MAX=34; let CP=null, CPend=0;
+  box.style.setProperty('--cfs',(+LS.get('mv-cmtfs',15)||15)+'px');
+  box.addEventListener('touchstart',e=>{ if(e.touches.length!==2) return; const my=(e.touches[0].clientY+e.touches[1].clientY)/2, mx=(e.touches[0].clientX+e.touches[1].clientX)/2;
+    const el=(document.elementFromPoint(mx,my)||{}).closest?.('.mhs,.mhin,.mhol,p'), r=el&&el.getBoundingClientRect(), f0=+LS.get('mv-cmtfs',15)||15;
+    CP={d0:pzDist(e),f0,f:f0,my,el,k:r&&r.height?(my-r.top)/r.height:0,raf:0}; },{passive:true});
+  box.addEventListener('touchmove',e=>{ if(!CP||e.touches.length!==2) return; e.preventDefault();
+    const f=Math.round(Math.min(CF_MAX,Math.max(CF_MIN,CP.f0*pzDist(e)/CP.d0))); if(f===CP.f||CP.raf) return; CP.f=f;
+    CP.raf=requestAnimationFrame(()=>{ if(!CP) return; CP.raf=0; box.style.setProperty('--cfs',CP.f+'px');
+      if(CP.el&&CP.el.isConnected){ const r=CP.el.getBoundingClientRect(); box.scrollTop+=r.top+CP.k*r.height-CP.my; }
+      toast(`${TT('주석 글자 크기','Commentary text size')} ${CP.f}`,900); }); },{passive:false});
+  const stop=e=>{ if(!CP||(e.touches&&e.touches.length>=2)) return; LS.set('mv-cmtfs',CP.f); CP=null; CPend=Date.now(); };
+  box.addEventListener('touchend',stop,{passive:true}); box.addEventListener('touchcancel',stop,{passive:true});
+  box.addEventListener('click',e=>{ if(Date.now()-CPend<400){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+  ['gesturestart','gesturechange'].forEach(t=>box.addEventListener(t,e=>e.preventDefault(),{passive:false})); }
 function stepChapter(d){
   if(!BIBLE||st.mode!=='free') return;
   let {b,c}=st;
@@ -6672,7 +6690,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-cmts','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-cmts','mv-cmtfs','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -6726,7 +6744,7 @@ HUB.bible={
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
       LS.set('mv-cmts',cl); }
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
       if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
