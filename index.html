@@ -696,6 +696,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #dicPop .orw .o{font-size:19px}
 #appBible #dicPop .orws.he .orw .o{font-size:21px}
 #appBible #dicPop .orw.hit{background:#fdf0d8;border-color:var(--accent2)}
+#appBible #dicPop .dpall{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px;text-align:center}
 #appBible #dicPop .dplks{display:flex;flex-wrap:wrap;gap:6px}
 #appBible #dicPop .dplk{padding:6px 11px;border-radius:16px;border:1px solid var(--accent2);color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--bg)}
 #appBible .v.playing{background:#e4efe0;box-shadow:inset 3px 0 0 var(--ok);color:var(--ink)}
@@ -892,7 +893,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.88',
+  version:'2.3.89',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2765,9 +2766,9 @@ function guideHTML_EN(back){
     <h4>Reading · Meditation</h4>
     <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (or tap ‹ › at both ends of the bottom bar).</li>
       <li><b>Spread two fingers to make the text bigger, pinch to make it smaller</b> (14–36). The verse between your fingers stays in place, and the size is saved — the text size in ⚙︎ Settings follows it.</li>
-      <li><b>📖 Lookup a word</b>: turn on <b>📖 Lookup</b> in the bottom bar, then tap a word (on a computer, just rest the mouse on it). A pop-up shows ① <b>My dictionaries</b> — the dictionary files you added (word endings are trimmed automatically, e.g. “loved” → love), ② <b>the original words</b> of that verse (Hebrew · Greek; in English translations the matching word is marked — tap one for its dictionary form, Strong’s number and grammar, plus your Strong’s dictionary entry if you added one), ③ links to <b>online dictionaries</b>. The tapped verse moves to the top so the pop-up opens large, and dictionary entries are shown in full; when there’s more below, <b>▼ Scroll down for more</b> appears (tap it or swipe up). Close it with ✕, the back button or a tap outside. Tap 📖 Lookup again to turn it off; holding a verse still selects it.</li>
+      <li><b>📖 Lookup a word</b>: turn on <b>📖 Lookup</b> in the bottom bar, then tap a word (on a computer, just rest the mouse on it). A pop-up shows ① <b>My dictionaries</b> — the dictionary files you added (word endings are trimmed automatically, e.g. “loved” → love), ② the <b>matching original word</b> (Hebrew · Greek — dictionary form, Strong’s number and grammar, plus your Strong’s dictionary entry if you added one; tap to switch when there are several matches; Korean Bibles need a <b>🔤 Word analysis</b> file for this). <b>🔤 All original words of this verse</b> opens the verse’s Original window with that word selected — words in 📖 Lookup, whole verses in 🔤 Original, so nothing is shown twice, ③ links to <b>online dictionaries</b>. The tapped verse moves to the top so the pop-up opens large, and dictionary entries are shown in full; when there’s more below, <b>▼ Scroll down for more</b> appears (tap it or swipe up). Close it with ✕, the back button or a tap outside. Tap 📖 Lookup again to turn it off; holding a verse still selects it.</li>
       <li><b>📖 My dictionaries</b> (⚙︎ Settings): add Bible-software dictionaries — e-Sword (.dcti), MySword (.dct.mybible), MyBible (.dictionary.SQLite3), theWord (.dct.twm), or a .zip of them — or your own word list as Excel (.xlsx), CSV or text with one <b>word, meaning</b> per line (tab, comma, “word: meaning” or “word = meaning”). You can pick several files at once. They stay on this phone only and are not in backups; locked (paid) modules can’t be read.</li>
-      <li><b>🔤 Word analysis</b> (⚙︎ Settings): add a Bethlehem Bible word-analysis file (.sdb, or its .zip) to see each word’s original form, lemma, Strong’s number, Korean transliteration, grammar and Korean meaning. With <b>📖 Lookup</b> on, tapping a word in a Korean Bible finds its <b>matching original word</b> and explains it first (‘하나님이’ → אֱלֹהִים), with every word of the verse below. <b>🔤 Original</b> (after selecting verses) shows it too, and a switch at the top swaps to the <b>STEP data</b>. Entries from your Strong’s dictionary are shown as well. The file stays on this phone only and is not in backups; adding a new file replaces the old one.</li>
+      <li><b>🔤 Word analysis</b> (⚙︎ Settings): add a Bethlehem Bible word-analysis file (.sdb, or its .zip) to see each word’s original form, lemma, Strong’s number, Korean transliteration, grammar and Korean meaning. With <b>📖 Lookup</b> on, tapping a word in a Korean Bible finds its <b>matching original word</b> and explains it (‘하나님이’ → אֱלֹהִים); the whole verse is one tap away with <b>🔤 All original words of this verse</b>. <b>🔤 Original</b> (after selecting verses) shows it too, and a switch at the top swaps to the <b>STEP data</b>. Entries from your Strong’s dictionary are shown as well. The file stays on this phone only and is not in backups; adding a new file replaces the old one.</li>
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
@@ -3071,9 +3072,9 @@ function guideHTML(){
     <h4>읽기 · 묵상</h4>
     <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (아래 줄 양 끝의 ‹ › 버튼도 돼요).</li>
       <li>본문을 <b>두 손가락으로 벌리면 글자가 커지고, 오므리면 작아져요</b>(14–36). 손가락 사이의 구절은 제자리에 그대로 있고, 바꾼 크기는 저장돼 ⚙︎ 설정의 글자 크기에도 똑같이 반영돼요.</li>
-      <li><b>📖 단어 뜻 찾기</b>: 아래 줄의 <b>📖 사전</b>을 켜고 단어를 누르면(컴퓨터는 마우스를 단어 위에 잠깐 올려 두면) 팝업에 ① <b>내 사전</b> — 넣어 둔 사전 파일에서 찾은 뜻 (‘하나님이’ → 하나님, ‘영생을’ → 영생처럼 조사 · 어미는 알아서 떼고 찾아요), ② 그 절의 <b>원어 단어</b>(히브리어 · 헬라어 — 원어를 누르면 사전형 · 스트롱 번호 · 문법, 스트롱 사전을 넣어 두었으면 그 뜻도), ③ <b>인터넷 사전</b> 바로가기(표준국어대사전 · 네이버 · 다음, 영어는 네이버 영어사전 · Merriam-Webster · Wiktionary)가 나와요. 누른 구절이 화면 위로 올라가 팝업이 넓게 열리고, 사전 뜻은 자르지 않고 전체가 나와요. 내용이 길면 아래에 <b>▼ 아래로 밀면 더 있어요</b>가 떠요(누르거나 위로 밀면 이어서 보여요). ✕ · 뒤로 가기 · 바깥을 누르면 닫혀요. 한국어 성경은 원어와 단어 짝이 없어서 그 절의 원어를 모두 보여 주고, 영어 성경은 뜻이 맞는 원어에 표시해 줘요. 📖 사전을 다시 누르면 꺼지고, 켜 둔 동안에도 길게 누르면 구절이 골라져요.</li>
+      <li><b>📖 단어 뜻 찾기</b>: 아래 줄의 <b>📖 사전</b>을 켜고 단어를 누르면(컴퓨터는 마우스를 단어 위에 잠깐 올려 두면) 팝업에 ① <b>내 사전</b> — 넣어 둔 사전 파일에서 찾은 뜻 (‘하나님이’ → 하나님, ‘영생을’ → 영생처럼 조사 · 어미는 알아서 떼고 찾아요), ② 누른 단어와 <b>짝인 원어</b> 풀이(히브리어 · 헬라어 — 사전형 · 스트롱 번호 · 문법, 스트롱 사전을 넣어 두었으면 그 뜻도. 짝이 여럿이면 눌러서 바꿔 봐요), ③ <b>인터넷 사전</b> 바로가기(표준국어대사전 · 네이버 · 다음, 영어는 네이버 영어사전 · Merriam-Webster · Wiktionary)가 나와요. 누른 구절이 화면 위로 올라가 팝업이 넓게 열리고, 사전 뜻은 자르지 않고 전체가 나와요. 내용이 길면 아래에 <b>▼ 아래로 밀면 더 있어요</b>가 떠요(누르거나 위로 밀면 이어서 보여요). ✕ · 뒤로 가기 · 바깥을 누르면 닫혀요. 영어 성경은 뜻이 맞는 원어를 찾아 주고, 한국어 성경은 <b>🔤 원전 분해</b> 파일을 넣으면 짝인 원어를 찾아 줘요. 그 절의 원어 전체는 팝업의 <b>🔤 이 절의 원어 모두 보기</b>를 누르면 구절 원어 창에서 볼 수 있어요(누른 단어가 골라진 채로 열려요). 이렇게 <b>단어는 📖 사전, 구절은 🔤 원어</b>로 나뉘어 겹치지 않아요. 📖 사전을 다시 누르면 꺼지고, 켜 둔 동안에도 길게 누르면 구절이 골라져요.</li>
       <li><b>📖 내 사전</b>(⚙︎ 설정): 성경 프로그램 사전 — e-Sword(.dcti) · MySword(.dct.mybible) · MyBible(.dictionary.SQLite3) · theWord(.dct.twm)와 그 .zip — 이나, 직접 만든 단어장(엑셀 .xlsx · CSV · 텍스트: 한 줄에 <b>단어, 뜻</b> — 탭 · 쉼표 · ‘단어: 뜻’ · ‘단어 = 뜻’ 모두 돼요)을 넣을 수 있어요. 여러 파일을 한 번에 골라도 돼요. 이 폰에만 저장되고 백업에는 들어가지 않아요. 잠긴(유료) 모듈은 읽을 수 없어요.</li>
-      <li><b>🔤 원전 분해</b>(⚙︎ 설정): 베들레헴 성경의 원전 분해 파일(.sdb, 또는 그 .zip)을 넣으면 단어마다 원어 · 기본형 · 스트롱 번호 · 한글 음역 · 문법(예: 칼 완료 3인 남성 단수) · 한국어 뜻이 나와요. <b>📖 사전</b>을 켜고 한국어 성경의 단어를 누르면 그 단어와 <b>짝인 원어</b>를 찾아 맨 위에 풀이해 주고(‘하나님이’ → אֱלֹהִים 엘로힘), 아래에 그 절의 원어 단어가 모두 나와요. 구절을 고른 뒤 <b>🔤 원어</b>를 눌러도 원전 분해로 보여 주고, 위의 단추로 <b>STEP 원어 자료</b>와 바꿔 볼 수 있어요. 스트롱 사전을 넣어 두었으면 그 뜻도 함께 나와요. 파일은 이 폰에만 저장되고 백업에는 들어가지 않아요. 새 파일을 넣으면 예전 것과 바뀌어요.</li>
+      <li><b>🔤 원전 분해</b>(⚙︎ 설정): 베들레헴 성경의 원전 분해 파일(.sdb, 또는 그 .zip)을 넣으면 단어마다 원어 · 기본형 · 스트롱 번호 · 한글 음역 · 문법(예: 칼 완료 3인 남성 단수) · 한국어 뜻이 나와요. <b>📖 사전</b>을 켜고 한국어 성경의 단어를 누르면 그 단어와 <b>짝인 원어</b>를 찾아 풀이해 줘요(‘하나님이’ → אֱלֹהִים 엘로힘). 그 절의 원어 전체는 <b>🔤 이 절의 원어 모두 보기</b>로 봐요. 구절을 고른 뒤 <b>🔤 원어</b>를 눌러도 원전 분해로 보여 주고, 위의 단추로 <b>STEP 원어 자료</b>와 바꿔 볼 수 있어요. 스트롱 사전을 넣어 두었으면 그 뜻도 함께 나와요. 파일은 이 폰에만 저장되고 백업에는 들어가지 않아요. 새 파일을 넣으면 예전 것과 바뀌어요.</li>
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
@@ -5397,11 +5398,11 @@ function wdDetail(x,he,k){ const L=wdLex(x[1],k), M=(typeof DIC!=='undefined'&&D
     ${x[4]?`<div class="mp">${esc(x[4])}</div>`:''}
     ${L?`<div class="df">${esc(L[0]||'')} ${esc(L[1]||'')} — ${esc(L[2]||'')}${L[3]?'\n'+esc(String(L[3]).replace(/_{2,}/g,'')):''}</div>`:''}</div></div>${my.length?`<div class="dpsub">📚 ${TT('내 사전','My dictionaries')}</div>`+dicEntHTML(my,4):''}`; }
 let ORK=null, ORW=null, ORWD=false;
-async function openOrPick(keys){
+async function openOrPick(keys,o){
   ORK=sortKeys(keys).slice(0,6); ORW=null; const en=HUB.en;
   $('#orPickTitle').textContent=`🔤 ${en?'Original':'원어'} · ${selRef(keys)}`;
   $('#orPickBody').innerHTML=`<p class="note">${en?'Loading the original text… (first time only, internet needed)':'원어 자료를 받는 중이에요… (처음 한 번만, 인터넷 필요)'}</p>`;
-  $('#orPick').classList.remove('hidden'); history.pushState({vor:1},'');
+  $('#orPick').classList.remove('hidden'); if(o&&o.replace&&history.state&&history.state.vdic) history.replaceState({vor:1},''); else history.pushState({vor:1},'');
   const bs=[...new Set(ORK.map(k=>+k.split('.')[0]))];
   ORWD=await wdLoad(ORK).catch(()=>false);
   try{
@@ -5409,7 +5410,9 @@ async function openOrPick(keys){
     const L=[...new Set(bs.map(b=>b<39?'h':'g'))];
     [OR.morph]=await Promise.all([OR.morph||orGet('morph','morph.json.gz'), ...bs.map(async b=>{ OR.books[b]=OR.books[b]||await orGet('b'+b,b+'.json.gz'); }), ...L.map(async l=>{ OR.lex[l]=OR.lex[l]||await orGet('lex-'+l,'lex-'+l+'.json.gz'); })]);
   }catch(e){ if(!ORWD){ $('#orPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the original text. Check the internet and try again.':'원어 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; } }
+  if(o&&o.sel>=0&&o.src===(ORWD&&LS.get('mv-orsrc','wd')!=='step'?'wd':'step')) ORW={k:ORK[0],i:o.sel};
   orRender();
+  if(ORW){ const d=$('#orPickBody .ordet'); if(d) setTimeout(()=>d.scrollIntoView({block:'nearest'}),50); }
 }
 function orWords(k){ const [b,c,v]=k.split('.').map(Number); return ((OR.books[b]||[])[c-1]||[])[v-1]||[]; }
 const orClean = t => String(t||'').replace(/\//g,'');
@@ -5638,6 +5641,7 @@ async function dicOpen(hit,rect,hover){
     if(he) orFont(); dicOrRender(true);
     const l=he?'h':'g'; Promise.all([OR.lex[l]||orGet('lex-'+l,'lex-'+l+'.json.gz').then(x=>OR.lex[l]=x),OR.books[b]||orGet('b'+b,b+'.json.gz').then(x=>OR.books[b]=x)]).then(()=>{ if(DIC.cur===hit&&DIC.sel>=0){ const sc=$('#dicPop .dpb'), t=sc.scrollTop; dicOrRender(true); sc.scrollTop=t; } }).catch(()=>{});
     return; }
+  if(!hit.en){ DIC.ws=[]; DIC.hits=[]; dicOrRender(true); return; }
   try{ if(he) orFont(); const l=he?'h':'g';
     [OR.morph]=await Promise.all([OR.morph||orGet('morph','morph.json.gz'),(async()=>{ OR.books[b]=OR.books[b]||await orGet('b'+b,b+'.json.gz'); })(),(async()=>{ OR.lex[l]=OR.lex[l]||await orGet('lex-'+l,'lex-'+l+'.json.gz'); })()]);
   }catch(e){ if(DIC.cur===hit) $('#dpOr').innerHTML=`<p class="note">${TT('원어 자료를 받지 못했어요. 인터넷 연결을 확인해 주세요.','Couldn’t load the original text. Check the internet.')}</p>`; return; }
@@ -5645,25 +5649,24 @@ async function dicOpen(hit,rect,hover){
   DIC.ws=orWords(hit.k);
   if(hit.en){ const C=new Set(dicCands(w)), stop=/^(the|a|an|of|and|to|in|for|is|was|be|that|it|he|his|they|them|with|on|at|by|as|unto|i|me|my|you|thou|thee|not|but|or|from)$/;
     DIC.hits=stop.test(w.toLowerCase())?[]:DIC.ws.map((x,i)=>orClean(x[2]).toLowerCase().split(/[^a-z']+/).some(t=>t&&dicCands(t).some(c=>C.has(c)))?i:-1).filter(i=>i>=0);
-    if(DIC.hits.length===1) DIC.sel=DIC.hits[0]; } else DIC.hits=[];
+    if(DIC.hits.length) DIC.sel=DIC.hits[0]; } else DIC.hits=[];
   dicOrRender(true);
 }
 function dicOrRender(first){
-  const box=$('#dpOr'); if(!box||!DIC.cur) return; const ws=DIC.ws||[], he=+DIC.cur.k.split('.')[0]<39;
-  if(!ws.length){ box.innerHTML=`<p class="note">${TT('이 구절은 원어 자료가 없어요.','No original-language data for this verse.')}</p>`; return; }
-  if(DIC.wd){ let h=`<p class="note dpn">${DIC.hits.length?TT('누른 단어와 짝인 원어에 표시했어요. 다른 원어 단어를 누르면 그 풀이가 나와요.','The matching original word is marked. Tap another word to see it.'):TT('누른 단어와 짝인 원어를 찾지 못했어요. 원어 단어를 눌러 보세요.','No matching original word found. Tap a word to see it.')}</p>`;
-    if(DIC.sel>=0) h+=wdDetail(ws[DIC.sel],he,DIC.cur.k)+`<div class="dpsub">${TT('이 절의 원어 단어','All words in this verse')}</div>`; h+=wdBtns(ws,he,DIC.sel,DIC.hits,'data-dow');
-    box.innerHTML=h; dicMore();
-    const t=box.querySelector('.ordet'), sc=$('#dicPop .dpb'); if(t&&sc&&!first){ const tr=t.getBoundingClientRect(), sr=sc.getBoundingClientRect(); if(tr.bottom>sr.bottom||tr.top<sr.top) sc.scrollTop+=tr.top-sr.top-8; }
-    return; }
-  let h=`<p class="note dpn">${DIC.cur.en?(DIC.hits.length?TT('누른 단어와 뜻이 맞는 원어에 표시했어요. 원어 단어를 누르면 사전형 · 뜻 · 문법이 나와요.','Matching original words are marked. Tap one for its dictionary form, meaning and grammar.'):TT('원어 단어를 누르면 사전형 · 뜻 · 문법이 나와요.','Tap an original word for its dictionary form, meaning and grammar.')):TT('한국어 성경은 원어와 단어 짝이 없어서 이 절의 원어를 모두 보여 드려요. 원어 단어를 누르면 사전형 · 뜻 · 문법이 나와요.','Korean text isn’t word-aligned, so every original word of this verse is shown. Tap one for its meaning and grammar.')}</p>`;
-  h+=`<div class="orws${he?' he':''}">${ws.map((x,i)=>`<button class="orw${i===DIC.sel?' on':''}${DIC.hits.includes(i)?' hit':''}" data-dow="${i}"><span class="o">${esc(orClean(x[0]))}</span><span class="t">${esc(orClean(x[1]))}</span><span class="g">${esc(orClean(x[2]))}</span></button>`).join('')}</div>`;
-  if(DIC.sel>=0){ h+=orDetail(ws[DIC.sel],he); const M=DIC.idx;
+  const box=$('#dpOr'); if(!box||!DIC.cur) return; const ws=DIC.ws||[], he=+DIC.cur.k.split('.')[0]<39, k=DIC.cur.k;
+  const all=`<button class="dpall" data-dpall>🔤 ${TT('이 절의 원어 모두 보기','All original words of this verse')} ›</button>`, fin=x=>{ box.innerHTML=x; dicMore(); };
+  if(!DIC.wd&&!DIC.cur.en) return fin(`<p class="note dpn">${TT('<b>⚙︎ 설정 › 🔤 원전 분해</b> 파일을 넣으면 누른 한국어 단어와 짝인 원어를 여기서 바로 보여 드려요.','Add a word-analysis file in <b>⚙︎ Settings › 🔤 Word analysis</b> to see the original word matching a Korean word here.')}</p>`+all);
+  if(!ws.length) return fin(`<p class="note dpn">${TT('이 구절은 원어 자료가 없어요.','No original-language data for this verse.')}</p>`);
+  if(!DIC.hits.length) return fin(`<p class="note dpn">${TT('누른 단어와 짝인 원어를 찾지 못했어요.','No matching original word was found.')}</p>`+all);
+  if(!DIC.hits.includes(DIC.sel)) DIC.sel=DIC.hits[0];
+  const W=i=>{ const x=ws[i]; return DIC.wd?[x[0],x[3],x[5]||'—']:[orClean(x[0]),orClean(x[1]),orClean(x[2])]; };
+  let h='';
+  if(DIC.hits.length>1) h+=`<p class="note dpn">${TT('짝인 원어가 여럿이에요. 눌러서 바꿔 보세요.','More than one match — tap to switch.')}</p><div class="orws${he?' he':''}">${DIC.hits.map(i=>{ const [o,t,g]=W(i); return `<button class="orw hit${i===DIC.sel?' on':''}" data-dow="${i}"><span class="o">${esc(o)}</span><span class="t">${esc(t)}</span><span class="g">${esc(g)}</span></button>`; }).join('')}</div>`;
+  if(DIC.wd) h+=wdDetail(ws[DIC.sel],he,k);
+  else { h+=orDetail(ws[DIC.sel],he); const M=DIC.idx;
     if(M){ const sids=[...new Set((String(ws[DIC.sel][3]).match(/[HG]\d+[A-Za-z]?/g)||[]))]; const a=[].concat(...sids.map(s=>M.get(dicNorm(s))||M.get(dicNorm(s.replace(/[A-Za-z]$/,'')))||[]));
       if(a.length) h+=`<div class="dpsub">📚 ${TT('내 사전','My dictionaries')}</div>`+dicEntHTML(a,4); } }
-  box.innerHTML=h; dicMore();
-  const t=box.querySelector(DIC.sel>=0?'.ordet':'.orw.hit'); const sc=$('#dicPop .dpb');
-  if(t&&sc&&!first){ const tr=t.getBoundingClientRect(), sr=sc.getBoundingClientRect(); if(tr.bottom>sr.bottom||tr.top<sr.top) sc.scrollTop+=tr.top-sr.top-8; }
+  fin(h+all);
 }
 function dicMore(){ const p=$('#dicPop'), sc=p&&p.querySelector('.dpb'), m=p&&p.querySelector('.dpmore'); if(!sc||!m) return;
   m.classList.toggle('hidden', sc.scrollHeight-sc.scrollTop-sc.clientHeight<14); }
@@ -5686,7 +5689,8 @@ vr.addEventListener('pointermove',e=>{
 vr.addEventListener('pointerleave',()=>clearTimeout(DIC.ht));
 $('#dicPop').addEventListener('click',e=>{
   if(e.target.closest('[data-dpx]')){ dicClose(); return; }
-  const o=e.target.closest('[data-dow]'); if(o){ const i=+o.dataset.dow; DIC.sel=DIC.sel===i?-1:i; dicOrRender(false); return; }
+  const o=e.target.closest('[data-dow]'); if(o){ DIC.sel=+o.dataset.dow; dicOrRender(false); return; }
+  if(e.target.closest('[data-dpall]')&&DIC.cur){ const k=DIC.cur.k, o2={sel:DIC.sel,src:DIC.wd?'wd':'step',replace:DIC.hist}; DIC.hist=false; dicCloseNow(); openOrPick([k],o2); return; }
   if(e.target.closest('[data-dpmore]')){ const sc=$('#dicPop .dpb'); sc.scrollBy({top:sc.clientHeight*0.75,behavior:'smooth'}); }
 });
 document.addEventListener('pointerdown',e=>{ const p=$('#dicPop'); if(p.classList.contains('hidden')||p.contains(e.target)) return;
