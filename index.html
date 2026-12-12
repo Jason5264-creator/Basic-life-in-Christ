@@ -446,6 +446,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible .pchip.on{background:var(--accent,#7a4a1e);border-color:var(--accent,#7a4a1e);color:#fff}
 #appBible .prow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 #appBible .prow select{font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+#appBible .pnum{width:76px;font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+#appBible .prow label{display:flex;align-items:center;gap:6px;font-size:14px}
 #appBible .pnote{font-size:13px;color:var(--muted,#777);margin-top:8px}
 #appBible .psl{display:flex;align-items:center;gap:10px}
 #appBible .psl input{flex:1}
@@ -975,7 +977,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.97',
+  version:'2.3.98',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2884,7 +2886,7 @@ function guideHTML_EN(back){
       <li><b>Use</b>: 📖 For reading, ✍️ <b>Copying · lines under each verse</b> (as many lines as the verse, or 1–4), ✍️ <b>Copying · trace faint text</b> (write over light gray text), ✍️ <b>Copying · text left, lines right</b>.</li>
       <li><b>Text</b>: font, size (7–28pt), letter spacing, line spacing.</li>
       <li><b>Chapters · verses</b>: verse numbers (small raised · in the line · hidden), line breaks (new line for each verse · run on as a paragraph), chapter titles (large · small · hidden), section headings (show · hide).</li>
-      <li><b>Paper</b>: A4 · B5 · A5 · Letter, portrait · landscape, 1 or 2 columns, margins, header · page numbers. Your choices are remembered for next time; <b>↺ Back to the default settings</b> resets them.</li>
+      <li><b>Paper</b>: A4 · B5 · A5 · Letter · <b>16:9 screen</b> (portrait is 9:16 for a phone, landscape for a monitor · TV · tablet) · <b>Custom size</b> (width × height in mm, with quick picks: phone 9:19.5 · 9:16 · 16:9 · 3:4 · 1:1), portrait · landscape, 1 or 2 columns, margins, header · page numbers. Your choices are remembered for next time; <b>↺ Back to the default settings</b> resets them.</li>
       <li><b>🖨 Print</b> opens your phone's or computer's print window — pick a printer, or choose <b>Save as PDF</b>.</li>
       <li><b>📄 Make PDF</b> builds a PDF file in the app. Then tap <b>📤 Send to another app</b> (messages, GoodNotes, mail, Drive…) or <b>💾 Save file</b>. Many pages take a little longer (all of Psalms is about 80 pages).</li>
       <li><b>📋 As text</b> sends or copies the same passage as plain text.</li></ul>
@@ -3208,7 +3210,7 @@ function guideHTML(){
       <li><b>용도</b>: 📖 읽기용, ✍️ <b>필사 · 절 아래 빈 줄</b>(본문 줄 수만큼 또는 1–4줄), ✍️ <b>필사 · 흐린 글씨 따라 쓰기</b>(연한 회색 글씨 위에 따라 써요), ✍️ <b>필사 · 왼쪽 본문, 오른쪽 쓰기 칸</b>.</li>
       <li><b>글자</b>: 글꼴(나눔명조 · 고운바탕 · 본명조 · 나눔고딕 · 고운돋움 · 기본 고딕), 크기(7–28pt), 자간, 줄 간격.</li>
       <li><b>장 · 절</b>: 절 번호(작게 위에 · 줄 안에 · 숨기기), 절 줄 바꿈(절마다 새 줄 · 이어 쓰기), 장 제목(크게 · 작게 · 숨기기), 소제목(넣기 · 빼기).</li>
-      <li><b>종이</b>: A4 · B5 · A5 · Letter, 세로 · 가로, 1단 · 2단, 여백, 머리글 · 쪽 번호. 고른 설정은 기억해 두었다가 다음에도 그대로 써요. <b>↺ 기본 설정으로 되돌리기</b>도 있어요.</li>
+      <li><b>종이</b>: A4 · B5 · A5 · Letter · <b>16:9 화면</b>(세로는 9:16 폰 화면, 가로는 모니터 · TV · 태블릿) · <b>사용자 지정</b>(가로 × 세로 mm, 폰 9:19.5 · 9:16 · 16:9 · 3:4 · 1:1 바로 고르기), 세로 · 가로, 1단 · 2단, 여백, 머리글 · 쪽 번호. 고른 설정은 기억해 두었다가 다음에도 그대로 써요. <b>↺ 기본 설정으로 되돌리기</b>도 있어요.</li>
       <li><b>🖨 인쇄</b>: 폰 · 컴퓨터의 인쇄 창이 열려요. 프린터를 고르거나, <b>PDF로 저장</b>을 고르면 PDF 파일이 돼요.</li>
       <li><b>📄 PDF 만들기</b>: 앱이 바로 PDF 파일을 만들어요. 다 되면 <b>📤 다른 앱으로 보내기</b>(카카오톡 · 굿노트 · 메일 · 드라이브 등)나 <b>💾 파일로 저장</b>을 눌러요. 쪽이 많으면 조금 걸려요(시편 전체 약 80쪽).</li>
       <li><b>📋 글로 보내기</b>: 같은 범위를 글(텍스트)로 다른 앱에 보내거나 복사해요.</li></ul>
@@ -5127,8 +5129,8 @@ $('#selbar').addEventListener('click',async e=>{
 
 
 /* 🖨 인쇄 · PDF · 필사: 장 · 여러 장 · 책 · 고른 구절을 종이 모양으로 꾸며 인쇄하거나, PDF 파일로 만들어 저장 · 다른 앱으로 보내요 */
-const PRT_DEF={range:'ch',mode:'read',lines:'auto',paper:'a4',orient:'p',margin:'n',cols:1,font:'nmj',size:12,ls:0,lh:1.8,vnum:'sup',brk:true,ctitle:'big',heads:true,pnum:true};
-const PRT_PAPER={a4:[210,297,'A4'],b5:[182,257,'B5'],a5:[148,210,'A5'],letter:[215.9,279.4,'Letter']};
+const PRT_DEF={cw:90,ch:195,range:'ch',mode:'read',lines:'auto',paper:'a4',orient:'p',margin:'n',cols:1,font:'nmj',size:12,ls:0,lh:1.8,vnum:'sup',brk:true,ctitle:'big',heads:true,pnum:true};
+const PRT_PAPER={a4:[210,297,'A4'],b5:[182,257,'B5'],a5:[148,210,'A5'],letter:[215.9,279.4,'Letter'],s169:[90,160,'16:9']};   // 16:9 화면: 세로면 9:16(폰), 가로면 16:9(모니터 · TV)
 const PRT_MARGIN={s:12,n:18,w:25};
 let PRT=null;   // {P, b, c1, c2, keys, gen, pages, pdf}
 const prtP=()=>PRT.P;
@@ -5170,10 +5172,12 @@ function prtItems(){        // 쪽에 넣을 덩어리들: 책 제목 · 장 제
   }
   return out;
 }
+const prtMM=(v,d)=>{ v=+v; return v>=30&&v<=1200?v:d; };
 function prtVars(){
-  const P=prtP(), [w0,h0]=PRT_PAPER[P.paper]||PRT_PAPER.a4, [w,h]=P.orient==='l'?[h0,w0]:[w0,h0];
+  const P=prtP(), [w0,h0]=PRT_PAPER[P.paper]||PRT_PAPER.a4, [w,h]=P.paper==='custom'?[prtMM(P.cw,90),prtMM(P.ch,195)]:P.orient==='l'?[h0,w0]:[w0,h0];
   const f=BFONTS.find(x=>x.id===P.font)||BFONTS[0], px=P.size*4/3, rl=Math.round(px*P.lh*100)/100;
-  return {w,h,m:PRT_MARGIN[P.margin]||18,f,px,rl};
+  const sh=Math.min(w,h), m0=PRT_MARGIN[P.margin]||18, m=sh<130?Math.round(m0*sh/150*10)/10:m0;   // 작은 화면 · 종이는 여백도 줄여요
+  return {w,h,m,f,px,rl};
 }
 function prtPageEl(V,no,head){
   const P=prtP(), pg=document.createElement('div'); pg.className='prtpg'+(P.mode==='trace'?' trace':'')+(P.vnum==='plain'?' vplain':'');
@@ -5254,8 +5258,12 @@ function prtForm(){
      +(P.mode==='read'||P.mode==='trace'?`<div class="plab">${en?'Line breaks':'절 줄 바꿈'}</div><div class="pchips">${prtChip('brk','true',en?'New line for each verse':'절마다 새 줄',P.brk)}${prtChip('brk','false',en?'Run on (paragraph)':'이어 쓰기 (문단)',P.brk)}</div>`:'')
      +`<div class="plab">${en?'Chapter titles':'장 제목'}</div><div class="pchips">${prtChip('ctitle','big',en?'Large':'크게',P.ctitle)}${prtChip('ctitle','small',en?'Small':'작게',P.ctitle)}${prtChip('ctitle','off',en?'Hide':'숨기기',P.ctitle)}</div>`
      +`<div class="plab">${en?'Section headings':'소제목'}</div><div class="pchips">${prtChip('heads','true',en?'Show':'넣기',P.heads)}${prtChip('heads','false',en?'Hide':'빼기',P.heads)}</div>`)
-   +g(en?'Paper':'종이',`<div class="pchips">${Object.entries(PRT_PAPER).map(([k,[, ,n]])=>prtChip('paper',k,n,P.paper)).join('')}</div>`
-     +`<div class="pchips">${prtChip('orient','p',en?'Portrait':'세로',P.orient)}${prtChip('orient','l',en?'Landscape':'가로',P.orient)}${prtChip('cols','1',en?'1 column':'1단',P.cols)}${prtChip('cols','2',en?'2 columns':'2단',P.cols)}</div>`
+   +g(en?'Paper':'종이',`<div class="pchips">${Object.entries(PRT_PAPER).map(([k,[, ,n]])=>prtChip('paper',k,k==='s169'?(en?'16:9 screen':'16:9 화면'):n,P.paper)).join('')}${prtChip('paper','custom',en?'Custom size':'사용자 지정',P.paper)}</div>`
+     +(P.paper==='s169'?`<div class="pnote">${en?'Portrait is 9:16 for a phone screen; landscape is 16:9 for a monitor, TV or tablet.':'세로는 9:16(폰 화면), 가로는 16:9(모니터 · TV · 태블릿)에 맞아요.'}</div>`:'')
+     +(P.paper==='custom'?`<div class="prow"><label>${en?'Width':'가로'} <input type="number" class="pnum" data-pn="cw" min="30" max="1200" step="1" value="${prtMM(P.cw,90)}"></label><span>×</span><label>${en?'Height':'세로'} <input type="number" class="pnum" data-pn="ch" min="30" max="1200" step="1" value="${prtMM(P.ch,195)}"></label><span>mm</span></div>
+       <div class="pchips">${[[90,195,en?'Phone (9:19.5)':'폰 (9:19.5)'],[90,160,'9:16'],[160,90,'16:9'],[120,160,'3:4'],[100,100,'1:1']].map(([w,h,l])=>`<button class="pchip${+P.cw===w&&+P.ch===h?' on':''}" data-pwh="${w}x${h}">${l}</button>`).join('')}</div>
+       <div class="pnote">${en?'Enter the page size in millimetres (30–1200). Only the ratio matters for a screen; the text size follows the page.':'쪽 크기를 mm로 적어요(30–1200). 화면용이면 비율만 맞추면 되고, 글자 크기는 쪽 크기에 맞춰 보여요.'}</div>`:'')
+     +`<div class="pchips">${P.paper==='custom'?'':prtChip('orient','p',en?'Portrait':'세로',P.orient)+prtChip('orient','l',en?'Landscape':'가로',P.orient)}${prtChip('cols','1',en?'1 column':'1단',P.cols)}${prtChip('cols','2',en?'2 columns':'2단',P.cols)}</div>`
      +`<div class="plab">${en?'Margins':'여백'}</div><div class="pchips">${prtChip('margin','s',en?'Narrow':'좁게',P.margin)}${prtChip('margin','n',en?'Normal':'보통',P.margin)}${prtChip('margin','w',en?'Wide':'넓게',P.margin)}</div>`
      +`<div class="plab">${en?'Header · page numbers':'머리글 · 쪽 번호'}</div><div class="pchips">${prtChip('pnum','true',en?'Show':'넣기',P.pnum)}${prtChip('pnum','false',en?'Hide':'빼기',P.pnum)}</div>`)
    +`<button class="pgrp preset" data-preset>↺ ${en?'Back to the default settings':'기본 설정으로 되돌리기'}</button>`;
@@ -5287,6 +5295,8 @@ $('#prt').addEventListener('click',async e=>{
   if(e.target.closest('[data-pclose]')){ if(history.state&&history.state.vprt) history.back(); else closePrintNow(); return; }
   if(e.target.closest('[data-pbig]')||e.target.closest('#prtPrev')){ const box=$('#prtPrev'); box.classList.toggle('pvl'); $('#prt').classList.toggle('pvbig',box.classList.contains('pvl')); const bb=$('[data-pbig]'); if(bb) bb.textContent=box.classList.contains('pvl')?(en?'↩ Smaller':'↩ 작게 보기'):(en?'🔍 Bigger':'🔍 크게 보기'); prtZoom(); return; }
   if(e.target.closest('[data-preset]')){ PRT.P={...PRT_DEF,range:P.range,mode:P.mode}; prtSave(); prtPaintForm(); prtRefresh(true); toast(TT('기본 설정으로 되돌렸어요','Back to the defaults')); return; }
+  const wh=e.target.closest('[data-pwh]');
+  if(wh){ const [w,h]=wh.dataset.pwh.split('x').map(Number); P.cw=w; P.ch=h; prtSave(); prtPaintForm(); prtRefresh(true); return; }
   const c=e.target.closest('[data-pk]');
   if(c){ const k=c.dataset.pk; let v=c.dataset.pv; if(v==='true'||v==='false') v=v==='true'; else if(k==='cols') v=+v;
     P[k]=v; if(k==='range'&&v==='chs'&&PRT.c2<=PRT.c1) PRT.c2=Math.min(nChap(PRT.b),PRT.c1+1);
@@ -5302,7 +5312,9 @@ $('#prt').addEventListener('click',async e=>{
   if(act==='save'&&PRT.pdf){ downloadBlob(PRT.pdf.blob,PRT.pdf.name); toast(TT('PDF 파일을 저장했어요','PDF saved')); }
 });
 $('#prt').addEventListener('change',e=>{
-  if(!PRT) return; const s=e.target.closest('[data-psel]'); if(!s) return; const k=s.dataset.psel, v=+s.value;
+  if(!PRT) return;
+  const pn=e.target.closest('[data-pn]'); if(pn){ const v=prtMM(pn.value,0); if(!v){ toast(TT('30–1200mm 사이로 적어 주세요','Enter 30–1200 mm')); pn.value=prtMM(PRT.P[pn.dataset.pn],pn.dataset.pn==='cw'?90:195); return; } PRT.P[pn.dataset.pn]=v; prtSave(); prtPaintForm(); prtRefresh(true); return; }
+  const s=e.target.closest('[data-psel]'); if(!s) return; const k=s.dataset.psel, v=+s.value;
   if(k==='b'){ PRT.b=v; PRT.c1=1; PRT.c2=Math.min(nChap(v),2); }
   else if(k==='c1'){ PRT.c1=v; if(PRT.c2<v) PRT.c2=v; } else PRT.c2=Math.max(v,PRT.c1);
   prtPaintForm(); prtRefresh(true);
