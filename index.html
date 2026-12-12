@@ -896,7 +896,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.93',
+  version:'2.3.94',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2216,7 +2216,7 @@ function renderCat(c){
 function renderPrayer(){
   const C=CATS.prayer, P=S.pn||(S.pn={sub:'all',ans:'all'});
   $('#main').innerHTML = `<div class="card" style="--c:${C.color}"><div class="ctitle">📒 기도노트</div>
-    <button class="btn primary full mt" data-a="new" data-v="prayer|${P.sub==='all'||P.sub==='none'?'':P.sub}">✍️ 기도 노트 작성</button>
+    <div class="row mt"><button class="btn primary grow" data-a="new" data-v="prayer|${P.sub==='all'||P.sub==='none'?'':P.sub}">✍️ 기도 노트 작성</button><button class="btn" data-a="pnote" data-v="cur">📒 기록 보기</button></div>
     <div class="chips mt">${[['all','전체'],...C.subs,['none','태그 없음']].map(([k,n])=>`<button class="chip sm ${P.sub===k?'on':''}" data-a="ppsub" data-v="${k}">${n}</button>`).join('')}</div>
     <div class="chips mt">${[['all','모두'],['open','기도 중'],['ans','응답받음']].map(([k,n])=>`<button class="chip sm ${P.ans===k?'on':''}" data-a="ppans" data-v="${k}">${n}</button>`).join('')}</div></div>
     <input class="search" id="q" placeholder="🔍 기도노트 검색" value="${esc(S.q)}"><div id="list" class="pnote" style="--c:${C.color}"></div>`;
@@ -2469,12 +2469,12 @@ function renderRNote(){   // 말씀(읽기 · 듣기 · 암송 · 공부 · 묵�
 }
 function renderPNote(){
   const C=CATS.prayer, sheet=$('#sheet');
-  let L=RECS.filter(r=>r.cat==='prayer' && (PN.sub==='all'||r.sub===PN.sub));
+  let L=RECS.filter(r=>r.cat==='prayer' && (PN.sub==='all'||(PN.sub==='none'?!r.sub:r.sub===PN.sub)));
   if(PN.ans==='open') L=L.filter(r=>isPrayList(r)&&!r.answered); if(PN.ans==='ans') L=L.filter(r=>r.answered);
   L.sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   const nl=t=>esc(t).replace(/\n/g,'<br>');
   let h=`<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📒 기도노트</div></div><div class="ebody pnote" style="--c:${C.color}">
-    <div class="chips">${[['all','전체'],...C.subs].map(([k,n])=>`<button class="chip ${PN.sub===k?'on':''}" data-a="pnsub" data-v="${k}">${n}</button>`).join('')}</div>
+    <div class="chips">${[['all','전체'],...C.subs,['none','태그 없음']].map(([k,n])=>`<button class="chip ${PN.sub===k?'on':''}" data-a="pnsub" data-v="${k}">${n}</button>`).join('')}</div>
     <div class="chips mt">${[['all','모두'],['open','기도 중'],['ans','응답받음']].map(([k,n])=>`<button class="chip sm ${PN.ans===k?'on':''}" data-a="pnans" data-v="${k}">${n}</button>`).join('')}</div>
     <div class="small mut mt">${L.length}개</div>`;
   let cur='';
@@ -2711,7 +2711,7 @@ function guideHTML_EN(back){
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer journal and answers',`
     <ul><li>Tap <b>Prayer</b> at the bottom of the home screen to go straight to your <b>📒 Prayer journal</b>, with your prayers gathered by date.</li>
-      <li>Tap <b>✍️ Write a prayer</b> at the top of the journal to add one. Each entry has a <b>prayer request</b> and the <b>prayer</b> itself; the prayer box grows as you write.</li>
+      <li>Tap <b>✍️ Write a prayer</b> at the top of the journal to add one. <b>📒 View entries</b> next to it shows your prayers newest first in a full-screen view, keeping the tag · answer filters you picked. Each entry has a <b>prayer request</b> and the <b>prayer</b> itself; the prayer box grows as you write.</li>
       <li>Below the prayer, you can pick a <b>Tag</b>: <b>Praise · Confession · Thanksgiving · Intercession · Petition</b>. A tag is optional; tap the same tag again to remove it. You can change it any time.</li>
       <li>Prayers other than Praise · Confession · Thanksgiving (Intercession, Petition or untagged) have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Filter the journal with the tag chips (<b>All · Praise · Confession · Thanksgiving · Intercession · Petition · No tag</b>) and <b>All / Praying / Answered</b>, or use 🔍 search. Tap an entry to open and edit it.</li>
@@ -3020,7 +3020,7 @@ function guideHTML(){
       <li><b>60구절 · 180구절</b> 모두 한국어 <b>개역개정</b>, 영어 <b>NIV(2011)</b> 본문이에요. 예전에 <b>제목·본문 수정</b>으로 직접 고친 구절은 고친 내용이 그대로 남아요.</li></ul>`)}
   ${sec('🙏','기도노트와 응답',`
     <ul><li>첫 화면 아래 <b>기도</b>를 누르면 바로 <b>📒 기도노트</b>가 보여요. 내가 적은 기도가 날짜순으로 모여 있어요.</li>
-      <li>기도노트 맨 위의 <b>✍️ 기도 노트 작성</b>을 눌러 새 기도를 적어요. 기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적고, 기도 내용 칸은 글이 길어지면 따라 커져요.</li>
+      <li>기도노트 맨 위의 <b>✍️ 기도 노트 작성</b>을 눌러 새 기도를 적어요. 옆의 <b>📒 기록 보기</b>를 누르면 지금 고른 태그 · 응답 조건 그대로 기도 기록을 날짜순으로 한꺼번에 크게 볼 수 있어요. 기록마다 <b>기도 제목</b>과 <b>기도 내용</b>을 적고, 기도 내용 칸은 글이 길어지면 따라 커져요.</li>
       <li>기도 내용 아래 <b>태그</b>에서 <b>찬양 · 자백 · 감사 · 중보 · 간구</b> 중 하나를 고를 수 있어요. 고르지 않아도 되고, 같은 태그를 다시 누르면 빠져요. 저장한 뒤에도 언제든 바꿀 수 있어요.</li>
       <li>찬양 · 자백 · 감사가 아닌 기도(중보 · 간구 · 태그 없음)에는 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나오고, <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
       <li>기도노트 위의 태그 칩(<b>전체 · 찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없음</b>)과 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 🔍 검색으로 찾을 수 있어요. 기록을 누르면 바로 열려 고칠 수 있어요.</li>
@@ -3440,7 +3440,7 @@ document.addEventListener('click', async e => {
     case 'sub': { const [c,s]=v.split('|'); S.sub[c]=s; S.q=''; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); render(); break; }
     case 'pf': S.pfilter=v; render(); break;
     case 'review': openReview(); break;
-    case 'pnote': PN={sub:'all',ans:'all'}; openSheet(''); renderPNote(); break;
+    case 'pnote': PN=v==='cur'&&S.pn?{...S.pn}:{sub:'all',ans:'all'}; openSheet(''); renderPNote(); break;
     case 'rnote': { const [rc,rs]=v.includes('|')?v.split('|'):['word',v]; RN={cat:rc,sub:rs}; } openSheet(''); renderRNote(); break;
     case 'rnsub': RN.sub=v; renderRNote(); $('#sheet').scrollTop=0; break;
     case 'pnsub': PN.sub=v; renderPNote(); break;
