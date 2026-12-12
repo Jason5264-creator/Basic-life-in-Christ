@@ -744,6 +744,7 @@ body.prtopen{overflow:hidden}
 #appBible #inkLay{position:fixed;inset:0;z-index:15;pointer-events:none;transition:opacity .35s}
 #appBible #inkLay.on{pointer-events:auto;touch-action:none;cursor:crosshair}
 #appBible #inkLay.fading{opacity:0}
+#appBible #inkLay.off{display:none}
 #appBible #inkLay canvas{position:absolute;left:0;top:0}
 #appBible #inkH{opacity:.45;mix-blend-mode:multiply}
 #appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
@@ -754,6 +755,9 @@ body.prtopen{overflow:hidden}
 #appBible #inkBar .ikp i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 #appBible #inkBar .ikh i{width:22px;height:12px;border-radius:3px;background:var(--c);opacity:.8}
 #appBible #dock #inkBar .ika{font-size:19px;color:var(--ink,#333)}
+#appBible #dock #inkBar .ike{font-size:17px}
+#appBible #dock #inkBar .ikpin{width:auto;padding:0 10px;border-radius:17px;font-size:13px;white-space:nowrap;border-color:var(--line)}
+#appBible #dock #inkBar .ikpin.on{background:var(--accent);border-color:var(--accent);color:#fff}
 #appBible #dock .drow.tight #dockInk .dl{display:none}
 #appBible #dock .drow.tight{gap:3px}
 #appBible #dock .drow.tight button:not(.darr){padding:8px 5px;gap:3px;font-size:13px}
@@ -996,7 +1000,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.99',
+  version:'2.3.100',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1306,7 +1310,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app. You can also select verses with a long press and tap 🖨 Print.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','✏️ 펜 · 형광펜 기록':'✏️ Pen · highlighter marks','🗑 저장된 펜 · 형광펜 모두 지우기':'🗑 Erase all saved pen · highlighter marks','성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.':'With ✏️ Pen › 📌 Keep turned on at the bottom of the Bible, what you draw is saved for each chapter. Highlights follow the letters you colored and pen marks follow their verse, so they stay in place when the text size changes. Use 🗑 in the pen bar to erase one chapter, or the 🧽 eraser for a single mark.','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app. You can also select verses with a long press and tap 🖨 Print.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1533,8 +1537,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 펜으로 줄 긋기 · 형광펜 칠하기 (두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a pen · color with a highlighter (scroll with two fingers; the ink clears when you move to the next screen)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 펜으로 줄 긋기 · 형광펜 칠하기 (두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a pen · color with a highlighter (scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1714,13 +1718,19 @@ HUB.t = (s, kind) => {
       <p class="note">장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.</p>
     </div>
     <div class="card">
+      <h3>✏️ 펜 · 형광펜 기록</h3>
+      <p class="note" id="inkStat" data-noi18n></p>
+      <button class="big ghost" id="inkWipe">🗑 저장된 펜 · 형광펜 모두 지우기</button>
+      <p class="note">성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.</p>
+    </div>
+    <div class="card">
       <h3>사용 방법</h3>
       <p class="note"><b>아래 ● 녹음 버튼</b>을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요.<br>
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>두 손가락으로 벌리기 · 오므리기</b> → 글자 크게 · 작게<br>
-      <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 펜으로 줄 긋기 · 형광펜 칠하기 (두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요)<br>
+      <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 펜으로 줄 긋기 · 형광펜 칠하기 (두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장)<br>
       <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
       <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
@@ -2912,10 +2922,13 @@ function guideHTML_EN(back){
       <li><b>📄 Make PDF</b> builds a PDF file in the app. Then tap <b>📤 Send to another app</b> (messages, GoodNotes, mail, Drive…) or <b>💾 Save file</b>. Many pages take a little longer (all of Psalms is about 80 pages).</li>
       <li><b>📋 As text</b> sends or copies the same passage as plain text.</li></ul>
     <h4>✏️ Pen · highlighter</h4>
-    <ul><li>Tap <b>✏️ Pen</b> at the bottom of the Bible to open the pen bar. Pick a <b>pen</b> (red · blue · black) or a <b>highlighter</b> (yellow · green · pink · sky) and draw freely over the text with <b>one finger</b> (drag with the mouse on a computer).</li>
-      <li>A sideways highlighter stroke snaps <b>straight</b> along the line. <b>↶</b> undoes one stroke, <b>🗑</b> erases all.</li>
+    <ul><li>Tap <b>✏️ Pen</b> at the bottom of the Bible to open the pen bar. Pick a <b>pen</b> (red · blue · black) or a <b>highlighter</b> (yellow · green · pink) and draw freely over the text with <b>one finger</b> (drag with the mouse on a computer).</li>
+      <li>A sideways highlighter stroke snaps <b>straight</b> along the line. <b>↶</b> undoes one step, the <b>🧽 eraser</b> removes the mark you touch, <b>🗑</b> erases everything on screen.</li>
       <li>While the pen is on, scroll with <b>two fingers</b> (or the mouse wheel). A small scroll moves the ink with the text.</li>
-      <li>It's a scratch pad and isn't saved: <b>move to the next screen</b> or change chapter and it clears. Tap <b>✏️ Pen</b> again to turn it off and tap or select verses as usual.</li></ul>
+      <li>Normally it's a scratch pad that isn't saved: <b>move to the next screen</b> or change chapter and it clears.</li>
+      <li>Turn on <b>📌 Keep</b> and what you draw is <b>saved</b> (for each translation and chapter). Highlights stick to the <b>letters</b> you colored and pen marks to their <b>verse</b> and grow or shrink with the text size (if the line breaks change, pen lines may shift a little). Open that chapter again and they're still there.</li>
+      <li>To erase saved marks: one at a time with the <b>🧽 eraser</b>, everything on screen with <b>🗑</b> in the pen bar (after you confirm), or all of them in <b>⚙︎ Settings › ✏️ Pen · highlighter marks › Erase all</b>. Saved marks are included in the <b>full backup</b>.</li>
+      <li>Tap <b>✏️ Pen</b> again to turn it off and tap or select verses as usual. Long press, memos and commentary work on top of saved marks too.</li></ul>
     <h4>Reading aloud</h4>
     <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
       <li><b>▶ Play</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
@@ -3241,10 +3254,13 @@ function guideHTML(){
       <li><b>📄 PDF 만들기</b>: 앱이 바로 PDF 파일을 만들어요. 다 되면 <b>📤 다른 앱으로 보내기</b>(카카오톡 · 굿노트 · 메일 · 드라이브 등)나 <b>💾 파일로 저장</b>을 눌러요. 쪽이 많으면 조금 걸려요(시편 전체 약 80쪽).</li>
       <li><b>📋 글로 보내기</b>: 같은 범위를 글(텍스트)로 다른 앱에 보내거나 복사해요.</li></ul>
     <h4>✏️ 펜 · 형광펜</h4>
-    <ul><li>성경 화면 아래 <b>✏️ 펜</b>을 누르면 펜 막대가 나와요. <b>펜</b>(빨강 · 파랑 · 검정)이나 <b>형광펜</b>(노랑 · 초록 · 분홍 · 하늘)을 골라 <b>한 손가락</b>으로 본문 위에 마음껏 줄을 긋고 칠해요. 컴퓨터는 마우스로 끌어요.</li>
-      <li>형광펜을 옆으로 그으면 줄에 맞춰 <b>반듯하게</b> 칠해져요. <b>↶</b>는 하나 되돌리기, <b>🗑</b>는 모두 지우기예요.</li>
+    <ul><li>성경 화면 아래 <b>✏️ 펜</b>을 누르면 펜 막대가 나와요. <b>펜</b>(빨강 · 파랑 · 검정)이나 <b>형광펜</b>(노랑 · 초록 · 분홍)을 골라 <b>한 손가락</b>으로 본문 위에 마음껏 줄을 긋고 칠해요. 컴퓨터는 마우스로 끌어요.</li>
+      <li>형광펜을 옆으로 그으면 줄에 맞춰 <b>반듯하게</b> 칠해져요. <b>↶</b>는 하나 되돌리기, <b>🧽 지우개</b>는 누른 줄 하나 지우기, <b>🗑</b>는 이 화면 모두 지우기예요.</li>
       <li>펜이 켜져 있을 때는 <b>두 손가락</b>으로 위아래로 밀어 넘겨요(컴퓨터는 마우스 휠). 조금 넘기면 그림도 글과 함께 움직여요.</li>
-      <li>저장하지 않는 연습장이에요. <b>다음 화면으로 넘기거나</b> 장을 바꾸면 깨끗이 지워져요. 다시 <b>✏️ 펜</b>을 누르면 펜이 꺼지고 평소처럼 구절을 누르고 고를 수 있어요.</li></ul>
+      <li>평소에는 저장하지 않는 연습장이에요. <b>다음 화면으로 넘기거나</b> 장을 바꾸면 깨끗이 지워져요.</li>
+      <li><b>📌 남기기</b>를 켜면 그린 것이 <b>저장</b>돼요(번역본 · 장마다 따로). 형광펜은 칠한 <b>글자</b>에, 펜은 그린 <b>절</b>에 붙어 글자 크기에 맞춰 함께 커지고 작아져요(줄바꿈이 달라지면 펜 줄은 조금 어긋날 수 있어요). 다시 그 장을 열면 그대로 나와요.</li>
+      <li>저장한 것 지우기: <b>🧽 지우개</b>로 하나씩, 펜 막대의 <b>🗑</b>로 이 화면 모두(확인 후), <b>⚙︎ 설정 › ✏️ 펜 · 형광펜 기록 › 모두 지우기</b>로 전부. 저장한 것은 <b>전체 백업</b>에도 들어가요.</li>
+      <li>다시 <b>✏️ 펜</b>을 누르면 펜이 꺼지고 평소처럼 구절을 누르고 고를 수 있어요. 저장한 줄과 칠 위에서도 길게 눌러 고르기 · 메모 · 주석이 그대로 돼요.</li></ul>
     <h4>낭독 녹음</h4>
     <ul><li>아래 <b>● 녹음</b>을 켠 뒤 구절을 누르면 그 구절 녹음 시작, 다시 누르면 정지. 다음 구절을 누르면 이어서 녹음돼요.</li>
       <li><b>▶ 듣기</b>: 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요.</li></ul>
@@ -4681,6 +4697,7 @@ function toast(msg,ms=2200){const t=$('#btoast');t.textContent=msg;t.classList.a
 function hiTabs(){ const id=st.tab==='vReader'&&CMP?'vCmp':st.tab; document.querySelectorAll('#appBible nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id)); }
 function showTab(id,keep){
   if(id!=='vReader'&&typeof INK!=='undefined'){ if(INK.on) inkSetOn(false); inkClear(false); }
+  { const L=document.getElementById('inkLay'); if(L){ L.classList.toggle('off',id!=='vReader'); if(id==='vReader') requestAnimationFrame(()=>typeof inkRedraw==='function'&&inkRedraw()); } }
   st.tab=id;
   ['vReader','vPlan','vSet','vHym'].forEach(v=>$('#'+v).classList.toggle('hidden',v!==id));
   if(id==='vHym') renderHym();
@@ -4769,7 +4786,7 @@ function sectionHTML(s,i,ctx,showHead){
   return html+'</div>';
 }
 function paintHint(){ const d=document.getElementById('dockHint'); if(!d) return; const en=HUB.en;
-  d.innerHTML = typeof INK!=='undefined'&&INK.on ? (en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · clears on next screen':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · 넘기면 지워져요')
+  d.innerHTML = typeof INK!=='undefined'&&INK.on ? (INK.save?(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · <b>📌 saved</b>':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · <b>📌 저장돼요</b>'):(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · clears on next screen':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · 넘기면 지워져요'))
     : RECMODE ? (en?'<b style="color:var(--red)">● Record mode</b> · tap a verse to record, tap again to stop':'<b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지')
     : LS.get('mv-dic',false) ? (en?'<b>📖 Lookup</b> · tap a <b>word</b> for its meaning · hold <b>copy·card</b>':'<b>📖 사전</b> · <b>단어</b>를 누르면 뜻 · 길게 <b>복사·카드</b>')
     : (en?'Tap <b>read</b> · 2× <b>note</b> · hold <b>copy·card</b>'+(st.mode==='free'?' · swipe <b>chapters</b>':''):'누르면 <b>읽음</b> · 두 번 <b>메모</b> · 길게 <b>복사·카드</b>'+(st.mode==='free'?' · 밀면 <b>앞뒤 장</b>':'')); }
@@ -6126,32 +6143,77 @@ window.addEventListener('popstate',()=>{ if(DIC.hist||!$('#dicPop').classList.co
 function dicSetOn(on){ DIC.on=on; LS.set('mv-dic',on); dicBtn(); vr.classList.toggle('dicon',on); paintHint(); if(!on) dicClose(); }
 function dicBtn(){ const b=$('#dockDic'); if(!b) return; b.classList.toggle('on',DIC.on); b.innerHTML=`📖 ${TT('사전','Lookup')}`; b.setAttribute('aria-pressed',DIC.on); }
 $('#dockDic').onclick=()=>{ dicSetOn(!DIC.on); toast(DIC.on?TT('📖 사전 켬: 단어를 누르면 뜻이 나와요','📖 Lookup on: tap a word to see its meaning'):TT('📖 사전을 껐어요','📖 Lookup off'),2600); };
-/* ✏️ 펜 · 형광펜: 성경 위에 마음껏 줄 긋고 칠하기. 저장하지 않고, 다음 화면으로 넘기거나 장을 바꾸면 깨끗이 지워져요 */
-const INK={on:false, strokes:[], cur:null, anchor:0, tool:LS.get('mv-ink','h:#ffe14d'), ptr:new Map(), pan:null, fade:0};
-const INK_TOOLS=[['p:#d32f2f'],['p:#1e56c8'],['p:#222222'],['h:#ffe14d'],['h:#8fe388'],['h:#ff9fd0'],['h:#9fd3ff']];
+/* ✏️ 펜 · 형광펜: 성경 위에 줄 긋고 칠하기.
+   📌 남기기를 끄면 연습장(다음 화면으로 넘기면 지워져요), 켜면 저장해요:
+   형광펜은 칠한 '글자'를, 펜은 그린 '절'과 그 안의 위치(글자 크기 단위)를 기억해서 글자 크기 · 화면이 바뀌어도 따라가요.
+   저장: idb 'ink:번역:책.장' = {t, items:[{i,k,t:'h'|'p',c, s,e (글자) | w,pts (절 기준 em)}]} */
+const INK={on:false, strokes:[], cur:null, anchor:0, tool:LS.get('mv-ink','h:#ffe14d'), save:LS.get('mv-inksave',false), ptr:new Map(), pan:null, fade:0, undo:[], erasing:false};
+const INKS=new Map();   // 장 키 → 저장된 항목들
+const INK_TOOLS=['p:#d32f2f','p:#1e56c8','p:#222222','h:#ffe14d','h:#8fe388','h:#ff9fd0','e:'];
 const inkLay=$('#inkLay'), inkH=$('#inkH'), inkP=$('#inkP');
+const inkCk=k=>{ const [b,c]=k.split('.'); return `${TRID}:${b}.${c}`; };
 function inkSize(){ const d=devicePixelRatio||1, W=innerWidth, H=innerHeight;
   for(const c of [inkH,inkP]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.style.width=W+'px'; c.style.height=H+'px'; c.getContext('2d').setTransform(d,0,0,d,0,0); } }
 function inkLineW(t){ const fs=+LS.get('mv-fs',19)||19; return t==='h'?Math.round(fs*1.15):Math.max(2,Math.round(fs/8)); }
-function inkDraw(s,ctx,from){
-  const p=s.pts, y0=scrollY; if(!p.length) return;
-  ctx.strokeStyle=ctx.fillStyle=s.c; ctx.lineWidth=s.w; ctx.lineCap=s.t==='h'?'butt':'round'; ctx.lineJoin='round';
-  if(p.length===1){ ctx.beginPath(); ctx.arc(p[0][0],p[0][1]-y0,s.w/2,0,7); ctx.fill(); return; }
-  ctx.beginPath(); const i0=Math.max(0,(from||0)-1); ctx.moveTo(p[i0][0],p[i0][1]-y0);
-  for(let i=i0+1;i<p.length;i++) ctx.lineTo(p[i][0],p[i][1]-y0);
-  ctx.stroke();
+function inkPath(ctx,c,w,t,pts){   // pts: 화면 좌표
+  if(!pts.length) return; ctx.strokeStyle=ctx.fillStyle=c; ctx.lineWidth=w; ctx.lineCap=t==='h'?'butt':'round'; ctx.lineJoin='round';
+  if(pts.length===1){ ctx.beginPath(); ctx.arc(pts[0][0],pts[0][1],w/2,0,7); ctx.fill(); return; }
+  ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
+const inkScr=s=>s.pts.map(p=>[p[0],p[1]-scrollY]);
+/* 구절 안의 글자 위치 ↔ 화면 */
+const inkSkip=el=>el.closest('.n,.ic,.v2,.mprev,button,.vnotes,.hd');
+function inkNodes(v){ const out=[], tw=document.createTreeWalker(v,NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) if(n.parentElement&&!inkSkip(n.parentElement)) out.push(n); return out; }
+function inkRange(v,s,e){ const ns=inkNodes(v), r=document.createRange(); let pos=0, a=null, b=null;
+  for(const n of ns){ const L=n.data.length; if(!a&&s<=pos+L){ a=[n,s-pos]; } if(!b&&e<=pos+L){ b=[n,e-pos]; break; } pos+=L; }
+  if(!a) return null; if(!b){ const l=ns[ns.length-1]; b=[l,l.data.length]; }
+  r.setStart(a[0],Math.max(0,a[1])); r.setEnd(b[0],Math.max(0,b[1])); return r; }
+function inkHit(x,y){   // 그 자리의 구절과 글자 위치
+  const pe=inkLay.style.pointerEvents; inkLay.style.pointerEvents='none';
+  let node=null, off=0, el=null;
+  try{ el=document.elementFromPoint(x,y);
+    if(document.caretPositionFromPoint){ const p=document.caretPositionFromPoint(x,y); if(p){ node=p.offsetNode; off=p.offset; } }
+    else if(document.caretRangeFromPoint){ const r=document.caretRangeFromPoint(x,y); if(r){ node=r.startContainer; off=r.startOffset; } } }
+  finally{ inkLay.style.pointerEvents=pe; }
+  const v=el&&el.closest&&el.closest('#vReader .v'); if(!v) return {v:null};
+  if(!node||node.nodeType!==3||!v.contains(node)||inkSkip(node.parentElement)) return {v};
+  let pos=0; for(const n of inkNodes(v)){ if(n===node) return {v,o:pos+off}; pos+=n.data.length; }
+  return {v};
 }
-function inkRedraw(){ const h=inkH.getContext('2d'), q=inkP.getContext('2d'); h.clearRect(0,0,innerWidth,innerHeight); q.clearRect(0,0,innerWidth,innerHeight);
-  for(const s of INK.strokes) inkDraw(s,s.t==='h'?h:q); if(INK.cur) inkDraw(INK.cur,INK.cur.t==='h'?h:q); }
+function inkVerseNear(y){ let best=null, bd=1e9; for(const v of vr.querySelectorAll('.v[data-k]')){ const r=v.getBoundingClientRect(); const d=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0; if(d<bd){ bd=d; best=v; } if(r.top>y+400) break; } return best; }
+const inkFs=v=>parseFloat(getComputedStyle(v).fontSize)||19;
+/* 저장된 항목 그리기 */
+function inkItemRects(it){ const v=vr.querySelector(`.v[data-k="${it.k}"]`); if(!v) return null;
+  if(it.s!=null){ const r=inkRange(v,it.s,it.e); return r?{rects:[...r.getClientRects()].filter(q=>q.width>1)}:null; }
+  const R=v.getBoundingClientRect(), fs=inkFs(v); return {pts:it.pts.map(p=>[R.left+p[0]*fs,R.top+p[1]*fs]), w:Math.max(1.5,it.w*fs), R}; }
+function inkRedraw(){ const h=inkH.getContext('2d'), q=inkP.getContext('2d'), W=innerWidth, H=innerHeight; h.clearRect(0,0,W,H); q.clearRect(0,0,W,H);
+  if(inkLay.classList.contains('off')) return;
+  for(const items of INKS.values()) for(const it of items){ const g=inkItemRects(it); if(!g) continue;
+    if(g.rects){ h.fillStyle=it.c; for(const r of g.rects){ if(r.bottom<0||r.top>H) continue; const pad=r.height*.08; h.fillRect(r.left,r.top+pad,r.width,r.height-pad*2); } }
+    else if(g.R.bottom>-200&&g.R.top<H+200) inkPath(it.t==='h'?h:q,it.c,g.w,it.t,g.pts); }
+  for(const s of INK.strokes) inkPath(s.t==='h'?h:q,s.c,s.w,s.t,inkScr(s));
+  if(INK.cur&&INK.cur.t!=='e') inkPath(INK.cur.t==='h'?h:q,INK.cur.c,INK.cur.w,INK.cur.t,inkScr(INK.cur)); }
+/* 저장 · 불러오기 */
+const inkSaveT={};
+function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>{}); },300); }
+async function inkLoadView(){
+  const cks=new Set([...vr.querySelectorAll('.v[data-k]')].map(v=>inkCk(v.dataset.k)));
+  for(const ck of [...INKS.keys()]) if(!cks.has(ck)) INKS.delete(ck);
+  for(const ck of cks) if(!INKS.has(ck)){ INKS.set(ck,[]); try{ const d=await idbGet('ink:'+ck); if(d&&d.items) INKS.set(ck,d.items); }catch(e){} }
+  inkRedraw(); inkPaint();
+}
+async function inkKeys(){ const d=await db(); return new Promise(res=>{ const r=d.transaction('kv').objectStore('kv').getAllKeys(); r.onsuccess=()=>res((r.result||[]).map(String).filter(k=>k.startsWith('ink:'))); r.onerror=()=>res([]); }); }
+const inkViewCount=()=>{ let n=0; for(const it of INKS.values()) n+=it.length; return n; };
+/* 연습장(저장 안 함) 지우기 */
 function inkClear(fade){
   if(!INK.strokes.length&&!INK.cur) return;
-  const done=()=>{ INK.strokes=[]; INK.cur=null; inkLay.classList.remove('fading'); inkRedraw(); inkPaint(); };
+  const done=()=>{ INK.strokes=[]; INK.cur=null; INK.undo=INK.undo.filter(u=>u.ty!=='s'); inkLay.classList.remove('fading'); inkRedraw(); inkPaint(); };
   if(!fade){ done(); return; }
   inkLay.classList.add('fading'); clearTimeout(INK.fade); INK.fade=setTimeout(done,350);
 }
-function inkPaint(){ const bar=$('#inkBar'); if(!bar) return; const en=HUB.en;
-  bar.innerHTML=INK_TOOLS.map(([k])=>{ const [t,c]=k.split(':'); return `<button class="ik ${t==='h'?'ikh':'ikp'}${INK.tool===k?' on':''}" data-ink="${k}" style="--c:${c}" aria-label="${t==='h'?(en?'Highlighter':'형광펜'):(en?'Pen':'펜')}"><i></i></button>`; }).join('')
-   +`<button class="ika" data-inkact="undo" ${INK.strokes.length?'':'disabled'} aria-label="${en?'Undo':'되돌리기'}">↶</button><button class="ika" data-inkact="clear" ${INK.strokes.length?'':'disabled'} aria-label="${en?'Erase all':'모두 지우기'}">🗑</button>`;
+function inkPaint(){ const bar=$('#inkBar'); if(!bar) return; const en=HUB.en, nv=inkViewCount();
+  bar.innerHTML=INK_TOOLS.map(k=>{ const [t,c]=k.split(':'); return `<button class="ik ${t==='h'?'ikh':t==='p'?'ikp':'ike'}${INK.tool===k?' on':''}" data-ink="${k}" style="--c:${c}" title="${t==='h'?(en?'Highlighter':'형광펜'):t==='p'?(en?'Pen':'펜'):(en?'Eraser':'지우개')}">${t==='e'?'🧽':'<i></i>'}</button>`; }).join('')
+   +`<button class="ika ikpin${INK.save?' on':''}" data-inkact="pin" title="${en?'Keep (save) what you draw':'그린 것을 저장해서 남기기'}">📌 ${en?'Keep':'남기기'}</button>`
+   +`<button class="ika" data-inkact="undo" ${INK.undo.length?'':'disabled'} title="${en?'Undo':'되돌리기'}">↶</button><button class="ika" data-inkact="clear" ${INK.strokes.length||nv?'':'disabled'} title="${en?'Erase this chapter':'이 장 지우기'}">🗑</button>`;
   const b=$('#dockInk'); if(b){ b.classList.toggle('on',INK.on); b.setAttribute('aria-pressed',INK.on); b.innerHTML=`✏️<span class="dl"> ${TT('펜','Pen')}</span>`; b.title=TT('펜 · 형광펜','Pen · highlighter'); inkTight(); }
 }
 function inkTight(){ const r=$('#dock .drow'); if(!r||!r.offsetParent) return; r.classList.remove('tight'); if(r.scrollWidth>r.clientWidth+1) r.classList.add('tight'); }   // 좁으면 ✏️만
@@ -6161,17 +6223,45 @@ function inkSetOn(on){
   if(on){ inkSize(); inkRedraw(); if(DIC.on) dicClose(); } else { INK.cur=null; INK.ptr.clear(); INK.pan=null; }
   inkPaint(); paintHint();
 }
-$('#dockInk').onclick=()=>{ inkSetOn(!INK.on); if(INK.on) toast(TT('✏️ 펜: 한 손가락으로 긋고 칠해요 · 두 손가락으로 넘겨요 · 다음 화면으로 넘기면 지워져요','✏️ Pen: draw with one finger · scroll with two · ink clears when you move to the next screen'),3800); };
-$('#inkBar').addEventListener('click',e=>{
-  const k=e.target.closest('[data-ink]'); if(k){ INK.tool=k.dataset.ink; LS.set('mv-ink',INK.tool); inkPaint(); return; }
-  const a=e.target.closest('[data-inkact]'); if(!a) return;
-  if(a.dataset.inkact==='undo'){ INK.strokes.pop(); inkRedraw(); inkPaint(); }
-  else inkClear(true);
+$('#dockInk').onclick=()=>{ inkSetOn(!INK.on); if(INK.on) toast(INK.save?TT('✏️ 펜 · 📌 남기기: 그린 것이 저장돼요 · 두 손가락으로 넘겨요','✏️ Pen · 📌 Keep: what you draw is saved · scroll with two fingers'):TT('✏️ 펜: 한 손가락으로 긋고 칠해요 · 두 손가락으로 넘겨요 · 다음 화면으로 넘기면 지워져요 (📌 남기기를 켜면 저장)','✏️ Pen: draw with one finger · scroll with two · clears on the next screen (turn on 📌 Keep to save)'),3800); };
+$('#inkBar').addEventListener('click',async e=>{
+  const en=HUB.en, k=e.target.closest('[data-ink]'); if(k){ INK.tool=k.dataset.ink; if(!INK.tool.startsWith('e')) LS.set('mv-ink',INK.tool); inkPaint(); return; }
+  const a=e.target.closest('[data-inkact]'); if(!a) return; const act=a.dataset.inkact;
+  if(act==='pin'){ INK.save=!INK.save; LS.set('mv-inksave',INK.save); inkPaint(); paintHint(); toast(INK.save?TT('📌 남기기 켬: 이제부터 그린 것이 저장돼요 (⚙️ 설정에서 언제든 모두 지울 수 있어요)','📌 Keep on: what you draw from now on is saved (erase it any time in ⚙️ Settings)'):TT('📌 남기기 끔: 연습장이에요. 다음 화면으로 넘기면 지워져요','📌 Keep off: scratch pad — clears on the next screen'),3200); return; }
+  if(act==='undo'){ const u=INK.undo.pop(); if(!u) return;
+    if(u.ty==='s') INK.strokes.pop();
+    else if(u.ty==='v'){ const L=INKS.get(u.ck); if(L){ const i=L.findIndex(x=>x.i===u.i); if(i>=0) L.splice(i,1); inkStore(u.ck); } }
+    else if(u.ty==='del'){ const L=INKS.get(u.ck)||[]; L.push(u.it); INKS.set(u.ck,L); inkStore(u.ck); }
+    inkRedraw(); inkPaint(); return; }
+  if(act==='clear'){ const nv=inkViewCount();
+    if(nv&&!confirm(en?`Erase the ${nv} saved pen · highlighter mark${nv>1?'s':''} on this screen too?`:`이 화면의 저장된 펜 · 형광펜 ${nv}개도 지울까요?`)){ inkClear(true); return; }
+    for(const [ck,L] of INKS){ if(L.length){ L.length=0; inkStore(ck); } } INK.undo=[]; inkClear(false); inkRedraw(); inkPaint(); }
 });
 function inkStraighten(s){   // 형광펜을 옆으로 그으면 줄에 맞춰 반듯하게
   if(s.t!=='h'||s.pts.length<3) return;
   const xs=s.pts.map(p=>p[0]), ys=s.pts.map(p=>p[1]).sort((a,b)=>a-b), dx=Math.max(...xs)-Math.min(...xs), dy=ys[ys.length-1]-ys[0];
   if(dx>24&&dy<s.w*1.1){ const y=ys[ys.length>>1]; s.pts=[[Math.min(...xs),y],[Math.max(...xs),y]]; }
+}
+function inkKeep(s){   // 📌 남기기: 형광펜은 글자로, 펜은 절 기준으로 바꿔 저장
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6), add=(it)=>{ const ck=inkCk(it.k); const L=INKS.get(ck)||[]; L.push(it); INKS.set(ck,L); inkStore(ck); INK.undo.push({ty:'v',ck,i:it.i}); };
+  if(s.t==='h'){
+    const by=new Map(), P=inkScr(s), pts=[]; for(let i=0;i<P.length;i++){ pts.push(P[i]); if(i){ const [x0,y0]=P[i-1],[x1,y1]=P[i], n=Math.floor(Math.hypot(x1-x0,y1-y0)/5); for(let j=1;j<n;j++) pts.push([x0+(x1-x0)*j/n,y0+(y1-y0)*j/n]); } }
+    for(const [x,y] of pts){ const h=inkHit(x,y); if(!h.v||h.o==null) continue; const k=h.v.dataset.k, m=by.get(k)||[1e9,-1]; m[0]=Math.min(m[0],h.o); m[1]=Math.max(m[1],h.o); by.set(k,m); }
+    let n=0; for(const [k,[a,b]] of by){ if(b>a){ add({i:id+(n++),k,t:'h',c:s.c,s:a,e:b}); } }
+    if(n) return true;
+  }
+  const P=inkScr(s), cy=P.reduce((a,p)=>a+p[1],0)/P.length, cx=P.reduce((a,p)=>a+p[0],0)/P.length;
+  const v=(inkHit(cx,cy).v)||inkVerseNear(cy); if(!v) return false;
+  const R=v.getBoundingClientRect(), fs=inkFs(v), r2=x=>Math.round(x*1000)/1000;
+  add({i:id,k:v.dataset.k,t:s.t,c:s.c,w:r2(s.w/fs),pts:P.map(([x,y])=>[r2((x-R.left)/fs),r2((y-R.top)/fs)])}); return true;
+}
+function inkErase(x,y){   // 🧽 지우개: 닿은 것만 지워요 (화면 좌표)
+  let hit=false;
+  INK.strokes=INK.strokes.filter(s=>{ const on=inkScr(s).some(p=>Math.hypot(p[0]-x,p[1]-y)<s.w/2+10); if(on) hit=true; return !on; });
+  for(const [ck,L] of INKS){ for(let i=L.length-1;i>=0;i--){ const g=inkItemRects(L[i]); if(!g) continue;
+    const on=g.rects?g.rects.some(r=>x>=r.left-4&&x<=r.right+4&&y>=r.top-4&&y<=r.bottom+4):g.pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<g.w/2+10);
+    if(on){ INK.undo.push({ty:'del',ck,it:L[i]}); L.splice(i,1); inkStore(ck); hit=true; } } }
+  if(hit){ inkRedraw(); inkPaint(); }
 }
 inkLay.addEventListener('pointerdown',e=>{
   if(!INK.on) return; e.preventDefault(); INK.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -6179,27 +6269,40 @@ inkLay.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0) return;
   try{ inkLay.setPointerCapture(e.pointerId); }catch(err){}
   const [t,c]=INK.tool.split(':'); INK.cur={t,c,w:inkLineW(t),pts:[[e.clientX,e.clientY+scrollY]],id:e.pointerId};
-  inkDraw(INK.cur,t==='h'?inkH.getContext('2d'):inkP.getContext('2d'));
+  if(t==='e') inkErase(e.clientX,e.clientY); else inkRedraw();
 });
 inkLay.addEventListener('pointermove',e=>{
   if(!INK.on||!INK.ptr.has(e.pointerId)) return; INK.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(INK.pan&&INK.ptr.size>=2){ const ps=[...INK.ptr.values()], y=(ps[0].y+ps[1].y)/2; window.scrollBy(0,INK.pan.y-y); INK.pan.y=y; return; }
-  const s=INK.cur; if(!s||s.id!==e.pointerId) return; const n=s.pts.length;
+  const s=INK.cur; if(!s||s.id!==e.pointerId) return;
+  if(s.t==='e'){ inkErase(e.clientX,e.clientY); return; }
   for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e])) s.pts.push([ev.clientX,ev.clientY+scrollY]);
-  if(s.t==='h') inkRedraw(); else inkDraw(s,inkP.getContext('2d'),n);
+  inkRedraw();
 });
 const inkUp=e=>{
   INK.ptr.delete(e.pointerId); if(INK.ptr.size<2) INK.pan=null;
   const s=INK.cur; if(!s||s.id!==e.pointerId) return; INK.cur=null;
-  inkStraighten(s); INK.strokes.push(s); INK.anchor=scrollY; inkRedraw(); inkPaint();
+  if(s.t==='e'){ inkPaint(); return; }
+  inkStraighten(s);
+  if(!(INK.save&&inkKeep(s))){ INK.strokes.push(s); INK.undo.push({ty:'s'}); INK.anchor=scrollY; }
+  inkRedraw(); inkPaint();
 };
 inkLay.addEventListener('pointerup',inkUp); inkLay.addEventListener('pointercancel',inkUp);
 inkLay.addEventListener('wheel',e=>{ if(INK.on) window.scrollBy(0,e.deltaY); },{passive:true});
 let inkRaf=0;
-window.addEventListener('scroll',()=>{ if(!INK.strokes.length&&!INK.cur) return; if(inkRaf) return; inkRaf=requestAnimationFrame(()=>{ inkRaf=0;
-  if(Math.abs(scrollY-INK.anchor)>innerHeight*.75) inkClear(true); else inkRedraw(); }); },{passive:true});
-window.addEventListener('resize',()=>{ inkSize(); inkClear(false); inkPaint(); });
-new MutationObserver(()=>{ if(INK.strokes.length) inkClear(false); }).observe(vr,{childList:true});   // 장 · 번역을 바꾸면 지워요
+window.addEventListener('scroll',()=>{ if(inkRaf) return; if(!INK.strokes.length&&!INK.cur&&!inkViewCount()) return; inkRaf=requestAnimationFrame(()=>{ inkRaf=0;
+  if(INK.strokes.length&&Math.abs(scrollY-INK.anchor)>innerHeight*.75) inkClear(true); else inkRedraw(); }); },{passive:true});
+window.addEventListener('resize',()=>{ inkSize(); inkClear(false); inkRedraw(); inkPaint(); });
+let inkMo=0;
+new MutationObserver(()=>{ if(INK.strokes.length) inkClear(false); clearTimeout(inkMo); inkMo=setTimeout(inkLoadView,60); }).observe(vr,{childList:true});   // 장 · 번역을 바꾸면 연습장은 지우고, 저장된 것은 불러와요
+let inkW=vr.clientWidth, inkFS=0;
+new ResizeObserver(()=>{ const fs=inkFs(vr); if(vr.clientWidth!==inkW||fs!==inkFS){ if(inkFS&&INK.strokes.length) inkClear(false); inkW=vr.clientWidth; inkFS=fs; } requestAnimationFrame(inkRedraw); }).observe(vr);
+async function inkSetCard(){ const el=$('#inkStat'); if(!el) return; const en=HUB.en, ks=await inkKeys(); let n=0; for(const k of ks){ try{ const d=await idbGet(k); n+=(d&&d.items||[]).length; }catch(e){} }
+  el.textContent=ks.length?(en?`Saved: ${n} mark${n>1?'s':''} in ${ks.length} chapter${ks.length>1?'s':''}`:`저장된 펜 · 형광펜: ${ks.length}개 장에 ${n}개`):(en?'Nothing saved yet. Turn on 📌 Keep in the pen bar to save what you draw.':'아직 저장된 것이 없어요. 펜 막대에서 📌 남기기를 켜면 그린 것이 저장돼요.');
+  $('#inkWipe').disabled=!ks.length; }
+$('#inkWipe').onclick=async()=>{ const en=HUB.en, ks=await inkKeys(); if(!ks.length) return;
+  if(!confirm(en?'Erase every saved pen · highlighter mark in all chapters? This can’t be undone.':'모든 장에 저장된 펜 · 형광펜을 모두 지울까요? 되돌릴 수 없어요.')) return;
+  for(const k of ks) await idbDel(k); INKS.clear(); INK.undo=[]; inkRedraw(); inkSetCard(); toast(TT('펜 · 형광펜 기록을 모두 지웠어요','All pen · highlighter marks erased')); };
 inkSize(); inkPaint();
 dicBtn(); vr.classList.toggle('dicon',DIC.on);
 $('#appBible').addEventListener('click',e=>{
@@ -6798,7 +6901,7 @@ async function useTranslation(id){
 }
 function rerender(){ if(st.mode==='plan') openPlanDay(st.date); else openChapter(st.b,st.c); }
 function renderSettings(){
-  fillTrLangs(); hymCard();
+  fillTrLangs(); hymCard(); inkSetCard();
   const rows0=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   const rows=sortTr(rows0);
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span><button class="trsv" data-trsave="${r.id}" title="${HUB.en?'Save as a file':'파일로 저장'}">💾</button>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
@@ -7218,7 +7321,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -7280,6 +7383,7 @@ HUB.bible={
         const mk=k.slice(5), has=(v.text||'').trim()||(v.clips||[]).length;
         if(has) MEMOS[mk]={p:v.text.trim().replace(/\s+/g,' ').slice(0,80),n:(v.clips||[]).length}; else delete MEMOS[mk];
       }
+      if(k.startsWith('ink:')){ const cur=await idbGet(k); if(cur && (cur.t||0) >= (v.t||0)) continue; }   // 펜 · 형광펜: 더 최근 쪽을 남김
       if(v&&v._blob){ const blob=await (await fetch(v.blob)).blob(); v={...v,blob}; delete v._blob; }
       await idbSet(k,v);
     }
