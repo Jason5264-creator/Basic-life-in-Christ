@@ -416,7 +416,85 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #selbar.four #selInfo{flex:1 0 calc(100% - 44px);order:-2}
 #appBible #selbar.four [data-sel="x"]{order:-1}
 #appBible #selbar.four{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:8px 8px 8px 12px}
-#appBible #selbar.four button{grid-column:span 4}
+#appBible #selbar.four button{grid-column:span 3;white-space:nowrap}
+#appBible #prt{position:fixed;inset:0;z-index:60;background:var(--bg,#f6f2ea);display:flex;flex-direction:column}
+#appBible #prt.hidden{display:none}
+#appBible .prthead{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line)}
+#appBible .prthead b{font-size:17px}
+#appBible .prtx{font-size:26px;line-height:1;padding:4px 10px}
+#appBible .prtmain{flex:1;min-height:0;display:flex;flex-direction:column}
+#appBible .prtpv{flex:0 0 auto;background:#d9d6cf;border-bottom:1px solid var(--line)}
+#appBible #prtPrev{height:36vh;overflow:auto;display:flex;padding:12px;cursor:zoom-in}
+#appBible #prtPrev .prtzs{margin:auto;flex:0 0 auto}
+#appBible #prtPrev .prtz{display:inline-flex;gap:14px;align-items:flex-start;transform-origin:0 0}
+#appBible #prtPrev .prtpg{box-shadow:0 2px 10px rgba(0,0,0,.25);flex:0 0 auto}
+#appBible #prtPrev.pvl{height:auto;max-height:none;cursor:zoom-out}
+#appBible #prt.pvbig .prtpv{flex:1;min-height:0;overflow:auto}
+#appBible #prt.pvbig #prtForm{display:none}
+#appBible #prtPrev.pvl .prtz{flex-direction:column;align-items:center}
+#appBible #prtPrev.pvl{display:block}
+#appBible #prtPrev.pvl .prtzs{margin:0 auto}
+#appBible .prtinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 12px 8px;font-size:13px;color:#555}
+#appBible .prtinfo button{font-size:13px;padding:4px 10px;border:1px solid #aaa;border-radius:14px;background:#fff}
+#appBible #prtForm{flex:1;min-height:0;overflow:auto;padding:6px 12px 16px}
+#appBible .pgrp{background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin-top:10px}
+#appBible .pgrp.preset{display:block;width:100%;text-align:center;font-size:14px;color:var(--muted,#777)}
+#appBible .pgt{font-weight:700;font-size:15px;margin-bottom:6px}
+#appBible .plab{font-size:13px;color:var(--muted,#777);margin:10px 0 4px}
+#appBible .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#appBible .pchip{padding:7px 12px;border:1.5px solid var(--line);border-radius:18px;font-size:14px;background:transparent}
+#appBible .pchip.on{background:var(--accent,#7a4a1e);border-color:var(--accent,#7a4a1e);color:#fff}
+#appBible .prow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+#appBible .prow select{font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+#appBible .pnote{font-size:13px;color:var(--muted,#777);margin-top:8px}
+#appBible .psl{display:flex;align-items:center;gap:10px}
+#appBible .psl input{flex:1}
+#appBible .psl b{min-width:52px;text-align:right;font-size:14px}
+#appBible .prtact{display:flex;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid var(--line);background:var(--paper,#fff)}
+#appBible .prtact button,#appBible .prtpdf button{flex:1;padding:11px 6px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-weight:600;background:#fff;white-space:nowrap}
+#appBible .prtact button.pri,#appBible .prtpdf button.pri{background:var(--accent,#7a4a1e);border-color:var(--accent,#7a4a1e);color:#fff}
+#appBible .prtact button:disabled{opacity:.6}
+#appBible .prtpdf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 12px calc(env(safe-area-inset-bottom) + 10px);background:var(--paper,#fff)}
+#appBible .prtpdf span{flex:1 0 100%;font-size:13px;color:#555}
+@media (min-width:900px){
+  #appBible .prtmain{flex-direction:row-reverse}
+  #appBible .prtpv{flex:1;border-bottom:0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+  #appBible #prtPrev{flex:1;height:auto}
+  #appBible #prtForm{flex:0 0 400px}
+  #appBible #prt.pvbig #prtForm{display:block}
+}
+body.prtopen{overflow:hidden}
+#prtHost{position:fixed;left:-40000px;top:0;visibility:hidden;pointer-events:none}
+#prtPrint{display:none}
+.prtpg{background:#fff;color:#111;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;text-align:left;font-kerning:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.prtpg .ph{display:flex;justify-content:space-between;gap:10px;font-size:8pt;line-height:1.4;letter-spacing:0;color:#888;border-bottom:.5pt solid #c8c8c8;padding-bottom:1.5mm;margin-bottom:4mm;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.prtpg .pf{font-size:8pt;line-height:1;letter-spacing:0;color:#888;text-align:center;padding-top:3mm;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.prtpg .pb{flex:1;min-height:0;overflow:hidden}
+.prtpg .pbk{font-size:2em;font-weight:700;text-align:center;line-height:1.3;margin:0 0 .5em}
+.prtpg .pch{font-size:1.45em;font-weight:700;line-height:1.3;margin:.7em 0 .35em;break-inside:avoid}
+.prtpg .pch.sm{font-size:1.08em;margin:.6em 0 .2em}
+.prtpg .pb>.pch:first-child,.prtpg .pb>.pbk:first-child{margin-top:0}
+.prtpg .phd{font-size:.92em;font-weight:700;color:#555;line-height:1.4;margin:.55em 0 .2em}
+.prtpg p{margin:0}
+.prtpg .nw{white-space:nowrap}
+.prtpg .pvb{margin:0 0 .25em;break-inside:avoid}
+.prtpg .pp{margin:0 0 .4em}
+.prtpg .pn{font-size:.6em;font-weight:700;color:#666;vertical-align:super;line-height:0;margin-right:.18em;letter-spacing:0}
+.prtpg.vplain .pn{font-size:.82em;vertical-align:baseline;margin-right:.4em}
+.prtpg .ruled{background:linear-gradient(to bottom,transparent calc(100% - 1px),#9ba4ae 0) 0 0/100% var(--rl) repeat-y}
+.prtpg .pvb>.ruled{margin-top:.15em}
+.prtpg .pvs{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:0 0 .5em;break-inside:avoid}
+.prtpg .pvs>.ruled{min-height:var(--rl)}
+.prtpg.trace .pv,.prtpg.trace .pp{color:#b9b9b9}
+.prtpg.trace .pn{color:#999}
+@media print{
+  body.prting>*:not(#prtPrint){display:none!important}
+  body.prting #prtPrint{display:block}
+  body.prting{background:#fff!important;margin:0}
+  #prtPrint .prtpg{break-after:page;box-shadow:none}
+  #prtPrint .prtpg:last-child{break-after:auto}
+}
+
 #appBible #selbar.four [data-sel="or"],#appBible #selbar.four [data-sel="mh"],#appBible #selbar.four [data-sel="bm"],#appBible #selbar.four [data-sel="nt"]{grid-column:span 3;white-space:nowrap}
 #appBible #selbar.four #selInfo{grid-column:1/-1;padding-right:34px;min-height:22px}
 #appBible #selbar.four [data-sel="x"]{position:absolute;top:4px;right:6px}
@@ -897,7 +975,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.96',
+  version:'2.3.97',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1207,7 +1285,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app. You can also select verses with a long press and tap 🖨 Print.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1434,8 +1512,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1610,6 +1688,11 @@ HUB.t = (s, kind) => {
       <p class="note">글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.</p>
     </div>
     <div class="card">
+      <h3>🖨 인쇄 · PDF · 필사</h3>
+      <button class="big" id="prtOpenBtn">🖨 성경 본문 인쇄 · PDF 만들기</button>
+      <p class="note">장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.</p>
+    </div>
+    <div class="card">
       <h3>사용 방법</h3>
       <p class="note"><b>아래 ● 녹음 버튼</b>을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요.<br>
       <b>▶ 듣기</b> → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요<br>
@@ -1617,7 +1700,7 @@ HUB.t = (s, kind) => {
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>두 손가락으로 벌리기 · 오므리기</b> → 글자 크게 · 작게<br>
       <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
-      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
+      <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
       맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요.<br>
@@ -1640,11 +1723,12 @@ HUB.t = (s, kind) => {
 
 <div id="dock"><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
-<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
+<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="pr">🖨 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
 <div id="mhPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mhPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-mhx>✕</button></div><div id="mhPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="vrPop" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="vrTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-vrx>✕</button></div><div id="vrBody" style="overflow:auto;padding:4px 16px 18px"></div></div></div>
 <div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="aiPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="aiPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-aix>✕</button></div><div id="aiPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
+<div id="prt" class="hidden" data-noi18n></div>
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
 <nav class="tabs">
@@ -2778,7 +2862,7 @@ function guideHTML_EN(back){
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
-    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🔤 Original · 📚 Notes · 🔖 Bookmark · 📝 Write in Notes</h4>
+    <h4>📋 Copy verses · 🖼 Verse card · 🤖 Ask AI · 🖨 Print · 🔤 Original · 📚 Notes · 🔖 Bookmark · 📝 Write in Notes</h4>
     <ul><li><b>Long-press</b> a verse to select it (on a computer, <b>right-click</b> it). Tap more verses to add them, or tap again to remove. Moving to another chapter clears the selection.</li>
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
       <li><b>📝 Write</b> puts the selected verses straight into a Basic Life note. In the window, tap a <b>Word</b> tag (Reading · Listening · Memory · Study · Meditation) or a <b>Prayer</b> tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag): a <b>new entry</b> with that tag opens with the reference and text already filled in, so you can go on writing what you learned or your prayer. If you close it without writing more, it is still saved with the verse (delete it with 🗑 if you don’t need it).</li>
@@ -2794,6 +2878,16 @@ function guideHTML_EN(back){
           <li><b>Show verse numbers</b>, and add <b>“Your name’s Basic Life”</b> at the bottom (from ⚙️ Settings › My name).</li>
           <li><b>📤 Share</b> sends it straight to a messaging app, or <b>💾 Save image</b> keeps it. Your background and font choices are remembered.</li></ul></li>
       <li>Tap ✕ or the phone’s back button to clear the selection.</li></ul>
+    <h4>🖨 Print · PDF · Copying sheets</h4>
+    <ul><li>In the Bible, tap <b>⚙️ Settings › 🖨 Print the Bible text · make a PDF</b>, or select verses with a long press and tap <b>🖨 Print</b>. A paper-shaped <b>preview</b> sits on top and the options below; tap the preview to see it larger.</li>
+      <li><b>What to print</b>: this chapter · several chapters (e.g. 3–5) · the whole book · the selected verses. Change the book and chapters in the boxes. The translation is the one chosen in the reader.</li>
+      <li><b>Use</b>: 📖 For reading, ✍️ <b>Copying · lines under each verse</b> (as many lines as the verse, or 1–4), ✍️ <b>Copying · trace faint text</b> (write over light gray text), ✍️ <b>Copying · text left, lines right</b>.</li>
+      <li><b>Text</b>: font, size (7–28pt), letter spacing, line spacing.</li>
+      <li><b>Chapters · verses</b>: verse numbers (small raised · in the line · hidden), line breaks (new line for each verse · run on as a paragraph), chapter titles (large · small · hidden), section headings (show · hide).</li>
+      <li><b>Paper</b>: A4 · B5 · A5 · Letter, portrait · landscape, 1 or 2 columns, margins, header · page numbers. Your choices are remembered for next time; <b>↺ Back to the default settings</b> resets them.</li>
+      <li><b>🖨 Print</b> opens your phone's or computer's print window — pick a printer, or choose <b>Save as PDF</b>.</li>
+      <li><b>📄 Make PDF</b> builds a PDF file in the app. Then tap <b>📤 Send to another app</b> (messages, GoodNotes, mail, Drive…) or <b>💾 Save file</b>. Many pages take a little longer (all of Psalms is about 80 pages).</li>
+      <li><b>📋 As text</b> sends or copies the same passage as plain text.</li></ul>
     <h4>Reading aloud</h4>
     <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
       <li><b>▶ Play</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
@@ -3089,7 +3183,7 @@ function guideHTML(){
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
-    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🔤 원어 · 📚 주석 · 🔖 책갈피 · 📝 노트에 적기</h4>
+    <h4>📋 구절 복사 · 🖼 말씀 카드 · 🤖 AI에게 묻기 · 🖨 인쇄 · 🔤 원어 · 📚 주석 · 🔖 책갈피 · 📝 노트에 적기</h4>
     <ul><li>마음에 드는 구절을 <b>길게 누르면</b>(컴퓨터는 <b>마우스 오른쪽 클릭</b>) 선택돼요. 다른 구절을 누르면 더 고를 수 있고, 다시 누르면 빠져요. 다른 장으로 넘어가면 선택이 풀려요.</li>
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>📝 노트</b>: 고른 구절을 베이식 Life 노트에 바로 적어요. 창에서 <b>말씀</b>(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 <b>기도</b>(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 중 하나를 누르면, 그 태그로 <b>새 기록</b>이 열리고 장절과 본문이 미리 들어가 있어요. 이어서 깨달은 점이나 기도를 적으면 돼요. 아무것도 적지 않고 닫아도 구절이 든 기록으로 저장돼요(필요 없으면 🗑로 지워요).</li>
@@ -3108,6 +3202,16 @@ function guideHTML(){
           <li><b>절 번호 넣기</b>, 아래에 <b>“○○○의 베이식 Life”</b> 넣기 (⚙️ 설정의 내 이름).</li>
           <li><b>📤 보내기</b>로 카톡 · 문자 · 인스타 등으로 바로 보내거나, <b>💾 사진으로 저장</b>해요. 고른 배경 · 글꼴은 다음에도 그대로예요.</li></ul></li>
       <li>✕ 또는 폰의 뒤로 가기를 누르면 선택이 풀려요.</li></ul>
+    <h4>🖨 인쇄 · PDF · 필사</h4>
+    <ul><li>성경 화면 <b>⚙️ 설정 › 🖨 성경 본문 인쇄 · PDF 만들기</b>를 누르거나, 구절을 길게 눌러 고른 뒤 <b>🖨 인쇄</b>를 눌러요. 위에는 종이 모양 <b>미리보기</b>가, 아래에는 조절 칸이 있어요. 미리보기를 누르면 크게 볼 수 있어요.</li>
+      <li><b>범위</b>: 이 장 · 여러 장(예: 3–5장) · 책 전체 · 고른 구절. 책과 장은 칸에서 바꿔요. 번역본은 성경 화면에서 고른 번역이 쓰여요.</li>
+      <li><b>용도</b>: 📖 읽기용, ✍️ <b>필사 · 절 아래 빈 줄</b>(본문 줄 수만큼 또는 1–4줄), ✍️ <b>필사 · 흐린 글씨 따라 쓰기</b>(연한 회색 글씨 위에 따라 써요), ✍️ <b>필사 · 왼쪽 본문, 오른쪽 쓰기 칸</b>.</li>
+      <li><b>글자</b>: 글꼴(나눔명조 · 고운바탕 · 본명조 · 나눔고딕 · 고운돋움 · 기본 고딕), 크기(7–28pt), 자간, 줄 간격.</li>
+      <li><b>장 · 절</b>: 절 번호(작게 위에 · 줄 안에 · 숨기기), 절 줄 바꿈(절마다 새 줄 · 이어 쓰기), 장 제목(크게 · 작게 · 숨기기), 소제목(넣기 · 빼기).</li>
+      <li><b>종이</b>: A4 · B5 · A5 · Letter, 세로 · 가로, 1단 · 2단, 여백, 머리글 · 쪽 번호. 고른 설정은 기억해 두었다가 다음에도 그대로 써요. <b>↺ 기본 설정으로 되돌리기</b>도 있어요.</li>
+      <li><b>🖨 인쇄</b>: 폰 · 컴퓨터의 인쇄 창이 열려요. 프린터를 고르거나, <b>PDF로 저장</b>을 고르면 PDF 파일이 돼요.</li>
+      <li><b>📄 PDF 만들기</b>: 앱이 바로 PDF 파일을 만들어요. 다 되면 <b>📤 다른 앱으로 보내기</b>(카카오톡 · 굿노트 · 메일 · 드라이브 등)나 <b>💾 파일로 저장</b>을 눌러요. 쪽이 많으면 조금 걸려요(시편 전체 약 80쪽).</li>
+      <li><b>📋 글로 보내기</b>: 같은 범위를 글(텍스트)로 다른 앱에 보내거나 복사해요.</li></ul>
     <h4>낭독 녹음</h4>
     <ul><li>아래 <b>● 녹음</b>을 켠 뒤 구절을 누르면 그 구절 녹음 시작, 다시 누르면 정지. 다음 구절을 누르면 이어서 녹음돼요.</li>
       <li><b>▶ 듣기</b>: 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요.</li></ul>
@@ -4965,12 +5069,12 @@ function selBar(){
   if(!SEL){ bar.classList.add('hidden'); $('#dock').classList.toggle('hidden',st.tab!=='vReader'); return; }
   $('#dock').classList.add('hidden'); bar.classList.remove('hidden');
   $('#selInfo').textContent=SEL.size?`${selRef(SEL)}`:TT('구절을 눌러 고르세요','Tap verses to select');
-  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="or"],[data-sel="mh"],[data-sel="bm"],[data-sel="nt"]').forEach(b=>b.disabled=!SEL.size);
+  bar.querySelectorAll('[data-sel="copy"],[data-sel="card"],[data-sel="ai"],[data-sel="pr"],[data-sel="or"],[data-sel="mh"],[data-sel="bm"],[data-sel="nt"]').forEach(b=>b.disabled=!SEL.size);
   bar.querySelector('[data-sel="nt"] .sl').textContent=TT('노트','Write');
   bar.querySelector('[data-sel="bm"] .sl').textContent=TT('책갈피','Mark');
   bar.querySelector('[data-sel="mh"] .sl').textContent=TT('주석','Notes');
   bar.querySelector('[data-sel="or"] .sl').textContent=TT('원어','Original');
-  bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('카드','Card'); bar.querySelector('[data-sel="ai"] .sl').textContent='AI';
+  bar.querySelector('[data-sel="copy"] .sl').textContent=TT('복사','Copy'); bar.querySelector('[data-sel="card"] .sl').textContent=TT('카드','Card'); bar.querySelector('[data-sel="ai"] .sl').textContent='AI'; bar.querySelector('[data-sel="pr"] .sl').textContent=TT('인쇄','Print');
 }
 function selStart(k){
   if(tapT){ clearTimeout(tapT); tapT=null; tapK=null; }
@@ -5014,11 +5118,284 @@ $('#selbar').addEventListener('click',async e=>{
   if(a==='copy'){ const ok=await copyText(selCopyText(SEL)); toast(ok?TT('복사했어요. 원하는 곳에 붙여 넣으세요','Copied. Paste it anywhere'):TT('복사하지 못했어요','Couldn’t copy')); if(ok) selClose(); return; }
   if(a==='card'){ openCard([...SEL]); return; }
   if(a==='ai'){ openAiPick([...SEL]); return; }
+  if(a==='pr'){ openPrint([...SEL]); return; }
   if(a==='or'){ openOrPick([...SEL]); return; }
   if(a==='mh'){ openMhPick([...SEL]); return; }
   if(a==='nt'){ openNtPick([...SEL]); return; }
   if(a==='bm'){ const [b,c,v]=sortKeys([...SEL])[0].split('.').map(Number); bmAdd({b,c,v}); selClose(); setTimeout(()=>openBmPick(true),250); return; }
 });
+
+
+/* 🖨 인쇄 · PDF · 필사: 장 · 여러 장 · 책 · 고른 구절을 종이 모양으로 꾸며 인쇄하거나, PDF 파일로 만들어 저장 · 다른 앱으로 보내요 */
+const PRT_DEF={range:'ch',mode:'read',lines:'auto',paper:'a4',orient:'p',margin:'n',cols:1,font:'nmj',size:12,ls:0,lh:1.8,vnum:'sup',brk:true,ctitle:'big',heads:true,pnum:true};
+const PRT_PAPER={a4:[210,297,'A4'],b5:[182,257,'B5'],a5:[148,210,'A5'],letter:[215.9,279.4,'Letter']};
+const PRT_MARGIN={s:12,n:18,w:25};
+let PRT=null;   // {P, b, c1, c2, keys, gen, pages, pdf}
+const prtP=()=>PRT.P;
+const prtSave=()=>{ const {range,...rest}=PRT.P; LS.set('mv-prt',{...rest,range:range==='sel'?'ch':range}); };
+const bkTitle=b=>HUB.en?BOOKS[b].eng.replace(/^(\d)/,'$1 '):BOOKS[b].ko;
+const chTitle=(b,c,full)=>HUB.en?(full?`${bkTitle(b)} ${c}`:(b===18?`Psalm ${c}`:`Chapter ${c}`)):(full?`${BOOKS[b].ko} ${c}${unitOf(b)}`:`${c}${unitOf(b)}`);
+const nChap=b=>(BIBLE&&BIBLE[b]&&BIBLE[b].length)||BOOKS[b].n;
+function prtRangeLabel(){
+  const P=prtP(), {b,c1,c2}=PRT;
+  if(P.range==='sel'&&PRT.keys){ return selRef(PRT.keys); }
+  if(P.range==='book') return bkTitle(b);
+  if(P.range==='chs'&&c2>c1) return HUB.en?`${bkTitle(b)} ${c1}–${c2}`:`${BOOKS[b].ko} ${c1}–${c2}${unitOf(b)}`;
+  return chTitle(b,c1,true);
+}
+function prtItems(){        // 쪽에 넣을 덩어리들: 책 제목 · 장 제목 · 소제목 · 절
+  const P=prtP(), out=[]; if(!BIBLE) return out;
+  const clean=s=>String(s||'').replace(/\u0001[^\u0002]*\u0002/g,'').replace(/\s+/g,' ').trim();
+  const verse=(b,c,[v,t,h,ve])=>{
+    if(P.heads&&h) out.push({t:'hd',x:h});
+    let acc='', first=true;
+    const push=()=>{ const x=clean(acc); if(x){ out.push({t:'v',n:first?(ve?`${v}-${ve}`:v):0,x,k:`${b}.${c}.${v}`}); first=false; } acc=''; };
+    for(const p of String(t||'').split('\u2029')){ const m=p.match(/^\u0001([^\u0002]*)\u0002/); if(m&&P.heads&&acc.trim()){ push(); out.push({t:'hd',x:m[1]}); } acc+=' '+p; }
+    push();
+  };
+  if(P.range==='sel'&&PRT.keys){
+    let lastC=null; const ks=sortKeys(PRT.keys);
+    for(const k of ks){ const [b,c,v]=k.split('.').map(Number); const e=(BIBLE[b]&&BIBLE[b][c-1]||[]).find(x=>x[0]===v); if(!e) continue;
+      if(`${b}.${c}`!==lastC){ if(P.ctitle!=='off') out.push({t:'ch',x:chTitle(b,c,true)}); lastC=`${b}.${c}`; }
+      verse(b,c,e); }
+    return out;
+  }
+  const {b}=PRT; let c1=PRT.c1, c2=PRT.c2;
+  if(P.range==='book'){ c1=1; c2=nChap(b); } else if(P.range!=='chs') c2=c1;
+  const multi=c2>c1;
+  if(multi&&P.ctitle!=='off') out.push({t:'bk',x:bkTitle(b)});
+  for(let c=c1;c<=c2;c++){
+    if(P.ctitle!=='off') out.push({t:'ch',x:chTitle(b,c,!multi)});
+    for(const e of (BIBLE[b][c-1]||[])) verse(b,c,e);
+  }
+  return out;
+}
+function prtVars(){
+  const P=prtP(), [w0,h0]=PRT_PAPER[P.paper]||PRT_PAPER.a4, [w,h]=P.orient==='l'?[h0,w0]:[w0,h0];
+  const f=BFONTS.find(x=>x.id===P.font)||BFONTS[0], px=P.size*4/3, rl=Math.round(px*P.lh*100)/100;
+  return {w,h,m:PRT_MARGIN[P.margin]||18,f,px,rl};
+}
+function prtPageEl(V,no,head){
+  const P=prtP(), pg=document.createElement('div'); pg.className='prtpg'+(P.mode==='trace'?' trace':'')+(P.vnum==='plain'?' vplain':'');
+  pg.style.cssText=`width:${V.w}mm;height:${V.h-.3}mm;padding:${P.pnum?V.m*.7:V.m}mm ${V.m}mm;font-family:${V.f.css};font-size:${P.size}pt;line-height:${P.lh};letter-spacing:${P.ls}em;--rl:${V.rl}px`;
+  pg.innerHTML=(P.pnum?`<div class="ph"><span>${esc(trShort(TRID))}</span><span>${esc(head)}</span></div>`:'')+`<div class="pb" style="${P.cols>1?`column-count:${P.cols};column-gap:8mm;column-fill:auto`:''}"></div>`+(P.pnum?`<div class="pf">${no}</div>`:'');
+  return pg;
+}
+async function prtLayout(host,gen){   // 덩어리를 쪽마다 채워 넣어요 (넘치면 다음 쪽으로)
+  const P=prtP(), V=prtVars(), items=prtItems(), head=prtRangeLabel(), pages=[];
+  try{ const u=[...new Set(items.map(i=>i.x).join('')+'0123456789')].join(''); await document.fonts.load(`${P.size}pt ${V.f.css}`,u); await document.fonts.load(`700 ${P.size}pt ${V.f.css}`,[...new Set(items.filter(i=>i.t!=='v').map(i=>i.x).join('')+'0123456789')].join('')); }catch(e){}
+  if(gen!==PRT.gen) return null;
+  let pg, pb, cur=null, no=0;
+  const newPage=()=>{ pg=prtPageEl(V,++no,head); host.appendChild(pg); pages.push(pg); pb=pg.querySelector('.pb'); cur=null; };
+  const over=()=>P.cols>1 ? pb.scrollWidth>pb.clientWidth+1 : pb.scrollHeight>pb.clientHeight+1;
+  const carry=()=>{ const c=[]; while(pb.lastElementChild&&pb.lastElementChild.classList.contains('keep')){ c.unshift(pb.lastElementChild); pb.lastElementChild.remove(); } return c; };
+  const place=(el,prep)=>{ pb.appendChild(el); prep&&prep(el);
+    if(over()&&pb.children.length>1){ el.remove(); const c=carry(); newPage(); c.forEach(x=>pb.appendChild(x)); pb.appendChild(el); prep&&prep(el); } };
+  const num=it=>it.n&&P.vnum!=='off'?`<span class="pn">${it.n}</span>`:'';
+  const vt=it=>{ const n=num(it); if(!n) return esc(it.x); const i=it.x.indexOf(' '), w=i<0?it.x:it.x.slice(0,i); return `<span class="nw">${n}${esc(w)}</span>${i<0?'':esc(it.x.slice(i))}`; };
+  const fill=el=>{ const p=el.querySelector('p'), r=el.querySelector('.ruled');
+    if(P.mode==='under'){ const n=P.lines==='auto'?Math.max(1,Math.round(p.offsetHeight/V.rl)):+P.lines; r.style.height=(n*V.rl)+'px'; } };
+  const inline=!P.brk&&(P.mode==='read'||P.mode==='trace');
+  newPage(); let i=0;
+  for(const it of items){
+    if(++i%150===0){ await new Promise(r=>setTimeout(r)); if(gen!==PRT.gen) return null; }
+    if(it.t!=='v'){ cur=null; const d=document.createElement('div'); d.className=(it.t==='bk'?'pbk':it.t==='ch'?'pch'+(P.ctitle==='small'?' sm':''):'phd')+' keep'; d.textContent=it.x; place(d); continue; }
+    if(inline){
+      const s=document.createElement('span'); s.className='vs'; s.innerHTML=`${vt(it)} `;
+      if(!cur){ cur=document.createElement('p'); cur.className='pp'+(P.mode==='trace'?' ruled':''); pb.appendChild(cur); }
+      cur.appendChild(s);
+      if(over()&&!(pb.children.length===1&&cur.childNodes.length===1)){ s.remove(); const empty=!cur.childNodes.length; if(empty) cur.remove(); const c=empty?carry():[]; newPage(); c.forEach(x=>pb.appendChild(x)); cur=document.createElement('p'); cur.className='pp'+(P.mode==='trace'?' ruled':''); pb.appendChild(cur); cur.appendChild(s); }
+      continue;
+    }
+    const d=document.createElement('div');
+    if(P.mode==='under'){ d.className='pvb'; d.innerHTML=`<p class="pv">${vt(it)}</p><div class="ruled"></div>`; place(d,fill); }
+    else if(P.mode==='side'){ d.className='pvs'; d.innerHTML=`<p class="pv">${vt(it)}</p><div class="ruled"></div>`; place(d); }
+    else { d.className='pvb'; d.innerHTML=`<p class="pv${P.mode==='trace'?' ruled':''}">${vt(it)}</p>`; place(d); }
+  }
+  return pages;
+}
+function prtHost(){ let h=document.getElementById('prtHost'); if(!h){ h=document.createElement('div'); h.id='prtHost'; document.body.appendChild(h); } return h; }
+let prtT=0;
+function prtRefresh(now){ clearTimeout(prtT); prtT=setTimeout(prtBuild, now?0:250); }
+async function prtBuild(){
+  if(!PRT) return; const gen=++PRT.gen, en=HUB.en, P=prtP(), V=prtVars();
+  PRT.pdf=null; prtPdfUI();
+  loadBFont(V.f); $('#prtInfo').textContent=TT('만드는 중…','Laying out…');
+  const host=prtHost(); host.innerHTML='';
+  const t0=performance.now(), pages=await prtLayout(host,gen); if(!pages||gen!==PRT.gen) return;
+  PRT.pages=pages; const box=$('#prtPrev'); box.innerHTML='';
+  const outer=document.createElement('div'), wrap=document.createElement('div'); outer.className='prtzs'; wrap.className='prtz'; pages.forEach(p=>wrap.appendChild(p)); outer.appendChild(wrap); box.appendChild(outer); host.innerHTML='';
+  prtZoom();
+  $('#prtInfo').textContent=en?`${pages.length} page${pages.length>1?'s':''} · ${prtRangeLabel()}`:`${pages.length}쪽 · ${prtRangeLabel()}`;
+  PRT.ms=Math.round(performance.now()-t0);
+}
+function prtZoom(){
+  const box=$('#prtPrev'), wrap=box&&box.querySelector('.prtz'), pg=wrap&&wrap.firstElementChild; if(!pg) return;
+  wrap.style.transform=''; const pw=pg.offsetWidth, ph=pg.offsetHeight, big=box.classList.contains('pvl');   // 줄이기만 (zoom은 줄 바꿈이 달라질 수 있어 transform으로)
+  const z=big ? Math.min(1,(box.clientWidth-24)/pw) : Math.min((box.clientHeight-24)/ph,(box.clientWidth-24)/pw);
+  wrap.style.transform=`scale(${z})`; wrap.parentElement.style.width=wrap.offsetWidth*z+'px'; wrap.parentElement.style.height=wrap.offsetHeight*z+'px';
+}
+const prtChip=(k,v,lab,cur)=>`<button class="pchip${String(cur)===String(v)?' on':''}" data-pk="${k}" data-pv="${v}">${lab}</button>`;
+function prtForm(){
+  const P=prtP(), en=HUB.en, {b,c1,c2}=PRT, nc=nChap(b);
+  const g=(t,body,cls='')=>`<div class="pgrp${cls}"><div class="pgt">${t}</div>${body}</div>`;
+  const chs=(k,v)=>`<select data-psel="${k}">${Array.from({length:nc},(_,i)=>`<option value="${i+1}"${v===i+1?' selected':''}>${i+1}</option>`).join('')}</select>`;
+  const books=`<select data-psel="b">${BOOKS.map((x,i)=>`<option value="${i}"${i===b?' selected':''}>${esc(bkTitle(i))}</option>`).join('')}</select>`;
+  const rng=P.range==='sel'?'':`<div class="prow">${books}${P.range!=='book'?chs('c1',c1):''}${P.range==='chs'?`<span>–</span>${chs('c2',c2)}`:''}${P.range!=='book'&&!(P.range==='chs')?`<span>${en?'':unitOf(b)}</span>`:''}</div>`;
+  const sl=(k,min,max,step,val,show)=>`<div class="psl"><input type="range" data-pr="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><b>${show}</b></div>`;
+  return g(en?'What to print':'범위',`<div class="pchips">${prtChip('range','ch',en?'This chapter':'이 장',P.range)}${prtChip('range','chs',en?'Several chapters':'여러 장',P.range)}${prtChip('range','book',en?'Whole book':'책 전체',P.range)}${PRT.keys?prtChip('range','sel',(en?'Selected verses':'고른 구절')+` (${PRT.keys.length})`,P.range):''}</div>${rng}<div class="pnote">${en?'Translation':'번역본'}: <b>${esc(trName(TRID))}</b> ${en?'(change it in the reader)':'(성경 화면에서 바꿔요)'}</div>`)
+   +g(en?'Use':'용도',`<div class="pchips">${prtChip('mode','read',en?'📖 For reading':'📖 읽기용',P.mode)}${prtChip('mode','under',en?'✍️ Copying · lines under each verse':'✍️ 필사 · 절 아래 빈 줄',P.mode)}${prtChip('mode','trace',en?'✍️ Copying · trace faint text':'✍️ 필사 · 흐린 글씨 따라 쓰기',P.mode)}${prtChip('mode','side',en?'✍️ Copying · text left, lines right':'✍️ 필사 · 왼쪽 본문, 오른쪽 쓰기 칸',P.mode)}</div>`
+     +(P.mode==='under'?`<div class="pchips">${[['auto',en?'Same as the verse':'본문 줄 수만큼'],['1','1'],['2','2'],['3','3'],['4','4']].map(([v,l])=>prtChip('lines',v,l+(v==='auto'?'':(en?' line'+(v>1?'s':''):'줄')),P.lines)).join('')}</div>`:''))
+   +g(en?'Text':'글자',`<div class="pchips">${BFONTS.map(f=>`<button class="pchip${P.font===f.id?' on':''}" data-pk="font" data-pv="${f.id}" style='font-family:${f.css}'>${f.name}</button>`).join('')}</div>`
+     +`<div class="plab">${en?'Size':'크기'}</div>${sl('size',7,28,.5,P.size,P.size+'pt')}`
+     +`<div class="plab">${en?'Letter spacing':'자간'}</div>${sl('ls',-.08,.4,.01,P.ls,(P.ls>0?'+':'')+Math.round(P.ls*100)+'%')}`
+     +`<div class="plab">${en?'Line spacing':'줄 간격'}</div>${sl('lh',1.1,3.4,.05,P.lh,(+P.lh).toFixed(2))}`)
+   +g(en?'Chapters · verses':'장 · 절',`<div class="plab">${en?'Verse numbers':'절 번호'}</div><div class="pchips">${prtChip('vnum','sup',en?'Small, raised':'작게 위에',P.vnum)}${prtChip('vnum','plain',en?'In the line':'줄 안에',P.vnum)}${prtChip('vnum','off',en?'Hide':'숨기기',P.vnum)}</div>`
+     +(P.mode==='read'||P.mode==='trace'?`<div class="plab">${en?'Line breaks':'절 줄 바꿈'}</div><div class="pchips">${prtChip('brk','true',en?'New line for each verse':'절마다 새 줄',P.brk)}${prtChip('brk','false',en?'Run on (paragraph)':'이어 쓰기 (문단)',P.brk)}</div>`:'')
+     +`<div class="plab">${en?'Chapter titles':'장 제목'}</div><div class="pchips">${prtChip('ctitle','big',en?'Large':'크게',P.ctitle)}${prtChip('ctitle','small',en?'Small':'작게',P.ctitle)}${prtChip('ctitle','off',en?'Hide':'숨기기',P.ctitle)}</div>`
+     +`<div class="plab">${en?'Section headings':'소제목'}</div><div class="pchips">${prtChip('heads','true',en?'Show':'넣기',P.heads)}${prtChip('heads','false',en?'Hide':'빼기',P.heads)}</div>`)
+   +g(en?'Paper':'종이',`<div class="pchips">${Object.entries(PRT_PAPER).map(([k,[, ,n]])=>prtChip('paper',k,n,P.paper)).join('')}</div>`
+     +`<div class="pchips">${prtChip('orient','p',en?'Portrait':'세로',P.orient)}${prtChip('orient','l',en?'Landscape':'가로',P.orient)}${prtChip('cols','1',en?'1 column':'1단',P.cols)}${prtChip('cols','2',en?'2 columns':'2단',P.cols)}</div>`
+     +`<div class="plab">${en?'Margins':'여백'}</div><div class="pchips">${prtChip('margin','s',en?'Narrow':'좁게',P.margin)}${prtChip('margin','n',en?'Normal':'보통',P.margin)}${prtChip('margin','w',en?'Wide':'넓게',P.margin)}</div>`
+     +`<div class="plab">${en?'Header · page numbers':'머리글 · 쪽 번호'}</div><div class="pchips">${prtChip('pnum','true',en?'Show':'넣기',P.pnum)}${prtChip('pnum','false',en?'Hide':'빼기',P.pnum)}</div>`)
+   +`<button class="pgrp preset" data-preset>↺ ${en?'Back to the default settings':'기본 설정으로 되돌리기'}</button>`;
+}
+function prtPaintForm(){ const f=$('#prtForm'), y=f.scrollTop; f.innerHTML=prtForm(); f.scrollTop=y; }
+function openPrint(keys){
+  if(!BIBLE){ toast(TT('성경을 먼저 불러와 주세요','Load a Bible first')); return; }
+  const P={...PRT_DEF,...LS.get('mv-prt',{})};
+  if(keys&&keys.length) P.range='sel'; else if(P.range==='sel') P.range='ch';
+  const k0=keys&&keys.length?sortKeys(keys)[0].split('.').map(Number):null;
+  const b=k0?k0[0]:st.b, c=k0?k0[1]:st.c;
+  PRT={P,b,c1:c,c2:c,keys:keys&&keys.length?[...keys]:null,gen:0,pages:[],pdf:null};
+  const en=HUB.en, o=$('#prt');
+  o.innerHTML=`<div class="prthead"><button class="prtx" data-pclose aria-label="${en?'Close':'닫기'}">‹</button><b>🖨 ${en?'Print · PDF · Copying sheets':'인쇄 · PDF · 필사'}</b></div>
+   <div class="prtmain"><div class="prtpv"><div id="prtPrev" title="${en?'Tap to enlarge':'누르면 크게'}"></div><div class="prtinfo"><span id="prtInfo"></span><button data-pbig>🔍 ${en?'Bigger':'크게 보기'}</button></div></div>
+   <div id="prtForm"></div></div>
+   <div class="prtact"><button data-pact="print">🖨 ${en?'Print':'인쇄'}</button><button data-pact="pdf" class="pri">📄 ${en?'Make PDF':'PDF 만들기'}</button><button data-pact="text">📋 ${en?'As text':'글로 보내기'}</button></div>
+   <div id="prtPdf"></div>`;
+  o.classList.remove('hidden'); document.body.classList.add('prtopen'); history.pushState({vprt:1},'');
+  prtPaintForm(); prtRefresh(true);
+}
+function closePrintNow(){ if(!PRT) return; PRT.gen++; PRT=null; $('#prt').classList.add('hidden'); $('#prt').innerHTML=''; document.body.classList.remove('prtopen'); const h=document.getElementById('prtHost'); if(h) h.innerHTML=''; }
+window.addEventListener('popstate',()=>{ if(PRT&&!(history.state&&history.state.vprt)) closePrintNow(); });
+window.addEventListener('resize',()=>{ if(PRT) prtZoom(); });
+function prtPdfUI(){ const d=$('#prtPdf'); if(!d||!PRT) return; const en=HUB.en, f=PRT.pdf;
+  d.innerHTML=f?`<div class="prtpdf"><span>📄 ${esc(f.name)} · ${(f.size/1048576).toFixed(1)}MB</span><button data-pact="share" class="pri">📤 ${en?'Send to another app':'다른 앱으로 보내기'}</button><button data-pact="save">💾 ${en?'Save file':'파일로 저장'}</button></div>`:''; }
+$('#prt').addEventListener('click',async e=>{
+  if(!PRT) return; const en=HUB.en, P=prtP();
+  if(e.target.closest('[data-pclose]')){ if(history.state&&history.state.vprt) history.back(); else closePrintNow(); return; }
+  if(e.target.closest('[data-pbig]')||e.target.closest('#prtPrev')){ const box=$('#prtPrev'); box.classList.toggle('pvl'); $('#prt').classList.toggle('pvbig',box.classList.contains('pvl')); const bb=$('[data-pbig]'); if(bb) bb.textContent=box.classList.contains('pvl')?(en?'↩ Smaller':'↩ 작게 보기'):(en?'🔍 Bigger':'🔍 크게 보기'); prtZoom(); return; }
+  if(e.target.closest('[data-preset]')){ PRT.P={...PRT_DEF,range:P.range,mode:P.mode}; prtSave(); prtPaintForm(); prtRefresh(true); toast(TT('기본 설정으로 되돌렸어요','Back to the defaults')); return; }
+  const c=e.target.closest('[data-pk]');
+  if(c){ const k=c.dataset.pk; let v=c.dataset.pv; if(v==='true'||v==='false') v=v==='true'; else if(k==='cols') v=+v;
+    P[k]=v; if(k==='range'&&v==='chs'&&PRT.c2<=PRT.c1) PRT.c2=Math.min(nChap(PRT.b),PRT.c1+1);
+    prtSave(); prtPaintForm(); prtRefresh(true); return; }
+  const a=e.target.closest('[data-pact]'); if(!a) return; const act=a.dataset.pact;
+  if(act==='print') return prtPrint();
+  if(act==='text') return prtText();
+  if(act==='pdf') return prtMakePdf(a);
+  if(act==='share'&&PRT.pdf){ const f=new File([PRT.pdf.blob],PRT.pdf.name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:PRT.pdf.name}); }catch(err){ if(err.name!=='AbortError') toast((en?'Could not share: ':'보내지 못했어요: ')+err.message); } }
+    else { downloadBlob(PRT.pdf.blob,PRT.pdf.name); toast(TT('이 기기에서는 바로 보내기가 안 돼서 파일로 저장했어요','Sharing isn’t available here, so the file was saved'),4000); }
+    return; }
+  if(act==='save'&&PRT.pdf){ downloadBlob(PRT.pdf.blob,PRT.pdf.name); toast(TT('PDF 파일을 저장했어요','PDF saved')); }
+});
+$('#prt').addEventListener('change',e=>{
+  if(!PRT) return; const s=e.target.closest('[data-psel]'); if(!s) return; const k=s.dataset.psel, v=+s.value;
+  if(k==='b'){ PRT.b=v; PRT.c1=1; PRT.c2=Math.min(nChap(v),2); }
+  else if(k==='c1'){ PRT.c1=v; if(PRT.c2<v) PRT.c2=v; } else PRT.c2=Math.max(v,PRT.c1);
+  prtPaintForm(); prtRefresh(true);
+});
+$('#prt').addEventListener('input',e=>{
+  if(!PRT) return; const r=e.target.closest('[data-pr]'); if(!r) return; const P=prtP(), k=r.dataset.pr; P[k]=+r.value;
+  r.nextElementSibling.textContent=k==='size'?P.size+'pt':k==='ls'?(P.ls>0?'+':'')+Math.round(P.ls*100)+'%':(+P.lh).toFixed(2);
+  prtSave(); prtRefresh();
+});
+function prtFileBase(){ const P=prtP(), {b,c1,c2}=PRT, nm=BOOKS[b].eng.replace(/\s+/g,'');
+  if(P.range==='sel'&&PRT.keys){ const [bb,cc,vv]=sortKeys(PRT.keys)[0].split('.'); return `Bible-${BOOKS[+bb].eng.replace(/\s+/g,'')}-${cc}-${vv}`; }
+  return P.range==='book'?`Bible-${nm}`:P.range==='chs'&&c2>c1?`Bible-${nm}-${c1}-${c2}`:`Bible-${nm}-${c1}`; }
+async function prtPrint(){
+  if(!PRT.pages.length) return; const V=prtVars();
+  let out=document.getElementById('prtPrint'); if(!out){ out=document.createElement('div'); out.id='prtPrint'; document.body.appendChild(out); }
+  out.innerHTML=''; PRT.pages.forEach(p=>out.appendChild(p.cloneNode(true)));
+  let css=document.getElementById('prtPageCss'); if(!css){ css=document.createElement('style'); css.id='prtPageCss'; document.head.appendChild(css); }
+  css.textContent=`@page{size:${V.w}mm ${V.h}mm;margin:0}`;
+  document.body.classList.add('prting'); const t=document.title; document.title=prtFileBase();
+  await document.fonts.ready; await new Promise(r=>setTimeout(r,60));
+  const done=()=>{ document.body.classList.remove('prting'); out.innerHTML=''; document.title=t; window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done);
+  try{ window.print(); }catch(e){ toast(e.message); }
+  setTimeout(()=>{ if(!matchMedia('print').matches) done(); },1500);
+}
+function prtText(){
+  const P=prtP(), lab=prtRangeLabel(), items=prtItems().filter(it=>!(it.t==='ch'&&it.x===lab)); let s=lab+` (${trName(TRID)})\n`, line='';
+  const flush=()=>{ if(line){ s+=line.trim()+'\n'; line=''; } };
+  for(const it of items){
+    if(it.t!=='v'){ flush(); s+='\n'+(it.t==='hd'?'['+it.x+']':it.x)+'\n'; continue; }
+    const n=it.n&&P.vnum!=='off'?it.n+' ':'';
+    if(P.brk||P.mode==='under'||P.mode==='side') s+=n+it.x+'\n'; else line+=n+it.x+' ';
+  }
+  flush(); s=s.replace(/\n{3,}/g,'\n\n').trim();
+  if(navigator.share){ navigator.share({text:s,title:prtRangeLabel()}).catch(async err=>{ if(err.name!=='AbortError'){ const ok=await copyText(s); toast(ok?TT('글을 복사했어요','Text copied'):err.message); } }); }
+  else copyText(s).then(ok=>toast(ok?TT('글을 복사했어요. 원하는 앱에 붙여 넣으세요','Text copied. Paste it into any app'):TT('복사하지 못했어요','Couldn’t copy')));
+}
+/* 쪽을 그림으로 옮겨 PDF로: 화면에 놓인 글자 하나하나의 자리를 그대로 그려요 */
+async function prtRaster(pg,scale,q=.88){
+  const host=prtHost(), c=pg.cloneNode(true); host.appendChild(c);
+  const R=c.getBoundingClientRect(), cv=document.createElement('canvas');
+  cv.width=Math.round(R.width*scale); cv.height=Math.round(R.height*scale);
+  const x=cv.getContext('2d'); x.scale(scale,scale); x.fillStyle='#fff'; x.fillRect(0,0,R.width,R.height);
+  for(const el of c.querySelectorAll('.ruled')){ const r=el.getBoundingClientRect(), rl=parseFloat(getComputedStyle(el).getPropertyValue('--rl'))||20, lw=Math.max(.6,1.1/scale*2);
+    x.fillStyle='#a9b1ba'; for(let y=r.top-R.top+rl; y<=r.bottom-R.top+.5; y+=rl) x.fillRect(r.left-R.left,y-lw,r.width,lw); }
+  for(const el of c.querySelectorAll('.ph')){ const r=el.getBoundingClientRect(); x.fillStyle='#c8c8c8'; x.fillRect(r.left-R.left,r.bottom-R.top-.8,r.width,.8); }
+  const tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT), rg=document.createRange(), fc=new Map(); let n;
+  while((n=tw.nextNode())){
+    const t=n.nodeValue; if(!t.trim()) continue; const cs=getComputedStyle(n.parentElement), font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    x.font=font; x.fillStyle=cs.color; let asc=fc.get(font); if(asc==null){ const m=x.measureText('가Hg'); asc=m.fontBoundingBoxAscent||parseFloat(cs.fontSize)*.88; fc.set(font,asc); }
+    for(let i=0;i<t.length;){ const cp=t.codePointAt(i), l=cp>0xffff?2:1, ch=t.substr(i,l);
+      if(ch.trim()){ rg.setStart(n,i); rg.setEnd(n,i+l); const rs=rg.getClientRects(); if(rs.length&&rs[0].width) x.fillText(ch,rs[0].left-R.left,rs[0].top-R.top+asc); }
+      i+=l; }
+  }
+  c.remove();
+  if(FF&&FF.zlibSync){   // 흑백으로 줄여 압축 (글자 쪽은 대부분 흰색이라 작고 또렷해요)
+    const W=cv.width, H=cv.height, d=x.getImageData(0,0,W,H).data, rb=(W+1)>>1, g=new Uint8Array(rb*H);   // 16단계 흑백 (한 바이트에 두 점)
+    for(let y=0;y<H;y++){ let i=y*W*4, o=y*rb; for(let xx=0;xx<W;xx++,i+=4){ const v=((d[i]*77+d[i+1]*150+d[i+2]*29)>>8)>>4; if(xx&1) g[o+(xx>>1)]|=v; else g[o+(xx>>1)]=v<<4; } }
+    return {data:FF.zlibSync(g,{level:6}),w:W,h:H,gray:1};
+  }
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));
+  return {data:new Uint8Array(await blob.arrayBuffer()),w:cv.width,h:cv.height};
+}
+function prtPdfBytes(imgs,wmm,hmm){
+  const W=(wmm*72/25.4).toFixed(2), H=(hmm*72/25.4).toFixed(2), te=new TextEncoder(), parts=[], xref=[]; let off=0;
+  const add=v=>{ const b=typeof v==='string'?te.encode(v):v; parts.push(b); off+=b.length; };
+  const N=imgs.length, total=3+3*N;
+  add('%PDF-1.4\n'); add(new Uint8Array([37,226,227,207,211,10]));
+  xref[1]=off; add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  xref[2]=off; add(`2 0 obj\n<< /Type /Pages /Kids [${imgs.map((_,i)=>`${3+3*i} 0 R`).join(' ')}] /Count ${N} >>\nendobj\n`);
+  imgs.forEach((im,i)=>{ const p=3+3*i, o=p+1, s=p+2, cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    xref[p]=off; add(`${p} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${o} 0 R >> >> /Contents ${s} 0 R >>\nendobj\n`);
+    xref[o]=off; add(`${o} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /${im.gray?'DeviceGray':'DeviceRGB'} /BitsPerComponent ${im.gray?4:8} /Filter /${im.gray?'FlateDecode':'DCTDecode'} /Length ${im.data.length} >>\nstream\n`); add(im.data); add('\nendstream\nendobj\n');
+    xref[s]=off; add(`${s} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`); });
+  const xo=off; let x=`xref\n0 ${total}\n0000000000 65535 f \n`; for(let i=1;i<total;i++) x+=String(xref[i]).padStart(10,'0')+' 00000 n \n';
+  add(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function prtMakePdf(btn){
+  if(!PRT.pages.length||PRT.busy) return; const en=HUB.en, gen=PRT.gen, V=prtVars(), pages=PRT.pages, lab=btn.textContent;
+  PRT.busy=true; btn.disabled=true;
+  try{
+    await document.fonts.ready; await loadFflate();
+    const N=pages.length, scale=N<=40?2.4:2, q=N<=10?.88:.8, imgs=[];   // 쪽이 많으면 조금 낮은 해상도로 (파일 크기)
+    for(let i=0;i<pages.length;i++){ btn.textContent=`📄 ${i+1}/${pages.length}`; imgs.push(await prtRaster(pages[i],scale,q)); await new Promise(r=>setTimeout(r)); if(!PRT||gen!==PRT.gen) return; }
+    const blob=prtPdfBytes(imgs,V.w,V.h);
+    PRT.pdf={blob,name:prtFileBase()+'.pdf',size:blob.size}; prtPdfUI();
+    toast(TT('PDF를 만들었어요. 아래에서 보내거나 저장하세요','PDF ready — send or save it below'),3500);
+  }catch(err){ toast((en?'Could not make the PDF: ':'PDF를 만들지 못했어요: ')+err.message,5000); }
+  finally{ if(PRT){ PRT.busy=false; btn.disabled=false; btn.textContent=lab; } }
+}
+$('#prtOpenBtn')&&($('#prtOpenBtn').onclick=()=>openPrint());
+
 
 /* 📥 주석 파일 가져오기: e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm)
    가져온 주석은 이 폰에만 저장하고, 📚 주석 창 맨 위 메뉴에서 골라 봐요. */
