@@ -780,6 +780,8 @@ body.prtopen{overflow:hidden}
 #appBible #inkPanel .ikseg{flex:1;display:flex;gap:6px}
 #appBible #dock #inkPanel .ikseg button{flex:1;padding:6px 4px;border-radius:15px;background:transparent;border:1.5px solid var(--line);font-size:12.5px;color:var(--ink,#333)}
 #appBible #dock #inkPanel .ikseg button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+#appBible #inkPanel .iknote{margin:-4px 0 0 56px;font-size:11.5px;color:var(--muted,#777);line-height:1.4}
+#appBible #dock #inkPanel .ikin .ikseg button{padding:6px 2px;font-size:12px}
 #appBible #inkBar .ikb .ikln{position:absolute;left:0;top:-2px;font-size:10px;line-height:1}
 #appBible #inkPanel .ikrg input{flex:1;accent-color:var(--accent)}
 #appBible #inkPanel .ikrg em{font-style:normal;width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted,#777)}
@@ -1032,7 +1034,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.103',
+  version:'2.3.104',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1569,8 +1571,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선, 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines; verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · ✍️ 펜만(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines · ✍️ stylus only (palm ignored); verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1763,7 +1765,7 @@ HUB.t = (s, kind) => {
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>두 손가락으로 벌리기 · 오므리기</b> → 글자 크게 · 작게<br>
-      <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선, 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장)<br>
+      <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · ✍️ 펜만(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장)<br>
       <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
       <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
@@ -2962,6 +2964,7 @@ function guideHTML_EN(back){
       <li>Normally it's a scratch pad that isn't saved: <b>move to the next screen</b> or change chapter and it clears.</li>
       <li>Turn on <b>📌 Keep</b> and what you draw is <b>saved</b> (for each translation and chapter). Highlights stick to the <b>letters</b> you colored and pen marks to their <b>verse</b> and grow or shrink with the text size (if the line breaks change, pen lines may shift a little). Open that chapter again and they're still there.</li>
       <li>To erase saved marks: one at a time with the <b>🧽 eraser</b>, everything on screen with <b>🗑</b> in the pen bar (after you confirm), or all of them in <b>⚙︎ Settings › ✏️ Pen · highlighter marks › Erase all</b>. Saved marks are included in the <b>full backup</b>.</li>
+      <li><b>Draw with</b> (bottom of the settings): with <b>✍️ Stylus</b> only a stylus draws, and fingers <b>scroll with one finger</b> (flick to glide). Fingers and your <b>palm are ignored</b> while you write with the stylus, and a wide palm touch is always ignored. With <b>👆 Finger too</b>, one finger draws and two fingers scroll. <b>Auto</b> (the default) lets fingers draw until a stylus touches the screen, then switches to stylus only.</li>
       <li>Verses you <b>draw on with a pen or highlighter are marked read</b> — the verse number turns orange and the text darker, just like tapping a verse. An underline between lines marks the verse just above it; a stroke across several verses marks each one it passes. It never removes read marks. To turn this off, uncheck it in <b>⚙︎ Settings › ✏️ Pen · highlighter marks</b>.</li>
       <li>Tap <b>✏️ Pen</b> again to turn it off and tap or select verses as usual. Long press, memos and commentary work on top of saved marks too.</li></ul>
     <h4>Reading aloud</h4>
@@ -3296,6 +3299,7 @@ function guideHTML(){
       <li>평소에는 저장하지 않는 연습장이에요. <b>다음 화면으로 넘기거나</b> 장을 바꾸면 깨끗이 지워져요.</li>
       <li><b>📌 남기기</b>를 켜면 그린 것이 <b>저장</b>돼요(번역본 · 장마다 따로). 형광펜은 칠한 <b>글자</b>에, 펜은 그린 <b>절</b>에 붙어 글자 크기에 맞춰 함께 커지고 작아져요(줄바꿈이 달라지면 펜 줄은 조금 어긋날 수 있어요). 다시 그 장을 열면 그대로 나와요.</li>
       <li>저장한 것 지우기: <b>🧽 지우개</b>로 하나씩, 펜 막대의 <b>🗑</b>로 이 화면 모두(확인 후), <b>⚙︎ 설정 › ✏️ 펜 · 형광펜 기록 › 모두 지우기</b>로 전부. 저장한 것은 <b>전체 백업</b>에도 들어가요.</li>
+      <li><b>그리기 방식</b>(설정 창 맨 아래): <b>✍️ 펜만</b>은 스타일러스 펜으로만 긋고, 손가락은 <b>한 손가락으로도 넘기기</b>만 해요(휙 밀면 미끄러지듯 넘어가요). 펜으로 쓰는 동안 화면에 닿는 손가락 · <b>손바닥은 무시</b>하고, 넓게 닿는 손바닥도 무시해요. <b>👆 손가락도</b>는 한 손가락으로 긋고 두 손가락으로 넘겨요. <b>자동</b>(처음 설정)은 손가락으로 긋다가 펜이 한 번 닿으면 그때부터 펜만으로 바뀌어요.</li>
       <li>펜이나 형광펜으로 <b>그은 절은 읽음으로 표시</b>돼요. 구절을 눌렀을 때처럼 절 번호가 주황색으로, 글자가 진하게 바뀌어요. 줄 사이에 밑줄을 그으면 바로 위의 절이, 여러 절에 걸쳐 그으면 지나간 절이 모두 표시돼요. 읽음을 지우지는 않아요. 끄려면 <b>⚙︎ 설정 › ✏️ 펜 · 형광펜 기록</b>에서 체크를 풀어요.</li>
       <li>다시 <b>✏️ 펜</b>을 누르면 펜이 꺼지고 평소처럼 구절을 누르고 고를 수 있어요. 저장한 줄과 칠 위에서도 길게 눌러 고르기 · 메모 · 주석이 그대로 돼요.</li></ul>
     <h4>낭독 녹음</h4>
@@ -4823,7 +4827,8 @@ function sectionHTML(s,i,ctx,showHead){
   return html+'</div>';
 }
 function paintHint(){ const d=document.getElementById('dockHint'); if(!d) return; const en=HUB.en;
-  d.innerHTML = typeof INK!=='undefined'&&INK.on ? (INK.save?(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · <b>📌 saved</b>':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · <b>📌 저장돼요</b>'):(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · clears on next screen':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · 넘기면 지워져요'))
+  d.innerHTML = typeof INK!=='undefined'&&INK.on&&inkPenOnly() ? (en?'<b>✍️ Stylus</b> draws · <b>fingers</b> scroll · palm ignored'+(INK.save?' · <b>📌 saved</b>':''):'<b>✍️ 펜</b>으로 긋기 · <b>손가락</b>은 넘기기 · 손바닥 무시'+(INK.save?' · <b>📌 저장</b>':''))
+   : typeof INK!=='undefined'&&INK.on ? (INK.save?(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · <b>📌 saved</b>':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · <b>📌 저장돼요</b>'):(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · clears on next screen':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · 넘기면 지워져요'))
     : RECMODE ? (en?'<b style="color:var(--red)">● Record mode</b> · tap a verse to record, tap again to stop':'<b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지')
     : LS.get('mv-dic',false) ? (en?'<b>📖 Lookup</b> · tap a <b>word</b> for its meaning · hold <b>copy·card</b>':'<b>📖 사전</b> · <b>단어</b>를 누르면 뜻 · 길게 <b>복사·카드</b>')
     : (en?'Tap <b>read</b> · 2× <b>note</b> · hold <b>copy·card</b>'+(st.mode==='free'?' · swipe <b>chapters</b>':''):'누르면 <b>읽음</b> · 두 번 <b>메모</b> · 길게 <b>복사·카드</b>'+(st.mode==='free'?' · 밀면 <b>앞뒤 장</b>':'')); }
@@ -6294,6 +6299,8 @@ function inkPanelPaint(){ const el=$('#inkPanel'); if(!el) return; const t=INK.t
    <div class="ikrg"><span>${en?'Line':'선 모양'}</span><div class="ikseg"><button data-ikl="free" class="${P.ln==='free'?'on':''}">〰️ ${en?'Freehand':'자유선'}</button><button data-ikl="line" class="${P.ln==='line'?'on':''}">📏 ${en?'Straight':'일직선'}</button></div></div>
    <label class="ikrg"><span>${en?'Size':'굵기'}</span><input type="range" min="0.3" max="${t==='hl'?1.3:3}" step="0.05" value="${P.m}" data-ikm><em id="inkMv"></em></label>
    <label class="ikrg"><span>${en?'Opacity':'진하기'}</span><input type="range" min="0.1" max="1" step="0.05" value="${P.o}" data-iko><em id="inkOv"></em></label>
+   <div class="ikrg ikin"><span>${en?'Draw with':'그리기'}</span><div class="ikseg">${[['auto',en?'Auto':'자동'],['pen',en?'✍️ Stylus':'✍️ 펜만'],['touch',en?'👆 Finger too':'👆 손가락도']].map(([m,l])=>`<button data-ikin="${m}" class="${inkInMode()===m?'on':''}">${l}</button>`).join('')}</div></div>
+   <p class="iknote">${inkInMode()==='touch'?(en?'One finger draws, two fingers scroll.':'한 손가락으로 긋고, 두 손가락으로 넘겨요.'):inkPenOnly()?(en?'Only the stylus draws. Fingers scroll; your palm is ignored.':'펜(스타일러스)으로만 그어요. 손가락은 넘기기만 하고, 손바닥은 무시해요.'):(en?'Fingers draw until a stylus touches the screen — then only the stylus draws.':'손가락으로 긋다가, 펜(스타일러스)이 닿으면 그때부터 펜으로만 그어요.')}</p>
    <button class="ikrs" data-ikr>↺ ${en?'Reset this pen':'이 펜 처음 설정으로'}</button>`;
   inkPrevPaint(); }
 function inkPrevPaint(){ const cv=$('#inkPrev'); if(!cv) return; const t=INK.tool, P=inkCfg(t), d=devicePixelRatio||1, W=cv.clientWidth||150, H=cv.clientHeight||34;
@@ -6308,6 +6315,7 @@ function inkSetCfg(o){ const t=INK.tool; if(!INK_B[t]) return; INK.cfg[t]={...in
 $('#inkPanel').addEventListener('click',e=>{
   if(e.target.closest('[data-ikx]')){ INK.panel=false; inkPaint(); return; }
   const c=e.target.closest('[data-ikc]'); if(c){ inkSetCfg({c:c.dataset.ikc}); inkPanelPaint(); return; }
+  const im=e.target.closest('[data-ikin]'); if(im){ LS.set('mv-inkin',im.dataset.ikin); inkPaint(); paintHint(); return; }
   const l=e.target.closest('[data-ikl]'); if(l){ inkSetCfg({ln:l.dataset.ikl}); inkPaint(); return; }
   if(e.target.closest('[data-ikr]')){ delete INK.cfg[INK.tool]; LS.set('mv-inkb',INK.cfg); inkPaint(); return; }
 });
@@ -6377,17 +6385,44 @@ function inkErase(x,y){   // 🧽 지우개: 닿은 것만 지워요 (화면 좌
     if(on){ INK.undo.push({ty:'del',ck,it:L[i]}); L.splice(i,1); inkStore(ck); hit=true; } } }
   if(hit){ inkRedraw(); inkPaint(); }
 }
+/* 그리기 방식: 자동 · ✍️ 펜으로만 · 👆 손가락도.
+   펜으로만: 스타일러스(펜)로만 긋고, 손가락은 한 손가락으로도 넘기기만, 손바닥(넓게 닿음 · 펜을 쓰는 동안 닿는 것)은 무시해요.
+   자동: 처음엔 손가락으로 긋다가, 펜이 한 번이라도 닿으면 펜으로만 바뀌어요 */
+function inkInMode(){ return LS.get('mv-inkin','auto'); }
+function inkPenOnly(){ const m=inkInMode(); return m==='pen'||(m==='auto'&&!!LS.get('mv-inkpen',false)); }
+INK.fp=new Map(); INK.fpan=null; INK.penT=0; let inkInertia=0;
+const inkPalm=e=>e.pointerType==='touch'&&((INK.cur&&INK.cur.pt==='pen')||Date.now()-INK.penT<600||e.width>36||e.height>36);   // 펜을 쓰는 중 · 넓게 닿은 것
+function inkFlick(v){ cancelAnimationFrame(inkInertia); let last=performance.now();
+  const step=now=>{ const dt=Math.min(40,now-last); last=now; v*=Math.pow(.94,dt/16); if(Math.abs(v)<.02) return; window.scrollBy(0,v*dt); inkInertia=requestAnimationFrame(step); };
+  if(Math.abs(v)>.15) inkInertia=requestAnimationFrame(step); }
 inkLay.addEventListener('pointerdown',e=>{
-  if(!INK.on) return; e.preventDefault(); INK.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!INK.on) return; e.preventDefault(); cancelAnimationFrame(inkInertia);
   if(INK.panel){ INK.panel=false; inkPaint(); }
+  if(e.pointerType==='pen'){
+    INK.penT=Date.now();
+    if(!LS.get('mv-inkpen',false)){ LS.set('mv-inkpen',true); if(inkInMode()==='auto'){ toast(TT('✍️ 펜이 닿았어요 · 이제 펜으로만 긋고, 손가락은 넘기기만 해요 (손바닥은 무시해요)','✍️ Stylus detected · now only the stylus draws; fingers just scroll (palms are ignored)'),4200); } }
+    INK.fp.clear(); INK.fpan=null; for(const [id,q] of INK.ptr) if(q.pt==='touch') INK.ptr.delete(id); INK.pan=null;   // 손가락 · 손바닥은 내려놓아요
+    if(INK.cur&&INK.cur.pt==='touch'){ INK.cur=null; inkRedraw(); }
+    paintHint();
+  } else if(e.pointerType==='touch'&&(inkPenOnly()||inkPalm(e))){
+    if(inkPalm(e)) return;                                         // 손바닥: 무시
+    if(!inkPenOnly()) return;
+    INK.fp.set(e.pointerId,{y:e.clientY}); try{ inkLay.setPointerCapture(e.pointerId); }catch(err){}
+    INK.fpan={y:e.clientY, t:performance.now(), v:0}; return;      // 손가락: 넘기기만
+  }
+  INK.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,pt:e.pointerType});
   if(INK.ptr.size>=2){ INK.cur=null; inkRedraw(); const ps=[...INK.ptr.values()]; INK.pan={y:(ps[0].y+ps[1].y)/2}; return; }   // 두 손가락: 넘기기
   if(e.pointerType==='mouse'&&e.button!==0) return;
   try{ inkLay.setPointerCapture(e.pointerId); }catch(err){}
-  const t=INK.tool, P=inkCfg(t); INK.cur={t,c:P.c,o:P.o,m:P.m,ln:P.ln,w:inkLineW(t),pts:[[e.clientX,e.clientY+scrollY]],id:e.pointerId};
+  const t=INK.tool, P=inkCfg(t); INK.cur={t,c:P.c,o:P.o,m:P.m,ln:P.ln,w:inkLineW(t),pts:[[e.clientX,e.clientY+scrollY]],id:e.pointerId,pt:e.pointerType};
   if(t==='e') inkErase(e.clientX,e.clientY); else inkRedraw();
 });
 inkLay.addEventListener('pointermove',e=>{
-  if(!INK.on||!INK.ptr.has(e.pointerId)) return; INK.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!INK.on) return;
+  if(INK.fp.has(e.pointerId)){ const f=INK.fpan; if(!f) return; if(INK.cur&&INK.cur.pt==='pen'){ INK.fpan=null; return; }
+    const now=performance.now(), dy=f.y-e.clientY; window.scrollBy(0,dy); f.v=Math.max(-4,Math.min(4,f.v*.6+.4*(dy/Math.max(8,now-f.t)))); f.y=e.clientY; f.t=now; return; }
+  if(!INK.ptr.has(e.pointerId)) return; INK.ptr.set(e.pointerId,{...INK.ptr.get(e.pointerId),x:e.clientX,y:e.clientY});
+  if(e.pointerType==='pen') INK.penT=Date.now();
   if(INK.pan&&INK.ptr.size>=2){ const ps=[...INK.ptr.values()], y=(ps[0].y+ps[1].y)/2; window.scrollBy(0,INK.pan.y-y); INK.pan.y=y; return; }
   const s=INK.cur; if(!s||s.id!==e.pointerId) return;
   if(s.t==='e'){ inkErase(e.clientX,e.clientY); return; }
@@ -6395,6 +6430,8 @@ inkLay.addEventListener('pointermove',e=>{
   inkRedraw();
 });
 const inkUp=e=>{
+  if(INK.fp.has(e.pointerId)){ INK.fp.delete(e.pointerId); const f=INK.fpan; if(!INK.fp.size){ INK.fpan=null; if(f&&e.type==='pointerup'&&performance.now()-f.t<80) inkFlick(f.v); } return; }
+  if(e.pointerType==='pen') INK.penT=Date.now();
   INK.ptr.delete(e.pointerId); if(INK.ptr.size<2) INK.pan=null;
   const s=INK.cur; if(!s||s.id!==e.pointerId) return; INK.cur=null;
   if(s.t==='e'){ inkPaint(); return; }
