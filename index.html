@@ -896,7 +896,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.92',
+  version:'2.3.93',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1206,7 +1206,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1735,7 +1735,7 @@ function linkPrev(t){             // 🔗 유튜브는 미리보기 그림, 다�
     let h=u; try{ h=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
     return `<a class="lk" ${a}>🔗 ${esc(h)}</a>`; }).join(''); }
 const HINT = {};   // 💡 기록 화면 설명은 모두 뺐어요
-const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['witness','🕊️','증거'],['fellow','🤝','교제'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서']];
+const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['fellow','🤝','교제'],['witness','🕊️','증거'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서']];
 const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
 
 /* ========= 유틸 ========= */
@@ -2208,7 +2208,7 @@ function renderCat(c){
   if(c==='prayer' && (sub==='inter'||sub==='petition'))
     h += `<div class="chips mt">${[['all','전체'],['open','기도 중'],['ans','응답받음']].map(([k,n]) => `<button class="chip sm ${S.pfilter===k?'on':''}" data-a="pf" data-v="${k}">${n}</button>`).join('')}</div>`;
   h += `<div class="row mt"><button class="btn primary grow" data-a="new" data-v="${c}|${sub}">+ 새 ${sub?subName(c,sub):C.name} 기록</button>
-    ${c==='word'&&RN_SUBS.includes(sub) ? `<button class="btn" data-a="rnote" data-v="${sub}">📒 기록 보기</button>` : ''}${c==='prayer' ? '<button class="btn" data-a="pnote">📒 기도노트 보기</button>' : ''}</div>${c==='word'&&sub==='memo' ? '<button class="btn full mt" data-a="review">🃏 복습</button>'+memoCard() : ''}</div>
+    ${c==='word'&&RN_SUBS.includes(sub) ? `<button class="btn" data-a="rnote" data-v="word|${sub}">📒 기록 보기</button>` : ''}${!C.subs.length ? `<button class="btn" data-a="rnote" data-v="${c}|">📒 기록 보기</button>` : ''}${c==='prayer' ? '<button class="btn" data-a="pnote">📒 기도노트 보기</button>' : ''}</div>${c==='word'&&sub==='memo' ? '<button class="btn full mt" data-a="review">🃏 복습</button>'+memoCard() : ''}</div>
     <input class="search" id="q" placeholder="🔍 ${C.name} 기록 검색" value="${esc(S.q)}"><div id="list"></div>`;
   $('#main').innerHTML = h;
   renderList();
@@ -2451,12 +2451,12 @@ let PN=null;
 /* 📒 말씀 기록 보기: 읽기 · 듣기 · 암송 · 공부 · 묵상 기록을 날짜순으로 내용까지 모아 보기 */
 const RN_SUBS=['read','listen','memo','qt','med'];
 let RN=null;
-function renderRNote(){
-  const C=CATS.word, sheet=$('#sheet'), nl=t=>esc(t).replace(/\n/g,'<br>');
-  const L=RECS.filter(r=>r.cat==='word' && r.sub===RN.sub).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
-  let h=`<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📒 ${subName('word',RN.sub)} 기록</div></div><div class="ebody pnote" style="--c:${C.color}">
-    <div class="chips">${RN_SUBS.map(k=>`<button class="chip ${RN.sub===k?'on':''}" data-a="rnsub" data-v="${k}">${subName('word',k)}</button>`).join('')}</div>
-    <div class="small mut mt">${L.length}개</div>`;
+function renderRNote(){   // 말씀(읽기 · 듣기 · 암송 · 공부 · 묵상)과 교제 · 증거 · 양육 · 일기 · 독서 기록을 한꺼번에 모아 보기
+  const W=RN.cat==='word', C=CATS[RN.cat], sheet=$('#sheet'), nl=t=>esc(t).replace(/\n/g,'<br>');
+  const L=RECS.filter(r=>r.cat===RN.cat && (!W || r.sub===RN.sub)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  let h=`<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📒 ${W?subName('word',RN.sub):C.name} 기록</div></div><div class="ebody pnote" style="--c:${C.color}">
+    ${W?`<div class="chips">${RN_SUBS.map(k=>`<button class="chip ${RN.sub===k?'on':''}" data-a="rnsub" data-v="${k}">${subName('word',k)}</button>`).join('')}</div>`:''}
+    <div class="small mut${W?' mt':''}">${L.length}개</div>`;
   let cur='';
   for(const r of L){
     if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; }
@@ -2652,7 +2652,7 @@ function guideHTML_EN(back){
     <ul><li>Closes one thing at a time: an enlarged photo first, and in the library or this guide, any section you opened with +.</li>
       <li><b>🏠 Back to Home</b> at the bottom of the library and this guide goes straight to the home screen.</li></ul>
     <h4>Bottom tabs</h4>
-    🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🕊️ Witness · 🤝 Fellowship · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each list.
+    🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each list.
     <h4>⚙️ at the top right</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
@@ -2720,7 +2720,8 @@ function guideHTML_EN(back){
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
       <li><b>Witness</b>: the person, place · method (e.g. the Bridge illustration), what you shared, their response, next steps · prayer. Photos can be added too.</li>
-      <li><b>Discipleship</b>: the person and role (discipling / being discipled), material · topic, content, homework · next meeting. Photos can be added too.</li></ul>`)}
+      <li><b>Discipleship</b>: the person and role (discipling / being discipled), material · topic, content, homework · next meeting. Photos can be added too.</li>
+      <li>On the Fellowship · Witness · Discipleship · Journal · Reading screens, <b>📒 View entries</b> sits next to <b>+ New entry</b>. It gathers everything you have written, newest first, with the full text. Tap an entry to open it.</li></ul>`)}
   ${sec('📔','Journal',`
     <ul><li>Tap <b>Journal › 📔 Write today's journal</b> in the top row. If you already wrote one today, it opens again.</li>
       <li>Write a title, <b>today's mood</b> (joy · peace · thankful · sad · worried · tired), your journal, today's grace and tomorrow's resolution. The <b>journal</b> box is very large, and every text box grows as you write.</li>
@@ -2961,7 +2962,7 @@ function guideHTML(){
     <ul><li>열린 화면을 하나씩 닫아요. 사진을 크게 볼 때는 사진만, 묵상 서재 · 설명서에서 + 로 펼친 칸이 있으면 그 칸부터 접혀요.</li>
       <li>묵상 서재 · 설명서 맨 아래 <b>🏠 첫 화면으로</b>를 누르면 한 번에 첫 화면으로 가요.</li></ul>
     <h4>아래 탭</h4>
-    🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🕊️ 증거 · 🤝 교제 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 목록으로 바로 가요.
+    🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 목록으로 바로 가요.
     <h4>오른쪽 위 ⚙️</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
@@ -3028,7 +3029,8 @@ function guideHTML(){
   ${sec('🤝','교제 · 증거 · 양육',`
     <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
       <li><b>증거</b>: 대상자, 장소 · 방법(예: 다리 예화), 나눈 내용, 반응, 다음 단계 · 기도 제목. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 전한 장소나 그림 설명을 사진으로 남길 수 있어요.</li>
-      <li><b>양육</b>: 대상과 구분(양육함 / 양육받음), 교재 · 주제, 내용, 과제 · 다음 만남. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 교재 페이지나 과제를 사진으로 남길 수 있어요.</li></ul>`)}
+      <li><b>양육</b>: 대상과 구분(양육함 / 양육받음), 교재 · 주제, 내용, 과제 · 다음 만남. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 교재 페이지나 과제를 사진으로 남길 수 있어요.</li>
+      <li>교제 · 증거 · 양육 · 일기 · 독서 화면에는 <b>+ 새 기록</b> 옆에 <b>📒 기록 보기</b>가 있어요. 누르면 그동안 적은 기록을 날짜순으로 내용까지 한꺼번에 볼 수 있고, 기록을 누르면 열려요.</li></ul>`)}
   ${sec('📔','일기장',`
     <ul><li>맨 윗줄 <b>일기장 › 📔 오늘 일기 쓰기</b>를 누르면 오늘 일기가 열려요. 이미 썼다면 그 일기가 다시 열려요.</li>
       <li>제목, <b>오늘의 마음</b>(기쁨 · 평안 · 감사 · 슬픔 · 걱정 · 힘듦), 오늘의 일기, 오늘 받은 은혜 · 내일의 다짐을 적어요. <b>오늘의 일기</b> 칸은 아주 넉넉하게 크고, 모든 글 칸은 글이 길어지면 따라 커져요.</li>
@@ -3439,7 +3441,7 @@ document.addEventListener('click', async e => {
     case 'pf': S.pfilter=v; render(); break;
     case 'review': openReview(); break;
     case 'pnote': PN={sub:'all',ans:'all'}; openSheet(''); renderPNote(); break;
-    case 'rnote': RN={sub:v}; openSheet(''); renderRNote(); break;
+    case 'rnote': { const [rc,rs]=v.includes('|')?v.split('|'):['word',v]; RN={cat:rc,sub:rs}; } openSheet(''); renderRNote(); break;
     case 'rnsub': RN.sub=v; renderRNote(); $('#sheet').scrollTop=0; break;
     case 'pnsub': PN.sub=v; renderPNote(); break;
     case 'ppsub': S.pn.sub=v; render(); break;
