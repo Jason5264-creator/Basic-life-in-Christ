@@ -746,17 +746,47 @@ body.prtopen{overflow:hidden}
 #appBible #inkLay.fading{opacity:0}
 #appBible #inkLay.off{display:none}
 #appBible #inkLay canvas{position:absolute;left:0;top:0}
-#appBible #inkH{opacity:.45;mix-blend-mode:multiply}
-#appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
+#appBible #inkH{mix-blend-mode:multiply}
+#appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
 #appBible #inkBar.hidden{display:none}
-#appBible #dock #inkBar button{flex:none;max-width:none;width:34px;height:34px;padding:0;gap:0;border-radius:50%;border:2px solid transparent;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
+#appBible #dock #inkBar button{flex:none;max-width:none;width:32px;height:34px;padding:0;gap:0;border-radius:50%;border:2px solid transparent;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
 #appBible #dock #inkBar button.on{border-color:var(--accent);background:rgba(0,0,0,.05)}
 #appBible #dock #inkBar button:disabled{opacity:.35}
-#appBible #inkBar .ikp i{width:12px;height:12px;border-radius:50%;background:var(--c)}
-#appBible #inkBar .ikh i{width:22px;height:12px;border-radius:3px;background:var(--c);opacity:.8}
+#appBible #dock #inkBar .ikb{width:37px;height:38px;border-radius:12px;flex-direction:column;gap:3px;position:relative}
+#appBible #inkBar .ikb i{width:24px;height:var(--w);border-radius:9px;background:var(--c);opacity:var(--o)}
+#appBible #inkBar .ikx-hl i{border-radius:2px}
+#appBible #inkBar .ikx-bp i{border-radius:1px}
+#appBible #inkBar .ikx-cp i{background-image:repeating-linear-gradient(115deg,transparent 0 2px,rgba(255,255,255,.6) 2px 3px),repeating-linear-gradient(25deg,transparent 0 3px,rgba(255,255,255,.4) 3px 4px)}
+#appBible #inkBar .ikb small{font-size:9.5px;line-height:1;color:var(--ink,#333);white-space:nowrap}
+#appBible #dock #inkBar .ikb.on::after{content:'';position:absolute;right:2px;top:2px;border:4px solid transparent;border-bottom-color:var(--accent);border-top:0}
+#appBible #dock #inkBar .ikb.open::after{transform:rotate(180deg)}
+#appBible #inkPanel{pointer-events:auto;width:min(370px,100%);background:var(--paper);border:1.5px solid var(--accent2);border-radius:16px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:9px}
+#appBible #inkPanel.hidden{display:none}
+#appBible #inkPanel .ikph{display:flex;align-items:center;gap:10px}
+#appBible #inkPanel .ikph b{font-size:14px;white-space:nowrap}
+#appBible #inkPanel #inkPrev{flex:1;height:34px;min-width:0;background:#fff;border-radius:8px;border:1px solid var(--line)}
+#appBible #dock #inkPanel button{max-width:none;box-shadow:none}
+#appBible #dock #inkPanel .ikpx{flex:none;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;border:0;font-size:16px;color:var(--ink,#333)}
+#appBible #inkPanel .ikpal{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;justify-items:center}
+#appBible #dock #inkPanel .ikpal button,#appBible #inkPanel .ikcus{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:1.5px solid rgba(0,0,0,.18)}
+#appBible #dock #inkPanel .ikpal button.on,#appBible #inkPanel .ikcus.on{outline:2.5px solid var(--accent);outline-offset:2px}
+#appBible #inkPanel .ikcus{position:relative;display:flex;align-items:center;justify-content:center;font-size:15px;overflow:hidden;cursor:pointer;background:conic-gradient(#f44,#fd4,#4d4,#4df,#44f,#f4f,#f44)}
+#appBible #inkPanel .ikcus.on{background:var(--c)}
+#appBible #inkPanel .ikcus input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#appBible #inkPanel .ikrg{display:flex;align-items:center;gap:10px;font-size:13px}
+#appBible #inkPanel .ikrg span{width:46px;flex:none}
+#appBible #inkPanel .ikseg{flex:1;display:flex;gap:6px}
+#appBible #dock #inkPanel .ikseg button{flex:1;padding:6px 4px;border-radius:15px;background:transparent;border:1.5px solid var(--line);font-size:12.5px;color:var(--ink,#333)}
+#appBible #dock #inkPanel .ikseg button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+#appBible #inkBar .ikb .ikln{position:absolute;left:0;top:-2px;font-size:10px;line-height:1}
+#appBible #inkPanel .ikrg input{flex:1;accent-color:var(--accent)}
+#appBible #inkPanel .ikrg em{font-style:normal;width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted,#777)}
+#appBible #dock #inkPanel .ikrs{align-self:flex-start;padding:5px 12px;border-radius:15px;background:transparent;border:1px solid var(--line);font-size:12.5px;color:var(--ink,#333)}
 #appBible #dock #inkBar .ika{font-size:19px;color:var(--ink,#333)}
 #appBible #dock #inkBar .ike{font-size:17px}
 #appBible #dock #inkBar .ikpin{width:auto;padding:0 10px;border-radius:17px;font-size:13px;white-space:nowrap;border-color:var(--line)}
+#appBible #dock #inkBar.tight .ikpin{padding:0 6px}
+#appBible #dock #inkBar.tight .ikpin span{display:none}
 #appBible #dock #inkBar .ikpin.on{background:var(--accent);border-color:var(--accent);color:#fff}
 #appBible #dock .drow.tight #dockInk .dl{display:none}
 #appBible #dock .drow.tight{gap:3px}
@@ -1000,7 +1030,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.100',
+  version:'2.3.101',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1754,7 +1784,7 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas></div>
-<div id="dock"><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
+<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
 <div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="pr">🖨 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div>
 <div id="mhPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mhPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-mhx>✕</button></div><div id="mhPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
@@ -2922,8 +2952,9 @@ function guideHTML_EN(back){
       <li><b>📄 Make PDF</b> builds a PDF file in the app. Then tap <b>📤 Send to another app</b> (messages, GoodNotes, mail, Drive…) or <b>💾 Save file</b>. Many pages take a little longer (all of Psalms is about 80 pages).</li>
       <li><b>📋 As text</b> sends or copies the same passage as plain text.</li></ul>
     <h4>✏️ Pen · highlighter</h4>
-    <ul><li>Tap <b>✏️ Pen</b> at the bottom of the Bible to open the pen bar. Pick a <b>pen</b> (red · blue · black) or a <b>highlighter</b> (yellow · green · pink) and draw freely over the text with <b>one finger</b> (drag with the mouse on a computer).</li>
-      <li>A sideways highlighter stroke snaps <b>straight</b> along the line. <b>↶</b> undoes one step, the <b>🧽 eraser</b> removes the mark you touch, <b>🗑</b> erases everything on screen.</li>
+    <ul><li>Tap <b>✏️ Pen</b> at the bottom of the Bible to open the pen bar. Pick a pen — <b>Ballpoint</b> (thin and dark), <b>Felt-tip</b> (round, soft edge), <b>Colored pencil</b> (grainy like paper) or <b>Highlighter</b> (wide and see-through) — and draw freely over the text with <b>one finger</b> (drag with the mouse on a computer).</li>
+      <li><b>Tap the chosen pen again</b> to open its settings: <b>color</b> (15 colors plus 🎨 any color), <b>size</b>, <b>opacity</b> and <b>line</b> — <b>〰️ Freehand</b> or <b>📏 Straight</b>. Each pen remembers its own settings; <b>↺ Reset this pen</b> goes back to the start.</li>
+      <li><b>📏 Straight</b> draws a straight line from where you start to where you lift your finger (you see it stretch as you draw); a nearly level line snaps perfectly <b>level</b>, a nearly upright one perfectly upright. The highlighter starts in Straight; pens start in Freehand. <b>↶</b> undoes one step, the <b>🧽 eraser</b> removes the mark you touch, <b>🗑</b> erases everything on screen.</li>
       <li>While the pen is on, scroll with <b>two fingers</b> (or the mouse wheel). A small scroll moves the ink with the text.</li>
       <li>Normally it's a scratch pad that isn't saved: <b>move to the next screen</b> or change chapter and it clears.</li>
       <li>Turn on <b>📌 Keep</b> and what you draw is <b>saved</b> (for each translation and chapter). Highlights stick to the <b>letters</b> you colored and pen marks to their <b>verse</b> and grow or shrink with the text size (if the line breaks change, pen lines may shift a little). Open that chapter again and they're still there.</li>
@@ -3254,8 +3285,9 @@ function guideHTML(){
       <li><b>📄 PDF 만들기</b>: 앱이 바로 PDF 파일을 만들어요. 다 되면 <b>📤 다른 앱으로 보내기</b>(카카오톡 · 굿노트 · 메일 · 드라이브 등)나 <b>💾 파일로 저장</b>을 눌러요. 쪽이 많으면 조금 걸려요(시편 전체 약 80쪽).</li>
       <li><b>📋 글로 보내기</b>: 같은 범위를 글(텍스트)로 다른 앱에 보내거나 복사해요.</li></ul>
     <h4>✏️ 펜 · 형광펜</h4>
-    <ul><li>성경 화면 아래 <b>✏️ 펜</b>을 누르면 펜 막대가 나와요. <b>펜</b>(빨강 · 파랑 · 검정)이나 <b>형광펜</b>(노랑 · 초록 · 분홍)을 골라 <b>한 손가락</b>으로 본문 위에 마음껏 줄을 긋고 칠해요. 컴퓨터는 마우스로 끌어요.</li>
-      <li>형광펜을 옆으로 그으면 줄에 맞춰 <b>반듯하게</b> 칠해져요. <b>↶</b>는 하나 되돌리기, <b>🧽 지우개</b>는 누른 줄 하나 지우기, <b>🗑</b>는 이 화면 모두 지우기예요.</li>
+    <ul><li>성경 화면 아래 <b>✏️ 펜</b>을 누르면 펜 막대가 나와요. <b>볼펜</b>(가늘고 진하게) · <b>싸인펜</b>(둥글고 살짝 번지게) · <b>색연필</b>(종이결처럼 거칠게) · <b>형광펜</b>(넓고 비치게) 중에 골라 <b>한 손가락</b>으로 본문 위에 마음껏 줄을 긋고 칠해요. 컴퓨터는 마우스로 끌어요.</li>
+      <li>고른 펜을 <b>한 번 더 누르면</b> 설정 창이 열려요. <b>색</b>(15가지 + 🎨 원하는 색), <b>굵기</b>, <b>진하기</b>(비치는 정도), <b>선 모양</b>(<b>〰️ 자유선</b> · <b>📏 일직선</b>)을 바꿔요. 펜마다 따로 기억하고, <b>↺ 이 펜 처음 설정으로</b>를 누르면 처음대로 돌아가요.</li>
+      <li><b>📏 일직선</b>은 처음 댄 곳에서 손을 뗀 곳까지 반듯한 직선으로 그어요(그리는 동안 고무줄처럼 늘어나 보여요). 거의 가로면 완전한 <b>가로줄</b>로, 거의 세로면 세로줄로 맞춰 줘요. 형광펜은 처음에 일직선, 다른 펜은 자유선으로 되어 있어요. <b>↶</b>는 하나 되돌리기, <b>🧽 지우개</b>는 누른 줄 하나 지우기, <b>🗑</b>는 이 화면 모두 지우기예요.</li>
       <li>펜이 켜져 있을 때는 <b>두 손가락</b>으로 위아래로 밀어 넘겨요(컴퓨터는 마우스 휠). 조금 넘기면 그림도 글과 함께 움직여요.</li>
       <li>평소에는 저장하지 않는 연습장이에요. <b>다음 화면으로 넘기거나</b> 장을 바꾸면 깨끗이 지워져요.</li>
       <li><b>📌 남기기</b>를 켜면 그린 것이 <b>저장</b>돼요(번역본 · 장마다 따로). 형광펜은 칠한 <b>글자</b>에, 펜은 그린 <b>절</b>에 붙어 글자 크기에 맞춰 함께 커지고 작아져요(줄바꿈이 달라지면 펜 줄은 조금 어긋날 수 있어요). 다시 그 장을 열면 그대로 나와요.</li>
@@ -6147,18 +6179,47 @@ $('#dockDic').onclick=()=>{ dicSetOn(!DIC.on); toast(DIC.on?TT('📖 사전 켬:
    📌 남기기를 끄면 연습장(다음 화면으로 넘기면 지워져요), 켜면 저장해요:
    형광펜은 칠한 '글자'를, 펜은 그린 '절'과 그 안의 위치(글자 크기 단위)를 기억해서 글자 크기 · 화면이 바뀌어도 따라가요.
    저장: idb 'ink:번역:책.장' = {t, items:[{i,k,t:'h'|'p',c, s,e (글자) | w,pts (절 기준 em)}]} */
-const INK={on:false, strokes:[], cur:null, anchor:0, tool:LS.get('mv-ink','h:#ffe14d'), save:LS.get('mv-inksave',false), ptr:new Map(), pan:null, fade:0, undo:[], erasing:false};
+/* 펜 종류: 볼펜(가늘고 진하게) · 싸인펜(둥글고 살짝 번짐) · 색연필(종이결 거친 질감) · 형광펜(넓고 비침, 글자에 붙음).
+   펜마다 색 · 굵기(배율 m) · 진하기(o)를 따로 기억해요: LS 'mv-inkb' = {bp:{c,m,o},…} */
+const INK_B={
+  bp:{ko:'볼펜',   en:'Ballpoint',     sk:'볼펜',  se:'Ball',   c:'#1e3a8a', w:.11, o:1},
+  sg:{ko:'싸인펜', en:'Felt-tip pen',  sk:'싸인펜',se:'Felt',   c:'#d32f2f', w:.2,  o:.92},
+  cp:{ko:'색연필', en:'Colored pencil',sk:'색연필',se:'Pencil', c:'#2e7d32', w:.28, o:.85},
+  hl:{ko:'형광펜', en:'Highlighter',   sk:'형광펜',se:'Hilite', c:'#ffe14d', w:1.15,o:.45}};
+const INK_PAL=['#222222','#757575','#795548','#d32f2f','#f57c00','#ffe14d','#c6ff00','#8fe388','#2e7d32','#4fc3f7','#1e56c8','#1e3a8a','#7b1fa2','#ff9fd0','#ffffff'];
+const inkOldT=String(LS.get('mv-ink','hl'));
+const INK={on:false, strokes:[], cur:null, anchor:0, tool:INK_B[inkOldT]||inkOldT==='e'?inkOldT:(inkOldT.startsWith('h')?'hl':'sg'), cfg:LS.get('mv-inkb',{}), save:LS.get('mv-inksave',false), ptr:new Map(), pan:null, fade:0, undo:[], erasing:false, panel:false};
+if(INK.tool==='e') INK.tool='hl';
 const INKS=new Map();   // 장 키 → 저장된 항목들
-const INK_TOOLS=['p:#d32f2f','p:#1e56c8','p:#222222','h:#ffe14d','h:#8fe388','h:#ff9fd0','e:'];
-const inkLay=$('#inkLay'), inkH=$('#inkH'), inkP=$('#inkP');
+const inkCfg=t=>{ const d=INK_B[t]||INK_B.sg, c=INK.cfg[t]||{}; return {c:c.c||d.c, m:c.m||1, o:c.o!=null?c.o:d.o, ln:c.ln||(t==='hl'?'line':'free')}; };   // ln: 자유선 free · 일직선 line
+const inkNorm=it=>{ if(it.t==='h'){ it.t='hl'; if(it.o==null) it.o=.45; } else if(it.t==='p'){ it.t='sg'; if(it.o==null) it.o=1; } return it; };   // 예전 기록(h · p)도 그대로 보여요
+const inkLay=$('#inkLay'), inkH=$('#inkH'), inkP=$('#inkP'), inkS=document.createElement('canvas');   // inkS: 한 줄씩 그려 합치는 밑그림
+const inkGrain=(()=>{ const c=document.createElement('canvas'); c.width=c.height=40; const g=c.getContext('2d'); let z=11; const r=()=>(z=(z*16807)%2147483647)/2147483647;
+  for(let i=0;i<520;i++){ g.fillStyle=`rgba(0,0,0,${(.3+r()*.7).toFixed(2)})`; g.fillRect(Math.floor(r()*40),Math.floor(r()*40),r()<.35?2:1,1); } return c; })();
 const inkCk=k=>{ const [b,c]=k.split('.'); return `${TRID}:${b}.${c}`; };
 function inkSize(){ const d=devicePixelRatio||1, W=innerWidth, H=innerHeight;
-  for(const c of [inkH,inkP]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.style.width=W+'px'; c.style.height=H+'px'; c.getContext('2d').setTransform(d,0,0,d,0,0); } }
-function inkLineW(t){ const fs=+LS.get('mv-fs',19)||19; return t==='h'?Math.round(fs*1.15):Math.max(2,Math.round(fs/8)); }
-function inkPath(ctx,c,w,t,pts){   // pts: 화면 좌표
-  if(!pts.length) return; ctx.strokeStyle=ctx.fillStyle=c; ctx.lineWidth=w; ctx.lineCap=t==='h'?'butt':'round'; ctx.lineJoin='round';
+  for(const c of [inkH,inkP,inkS]){ c.width=Math.round(W*d); c.height=Math.round(H*d); c.style.width=W+'px'; c.style.height=H+'px'; c.getContext('2d').setTransform(d,0,0,d,0,0); } }
+function inkLineW(t){ const fs=+LS.get('mv-fs',19)||19, b=INK_B[t]||INK_B.sg; return Math.max(1,Math.round(b.w*fs*inkCfg(t).m*10)/10); }
+function inkLine(ctx,c,w,t,pts){
+  ctx.strokeStyle=ctx.fillStyle=c; ctx.lineWidth=w; ctx.lineCap=t==='hl'?'butt':'round'; ctx.lineJoin='round';
   if(pts.length===1){ ctx.beginPath(); ctx.arc(pts[0][0],pts[0][1],w/2,0,7); ctx.fill(); return; }
-  ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length-1;i++){ const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2; ctx.quadraticCurveTo(pts[i][0],pts[i][1],mx,my); }   // 부드럽게
+  const l=pts[pts.length-1]; ctx.lineTo(l[0],l[1]); ctx.stroke(); }
+function inkPath(ctx,c,w,t,pts,o){   // pts: 화면 좌표 · t: 펜 종류 · o: 진하기
+  if(!pts||!pts.length) return; if(o==null) o=t==='hl'?.45:1;
+  if(t==='bp'&&o>=1){ inkLine(ctx,c,w,t,pts); return; }   // 볼펜: 바로 그려요
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const p of pts){ if(p[0]<x0)x0=p[0]; if(p[0]>x1)x1=p[0]; if(p[1]<y0)y0=p[1]; if(p[1]>y1)y1=p[1]; }
+  const pad=w+4, W=innerWidth, H=innerHeight; x0=Math.max(0,Math.floor(x0-pad)); y0=Math.max(0,Math.floor(y0-pad)); x1=Math.min(W,Math.ceil(x1+pad)); y1=Math.min(H,Math.ceil(y1+pad));
+  if(x1<=x0||y1<=y0) return;
+  const g=inkS.getContext('2d'), d=inkS.width/W; g.save(); g.clearRect(x0,y0,x1-x0,y1-y0);
+  if(t==='sg'){ g.shadowColor=c; g.shadowBlur=Math.max(1,w*.35); }   // 싸인펜: 가장자리가 살짝 번져요
+  inkLine(g,c,w,t,pts); g.shadowBlur=0;
+  if(t==='cp'){   // 색연필: 종이결처럼 군데군데 비게
+    const pat=g.createPattern(inkGrain,'repeat'); if(pat.setTransform) pat.setTransform(new DOMMatrix().translate(pts[0][0],pts[0][1]).scale(Math.max(.6,w/7)));
+    g.globalCompositeOperation='destination-out'; g.globalAlpha=.75; g.fillStyle=pat; g.fillRect(x0,y0,x1-x0,y1-y0); }
+  g.restore();
+  ctx.save(); ctx.globalAlpha=o; ctx.drawImage(inkS,x0*d,y0*d,(x1-x0)*d,(y1-y0)*d,x0,y0,x1-x0,y1-y0); ctx.restore(); }
 const inkScr=s=>s.pts.map(p=>[p[0],p[1]-scrollY]);
 /* 구절 안의 글자 위치 ↔ 화면 */
 const inkSkip=el=>el.closest('.n,.ic,.v2,.mprev,button,.vnotes,.hd');
@@ -6184,21 +6245,22 @@ const inkFs=v=>parseFloat(getComputedStyle(v).fontSize)||19;
 /* 저장된 항목 그리기 */
 function inkItemRects(it){ const v=vr.querySelector(`.v[data-k="${it.k}"]`); if(!v) return null;
   if(it.s!=null){ const r=inkRange(v,it.s,it.e); return r?{rects:[...r.getClientRects()].filter(q=>q.width>1)}:null; }
-  const R=v.getBoundingClientRect(), fs=inkFs(v); return {pts:it.pts.map(p=>[R.left+p[0]*fs,R.top+p[1]*fs]), w:Math.max(1.5,it.w*fs), R}; }
+  const R=v.getBoundingClientRect(), fs=inkFs(v); return {pts:it.pts.map(p=>[R.left+p[0]*fs,R.top+p[1]*fs]), w:Math.max(1,it.w*fs), R}; }
 function inkRedraw(){ const h=inkH.getContext('2d'), q=inkP.getContext('2d'), W=innerWidth, H=innerHeight; h.clearRect(0,0,W,H); q.clearRect(0,0,W,H);
   if(inkLay.classList.contains('off')) return;
   for(const items of INKS.values()) for(const it of items){ const g=inkItemRects(it); if(!g) continue;
-    if(g.rects){ h.fillStyle=it.c; for(const r of g.rects){ if(r.bottom<0||r.top>H) continue; const pad=r.height*.08; h.fillRect(r.left,r.top+pad,r.width,r.height-pad*2); } }
-    else if(g.R.bottom>-200&&g.R.top<H+200) inkPath(it.t==='h'?h:q,it.c,g.w,it.t,g.pts); }
-  for(const s of INK.strokes) inkPath(s.t==='h'?h:q,s.c,s.w,s.t,inkScr(s));
-  if(INK.cur&&INK.cur.t!=='e') inkPath(INK.cur.t==='h'?h:q,INK.cur.c,INK.cur.w,INK.cur.t,inkScr(INK.cur)); }
+    if(g.rects){ h.save(); h.globalAlpha=it.o!=null?it.o:.45; h.fillStyle=it.c; const f=Math.min(1.1,.84*(it.m||1));   // 굵기: 줄 아래쪽부터 채워요
+      for(const r of g.rects){ if(r.bottom<0||r.top>H) continue; const pad=r.height*.08, hh=Math.min(r.height,(r.height)*f); h.fillRect(r.left,Math.max(r.top,r.bottom-pad-hh),r.width,hh); } h.restore(); }
+    else if(g.R.bottom>-200&&g.R.top<H+200) inkPath(it.t==='hl'?h:q,it.c,g.w,it.t,g.pts,it.o); }
+  for(const s of INK.strokes) inkPath(s.t==='hl'?h:q,s.c,s.w,s.t,inkScr(s),s.o);
+  const C=INK.cur; if(C&&C.t!=='e') inkPath(C.t==='hl'?h:q,C.c,C.w,C.t,inkScr(C.ln==='line'&&C.pts.length>1?{pts:inkSnap(C)}:C),C.o); }   // 일직선은 그리는 동안 고무줄처럼 보여요
 /* 저장 · 불러오기 */
 const inkSaveT={};
 function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>{}); },300); }
 async function inkLoadView(){
   const cks=new Set([...vr.querySelectorAll('.v[data-k]')].map(v=>inkCk(v.dataset.k)));
   for(const ck of [...INKS.keys()]) if(!cks.has(ck)) INKS.delete(ck);
-  for(const ck of cks) if(!INKS.has(ck)){ INKS.set(ck,[]); try{ const d=await idbGet('ink:'+ck); if(d&&d.items) INKS.set(ck,d.items); }catch(e){} }
+  for(const ck of cks) if(!INKS.has(ck)){ INKS.set(ck,[]); try{ const d=await idbGet('ink:'+ck); if(d&&d.items) INKS.set(ck,d.items.map(inkNorm)); }catch(e){} }
   inkRedraw(); inkPaint();
 }
 async function inkKeys(){ const d=await db(); return new Promise(res=>{ const r=d.transaction('kv').objectStore('kv').getAllKeys(); r.onsuccess=()=>res((r.result||[]).map(String).filter(k=>k.startsWith('ink:'))); r.onerror=()=>res([]); }); }
@@ -6211,21 +6273,55 @@ function inkClear(fade){
   inkLay.classList.add('fading'); clearTimeout(INK.fade); INK.fade=setTimeout(done,350);
 }
 function inkPaint(){ const bar=$('#inkBar'); if(!bar) return; const en=HUB.en, nv=inkViewCount();
-  bar.innerHTML=INK_TOOLS.map(k=>{ const [t,c]=k.split(':'); return `<button class="ik ${t==='h'?'ikh':t==='p'?'ikp':'ike'}${INK.tool===k?' on':''}" data-ink="${k}" style="--c:${c}" title="${t==='h'?(en?'Highlighter':'형광펜'):t==='p'?(en?'Pen':'펜'):(en?'Eraser':'지우개')}">${t==='e'?'🧽':'<i></i>'}</button>`; }).join('')
-   +`<button class="ika ikpin${INK.save?' on':''}" data-inkact="pin" title="${en?'Keep (save) what you draw':'그린 것을 저장해서 남기기'}">📌 ${en?'Keep':'남기기'}</button>`
+  bar.innerHTML=Object.keys(INK_B).map(t=>{ const b=INK_B[t], P=inkCfg(t), on=INK.tool===t; return `<button class="ik ikb ikx-${t}${on?' on':''}${on&&INK.panel?' open':''}" data-ink="${t}" style="${inkSw(t)}" title="${en?b.en:b.ko}${P.ln==='line'?(en?' · straight':' · 일직선'):''}${on?(en?' · tap again for color · size':' · 한 번 더 누르면 색 · 굵기'):''}"><i></i><small>${en?b.se:b.sk}</small>${P.ln==='line'&&t!=='hl'?'<b class="ikln">📏</b>':''}</button>`; }).join('')
+   +`<button class="ik ike${INK.tool==='e'?' on':''}" data-ink="e" title="${en?'Eraser':'지우개'}">🧽</button>`
+   +`<button class="ika ikpin${INK.save?' on':''}" data-inkact="pin" title="${en?'Keep (save) what you draw':'그린 것을 저장해서 남기기'}">📌<span> ${en?'Keep':'남기기'}</span></button>`
    +`<button class="ika" data-inkact="undo" ${INK.undo.length?'':'disabled'} title="${en?'Undo':'되돌리기'}">↶</button><button class="ika" data-inkact="clear" ${INK.strokes.length||nv?'':'disabled'} title="${en?'Erase this chapter':'이 장 지우기'}">🗑</button>`;
+  inkPanelPaint(); bar.classList.remove('tight'); if(bar.offsetParent&&bar.scrollWidth>bar.clientWidth+1) bar.classList.add('tight');   // 좁으면 📌만
   const b=$('#dockInk'); if(b){ b.classList.toggle('on',INK.on); b.setAttribute('aria-pressed',INK.on); b.innerHTML=`✏️<span class="dl"> ${TT('펜','Pen')}</span>`; b.title=TT('펜 · 형광펜','Pen · highlighter'); inkTight(); }
 }
+function inkSw(t){ const P=inkCfg(t); return `--c:${P.c};--o:${Math.max(.25,P.o)};--w:${t==='hl'?Math.round(4+6*Math.min(1.3,P.m)):Math.max(1.5,Math.min(9,INK_B[t].w*19*P.m*.75)).toFixed(1)}px`; }
+/* 펜 설정 창: 색 · 굵기 · 진하기 */
+function inkPanelPaint(){ const el=$('#inkPanel'); if(!el) return; const t=INK.tool; el.classList.toggle('hidden',!(INK.on&&INK.panel&&INK_B[t])); if(!INK.panel||!INK_B[t]) return;
+  const en=HUB.en, b=INK_B[t], P=inkCfg(t);
+  el.innerHTML=`<div class="ikph"><b>${en?b.en:b.ko}</b><canvas id="inkPrev" width="10" height="10"></canvas><button class="ikpx" data-ikx aria-label="${en?'Close':'닫기'}">✕</button></div>
+   <div class="ikpal">${INK_PAL.map(c=>`<button data-ikc="${c}" class="${c.toLowerCase()===P.c.toLowerCase()?'on':''}" style="--c:${c}" aria-label="${c}"></button>`).join('')}<label class="ikcus${INK_PAL.includes(P.c.toLowerCase())?'':' on'}" title="${en?'Any color':'다른 색 고르기'}" style="--c:${P.c}"><input type="color" value="${P.c}" data-ikcus>🎨</label></div>
+   <div class="ikrg"><span>${en?'Line':'선 모양'}</span><div class="ikseg"><button data-ikl="free" class="${P.ln==='free'?'on':''}">〰️ ${en?'Freehand':'자유선'}</button><button data-ikl="line" class="${P.ln==='line'?'on':''}">📏 ${en?'Straight':'일직선'}</button></div></div>
+   <label class="ikrg"><span>${en?'Size':'굵기'}</span><input type="range" min="0.3" max="${t==='hl'?1.3:3}" step="0.05" value="${P.m}" data-ikm><em id="inkMv"></em></label>
+   <label class="ikrg"><span>${en?'Opacity':'진하기'}</span><input type="range" min="0.1" max="1" step="0.05" value="${P.o}" data-iko><em id="inkOv"></em></label>
+   <button class="ikrs" data-ikr>↺ ${en?'Reset this pen':'이 펜 처음 설정으로'}</button>`;
+  inkPrevPaint(); }
+function inkPrevPaint(){ const cv=$('#inkPrev'); if(!cv) return; const t=INK.tool, P=inkCfg(t), d=devicePixelRatio||1, W=cv.clientWidth||150, H=cv.clientHeight||34;
+  if(cv.width!==Math.round(W*d)){ cv.width=Math.round(W*d); cv.height=Math.round(H*d); } const g=cv.getContext('2d'); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,W,H);
+  const r=cv.getBoundingClientRect(), w=Math.min(H-4,inkLineW(t)), pts=[]; for(let i=0;i<=24;i++){ const x=8+(W-16)*i/24; pts.push([r.left+x, r.top+H/2+(t==='hl'?0:Math.sin(i/24*Math.PI*2)*(H/2-w/2-3))]); }
+  // 밑그림 캔버스는 화면 좌표라서, 화면 위치로 그린 뒤 미리보기로 옮겨요
+  const tmp=document.createElement('canvas'); tmp.width=Math.round(innerWidth*d); tmp.height=Math.round(innerHeight*d); const tg=tmp.getContext('2d'); tg.setTransform(d,0,0,d,0,0);
+  inkPath(tg,P.c,w,t,pts,P.o); g.drawImage(tmp,r.left*d,r.top*d,W*d,H*d,0,0,W,H);
+  const mv=$('#inkMv'), ov=$('#inkOv'); if(mv) mv.textContent=Math.round(P.m*100)+'%'; if(ov) ov.textContent=Math.round(P.o*100)+'%'; }
+function inkSetCfg(o){ const t=INK.tool; if(!INK_B[t]) return; INK.cfg[t]={...inkCfg(t),...o}; LS.set('mv-inkb',INK.cfg);
+  const btn=$(`#inkBar [data-ink="${t}"]`); if(btn) btn.setAttribute('style',inkSw(t)); inkPrevPaint(); }
+$('#inkPanel').addEventListener('click',e=>{
+  if(e.target.closest('[data-ikx]')){ INK.panel=false; inkPaint(); return; }
+  const c=e.target.closest('[data-ikc]'); if(c){ inkSetCfg({c:c.dataset.ikc}); inkPanelPaint(); return; }
+  const l=e.target.closest('[data-ikl]'); if(l){ inkSetCfg({ln:l.dataset.ikl}); inkPaint(); return; }
+  if(e.target.closest('[data-ikr]')){ delete INK.cfg[INK.tool]; LS.set('mv-inkb',INK.cfg); inkPaint(); return; }
+});
+$('#inkPanel').addEventListener('input',e=>{ const x=e.target;
+  if(x.matches('[data-ikm]')) inkSetCfg({m:+x.value}); else if(x.matches('[data-iko]')) inkSetCfg({o:+x.value});
+  else if(x.matches('[data-ikcus]')){ inkSetCfg({c:x.value}); const l=x.closest('.ikcus'); l.style.setProperty('--c',x.value); l.classList.add('on'); $('#inkPanel').querySelectorAll('[data-ikc].on').forEach(b=>b.classList.remove('on')); } });
 function inkTight(){ const r=$('#dock .drow'); if(!r||!r.offsetParent) return; r.classList.remove('tight'); if(r.scrollWidth>r.clientWidth+1) r.classList.add('tight'); }   // 좁으면 ✏️만
 new ResizeObserver(inkTight).observe($('#dock .drow'));
 function inkSetOn(on){
   INK.on=on; inkLay.classList.toggle('on',on); $('#inkBar').classList.toggle('hidden',!on); $('#dock').classList.toggle('inking',on);
-  if(on){ inkSize(); inkRedraw(); if(DIC.on) dicClose(); } else { INK.cur=null; INK.ptr.clear(); INK.pan=null; }
+  if(on){ inkSize(); inkRedraw(); if(DIC.on) dicClose(); } else { INK.cur=null; INK.ptr.clear(); INK.pan=null; INK.panel=false; }
   inkPaint(); paintHint();
 }
 $('#dockInk').onclick=()=>{ inkSetOn(!INK.on); if(INK.on) toast(INK.save?TT('✏️ 펜 · 📌 남기기: 그린 것이 저장돼요 · 두 손가락으로 넘겨요','✏️ Pen · 📌 Keep: what you draw is saved · scroll with two fingers'):TT('✏️ 펜: 한 손가락으로 긋고 칠해요 · 두 손가락으로 넘겨요 · 다음 화면으로 넘기면 지워져요 (📌 남기기를 켜면 저장)','✏️ Pen: draw with one finger · scroll with two · clears on the next screen (turn on 📌 Keep to save)'),3800); };
 $('#inkBar').addEventListener('click',async e=>{
-  const en=HUB.en, k=e.target.closest('[data-ink]'); if(k){ INK.tool=k.dataset.ink; if(!INK.tool.startsWith('e')) LS.set('mv-ink',INK.tool); inkPaint(); return; }
+  const en=HUB.en, k=e.target.closest('[data-ink]'); if(k){ const t=k.dataset.ink;
+    if(t===INK.tool&&INK_B[t]) INK.panel=!INK.panel;   // 고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기
+    else { INK.tool=t; if(INK_B[t]){ LS.set('mv-ink',t); const n=+LS.get('mv-inktip',0); if(n<3&&!INK.panel){ LS.set('mv-inktip',n+1); toast(TT(`${INK_B[t].ko} · 한 번 더 누르면 색 · 굵기 · 진하기를 바꿔요`,`${INK_B[t].en} · tap it again to change color · size · opacity`),2600); } } else INK.panel=false; }
+    inkPaint(); return; }
   const a=e.target.closest('[data-inkact]'); if(!a) return; const act=a.dataset.inkact;
   if(act==='pin'){ INK.save=!INK.save; LS.set('mv-inksave',INK.save); inkPaint(); paintHint(); toast(INK.save?TT('📌 남기기 켬: 이제부터 그린 것이 저장돼요 (⚙️ 설정에서 언제든 모두 지울 수 있어요)','📌 Keep on: what you draw from now on is saved (erase it any time in ⚙️ Settings)'):TT('📌 남기기 끔: 연습장이에요. 다음 화면으로 넘기면 지워져요','📌 Keep off: scratch pad — clears on the next screen'),3200); return; }
   if(act==='undo'){ const u=INK.undo.pop(); if(!u) return;
@@ -6237,23 +6333,25 @@ $('#inkBar').addEventListener('click',async e=>{
     if(nv&&!confirm(en?`Erase the ${nv} saved pen · highlighter mark${nv>1?'s':''} on this screen too?`:`이 화면의 저장된 펜 · 형광펜 ${nv}개도 지울까요?`)){ inkClear(true); return; }
     for(const [ck,L] of INKS){ if(L.length){ L.length=0; inkStore(ck); } } INK.undo=[]; inkClear(false); inkRedraw(); inkPaint(); }
 });
-function inkStraighten(s){   // 형광펜을 옆으로 그으면 줄에 맞춰 반듯하게
-  if(s.t!=='h'||s.pts.length<3) return;
-  const xs=s.pts.map(p=>p[0]), ys=s.pts.map(p=>p[1]).sort((a,b)=>a-b), dx=Math.max(...xs)-Math.min(...xs), dy=ys[ys.length-1]-ys[0];
-  if(dx>24&&dy<s.w*1.1){ const y=ys[ys.length>>1]; s.pts=[[Math.min(...xs),y],[Math.max(...xs),y]]; }
-}
+function inkSnap(s){   // 일직선: 처음 점 → 마지막 점. 거의 가로 · 세로면 반듯하게 맞춰요
+  const P=s.pts, A=P[0], B=P[P.length-1]; if(P.length<2) return P;
+  let ax=A[0], ay=A[1], bx=B[0], by=B[1]; const dx=bx-ax, dy=by-ay, tan=Math.abs(dy)/Math.max(1,Math.abs(dx));
+  if(tan<.14){ const y=s.t==='hl'?P.map(p=>p[1]).sort((m,n)=>m-n)[P.length>>1]:ay; ay=by=y; }   // 가로 8° 안쪽
+  else if(tan>7){ bx=ax; }                                                                       // 세로
+  return [[ax,ay],[bx,by]]; }
+function inkStraighten(s){ if(s.ln==='line'&&s.pts.length>1) s.pts=inkSnap(s); }
 function inkKeep(s){   // 📌 남기기: 형광펜은 글자로, 펜은 절 기준으로 바꿔 저장
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6), add=(it)=>{ const ck=inkCk(it.k); const L=INKS.get(ck)||[]; L.push(it); INKS.set(ck,L); inkStore(ck); INK.undo.push({ty:'v',ck,i:it.i}); };
-  if(s.t==='h'){
+  if(s.t==='hl'){
     const by=new Map(), P=inkScr(s), pts=[]; for(let i=0;i<P.length;i++){ pts.push(P[i]); if(i){ const [x0,y0]=P[i-1],[x1,y1]=P[i], n=Math.floor(Math.hypot(x1-x0,y1-y0)/5); for(let j=1;j<n;j++) pts.push([x0+(x1-x0)*j/n,y0+(y1-y0)*j/n]); } }
     for(const [x,y] of pts){ const h=inkHit(x,y); if(!h.v||h.o==null) continue; const k=h.v.dataset.k, m=by.get(k)||[1e9,-1]; m[0]=Math.min(m[0],h.o); m[1]=Math.max(m[1],h.o); by.set(k,m); }
-    let n=0; for(const [k,[a,b]] of by){ if(b>a){ add({i:id+(n++),k,t:'h',c:s.c,s:a,e:b}); } }
+    let n=0; for(const [k,[a,b]] of by){ if(b>a){ add({i:id+(n++),k,t:'hl',c:s.c,o:s.o,m:s.m,s:a,e:b}); } }
     if(n) return true;
   }
   const P=inkScr(s), cy=P.reduce((a,p)=>a+p[1],0)/P.length, cx=P.reduce((a,p)=>a+p[0],0)/P.length;
   const v=(inkHit(cx,cy).v)||inkVerseNear(cy); if(!v) return false;
   const R=v.getBoundingClientRect(), fs=inkFs(v), r2=x=>Math.round(x*1000)/1000;
-  add({i:id,k:v.dataset.k,t:s.t,c:s.c,w:r2(s.w/fs),pts:P.map(([x,y])=>[r2((x-R.left)/fs),r2((y-R.top)/fs)])}); return true;
+  add({i:id,k:v.dataset.k,t:s.t,c:s.c,o:s.o,w:r2(s.w/fs),pts:P.map(([x,y])=>[r2((x-R.left)/fs),r2((y-R.top)/fs)])}); return true;
 }
 function inkErase(x,y){   // 🧽 지우개: 닿은 것만 지워요 (화면 좌표)
   let hit=false;
@@ -6265,10 +6363,11 @@ function inkErase(x,y){   // 🧽 지우개: 닿은 것만 지워요 (화면 좌
 }
 inkLay.addEventListener('pointerdown',e=>{
   if(!INK.on) return; e.preventDefault(); INK.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(INK.panel){ INK.panel=false; inkPaint(); }
   if(INK.ptr.size>=2){ INK.cur=null; inkRedraw(); const ps=[...INK.ptr.values()]; INK.pan={y:(ps[0].y+ps[1].y)/2}; return; }   // 두 손가락: 넘기기
   if(e.pointerType==='mouse'&&e.button!==0) return;
   try{ inkLay.setPointerCapture(e.pointerId); }catch(err){}
-  const [t,c]=INK.tool.split(':'); INK.cur={t,c,w:inkLineW(t),pts:[[e.clientX,e.clientY+scrollY]],id:e.pointerId};
+  const t=INK.tool, P=inkCfg(t); INK.cur={t,c:P.c,o:P.o,m:P.m,ln:P.ln,w:inkLineW(t),pts:[[e.clientX,e.clientY+scrollY]],id:e.pointerId};
   if(t==='e') inkErase(e.clientX,e.clientY); else inkRedraw();
 });
 inkLay.addEventListener('pointermove',e=>{
