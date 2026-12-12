@@ -745,6 +745,8 @@ body.prtopen{overflow:hidden}
 #appBible #inkLay.on{pointer-events:auto;touch-action:none;cursor:crosshair}
 #appBible #inkLay.fading{opacity:0}
 #appBible #inkLay.off{display:none}
+#appBible .inkrd{gap:8px;font-size:14px;margin:4px 0 10px;cursor:pointer}
+#appBible .inkrd input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 #appBible #inkLay canvas{position:absolute;left:0;top:0}
 #appBible #inkH{mix-blend-mode:multiply}
 #appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
@@ -1030,7 +1032,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.102',
+  version:'2.3.103',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1340,7 +1342,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','✏️ 펜 · 형광펜 기록':'✏️ Pen · highlighter marks','🗑 저장된 펜 · 형광펜 모두 지우기':'🗑 Erase all saved pen · highlighter marks','성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.':'With ✏️ Pen › 📌 Keep turned on at the bottom of the Bible, what you draw is saved for each chapter. Highlights follow the letters you colored and pen marks follow their verse, so they stay in place when the text size changes. Use 🗑 in the pen bar to erase one chapter, or the 🧽 eraser for a single mark.','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app. You can also select verses with a long press and tap 🖨 Print.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','✏️ 펜 · 형광펜 기록':'✏️ Pen · highlighter marks','펜 · 형광펜으로 그은 절은 읽음으로 표시':'Mark verses I draw on with the pen · highlighter as read','🗑 저장된 펜 · 형광펜 모두 지우기':'🗑 Erase all saved pen · highlighter marks','성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.':'With ✏️ Pen › 📌 Keep turned on at the bottom of the Bible, what you draw is saved for each chapter. Highlights follow the letters you colored and pen marks follow their verse, so they stay in place when the text size changes. Use 🗑 in the pen bar to erase one chapter, or the 🧽 eraser for a single mark.','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요. 구절을 길게 눌러 고른 뒤 🖨 인쇄를 눌러도 돼요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app. You can also select verses with a long press and tap 🖨 Print.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -1567,8 +1569,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선, 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines; verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1750,6 +1752,7 @@ HUB.t = (s, kind) => {
     <div class="card">
       <h3>✏️ 펜 · 형광펜 기록</h3>
       <p class="note" id="inkStat" data-noi18n></p>
+      <label class="row inkrd"><input type="checkbox" id="inkReadChk"> <span>펜 · 형광펜으로 그은 절은 읽음으로 표시</span></label>
       <button class="big ghost" id="inkWipe">🗑 저장된 펜 · 형광펜 모두 지우기</button>
       <p class="note">성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.</p>
     </div>
@@ -1760,7 +1763,7 @@ HUB.t = (s, kind) => {
       <b>녹음 모드가 꺼져 있을 때 구절 누르기</b> → 읽음 표시(절 번호가 회색 → 주황색)<br>
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>두 손가락으로 벌리기 · 오므리기</b> → 글자 크게 · 작게<br>
-      <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장)<br>
+      <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선, 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장)<br>
       <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
       <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
@@ -2959,6 +2962,7 @@ function guideHTML_EN(back){
       <li>Normally it's a scratch pad that isn't saved: <b>move to the next screen</b> or change chapter and it clears.</li>
       <li>Turn on <b>📌 Keep</b> and what you draw is <b>saved</b> (for each translation and chapter). Highlights stick to the <b>letters</b> you colored and pen marks to their <b>verse</b> and grow or shrink with the text size (if the line breaks change, pen lines may shift a little). Open that chapter again and they're still there.</li>
       <li>To erase saved marks: one at a time with the <b>🧽 eraser</b>, everything on screen with <b>🗑</b> in the pen bar (after you confirm), or all of them in <b>⚙︎ Settings › ✏️ Pen · highlighter marks › Erase all</b>. Saved marks are included in the <b>full backup</b>.</li>
+      <li>Verses you <b>draw on with a pen or highlighter are marked read</b> — the verse number turns orange and the text darker, just like tapping a verse. An underline between lines marks the verse just above it; a stroke across several verses marks each one it passes. It never removes read marks. To turn this off, uncheck it in <b>⚙︎ Settings › ✏️ Pen · highlighter marks</b>.</li>
       <li>Tap <b>✏️ Pen</b> again to turn it off and tap or select verses as usual. Long press, memos and commentary work on top of saved marks too.</li></ul>
     <h4>Reading aloud</h4>
     <ul><li>Turn on <b>● Record</b> below, then tap a verse to start recording it; tap again to stop. Tap the next verse to continue.</li>
@@ -3292,6 +3296,7 @@ function guideHTML(){
       <li>평소에는 저장하지 않는 연습장이에요. <b>다음 화면으로 넘기거나</b> 장을 바꾸면 깨끗이 지워져요.</li>
       <li><b>📌 남기기</b>를 켜면 그린 것이 <b>저장</b>돼요(번역본 · 장마다 따로). 형광펜은 칠한 <b>글자</b>에, 펜은 그린 <b>절</b>에 붙어 글자 크기에 맞춰 함께 커지고 작아져요(줄바꿈이 달라지면 펜 줄은 조금 어긋날 수 있어요). 다시 그 장을 열면 그대로 나와요.</li>
       <li>저장한 것 지우기: <b>🧽 지우개</b>로 하나씩, 펜 막대의 <b>🗑</b>로 이 화면 모두(확인 후), <b>⚙︎ 설정 › ✏️ 펜 · 형광펜 기록 › 모두 지우기</b>로 전부. 저장한 것은 <b>전체 백업</b>에도 들어가요.</li>
+      <li>펜이나 형광펜으로 <b>그은 절은 읽음으로 표시</b>돼요. 구절을 눌렀을 때처럼 절 번호가 주황색으로, 글자가 진하게 바뀌어요. 줄 사이에 밑줄을 그으면 바로 위의 절이, 여러 절에 걸쳐 그으면 지나간 절이 모두 표시돼요. 읽음을 지우지는 않아요. 끄려면 <b>⚙︎ 설정 › ✏️ 펜 · 형광펜 기록</b>에서 체크를 풀어요.</li>
       <li>다시 <b>✏️ 펜</b>을 누르면 펜이 꺼지고 평소처럼 구절을 누르고 고를 수 있어요. 저장한 줄과 칠 위에서도 길게 눌러 고르기 · 메모 · 주석이 그대로 돼요.</li></ul>
     <h4>낭독 녹음</h4>
     <ul><li>아래 <b>● 녹음</b>을 켠 뒤 구절을 누르면 그 구절 녹음 시작, 다시 누르면 정지. 다음 구절을 누르면 이어서 녹음돼요.</li>
@@ -6353,6 +6358,17 @@ function inkKeep(s){   // 📌 남기기: 형광펜은 글자로, 펜은 절 기
   const R=v.getBoundingClientRect(), fs=inkFs(v), r2=x=>Math.round(x*1000)/1000;
   add({i:id,k:v.dataset.k,t:s.t,c:s.c,o:s.o,w:r2(s.w/fs),pts:P.map(([x,y])=>[r2((x-R.left)/fs),r2((y-R.top)/fs)])}); return true;
 }
+function inkMarkRead(s){   // 그은 절은 읽음으로 (탭과 같은 표시 · 지우지는 않아요)
+  if(RECMODE||LS.get('mv-inkread',true)===false||!s.pts.length) return;
+  const P=inkScr(s), seen=new Set(), vs=[]; const add=v=>{ if(v&&v.dataset.k&&!seen.has(v)){ seen.add(v); vs.push(v); } };
+  for(let i=0;i<P.length;i++){ const [x1,y1]=P[i], [x0,y0]=i?P[i-1]:P[i], n=Math.max(1,Math.floor(Math.hypot(x1-x0,y1-y0)/8));
+    for(let j=1;j<=n;j++){ const x=x0+(x1-x0)*j/n, y=y0+(y1-y0)*j/n; add(inkHit(x,y).v); } }
+  if(!vs.length){ const cy=P.reduce((a,p)=>a+p[1],0)/P.length; add(inkVerseNear(cy-4)); }   // 줄 사이 밑줄: 가장 가까운 절
+  const secs=new Set();
+  for(const v of vs){ if(v.classList.contains('read')) continue; v.classList.add('read'); setRead(st.ctx,v.dataset.k,true); secs.add(+v.dataset.s);
+    document.querySelectorAll(`#vReader .v[data-k="${v.dataset.k}"]`).forEach(el=>el.classList.add('read')); }
+  for(const i of secs) if(!isNaN(i)) refreshSection(i);
+}
 function inkErase(x,y){   // 🧽 지우개: 닿은 것만 지워요 (화면 좌표)
   let hit=false;
   INK.strokes=INK.strokes.filter(s=>{ const on=inkScr(s).some(p=>Math.hypot(p[0]-x,p[1]-y)<s.w/2+10); if(on) hit=true; return !on; });
@@ -6382,7 +6398,7 @@ const inkUp=e=>{
   INK.ptr.delete(e.pointerId); if(INK.ptr.size<2) INK.pan=null;
   const s=INK.cur; if(!s||s.id!==e.pointerId) return; INK.cur=null;
   if(s.t==='e'){ inkPaint(); return; }
-  inkStraighten(s);
+  inkStraighten(s); inkMarkRead(s);
   if(!(INK.save&&inkKeep(s))){ INK.strokes.push(s); INK.undo.push({ty:'s'}); INK.anchor=scrollY; }
   inkRedraw(); inkPaint();
 };
@@ -6396,9 +6412,10 @@ let inkMo=0;
 new MutationObserver(()=>{ if(INK.strokes.length) inkClear(false); clearTimeout(inkMo); inkMo=setTimeout(inkLoadView,60); }).observe(vr,{childList:true});   // 장 · 번역을 바꾸면 연습장은 지우고, 저장된 것은 불러와요
 let inkW=vr.clientWidth, inkFS=0;
 new ResizeObserver(()=>{ const fs=inkFs(vr); if(vr.clientWidth!==inkW||fs!==inkFS){ if(inkFS&&INK.strokes.length) inkClear(false); inkW=vr.clientWidth; inkFS=fs; } requestAnimationFrame(inkRedraw); }).observe(vr);
-async function inkSetCard(){ const el=$('#inkStat'); if(!el) return; const en=HUB.en, ks=await inkKeys(); let n=0; for(const k of ks){ try{ const d=await idbGet(k); n+=(d&&d.items||[]).length; }catch(e){} }
+async function inkSetCard(){ const el=$('#inkStat'); if(!el) return; const rc=$('#inkReadChk'); if(rc) rc.checked=LS.get('mv-inkread',true)!==false; const en=HUB.en, ks=await inkKeys(); let n=0; for(const k of ks){ try{ const d=await idbGet(k); n+=(d&&d.items||[]).length; }catch(e){} }
   el.textContent=ks.length?(en?`Saved: ${n} mark${n>1?'s':''} in ${ks.length} chapter${ks.length>1?'s':''}`:`저장된 펜 · 형광펜: ${ks.length}개 장에 ${n}개`):(en?'Nothing saved yet. Turn on 📌 Keep in the pen bar to save what you draw.':'아직 저장된 것이 없어요. 펜 막대에서 📌 남기기를 켜면 그린 것이 저장돼요.');
   $('#inkWipe').disabled=!ks.length; }
+$('#inkReadChk').onchange=e=>{ LS.set('mv-inkread',e.target.checked); toast(e.target.checked?TT('펜으로 그은 절을 읽음으로 표시해요','Verses you mark with the pen count as read'):TT('펜으로 그어도 읽음 표시는 바꾸지 않아요','Pen marks no longer change the read marks')); };
 $('#inkWipe').onclick=async()=>{ const en=HUB.en, ks=await inkKeys(); if(!ks.length) return;
   if(!confirm(en?'Erase every saved pen · highlighter mark in all chapters? This can’t be undone.':'모든 장에 저장된 펜 · 형광펜을 모두 지울까요? 되돌릴 수 없어요.')) return;
   for(const k of ks) await idbDel(k); INKS.clear(); INK.undo=[]; inkRedraw(); inkSetCard(); toast(TT('펜 · 형광펜 기록을 모두 지웠어요','All pen · highlighter marks erased')); };
@@ -7420,7 +7437,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -7474,7 +7491,7 @@ HUB.bible={
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
       LS.set('mv-cmts',cl); }
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
       if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
