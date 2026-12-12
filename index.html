@@ -678,6 +678,12 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible #dicPop h5{margin:12px 0 6px;font-size:13px;color:var(--accent)}
 #appBible #dicPop h5 small{color:var(--muted);font-weight:400;margin-left:4px}
 #appBible #dicPop .note{margin:2px 0;font-size:13px}
+#appBible #orPick .dpe{padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
+#appBible #orPick .dpt{white-space:pre-line;font-size:14px}
+#appBible #orPick .dpsub{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--accent)}
+#appBible #orPick .orw.hit,#appBible #dicPop .orw.hit{background:#fdf0d8;border-color:var(--accent2)}
+#appBible .orsrc{margin:2px 0 8px}
+#appBible .orsrc button{padding:7px;font-size:13.5px}
 #appBible #dicPop .dpe{padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
 #appBible #dicPop .dpd small{color:var(--muted)}
 #appBible #dicPop .dpt{white-space:pre-line;font-size:14px}
@@ -886,7 +892,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 </script>
 <script>
 window.HUB = {
-  version:'2.3.87',
+  version:'2.3.88',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1582,6 +1588,7 @@ HUB.t = (s, kind) => {
     </div>
     <div class="card" id="cmtCard" data-noi18n></div>
     <div class="card" id="dicCard" data-noi18n></div>
+    <div class="card" id="wdCard" data-noi18n></div>
     <div class="card" id="hymCard" data-noi18n></div>
     <div class="card">
       <h3>읽기 설정</h3>
@@ -2760,6 +2767,7 @@ function guideHTML_EN(back){
       <li><b>Spread two fingers to make the text bigger, pinch to make it smaller</b> (14–36). The verse between your fingers stays in place, and the size is saved — the text size in ⚙︎ Settings follows it.</li>
       <li><b>📖 Lookup a word</b>: turn on <b>📖 Lookup</b> in the bottom bar, then tap a word (on a computer, just rest the mouse on it). A pop-up shows ① <b>My dictionaries</b> — the dictionary files you added (word endings are trimmed automatically, e.g. “loved” → love), ② <b>the original words</b> of that verse (Hebrew · Greek; in English translations the matching word is marked — tap one for its dictionary form, Strong’s number and grammar, plus your Strong’s dictionary entry if you added one), ③ links to <b>online dictionaries</b>. The tapped verse moves to the top so the pop-up opens large, and dictionary entries are shown in full; when there’s more below, <b>▼ Scroll down for more</b> appears (tap it or swipe up). Close it with ✕, the back button or a tap outside. Tap 📖 Lookup again to turn it off; holding a verse still selects it.</li>
       <li><b>📖 My dictionaries</b> (⚙︎ Settings): add Bible-software dictionaries — e-Sword (.dcti), MySword (.dct.mybible), MyBible (.dictionary.SQLite3), theWord (.dct.twm), or a .zip of them — or your own word list as Excel (.xlsx), CSV or text with one <b>word, meaning</b> per line (tab, comma, “word: meaning” or “word = meaning”). You can pick several files at once. They stay on this phone only and are not in backups; locked (paid) modules can’t be read.</li>
+      <li><b>🔤 Word analysis</b> (⚙︎ Settings): add a Bethlehem Bible word-analysis file (.sdb, or its .zip) to see each word’s original form, lemma, Strong’s number, Korean transliteration, grammar and Korean meaning. With <b>📖 Lookup</b> on, tapping a word in a Korean Bible finds its <b>matching original word</b> and explains it first (‘하나님이’ → אֱלֹהִים), with every word of the verse below. <b>🔤 Original</b> (after selecting verses) shows it too, and a switch at the top swaps to the <b>STEP data</b>. Entries from your Strong’s dictionary are shown as well. The file stays on this phone only and is not in backups; adding a new file replaces the old one.</li>
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
       <li><b>Mark this passage as read</b> at the end of a chapter marks the whole chapter at once (tap again to undo).</li>
       <li><b>Double-tap</b> a verse for a meditation note (typing · voice memo · dictation). <b>🧭 Save to Notes</b> adds it to Word › Meditation.</li></ul>
@@ -3065,6 +3073,7 @@ function guideHTML(){
       <li>본문을 <b>두 손가락으로 벌리면 글자가 커지고, 오므리면 작아져요</b>(14–36). 손가락 사이의 구절은 제자리에 그대로 있고, 바꾼 크기는 저장돼 ⚙︎ 설정의 글자 크기에도 똑같이 반영돼요.</li>
       <li><b>📖 단어 뜻 찾기</b>: 아래 줄의 <b>📖 사전</b>을 켜고 단어를 누르면(컴퓨터는 마우스를 단어 위에 잠깐 올려 두면) 팝업에 ① <b>내 사전</b> — 넣어 둔 사전 파일에서 찾은 뜻 (‘하나님이’ → 하나님, ‘영생을’ → 영생처럼 조사 · 어미는 알아서 떼고 찾아요), ② 그 절의 <b>원어 단어</b>(히브리어 · 헬라어 — 원어를 누르면 사전형 · 스트롱 번호 · 문법, 스트롱 사전을 넣어 두었으면 그 뜻도), ③ <b>인터넷 사전</b> 바로가기(표준국어대사전 · 네이버 · 다음, 영어는 네이버 영어사전 · Merriam-Webster · Wiktionary)가 나와요. 누른 구절이 화면 위로 올라가 팝업이 넓게 열리고, 사전 뜻은 자르지 않고 전체가 나와요. 내용이 길면 아래에 <b>▼ 아래로 밀면 더 있어요</b>가 떠요(누르거나 위로 밀면 이어서 보여요). ✕ · 뒤로 가기 · 바깥을 누르면 닫혀요. 한국어 성경은 원어와 단어 짝이 없어서 그 절의 원어를 모두 보여 주고, 영어 성경은 뜻이 맞는 원어에 표시해 줘요. 📖 사전을 다시 누르면 꺼지고, 켜 둔 동안에도 길게 누르면 구절이 골라져요.</li>
       <li><b>📖 내 사전</b>(⚙︎ 설정): 성경 프로그램 사전 — e-Sword(.dcti) · MySword(.dct.mybible) · MyBible(.dictionary.SQLite3) · theWord(.dct.twm)와 그 .zip — 이나, 직접 만든 단어장(엑셀 .xlsx · CSV · 텍스트: 한 줄에 <b>단어, 뜻</b> — 탭 · 쉼표 · ‘단어: 뜻’ · ‘단어 = 뜻’ 모두 돼요)을 넣을 수 있어요. 여러 파일을 한 번에 골라도 돼요. 이 폰에만 저장되고 백업에는 들어가지 않아요. 잠긴(유료) 모듈은 읽을 수 없어요.</li>
+      <li><b>🔤 원전 분해</b>(⚙︎ 설정): 베들레헴 성경의 원전 분해 파일(.sdb, 또는 그 .zip)을 넣으면 단어마다 원어 · 기본형 · 스트롱 번호 · 한글 음역 · 문법(예: 칼 완료 3인 남성 단수) · 한국어 뜻이 나와요. <b>📖 사전</b>을 켜고 한국어 성경의 단어를 누르면 그 단어와 <b>짝인 원어</b>를 찾아 맨 위에 풀이해 주고(‘하나님이’ → אֱלֹהִים 엘로힘), 아래에 그 절의 원어 단어가 모두 나와요. 구절을 고른 뒤 <b>🔤 원어</b>를 눌러도 원전 분해로 보여 주고, 위의 단추로 <b>STEP 원어 자료</b>와 바꿔 볼 수 있어요. 스트롱 사전을 넣어 두었으면 그 뜻도 함께 나와요. 파일은 이 폰에만 저장되고 백업에는 들어가지 않아요. 새 파일을 넣으면 예전 것과 바뀌어요.</li>
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
       <li>장 끝의 <b>이 본문 모두 읽음으로 표시</b>를 누르면 그 장 전체가 한 번에 읽음으로 바뀌어요 (다시 누르면 취소).</li>
       <li>구절을 <b>두 번 빠르게</b> 누르면 묵상 메모장(타이핑 · 음성 메모 · 받아쓰기). <b>🧭 노트에 저장</b>을 누르면 말씀 › 묵상 기록으로 들어와요.</li></ul>
@@ -5306,24 +5315,117 @@ async function orGet(key,file){
   v=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
   idbSet('orig:'+key,v).catch(()=>{}); return v; }
 function orFont(){ if(document.getElementById('gf-he')) return; const l=document.createElement('link'); l.id='gf-he'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700&display=swap'; document.head.appendChild(l); }
-let ORK=null, ORW=null;
+/* 🔤 원전 분해 파일 (베들레헴 성경 .sdb 등): 단어마다 원어 · 기본형 · 스트롱 번호 · 음역 · 한국어 문법 · 한국어 뜻 */
+const WD={meta:LS.get('mv-wd',null), books:{}, msg:null};
+async function wdBook(b){ if(!WD.meta) return null; if(WD.books[b]!==undefined) return WD.books[b]; const v=await idbGet('wd:b'+b).catch(()=>null); WD.books[b]=v||null; return WD.books[b]; }
+async function wdLoad(keys){ if(!WD.meta) return false; for(const b of new Set(keys.map(k=>+k.split('.')[0]))) await wdBook(b); return keys.some(k=>wdWords(k).length); }
+function wdWords(k){ const [b,c,v]=k.split('.').map(Number), B=WD.books[b]; return B&&B[c-1]&&B[c-1][v-1]||[]; }
+function wdLine(l){                    // [원어] (기본 <WH430> [기본형] 음역)@문법 # 한국어 뜻*
+  l=l.trim(); if(!l) return null;
+  const sm=l.match(/<W+H?([HG])H?(\d+)[A-Za-z]?\)?>/); if(!sm) return null;
+  const surf=(l.match(/^\[([^\]]*)\]/)||l.match(/^(\S+)\s*\(/)||[])[1]||'';
+  const after=l.slice(l.indexOf(sm[0])+sm[0].length), lem=(after.match(/^\s*\[([^\]]*)\]/)||[])[1]||'';
+  const tr=(after.replace(/^\s*\[[^\]]*\]/,'').match(/^\s*([^)@]*)\)/)||[])[1]||'';
+  let gram='', gloss='', at=l.indexOf('@'), hs=l.lastIndexOf(' # ');
+  if(at>=0){ gram=(hs>at?l.slice(at+1,hs):l.slice(at+1)); } else { const p=l.indexOf(')',l.indexOf(sm[0])); gram=p>=0?l.slice(p+1,hs>p?hs:undefined):''; }
+  if(hs>=0) gloss=l.slice(hs+3);
+  const cl=s=>s.replace(/\*+\s*$/,'').replace(/\s+/g,' ').trim();
+  gloss=cl(gloss); if(gloss==='_') gloss='';
+  return [surf.trim(), sm[1]+(+sm[2]), lem.trim(), tr.trim(), cl(gram).replace(/^[,\s]+/,''), gloss]; }
+function wdProg(msg,kind){ if(msg) toast(msg,kind==='err'?9000:6000); WD.msg=[msg,kind]; const el=$('#wdStat'); if(el){ el.textContent=msg||''; el.className='note cmtstat'+(kind?' '+kind:''); el.hidden=!msg; } }
+async function wdImport(file){
+  wdProg(TT(`원전 분해 파일을 읽는 중… (${file.name}, ${(file.size/1048576).toFixed(1)}MB) 잠시만 기다려 주세요`,`Reading the word-analysis file… (${file.name}, ${(file.size/1048576).toFixed(1)} MB) Please wait`));
+  try{
+    let name=file.name, buf;
+    try{ buf=await file.arrayBuffer(); }catch(e){ throw new Error(TT('폰에서 파일을 열지 못했어요. 파일을 "내 파일 · 다운로드" 폴더에 내려받은 뒤 거기서 골라 주세요.','Couldn’t open the file on this phone. Download it to your Downloads folder first and pick it from there.')); }
+    let u=new Uint8Array(buf.slice(0,4));
+    if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; }
+    else if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
+    if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('원전 분해 파일이 아니거나 잠긴 파일이에요. 베들레헴 성경의 원전 분해 파일(.sdb)이나 그 .zip을 골라 주세요.','Not a word-analysis file, or it is locked. Please pick a Bethlehem Bible word-analysis file (.sdb) or its .zip.'));
+    const SQL=await loadSql(); const db=new SQL.Database(new Uint8Array(buf)); buf=null;
+    let books=BOOKS.map(()=>[]), nv=0, nw=0;
+    try{
+      const q=sql=>{ try{ const r=db.exec(sql); return r[0]?r[0].values:[]; }catch(e){ return []; } };
+      const tabs=q("SELECT name FROM sqlite_master WHERE type='table'").map(r=>String(r[0]));
+      const vt=findVerseTable(db,tabs); if(!vt) throw new Error(TT('파일에서 성경 구절 표를 찾지 못했어요.','No verse table found in the file.'));
+      const one=q(`SELECT "${vt.x}" FROM "${vt.t}" LIMIT 50`).map(r=>String(r[0]||'')).join('\n');
+      if(!/<W+H?[HG]H?\d+/.test(one)) throw new Error(TT('스트롱 번호(<WH…> · <WG…>)가 붙은 원전 분해 파일이 아니에요. 성경 본문 파일이면 설정 › 번역본에서 넣어 주세요.','This isn’t a word-analysis file with Strong’s tags (<WH…> · <WG…>). If it is a Bible text, add it under Settings › Translations.'));
+      const maxB=q(`SELECT MAX("${vt.b}") FROM "${vt.t}"`)[0][0], myb=+maxB>66, idx=new Map(MYB_NUM.map((n,i)=>[n,i]));
+      for(let b0=1;b0<=(myb?+maxB:66);b0++){
+        const rows=q(`SELECT "${vt.c}","${vt.v}","${vt.x}" FROM "${vt.t}" WHERE "${vt.b}"=${b0}`); if(!rows.length) continue;
+        const b=myb?(idx.has(b0)?idx.get(b0):-1):b0-1; if(!(b>=0&&b<66)) continue;
+        for(const [c,v,t] of rows){ const ws=String(t||'').split(/\r?\n/).map(wdLine).filter(Boolean); if(!ws.length||!(c>0&&v>0)) continue;
+          const ch=books[b][c-1]||(books[b][c-1]=[]); ch[v-1]=ws; nv++; nw+=ws.length; }
+        if(b0%6===0) wdProg(TT(`원전 분해 파일을 읽는 중… ${BOOKS[b]&&BOOKS[b][0]||''} (${b0}/66)`,`Reading the word-analysis file… (${b0}/66)`));
+        await new Promise(r=>setTimeout(r,0));
+      }
+    } finally { db.close(); }
+    if(!nv) throw new Error(TT('원전 분해 내용을 찾지 못했어요.','No word analysis was found.'));
+    for(let b=0;b<66;b++){ for(const ch of books[b]) if(ch) for(let i=0;i<ch.length;i++) if(!ch[i]) ch[i]=[]; for(let i=0;i<books[b].length;i++) if(!books[b][i]) books[b][i]=[];
+      if(books[b].length) await idbSet('wd:b'+b,books[b]); else await idbDel('wd:b'+b).catch(()=>{}); }
+    WD.meta={name:name.replace(/\.(sdb|zip|db|sqlite3?)$/i,''),nv,nw}; LS.set('mv-wd',WD.meta); WD.books={}; books=null;
+    wdProg(TT(`✅ 원전 분해를 넣었어요: ${WD.meta.name} (${nv.toLocaleString()}절 · ${nw.toLocaleString()}단어)`,`✅ Word analysis added: ${WD.meta.name} (${nv.toLocaleString()} verses · ${nw.toLocaleString()} words)`),'ok'); wdCard();
+  }catch(e){ wdProg('⚠️ '+TT('넣지 못했어요: ','Import failed: ')+(e&&e.message||e),'err'); }
+}
+function wdCard(){ const el=$('#wdCard'); if(!el) return; const m=WD.msg||['',''], M=WD.meta;
+  el.innerHTML=`<h3>🔤 ${TT('원전 분해','Word analysis')}</h3>
+    ${M?`<div class="cmtrow"><span>${esc(M.name)}<small>${TT(`${M.nv.toLocaleString()}절 · ${M.nw.toLocaleString()}단어`,`${M.nv.toLocaleString()} verses · ${M.nw.toLocaleString()} words`)}</small></span><button data-wddel aria-label="${TT('지우기','Delete')}">✕</button></div>`:''}
+    <label class="big ghost" style="cursor:pointer;margin-top:10px;display:block;text-align:center">📥 ${M?TT('다른 원전 분해 파일로 바꾸기','Replace with another file'):TT('원전 분해 파일 넣기 (.sdb)','Add a word-analysis file (.sdb)')}<input type="file" id="wdFile" hidden></label>
+    <p id="wdStat" class="note cmtstat ${m[1]||''}" ${m[0]?'':'hidden'}>${esc(m[0]||'')}</p>
+    <p class="note">${TT('베들레헴 성경의 원전 분해 파일(.sdb, 또는 그 .zip)을 넣으면 단어마다 원어 · 기본형 · 스트롱 번호 · 한글 음역 · 문법 · 한국어 뜻이 나와요. <b>📖 사전</b>을 켜고 한국어 성경의 단어를 누르면 그 단어와 짝인 원어를 찾아 표시해 주고, 구절을 고른 뒤 <b>🔤 원어</b>에서도 볼 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요.','Add a Bethlehem Bible word-analysis file (.sdb, or its .zip) to see each word’s original form, lemma, Strong’s number, Korean transliteration, grammar and Korean meaning. With <b>📖 Lookup</b> on, tapping a word in a Korean Bible marks its matching original word; it also shows in <b>🔤 Original</b> after selecting verses. Stored on this phone only, not in backups.')}</p>`;
+  $('#wdFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) wdImport(f); }; }
+document.addEventListener('click',async e=>{ if(!e.target.closest('#wdCard [data-wddel]')) return; if(!confirm(TT('원전 분해 자료를 이 폰에서 지울까요?','Remove the word analysis from this phone?'))) return;
+  for(let b=0;b<66;b++) await idbDel('wd:b'+b).catch(()=>{}); WD.meta=null; WD.books={}; WD.msg=null; LS.set('mv-wd',null); wdCard(); toast(TT('지웠어요','Removed')); });
+wdCard();
+/* 한국어 단어 ↔ 원전 분해의 한국어 뜻 짝 찾기 */
+function wdHits(ws,word){ const t=String(word).normalize('NFC').toLowerCase().replace(/[^가-힣a-z0-9]/g,''); if(!t) return [];
+  const ex=[], near=[];
+  ws.forEach((x,i)=>{ const g=String(x[5]||''); if(!g) return; const hj=/\([㐀-鿿]+\)/.test(g); let base=g.replace(/\([^)]*\)/g,''); if(!base.replace(/[^가-힣a-z0-9]/gi,'')) base=g.replace(/[()]/g,'');
+    const ps=base.split(/[,\/]/).map(p=>p.replace(/[^가-힣a-z0-9]/gi,'').toLowerCase()).filter(Boolean);
+    if(ps.some(p=>p===t)) ex.push(i);
+    else if(ps.some(p=>(p.length>=2&&(t.includes(p)||(t.length>=2&&p.includes(t))))||(hj&&p.length===1&&t.includes(p))||(p.length===1&&t.length>=2&&t.startsWith(p)&&!/[을를이가은는에의도과와로께서]/.test(p)))) near.push(i); });
+  return ex.length?ex:near; }
+/* 스트롱 번호 → STEP 사전 항목 (같은 절의 STEP 단어 번호를 먼저) */
+function wdLex(sid,k){ const l=sid[0]==='H'?'h':'g', lex=OR.lex[l]; if(!lex) return null; const pad=sid[0]+String(sid.slice(1)).padStart(4,'0');
+  const sw=k?orWords(k).map(w=>(String(w[3]).match(/[HG]\d+[A-Za-z]?/g)||[])).flat():[]; const s=sw.find(x=>x.replace(/[A-Za-z]$/,'')===pad&&lex[x]);
+  if(s) return lex[s]; if(lex[pad]) return lex[pad]; const any=Object.keys(lex).find(x=>x.startsWith(pad)&&/^[HG]\d{4}[A-Za-z]$/.test(x)); return any?lex[any]:null; }
+function wdBtns(ws,he,sel,hits,attr){ return `<div class="orws${he?' he':''}">${ws.map((x,i)=>`<button class="orw${i===sel?' on':''}${hits.includes(i)?' hit':''}" ${attr}="${i}"><span class="o">${esc(x[0])}</span><span class="t">${esc(x[3])}</span><span class="g">${esc(x[5]||'—')}</span></button>`).join('')}</div>`; }
+function wdDetail(x,he,k){ const L=wdLex(x[1],k), M=(typeof DIC!=='undefined'&&DIC.idx)||null;
+  const my=M?(M.get(dicNorm(x[1]))||[]):[];
+  return `<div class="ordet"><div class="seg">${x[0]&&x[0]!==x[2]?`<span class="he" style="font-size:20px">${esc(x[0])}</span> → `:''}<b class="lm${he?' he':''}">${esc(x[2]||x[0])}</b> <i>${esc(x[3])}</i>
+    <div><b>${esc(x[1])}</b>${x[5]?` · ${TT('뜻','meaning')}: <b>${esc(x[5])}</b>`:''}</div>
+    ${x[4]?`<div class="mp">${esc(x[4])}</div>`:''}
+    ${L?`<div class="df">${esc(L[0]||'')} ${esc(L[1]||'')} — ${esc(L[2]||'')}${L[3]?'\n'+esc(String(L[3]).replace(/_{2,}/g,'')):''}</div>`:''}</div></div>${my.length?`<div class="dpsub">📚 ${TT('내 사전','My dictionaries')}</div>`+dicEntHTML(my,4):''}`; }
+let ORK=null, ORW=null, ORWD=false;
 async function openOrPick(keys){
   ORK=sortKeys(keys).slice(0,6); ORW=null; const en=HUB.en;
   $('#orPickTitle').textContent=`🔤 ${en?'Original':'원어'} · ${selRef(keys)}`;
   $('#orPickBody').innerHTML=`<p class="note">${en?'Loading the original text… (first time only, internet needed)':'원어 자료를 받는 중이에요… (처음 한 번만, 인터넷 필요)'}</p>`;
   $('#orPick').classList.remove('hidden'); history.pushState({vor:1},'');
   const bs=[...new Set(ORK.map(k=>+k.split('.')[0]))];
+  ORWD=await wdLoad(ORK).catch(()=>false);
   try{
     if(bs.some(b=>b<39)) orFont();
     const L=[...new Set(bs.map(b=>b<39?'h':'g'))];
     [OR.morph]=await Promise.all([OR.morph||orGet('morph','morph.json.gz'), ...bs.map(async b=>{ OR.books[b]=OR.books[b]||await orGet('b'+b,b+'.json.gz'); }), ...L.map(async l=>{ OR.lex[l]=OR.lex[l]||await orGet('lex-'+l,'lex-'+l+'.json.gz'); })]);
-  }catch(e){ $('#orPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the original text. Check the internet and try again.':'원어 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; }
+  }catch(e){ if(!ORWD){ $('#orPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the original text. Check the internet and try again.':'원어 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; } }
   orRender();
 }
 function orWords(k){ const [b,c,v]=k.split('.').map(Number); return ((OR.books[b]||[])[c-1]||[])[v-1]||[]; }
 const orClean = t => String(t||'').replace(/\//g,'');
 function orRender(){
   const en=HUB.en;
+  if(ORWD){ const src=LS.get('mv-orsrc','wd'), tg=`<div class="hyseg sm orsrc"><button data-orsrc="wd"${src!=='step'?' class="on"':''}>🔤 ${TT('원전 분해','Word analysis')}</button><button data-orsrc="step"${src==='step'?' class="on"':''}>STEP ${TT('원어 자료','data')}</button></div>`;
+    if(src!=='step'){ let h=tg+`<p class="note" style="margin:2px 2px 6px">${TT('<b>원어 단어를 누르면</b> 기본형 · 스트롱 번호 · 문법 · 한국어 뜻이 나와요.','<b>Tap a word</b> for its lemma, Strong’s number, grammar and Korean meaning.')}</p>`;
+      for(const k of ORK){ const b=+k.split('.')[0], ws=wdWords(k), he=b<39;
+        h+=`<div class="orv"><h5>${esc(selRef([k]))} · ${he?TT('히브리어','Hebrew'):TT('헬라어','Greek')}</h5>`;
+        if(!ws.length){ h+=`<p class="note">${TT('이 구절은 원전 분해 자료가 없어요.','No word analysis for this verse.')}</p></div>`; continue; }
+        h+=wdBtns(ws,he,ORW&&ORW.k===k?ORW.i:-1,[],'data-wdw').replace(/data-wdw="(\d+)"/g,`data-wdw="${k}|$1"`);
+        if(ORW&&ORW.k===k) h+=wdDetail(ws[ORW.i],he,k);
+        h+=`</div>`; }
+      h+=`<p class="note" style="margin-top:14px;font-size:12px">${TT('원전 분해: ','Word analysis: ')}${esc(WD.meta.name)} (${TT('내가 넣은 파일','your file')})</p>`;
+      $('#orPickBody').innerHTML=h; return; }
+  }
   let h=`<p class="note" style="margin:2px 2px 6px">${en?'<b>Tap a word</b> for its dictionary form, meaning and grammar.':'<b>단어를 누르면</b> 사전형 · 뜻 · 문법 분석이 나와요.'}</p>`;
   for(const k of ORK){
     const [b,c,v]=k.split('.').map(Number), ws=orWords(k), he=b<39;
@@ -5334,7 +5436,7 @@ function orRender(){
     h+=`</div>`;
   }
   h+=`<p class="note" style="margin-top:14px;font-size:12px">${en?'Original text: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0. New Testament follows the Textus Receptus.':'원어 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0. 신약은 공인본문(TR) 기준이에요.'}</p>`;
-  $('#orPickBody').innerHTML=h;
+  $('#orPickBody').innerHTML=(ORWD?`<div class="hyseg sm orsrc"><button data-orsrc="wd">🔤 ${TT('원전 분해','Word analysis')}</button><button data-orsrc="step" class="on">STEP ${TT('원어 자료','data')}</button></div>`:'')+h;
 }
 function orDetail(w, he){
   const en=HUB.en, lex=OR.lex[he?'h':'g']||{};
@@ -5355,8 +5457,9 @@ function closeOr(){ if(history.state&&history.state.vor) history.back(); else cl
 window.addEventListener('popstate',()=>{ if(!$('#orPick').classList.contains('hidden')) closeOrNow(); });
 $('#orPick').addEventListener('click',e=>{
   if(e.target===$('#orPick')||e.target.closest('[data-orx]')){ closeOr(); return; }
-  const b=e.target.closest('[data-orw]'); if(!b) return;
-  const [k,i]=b.dataset.orw.split('|'); ORW = ORW&&ORW.k===k&&ORW.i===+i ? null : {k,i:+i};
+  const sw=e.target.closest('[data-orsrc]'); if(sw){ LS.set('mv-orsrc',sw.dataset.orsrc); ORW=null; orRender(); return; }
+  const b=e.target.closest('[data-orw],[data-wdw]'); if(!b) return;
+  const [k,i]=(b.dataset.orw||b.dataset.wdw).split('|'); ORW = ORW&&ORW.k===k&&ORW.i===+i ? null : {k,i:+i};
   const top=$('#orPickBody').scrollTop; orRender(); $('#orPickBody').scrollTop=top;
   const d=$('#orPickBody .ordet'); if(d) d.scrollIntoView({block:'nearest'});
 });
@@ -5516,11 +5619,11 @@ function dicLinks(w,en){
   return L.map(([n,u])=>`<a class="dplk" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(''); }
 function dicEntHTML(a,lim){ return a.slice(0,lim||6).map(x=>`<div class="dpe"><div class="dpd"><b>${esc(x.h)}</b> <small>${esc(x.d)}</small></div><div class="dpt">${esc(x.t)}</div></div>`).join(''); }
 async function dicOpen(hit,rect,hover){
-  const p=$('#dicPop'), en=HUB.en, w=hit.w; DIC.cur=hit; DIC.ws=null; DIC.sel=-1; dicHi(hit.r);
+  const p=$('#dicPop'), en=HUB.en, w=hit.w; DIC.cur=hit; DIC.ws=null; DIC.sel=-1; DIC.wd=false; dicHi(hit.r);
   const b=+hit.k.split('.')[0], he=b<39, L=dicList();
   p.innerHTML=`<div class="dph"><b class="dpw">${esc(w)}</b><span class="dpk"></span><button data-dpx aria-label="${TT('닫기','Close')}">✕</button></div><div class="dpb">
     <h5>📚 ${TT('내 사전','My dictionaries')}</h5><div id="dpMy">${L.length?`<p class="note">${TT('찾는 중…','Looking up…')}</p>`:`<p class="note">${TT('아직 넣은 사전이 없어요. <b>⚙️ 설정 › 📖 내 사전</b>에서 사전 파일이나 단어장을 넣을 수 있어요.','No dictionaries yet. Add a dictionary file or word list in <b>⚙️ Settings › 📖 My dictionaries</b>.')}</p>`}</div>
-    <h5>🔤 ${TT('원어','Original')} · ${he?TT('히브리어','Hebrew'):TT('헬라어','Greek')} <small>${esc(selRef([hit.k]))}</small></h5><div id="dpOr"><p class="note">${TT('원어 자료를 받는 중…','Loading the original text…')}</p></div>
+    <h5 id="dpOrH">🔤 ${TT('원어','Original')} · ${he?TT('히브리어','Hebrew'):TT('헬라어','Greek')} <small>${esc(selRef([hit.k]))}</small></h5><div id="dpOr"><p class="note">${TT('원어 자료를 받는 중…','Loading the original text…')}</p></div>
     <h5>🌐 ${TT('인터넷 사전','Online dictionaries')}</h5><div class="dplks">${dicLinks(w,hit.en)}</div></div><div class="dpmore hidden"><button data-dpmore>▼ ${TT('아래로 밀면 더 있어요','Scroll down for more')}</button></div>`;
   p.querySelector('.dpb').addEventListener('scroll',dicMore,{passive:true});
   if(!hover){ const hb=document.querySelector('#appBible header'), want=(hb?hb.getBoundingClientRect().bottom:60)+8, rr=hit.r.getBoundingClientRect(); if(rr.top-want>40){ window.scrollBy(0,rr.top-want); } rect=null; }
@@ -5529,6 +5632,12 @@ async function dicOpen(hit,rect,hover){
   if(L.length){ const M=await dicIndex(); if(DIC.cur!==hit) return; const f=dicFind(M,w);
     $('#dpMy').innerHTML=f?dicEntHTML(f.a):`<p class="note">${TT(`내 사전에 ‘${esc(w)}’이(가) 없어요.`,`‘${esc(w)}’ isn’t in your dictionaries.`)}</p>`;
     if(f&&f.k!==dicNorm(w)) p.querySelector('.dpk').textContent='→ '+f.a[0].h; dicMore(); }
+  if(!hit.en&&WD.meta&&await wdLoad([hit.k]).catch(()=>false)){       // 원전 분해: 한국어 단어와 짝인 원어
+    if(DIC.cur!==hit) return; DIC.wd=true; DIC.ws=wdWords(hit.k); DIC.hits=wdHits(DIC.ws,w); DIC.sel=DIC.hits.length?DIC.hits[0]:-1;
+    $('#dpOrH').innerHTML=`🔤 ${TT('원전 분해','Word analysis')} · ${he?TT('히브리어','Hebrew'):TT('헬라어','Greek')} <small>${esc(selRef([hit.k]))}</small>`;
+    if(he) orFont(); dicOrRender(true);
+    const l=he?'h':'g'; Promise.all([OR.lex[l]||orGet('lex-'+l,'lex-'+l+'.json.gz').then(x=>OR.lex[l]=x),OR.books[b]||orGet('b'+b,b+'.json.gz').then(x=>OR.books[b]=x)]).then(()=>{ if(DIC.cur===hit&&DIC.sel>=0){ const sc=$('#dicPop .dpb'), t=sc.scrollTop; dicOrRender(true); sc.scrollTop=t; } }).catch(()=>{});
+    return; }
   try{ if(he) orFont(); const l=he?'h':'g';
     [OR.morph]=await Promise.all([OR.morph||orGet('morph','morph.json.gz'),(async()=>{ OR.books[b]=OR.books[b]||await orGet('b'+b,b+'.json.gz'); })(),(async()=>{ OR.lex[l]=OR.lex[l]||await orGet('lex-'+l,'lex-'+l+'.json.gz'); })()]);
   }catch(e){ if(DIC.cur===hit) $('#dpOr').innerHTML=`<p class="note">${TT('원어 자료를 받지 못했어요. 인터넷 연결을 확인해 주세요.','Couldn’t load the original text. Check the internet.')}</p>`; return; }
@@ -5542,6 +5651,11 @@ async function dicOpen(hit,rect,hover){
 function dicOrRender(first){
   const box=$('#dpOr'); if(!box||!DIC.cur) return; const ws=DIC.ws||[], he=+DIC.cur.k.split('.')[0]<39;
   if(!ws.length){ box.innerHTML=`<p class="note">${TT('이 구절은 원어 자료가 없어요.','No original-language data for this verse.')}</p>`; return; }
+  if(DIC.wd){ let h=`<p class="note dpn">${DIC.hits.length?TT('누른 단어와 짝인 원어에 표시했어요. 다른 원어 단어를 누르면 그 풀이가 나와요.','The matching original word is marked. Tap another word to see it.'):TT('누른 단어와 짝인 원어를 찾지 못했어요. 원어 단어를 눌러 보세요.','No matching original word found. Tap a word to see it.')}</p>`;
+    if(DIC.sel>=0) h+=wdDetail(ws[DIC.sel],he,DIC.cur.k)+`<div class="dpsub">${TT('이 절의 원어 단어','All words in this verse')}</div>`; h+=wdBtns(ws,he,DIC.sel,DIC.hits,'data-dow');
+    box.innerHTML=h; dicMore();
+    const t=box.querySelector('.ordet'), sc=$('#dicPop .dpb'); if(t&&sc&&!first){ const tr=t.getBoundingClientRect(), sr=sc.getBoundingClientRect(); if(tr.bottom>sr.bottom||tr.top<sr.top) sc.scrollTop+=tr.top-sr.top-8; }
+    return; }
   let h=`<p class="note dpn">${DIC.cur.en?(DIC.hits.length?TT('누른 단어와 뜻이 맞는 원어에 표시했어요. 원어 단어를 누르면 사전형 · 뜻 · 문법이 나와요.','Matching original words are marked. Tap one for its dictionary form, meaning and grammar.'):TT('원어 단어를 누르면 사전형 · 뜻 · 문법이 나와요.','Tap an original word for its dictionary form, meaning and grammar.')):TT('한국어 성경은 원어와 단어 짝이 없어서 이 절의 원어를 모두 보여 드려요. 원어 단어를 누르면 사전형 · 뜻 · 문법이 나와요.','Korean text isn’t word-aligned, so every original word of this verse is shown. Tap one for its meaning and grammar.')}</p>`;
   h+=`<div class="orws${he?' he':''}">${ws.map((x,i)=>`<button class="orw${i===DIC.sel?' on':''}${DIC.hits.includes(i)?' hit':''}" data-dow="${i}"><span class="o">${esc(orClean(x[0]))}</span><span class="t">${esc(orClean(x[1]))}</span><span class="g">${esc(orClean(x[2]))}</span></button>`).join('')}</div>`;
   if(DIC.sel>=0){ h+=orDetail(ws[DIC.sel],he); const M=DIC.idx;
@@ -6523,7 +6637,7 @@ HUB.bible={
     const d=await db();
     const [keys,vals]=await new Promise((res,rej)=>{ const s=d.transaction('kv').objectStore('kv'); const a=s.getAllKeys(), g=s.getAll(); g.onsuccess=()=>res([a.result,g.result]); g.onerror=()=>rej(g.error); });
     const kv=[];
-    for(let i=0;i<keys.length;i++){ if(String(keys[i]).startsWith('tr:')||String(keys[i]).startsWith('hym:')||String(keys[i]).startsWith('dic:')) continue; let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
+    for(let i=0;i<keys.length;i++){ if(String(keys[i]).startsWith('tr:')||String(keys[i]).startsWith('hym:')||String(keys[i]).startsWith('dic:')||String(keys[i]).startsWith('wd:')) continue; let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
   async importData(B){
