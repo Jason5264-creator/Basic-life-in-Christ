@@ -1031,8 +1031,8 @@ body.prtopen{overflow:hidden}
 #appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
 #appMemo .eye{display:flex;gap:4px;flex:none}#appMemo .eye button{padding:4px 9px;font-size:12px}
 #appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
-#appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;justify-content:center}
-#appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+#appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:0 10px}
+#appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;margin-top:calc(env(safe-area-inset-top) + 120px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
 #appMemo .pkh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}#appMemo .pkh b{font-size:18px}#appMemo .pkh small{flex:1}
 #appMemo .pkh button{border:0;font-size:18px;padding:4px 10px}
 #appMemo .pkb{overflow:auto;padding:0 12px 14px;-webkit-overflow-scrolling:touch}
@@ -1106,7 +1106,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.126',
+  version:'2.3.127',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2935,7 +2935,8 @@ function guideHTML_EN(back){
       <li>If the verse has a recording, play it with 🔊. Less-reviewed verses come first.</li></ul>
     <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
-    <ul><li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
+    <ul><li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
+      <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
       <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
       <li><b>Swipe the card left/right</b> for the previous · next verse (◀ ▶ also work).</li>
       <li>It reopens at <b>the verse you were on last</b>.</li>
@@ -3273,7 +3274,8 @@ function guideHTML(){
       <li>그 구절에 녹음이 있으면 🔊 로 들어요. 적게 복습한 구절이 먼저 나와요.</li></ul>
     <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
-    <ul><li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
+    <ul><li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
+      <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
       <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (◀ ▶ 버튼도 돼요)</li>
       <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
       <li><b>외웠어요 ✓</b>로 진도를 기록하고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
@@ -8114,6 +8116,7 @@ h+=`<div class="row" style="margin-top:24px">`+B('구절 추가',`S.ad=!S.ad;S.m
 h+=S.pk?pkp():'';
 h+=`<p class="q" data-noi18n style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${HUB.en?'English text: ':'영어 본문: '}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
 document.getElementById('memoApp').innerHTML=h;
+if(S.pk){const pk=document.querySelector('#appMemo .pks'),row=document.querySelector('#appMemo .srrow');if(pk&&row){const t=Math.max(10,Math.round(row.getBoundingClientRect().bottom+6));pk.style.marginTop=t+'px';pk.style.maxHeight=`calc(100dvh - ${t+14}px)`}}   // 60 · 180 · 내 구절 단추 바로 아래로 펼쳐요
 if(n&&d[S.pos])try{localStorage.setItem('last61',JSON.stringify({sr:S.sr,i:d[S.pos].i}))}catch(e){}}
 let X={};try{X=JSON.parse(localStorage.getItem('x61')||'{}')}catch(e){}
 const sx=()=>{try{localStorage.setItem('x61',JSON.stringify(X))}catch(e){}};
@@ -8163,7 +8166,7 @@ function go(k){const n=deck().length;S.ed=false;S.pos=(S.pos+k+n)%n;S.rev=false;
 function tg(i){M[i]?delete M[i]:M[i]=1;save();R()}
 function mk(){const v=deck()[S.pos];M[v.i]=1;save();S.rev=false;if(!S.only)S.pos++;R()}
 /* ── 제목 목록 팝업 ── */
-function pkp(){const sr=S.pk,L=V.filter(v=>v.sr==sr),nm={'60':'60구절','180':'180구절','U':'내 구절'}[sr],d=L.filter(v=>M[v.i]).length;
+function pkp(){const sr=S.pk,L=V.filter(v=>v.sr==sr);if(sr=='U')L.sort((a,b)=>(b.c=='uM')-(a.c=='uM')||(a.c=='uM'?b.i-a.i:0));const nm={'60':'60구절','180':'180구절','U':'내 구절'}[sr],d=L.filter(v=>M[v.i]).length;
   let b='',c0=null;
   for(const v of L){if(v.c!==c0){c0=v.c;b+=`<div class="pkg">${he(cn(v.c))}</div>`}
     b+=`<div class="pki${S.sr==sr&&deck()[S.pos]&&deck()[S.pos].i==v.i?' cur':''}" onclick="pick(${v.i})"><span class="pkc">${he(v.code)}</span><div><b>${he(v.t)}</b><small>${he(v.r)}</small></div>${M[v.i]?'<span class="pkm">✓</span>':''}</div>`}
