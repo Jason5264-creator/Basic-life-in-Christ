@@ -1077,7 +1077,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.112',
+  version:'2.3.113',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3019,7 +3019,7 @@ function guideHTML_EN(back){
       <li><b>▶ Play</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
     <h4>📅 Reading plan</h4>
     At the top, switch between <b>📅 By date</b> and <b>📋 Chapter checklist</b>.
-    <ul><li><b>📋 Chapter checklist</b>: like a paper Bible-reading chart, every chapter from Genesis to Revelation gets a box, book by book. How many times you’ve read each chapter is counted <b>automatically</b>, and the box gets darker: green deepens from 1 to 5 times, then new colors are added — <b>blue</b> for 6–10, <b>purple</b> for 11–15, <b>orange</b> for 16–20 and <b>red</b> for 21–25, darkest red from 26 (the color key grows to match). There’s no limit on the count; from 2 times on, the number shows in the box’s top-right corner.</li>
+    <ul><li><b>📋 Chapter checklist</b>: like a paper Bible-reading chart, every chapter from Genesis to Revelation gets a box, book by book. How many times you’ve read each chapter is counted <b>automatically</b>, and the box gets darker: each 5 readings is one color band — green for 1–5, <b>blue</b> 6–10, <b>purple</b> 11–15, <b>orange</b> 16–20, <b>red</b> 21–25, then green again — deepening within the band. So colors don’t pile up forever, <b>each time you finish the whole Bible 5 more times</b> (by the least-read chapter), the bands below turn into plain boxes and coloring starts again from the next count, so at most three bands (15 counts) are used. There’s no limit on the count; from 2 times on, the number shows in the box’s top-right corner.</li>
       <li>How it counts: a chapter counts <b>once for each day all its verses are marked read</b> — by tapping verses, with <b>Mark this passage as read</b>, or by marking with the ✏️ pen. Each day counts separately, so reading it again another day makes 2. If you read it again the same day, tap <b>+1</b> at the end of the chapter (or <b>−1</b> if it went up by mistake).</li>
       <li>The top shows chapters read, progress (%), Old and New Testament progress, <b>how many times you’ve read the whole Bible</b> (every chapter) and the total number of chapter readings. The number next to each book is how many of its chapters you’ve read.</li>
       <li>Tap a box for <b>📖 Open</b> (go to that chapter) and <b>+1 · −1</b> (adjust the count) — handy for copying counts from a paper chart.</li></ul>
@@ -3359,7 +3359,7 @@ function guideHTML(){
       <li><b>▶ 듣기</b>: 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요.</li></ul>
     <h4>📅 읽기표</h4>
     맨 위에서 <b>📅 날짜별 읽기표</b>와 <b>📋 장별 체크표</b>를 바꿔 볼 수 있어요.
-    <ul><li><b>📋 장별 체크표</b>: 종이 성경 읽기표처럼 창세기부터 요한계시록까지 책마다 장 칸이 늘어서 있어요. 한 장을 읽은 횟수가 <b>자동으로</b> 세어져 칸이 진해져요. 1~5번은 초록이 점점 진해지고, 5번을 넘으면 6~10번 <b>파랑</b> · 11~15번 <b>보라</b> · 16~20번 <b>주황</b> · 21~25번 <b>빨강</b>(26번부터는 가장 진한 빨강)으로 색이 늘어나요(색 안내도 그만큼 늘어나요). 횟수는 끝없이 세어지고, 2번 이상이면 칸 오른쪽 위에 숫자가 나와요.</li>
+    <ul><li><b>📋 장별 체크표</b>: 종이 성경 읽기표처럼 창세기부터 요한계시록까지 책마다 장 칸이 늘어서 있어요. 한 장을 읽은 횟수가 <b>자동으로</b> 세어져 칸이 진해져요. 5번마다 한 색 줄이에요 — 1~5번 초록, 6~10번 <b>파랑</b>, 11~15번 <b>보라</b>, 16~20번 <b>주황</b>, 21~25번 <b>빨강</b>, 그다음은 다시 초록부터. 줄 안에서는 점점 진해져요. 색이 끝없이 늘지 않도록, <b>성경 전체를 5독 마칠 때마다</b>(가장 적게 읽은 장 기준) 그 아래 색 줄은 흰 칸으로 비우고 다음 번호부터 다시 칠해요. 그래서 색은 많아도 세 줄(15번)까지만 쓰여요. 횟수는 끝없이 세어지고, 2번 이상이면 칸 오른쪽 위에 숫자가 나와요.</li>
       <li>세는 법: <b>그날 한 장의 절이 모두 읽음</b>이면 1번이에요. 구절을 하나씩 눌러도, <b>이 본문 모두 읽음으로 표시</b>를 눌러도, ✏️ 펜으로 그으며 읽어도 돼요. 날마다 따로 세서, 다른 날 또 읽으면 2번이 돼요. 같은 날 또 읽었으면 장 끝의 <b>+1</b>을, 실수로 늘었으면 <b>−1</b>을 눌러요.</li>
       <li>맨 위에는 읽은 장 수 · 진도(%) · 구약 · 신약 진도 · <b>성경 전체 몇 독</b>(모든 장을 읽은 횟수) · 모두 읽은 장 수가 나와요. 책 이름 옆 숫자는 그 책에서 읽은 장 수예요.</li>
       <li>칸을 누르면 <b>📖 읽으러 가기</b>(그 장 열기)와 <b>+1 · −1</b>(횟수 고치기)이 나와요. 종이 읽기표에 적어 둔 횟수도 이렇게 옮겨 적을 수 있어요.</li></ul>
@@ -6939,24 +6939,29 @@ $('#cardView').addEventListener('change',e=>{
 function renderChk(){ const el=$('#chkView'), en=HUB.en;
   if(!BIBLE){ el.innerHTML=`<p class="note">${TT('성경을 불러오는 중이에요…','Loading the Bible…')}</p>`; return; }
   const M=chCounts(); let tot=0, rd=0, minc=Infinity, sum=0, body='';
+  let m0=Infinity; for(let b=0;b<66;b++){ const n=(BIBLE[b]&&BIBLE[b].length)||BOOKS[b].n; for(let c=1;c<=n;c++) m0=Math.min(m0,M[b+'.'+c]||0); }
+  const base=Math.floor(m0/5)*5;   // 성경 전체를 5독 마칠 때마다 아래 5번 색 줄은 비워요(흰 칸)
   const T={ot:[0,0],nt:[0,0]};
   for(const [lab,from,to,key] of [[TT('구약','Old Testament'),0,39,'ot'],[TT('신약','New Testament'),39,66,'nt']]){
     let h='';
     for(let b=from;b<to;b++){ const n=(BIBLE[b]&&BIBLE[b].length)||BOOKS[b].n; let cells='', br=0;
       for(let c=1;c<=n;c++){ const x=M[b+'.'+c]||0; tot++; T[key][1]++; sum+=x; if(x){ rd++; br++; T[key][0]++; } minc=Math.min(minc,x);
-        cells+=`<button class="ck${ckLv(x)}" data-ck="${b}.${c}" title="${x}">${c}${x>1?`<sup>${x}</sup>`:''}</button>`; }
+        cells+=`<button class="ck${ckLv(x,base)}" data-ck="${b}.${c}" title="${x}">${c}${x>1?`<sup>${x}</sup>`:''}</button>`; }
       h+=`<div class="ckb${br===n?' full':''}"><div class="ckh"><b>${esc(en?BOOKS[b].eng:BOOKS[b].ko)}</b><small>${br===n?'✓ ':''}${br}/${n}</small></div><div class="ckg">${cells}</div></div>`; }
     body+=`<h3 class="ckt">${lab} <small>${T[key][0]}/${T[key][1]}</small></h3>`+h; }
-  const pc=x=>Math.floor(x[0]/x[1]*1000)/10, mx=Math.max(0,...Object.values(M)), top=Math.max(5,Math.ceil(mx/5)*5);   // 5번까지 보여 주고, 넘으면 5번씩 새 색이 늘어나요
+  const pc=x=>Math.floor(x[0]/x[1]*1000)/10, mx=Math.max(0,...Object.values(M)), top=Math.min(Math.max(base+5,Math.ceil(mx/5)*5),base+15);   // 5번씩 한 색 줄, 많아도 세 줄까지
   el.innerHTML=`<div class="card cksum"><div class="ckbig"><b>${rd.toLocaleString()}</b><span>/ ${tot.toLocaleString()}${en?' chapters':'장'} · ${pc([rd,tot])}%</span></div>
     <div class="ckbar"><i style="width:${pc([rd,tot])}%"></i></div>
     <div class="ckrow"><span>${TT('구약','OT')} ${pc(T.ot)}%</span><span>${TT('신약','NT')} ${pc(T.nt)}%</span><span>${en?`Whole Bible read <b>${minc}×</b>`:`성경 전체 <b>${minc}독</b>`}</span><span>${en?`${sum.toLocaleString()} chapter readings`:`모두 ${sum.toLocaleString()}장 읽음`}</span></div>
-    <div class="cklg">${Array.from({length:Math.min(top,25)+1},(_,i)=>`<span><i class="ck${ckLv(i)}"></i>${i}${en?'':'번'}</span>`).join('')}${top>25?`<span><i class="ck${ckLv(26)}"></i>26${en?'+':'번~'}</span>`:''}</div>
+    <div class="cklg">${Array.from({length:top-base+1},(_,i)=>`<span><i class="ck${ckLv(base+i,base)}"></i>${base+i}${i===top-base&&mx>top?(en?'+':'번~'):(en?'':'번')}</span>`).join('')}</div>
+    ${base?`<p class="note">${en?`You’ve read the whole Bible ${m0}× — counts up to ${base} now show as plain boxes, and the colors start again from ${base+1}.`:`성경 전체를 ${m0}독 하셔서 ${base}번까지는 흰 칸으로 비우고, ${base+1}번부터 다시 색을 칠해요.`}</p>`:''}
     <p class="note">${TT('그날 한 장의 절을 모두 읽음으로 표시하면 1번으로 세요(날마다 따로 세요). 칸을 누르면 그 장을 열거나 횟수를 고칠 수 있어요.','A chapter counts once for each day all its verses are marked read. Tap a box to open the chapter or adjust its count.')}</p></div>`+body+`<div id="ckPop" class="hidden"></div>`;
 }
-/* 칸 색: 1~5번 초록 → 6~10번 파랑 → 11~15번 보라 → 16~20번 주황 → 21번~ 빨강, 단계마다 점점 진하게 */
+/* 칸 색: 5번마다 한 색 줄(초록 → 파랑 → 보라 → 주황 → 빨강 → 다시 초록…), 줄 안에서 점점 진하게.
+   성경 전체를 5독 마칠 때마다(가장 적게 읽은 장 기준) 그 아래 줄은 흰 칸이 되고, 색은 많아도 세 줄(15번)까지만 써요 */
 const CK_HUE=['var(--ok)','#3f6fa8','#7a4f9e','#c27a2c','#b8412e'];
-function ckLv(x){ if(!x) return ''; const r=Math.min(Math.floor((x-1)/5),CK_HUE.length-1), st=x>25?5:(x-1)%5+1, p=18+st*16;
+function ckLv(x,base){ base=base||0; if(x<=base) return ''; if(x>base+15) x=base+15;
+  const r=Math.floor((x-1)/5)%CK_HUE.length, st=(x-1)%5+1, p=18+st*16;
   return ` lv${p>=60?' dk':''}" style="--c:${CK_HUE[r]};--p:${p}%`; }
 function ckPop(b,c){ const p=$('#ckPop'), n=chCount(b,c), en=HUB.en;
   p.innerHTML=`<div class="ckph"><b>${esc(en?`${BOOKS[b].eng} ${c}`:`${BOOKS[b].ko} ${c}${unitOf(b)}`)}</b><span>${en?`read ${n} time${n===1?'':'s'}`:`${n}번 읽음`}</span><button data-ckx aria-label="${TT('닫기','Close')}">✕</button></div>
