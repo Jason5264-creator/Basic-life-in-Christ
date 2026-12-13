@@ -684,6 +684,8 @@ body.prtopen{overflow:hidden}
 #appBible .sech h2{margin:0;font-size:20px}
 #appBible .sech .pg{font-size:13px;color:var(--muted);white-space:nowrap}
 #appBible .sech .pg.done{color:var(--ok);font-weight:700}
+#appBible .sech .pg{margin-left:auto}
+#appBible .sech .tobody{align-self:center;padding:5px 10px;border-radius:14px;border:1px solid var(--accent2);color:var(--accent);background:var(--paper);font-weight:700;font-size:13px;white-space:nowrap}
 #appBible .chsub{font-size:14px;color:var(--accent);font-weight:700;margin:18px 0 8px}
 #appBible .rdlab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:14px 0 4px}
 #appBible .rdlab:first-of-type{margin-top:4px}
@@ -736,6 +738,7 @@ body.prtopen{overflow:hidden}
 #appBible .chips{position:sticky;top:69px;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--bg);scrollbar-width:none}
 #appBible .chips::-webkit-scrollbar{display:none}
 #appBible .chip{flex:none;padding:7px 12px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+#appBible .chip.tob{color:var(--accent);border-color:var(--accent2);font-weight:700}
 #appBible .chip.back{background:var(--accent);color:#fff;border-color:var(--accent)}
 #appBible .chip.done{border-color:var(--ok);color:var(--ok);font-weight:700}
 #appBible .hint{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0;line-height:1.6}
@@ -1091,7 +1094,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.117',
+  version:'2.3.118',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3044,7 +3047,7 @@ function guideHTML_EN(back){
       <li><b>3-month · 6-month · 1-year plan</b>: Genesis to Revelation in Bible order, split into days of similar length.</li>
       <li><b>Chronological</b> (1 year): read in the order events happened — Job within Genesis, the prophets within Kings and Chronicles, the letters within Acts. The <b>Psalms</b> are spread across the year instead of read in one block: David’s psalms right after the scene they come from (e.g. Psalm 51 after 2 Samuel 11–12), laments of the exile after Lamentations, the Songs of Ascents with Nehemiah.</li>
       <li>Every plan except M’Cheyne lets you set a <b>start date</b> — today or an earlier day.</li></ul>
-    Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress. Holidays show in red; holiday and church-day names and the 1st and 15th of each lunar month appear in small type (following the 📅 Calendar display options).
+    Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress. In a day’s passage, tap <b>📖 Open chapter</b> — in the top row next to ‹ Plan, or at the right of a heading (e.g. John 3 · 5/36) — to open the chapter you’re reading in the regular Bible view — at the verse you were reading — and swipe on to the next chapters. Tap the <b>📅 Plan</b> tab to go back. Holidays show in red; holiday and church-day names and the 1st and 15th of each lunar month appear in small type (following the 📅 Calendar display options).
     <h4>⚙︎ Bible settings</h4>
     <ul><li><b>Translation</b>: WEB and KJV (English), 개역개정 (Korean) and the Bengali IRV are built in. Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list starts in the order <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text. In the list from the translation button at the top, <b>press and hold a translation and drag it up or down</b> to set your own order (the Settings list follows it).</li>
       <li><b>Switching quickly</b>: tap the translation button next to the book and chapter at the top (e.g. <b>KJV ▾</b>) and pick another — you stay on the same chapter.</li>
@@ -3386,7 +3389,7 @@ function guideHTML(){
       <li><b>3개월 · 6개월 · 1년 통독</b>: 창세기부터 요한계시록까지 성경 순서대로. 하루 분량이 비슷하게 나뉘어요.</li>
       <li><b>시간순 1년</b>: 사건이 일어난 순서대로 읽어요. 욥기는 창세기 사이에, 선지서는 열왕기·역대기 속에, 서신서는 사도행전 속에 들어 있어요. <b>시편</b>은 한꺼번에 읽지 않고 1년 동안 나눠 읽어요. 다윗의 시는 그 일이 일어난 장면 바로 뒤에(예: 사무엘하 11–12장 뒤 시편 51편), 포로기 탄식시는 예레미야애가 뒤에, 순례의 노래는 느헤미야 때 읽어요.</li>
       <li>맥체인 말고는 <b>시작일</b>을 정할 수 있어요. 오늘부터 시작하거나 지난 날짜로 바꿔도 돼요.</li></ul>
-    달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요. 공휴일은 빨간 숫자로, 공휴일 · 교회력 절기 이름과 음력 1일 · 15일은 작은 글씨로 보여요(📅 달력의 표시 설정을 따라요).
+    달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요. 읽기표 본문의 제목 줄(예: 요한복음 3장 · 5/36절) 오른쪽이나 맨 위 줄(‹ 읽기표 옆)의 <b>📖 본문으로</b>를 누르면 지금 읽던 그 장이 일반 성경 화면으로 열려요. 읽던 절 그대로이고, 거기서 좌우로 밀어 앞뒤 장으로 이어 읽어요. 읽기표로 돌아가려면 <b>📅 읽기표</b> 탭을 누르세요. 공휴일은 빨간 숫자로, 공휴일 · 교회력 절기 이름과 음력 1일 · 15일은 작은 글씨로 보여요(📅 달력의 표시 설정을 따라요).
     <h4>⚙︎ 성경 설정</h4>
     <ul><li><b>번역본</b>: 기본 개역개정. 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 처음에 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요. 맨 위 역본 버튼을 눌러 나오는 목록에서 역본을 <b>꾹 눌러 위아래로 끌면</b> 순서를 내 마음대로 바꿀 수 있어요(설정의 목록도 같은 순서가 돼요).</li>
       <li><b>역본 바로 바꾸기</b>: 맨 위 책 · 장 옆의 역본 버튼(예: <b>개역개정 ▾</b>)을 누르고 다른 역본을 고르면, 보던 장 그대로 그 역본으로 바뀌어요. 내가 가져온 성경도 목록에 나와요.</li>
@@ -4904,7 +4907,7 @@ function cmpBarHTML(){             // 대조 화면 맨 위: 지금 함께 보�
 function sectionHTML(s,i,ctx,showHead){
   const vs=segVerses(s); let html=`<div class="sec" id="sec${i}">`;
   const p=segProgress(s,ctx);
-  if(showHead) html+=`<div class="sech"><h2>${esc(segLabel(s))}</h2><span class="pg${p.r===p.n&&p.n?' done':''}" data-pg="${i}">${p.r===p.n&&p.n?'✓ 다 읽음':`${p.r}/${p.n}절`}</span></div>`;
+  if(showHead) html+=`<div class="sech"><h2>${esc(segLabel(s))}</h2><span class="pg${p.r===p.n&&p.n?' done':''}" data-pg="${i}">${p.r===p.n&&p.n?'✓ 다 읽음':`${p.r}/${p.n}절`}</span><button class="tobody" data-tobody="${i}" data-noi18n>📖 ${TT('본문으로','Open chapter')}</button></div>`;
   if(!vs.length) html+=`<p class="note">이 본문을 ${esc(trName(TRID))}에서 찾지 못했어요.</p>`;
   let lastC=null;
   for(const x of vs){
@@ -4973,7 +4976,7 @@ function openPlanDay(date,jump){
   navRec({p:date});
   st.mode='plan'; st.date=date; st.ctx=date; st.sections=info.segs;
   const p=dateParts(date);
-  let html=cmpBarHTML()+`<div class="chips"><button class="chip back" data-act="cal">‹ 읽기표</button>`;
+  let html=cmpBarHTML()+`<div class="chips"><button class="chip back" data-act="cal">‹ 읽기표</button><button class="chip tob" data-tobody="cur" data-noi18n>📖 ${TT('본문으로','Open chapter')}</button>`;
   st.sections.forEach((s,i)=>{const pr=segProgress(s,date);html+=`<button class="chip${pr.n&&pr.r===pr.n?' done':''}" data-jump="${i}">${pr.n&&pr.r===pr.n?'✓ ':''}${esc(segLabel(s))}</button>`;});
   html+=`</div><p class="note" style="margin:6px 0 0">${p.y}년 ${p.m}월 ${p.d}일 (${DOW[p.w]}) · ${PLANS[PL.id].name}${info.dn?` ${info.dn}일차/${info.N}일`:''} · ${esc(trName(TRID))}</p><div id="hintBox">${hintHTML()}</div>`;
   st.sections.forEach((s,i)=>html+=sectionHTML(s,i,date,true));
@@ -5220,6 +5223,12 @@ $('#vReader').addEventListener('click',async e=>{
     vs.forEach(y=>setRead(st.ctx,y.k,on)); document.querySelectorAll(`.v[data-s="${i}"]`).forEach(el=>el.classList.toggle('read',on)); refreshSection(i);
     if(on&&st.mode==='plan'){const d=dayProgress(st.date);if(d.n&&d.r===d.n)toast('오늘 본문을 모두 읽었어요 🙏');} return; }
   if(q('[data-cmppick]')){ openTrPick(); return; }
+  if((x=q('[data-tobody]'))){       // 📖 읽기표 본문 → 일반 성경 화면(책 · 장)으로, 읽던 절 그대로
+    let a=vAnchor(); const av=a&&document.querySelector(`#vReader .v[data-k="${a.k}"]`);
+    const i=x.dataset.tobody==='cur'?(av&&av.dataset.s!=null?+av.dataset.s:0):+x.dataset.tobody, s=st.sections[i]; if(!s) return;
+    if(!a||!document.querySelector(`#vReader .v[data-k="${a.k}"][data-s="${i}"]`)){ const f=document.querySelector(`#vReader .v[data-s="${i}"]`); a=f?{k:f.dataset.k,off:0}:null; }
+    const [b,c]=a?a.k.split('.').map(Number):[s.b,s.c1]; openChapter(b,c); vRestore(a); setTimeout(()=>vRestore(a),120);
+    toast(HUB.en?`📖 ${BOOKS[b].en} ${c} — swipe for the next chapter · 📅 Plan tab to go back`:`📖 ${BOOKS[b].ko} ${c}${unitOf(b)} 본문이에요 — 밀면 앞뒤 장 · 📅 읽기표 탭으로 돌아가요`,3500); return; }
   if((x=q('[data-jump]'))){ $('#sec'+x.dataset.jump).scrollIntoView({behavior:'smooth'}); return; }
   if((x=q('[data-act]'))){
     if(x.dataset.act==='cal'){showTab('vPlan');return;}
