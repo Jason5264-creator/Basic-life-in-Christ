@@ -1097,7 +1097,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.120',
+  version:'2.3.121',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2915,7 +2915,7 @@ function guideHTML_EN(back){
       <li><b>Study</b>: the passage and topic (study guide), then Observation → Insight → Application → Prayer. Your earlier <b>QT</b> entries are kept under <b>Study</b>.</li>
       <li><b>Meditation</b>: what you meditated on from one verse.</li>
       <li>Each of the Reading · Listening · Study · Memory · Meditation screens has <b>+ New entry</b> and <b>📒 View entries</b>. 📒 View entries shows all your entries by date, <b>with their full content</b>. Switch with the chips at the top; tap an entry to open and edit it.</li>
-      <li>The <b>All</b> chip in front of Reading · Listening · Study · Memory · Meditation shows every Word entry together, newest first. Each entry is labeled with its kind in 📒 View entries. <b>+ New Word entry</b> there starts as Reading; you can change the kind at the top of the entry.</li>
+      <li>The bottom <b>📖 Word</b> tab always opens on <b>All</b>. The <b>All</b> chip in front of Reading · Listening · Study · Memory · Meditation shows every Word entry together, newest first. Each entry is labeled with its kind in 📒 View entries. <b>+ New Word entry</b> there starts as Reading; you can change the kind at the top of the entry.</li>
       <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li>
       <li>At the bottom of Reading · Listening · Study · Memory · Meditation entries, the <b>🔗 YouTube · link</b> box takes YouTube videos (sermons, worship songs) or web addresses. In YouTube tap <b>Share › Copy link</b>, then tap <b>📋 Paste</b> or long-press the box and paste. Put each address on its own line. YouTube addresses show a <b>preview picture</b> that opens in YouTube (the app) when tapped; other addresses show as a 🔗 link button. Entries with links get a ▶ (YouTube) or 🔗 mark in the list, and the links work in 📒 View entries too. Preview pictures need internet.</li></ul>`)}
   ${sec('🃏','Memory review',`
@@ -3253,7 +3253,7 @@ function guideHTML(){
       <li><b>공부</b>: 공부한 본문 · 주제(교재)를 적고 관찰 → 깨달음 → 적용 → 기도 순서로 적어요. 예전에 적은 <b>QT</b> 기록은 <b>공부</b>에 그대로 들어 있어요.</li>
       <li><b>묵상</b>: 한 구절을 붙잡고 묵상한 내용.</li>
       <li>읽기 · 듣기 · 공부 · 암송 · 묵상 화면마다 <b>+ 새 기록</b>과 <b>📒 기록 보기</b>가 있어요. 📒 기록 보기를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 칩으로 다른 항목으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
-      <li>읽기 · 듣기 · 공부 · 암송 · 묵상 앞의 <b>전체</b> 칩을 누르면 말씀 기록을 다섯 가지 모두 날짜순으로 한꺼번에 볼 수 있어요. 📒 기록 보기에서는 기록마다 종류(읽기 · 묵상 등)가 함께 표시돼요. 전체에서 <b>+ 새 말씀 기록</b>을 누르면 '읽기'로 열리고, 기록 위의 <b>종류</b>에서 바꿀 수 있어요.</li>
+      <li>아래 <b>📖 말씀</b> 탭을 누르면 언제나 <b>전체</b>부터 보여요. 읽기 · 듣기 · 공부 · 암송 · 묵상 앞의 <b>전체</b> 칩을 누르면 말씀 기록을 다섯 가지 모두 날짜순으로 한꺼번에 볼 수 있어요. 📒 기록 보기에서는 기록마다 종류(읽기 · 묵상 등)가 함께 표시돼요. 전체에서 <b>+ 새 말씀 기록</b>을 누르면 '읽기'로 열리고, 기록 위의 <b>종류</b>에서 바꿀 수 있어요.</li>
       <li>주소 칸 아래 <b>📖 성경에서 열기</b>로 그 구절을 바로 열어요.</li>
       <li>읽기 · 듣기 · 공부 · 암송 · 묵상 기록 맨 아래 <b>🔗 유튜브 · 링크</b> 칸에 유튜브 설교 · 찬양 영상이나 웹 주소를 넣을 수 있어요. 유튜브에서 <b>공유 › 링크 복사</b>를 한 뒤 <b>📋 붙여 넣기</b>를 누르거나 칸을 길게 눌러 붙여 넣으세요. 여러 개는 줄을 바꿔 적어요. 유튜브 주소는 <b>미리보기 그림</b>으로 보이고, 누르면 유튜브(앱)에서 열려요. 다른 주소는 🔗 링크 단추로 보여요. 링크가 있는 기록은 목록에 ▶(유튜브) · 🔗 표시가 붙고, 📒 기록 보기에서도 바로 눌러 볼 수 있어요. 미리보기 그림은 인터넷이 될 때 보여요.</li></ul>`)}
   ${sec('🃏','암송 복습',`
@@ -3711,7 +3711,8 @@ document.addEventListener('click', async e => {
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
-    case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); break;
+    case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } if(v==='word') S.sub.word='all';   /* 아래 📖 말씀 탭은 늘 '전체'부터 */
+      S.tab=v; S.q=''; window.scrollTo(0,0); render(); break;
     case 'day': S.date=addDays(S.date, +v); S.wk=0; render(); break;
     case 'wk': weekShift(+v); break;
     case 'goto': S.date=v; S.wk=0; render(); break;
