@@ -1077,7 +1077,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.115',
+  version:'2.3.116',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -7505,7 +7505,10 @@ function openTrPickBody(){
 }
 function closeTrPickNow(){ $('#trPick').classList.add('hidden'); }
 function closeTrPick(){ if(history.state&&history.state.vtr) history.back(); else closeTrPickNow(); }
-window.addEventListener('popstate',()=>{ if(!$('#trPick').classList.contains('hidden')) closeTrPickNow(); });
+window.addEventListener('popstate',()=>{ if(!$('#trPick').classList.contains('hidden')){ closeTrPickNow();
+  // 역본 창을 여는 동안 대조 역본을 넣고 빼면 본문 길이가 바뀌어요. '뒤로'가 예전 스크롤 위치로 되돌려도 읽던 절로 다시 맞춰요
+  const a=TRP_A; TRP_A=null; if(a){ setTimeout(()=>vRestore(a),0); requestAnimationFrame(()=>requestAnimationFrame(()=>vRestore(a))); setTimeout(()=>vRestore(a),120); } } });
+let TRP_A=null;
 $('#trBtn').onclick=openTrPick;
 dragSort($('#trPickBody'),'#trpList > .trp',x=>x.dataset.trp,ids=>{ LS.set('mv-trord',ids); if(st.tab==='vSet') renderSettings(); toast(HUB.en?'Order saved':'순서를 바꿨어요'); });
 $('#trPick').addEventListener('click',async e=>{
@@ -7517,7 +7520,7 @@ $('#trPick').addEventListener('click',async e=>{
     if(clr) PARS=[]; else if(PARS.includes(id)) PARS=PARS.filter(x=>x!==id);
     else { pb.querySelector('.ck').textContent='…'; if(!await loadOnePar(id)){ toast(HUB.en?'Couldn’t open that translation':'그 역본을 열지 못했어요'); openTrPickBody(); return; } PARS.push(id); if(!CMP){ setCmp(true); showTab('vReader'); } }
     LS.set('mv-pars',PARS); openTrPickBody(); $('#trPickBody').scrollTop=sc;
-    rerenderKeep(a); return; }
+    rerenderKeep(a); TRP_A=a; return; }
   const b=e.target.closest('[data-trp]'); if(!b) return;
   const id=b.dataset.trp, a=vAnchor();
   const pop=history.state&&history.state.vtr?new Promise(r=>{ let d=0; const f=()=>{ if(d) return; d=1; removeEventListener('popstate',f); setTimeout(r,0); }; addEventListener('popstate',f); setTimeout(f,400); }):null;
