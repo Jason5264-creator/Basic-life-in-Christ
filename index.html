@@ -839,6 +839,9 @@ body.prtopen{overflow:hidden}
 #appBible .fbnote{margin-top:4px;font-size:12.5px}
 #appBible #dicPop .dpall{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px;text-align:center}
 #appBible #dicPop .dplks{display:flex;flex-wrap:wrap;gap:6px}
+#appBible #dicPop .dplk.fav{background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible #dicPop .dpauto{display:flex;align-items:center;gap:6px;width:100%;margin-top:4px;font-size:13px;color:var(--sub,#666)}
+#appBible #dicPop .dpw.bn{font-family:'Noto Serif Bengali',serif}
 #appBible #dicPop .dplk{padding:6px 11px;border-radius:16px;border:1px solid var(--accent2);color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--bg)}
 #appBible .v.playing{background:#e4efe0;box-shadow:inset 3px 0 0 var(--ok);color:var(--ink)}
 #appBible.recmode .v{outline:1px dashed #e4b9ae;outline-offset:2px}
@@ -1034,7 +1037,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.105',
+  version:'2.3.106',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1571,8 +1574,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · ✍️ 펜만(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines · ✍️ stylus only (palm ignored); verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · ✍️ 펜만(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻, 방글라어 단어는 방글라어→영어 사전 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기) ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines · ✍️ stylus only (palm ignored); verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries, and Bengali → English dictionaries for Bengali words (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini) · 🖨 Print (print · PDF · copying sheets) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 🔖 Mark (bookmark) · 📝 Write (in a Word or Prayer note)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -1766,7 +1769,7 @@ HUB.t = (s, kind) => {
       <b>구절 두 번 빠르게 누르기</b> → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기)<br>
       <b>두 손가락으로 벌리기 · 오므리기</b> → 글자 크게 · 작게<br>
       <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · ✍️ 펜만(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장)<br>
-      <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
+      <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻, 방글라어 단어는 방글라어→영어 사전 (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
       <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini에서 뜻 · 원어 풀이) · 🖨 인쇄(인쇄 · PDF · 필사) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 🔖 책갈피 · 📝 노트(말씀 · 기도 노트에 적기)<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
@@ -2924,7 +2927,7 @@ function guideHTML_EN(back){
     <h4>Reading · Meditation</h4>
     <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (or tap ‹ › at both ends of the bottom bar).</li>
       <li><b>Spread two fingers to make the text bigger, pinch to make it smaller</b> (14–36). The verse between your fingers stays in place, and the size is saved — the text size in ⚙︎ Settings follows it.</li>
-      <li><b>📖 Lookup a word</b>: turn on <b>📖 Lookup</b> in the bottom bar, then tap a word (on a computer, just rest the mouse on it). A pop-up shows ① <b>My dictionaries</b> — the dictionary files you added (word endings are trimmed automatically, e.g. “loved” → love), ② the <b>matching original word</b> (Hebrew · Greek — dictionary form, Strong’s number and grammar, plus your Strong’s dictionary entry if you added one; tap to switch when there are several matches; Korean Bibles need a <b>🔤 Word analysis</b> file for this). <b>🔤 All original words of this verse</b> opens the verse’s Original window with that word selected — words in 📖 Lookup, whole verses in 🔤 Original, so nothing is shown twice, ③ links to <b>online dictionaries</b>. The tapped verse moves to the top so the pop-up opens large, and dictionary entries are shown in full; when there’s more below, <b>▼ Scroll down for more</b> appears (tap it or swipe up). Close it with ✕, the back button or a tap outside. Tap 📖 Lookup again to turn it off; holding a verse still selects it.</li>
+      <li><b>📖 Lookup a word</b>: turn on <b>📖 Lookup</b> in the bottom bar, then tap a word (on a computer, just rest the mouse on it). A pop-up shows ① <b>My dictionaries</b> — the dictionary files you added (word endings are trimmed automatically, e.g. “loved” → love), ② the <b>matching original word</b> (Hebrew · Greek — dictionary form, Strong’s number and grammar, plus your Strong’s dictionary entry if you added one; tap to switch when there are several matches; Korean Bibles need a <b>🔤 Word analysis</b> file for this). <b>🔤 All original words of this verse</b> opens the verse’s Original window with that word selected — words in 📖 Lookup, whole verses in 🔤 Original, so nothing is shown twice, ③ links to <b>online dictionaries</b>. In a <b>Bengali Bible</b> (or the Bengali line in parallel view), a tapped word shows <b>🌐 Bengali → English dictionaries</b> at the top (Shabdkosh · Samsad Bengali-English (U. Chicago) · English-Bangla.com · Glosbe · Wiktionary). A tap opens the dictionary site in a small window (a new tab on phones); the one you used last comes first with a <b>★</b>. Turn on <b>“Open the ★ dictionary right away when I tap a word”</b> to open it with just a tap on a word. A Bengali–English word list added to My dictionaries is searched with endings like -এর · -কে · -তে · -দের trimmed. The tapped verse moves to the top so the pop-up opens large, and dictionary entries are shown in full; when there’s more below, <b>▼ Scroll down for more</b> appears (tap it or swipe up). Close it with ✕, the back button or a tap outside. Tap 📖 Lookup again to turn it off; holding a verse still selects it.</li>
       <li><b>📖 My dictionaries</b> (⚙︎ Settings): add Bible-software dictionaries — e-Sword (.dcti), MySword (.dct.mybible), MyBible (.dictionary.SQLite3), theWord (.dct.twm), or a .zip of them — or your own word list as Excel (.xlsx), CSV or text with one <b>word, meaning</b> per line (tab, comma, “word: meaning” or “word = meaning”). You can pick several files at once. They stay on this phone only and are not in backups; locked (paid) modules can’t be read.</li>
       <li><b>🔤 Word analysis</b> (⚙︎ Settings): add a Bethlehem Bible word-analysis file (.sdb, or its .zip) to see each word’s original form, lemma, Strong’s number, Korean transliteration, grammar and Korean meaning. With <b>📖 Lookup</b> on, tapping a word in a Korean Bible finds its <b>matching original word</b> and explains it (‘하나님이’ → אֱלֹהִים); the whole verse is one tap away with <b>🔤 All original words of this verse</b>. <b>🔤 Original</b> (after selecting verses) shows it too, and a switch at the top swaps to the <b>STEP data</b>. Entries from your Strong’s dictionary are shown as well. The file stays on this phone only and is not in backups; adding a new file replaces the old one.</li>
       <li>Tap a verse <b>once</b> to mark it read (the verse number turns orange). A short reminder of these gestures sits under the Record · Play buttons.</li>
@@ -3256,7 +3259,7 @@ function guideHTML(){
     <h4>읽기 · 묵상</h4>
     <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (아래 줄 양 끝의 ‹ › 버튼도 돼요).</li>
       <li>본문을 <b>두 손가락으로 벌리면 글자가 커지고, 오므리면 작아져요</b>(14–36). 손가락 사이의 구절은 제자리에 그대로 있고, 바꾼 크기는 저장돼 ⚙︎ 설정의 글자 크기에도 똑같이 반영돼요.</li>
-      <li><b>📖 단어 뜻 찾기</b>: 아래 줄의 <b>📖 사전</b>을 켜고 단어를 누르면(컴퓨터는 마우스를 단어 위에 잠깐 올려 두면) 팝업에 ① <b>내 사전</b> — 넣어 둔 사전 파일에서 찾은 뜻 (‘하나님이’ → 하나님, ‘영생을’ → 영생처럼 조사 · 어미는 알아서 떼고 찾아요), ② 누른 단어와 <b>짝인 원어</b> 풀이(히브리어 · 헬라어 — 사전형 · 스트롱 번호 · 문법, 스트롱 사전을 넣어 두었으면 그 뜻도. 짝이 여럿이면 눌러서 바꿔 봐요), ③ <b>인터넷 사전</b> 바로가기(표준국어대사전 · 네이버 · 다음, 영어는 네이버 영어사전 · Merriam-Webster · Wiktionary)가 나와요. 누른 구절이 화면 위로 올라가 팝업이 넓게 열리고, 사전 뜻은 자르지 않고 전체가 나와요. 내용이 길면 아래에 <b>▼ 아래로 밀면 더 있어요</b>가 떠요(누르거나 위로 밀면 이어서 보여요). ✕ · 뒤로 가기 · 바깥을 누르면 닫혀요. 영어 성경은 뜻이 맞는 원어를 찾아 주고, 한국어 성경은 <b>🔤 원전 분해</b> 파일을 넣으면 짝인 원어를 찾아 줘요. 그 절의 원어 전체는 팝업의 <b>🔤 이 절의 원어 모두 보기</b>를 누르면 구절 원어 창에서 볼 수 있어요(누른 단어가 골라진 채로 열려요). 이렇게 <b>단어는 📖 사전, 구절은 🔤 원어</b>로 나뉘어 겹치지 않아요. 📖 사전을 다시 누르면 꺼지고, 켜 둔 동안에도 길게 누르면 구절이 골라져요.</li>
+      <li><b>📖 단어 뜻 찾기</b>: 아래 줄의 <b>📖 사전</b>을 켜고 단어를 누르면(컴퓨터는 마우스를 단어 위에 잠깐 올려 두면) 팝업에 ① <b>내 사전</b> — 넣어 둔 사전 파일에서 찾은 뜻 (‘하나님이’ → 하나님, ‘영생을’ → 영생처럼 조사 · 어미는 알아서 떼고 찾아요), ② 누른 단어와 <b>짝인 원어</b> 풀이(히브리어 · 헬라어 — 사전형 · 스트롱 번호 · 문법, 스트롱 사전을 넣어 두었으면 그 뜻도. 짝이 여럿이면 눌러서 바꿔 봐요), ③ <b>인터넷 사전</b> 바로가기(표준국어대사전 · 네이버 · 다음, 영어는 네이버 영어사전 · Merriam-Webster · Wiktionary)가 나와요. <b>방글라어 성경</b>(또는 나란히 보기의 방글라어)에서 단어를 누르면 맨 위에 <b>🌐 방글라어 → 영어 사전</b>(Shabdkosh · 삼사드 방글라-영어 사전(시카고대) · English-Bangla.com · Glosbe · Wiktionary)이 나와요. 누르면 사전 웹이 작은 창으로 열리고(폰에서는 새 탭), 마지막에 쓴 사전이 <b>★</b>로 맨 앞에 와요. <b>‘단어를 누르면 ★ 사전을 바로 열기’</b>를 켜 두면 단어만 눌러도 그 사전이 바로 열려요. 내 사전에 방글라어-영어 단어장을 넣어 두면 ‘-এর · -কে · -তে · -দের’ 같은 끝말을 떼고도 찾아 줘요. 누른 구절이 화면 위로 올라가 팝업이 넓게 열리고, 사전 뜻은 자르지 않고 전체가 나와요. 내용이 길면 아래에 <b>▼ 아래로 밀면 더 있어요</b>가 떠요(누르거나 위로 밀면 이어서 보여요). ✕ · 뒤로 가기 · 바깥을 누르면 닫혀요. 영어 성경은 뜻이 맞는 원어를 찾아 주고, 한국어 성경은 <b>🔤 원전 분해</b> 파일을 넣으면 짝인 원어를 찾아 줘요. 그 절의 원어 전체는 팝업의 <b>🔤 이 절의 원어 모두 보기</b>를 누르면 구절 원어 창에서 볼 수 있어요(누른 단어가 골라진 채로 열려요). 이렇게 <b>단어는 📖 사전, 구절은 🔤 원어</b>로 나뉘어 겹치지 않아요. 📖 사전을 다시 누르면 꺼지고, 켜 둔 동안에도 길게 누르면 구절이 골라져요.</li>
       <li><b>📖 내 사전</b>(⚙︎ 설정): 성경 프로그램 사전 — e-Sword(.dcti) · MySword(.dct.mybible) · MyBible(.dictionary.SQLite3) · theWord(.dct.twm)와 그 .zip — 이나, 직접 만든 단어장(엑셀 .xlsx · CSV · 텍스트: 한 줄에 <b>단어, 뜻</b> — 탭 · 쉼표 · ‘단어: 뜻’ · ‘단어 = 뜻’ 모두 돼요)을 넣을 수 있어요. 여러 파일을 한 번에 골라도 돼요. 이 폰에만 저장되고 백업에는 들어가지 않아요. 잠긴(유료) 모듈은 읽을 수 없어요.</li>
       <li><b>🔤 원전 분해</b>(⚙︎ 설정): 베들레헴 성경의 원전 분해 파일(.sdb, 또는 그 .zip)을 넣으면 단어마다 원어 · 기본형 · 스트롱 번호 · 한글 음역 · 문법(예: 칼 완료 3인 남성 단수) · 한국어 뜻이 나와요. <b>📖 사전</b>을 켜고 한국어 성경의 단어를 누르면 그 단어와 <b>짝인 원어</b>를 찾아 풀이해 줘요(‘하나님이’ → אֱלֹהִים 엘로힘). 그 절의 원어 전체는 <b>🔤 이 절의 원어 모두 보기</b>로 봐요. 구절을 고른 뒤 <b>🔤 원어</b>를 눌러도 원전 분해로 보여 주고, 위의 단추로 <b>STEP 원어 자료</b>와 바꿔 볼 수 있어요. 스트롱 사전을 넣어 두었으면 그 뜻도 함께 나와요. 파일은 이 폰에만 저장되고 백업에는 들어가지 않아요. 새 파일을 넣으면 예전 것과 바뀌어요.</li>
       <li>구절을 <b>한 번</b> 누르면 읽음 표시(절 번호가 회색 → 주황색). 이 사용법은 아래 녹음 · 듣기 버튼 밑에 작게 적혀 있어요.</li>
@@ -5984,6 +5987,7 @@ function dicCands(w){ const n=dicNorm(w), out=[n];
   if(/[가-힣]/.test(n)){ const min=n.length<=2?1:2; for(let i=n.length-1;i>=min;i--) out.push(n.slice(0,i)); }
   else if(/^[a-z]/.test(n)){ const b=n.replace(/['’]s$/,'');
     out.push(b, b.replace(/ies$/,'y'), b.replace(/es$/,''), b.replace(/s$/,''), b.replace(/(eth|est)$/,''), b.replace(/(eth|est)$/,'e'), b.replace(/ied$/,'y'), b.replace(/ed$/,''), b.replace(/ed$/,'e'), b.replace(/d$/,''), b.replace(/ing$/,''), b.replace(/ing$/,'e'), b.replace(/(.)\1(ed|ing|eth|est)$/,'$1'), b.replace(/ly$/,''), b.replace(/ness$/,''));}
+  else if(/[\u0980-\u09FF]/.test(n)){ for(const sf of ['গুলোকে','গুলিকে','গুলোর','গুলির','গুলো','গুলি','দেরকে','দের','কেই','তেই','েরই','টিকে','টির','টাকে','টার','টি','টা','রাই','রা','কে','তে','ের','য়ের','য়','র','ে','ই','ও']) if(n.endsWith(sf)&&n.length>sf.length+1) out.push(n.slice(0,-sf.length)); }
   return [...new Set(out)].filter(x=>x&&x.length>0); }
 const dicTx=t=>String(t||'').replace(/\u0001[^\u0002]*\u0002([^\u0003]*)\u0003/g,'$1').trim();
 /* 사전 파일 읽기 */
@@ -6115,7 +6119,7 @@ function dicWordAt(x,y){
   if(z<=a) return null; const w=t.slice(a,z); if(/^\d+$/.test(w)) return null;
   const r=document.createRange(); r.setStart(node,a); r.setEnd(node,z);
   if(![...r.getClientRects()].some(q=>x>=q.left-3&&x<=q.right+3&&y>=q.top-3&&y<=q.bottom+3)) return null;
-  return {w,k:v.dataset.k,r,en:/^[A-Za-z]/.test(w)};
+  return {w,k:v.dataset.k,r,en:/^[A-Za-z]/.test(w),bn:/[\u0980-\u09FF]/.test(w)};
 }
 function dicHi(r){ try{ if(window.Highlight&&CSS.highlights){ if(r) CSS.highlights.set('dicw',new Highlight(r)); else CSS.highlights.delete('dicw'); } }catch(e){} }
 function dicPlace(rect){
@@ -6125,18 +6129,32 @@ function dicPlace(rect){
   if(rect.top+rect.bottom<H){ const t=Math.max(top0,rect.bottom+8); p.style.top=t+'px'; p.style.bottom=''; p.style.maxHeight=Math.max(180,bot0-t)+'px'; }
   else { const b=Math.max(H-bot0,H-rect.top+8); p.style.bottom=b+'px'; p.style.top=''; p.style.maxHeight=Math.max(180,H-b-top0)+'px'; }
 }
-function dicLinks(w,en){
-  const q=encodeURIComponent(w), L=en?[['네이버 영어사전','https://en.dict.naver.com/#/search?query='+q],['Merriam-Webster','https://www.merriam-webster.com/dictionary/'+q],['Wiktionary','https://en.wiktionary.org/wiki/'+encodeURIComponent(w.toLowerCase())]]
+/* 방글라어 → 영어 인터넷 사전: 누르면 작은 창(폰은 새 탭)으로 열려요. 마지막에 쓴 사전이 맨 앞에 와요 */
+const BNDIC=[['shabd','Shabdkosh',q=>'https://www.shabdkosh.com/search-dictionary?lc=bn&sl=bn&tl=en&e='+q],
+  ['samsad',['삼사드 방글라-영어 (시카고대)','Samsad Bengali-English (U. Chicago)'],q=>'https://dsal.uchicago.edu/cgi-bin/app/samsad_query.py?qs='+q+'&searchhws=yes'],
+  ['eb','English-Bangla.com',q=>'https://www.english-bangla.com/bntoen/index/'+q],
+  ['glosbe','Glosbe',q=>'https://glosbe.com/bn/en/'+q],
+  ['wikt','Wiktionary',q=>'https://en.wiktionary.org/wiki/'+q]];
+function bnDics(){ const f=LS.get('mv-dicbn','shabd'); return [...BNDIC].sort((a,b)=>(b[0]===f)-(a[0]===f)); }
+function dicWeb(u,id){ if(id) LS.set('mv-dicbn',id); let w=null; try{ w=window.open(u,'mvdic','popup,width='+Math.min(560,screen.availWidth||560)+',height='+Math.min(760,screen.availHeight||760)); }catch(e){} if(w){ try{ w.focus(); }catch(e){} } return !!w; }
+function dicLinks(w,en,bn){
+  const q=encodeURIComponent(w);
+  if(bn){ const f=LS.get('mv-dicbn','shabd'), auto=LS.get('mv-dicbnauto',false);
+    return bnDics().map(([id,n,u])=>`<a class="dplk${id===f?' fav':''}" data-dpweb="${id}" href="${u(q)}" target="mvdic" rel="noopener">${id===f?'★ ':''}${esc(Array.isArray(n)?TT(n[0],n[1]):n)} ↗</a>`).join('')
+      +`<label class="dpauto"><input type="checkbox" data-dpauto${auto?' checked':''}> ${TT('단어를 누르면 ★ 사전을 바로 열기','Open the ★ dictionary right away when I tap a word')}</label>`; }
+  const L=en?[['네이버 영어사전','https://en.dict.naver.com/#/search?query='+q],['Merriam-Webster','https://www.merriam-webster.com/dictionary/'+q],['Wiktionary','https://en.wiktionary.org/wiki/'+encodeURIComponent(w.toLowerCase())]]
     :[[TT('표준국어대사전','Standard Korean Dict.'),'https://stdict.korean.go.kr/search/searchResult.do?searchKeyword='+q],[TT('네이버 국어사전','Naver Korean Dict.'),'https://ko.dict.naver.com/#/search?query='+q],[TT('다음 사전','Daum Dict.'),'https://dic.daum.net/search.do?q='+q]];
   return L.map(([n,u])=>`<a class="dplk" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(''); }
 function dicEntHTML(a,lim){ return a.slice(0,lim||6).map(x=>`<div class="dpe"><div class="dpd"><b>${esc(x.h)}</b> <small>${esc(x.d)}</small></div><div class="dpt">${esc(x.t)}</div></div>`).join(''); }
 async function dicOpen(hit,rect,hover){
   const p=$('#dicPop'), en=HUB.en, w=hit.w; DIC.cur=hit; DIC.ws=null; DIC.sel=-1; DIC.wd=false; dicHi(hit.r);
   const b=+hit.k.split('.')[0], he=b<39, L=dicList();
-  p.innerHTML=`<div class="dph"><b class="dpw">${esc(w)}</b><span class="dpk"></span><button data-dpx aria-label="${TT('닫기','Close')}">✕</button></div><div class="dpb">
+  if(hit.bn&&!hover&&LS.get('mv-dicbnauto',false)){ const d=bnDics()[0]; dicWeb(d[2](encodeURIComponent(w)),d[0]); }   // 누른 순간 바로 열어야 팝업 차단이 안 돼요
+  const web=`<h5>🌐 ${hit.bn?TT('방글라어 → 영어 사전','Bengali → English dictionaries'):TT('인터넷 사전','Online dictionaries')}</h5><div class="dplks">${dicLinks(w,hit.en,hit.bn)}</div>`;
+  p.innerHTML=`<div class="dph"><b class="dpw${hit.bn?' bn':''}">${esc(w)}</b><span class="dpk"></span><button data-dpx aria-label="${TT('닫기','Close')}">✕</button></div><div class="dpb">${hit.bn?web:''}
     <h5>📚 ${TT('내 사전','My dictionaries')}</h5><div id="dpMy">${L.length?`<p class="note">${TT('찾는 중…','Looking up…')}</p>`:`<p class="note">${TT('아직 넣은 사전이 없어요. <b>⚙️ 설정 › 📖 내 사전</b>에서 사전 파일이나 단어장을 넣을 수 있어요.','No dictionaries yet. Add a dictionary file or word list in <b>⚙️ Settings › 📖 My dictionaries</b>.')}</p>`}</div>
     <h5 id="dpOrH">🔤 ${TT('원어','Original')} · ${he?TT('히브리어','Hebrew'):TT('헬라어','Greek')} <small>${esc(selRef([hit.k]))}</small></h5><div id="dpOr"><p class="note">${TT('원어 자료를 받는 중…','Loading the original text…')}</p></div>
-    <h5>🌐 ${TT('인터넷 사전','Online dictionaries')}</h5><div class="dplks">${dicLinks(w,hit.en)}</div></div><div class="dpmore hidden"><button data-dpmore>▼ ${TT('아래로 밀면 더 있어요','Scroll down for more')}</button></div>`;
+    ${hit.bn?'':web}</div><div class="dpmore hidden"><button data-dpmore>▼ ${TT('아래로 밀면 더 있어요','Scroll down for more')}</button></div>`;
   p.querySelector('.dpb').addEventListener('scroll',dicMore,{passive:true});
   if(!hover){ const hb=document.querySelector('#appBible header'), want=(hb?hb.getBoundingClientRect().bottom:60)+8, rr=hit.r.getBoundingClientRect(); if(rr.top-want>40){ window.scrollBy(0,rr.top-want); } rect=null; }
   p.classList.remove('hidden'); dicPlace(rect||hit.r.getBoundingClientRect()); p.querySelector('.dpb').scrollTop=0; dicMore();
@@ -6144,6 +6162,7 @@ async function dicOpen(hit,rect,hover){
   if(L.length){ const M=await dicIndex(); if(DIC.cur!==hit) return; const f=dicFind(M,w);
     $('#dpMy').innerHTML=f?dicEntHTML(f.a):`<p class="note">${TT(`내 사전에 ‘${esc(w)}’이(가) 없어요.`,`‘${esc(w)}’ isn’t in your dictionaries.`)}</p>`;
     if(f&&f.k!==dicNorm(w)) p.querySelector('.dpk').textContent='→ '+f.a[0].h; dicMore(); }
+  if(hit.bn){ DIC.ws=[]; DIC.hits=[]; $('#dpOr').innerHTML=`<button class="dpall" data-dpall>🔤 ${TT('이 절의 원어 모두 보기','All original words of this verse')} ›</button>`; dicMore(); return; }
   if(!hit.en&&WD.meta&&await wdLoad([hit.k]).catch(()=>false)){       // 원전 분해: 한국어 단어와 짝인 원어
     if(DIC.cur!==hit) return; DIC.wd=true; DIC.ws=wdWords(hit.k); DIC.hits=wdHits(DIC.ws,w); DIC.sel=DIC.hits.length?DIC.hits[0]:-1;
     $('#dpOrH').innerHTML=`🔤 ${TT('원전 분해','Word analysis')} · ${he?TT('히브리어','Hebrew'):TT('헬라어','Greek')} <small>${esc(selRef([hit.k]))}</small>`;
@@ -6481,6 +6500,8 @@ vr.addEventListener('pointermove',e=>{
 vr.addEventListener('pointerleave',()=>clearTimeout(DIC.ht));
 $('#dicPop').addEventListener('click',e=>{
   if(e.target.closest('[data-dpx]')){ dicClose(); return; }
+  const wb=e.target.closest('[data-dpweb]'); if(wb){ if(dicWeb(wb.href,wb.dataset.dpweb)) e.preventDefault(); else LS.set('mv-dicbn',wb.dataset.dpweb); return; }
+  const au=e.target.closest('[data-dpauto]'); if(au){ LS.set('mv-dicbnauto',au.checked); toast(au.checked?TT('방글라어 단어를 누르면 ★ 사전이 바로 열려요','Tapping a Bengali word opens the ★ dictionary right away'):TT('바로 열기를 껐어요','Auto-open off')); return; }
   const o=e.target.closest('[data-dow]'); if(o){ DIC.sel=+o.dataset.dow; dicOrRender(false); return; }
   if(e.target.closest('[data-dpall]')&&DIC.cur){ const k=DIC.cur.k, o2={sel:DIC.sel,src:DIC.wd?'wd':'step',replace:DIC.hist}; DIC.hist=false; dicCloseNow(); openOrPick([k],o2); return; }
   if(e.target.closest('[data-dpmore]')){ const sc=$('#dicPop .dpb'); sc.scrollBy({top:sc.clientHeight*0.75,behavior:'smooth'}); }
@@ -7485,7 +7506,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-dicbn','mv-dicbnauto','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -7539,7 +7560,7 @@ HUB.bible={
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
       LS.set('mv-cmts',cl); }
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-dicbn','mv-dicbnauto','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
       if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
