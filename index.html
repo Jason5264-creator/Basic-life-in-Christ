@@ -1097,7 +1097,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.119',
+  version:'2.3.120',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1367,7 +1367,7 @@ Object.assign(D, {
 '📔 오늘 일기 쓰기':'📔 Write today’s diary','📅 달력 · 날짜 메모':'📅 Calendar · memos','📒 일기 목록 보기':'📒 View diary entries','📚 오늘 읽은 책 기록':'📚 Log today’s reading','📒 독서 기록 보기':'📒 View reading log',
 /* ── 편집기: 칸 이름 ── */
 '읽은 본문':'Passage read','깨달은 점 · 마음에 닿은 구절':'Insights · a verse that touched me','구절 주소':'Reference','구절 본문':'Verse text','외울 구절을 적어 주세요':'Write the verse to memorize',
-'QT 본문':'QT passage','🔗 유튜브 · 링크':'🔗 YouTube · link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)':'Paste a YouTube or web address (one per line for more)','📋 붙여 넣기':'📋 Paste','공부 본문':'Study passage','주제 · 교재':'Topic · study guide','예) 로마서 8장':'e.g. Romans 8','예) 성령 안의 삶 · 제자훈련 3과':'e.g. Life in the Spirit · Discipleship lesson 3','들은 말씀':'What I heard','예) 주일 설교 · 요한복음 15장':'e.g. Sunday sermon · John 15','설교자 · 출처':'Preacher · source','예) 주일 예배 · 성경 듣기 앱':'e.g. Sunday service · Bible audio app','마음에 남은 말씀 · 깨달은 점':'Words that stayed with me · what I learned','적용':'Application','날마다 말씀을 읽고, 듣고, 외우고, 공부하고, 묵상하며 삶에 적용합니다.':'Read, hear, memorize, study and meditate on the Word every day, and live it out.','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
+'QT 본문':'QT passage','🔗 유튜브 · 링크':'🔗 YouTube · link','유튜브나 웹 주소를 붙여 넣으세요 (여러 개는 줄을 바꿔서)':'Paste a YouTube or web address (one per line for more)','📋 붙여 넣기':'📋 Paste','공부 본문':'Study passage','주제 · 교재':'Topic · study guide','예) 로마서 8장':'e.g. Romans 8','예) 성령 안의 삶 · 제자훈련 3과':'e.g. Life in the Spirit · Discipleship lesson 3','들은 말씀':'What I heard','예) 주일 설교 · 요한복음 15장':'e.g. Sunday sermon · John 15','설교자 · 출처':'Preacher · source','예) 주일 예배 · 성경 듣기 앱':'e.g. Sunday service · Bible audio app','마음에 남은 말씀 · 깨달은 점':'Words that stayed with me · what I learned','적용':'Application','날마다 말씀을 읽고, 듣고, 공부하고, 외우고, 묵상하며 삶에 적용합니다.':'Read, hear, study, memorize and meditate on the Word every day, and live it out.','관찰 — 본문은 무엇을 말씀하는가':'Observe — what does the passage say?','깨달음 — 하나님과 나에 대해 무엇을 보여주시는가':'Insight — what does it show about God and me?','적용 — 구체적으로 무엇을 할 것인가':'Apply — what exactly will I do?',
 '묵상 구절':'Verse for meditation',
 '찬양 — 하나님은 어떤 분이신가':'Praise — who is God?','자백 — 하나님 앞에 고백할 것':'Confession — what to confess before God','감사 — 오늘 감사한 일':'Thanksgiving — what I’m thankful for today',
 '기도 대상':'Praying for','중보 기도 제목':'Intercession request','기도 제목':'Prayer request','간구 내용':'Petition',
@@ -1915,8 +1915,8 @@ H4sIAAAAAAACA6y963IaWbI2fCuEf707wm+Ez3a/f74L2bHvBaGSGhvUQm2QSjLQqIUM8uBxWSrbaDee
 
 /* ========= 기본 설정 ========= */
 const CATS = {
-  word:    {name:'말씀', icon:'📖', color:'#2f6db5', desc:'날마다 말씀을 읽고, 듣고, 외우고, 공부하고, 묵상하며 삶에 적용합니다.',
-            subs:[['read','읽기'],['listen','듣기'],['memo','암송'],['qt','공부'],['med','묵상']]},   // qt: 예전 QT 기록은 '공부'로 그대로 보여요
+  word:    {name:'말씀', icon:'📖', color:'#2f6db5', desc:'날마다 말씀을 읽고, 듣고, 공부하고, 외우고, 묵상하며 삶에 적용합니다.',
+            subs:[['read','읽기'],['listen','듣기'],['qt','공부'],['memo','암송'],['med','묵상']]},   // qt: 예전 QT 기록은 '공부'로 그대로 보여요
   prayer:  {name:'기도', icon:'🙏', color:'#7b52b8', desc:'기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.',
             subs:[['praise','찬양'],['confess','자백'],['thanks','감사'],['inter','중보'],['petition','간구']], photos:true},
   witness: {name:'증거', icon:'🕊️', color:'#d0682e', desc:'복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.', subs:[], photos:true},
@@ -2673,10 +2673,10 @@ async function dictate(k, btn){
 let RV = null, RVaudio = null;
 /* 기도노트: 기도 기록을 한꺼번에 모아 보기 */
 let PN=null;
-/* 📒 말씀 기록 보기: 읽기 · 듣기 · 암송 · 공부 · 묵상 기록을 날짜순으로 내용까지 모아 보기 */
-const RN_SUBS=['read','listen','memo','qt','med'];
+/* 📒 말씀 기록 보기: 읽기 · 듣기 · 공부 · 암송 · 묵상 기록을 날짜순으로 내용까지 모아 보기 */
+const RN_SUBS=['read','listen','qt','memo','med'];
 let RN=null;
-function renderRNote(){   // 말씀(읽기 · 듣기 · 암송 · 공부 · 묵상)과 교제 · 증거 · 양육 · 일기 · 독서 기록을 한꺼번에 모아 보기
+function renderRNote(){   // 말씀(읽기 · 듣기 · 공부 · 암송 · 묵상)과 교제 · 증거 · 양육 · 일기 · 독서 기록을 한꺼번에 모아 보기
   const W=RN.cat==='word', C=CATS[RN.cat], sheet=$('#sheet'), nl=t=>esc(t).replace(/\n/g,'<br>');
   const A=W&&RN.sub==='all', L=RECS.filter(r=>r.cat===RN.cat && (!W || A || r.sub===RN.sub)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   let h=`<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📒 ${W&&!A?subName('word',RN.sub):C.name} 기록</div></div><div class="ebody pnote" style="--c:${C.color}">
@@ -2871,7 +2871,7 @@ function guideHTML_EN(back){
       <li><b>🏠 Back to Home</b> at the bottom of the library and this guide goes straight to the home screen.</li></ul>
     <h4>Bottom tabs</h4>
     🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each area. Everything for an area is gathered on its page.
-    <ul><li><b>📖 Word</b>: All · Reading · Listening · Memory · Study · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory 60·180 · 📚 Meditation library</li>
+    <ul><li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory 60·180 · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
@@ -2914,10 +2914,10 @@ function guideHTML_EN(back){
       <li><b>Memory</b>: reference · topic · text. Type just the reference and tap <b>✍️ Fill in verse text</b> to bring in the text from the Bible.</li>
       <li><b>Study</b>: the passage and topic (study guide), then Observation → Insight → Application → Prayer. Your earlier <b>QT</b> entries are kept under <b>Study</b>.</li>
       <li><b>Meditation</b>: what you meditated on from one verse.</li>
-      <li>Each of the Reading · Listening · Memory · Study · Meditation screens has <b>+ New entry</b> and <b>📒 View entries</b>. 📒 View entries shows all your entries by date, <b>with their full content</b>. Switch with the chips at the top; tap an entry to open and edit it.</li>
-      <li>The <b>All</b> chip in front of Reading · Listening · Memory · Study · Meditation shows every Word entry together, newest first. Each entry is labeled with its kind in 📒 View entries. <b>+ New Word entry</b> there starts as Reading; you can change the kind at the top of the entry.</li>
+      <li>Each of the Reading · Listening · Study · Memory · Meditation screens has <b>+ New entry</b> and <b>📒 View entries</b>. 📒 View entries shows all your entries by date, <b>with their full content</b>. Switch with the chips at the top; tap an entry to open and edit it.</li>
+      <li>The <b>All</b> chip in front of Reading · Listening · Study · Memory · Meditation shows every Word entry together, newest first. Each entry is labeled with its kind in 📒 View entries. <b>+ New Word entry</b> there starts as Reading; you can change the kind at the top of the entry.</li>
       <li><b>📖 Open in Bible</b> under the reference field opens that verse.</li>
-      <li>At the bottom of Reading · Listening · Memory · Study · Meditation entries, the <b>🔗 YouTube · link</b> box takes YouTube videos (sermons, worship songs) or web addresses. In YouTube tap <b>Share › Copy link</b>, then tap <b>📋 Paste</b> or long-press the box and paste. Put each address on its own line. YouTube addresses show a <b>preview picture</b> that opens in YouTube (the app) when tapped; other addresses show as a 🔗 link button. Entries with links get a ▶ (YouTube) or 🔗 mark in the list, and the links work in 📒 View entries too. Preview pictures need internet.</li></ul>`)}
+      <li>At the bottom of Reading · Listening · Study · Memory · Meditation entries, the <b>🔗 YouTube · link</b> box takes YouTube videos (sermons, worship songs) or web addresses. In YouTube tap <b>Share › Copy link</b>, then tap <b>📋 Paste</b> or long-press the box and paste. Put each address on its own line. YouTube addresses show a <b>preview picture</b> that opens in YouTube (the app) when tapped; other addresses show as a 🔗 link button. Entries with links get a ▶ (YouTube) or 🔗 mark in the list, and the links work in 📒 View entries too. Preview pictures need internet.</li></ul>`)}
   ${sec('🃏','Memory review',`
     <h4>Reviewing your own memory verses</h4>
     In the Word › Memory list, tap <b>🃏 Review</b> to see flashcards.
@@ -3005,7 +3005,7 @@ function guideHTML_EN(back){
       <li><b>📋 Copy</b> in the bar below copies the text with its reference and translation — paste it into a message or note.</li>
       <li><b>🖍 Color</b>: give verses you want to treasure a <b>color</b> (yellow · green · blue · pink · orange · purple) or an <b>emoji</b> (❤️ ⭐ 🙏 💡 ✝️ 🔥 😊 ❗ ❓ 👍 🕊️ 📌). The color fills the verse background and the emoji sits next to the verse number. Select several verses to mark them at once; ✕ removes it. Marks stay on the same verse in every translation and are included in backups.</li>
       <li><b>🧠 Learn</b>: adds the selected verses to <b>📚 Scripture memory › My verses</b> (category “M My verses”, topic “From my Bible reading”). Consecutive verses in a chapter become one entry (e.g. John 3:16-17). The Korean text is the KRV, the English text is the English Bible you’re reading (WEB · KJV). Verses already there aren’t added twice. You can also use <b>🧠 Add to my memory verses</b> in the 🖍 Color window.</li>
-      <li><b>📝 Write</b> puts the selected verses straight into a Basic Life note. In the window, tap a <b>Word</b> tag (Reading · Listening · Memory · Study · Meditation) or a <b>Prayer</b> tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag): a <b>new entry</b> with that tag opens with the reference and text already filled in, so you can go on writing what you learned or your prayer. If you close it without writing more, it is still saved with the verse (delete it with 🗑 if you don’t need it).</li>
+      <li><b>📝 Write</b> puts the selected verses straight into a Basic Life note. In the window, tap a <b>Word</b> tag (Reading · Listening · Study · Memory · Meditation) or a <b>Prayer</b> tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag): a <b>new entry</b> with that tag opens with the reference and text already filled in, so you can go on writing what you learned or your prayer. If you close it without writing more, it is still saved with the verse (delete it with 🗑 if you don’t need it).</li>
       <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty (e.g. Gemini, or a phone app), just paste it. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
       <li><b>✏️ Write my own question</b> (top of the AI window): change the default question to your own words, e.g. "Explain this passage to a 10-year-old." The verses you picked always go in front of it. Your question is saved and used every time until you tap <b>↺ Back to the default question</b>.</li>
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
@@ -3100,7 +3100,7 @@ function guideHTML_EN(back){
       <li>Switch between <b>Hymns · Readings</b> at the top, and type a <b>number</b> (e.g. 305) or <b>part of the title or words</b> in the search box. Press Enter to open the top result.</li>
       <li>Hymns are shown verse by verse in the same text size as the Bible. Use <b>‹ Prev · Next ›</b> to move, and <b>‹ List</b> or your phone's back button to return. In responsive readings the congregation's lines are in bold colour. <b>↻ Last opened</b> above the list reopens the last hymn you viewed.</li>
       <li><b>🎼 Scores</b>: in ⚙︎ Settings › 🎵 Hymnal, tap <b>🎼 Import a score file (.cmp · .zip)</b> and pick a zip of score images. Then switch between <b>Words · 🎼 Score</b> at the top of an open hymn. Hymn numbers come from the numbers in the image file names; hymns with several pages show them in order. <b>Tap the score to fill the whole screen</b>; <b>tap again</b> (or go back) to return. Scroll up and down for more pages. <b>🔍 Bigger</b> enlarges the score so you can slide it sideways. Your last choice of Words or Score is remembered. Scores work even without the lyrics file (find them by number). The score file stays on this phone only and is not backed up. If hymns are mismatched or you see “No score images found”, tell us what the message says.</li>
-      <li>Tap <b>📝 Write</b> at the top of an open hymn or reading, pick a Word tag (Reading · Listening · Memory · Study · Meditation) or a Prayer tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag), and a <b>new entry</b> opens with the number, title and all the words filled in. Delete the verses you don't need and go on writing what touched you or your prayer.</li>
+      <li>Tap <b>📝 Write</b> at the top of an open hymn or reading, pick a Word tag (Reading · Listening · Study · Memory · Meditation) or a Prayer tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag), and a <b>new entry</b> opens with the number, title and all the words filled in. Delete the verses you don't need and go on writing what touched you or your prayer.</li>
       <li>The hymnal file stays <b>on this phone only</b> — it is not part of the app or your backups. Hymn lyrics are copyrighted; use them for personal use only.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save a backup file (to move to another phone)</b> below <b>📥 Import a Bible</b>. All the Bibles you imported are saved as one .zip file in your <b>Downloads</b> folder (the same way as commentaries, dictionaries and the other cards). On the other phone, pick that .zip with <b>📥 Import a Bible</b> and your imported Bibles come back, list and all.</li>
@@ -3209,7 +3209,7 @@ function guideHTML(){
       <li>묵상 서재 · 설명서 맨 아래 <b>🏠 첫 화면으로</b>를 누르면 한 번에 첫 화면으로 가요.</li></ul>
     <h4>아래 탭</h4>
     🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
-    <ul><li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 암송 · 공부 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 60·180 · 📚 묵상 서재</li>
+    <ul><li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 60·180 · 📚 묵상 서재</li>
       <li><b>🙏 기도</b>: ✍️ 기도 노트 작성, 📒 기록 보기</li>
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
@@ -3252,10 +3252,10 @@ function guideHTML(){
       <li><b>암송</b>: 구절 주소 · 주제 · 본문. <b>✍️ 구절 본문 채우기</b>로 주소만 적으면 본문을 성경에서 가져와요.</li>
       <li><b>공부</b>: 공부한 본문 · 주제(교재)를 적고 관찰 → 깨달음 → 적용 → 기도 순서로 적어요. 예전에 적은 <b>QT</b> 기록은 <b>공부</b>에 그대로 들어 있어요.</li>
       <li><b>묵상</b>: 한 구절을 붙잡고 묵상한 내용.</li>
-      <li>읽기 · 듣기 · 암송 · 공부 · 묵상 화면마다 <b>+ 새 기록</b>과 <b>📒 기록 보기</b>가 있어요. 📒 기록 보기를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 칩으로 다른 항목으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
-      <li>읽기 · 듣기 · 암송 · 공부 · 묵상 앞의 <b>전체</b> 칩을 누르면 말씀 기록을 다섯 가지 모두 날짜순으로 한꺼번에 볼 수 있어요. 📒 기록 보기에서는 기록마다 종류(읽기 · 묵상 등)가 함께 표시돼요. 전체에서 <b>+ 새 말씀 기록</b>을 누르면 '읽기'로 열리고, 기록 위의 <b>종류</b>에서 바꿀 수 있어요.</li>
+      <li>읽기 · 듣기 · 공부 · 암송 · 묵상 화면마다 <b>+ 새 기록</b>과 <b>📒 기록 보기</b>가 있어요. 📒 기록 보기를 누르면 그동안 적은 기록을 날짜순으로 <b>내용까지 한꺼번에</b> 볼 수 있어요. 위의 칩으로 다른 항목으로 바꿔 보고, 기록을 누르면 바로 열려 고칠 수 있어요.</li>
+      <li>읽기 · 듣기 · 공부 · 암송 · 묵상 앞의 <b>전체</b> 칩을 누르면 말씀 기록을 다섯 가지 모두 날짜순으로 한꺼번에 볼 수 있어요. 📒 기록 보기에서는 기록마다 종류(읽기 · 묵상 등)가 함께 표시돼요. 전체에서 <b>+ 새 말씀 기록</b>을 누르면 '읽기'로 열리고, 기록 위의 <b>종류</b>에서 바꿀 수 있어요.</li>
       <li>주소 칸 아래 <b>📖 성경에서 열기</b>로 그 구절을 바로 열어요.</li>
-      <li>읽기 · 듣기 · 암송 · 공부 · 묵상 기록 맨 아래 <b>🔗 유튜브 · 링크</b> 칸에 유튜브 설교 · 찬양 영상이나 웹 주소를 넣을 수 있어요. 유튜브에서 <b>공유 › 링크 복사</b>를 한 뒤 <b>📋 붙여 넣기</b>를 누르거나 칸을 길게 눌러 붙여 넣으세요. 여러 개는 줄을 바꿔 적어요. 유튜브 주소는 <b>미리보기 그림</b>으로 보이고, 누르면 유튜브(앱)에서 열려요. 다른 주소는 🔗 링크 단추로 보여요. 링크가 있는 기록은 목록에 ▶(유튜브) · 🔗 표시가 붙고, 📒 기록 보기에서도 바로 눌러 볼 수 있어요. 미리보기 그림은 인터넷이 될 때 보여요.</li></ul>`)}
+      <li>읽기 · 듣기 · 공부 · 암송 · 묵상 기록 맨 아래 <b>🔗 유튜브 · 링크</b> 칸에 유튜브 설교 · 찬양 영상이나 웹 주소를 넣을 수 있어요. 유튜브에서 <b>공유 › 링크 복사</b>를 한 뒤 <b>📋 붙여 넣기</b>를 누르거나 칸을 길게 눌러 붙여 넣으세요. 여러 개는 줄을 바꿔 적어요. 유튜브 주소는 <b>미리보기 그림</b>으로 보이고, 누르면 유튜브(앱)에서 열려요. 다른 주소는 🔗 링크 단추로 보여요. 링크가 있는 기록은 목록에 ▶(유튜브) · 🔗 표시가 붙고, 📒 기록 보기에서도 바로 눌러 볼 수 있어요. 미리보기 그림은 인터넷이 될 때 보여요.</li></ul>`)}
   ${sec('🃏','암송 복습',`
     <h4>내가 기록한 암송 구절 복습</h4>
     말씀 › 암송 목록에서 <b>🃏 복습</b>을 누르면 카드가 나와요.
@@ -3342,7 +3342,7 @@ function guideHTML(){
       <li>아래 막대의 <b>📋 복사</b>: 본문과 장절(번역본 이름 포함)이 복사돼요. 카톡 · 문자 · 메모에 붙여 넣으세요.</li>
       <li><b>🖍 표시</b>: 마음에 간직하고 싶은 구절에 <b>색</b>(노랑 · 초록 · 파랑 · 분홍 · 주황 · 보라)을 칠하거나 <b>이모티콘</b>(❤️ ⭐ 🙏 💡 ✝️ 🔥 😊 ❗ ❓ 👍 🕊️ 📌)을 붙여요. 색은 구절 바탕에, 이모티콘은 절 번호 옆에 보여요. 여러 구절을 골라 한꺼번에 칠할 수 있고, ✕를 누르면 지워져요. 역본을 바꿔도 같은 절에 그대로 보이고, 백업 파일에도 들어가요.</li>
       <li><b>🧠 암송</b>: 고른 구절을 <b>📚 성경암송 › 내 구절</b>로 모아요(분류 ‘M 내 구절’, 주제 ‘성경에서 모은 구절’). 한 장 안에서 이어진 구절은 한 구절로 묶여요(예: 요3:16-17). 한글은 개역개정, 영어는 보고 있는 영어 성경(WEB · KJV) 본문이 들어가요. 이미 모은 구절은 다시 들어가지 않아요. 🖍 표시 창의 <b>🧠 내 암송 구절에 모으기</b>로도 모을 수 있어요.</li>
-      <li><b>📝 노트</b>: 고른 구절을 베이식 Life 노트에 바로 적어요. 창에서 <b>말씀</b>(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 <b>기도</b>(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 중 하나를 누르면, 그 태그로 <b>새 기록</b>이 열리고 장절과 본문이 미리 들어가 있어요. 이어서 깨달은 점이나 기도를 적으면 돼요. 아무것도 적지 않고 닫아도 구절이 든 기록으로 저장돼요(필요 없으면 🗑로 지워요).</li>
+      <li><b>📝 노트</b>: 고른 구절을 베이식 Life 노트에 바로 적어요. 창에서 <b>말씀</b>(읽기 · 듣기 · 공부 · 암송 · 묵상)이나 <b>기도</b>(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 중 하나를 누르면, 그 태그로 <b>새 기록</b>이 열리고 장절과 본문이 미리 들어가 있어요. 이어서 깨달은 점이나 기도를 적으면 돼요. 아무것도 적지 않고 닫아도 구절이 든 기록으로 저장돼요(필요 없으면 🗑로 지워요).</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면(Gemini나 폰 앱) 붙여 넣으면 돼요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
       <li><b>✏️ 질문 직접 쓰기</b>(AI 창 맨 위): 기본 질문 대신 내가 쓴 질문으로 물을 수 있어요. 예) "이 본문을 초등학생도 알아듣게 설명해 주세요." 고른 구절은 늘 질문 앞에 함께 들어가요. 쓴 질문은 저장되어 다음에도 그대로 쓰이고, <b>↺ 기본 질문으로 되돌리기</b>를 누르면 다시 기본 질문이 돼요.</li>
       <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요.
@@ -3440,7 +3440,7 @@ function guideHTML(){
       <li>위의 <b>찬송가 · 교독문</b>으로 바꾸고, 찾기 칸에 <b>장 번호</b>(예: 305)나 <b>제목 · 가사 일부</b>(예: 은혜 놀라워)를 적으면 바로 찾아요. 찾기 칸에서 완료(엔터)를 누르면 맨 위 찬송이 열려요.</li>
       <li>찬송가는 절마다 나뉘어 성경과 같은 글자 크기로 보여요. <b>‹ 이전 · 다음 ›</b>으로 넘기고, <b>‹ 목록</b>이나 폰의 뒤로 가기로 목록에 돌아가요. 교독문의 회중이 읽는 부분은 굵은 색 글씨로 보여요. 목록 위 <b>↻ 최근에 본 곳</b>으로 마지막에 본 찬송을 다시 열어요.</li>
       <li><b>🎼 악보</b>: ⚙︎ 설정의 🎵 찬송가 카드에서 <b>🎼 악보 파일 가져오기 (.cmp · .zip)</b>로 악보 그림이 든 압축 파일을 고르면, 찬송가를 열었을 때 위의 <b>가사 · 🎼 악보</b>로 바꿔 볼 수 있어요. 그림 파일 이름에 있는 숫자로 장을 맞추고, 한 장이 여러 쪽이면 차례로 보여요. <b>악보 그림을 누르면 폰 화면 전체</b>로 크게 보이고, <b>다시 누르면</b>(또는 뒤로 가기) 원래대로 돌아와요. 여러 쪽이면 위아래로 밀어 봐요. <b>🔍 크게</b>를 누르면 악보가 커지고 옆으로 밀어 볼 수 있어요. 마지막에 고른 가사 · 악보 보기는 다음에도 그대로예요. 가사 파일 없이 악보만 가져와도 장 번호로 찾아볼 수 있어요. 악보 파일도 이 폰에만 저장되고 백업에는 들어가지 않아요. 장이 어긋나거나 「악보 그림을 찾지 못했어요」가 나오면 그 안내 문구를 알려 주세요.</li>
-      <li>찬송가 · 교독문을 연 화면 위의 <b>📝 노트에 적기</b>를 누르면 말씀(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 기도(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 태그를 골라, 장 번호 · 제목과 가사 전체가 들어간 <b>새 기록</b>을 열어요. 필요 없는 절은 지우고 은혜받은 점이나 기도를 이어서 적으면 돼요.</li>
+      <li>찬송가 · 교독문을 연 화면 위의 <b>📝 노트에 적기</b>를 누르면 말씀(읽기 · 듣기 · 공부 · 암송 · 묵상)이나 기도(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 태그를 골라, 장 번호 · 제목과 가사 전체가 들어간 <b>새 기록</b>을 열어요. 필요 없는 절은 지우고 은혜받은 점이나 기도를 이어서 적으면 돼요.</li>
       <li>찬송가 파일은 <b>이 폰에만</b> 저장되고 앱이나 백업 파일에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면, 내가 가져온 성경이 모두 .zip 파일 하나로 <b>다운로드 폴더</b>에 저장돼요(주석 · 사전 등 다른 카드와 같은 방식). 다른 폰에서는 <b>📥 성경책 가져오기</b>로 그 .zip을 고르면 가져온 성경이 목록까지 그대로 들어와요.</li>
