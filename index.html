@@ -385,7 +385,13 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 
 #appNote .brow{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 #appNote .brow .dict{margin:0}
-#appNote .bplan.memo60{padding:14px 13px}#appNote .bplan.memo60 b{font-size:18px}#appNote .bplan.memo60 .mut{font-size:15px;white-space:nowrap}
+#appNote .bplan.memo60{display:flex;align-items:center;gap:12px;padding:12px 13px;background:linear-gradient(135deg,#eef4fc,#f7fafe);border-color:#d3e1f3}
+#appNote .bplan.memo60 .mmic{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,#2f6db5,#5a93d8);box-shadow:0 3px 8px rgba(47,109,181,.3);display:grid;place-items:center}
+#appNote .bplan.memo60 .mmic svg{width:34px;height:34px}
+#appNote .bplan.memo60 .mmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#appNote .bplan.memo60 b{font-size:17.5px;color:#1f3f66}
+#appNote .bplan.memo60 small{font-size:12.5px;color:#6b7c90}
+#appNote .bplan.memo60 .mmgo{font-size:24px;color:#8aa3c0;line-height:1}
 #appNote .bplan{margin-top:10px;background:#f4f7fb;border:1px solid #dde6f1;border-radius:12px;padding:9px 11px;cursor:pointer}
 
 /* ===== 말씀 보기 ===== */
@@ -1100,7 +1106,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.125',
+  version:'2.3.126',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1359,7 +1365,7 @@ Object.assign(D, {
 /* ── 분야 설명 · 메뉴 ── */
 '날마다 말씀을 읽고, 외우고, 묵상하며 삶에 적용합니다.':'Read, memorize and meditate on the Word every day, and apply it to life.',
 '읽기':'Reading','듣기':'Listening','암송':'Memory','QT':'QT','공부':'Study','묵상':'Meditation',
-'📜 성경 읽기':'📜 Read the Bible','📅 오늘 읽기표':'📅 Today’s reading plan','🃏 성경암송 60·180':'🃏 Scripture memory 60·180','📚 묵상 서재 (명설교·절기)':'📚 Devotional library (sermons · seasons)',
+'📜 성경 읽기':'📜 Read the Bible','📅 오늘 읽기표':'📅 Today’s reading plan','🃏 성경암송 복습':'🃏 Scripture memory review','📚 묵상 서재 (명설교·절기)':'📚 Devotional library (sermons · seasons)',
 '찬양 · 자백 · 감사 · 중보 · 간구로 하나님께 나아갑니다.':'Come to God with praise, confession, thanksgiving, intercession and petition.',
 '찬양':'Praise','자백':'Confession','감사':'Thanksgiving','중보':'Intercession','간구':'Petition',
 '복음을 전한 사람, 나눈 내용, 반응과 다음 걸음을 기록합니다.':'Record who you shared the gospel with, what you shared, how they responded and the next step.',
@@ -1410,7 +1416,7 @@ Object.assign(D, {
 '책 표지, 밑줄 그은 페이지, 메모를 사진으로 남겨 보세요.':'Take photos of the cover, underlined pages or your notes.',
 '녹음 중':'Recording','● 녹음 시작':'● Start recording','■ 녹음 끝내기':'■ Stop recording','▶ 듣기':'▶ Play','■ 정지':'■ Stop','듣는 중… 말씀해 주세요':'Listening… please speak','받아쓰는 중…':'Transcribing…','■ 받아쓰기 끝':'■ Stop dictation',
 /* ── 목록 ── */
-'🃏 복습':'🃏 Review','📚 성경암송 60 · 180구절 복습':'📚 Review Scripture memory 60 · 180','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','✏️ 펜 · 형광펜 기록':'✏️ Pen · highlighter marks','펜 · 형광펜으로 그은 절은 읽음으로 표시':'Mark verses I draw on with the pen · highlighter as read','🗑 저장된 펜 · 형광펜 모두 지우기':'🗑 Erase all saved pen · highlighter marks','성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.':'With ✏️ Pen › 📌 Keep turned on at the bottom of the Bible, what you draw is saved for each chapter. Highlights follow the letters you colored and pen marks follow their verse, so they stay in place when the text size changes. Use 🗑 in the pen bar to erase one chapter, or the 🧽 eraser for a single mark.','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
+'🃏 복습':'🃏 Review','열기 ›':'Open ›','기도 중':'Praying','📒 기록 보기':'📒 View entries','📒 읽기 기록':'📒 Reading entries','📒 QT 기록':'📒 QT entries','📒 묵상 기록':'📒 Meditation entries','🖨 인쇄 · PDF · 필사':'🖨 Print · PDF · Copying sheets','✏️ 펜 · 형광펜 기록':'✏️ Pen · highlighter marks','펜 · 형광펜으로 그은 절은 읽음으로 표시':'Mark verses I draw on with the pen · highlighter as read','🗑 저장된 펜 · 형광펜 모두 지우기':'🗑 Erase all saved pen · highlighter marks','성경 화면 아래 ✏️ 펜 › 📌 남기기를 켜고 그린 것은 장마다 저장돼요. 형광펜은 칠한 글자를, 펜은 그린 절을 따라가서 글자 크기가 바뀌어도 맞춰 보여요. 한 장만 지우려면 펜 막대의 🗑, 하나만 지우려면 🧽 지우개를 써요.':'With ✏️ Pen › 📌 Keep turned on at the bottom of the Bible, what you draw is saved for each chapter. Highlights follow the letters you colored and pen marks follow their verse, so they stay in place when the text size changes. Use 🗑 in the pen bar to erase one chapter, or the 🧽 eraser for a single mark.','🖨 성경 본문 인쇄 · PDF 만들기':'🖨 Print the Bible text · make a PDF','장 · 여러 장 · 책 전체를 글꼴 · 크기 · 자간 · 줄 간격 · 절 번호 · 줄 바꿈을 맞춰 인쇄하거나 PDF로 저장해요. 필사용(절 아래 빈 줄 · 흐린 글씨 따라 쓰기 · 오른쪽 쓰기 칸)도 만들 수 있고, PDF를 다른 앱으로 보낼 수 있어요.':'Print a chapter, several chapters or a whole book — choose the font, size, letter spacing, line spacing, verse numbers and line breaks — or save it as a PDF. You can also make copying sheets (blank lines under each verse, faint text to trace over, or a writing column on the right) and send the PDF to another app.','📒 말씀 기록':'📒 Word entries','📒 듣기 기록':'📒 Listening entries','📒 암송 기록':'📒 Memory entries','📒 공부 기록':'📒 Study entries','📒 교제 기록':'📒 Fellowship entries','📒 증거 기록':'📒 Witness entries','📒 양육 기록':'📒 Discipling entries','📒 일기 기록':'📒 Diary entries','📒 독서 기록':'📒 Reading log','관찰':'Observation','깨달음':'Insight','적용':'Application','📱 전체 화면':'📱 Full screen','켜기':'On','전체 화면을 켰어요':'Full screen on','전체 화면을 껐어요':'Full screen off','응답받음':'Answered','✍️ 기도 노트 작성':'✍️ Write a prayer','태그':'Tag','태그 없음':'No tag','🔍 기도노트 검색':'🔍 Search prayers','🙏 최근 기도노트':'🙏 Latest prayer','기도노트 ›':'Prayer journal ›','아직 기도 노트가 없어요.':'No prayers yet.','기도 제목과 내용을 적고, 찬양 · 자백 · 감사 · 중보 · 간구 태그를 붙여요.':'Write your prayer and tag it: adoration, confession, thanksgiving, intercession or petition.','예) 가족, 진로, 감사한 일':'e.g. family, my future, something I’m thankful for','기도노트와 응답':'Prayer journal and answers',
 '아직 기록이 없어요':'No entries yet','아직 기록이 없어요.':'No entries yet.','검색 결과가 없어요':'No results',
 /* ── 백업 알림 ── */
 '💾 아직 백업한 적이 없어요':'💾 You haven’t backed up yet','기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.':'Your entries exist only on this device. Send a backup file to messenger, Drive or email.',
@@ -2022,7 +2028,7 @@ function menuLinks(c){
   let L = C.subs.length ? (c==='word'?[['all','전체'],...C.subs]:C.subs).map(([s,n]) => [n,'gosub',`${c}|${s}`]) : [[`${C.icon} ${C.name} 기록 보기`,'gosub',`${c}|`]];
   const nw=[`+ 새 ${C.name} 기록`,'new',`${c}|${C.subs.length?(S.sub[c]==='all'?'read':S.sub[c]):''}`,1];
   if(C.subs.length) L.push(nw); else L.unshift(nw);   // 교제 · 증거 · 양육: 새 기록이 왼쪽
-  if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']);
+  if(c==='word') L.push(['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 복습','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']);
   return L;
 }
 function renderMenu(){
@@ -2432,7 +2438,7 @@ function renderCat(c){
     : c==='reading' ? `<button class="btn primary grow" data-a="new" data-v="reading|">📚 오늘 읽은 책 기록</button>`
     : `<button class="btn primary grow" data-a="new" data-v="${c}|${sub==='all'?'read':sub}">+ 새 ${sub&&sub!=='all'?subName(c,sub):C.name} 기록</button>`;
   /* 위쪽 글자 메뉴(말씀▾ 기도▾ …)를 없앤 대신, 그 메뉴에 있던 바로가기를 아래 탭 화면에 모았어요 */
-  const ql = c==='word' ? [['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 60·180','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']]
+  const ql = c==='word' ? [['📜 성경 읽기','tab','bible'],['📅 오늘 읽기표','bplan',today()],['🃏 성경암송 복습','memo60',''],['📚 묵상 서재 (명설교·절기)','lib','']]
     : c==='diary' ? [['📅 달력 · 날짜 메모','cal','']]
     : c==='reading' ? menuLinks('reading').filter(x=>x[1]==='readcont') : [];
   h += `<div class="row mt">${prim}
@@ -2874,7 +2880,7 @@ function guideHTML_EN(back){
       <li><b>🏠 Back to Home</b> at the bottom of the library and this guide goes straight to the home screen.</li></ul>
     <h4>Bottom tabs</h4>
     🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each area. Everything for an area is gathered on its page.
-    <ul><li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory 60·180 · 📚 Meditation library</li>
+    <ul><li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
@@ -2927,8 +2933,8 @@ function guideHTML_EN(back){
     <ul><li>Choose <b>Reference → Text</b> or <b>Text → Reference</b>.</li>
       <li>Tap the card to see the answer. <b>Got it ✓</b> counts a review; <b>Again</b> moves it back.</li>
       <li>If the verse has a recording, play it with 🔊. Less-reviewed verses come first.</li></ul>
-    <h4>📚 Scripture memory 60 · 180</h4>
-    Open it from Word › 🃏 Scripture memory 60·180 in the top row.
+    <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
+    Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
       <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
       <li><b>Swipe the card left/right</b> for the previous · next verse (◀ ▶ also work).</li>
@@ -3212,7 +3218,7 @@ function guideHTML(){
       <li>묵상 서재 · 설명서 맨 아래 <b>🏠 첫 화면으로</b>를 누르면 한 번에 첫 화면으로 가요.</li></ul>
     <h4>아래 탭</h4>
     🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
-    <ul><li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 60·180 · 📚 묵상 서재</li>
+    <ul><li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
       <li><b>🙏 기도</b>: ✍️ 기도 노트 작성, 📒 기록 보기</li>
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
@@ -3265,8 +3271,8 @@ function guideHTML(){
     <ul><li><b>주소 → 본문</b> 또는 <b>본문 → 주소</b> 방식을 골라요.</li>
       <li>카드를 누르면 정답이 보여요. <b>외웠어요 ✓</b>를 누르면 복습 횟수가 올라가고, <b>다시 하기</b>는 뒤로 미뤄요.</li>
       <li>그 구절에 녹음이 있으면 🔊 로 들어요. 적게 복습한 구절이 먼저 나와요.</li></ul>
-    <h4>📚 성경암송 60 · 180구절</h4>
-    맨 윗줄 말씀 › 🃏 성경암송 60·180에서 열어요.
+    <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
+    아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
       <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (◀ ▶ 버튼도 돼요)</li>
       <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
@@ -3843,7 +3849,7 @@ function planHTML(d){
 }
 function memoCard(){
   const s = HUB.memo && HUB.memo.stats(); if(!s) return '';
-  return `<div class="bplan memo60" data-a="memo60"><div class="row between"><b>📚 성경암송 60 · 180구절 복습</b><span class="mut" style="font-size:22px">›</span></div></div>`;
+  return `<div class="bplan memo60" data-a="memo60" data-noi18n><span class="mmic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="8" width="19" height="25" rx="4" transform="rotate(-10 16.5 20.5)" fill="#fff" fill-opacity=".45"/><rect x="13" y="6" width="19" height="25" rx="4" fill="#fff"/><path d="M17.5 13.5h10M17.5 18h10M17.5 22.5h6" stroke="#2f6db5" stroke-width="2.2" stroke-linecap="round"/><circle cx="31" cy="30" r="7" fill="#f2b632" stroke="#fff" stroke-width="2"/><path d="m27.8 30 2.2 2.2 4-4.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mmt"><b>${HUB.en?'Scripture memory review':'성경암송 복습'}</b><small>${HUB.en?'60 · 180 verses · My verses':'60 · 180구절 · 내 구절'}</small></span><span class="mmgo">›</span></div>`;
 }
 function refBtns(r,fd){
   if(!((r.cat==='word'&&fd.k==='ref')||(r.cat==='fellow'&&fd.k==='word'))) return '';
@@ -5363,7 +5369,9 @@ function memTextOf(B,g){ const ch=B&&B[g.b]&&B[g.b][g.c-1]; if(!ch) return ''; r
 function memAdd(keys){ if(!HUB.memo||!HUB.memo.add){ toast(TT('암송 앱을 열지 못했어요','Couldn’t reach the memory app')); return; }
   const enB=TRID==='web'||TRID==='kjv'?BIBLE:(PARB.web||PARB.kjv||null); let n=0, dup=0;
   for(const g of memGroups(keys)){ const r=memRefOf(g), x=memTextOf(BASE,g)||memTextOf(BIBLE,g), e=enB?memTextOf(enB,g):'';
-    if(!x) continue; if(HUB.memo.add(r,x,e,TT('성경에서 모은 구절','From my Bible reading'))) n++; else dup++; }
+    if(!x) continue; const ok=HUB.memo.add(r,x,e,TT('성경에서 모은 구절','From my Bible reading'));
+    if(ok==='full'){ toast(TT('⚠️ 폰의 저장 공간이 가득 차서 내 구절에 저장하지 못했어요. 암송 앱의 배경 그림이나 첫 화면 로고를 줄이거나 지운 뒤 다시 해 주세요.','⚠️ Couldn’t save — this phone’s app storage is full. Remove or shrink the memory-app background picture or the home logo, then try again.'),6000); return; }
+    if(ok) n++; else dup++; }
   toast(n?TT(`🧠 ${n}구절을 📚 성경암송 › 내 구절에 모았어요`+(dup?` (${dup}구절은 이미 있어요)`:''),`🧠 Added ${n} to 📚 Memory › My verses`+(dup?` (${dup} already there)`:'')):TT('이미 내 암송 구절에 있어요','Already in my memory verses'),3500); }
 
 /* 🖨 인쇄 · PDF · 필사: 장 · 여러 장 · 책 · 고른 구절을 종이 모양으로 꾸며 인쇄하거나, PDF 파일로 만들어 저장 · 다른 앱으로 보내요 */
@@ -8066,7 +8074,7 @@ const RAW2=`1A1|예수님의 신성|요1:1,14|태초에 말씀이 계시니라 �
 const B1=RAW2.split('\n').map((l,i)=>{const[k,t,r,x,e]=l.split('|');return{i:100+i,c:k[0],code:k.slice(0,2)+'-'+k.slice(2),t,r,x,e:e||'',sr:'180'}});
 const B0=RAW.split('\n').map((l,i)=>{const[c,t,r,x,e]=l.split('|');return{i,c:c[0],code:c[0]+'-'+c[1],t,r,x,e,sr:'60'}});
 let U=[];try{U=JSON.parse(localStorage.getItem('u61')||'[]')}catch(e){}
-const su=()=>{try{localStorage.setItem('u61',JSON.stringify(U))}catch(e){}};
+const su=()=>{try{localStorage.setItem('u61',JSON.stringify(U));return true}catch(e){return false}};   // 저장 공간이 가득 차면 false
 const V=[];
 const CAT={A:'새로운 삶',B:'그리스도를 전파함',C:'하나님을 의뢰함',D:'그리스도 제자의 자격',E:'그리스도를 닮아감',uM:'내 구절',1:'하나님을 알아감',2:'사랑 안에서 자라감',3:'믿음 안에서 자라감',4:'승리 안에서 행함',5:'그리스도를 증거함'};
 let CN={};try{CN=JSON.parse(localStorage.getItem('c61')||'{}')}catch(e){}
@@ -8182,7 +8190,7 @@ HUB.memo={
     return [L[2*k%len],L[(2*k+1)%len]].map(v=>this.info(v,L))},
   open(i){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();HUB.showApp('memo');window.scrollTo(0,0)},
   has(r){const n=s=>String(s).replace(/\s/g,'');return U.some(u=>n(u.r)===n(r))},
-  add(r,x,e,t){if(this.has(r))return false;ad1('uM',t||'내가 추가한 구절',r,x,e||'');su();rb2();R();return true},
+  add(r,x,e,t){if(this.has(r))return false;ad1('uM',t||'내가 추가한 구절',r,x,e||'');if(!su()){U.pop();rb2();R();return 'full'}rb2();R();return true},   // 'full': 폰 저장 공간이 가득 차 저장 못 함
   stats(){const o={};for(const sr of ['60','180','U']){const L=V.filter(v=>v.sr==sr);o[sr]={n:L.length,d:L.filter(v=>M[v.i]).length}}return o},
   exportData(){const ls={};for(const k of MEMO_KEYS){const v=localStorage.getItem(k);if(v!=null)ls[k]=v}return {app:'memorize60',ls}},
   importData(d){const ls=(d&&d.ls)||{},J=s=>{try{return JSON.parse(s)}catch(e){return null}};
