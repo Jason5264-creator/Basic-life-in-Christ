@@ -1077,7 +1077,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.113',
+  version:'2.3.114',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3078,7 +3078,7 @@ function guideHTML_EN(back){
       <li>Tap <b>📝 Write</b> at the top of an open hymn or reading, pick a Word tag (Reading · Listening · Memory · Study · Meditation) or a Prayer tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag), and a <b>new entry</b> opens with the number, title and all the words filled in. Delete the verses you don't need and go on writing what touched you or your prayer.</li>
       <li>The hymnal file stays <b>on this phone only</b> — it is not part of the app or your backups. Hymn lyrics are copyrighted; use them for personal use only.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
-    <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save my imported Bibles as files</b> below <b>📥 Import a Bible</b>. Each Bible you imported is saved as a txt file to your <b>Downloads</b> folder.</li>
+    <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save a backup file (to move to another phone)</b> below <b>📥 Import a Bible</b>. All the Bibles you imported are saved as one .zip file in your <b>Downloads</b> folder (the same way as commentaries, dictionaries and the other cards). On the other phone, pick that .zip with <b>📥 Import a Bible</b> and your imported Bibles come back, list and all.</li>
       <li><b>Save one at a time</b>: every translation in the list — the built-in ones (개역개정 · KJV · WEB · Bengali IRV) and the ones you imported — has its own <b>💾</b> button. Tap it to save just that translation as a txt file.</li>
       <li>On a phone, tap <b>[Download]</b> if a Download prompt appears, and <b>[Allow]</b> if asked about multiple downloads.</li>
       <li>Keep them on your computer or new phone and pick them in <b>📥 Import a Bible</b> — the name and section headings come back. You can pick several files at once; each gets its own preview.</li>
@@ -3086,7 +3086,7 @@ function guideHTML_EN(back){
     <h4>What doesn't work</h4>
     <ul><li><b>Locked (paid / copyrighted) modules</b>: theWord .ontx · .otx · .ntx and encrypted e-Sword modules can't be read.</li>
       <li>Old e-Sword <b>.bbl</b> (version 8 or earlier), and commentary or dictionary modules (they aren't Bible text).</li>
-      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). To keep a copy, use <b>💾 Save my imported Bibles as files</b> above, or the <b>💾</b> next to each translation to save just one.</li></ul>
+      <li>Imported Bibles are stored <b>on this phone only</b> (not in backup files). To keep a copy, use <b>💾 Save a backup file</b> above, or the <b>💾</b> next to each translation to save just one (txt).</li></ul>
     <div class="tip">💡 Please use only freely available Bibles, for personal devotion. Copyrighted translations may be used only with the rights holder's permission.</div>`)}
   ${sec('📲','Install as an app',`
     Address: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
@@ -3122,8 +3122,8 @@ function guideHTML_EN(back){
       <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
     <h4>Other buttons</h4>
     <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included). On Android a <b>Download</b> prompt appears at the bottom — tap <b>[Download]</b> to save it to your Downloads folder.</li>
-      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be kept as files with <b>💾 Save my imported Bibles as files</b> (or the <b>💾</b> next to each translation) in 📜 Bible › ⚙︎ Settings.</li>
-      <li><b>Moving your added files</b>: your <b>📚 commentaries · 🎵 hymnal (🎼 scores) · 📖 dictionaries · 🔤 word analysis</b> aren’t in the full backup either (large, copyrighted files). In 📜 Bible › ⚙︎ Settings, each card has <b>💾 Save a backup file (to move to another phone)</b>, which saves that card’s files as one .zip in Downloads. On the other phone, pick the .zip with the same card’s <b>📥 import</b> button and everything comes back (any card’s import button works — it goes to the right place). Imported commentaries are now also included in the full backup, list and all.</li>
+      <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be moved with <b>💾 Save a backup file (to move to another phone)</b> in the Translation card of 📜 Bible › ⚙︎ Settings (or the <b>💾</b> next to each translation).</li>
+      <li><b>Moving your added files</b>: your <b>📥 imported Bibles · 📚 commentaries · 🎵 hymnal (🎼 scores) · 📖 dictionaries · 🔤 word analysis</b> aren’t in the full backup either (large, copyrighted files). In 📜 Bible › ⚙︎ Settings, each card has <b>💾 Save a backup file (to move to another phone)</b>, which saves that card’s files as one .zip in Downloads. On the other phone, pick the .zip with the same card’s <b>📥 import</b> button and everything comes back (any card’s import button works — it goes to the right place). Imported commentaries are now also included in the full backup, list and all.</li>
       <li>If <b>📤 Send backup now</b> doesn't open the share sheet and the button changes to <b>“Ready — tap again to share”</b>, just tap it once more.</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
@@ -3418,7 +3418,7 @@ function guideHTML(){
       <li>찬송가 · 교독문을 연 화면 위의 <b>📝 노트에 적기</b>를 누르면 말씀(읽기 · 듣기 · 암송 · 공부 · 묵상)이나 기도(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 태그를 골라, 장 번호 · 제목과 가사 전체가 들어간 <b>새 기록</b>을 열어요. 필요 없는 절은 지우고 은혜받은 점이나 기도를 이어서 적으면 돼요.</li>
       <li>찬송가 파일은 <b>이 폰에만</b> 저장되고 앱이나 백업 파일에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
-    <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 가져온 성경 모두 저장</b>을 누르면, 내가 가져온 성경이 하나씩 txt 파일로 <b>다운로드 폴더</b>에 저장돼요.</li>
+    <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면, 내가 가져온 성경이 모두 .zip 파일 하나로 <b>다운로드 폴더</b>에 저장돼요(주석 · 사전 등 다른 카드와 같은 방식). 다른 폰에서는 <b>📥 성경책 가져오기</b>로 그 .zip을 고르면 가져온 성경이 목록까지 그대로 들어와요.</li>
       <li><b>하나씩 저장</b>: 번역본 목록의 역본마다 <b>💾</b> 버튼이 있어요. 앱에 들어 있는 역본(개역개정 · KJV · WEB · 방글라 IRV)도, 내가 가져온 성경도 그 역본 하나만 txt 파일로 저장해요.</li>
       <li>폰에서는 "다운로드" 창이 뜨면 <b>[다운로드]</b>를, "여러 파일 다운로드" 허용을 물으면 <b>[허용]</b>을 눌러요.</li>
       <li>컴퓨터나 새 폰으로 옮겨 두었다가 <b>📥 성경책 가져오기</b>로 고르면 이름 · 소제목까지 그대로 다시 들어와요. 여러 파일을 한꺼번에 골라도 하나씩 미리보기가 나와요.</li>
@@ -3426,7 +3426,7 @@ function guideHTML(){
     <h4>안 되는 것</h4>
     <ul><li><b>잠긴(유료 · 저작권) 모듈</b>: theWord의 .ontx · .otx · .ntx, 암호가 걸린 e-Sword 모듈은 읽을 수 없어요.</li>
       <li>예전 e-Sword <b>.bbl</b>(버전 8 이하), 주석 · 사전 모듈은 성경 본문이 아니라서 안 돼요.</li>
-      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 파일로 보관하려면 위의 <b>💾 가져온 성경 모두 저장</b>이나, 역본마다 있는 <b>💾</b>로 하나씩 저장해요.</li></ul>
+      <li>가져온 성경은 <b>이 폰에만</b> 저장돼요 (백업 파일에는 들어가지 않아요). 파일로 보관하려면 위의 <b>💾 백업 파일로 저장</b>이나, 역본마다 있는 <b>💾</b>로 하나씩(txt) 저장해요.</li></ul>
     <div class="tip">💡 무료로 공개된 성경만 개인 묵상용으로 써 주세요. 저작권이 있는 번역본은 권리자가 허락한 경우에만 쓸 수 있어요.</div>`)}
   ${sec('📲','앱으로 설치',`
     주소: <b>jason5264-creator.github.io/Basic-life-in-Christ</b>
@@ -3462,8 +3462,8 @@ function guideHTML(){
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
     <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요) 안드로이드에서는 화면 아래 <b>다운로드</b> 창이 뜨는데, 거기서 <b>[다운로드]</b>를 눌러야 폰의 다운로드 폴더에 저장돼요.</li>
-      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정의 <b>💾 가져온 성경 모두 저장</b>(또는 역본마다 있는 <b>💾</b>)으로 따로 보관할 수 있어요.</li>
-      <li><b>넣은 파일 옮기기</b>: 내가 넣은 <b>📚 주석 · 🎵 찬송가(🎼 악보) · 📖 내 사전 · 🔤 원전 분해</b>도 전체 백업에는 들어가지 않아요(크고 저작권이 있는 파일이라서요). 📜 성경 › ⚙︎ 설정의 각 카드에 있는 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면 그 카드의 파일이 .zip 하나로 다운로드 폴더에 저장돼요. 다른 폰에서는 같은 카드의 <b>📥 가져오기</b> 단추로 그 .zip을 고르면 그대로 들어와요(다른 카드의 가져오기 단추로 골라도 알아서 제자리에 들어가요). 가져온 주석은 이제 전체 백업에도 목록까지 함께 들어가요.</li>
+      <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정 번역본 칸의 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>(또는 역본마다 있는 <b>💾</b>)으로 따로 옮길 수 있어요.</li>
+      <li><b>넣은 파일 옮기기</b>: 내가 넣은 <b>📥 가져온 성경 · 📚 주석 · 🎵 찬송가(🎼 악보) · 📖 내 사전 · 🔤 원전 분해</b>도 전체 백업에는 들어가지 않아요(크고 저작권이 있는 파일이라서요). 📜 성경 › ⚙︎ 설정의 각 카드에 있는 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면 그 카드의 파일이 .zip 하나로 다운로드 폴더에 저장돼요. 다른 폰에서는 같은 카드의 <b>📥 가져오기</b> 단추로 그 .zip을 고르면 그대로 들어와요(다른 카드의 가져오기 단추로 골라도 알아서 제자리에 들어가요). 가져온 주석은 이제 전체 백업에도 목록까지 함께 들어가요.</li>
       <li><b>📤 바로 보내기</b>를 눌렀는데 보내기 창이 안 뜨고 버튼이 <b>"준비됐어요 — 한 번 더 눌러 보내기"</b>로 바뀌면, 한 번 더 누르면 돼요.</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
@@ -6630,8 +6630,8 @@ document.addEventListener('scroll',e=>{ const p=$('#dicPop'); if(p.classList.con
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#dicPop').classList.contains('hidden')) dicClose(); });
 
 /* 💾 넣은 파일 백업: 주석 · 찬송가(악보) · 내 사전 · 원전 분해를 각각 파일(.zip) 하나로 저장해요.
-   다른 폰에서는 같은 카드의 가져오기 단추로 이 파일을 고르면 그대로 들어와요. (성경 번역본은 💾 가져온 성경 모두 저장이 따로 있어요) */
-const FB_KINDS={cmt:{ko:'주석',en:'Commentaries',pre:['cmt:'],ls:['mv-cmts'],file:'commentaries'},
+   다른 폰에서는 같은 카드의 가져오기 단추로 이 파일을 고르면 그대로 들어와요. 가져온 성경(번역본)도 같은 방식이에요(앱에 든 역본은 빼요). */
+const FB_KINDS={tr:{ko:'가져온 성경',en:'Imported Bibles',pre:[],ls:['mv-trs'],file:'bibles'},cmt:{ko:'주석',en:'Commentaries',pre:['cmt:'],ls:['mv-cmts'],file:'commentaries'},
   hym:{ko:'찬송가 · 악보',en:'Hymnal · scores',pre:['hym:'],ls:[],file:'hymnal'},
   dic:{ko:'내 사전',en:'My dictionaries',pre:['dic:'],ls:['mv-dics'],file:'dictionaries'},
   wd:{ko:'원전 분해',en:'Word analysis',pre:['wd:'],ls:['mv-wd'],file:'word-analysis'}};
@@ -6641,7 +6641,7 @@ async function fbSave(kind,btn){
   const K=FB_KINDS[kind], lab=btn.innerHTML; btn.disabled=true; btn.textContent='⏳ '+TT('백업 파일을 만드는 중…','Creating the backup file…');
   try{
     const F=await loadFflate(); if(!F) throw new Error(TT('압축 도구를 불러오지 못했어요 (처음 한 번은 인터넷이 필요해요)','Couldn’t load the zip tool (internet needed the first time)'));
-    const keys=await fbKeys(K.pre); if(!keys.length) throw new Error(TT('백업할 파일이 없어요','Nothing to back up'));
+    const keys=kind==='tr'?TRS.map(t=>'tr:'+t.id):await fbKeys(K.pre); if(!keys.length) throw new Error(TT('백업할 파일이 없어요','Nothing to back up'));
     const files={}, items=[];
     for(let i=0;i<keys.length;i++){ let v=await idbGet(keys[i]); const it={k:keys[i],j:'f'+i+'.json'};
       if(v&&v.blob instanceof Blob){ files['f'+i+'.bin']=[new Uint8Array(await v.blob.arrayBuffer()),{level:0}]; it.bin='f'+i+'.bin'; it.type=v.blob.type||''; v={...v}; delete v.blob; }
@@ -6673,6 +6673,7 @@ async function fbRestore(file){
   const J=s=>{ try{ return JSON.parse(s); }catch(e){ return null; } }, ls=man.ls||{};
   const merge=(key,arr)=>{ if(!Array.isArray(arr)) return; const L=LS.get(key,[]); for(const x of arr) if(x&&x.id&&!L.some(y=>y.id===x.id)) L.push(x); LS.set(key,L); };
   if(man.kind==='cmt') merge('mv-cmts',J(ls['mv-cmts']));
+  if(man.kind==='tr'){ merge('mv-trs',J(ls['mv-trs'])); TRS=LS.get('mv-trs',[]); if(typeof renderSettings==='function'&&st.tab==='vSet') renderSettings(); else renderTrSave(); }
   if(man.kind==='dic'){ merge('mv-dics',J(ls['mv-dics'])); DIC.idx=null; DIC.idxP=null; }
   if(man.kind==='wd'){ const m=J(ls['mv-wd']); if(m){ LS.set('mv-wd',m); WD.meta=m; } WD.books={}; }
   if(man.kind==='hym'){ HY.data=null; HY.sc=undefined; HY.open=null; }
@@ -7547,21 +7548,13 @@ async function trExportFile(id){
   return new File([out.join('\n')+'\n'], `${nm}-BasicLife.txt`, {type:'text/plain'});
 }
 function renderTrSave(){
-  const en=HUB.en, box=$('#trSaveBox'); if(!box) return;
-  box.innerHTML = TRS.length ? `<button class="big ghost" id="trSaveAll">💾 ${en?`Save my imported Bibles as files (${TRS.length})`:`가져온 성경 모두 저장 (${TRS.length}개)`}</button>
-    <p class="note">${en?'Keep a copy on your computer or phone (Downloads folder). Pick the files with 📥 Import a Bible to bring them back — several at once is fine.':'내 컴퓨터나 폰(다운로드 폴더)에 보관해 두세요. 나중에 📥 성경책 가져오기로 고르면 그대로 다시 들어와요 (여러 개를 한꺼번에 골라도 돼요).'}</p>` : '';
+  const box=$('#trSaveBox'); if(!box) return;
+  box.innerHTML = TRS.length ? fbBtn('tr') : '';
 }
-$('#trSaveBox').addEventListener('click',async e=>{
-  const b=e.target.closest('#trSaveAll'); if(!b) return; const en=HUB.en, lab=b.textContent;
-  b.disabled=true; b.textContent='⏳ '+(en?'Making files…':'파일 만드는 중…');
-  try{
-    for(let i=0;i<TRS.length;i++){ const f=await trExportFile(TRS[i].id); downloadBlob(f,f.name); if(i<TRS.length-1) await new Promise(r=>setTimeout(r,900)); }
-    toast(en?`Saved ${TRS.length} file(s) to Downloads. If a "Download" prompt appears, tap [Download] (and allow multiple downloads if asked).`:`파일 ${TRS.length}개를 다운로드 폴더에 저장했어요. "다운로드" 창이 뜨면 [다운로드]를, "여러 파일 다운로드" 허용을 물으면 [허용]을 눌러 주세요`,7000);
-  }catch(err){ toast((en?'Could not save: ':'저장하지 못했어요: ')+err.message,5000); }
-  b.disabled=false; b.textContent=lab;
-});
 let IMP=null, IMPQ=[];   // IMPQ: 여러 개 고른 파일 — 하나씩 미리보기하고 추가
-$('#trFile').onchange=e=>{ const fs=[...e.target.files]; e.target.value=''; if(!fs.length) return; IMPQ=fs.slice(1); impOne(fs[0]); };
+$('#trFile').onchange=async e=>{ let fs=[...e.target.files]; e.target.value=''; if(!fs.length) return;
+  const rest=[]; for(const f of fs) if(!(await fbRestore(f).catch(()=>false))) rest.push(f);   // 💾 백업 파일이면 되살리고, 나머지는 하나씩 미리보기
+  if(!rest.length) return; IMPQ=rest.slice(1); impOne(rest[0]); };
 function impNext(){ if(IMPQ.length) setTimeout(()=>impOne(IMPQ.shift()),350); }
 async function impOne(f){
   const en=HUB.en; toast(en?'Reading the file…':'파일을 읽는 중…',8000);
