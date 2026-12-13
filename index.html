@@ -1077,7 +1077,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.114',
+  version:'2.3.115',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -7244,6 +7244,13 @@ async function useTranslation(id){
   bnFont();
 }
 function rerender(){ if(st.mode==='plan') openPlanDay(st.date); else openChapter(st.b,st.c); }
+/* 대조를 켜고 끄거나 역본을 바꿔 다시 그릴 때: 화면 맨 위에서 읽던 절을 기억했다가 그 절로 돌아가요
+   (대조 줄이 붙고 빠지면 높이가 달라져서, 스크롤 위치만으로는 다른 곳이 나와요) */
+function vAnchor(){ if(st.tab!=='vReader') return null; const hb=document.querySelector('#appBible header'), top=(hb?hb.getBoundingClientRect().bottom:0)+4;
+  for(const v of document.querySelectorAll('#vReader .v')){ const r=v.getBoundingClientRect(); if(r.bottom>top+12) return {k:v.dataset.k,off:Math.max(0,r.top-top)}; } return null; }
+function vRestore(a){ if(!a) return; const v=document.querySelector(`#vReader .v[data-k="${a.k}"]`); if(!v) return;
+  const hb=document.querySelector('#appBible header'), top=(hb?hb.getBoundingClientRect().bottom:0)+4; window.scrollBy(0,v.getBoundingClientRect().top-top-a.off); }
+function rerenderKeep(a){ a=a||vAnchor(); rerender(); vRestore(a); if(a){ const y=()=>window.scrollY, y0=y(); requestAnimationFrame(()=>{ if(y()===y0) vRestore(a); }); setTimeout(()=>{ if(Math.abs(y()-y0)<4) vRestore(a); },300); } }   // 글꼴 · 대조 본문이 늦게 자리 잡아도 다시 맞춰요
 function renderSettings(){
   fillTrLangs(); hymCard(); inkSetCard();
   const rows0=[{id:'krv',name:'개역개정',note:'앱에 들어 있음'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
@@ -7506,15 +7513,18 @@ $('#trPick').addEventListener('click',async e=>{
   if(e.target.closest('[data-trpmore]')){ closeTrPick(); showTab('vSet'); setTimeout(()=>$('#trFile').closest('label').scrollIntoView({block:'center',behavior:'smooth'}),80); return; }
   const pb=e.target.closest('[data-par]'), clr=e.target.closest('[data-parclr]');
   if(pb||clr){                     // 창은 열어 둔 채로 넣었다 뺐다 해요
-    const id=pb&&pb.dataset.par, sc=$('#trPickBody').scrollTop;
+    const id=pb&&pb.dataset.par, sc=$('#trPickBody').scrollTop, a=vAnchor();
     if(clr) PARS=[]; else if(PARS.includes(id)) PARS=PARS.filter(x=>x!==id);
     else { pb.querySelector('.ck').textContent='…'; if(!await loadOnePar(id)){ toast(HUB.en?'Couldn’t open that translation':'그 역본을 열지 못했어요'); openTrPickBody(); return; } PARS.push(id); if(!CMP){ setCmp(true); showTab('vReader'); } }
     LS.set('mv-pars',PARS); openTrPickBody(); $('#trPickBody').scrollTop=sc;
-    const y=window.scrollY; rerender(); window.scrollTo(0,y); return; }
+    rerenderKeep(a); return; }
   const b=e.target.closest('[data-trp]'); if(!b) return;
-  const id=b.dataset.trp; closeTrPick(); if(id===TRID) return;
+  const id=b.dataset.trp, a=vAnchor();
+  const pop=history.state&&history.state.vtr?new Promise(r=>{ let d=0; const f=()=>{ if(d) return; d=1; removeEventListener('popstate',f); setTimeout(r,0); }; addEventListener('popstate',f); setTimeout(f,400); }):null;
+  closeTrPick(); if(id===TRID) return;
+  if(pop) await pop;   // 창을 닫는 '뒤로'가 스크롤을 되돌리고 난 다음에 읽던 절로 맞춰요
   if(REC) await recStop(); stopPlayback();
-  const y=window.scrollY; await useTranslation(id); rerender(); window.scrollTo(0,y);
+  await useTranslation(id); rerenderKeep(a);
   toast(HUB.en?`Switched to ${trName(TRID)}`:`${trName(TRID)}(으)로 바꿨어요`);
 });
 $('#trList').addEventListener('change',async e=>{ if(e.target.name==='tr'){ if(REC) await recStop(); stopPlayback(); await useTranslation(e.target.value); toast(`${trName(TRID)}(으)로 바꿨어요`); rerender(); showTab('vSet'); } });
@@ -7599,12 +7609,12 @@ $('#clearAll').onclick=()=>{ if(confirm('모든 날짜의 읽음 표시를 지�
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==='note'){ HUB.showApp('note'); HUB.note.home(); return; }
   if(b.dataset.tab==='vCmp'){       // 🔀 대조 탭: 같은 본문을 여러 역본으로
-    const was=CMP, here=st.tab==='vReader'; setCmp(true);
+    const was=CMP, here=st.tab==='vReader', a=vAnchor(); setCmp(true);
     if(st.tab!=='vReader') showTab('vReader'); else showTab('vReader',true);
-    if(!was){ const y=window.scrollY; rerender(); window.scrollTo(0,y); }
+    if(!was) rerenderKeep(a);
     if((was&&here) || !PARS.filter(x=>x!==TRID).length){ openTrPick(); setTimeout(()=>$('#trParH')&&$('#trParH').scrollIntoView({block:'start'}),60); if(!PARS.filter(x=>x!==TRID).length) toast(HUB.en?'Pick translations to compare':'함께 볼 역본을 골라 주세요',3000); }
     return; }
-  if(b.dataset.tab==='vReader'&&CMP){ setCmp(false); if(st.tab==='vReader'){ showTab('vReader',true); const y=window.scrollY; rerender(); window.scrollTo(0,y); return; } }
+  if(b.dataset.tab==='vReader'&&CMP){ setCmp(false); if(st.tab==='vReader'){ const a=vAnchor(); showTab('vReader',true); rerenderKeep(a); return; } }
   if(b.dataset.tab==='vReader'&&st.tab==='vReader'&&st.mode==='plan'){openChapter(st.b,st.c);return;}
   showTab(b.dataset.tab);
 });
