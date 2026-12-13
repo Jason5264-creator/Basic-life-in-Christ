@@ -862,10 +862,8 @@ body.prtopen{overflow:hidden}
 #appBible .pvsw button{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:14.5px;color:var(--faint)}
 #appBible .pvsw button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 #appBible .ck{position:relative;height:30px;min-width:0;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
-#appBible .ck.l1{background:color-mix(in srgb,var(--ok) 30%,var(--paper));color:var(--ink);border-color:color-mix(in srgb,var(--ok) 45%,var(--paper))}
-#appBible .ck.l2{background:color-mix(in srgb,var(--ok) 58%,var(--paper));color:#fff;border-color:transparent}
-#appBible .ck.l3{background:color-mix(in srgb,var(--ok) 80%,var(--paper));color:#fff;border-color:transparent}
-#appBible .ck.l4{background:var(--ok);color:#fff;border-color:transparent;font-weight:700}
+#appBible .ck.lv{background:color-mix(in srgb,var(--c) var(--p),var(--paper));border-color:color-mix(in srgb,var(--c) calc(var(--p) + 15%),var(--paper));color:var(--ink)}
+#appBible .ck.lv.dk{color:#fff;font-weight:700}
 #appBible .ck sup{position:absolute;top:-1px;right:2px;font-size:8.5px;font-weight:700;line-height:1}
 #appBible .ckg{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:3px}
 #appBible .ckb{margin:0 0 12px}
@@ -879,7 +877,7 @@ body.prtopen{overflow:hidden}
 #appBible .ckbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
 #appBible .ckbar i{display:block;height:100%;background:var(--ok)}
 #appBible .ckrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--faint)}
-#appBible .cklg{display:flex;gap:10px;margin:10px 0 4px;font-size:12.5px;color:var(--muted)}
+#appBible .cklg{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 4px;font-size:12.5px;color:var(--muted)}
 #appBible .cklg span{display:flex;align-items:center;gap:4px}
 #appBible .cklg i.ck{display:inline-block;width:16px;height:16px}
 #appBible #ckPop{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;max-width:480px;margin:0 auto;background:var(--paper);border:1.5px solid var(--accent2);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:12px}
@@ -1079,7 +1077,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.111',
+  version:'2.3.112',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3021,7 +3019,7 @@ function guideHTML_EN(back){
       <li><b>▶ Play</b>: plays your recorded verses in order and highlights each verse in green.</li></ul>
     <h4>📅 Reading plan</h4>
     At the top, switch between <b>📅 By date</b> and <b>📋 Chapter checklist</b>.
-    <ul><li><b>📋 Chapter checklist</b>: like a paper Bible-reading chart, every chapter from Genesis to Revelation gets a box, book by book. How many times you’ve read each chapter is counted <b>automatically</b>, and the box gets darker (1 · 2 · 3 · 4+ times); from 2 times on, the number shows in the box’s top-right corner.</li>
+    <ul><li><b>📋 Chapter checklist</b>: like a paper Bible-reading chart, every chapter from Genesis to Revelation gets a box, book by book. How many times you’ve read each chapter is counted <b>automatically</b>, and the box gets darker: green deepens from 1 to 5 times, then new colors are added — <b>blue</b> for 6–10, <b>purple</b> for 11–15, <b>orange</b> for 16–20 and <b>red</b> for 21–25, darkest red from 26 (the color key grows to match). There’s no limit on the count; from 2 times on, the number shows in the box’s top-right corner.</li>
       <li>How it counts: a chapter counts <b>once for each day all its verses are marked read</b> — by tapping verses, with <b>Mark this passage as read</b>, or by marking with the ✏️ pen. Each day counts separately, so reading it again another day makes 2. If you read it again the same day, tap <b>+1</b> at the end of the chapter (or <b>−1</b> if it went up by mistake).</li>
       <li>The top shows chapters read, progress (%), Old and New Testament progress, <b>how many times you’ve read the whole Bible</b> (every chapter) and the total number of chapter readings. The number next to each book is how many of its chapters you’ve read.</li>
       <li>Tap a box for <b>📖 Open</b> (go to that chapter) and <b>+1 · −1</b> (adjust the count) — handy for copying counts from a paper chart.</li></ul>
@@ -3361,7 +3359,7 @@ function guideHTML(){
       <li><b>▶ 듣기</b>: 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요.</li></ul>
     <h4>📅 읽기표</h4>
     맨 위에서 <b>📅 날짜별 읽기표</b>와 <b>📋 장별 체크표</b>를 바꿔 볼 수 있어요.
-    <ul><li><b>📋 장별 체크표</b>: 종이 성경 읽기표처럼 창세기부터 요한계시록까지 책마다 장 칸이 늘어서 있어요. 한 장을 읽은 횟수가 <b>자동으로</b> 세어져 칸이 진해져요(1번 · 2번 · 3번 · 4번 이상). 2번 이상이면 칸 오른쪽 위에 숫자가 나와요.</li>
+    <ul><li><b>📋 장별 체크표</b>: 종이 성경 읽기표처럼 창세기부터 요한계시록까지 책마다 장 칸이 늘어서 있어요. 한 장을 읽은 횟수가 <b>자동으로</b> 세어져 칸이 진해져요. 1~5번은 초록이 점점 진해지고, 5번을 넘으면 6~10번 <b>파랑</b> · 11~15번 <b>보라</b> · 16~20번 <b>주황</b> · 21~25번 <b>빨강</b>(26번부터는 가장 진한 빨강)으로 색이 늘어나요(색 안내도 그만큼 늘어나요). 횟수는 끝없이 세어지고, 2번 이상이면 칸 오른쪽 위에 숫자가 나와요.</li>
       <li>세는 법: <b>그날 한 장의 절이 모두 읽음</b>이면 1번이에요. 구절을 하나씩 눌러도, <b>이 본문 모두 읽음으로 표시</b>를 눌러도, ✏️ 펜으로 그으며 읽어도 돼요. 날마다 따로 세서, 다른 날 또 읽으면 2번이 돼요. 같은 날 또 읽었으면 장 끝의 <b>+1</b>을, 실수로 늘었으면 <b>−1</b>을 눌러요.</li>
       <li>맨 위에는 읽은 장 수 · 진도(%) · 구약 · 신약 진도 · <b>성경 전체 몇 독</b>(모든 장을 읽은 횟수) · 모두 읽은 장 수가 나와요. 책 이름 옆 숫자는 그 책에서 읽은 장 수예요.</li>
       <li>칸을 누르면 <b>📖 읽으러 가기</b>(그 장 열기)와 <b>+1 · −1</b>(횟수 고치기)이 나와요. 종이 읽기표에 적어 둔 횟수도 이렇게 옮겨 적을 수 있어요.</li></ul>
@@ -6946,16 +6944,20 @@ function renderChk(){ const el=$('#chkView'), en=HUB.en;
     let h='';
     for(let b=from;b<to;b++){ const n=(BIBLE[b]&&BIBLE[b].length)||BOOKS[b].n; let cells='', br=0;
       for(let c=1;c<=n;c++){ const x=M[b+'.'+c]||0; tot++; T[key][1]++; sum+=x; if(x){ rd++; br++; T[key][0]++; } minc=Math.min(minc,x);
-        cells+=`<button class="ck l${Math.min(x,4)}" data-ck="${b}.${c}" title="${x}">${c}${x>1?`<sup>${x}</sup>`:''}</button>`; }
+        cells+=`<button class="ck${ckLv(x)}" data-ck="${b}.${c}" title="${x}">${c}${x>1?`<sup>${x}</sup>`:''}</button>`; }
       h+=`<div class="ckb${br===n?' full':''}"><div class="ckh"><b>${esc(en?BOOKS[b].eng:BOOKS[b].ko)}</b><small>${br===n?'✓ ':''}${br}/${n}</small></div><div class="ckg">${cells}</div></div>`; }
     body+=`<h3 class="ckt">${lab} <small>${T[key][0]}/${T[key][1]}</small></h3>`+h; }
-  const pc=x=>Math.floor(x[0]/x[1]*1000)/10;
+  const pc=x=>Math.floor(x[0]/x[1]*1000)/10, mx=Math.max(0,...Object.values(M)), top=Math.max(5,Math.ceil(mx/5)*5);   // 5번까지 보여 주고, 넘으면 5번씩 새 색이 늘어나요
   el.innerHTML=`<div class="card cksum"><div class="ckbig"><b>${rd.toLocaleString()}</b><span>/ ${tot.toLocaleString()}${en?' chapters':'장'} · ${pc([rd,tot])}%</span></div>
     <div class="ckbar"><i style="width:${pc([rd,tot])}%"></i></div>
     <div class="ckrow"><span>${TT('구약','OT')} ${pc(T.ot)}%</span><span>${TT('신약','NT')} ${pc(T.nt)}%</span><span>${en?`Whole Bible read <b>${minc}×</b>`:`성경 전체 <b>${minc}독</b>`}</span><span>${en?`${sum.toLocaleString()} chapter readings`:`모두 ${sum.toLocaleString()}장 읽음`}</span></div>
-    <div class="cklg">${[0,1,2,3,4].map(i=>`<span><i class="ck l${i}"></i>${i===4?'4+':i}${en?'':'번'}</span>`).join('')}</div>
+    <div class="cklg">${Array.from({length:Math.min(top,25)+1},(_,i)=>`<span><i class="ck${ckLv(i)}"></i>${i}${en?'':'번'}</span>`).join('')}${top>25?`<span><i class="ck${ckLv(26)}"></i>26${en?'+':'번~'}</span>`:''}</div>
     <p class="note">${TT('그날 한 장의 절을 모두 읽음으로 표시하면 1번으로 세요(날마다 따로 세요). 칸을 누르면 그 장을 열거나 횟수를 고칠 수 있어요.','A chapter counts once for each day all its verses are marked read. Tap a box to open the chapter or adjust its count.')}</p></div>`+body+`<div id="ckPop" class="hidden"></div>`;
 }
+/* 칸 색: 1~5번 초록 → 6~10번 파랑 → 11~15번 보라 → 16~20번 주황 → 21번~ 빨강, 단계마다 점점 진하게 */
+const CK_HUE=['var(--ok)','#3f6fa8','#7a4f9e','#c27a2c','#b8412e'];
+function ckLv(x){ if(!x) return ''; const r=Math.min(Math.floor((x-1)/5),CK_HUE.length-1), st=x>25?5:(x-1)%5+1, p=18+st*16;
+  return ` lv${p>=60?' dk':''}" style="--c:${CK_HUE[r]};--p:${p}%`; }
 function ckPop(b,c){ const p=$('#ckPop'), n=chCount(b,c), en=HUB.en;
   p.innerHTML=`<div class="ckph"><b>${esc(en?`${BOOKS[b].eng} ${c}`:`${BOOKS[b].ko} ${c}${unitOf(b)}`)}</b><span>${en?`read ${n} time${n===1?'':'s'}`:`${n}번 읽음`}</span><button data-ckx aria-label="${TT('닫기','Close')}">✕</button></div>
     <div class="ckpb"><button class="big" data-ckopen="${b}.${c}">📖 ${TT('읽으러 가기','Open')}</button><button data-ckadd="${b}.${c}.1">+1</button><button data-ckadd="${b}.${c}.-1"${n?'':' disabled'}>−1</button></div>`;
