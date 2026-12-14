@@ -1,7 +1,7 @@
 {
-  "version": "2.3.131",
+  "version": "2.3.132",
   "date": "2026-12-14",
   "notes": [
-    "📖 사전: 영국식 철자(colour · honour · centre · realise)도 미국식(color · honor · center · realize)으로 찾고, ‘＝honor’처럼 다른 낱말을 가리키는 풀이는 그 낱말의 뜻을 이어서 보여 줘요"
+    "🖍 표시: 구절에 줄을 그을 수 있어요 — 밑줄 · 물결줄 · 점선 · 두 줄, 줄 색 7가지, 바탕색과 함께 쓸 수 있어요"
   ]
 }
