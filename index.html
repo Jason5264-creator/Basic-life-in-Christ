@@ -1135,7 +1135,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.134',
+  version:'2.3.135',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1240,21 +1240,8 @@ HUB.micErrHTML=function(k){ const TT=(a,b)=>HUB.en?b:a, DESK=HUB.DESK;   // 음�
   if(k==='no-mic') return TT('마이크를 찾지 못했어요','No microphone found')+'<small>'+TT('컴퓨터에 마이크(헤드셋 · 웹캠 마이크)가 연결돼 있는지 확인해 주세요. 여러 개라면 주소창 왼쪽 아이콘 → 사이트 설정에서 쓸 마이크를 골라요.','Check that a microphone (headset or webcam mic) is connected. If you have several, choose one in Site settings (icon at the left of the address bar).')+'</small>';
   if(k==='audio-capture') return TT('마이크 소리를 받지 못했어요','The microphone isn’t sending sound')+'<small>'+TT('다른 프로그램(줌 등)이 마이크를 쓰고 있으면 닫아 주세요. 크롬 음성 인식은 <b>기본 입력 장치</b>만 써요. ','Close other apps (e.g. Zoom) that may be using the mic. Speech recognition only uses the <b>default input device</b>. ')+defIn+' '+os+'</small>';
   if(k==='network') return TT('음성 인식 서버에 연결하지 못했어요','Couldn’t reach the speech service')+'<small>'+TT('크롬 음성 인식은 인터넷(구글 서버)을 써요. 인터넷 연결을 확인하고, VPN · 회사 방화벽이 있으면 끄거나 다른 네트워크에서 해 보세요. 크롬이 아닌 브라우저(브레이브 · 크로미움 등)에서는 안 될 수 있어요.','Chrome’s speech recognition uses Google’s servers. Check your connection; turn off VPN or try another network. Browsers other than Chrome (Brave, Chromium…) may not support it.')+'</small>';
-  if(k==='no-result'){ const b=HUB.brName(), other=b&&b!=='Chrome';
-    return TT('말소리는 들렸는데 글자로 바꾸지 못했어요','Your voice was heard, but it wasn’t turned into text')+'<small>'+(other?TT(`지금 브라우저(<b>${b}</b>)에서는 음성 인식이 컴퓨터에서 잘 안 돼요. <b>크롬</b>에서 이 사이트를 열어 보세요. `,`Speech recognition often doesn’t work in <b>${b}</b> on a computer. Open this site in <b>Chrome</b>. `):'')
-      +TT('크롬 음성 인식은 말소리를 구글 서버로 보내 글자로 바꿔요. 인터넷 연결을 확인하고, VPN · 회사 · 학교 방화벽이나 백신 프로그램의 웹 보호가 있으면 잠시 끄거나 다른 인터넷(휴대폰 핫스팟 등)에서 해 보세요. 그동안은 글로 적어서 찾을 수 있어요.','Chrome sends your voice to Google’s servers to turn it into text. Check your internet; if a VPN, a work or school firewall, or antivirus web protection is on, turn it off for a moment or try another network (e.g. a phone hotspot). Meanwhile you can type instead.')+'</small>'; }
   return '';
 };
-/* 지금 브라우저 이름 (음성 인식 안내용) */
-HUB.brName=function(){ const u=navigator.userAgent; return /Edg\//.test(u)?'Edge':/Whale\//.test(u)?'Whale':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung Internet':/Firefox\//.test(u)?'Firefox':navigator.brave?'Brave':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':''; };
-/* 음성 인식 지킴이: ‘듣는 중’에서 아무 신호 없이 멈춰 있으면(컴퓨터에서 가끔 그래요) 스스로 멈추고 어디서 막혔는지 알려 줘요.
-   마이크가 안 열림(audio-capture) · 소리가 안 들어옴(no-speech) · 소리는 들었는데 글자가 안 옴(no-result).
-   글자가 한 번이라도 왔는데 그 뒤로 조용하면 idle()로 그때까지 들은 말을 써요. */
-HUB.srWatch=function(r,o){ const ev={}; let t=null, got=false;
-  const arm=ms=>{ clearTimeout(t); t=setTimeout(()=>{ if(got) o.idle(); else o.stuck(!ev.a?'audio-capture':!ev.s?'no-speech':'no-result'); },ms); };
-  try{ r.addEventListener('audiostart',()=>{ ev.a=1; }); r.addEventListener('soundstart',()=>{ ev.a=ev.s=1; }); r.addEventListener('speechstart',()=>{ ev.a=ev.s=1; });
-    r.addEventListener('result',()=>{ got=true; ev.a=ev.s=1; arm(o.idleMs||3500); }); r.addEventListener('end',()=>clearTimeout(t)); r.addEventListener('error',()=>clearTimeout(t)); }catch(e){ return ()=>{}; }
-  arm(o.ms||10000); return ()=>clearTimeout(t); };
 /* 컴퓨터: 말로 입력 전에 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요 */
 HUB.micCheck=async function(){ if(!HUB.DESK) return ''; if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return 'not-allowed';
   try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); return ''; }
@@ -7380,7 +7367,6 @@ async function wsMic(auto){
     if(k==='no-speech'&&auto) return;     // 저절로 켠 마이크: 말이 없으면 조용히 꺼져요 (글로 적어도 돼요)
     toast(k==='no-speech'?(HUB.en?'I didn’t hear anything — tap 🎤 and try again':'아무 말도 들리지 않았어요. 🎤를 다시 눌러 주세요'):(HUB.en?'Voice input error':'음성 인식 오류')); };
   wsRec.onend=()=>{ if(!wsRec) return; if(last&&last[0]&&last[0].trim()) fin(last); else { wsMicStop(); inp.placeholder=ph; } };
-  { const me=wsRec; HUB.srWatch(me,{ idle:()=>{ if(wsRec===me&&last&&last[0]&&last[0].trim()) fin(last); }, stuck:k=>{ if(wsRec!==me) return; wsMicStop(); inp.placeholder=ph; micBox(k)||toast(HUB.en?'Voice input didn’t respond — type it instead':'음성 인식이 응답하지 않아요. 글로 적어 주세요'); } }); }
   try{ wsRec.start(); $('#refMic').classList.add('on'); }catch(err){ wsMicStop(); inp.placeholder=ph; }
 }
 function bestAlt(alts){           // 들은 후보 중: 구절 주소 → 본문에 실제로 있는 낱말 → 첫 후보
@@ -7444,7 +7430,6 @@ async function listen(){
     vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network' ? micErrHTML(e.error)
       : e.error==='no-speech' ? (DESK ? micErrHTML('no-speech') : '아무 말도 들리지 않았어요<small>"다시 말하기"를 눌러 주세요</small>')
       : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
-  { const me=srec; HUB.srWatch(me,{ idle:()=>{ if(srec===me&&!done&&last&&last[0]&&last[0].trim()){ fin(last); stopListen(); } }, stuck:k=>{ if(srec!==me||done) return; done=true; stopListen(); vt.innerHTML=micErrHTML(k); } }); }
   srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done&&last&&last[0]&&last[0].trim()){ fin(last); return; } if(!done) vt.innerHTML = DESK&&Date.now()-t0<1500 ? micErrHTML('audio-capture') : '잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
   try{ srec.start(); $('#pulse').classList.add('on'); }catch(err){ vt.innerHTML='음성 인식을 시작하지 못했어요<small>'+esc(err.message)+'</small>'; }
 }
