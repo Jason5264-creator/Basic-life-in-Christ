@@ -84,6 +84,9 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #instAsk button{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
 #instAsk .p{background:#2f6f5e;color:#fff}#instAsk .s{background:#e8f1ed;color:#2f6f5e}
 #instAsk .t{background:none;color:#8a928f;font-size:13.5px;font-weight:600;padding:8px}
+#appMemo .iab{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 8px 8px 12px;border-radius:12px;background:color-mix(in srgb,#c99a3e 14%,var(--card));border:1px solid color-mix(in srgb,#c99a3e 35%,var(--line));font-size:13.5px}
+#appMemo .iab button{flex:none;padding:6px 14px;font-size:13px}#appMemo .iab button.x{border:0;background:none;padding:4px 6px;color:var(--mut)}#appMemo .iab b{font-weight:700}
+#appMemo .iab{justify-content:space-between}
 #instAsk .how{display:none;background:#fff8e6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:8px}
 @media(prefers-color-scheme:dark){#instAsk .ia{background:#212326;color:#ece9e2}#instAsk p{color:#b5b1a8}#instAsk .p{background:#6fc2a8;color:#10201b}#instAsk .s{background:#2c3533;color:#9fdcc8}#instAsk .how{background:#3a3424;color:#ece9e2}}
 #appMemo .dueb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card));font-size:14px}
@@ -100,8 +103,13 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.4.0';
+const MEMO_VERSION='1.5.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
+/* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
+var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua),kakao=/KAKAOTALK/i.test(ua);
+  return{standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios,android,mobile:ios||android,kakao,
+    inapp:kakao||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua),samsung:/SamsungBrowser/i.test(ua),evt:null}})();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();IA.evt=e;if(window.R)try{R()}catch(x){}});
 window.HUB={en:(()=>{try{const l=localStorage.getItem('memo-lang')||localStorage.getItem('hub-lang');if(l)return l==='en'}catch(e){}return !/^ko/i.test(navigator.language||'ko')})()};
 </script>
 <script>
@@ -405,7 +413,7 @@ function vrow(){const o=(sel,none)=>(none?`<option value="">${T('없음','None')
 function R(){
 const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
 const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
-let h=`<div class="row srrow">`+['60','180','U'].map(m=>B(SRN(m)+' ▾',`S.pk='${m}';R()`,S.sr==m&&!S.due)).join('')+`</div><h1>${T('성경암송 복습','Scripture memory review')}</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} ${T('암송 완료','memorized')}</small>`+dueBar()+vrow();
+let h=`<div class="row srrow">`+['60','180','U'].map(m=>B(SRN(m)+' ▾',`S.pk='${m}';R()`,S.sr==m&&!S.due)).join('')+`</div><h1>${T('성경암송 복습','Scripture memory review')}</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} ${T('암송 완료','memorized')}</small>`+(typeof iaBar=='function'?iaBar():'')+dueBar()+vrow();
 if(S.due&&!n){h+=dueDone()}
 else if(S.mode=='notes'){h+=nv()}
 else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?T('아직 추가한 구절이 없어요. 아래 구절 추가에서 넣어 보세요.','No verses added yet. Add some under “Add verses” below.'):T('표시할 구절이 없어요. 필터를 바꿔 보세요.','No verses to show. Try another filter.')}</p></div>`}
@@ -562,8 +570,8 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <li>${T('<b>구절 추가</b>로 내 구절을 넣어요. 여러 구절을 한꺼번에 붙여 넣을 수도 있어요.','Add your own verses with <b>Add verses</b>, one at a time or many at once.')}</li>
 <li>${T('기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꿀 때는 <b>백업·복원</b>의 글을 옮겨 붙여 넣어요.','Your data is saved only in this device’s browser. To move devices, copy the text in <b>Backup · restore</b> and paste it on the new device.')}</li>
 <li>${T('브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 열려요.','Use <b>Add to Home screen</b> in the browser menu to use it like an app; it works offline too.')}</li>
-<li>${T('카카오톡 같은 앱에서 링크를 열면 <b>Safari · 크롬으로 열기</b> 안내가 나와요. 다른 앱 안의 브라우저에서는 설치가 안 되고 기록이 사라질 수 있어요.','If you open the link inside an app like KakaoTalk, you’ll be asked to <b>open it in Safari or Chrome</b>. In-app browsers can’t install it and may lose your records.')}</li></ul>
-${window.IA&&IA.standalone?'':`<div class="big">${B(T('📲 앱으로 설치 · 열기 안내','📲 Install · open-in-browser guide'),'instAsk(1)')}</div>`}
+<li>${T('카카오톡 같은 앱에서 링크를 열면 <b>Safari · 크롬으로 열기</b> 안내가 나와요. 다른 앱 안의 브라우저에서는 설치가 안 되고 기록이 사라질 수 있어요. 크롬 · Safari로 열면 <b>앱으로 설치</b> 안내가 나오고, 설치하기 전까지는 위쪽에 <b>📲 설치</b> 막대가 보여요.','If you open the link inside an app like KakaoTalk, you’ll be asked to <b>open it in Safari or Chrome</b>. In-app browsers can’t install it and may lose your records. In Chrome or Safari you’ll be offered to <b>install the app</b>, and an <b>📲 Install</b> bar stays at the top until you do.')}</li></ul>
+${IA.standalone?'':`<div class="big">${B(T('📲 앱으로 설치 · 열기 안내','📲 Install · open-in-browser guide'),'iaGo()')}</div>`}
 <h3>🌱 ${T('베이식 Life','Basic Life')}</h3>
 <p>${T('이 암송 복습은 <b>베이식 Life</b>에도 들어 있어요. 베이식 Life에는 성경 읽기 · 듣기, 읽기표, 사전 · 주석, 기도 · 묵상 노트 같은 기능이 더 있어요.','This memory review is also part of <b>Basic Life</b>, which adds Bible reading and listening, reading plans, dictionaries and commentaries, and prayer and meditation notes.')}</p>
 <div class="big"><a class="lnk" href="../" target="_blank" rel="noopener">🌱 ${T('베이식 Life 열기','Open Basic Life')}</a></div>
@@ -612,44 +620,50 @@ function splash(){const old=document.getElementById('mSplash');if(old)old.remove
 <script>
 /* 📲 처음 열 때(휴대폰): 앱으로 설치할지, 브라우저로 볼지 묻기.
    카카오톡 · 네이버 · 인스타 같은 앱 안의 브라우저면 Safari · 크롬으로 열도록 안내해요.
-   memo-instask(이 앱만 씀): -1 = 다시 묻지 않기, 숫자 = 그때까지 묻지 않기 */
-var IA={standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,evt:null};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();IA.evt=e});
+   memo-instask(이 앱만 씀): -1 = 다시 묻지 않기. 그 밖에는 앱을 새로 열 때마다(세션마다) 한 번 물어요 */
+const iaNever=()=>{try{return localStorage.getItem('memo-instask')==='-1'}catch(e){return false}};
+const iaSeen=v=>{try{if(v)sessionStorage.setItem('memo-iaseen','1');return !!sessionStorage.getItem('memo-iaseen')}catch(e){return false}};
+/* 안드로이드 크롬처럼 설치 창을 바로 띄울 수 있으면 띄우고, 아니면 안내 창 */
+function iaGo(){if(IA.evt&&!IA.inapp){const e=IA.evt;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted')try{localStorage.setItem('memo-instask',-1)}catch(x){}IA.evt=null;R()})}else instAsk(1)}
 function instAsk(force){
   if(document.getElementById('instAsk')||(IA.standalone&&!force))return;
-  let until=0;try{until=+localStorage.getItem('memo-instask')||0}catch(e){}
-  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua);
-  if(!force&&(until===-1||Date.now()<until||(!ios&&!android)))return;   // 컴퓨터에서는 저절로 묻지 않음
-  const kakao=/KAKAOTALK/i.test(ua),inapp=kakao||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
-  const url=location.href.split('#')[0];
-  const later=d=>{try{localStorage.setItem('memo-instask',d<0?-1:Date.now()+d*864e5)}catch(e){}};
-  const box=document.createElement('div');box.id='instAsk';const close=()=>box.remove();
+  if(!force&&(iaNever()||iaSeen()||!IA.mobile))return;   // 다시 묻지 않기 · 이번에 이미 물음 · 컴퓨터면 저절로 묻지 않음
+  iaSeen(1);
+  const {ios,android,kakao,inapp,samsung}=IA,url=location.href.split('#')[0],t0=Date.now();
+  const box=document.createElement('div');box.id='instAsk';const close=()=>{box.remove();R()};
   let h=`<div class="ia" role="dialog"><h3>📲 ${T('성경암송 복습을 어떻게 열까요?','How would you like to open Scripture Memory Review?')}</h3>`;
   if(inapp){
-    h+=`<p>${T(`지금은 ${kakao?'카카오톡':'다른 앱'} 안의 브라우저예요. 여기서는 앱으로 설치할 수 없고, 암송 기록이 사라질 수도 있어요. <b>${ios?'Safari':'크롬'}에서 열어 주세요.</b>`,`You’re in ${kakao?'KakaoTalk’s':'an'} in-app browser. It can’t be installed here and your progress may be lost. <b>Please open it in ${ios?'Safari':'Chrome'}.</b>`)}</p>
+    h+=`<p>${T(`지금은 ${kakao?'카카오톡':'다른 앱'} 안의 브라우저예요. 여기서는 앱으로 설치할 수 없고, 암송 기록이 사라질 수도 있어요. <b>${ios?'Safari':'크롬'}에서 열어 주세요.</b> 그러면 앱 설치 안내가 다시 나와요.`,`You’re in ${kakao?'KakaoTalk’s':'an'} in-app browser. It can’t be installed here and your progress may be lost. <b>Please open it in ${ios?'Safari':'Chrome'}</b> — you’ll be offered to install it there.`)}</p>
       <button class="p" data-ia="ext">🌐 ${T(ios?'Safari로 열기':'크롬으로 열기',ios?'Open in Safari':'Open in Chrome')}</button>
       <div class="how" id="iaHow">${T(ios?'안 열리면 오른쪽 아래(또는 위) <b>⋯ / 공유</b> 버튼 › <b>Safari로 열기</b>(또는 <b>다른 브라우저로 열기</b>)를 눌러 주세요.':'안 열리면 오른쪽 위 <b>⋮</b> 메뉴 › <b>다른 브라우저로 열기</b>를 눌러 주세요.',ios?'If nothing happens, tap the <b>⋯ / Share</b> button › <b>Open in Safari</b>.':'If nothing happens, tap the <b>⋮</b> menu › <b>Open in browser</b>.')}</div>
       <button class="s" data-ia="later">${T('그냥 여기서 볼게요','Stay here')}</button>`;
   }else{
+    const how=ios?T('Safari 아래쪽(또는 위쪽) <b>공유 버튼(□↑)</b> › <b>홈 화면에 추가</b> › <b>추가</b>를 눌러 주세요.','In Safari tap <b>Share (□↑)</b> › <b>Add to Home Screen</b> › <b>Add</b>.')
+      :samsung?T('아래쪽 <b>≡ 메뉴</b> › <b>현재 페이지 추가</b> › <b>홈 화면</b>을 눌러 주세요.','Tap the <b>≡ menu</b> › <b>Add page to</b> › <b>Home screen</b>.')
+      :T('크롬 오른쪽 위 <b>⋮</b> 메뉴 › <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러 주세요.','In Chrome tap the <b>⋮</b> menu › <b>Install app</b> or <b>Add to Home screen</b>.');
     h+=`<p>${T('홈 화면에 <b>앱으로 설치</b>하면 아이콘을 눌러 바로 열고, 인터넷이 없어도 쓸 수 있어요. 브라우저에서 그대로 써도 돼요.','<b>Install it as an app</b> to open it from your home screen, even offline. Or keep using it in the browser.')}</p>
       <button class="p" data-ia="install">📲 ${T('앱으로 설치하기','Install as an app')}</button>
-      <div class="how" id="iaHow">${T(ios?'Safari 아래쪽 <b>공유 버튼(□↑)</b> › <b>홈 화면에 추가</b> › <b>추가</b>를 눌러 주세요.':'크롬 오른쪽 위 <b>⋮</b> 메뉴 › <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러 주세요.',ios?'In Safari tap <b>Share (□↑)</b> › <b>Add to Home Screen</b> › <b>Add</b>.':'In Chrome tap the <b>⋮</b> menu › <b>Install app</b> or <b>Add to Home screen</b>.')}</div>
+      <div class="how" id="iaHow">${how}</div>
       <button class="s" data-ia="later">🌐 ${T('브라우저로 계속 보기','Continue in the browser')}</button>`}
   h+=`<button class="t" data-ia="never">${T('다시 묻지 않기','Don’t ask again')}</button></div>`;
   box.innerHTML=h;
   box.addEventListener('click',e=>{
-    if(e.target===box){later(3);close();return}
+    if(e.target===box){if(Date.now()-t0>700)close();return}   // 바깥을 누르면 이번에만 닫아요(막 뜬 직후 누른 것은 무시)
     const a=e.target.closest('[data-ia]');if(!a)return;const how=box.querySelector('#iaHow'),k=a.dataset.ia;
-    if(k==='later'){later(3);close()}
-    else if(k==='never'){later(-1);close()}
-    else if(k==='install'){if(IA.evt){IA.evt.prompt();IA.evt.userChoice.then(c=>{if(c.outcome==='accepted'){later(-1);close()}IA.evt=null})}else how.style.display='block'}
+    if(k==='later')close();
+    else if(k==='never'){try{localStorage.setItem('memo-instask',-1)}catch(x){}close()}
+    else if(k==='install'){if(IA.evt){const ev=IA.evt;ev.prompt();ev.userChoice.then(c=>{if(c.outcome==='accepted'){try{localStorage.setItem('memo-instask',-1)}catch(x){}close()}IA.evt=null})}else how.style.display='block'}
     else if(k==='ext'){
       if(kakao)location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);
       else if(android)location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
       how.style.display='block'}
   });
   document.body.appendChild(box)}
-addEventListener('appinstalled',()=>{try{localStorage.setItem('memo-instask',-1)}catch(e){}const b=document.getElementById('instAsk');if(b)b.remove()});
+/* 위쪽 막대: 브라우저로 열었을 때 늘 보이는 📲 앱으로 설치 (✕는 이번에만 숨김, '다시 묻지 않기'면 안 보임) */
+function iaBar(){if(IA.standalone||!IA.mobile||iaNever())return '';try{if(sessionStorage.getItem('memo-iabar'))return ''}catch(e){}
+  return `<div class="iab"><span style="flex:1;min-width:0">${IA.inapp?T('🌐 <b>'+(IA.ios?'Safari':'크롬')+'</b>에서 열어야 앱으로 설치돼요','🌐 Open in <b>'+(IA.ios?'Safari':'Chrome')+'</b> to install the app'):T('📲 홈 화면에 <b>앱으로 설치</b>할 수 있어요','📲 You can <b>install this as an app</b>')}</span><button class="on" onclick="iaGo()">${IA.inapp?T('열기','Open'):T('설치','Install')}</button><button class="x" aria-label="${T('닫기','Close')}" onclick="try{sessionStorage.setItem('memo-iabar','1')}catch(e){}R()">✕</button></div>`}
+addEventListener('appinstalled',()=>{try{localStorage.setItem('memo-instask',-1)}catch(e){}const b=document.getElementById('instAsk');if(b)b.remove();R()});
+R();   // 📲 설치 막대를 그리려고 한 번 더 그려요
 if(document.getElementById('mSplash'))window.afterSplash=()=>setTimeout(()=>instAsk(0),700);else setTimeout(()=>instAsk(0),1200);
 </script>
 <script>
