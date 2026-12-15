@@ -91,7 +91,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #instAsk .p{background:#2f6f5e;color:#fff}#instAsk .s{background:#e8f1ed;color:#2f6f5e}
 #instAsk .t{background:none;color:#8a928f;font-size:13.5px;font-weight:600;padding:8px}
 #appMemo .iab{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 8px 8px 12px;border-radius:12px;background:color-mix(in srgb,#c99a3e 14%,var(--card));border:1px solid color-mix(in srgb,#c99a3e 35%,var(--line));font-size:13.5px}
-#appMemo .iab button{flex:none;padding:6px 14px;font-size:13px}#appMemo .iab button.x{border:0;background:none;padding:4px 6px;color:var(--mut)}#appMemo .iab b{font-weight:700}#appMemo .iab.ok{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:color-mix(in srgb,var(--ac) 30%,var(--line))}#appMemo .ias{margin:4px 0 0}
+#appMemo .iab button{flex:none;padding:6px 14px;font-size:13px}#appMemo .iab button.x{border:0;background:none;padding:4px 6px;color:var(--mut)}#appMemo .iab b{font-weight:700}#appMemo .iab.ok{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:color-mix(in srgb,var(--ac) 30%,var(--line))}#appMemo .ias{margin:4px 0 0}#appMemo .hp ol.bls{padding-left:20px;margin:4px 0 8px}#appMemo .hp ol.bls li{font-size:14px;line-height:1.6}
 #appMemo .iab{justify-content:space-between}
 #instAsk .how{display:none;background:#fff8e6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:8px}
 @media(prefers-color-scheme:dark){#instAsk .ia{background:#212326;color:#ece9e2}#instAsk p{color:#b5b1a8}#instAsk .p{background:#6fc2a8;color:#10201b}#instAsk .s{background:#2c3533;color:#9fdcc8}#instAsk .how{background:#3a3424;color:#ece9e2}}
@@ -111,7 +111,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.9.2';
+const MEMO_VERSION='1.10.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -590,7 +590,12 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 ${iaState()}${IA.standalone?'':`<div class="big">${B(T('📲 앱으로 설치 · 열기 안내','📲 Install · open-in-browser guide'),'iaGo()')}${(IA.inst||IA.rel)?B(T('설치 단추 다시 보이기','Show install button again'),'iaReset()'):''}</div>`}
 <h3>🌱 ${T('베이식 Life','Basic Life')}</h3>
 <p>${T('이 암송 복습은 <b>베이식 Life</b>에도 들어 있어요. 베이식 Life에는 성경 읽기 · 듣기, 읽기표, 사전 · 주석, 기도 · 묵상 노트 같은 기능이 더 있어요.','This memory review is also part of <b>Basic Life</b>, which adds Bible reading and listening, reading plans, dictionaries and commentaries, and prayer and meditation notes.')}</p>
-<div class="big"><a class="lnk" href="../" target="_blank" rel="noopener">🌱 ${T('베이식 Life 열기','Open Basic Life')}</a></div>
+<p><b>📲 ${T('베이식 Life 앱 설치하기','Install the Basic Life app')}</b> — ${T('아직 설치하지 않았다면:','if you don’t have it yet:')}</p>
+<ol class="bls"><li>${T('아래 <b>베이식 Life 설치하러 가기</b>를 눌러요.','Tap <b>Go install Basic Life</b> below.')}</li>
+<li>${IA.ios?T('Safari 아래쪽(또는 위쪽) <b>공유 버튼(□↑)</b> › <b>홈 화면에 추가</b> › <b>추가</b>를 눌러요.','In Safari tap <b>Share (□↑)</b> › <b>Add to Home Screen</b> › <b>Add</b>.'):T('나오는 안내에서 <b>앱으로 설치하기</b>를 누르거나, 크롬 오른쪽 위 <b>⋮</b> 메뉴 › <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 눌러요.','Tap <b>Install as an app</b> in the prompt, or use Chrome’s <b>⋮</b> menu › <b>Install app</b> (or <b>Add to Home screen</b>).')}</li>
+<li>${T('홈 화면에 <b>베이식 Life</b> 아이콘이 생겨요.','A <b>Basic Life</b> icon appears on your home screen.')}</li></ol>
+<div class="big"><a class="lnk" href="../" target="_blank" rel="noopener" onclick="return blGo()">🌱 ${T('베이식 Life 설치하러 가기','Go install Basic Life')}</a></div>
+<p><small>${IA.inapp?T(`지금은 ${IA.kakao?'카카오톡':'다른 앱'} 안의 브라우저라서, 단추를 누르면 ${IA.ios?'Safari':'크롬'}에서 열어요(그래야 설치돼요). `,`You’re in an in-app browser, so the button opens ${IA.ios?'Safari':'Chrome'} (installing only works there). `):''}${T('베이식 Life를 설치하면, 이 폰에서는 암송 복습 링크도 베이식 Life 앱 안에서 열릴 수 있어요. 암송 기록은 함께 써요.','Once Basic Life is installed, Memory Review links on this phone may open inside the Basic Life app. Your memory records are shared.')}</small></p>
 <p><small>${T('같은 기기 · 같은 브라우저에서는 베이식 Life와 암송 기록을 함께 써요.','On the same device and browser, Basic Life shares these memory records.')} · v${MEMO_VERSION}</small></p>
 <div class="big">${B(T('닫기','Close'),"S.hp=false;S.msg='';S.vd=null;R()",'on')}</div></div>`}
 function vadd(){const k=(document.getElementById('vnew').value||'').trim().replace(/\s+/g,' ');
@@ -673,6 +678,9 @@ try{localStorage.removeItem('memo-instask')}catch(e){}   // 예전 '다시 묻�
 const iaNever=()=>{try{return localStorage.getItem('memo-ianever')==='1'}catch(e){return false}};
 const iaSeen=v=>{try{if(v)sessionStorage.setItem('memo-iaseen','1');return !!sessionStorage.getItem('memo-iaseen')}catch(e){return false}};
 /* 안드로이드 크롬처럼 설치 창을 바로 띄울 수 있으면 띄우고, 아니면 안내 창 */
+/* 🌱 베이식 Life 설치하러 가기: 카카오톡 등 앱 안 브라우저면 크롬 · Safari로 열어요 */
+function blGo(){const u=new URL('../',location.href).href;if(IA.kakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return false}
+  if(IA.inapp&&IA.android){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';return false}return true}
 function iaGo(){if(IA.evt&&!IA.inapp){const e=IA.evt;e.prompt();e.userChoice.then(c=>{IA.evt=null;if(c.outcome==='accepted')iaMark();else R()})}else instAsk(1)}
 function instAsk(force){
   if(document.getElementById('instAsk')||(iaDone()&&!force))return;
