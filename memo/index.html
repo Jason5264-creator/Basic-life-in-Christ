@@ -23,7 +23,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 
 #appMemo .srrow{margin-top:2px}#appMemo .srrow button{flex:1;padding:10px 6px;font-size:15px;font-weight:700}
 #appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
-#appMemo .eye{display:flex;gap:4px;flex:none}#appMemo .eye button{padding:4px 9px;font-size:12px}
+#appMemo .ctop{flex-wrap:wrap}#appMemo .ctop .tag{flex:1 1 150px}#appMemo .eye{display:flex;gap:4px;flex:none;margin-left:auto}#appMemo .eye button.vcb{border-style:dashed}#appMemo .eye button{padding:4px 9px;font-size:12px}
 #appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
 #appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:0 10px}
 #appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;margin-top:calc(env(safe-area-inset-top) + 120px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
@@ -127,7 +127,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.11.0';
+const MEMO_VERSION='1.12.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -457,10 +457,10 @@ if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${he(v.r)}" placehold
   `<small style="display:block;margin-top:6px">${T('다른 버전(ESV · KJV · 쉬운성경 …)은 ℹ️ 도움말 · 설정의 📖 성경 버전에서 먼저 추가해요.','To use another version (ESV · KJV · …), add it first under ℹ️ Help · settings › 📖 Bible versions.')}</small></div>`+
   `<div class="big">${B(T('저장','Save'),'sv()','on')}${B(T('원본으로','Restore original'),'rv()')}${v.u?B(T('삭제','Delete'),'dv()'):''}${B(T('취소','Cancel'),'S.ed=false;R()')}</div>`}
 else if(S.mode=='card'){
-const eye=`<span class="eye">${B(T('👁 보이기','👁 Show'),'S.show=true;S.rev=false;se2();R()',S.show)}${B(T('🙈 가리기','🙈 Hide')+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}</span>`;
+const eye=`<span class="eye">${B(T('👁 보이기','👁 Show'),'S.show=true;S.rev=false;se2();R()',S.show)}${B(T('🙈 가리기','🙈 Hide')+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${typeof vcBtn=='function'?vcBtn(v):''}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?T('낱말을 누르면 가려지고 다시 누르면 보여요','Tap a word to hide it, tap again to show it'):S.rev?T('낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요','Tap words to hide them · tap empty space to hide again'):T('낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요','Each tap hides or shows a word · tap empty space to show all')}<br><span>${T('구절 주소도 누르면 가려지고, 다시 누르면 보여요','Tap the reference to hide it, tap again to show it')}</span></div></div>`;
-if(S.due){const r=RV[v.i]||{n:0};h+=`<div class="big due">${B(T('😕 다시 볼래요','😕 Again')+`<small>${rl(1)}</small>`,'gr(0)')}${B(T('🙂 기억해요','🙂 I remember')+`<small>${rl(INT[Math.min((r.n||0)+1,INT.length-1)])}</small>`,'gr(1)','on')}</div>`+(typeof vcBtn=='function'?vcBtn(v):'')}
-else h+=`<div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`+(typeof vcBtn=='function'?vcBtn(v):'')+dueInfo(v);
+if(S.due){const r=RV[v.i]||{n:0};h+=`<div class="big due">${B(T('😕 다시 볼래요','😕 Again')+`<small>${rl(1)}</small>`,'gr(0)')}${B(T('🙂 기억해요','🙂 I remember')+`<small>${rl(INT[Math.min((r.n||0)+1,INT.length-1)])}</small>`,'gr(1)','on')}</div>`}
+else h+=`<div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`+dueInfo(v);
 }else{
 h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div><div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div><div class="big">${B(T('새로 가리기','Hide new words'),'S.seed=Date.now()%1000;R()')}</div>`}
 }
@@ -590,7 +590,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <p>${T('앱을 열 때 <b>여호수아 1:8</b> 말씀과 오늘 복습할 구절 · 지금까지 외운 구절 수를 먼저 보여 줘요. <b>복습 시작하기</b>를 누르면 바로 오늘 복습으로 가고, 아무 곳이나 누르면 앱이 시작돼요.','When the app opens, it first shows <b>Joshua 1:8</b> with today’s review count and how many verses you’ve memorized. Tap <b>Start review</b> to go straight to today’s review, or tap anywhere to begin.')}</p>
 <div class="row">${B(T('켜기','On'),"try{localStorage.removeItem('memo-splash')}catch(e){}R()",spOn())}${B(T('끄기','Off'),"try{localStorage.setItem('memo-splash','0')}catch(e){}R()",!spOn())}${B(T('미리 보기','Preview'),'splash()')}</div>
 <h3>🎙 ${T('소리 내어 암송 · 확인','Recite aloud · check')}</h3>
-<p>${T('카드 아래 <b>🎙 눈 감고 소리 내어 암송 · 확인</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite aloud with eyes closed · check</b> under the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
+<p>${T('카드 위쪽 👁 보이기 · 🙈 가리기 옆 <b>🎙 눈감고 암송</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite</b> next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
 <p><small>${T('카드에 보이는 첫 번째 본문(고른 암송 버전)과 견줘요. 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지도 저장하지도 않지만, 크롬의 음성 인식은 인터넷(구글 음성 서버)을 써요. 안드로이드는 크롬, 아이폰은 Safari, 컴퓨터는 크롬 · 엣지에서 되고, 카카오톡 안에서는 안 돼요. 처음에 마이크 허용을 물으면 <b>허용</b>을 눌러 주세요. 음성 인식이 잘못 알아듣는 경우도 있어요.','It checks against the first text on the card (your chosen version), ignoring spacing and punctuation. No recording is made or saved, but Chrome’s speech recognition uses the internet (Google’s speech service). Works in Chrome on Android, Safari on iPhone and Chrome · Edge on a computer — not inside KakaoTalk. Tap <b>Allow</b> when asked for the microphone. Speech recognition can mishear words too.')}</small></p>
 <h3>📅 ${T('복습 일정','Review schedule')}</h3>
 <p>${T('<b>외웠어요</b>를 누른 구절은 다음 날부터 복습 일정에 들어가요. 복습할 날이 된 구절이 있으면 위쪽에 <b>📅 오늘 복습할 구절</b>이 보이고, <b>복습 시작</b>을 누르면 60 · 180 · 내 구절을 섞어 차례로 보여 줘요(처음엔 모두 가려져 있어요. 카드를 누르면 보여요).','Verses you mark <b>Memorized</b> enter the review schedule from the next day. When some are due, <b>📅 verses to review today</b> appears at the top; tap <b>Start review</b> to go through them across 60 · 180 · My verses (the text starts hidden — tap the card to see it).')}</p>
@@ -748,7 +748,7 @@ if(document.getElementById('mSplash'))window.afterSplash=()=>setTimeout(()=>inst
    녹음 파일은 만들지 않고 저장하지도 않아요. 인식은 브라우저(크롬은 구글 음성 서버)가 해요. */
 const VC={st:'',v:null};
 const vcSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
-function vcBtn(v){return `<div class="big vcb">${B(T('🎙 눈 감고 소리 내어 암송 · 확인','🎙 Recite aloud with eyes closed · check'),'vcOpen('+v.i+')')}</div>`}
+function vcBtn(v){return `<button class="vcb" onclick="vcOpen(${v.i})" title="${T('눈 감고 소리 내어 암송 · 확인','Recite aloud with eyes closed · check')}">${T('🎙 눈감고 암송','🎙 Recite')}</button>`}   // 👁 보이기 · 🙈 가리기 옆 단추
 function vcTxt(v){const a=txs(v);return a[0]?a[0][1]:''}
 function vcBeep(f,n){try{const C=window.AudioContext||window.webkitAudioContext;VC.ac=VC.ac||new C();const a=VC.ac;if(a.state=='suspended')a.resume();
   for(let k=0;k<(n||1);k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*.22;o.frequency.value=f;o.connect(g);g.connect(a.destination);
