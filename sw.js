@@ -17,6 +17,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
+  // memo/(성경암송 복습 앱)는 자기 서비스워커가 따로 맡아요
+  if (url.origin === location.origin && url.pathname.includes('/memo/')) return;
   // 성경 글꼴(구글 폰트): 한 번 받으면 저장해 두고 오프라인에서도 사용
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(caches.open(FONTS).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { c.put(req, res.clone()); return res; }))));
