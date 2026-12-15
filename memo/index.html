@@ -11,6 +11,11 @@
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="암송 복습">
+<meta property="og:type" content="website">
+<meta property="og:title" content="성경암송 복습">
+<meta property="og:description" content="성경암송 60구절 · 180구절 · 내 구절 복습 카드 (설치 없이 바로 열려요)">
+<meta property="og:url" content="https://jason5264-creator.github.io/Basic-life-in-Christ/memo/">
+<meta property="og:image" content="https://jason5264-creator.github.io/Basic-life-in-Christ/icons/icon-512.png">
 <style>
 html,body{margin:0;padding:0}
 body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -55,6 +60,17 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .hp h3{font-size:15px;margin:16px 0 6px}#appMemo .hp p,#appMemo .hp li{font-size:14px;line-height:1.6}#appMemo .hp ul{padding-left:18px;margin:4px 0}
 #appMemo a.lnk{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--ac);color:var(--acf);font-weight:700;text-decoration:none;flex:1}
 #appMemo{min-height:100vh;padding-top:env(safe-area-inset-top)}
+/* 📲 앱 설치 · 브라우저로 보기 안내 (카카오톡 등 다른 앱 안의 브라우저면 Safari · 크롬으로 열기) */
+#instAsk{position:fixed;inset:0;z-index:100;background:rgba(10,20,20,.55);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#instAsk .ia{background:#fff;color:#1f2a27;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:iaUp .25s ease-out}
+@keyframes iaUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#instAsk h3{margin:0 0 6px;font-size:19px}
+#instAsk p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#4a5552}
+#instAsk button{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+#instAsk .p{background:#2f6f5e;color:#fff}#instAsk .s{background:#e8f1ed;color:#2f6f5e}
+#instAsk .t{background:none;color:#8a928f;font-size:13.5px;font-weight:600;padding:8px}
+#instAsk .how{display:none;background:#fff8e6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:8px}
+@media(prefers-color-scheme:dark){#instAsk .ia{background:#212326;color:#ece9e2}#instAsk p{color:#b5b1a8}#instAsk .p{background:#6fc2a8;color:#10201b}#instAsk .s{background:#2c3533;color:#9fdcc8}#instAsk .how{background:#3a3424;color:#ece9e2}}
 #appMemo .dueb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card));font-size:14px}
 #appMemo .dueb button{flex:none;padding:6px 12px;font-size:13px}#appMemo .dueb.q0{background:var(--card);color:var(--mut);font-size:13px}
 #appMemo .big.due button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}#appMemo .big.due small{font-size:11px;color:inherit;opacity:.8}
@@ -69,7 +85,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.2.0';
+const MEMO_VERSION='1.3.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 window.HUB={en:(()=>{try{const l=localStorage.getItem('memo-lang')||localStorage.getItem('hub-lang');if(l)return l==='en'}catch(e){}return !/^ko/i.test(navigator.language||'ko')})()};
 </script>
@@ -527,7 +543,9 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <li>${T('카드를 좌우로 밀거나 ◀ ▶로 이전 · 다음 구절로 가요. 외운 구절은 <b>외웠어요</b>를 눌러 표시해요.','Swipe the card or use ◀ ▶ to move. Tap <b>Memorized</b> for verses you know.')}</li>
 <li>${T('<b>구절 추가</b>로 내 구절을 넣어요. 여러 구절을 한꺼번에 붙여 넣을 수도 있어요.','Add your own verses with <b>Add verses</b>, one at a time or many at once.')}</li>
 <li>${T('기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꿀 때는 <b>백업·복원</b>의 글을 옮겨 붙여 넣어요.','Your data is saved only in this device’s browser. To move devices, copy the text in <b>Backup · restore</b> and paste it on the new device.')}</li>
-<li>${T('브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 열려요.','Use <b>Add to Home screen</b> in the browser menu to use it like an app; it works offline too.')}</li></ul>
+<li>${T('브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 열려요.','Use <b>Add to Home screen</b> in the browser menu to use it like an app; it works offline too.')}</li>
+<li>${T('카카오톡 같은 앱에서 링크를 열면 <b>Safari · 크롬으로 열기</b> 안내가 나와요. 다른 앱 안의 브라우저에서는 설치가 안 되고 기록이 사라질 수 있어요.','If you open the link inside an app like KakaoTalk, you’ll be asked to <b>open it in Safari or Chrome</b>. In-app browsers can’t install it and may lose your records.')}</li></ul>
+${window.IA&&IA.standalone?'':`<div class="big">${B(T('📲 앱으로 설치 · 열기 안내','📲 Install · open-in-browser guide'),'instAsk(1)')}</div>`}
 <h3>🌱 ${T('베이식 Life','Basic Life')}</h3>
 <p>${T('이 암송 복습은 <b>베이식 Life</b>에도 들어 있어요. 베이식 Life에는 성경 읽기 · 듣기, 읽기표, 사전 · 주석, 기도 · 묵상 노트 같은 기능이 더 있어요.','This memory review is also part of <b>Basic Life</b>, which adds Bible reading and listening, reading plans, dictionaries and commentaries, and prayer and meditation notes.')}</p>
 <div class="big"><a class="lnk" href="../" target="_blank" rel="noopener">🌱 ${T('베이식 Life 열기','Open Basic Life')}</a></div>
@@ -558,6 +576,49 @@ rb2();syncR();
 try{const L=JSON.parse(localStorage.getItem('last61')||'null');if(L&&V.some(v=>v.i==L.i&&v.sr==L.sr)){S.sr=L.sr;S.pos=Math.max(0,deck().findIndex(v=>v.i==L.i))}}catch(e){}
 document.documentElement.lang=HUB.en?'en':'ko';document.title=T('성경암송 복습','Scripture Memory Review');
 ab();R();
+</script>
+<script>
+/* 📲 처음 열 때(휴대폰): 앱으로 설치할지, 브라우저로 볼지 묻기.
+   카카오톡 · 네이버 · 인스타 같은 앱 안의 브라우저면 Safari · 크롬으로 열도록 안내해요.
+   memo-instask(이 앱만 씀): -1 = 다시 묻지 않기, 숫자 = 그때까지 묻지 않기 */
+var IA={standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,evt:null};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();IA.evt=e});
+function instAsk(force){
+  if(document.getElementById('instAsk')||(IA.standalone&&!force))return;
+  let until=0;try{until=+localStorage.getItem('memo-instask')||0}catch(e){}
+  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua);
+  if(!force&&(until===-1||Date.now()<until||(!ios&&!android)))return;   // 컴퓨터에서는 저절로 묻지 않음
+  const kakao=/KAKAOTALK/i.test(ua),inapp=kakao||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
+  const url=location.href.split('#')[0];
+  const later=d=>{try{localStorage.setItem('memo-instask',d<0?-1:Date.now()+d*864e5)}catch(e){}};
+  const box=document.createElement('div');box.id='instAsk';const close=()=>box.remove();
+  let h=`<div class="ia" role="dialog"><h3>📲 ${T('성경암송 복습을 어떻게 열까요?','How would you like to open Scripture Memory Review?')}</h3>`;
+  if(inapp){
+    h+=`<p>${T(`지금은 ${kakao?'카카오톡':'다른 앱'} 안의 브라우저예요. 여기서는 앱으로 설치할 수 없고, 암송 기록이 사라질 수도 있어요. <b>${ios?'Safari':'크롬'}에서 열어 주세요.</b>`,`You’re in ${kakao?'KakaoTalk’s':'an'} in-app browser. It can’t be installed here and your progress may be lost. <b>Please open it in ${ios?'Safari':'Chrome'}.</b>`)}</p>
+      <button class="p" data-ia="ext">🌐 ${T(ios?'Safari로 열기':'크롬으로 열기',ios?'Open in Safari':'Open in Chrome')}</button>
+      <div class="how" id="iaHow">${T(ios?'안 열리면 오른쪽 아래(또는 위) <b>⋯ / 공유</b> 버튼 › <b>Safari로 열기</b>(또는 <b>다른 브라우저로 열기</b>)를 눌러 주세요.':'안 열리면 오른쪽 위 <b>⋮</b> 메뉴 › <b>다른 브라우저로 열기</b>를 눌러 주세요.',ios?'If nothing happens, tap the <b>⋯ / Share</b> button › <b>Open in Safari</b>.':'If nothing happens, tap the <b>⋮</b> menu › <b>Open in browser</b>.')}</div>
+      <button class="s" data-ia="later">${T('그냥 여기서 볼게요','Stay here')}</button>`;
+  }else{
+    h+=`<p>${T('홈 화면에 <b>앱으로 설치</b>하면 아이콘을 눌러 바로 열고, 인터넷이 없어도 쓸 수 있어요. 브라우저에서 그대로 써도 돼요.','<b>Install it as an app</b> to open it from your home screen, even offline. Or keep using it in the browser.')}</p>
+      <button class="p" data-ia="install">📲 ${T('앱으로 설치하기','Install as an app')}</button>
+      <div class="how" id="iaHow">${T(ios?'Safari 아래쪽 <b>공유 버튼(□↑)</b> › <b>홈 화면에 추가</b> › <b>추가</b>를 눌러 주세요.':'크롬 오른쪽 위 <b>⋮</b> 메뉴 › <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러 주세요.',ios?'In Safari tap <b>Share (□↑)</b> › <b>Add to Home Screen</b> › <b>Add</b>.':'In Chrome tap the <b>⋮</b> menu › <b>Install app</b> or <b>Add to Home screen</b>.')}</div>
+      <button class="s" data-ia="later">🌐 ${T('브라우저로 계속 보기','Continue in the browser')}</button>`}
+  h+=`<button class="t" data-ia="never">${T('다시 묻지 않기','Don’t ask again')}</button></div>`;
+  box.innerHTML=h;
+  box.addEventListener('click',e=>{
+    if(e.target===box){later(3);close();return}
+    const a=e.target.closest('[data-ia]');if(!a)return;const how=box.querySelector('#iaHow'),k=a.dataset.ia;
+    if(k==='later'){later(3);close()}
+    else if(k==='never'){later(-1);close()}
+    else if(k==='install'){if(IA.evt){IA.evt.prompt();IA.evt.userChoice.then(c=>{if(c.outcome==='accepted'){later(-1);close()}IA.evt=null})}else how.style.display='block'}
+    else if(k==='ext'){
+      if(kakao)location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);
+      else if(android)location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+      how.style.display='block'}
+  });
+  document.body.appendChild(box)}
+addEventListener('appinstalled',()=>{try{localStorage.setItem('memo-instask',-1)}catch(e){}const b=document.getElementById('instAsk');if(b)b.remove()});
+setTimeout(()=>instAsk(0),1200);
 </script>
 <script>
 if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
