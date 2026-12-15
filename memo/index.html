@@ -60,6 +60,21 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .hp h3{font-size:15px;margin:16px 0 6px}#appMemo .hp p,#appMemo .hp li{font-size:14px;line-height:1.6}#appMemo .hp ul{padding-left:18px;margin:4px 0}
 #appMemo a.lnk{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--ac);color:var(--acf);font-weight:700;text-decoration:none;flex:1}
 #appMemo{min-height:100vh;padding-top:env(safe-area-inset-top)}
+/* 🌅 시작 화면: 여호수아 1:8 말씀 + 오늘의 도전 (memo-splash = '0'이면 꺼짐, 한 번 연 동안 한 번만) */
+#mSplash{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 85% at 50% 40%,#ffffff 0%,#f7f4ec 50%,#e3eee8 100%);color:#1f3d35;transition:opacity .6s ease,visibility .6s;-webkit-tap-highlight-color:transparent;cursor:pointer;padding:24px 0 calc(24px + env(safe-area-inset-bottom))}
+#mSplash.out{opacity:0;visibility:hidden}
+#mSplash .sin{display:flex;flex-direction:column;align-items:center;width:min(86vw,440px);text-align:center}
+#mSplash .slb{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:3px;color:#a77a2a;opacity:0;animation:spUp .8s .1s ease forwards}
+#mSplash .sv{margin:22px 0 0;font:500 19px/1.8 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;letter-spacing:-.2px;word-break:keep-all;opacity:0;transform:translateY(8px);animation:spUp 1.1s .35s ease forwards}
+#mSplash .sv::before{content:"";display:block;width:26px;height:1px;margin:0 auto 16px;background:#c99a3e}
+#mSplash .sv cite{display:block;margin-top:12px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:1.5px;color:#a77a2a;font-style:normal}
+#mSplash .sch{margin-top:30px;font:600 15.5px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#2f6f5e;opacity:0;animation:spUp .9s 1.1s ease forwards}
+#mSplash .sch small{display:block;font-weight:500;font-size:13px;color:#6b7a75}
+#mSplash .sgo{margin-top:22px;border:0;border-radius:24px;padding:13px 30px;font:800 16px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#2f6f5e;color:#fff;box-shadow:0 6px 18px rgba(47,111,94,.28);opacity:0;animation:spUp .9s 1.4s ease forwards;cursor:pointer}
+#mSplash .ssk{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:12px system-ui,sans-serif;color:rgba(31,61,53,.42)}
+@keyframes spUp{to{opacity:1;transform:none}}
+@media(prefers-color-scheme:dark){#mSplash{background:radial-gradient(120% 85% at 50% 40%,#25292a 0%,#1b1d1e 55%,#141716 100%);color:#ece9e2}#mSplash .sch{color:#6fc2a8}#mSplash .sch small{color:#9a968c}#mSplash .sgo{background:#6fc2a8;color:#10201b}#mSplash .ssk{color:rgba(236,233,226,.4)}}
+@media(prefers-reduced-motion:reduce){#mSplash *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* 📲 앱 설치 · 브라우저로 보기 안내 (카카오톡 등 다른 앱 안의 브라우저면 Safari · 크롬으로 열기) */
 #instAsk{position:fixed;inset:0;z-index:100;background:rgba(10,20,20,.55);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 #instAsk .ia{background:#fff;color:#1f2a27;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:iaUp .25s ease-out}
@@ -85,7 +100,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.3.0';
+const MEMO_VERSION='1.4.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 window.HUB={en:(()=>{try{const l=localStorage.getItem('memo-lang')||localStorage.getItem('hub-lang');if(l)return l==='en'}catch(e){}return !/^ko/i.test(navigator.language||'ko')})()};
 </script>
@@ -531,6 +546,9 @@ function hpp(){const ks=Object.keys(W);
 ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(W[k]||{}).length}${T('구절',' verses')}</small>${B(S.vd==k?T('정말 지울까요?','Really delete?'):T('삭제','Delete'),`vdel(${JSON.stringify(k).replace(/"/g,'&quot;')})`)}</div>`).join('')}
 <div class="row"><input id="vnew" placeholder="${T('새 버전 이름 (예: ESV)','New version name (e.g. ESV)')}" maxlength="20" style="${TA}flex:1;min-width:0">${B(T('버전 추가','Add version'),'vadd()','on')}</div><small>${S.msg||''}</small>
 <p><small>${T('적어 둔 본문은 이 기기에만 저장되고, 백업 · 복원에 함께 들어가요. 저작권이 있는 번역은 개인 암송용으로만 쓰세요.','Texts you enter stay on this device only and are included in Backup · restore. Use copyrighted translations for personal memorization only.')}</small></p>
+<h3>🌅 ${T('시작 화면','Start screen')}</h3>
+<p>${T('앱을 열 때 <b>여호수아 1:8</b> 말씀과 오늘 복습할 구절 · 지금까지 외운 구절 수를 먼저 보여 줘요. <b>복습 시작하기</b>를 누르면 바로 오늘 복습으로 가고, 아무 곳이나 누르면 앱이 시작돼요.','When the app opens, it first shows <b>Joshua 1:8</b> with today’s review count and how many verses you’ve memorized. Tap <b>Start review</b> to go straight to today’s review, or tap anywhere to begin.')}</p>
+<div class="row">${B(T('켜기','On'),"try{localStorage.removeItem('memo-splash')}catch(e){}R()",spOn())}${B(T('끄기','Off'),"try{localStorage.setItem('memo-splash','0')}catch(e){}R()",!spOn())}${B(T('미리 보기','Preview'),'splash()')}</div>
 <h3>📅 ${T('복습 일정','Review schedule')}</h3>
 <p>${T('<b>외웠어요</b>를 누른 구절은 다음 날부터 복습 일정에 들어가요. 복습할 날이 된 구절이 있으면 위쪽에 <b>📅 오늘 복습할 구절</b>이 보이고, <b>복습 시작</b>을 누르면 60 · 180 · 내 구절을 섞어 차례로 보여 줘요(처음엔 모두 가려져 있어요. 카드를 누르면 보여요).','Verses you mark <b>Memorized</b> enter the review schedule from the next day. When some are due, <b>📅 verses to review today</b> appears at the top; tap <b>Start review</b> to go through them across 60 · 180 · My verses (the text starts hidden — tap the card to see it).')}</p>
 <ul><li>${T('<b>🙂 기억해요</b>: 다음 복습까지 간격이 1 → 3 → 7 → 14 → 30 → 60 → 120일로 늘어나요.','<b>🙂 I remember</b>: the gap until the next review grows 1 → 3 → 7 → 14 → 30 → 60 → 120 days.')}</li>
@@ -576,6 +594,20 @@ rb2();syncR();
 try{const L=JSON.parse(localStorage.getItem('last61')||'null');if(L&&V.some(v=>v.i==L.i&&v.sr==L.sr)){S.sr=L.sr;S.pos=Math.max(0,deck().findIndex(v=>v.i==L.i))}}catch(e){}
 document.documentElement.lang=HUB.en?'en':'ko';document.title=T('성경암송 복습','Scripture Memory Review');
 ab();R();
+/* ── 🌅 시작 화면: 여호수아 1:8 + 오늘의 도전 ── (본문은 위 60구절 데이터 A-3을 그대로 써요) */
+const spOn=()=>{try{return localStorage.getItem('memo-splash')!=='0'}catch(e){return true}};
+function splash(){const old=document.getElementById('mSplash');if(old)old.remove();
+  const v=B0.find(x=>x.r=='수1:8'),txt=v?(HUB.en?v.e:v.x):'',mem=V.filter(x=>M[x.i]).length,due=dueL().length;
+  const ch=due?T(`📅 오늘 복습할 구절 <b>${due}</b>개가 기다리고 있어요`,`📅 <b>${due}</b> verse${due>1?'s are':' is'} waiting for review today`)
+    :mem?T('오늘도 한 구절 더 마음에 새겨 볼까요?','Shall we hide one more verse in your heart today?'):T('오늘, 첫 구절을 마음에 새겨 볼까요?','Shall we hide the first verse in your heart today?');
+  const sub=mem?T(`지금까지 ${mem}구절을 외웠어요`,`You’ve memorized ${mem} verse${mem>1?'s':''} so far`):T('주야로 묵상하는 삶에 도전해요','Take up the challenge to meditate day and night');
+  const el=document.createElement('div');el.id='mSplash';el.setAttribute('role','dialog');
+  el.innerHTML=`<div class="sin"><div class="slb">${T('성경암송 복습','SCRIPTURE MEMORY')}</div><p class="sv">${he(txt)}<cite>${he(T('여호수아 1:8',rf('수1:8')))}</cite></p><div class="sch">${ch}<small>${sub}</small></div><button class="sgo">${due?T('복습 시작하기 →','Start review →'):T('암송 시작하기 →','Start memorizing →')}</button></div><div class="ssk">${T('아무 곳이나 눌러도 시작해요','Tap anywhere to begin')}</div>`;
+  let done=false;const close=go=>{if(done)return;done=true;clearTimeout(tm);el.classList.add('out');setTimeout(()=>{el.remove();if(window.afterSplash){const f=afterSplash;window.afterSplash=null;f()}},650);if(go&&due&&!S.due)dueStart()};
+  el.onclick=e=>close(!!e.target.closest('.sgo'));const tm=setTimeout(()=>close(false),12000);
+  document.body.appendChild(el)}
+(()=>{let first=true;try{first=!sessionStorage.getItem('memo-splashed');sessionStorage.setItem('memo-splashed','1')}catch(e){}
+  if(first&&spOn())splash()})();
 </script>
 <script>
 /* 📲 처음 열 때(휴대폰): 앱으로 설치할지, 브라우저로 볼지 묻기.
@@ -618,7 +650,7 @@ function instAsk(force){
   });
   document.body.appendChild(box)}
 addEventListener('appinstalled',()=>{try{localStorage.setItem('memo-instask',-1)}catch(e){}const b=document.getElementById('instAsk');if(b)b.remove()});
-setTimeout(()=>instAsk(0),1200);
+if(document.getElementById('mSplash'))window.afterSplash=()=>setTimeout(()=>instAsk(0),700);else setTimeout(()=>instAsk(0),1200);
 </script>
 <script>
 if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
