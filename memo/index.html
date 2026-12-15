@@ -23,7 +23,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 
 #appMemo .srrow{margin-top:2px}#appMemo .srrow button{flex:1;padding:10px 6px;font-size:15px;font-weight:700}
 #appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
-#appMemo .ctop{flex-wrap:wrap}#appMemo .ctop .tag{flex:1 1 150px}#appMemo .eye{display:flex;gap:4px;flex:none;margin-left:auto}#appMemo .eye button.vcb{border-style:dashed}#appMemo .eye button{padding:4px 9px;font-size:12px}
+#appMemo .ctop{flex-wrap:wrap}#appMemo .ctop .tag{flex:1 1 150px}#appMemo .eye{display:flex;gap:4px;flex:none;margin-left:auto}#appMemo .eye button.vcb{border-style:dashed}#appMemo .eye{gap:3px}#appMemo .eye button{padding:2px 7px;font-size:11px;line-height:1.5;border-radius:14px}
 #appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
 #appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:0 10px}
 #appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;margin-top:calc(env(safe-area-inset-top) + 120px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
@@ -127,7 +127,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.12.0';
+const MEMO_VERSION='1.12.1';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
