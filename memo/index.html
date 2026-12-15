@@ -106,7 +106,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .nav3 .mem{padding:8px 20px;font-size:15px;font-weight:700;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));color:var(--ac);transition:transform .15s,background .2s}
 #appMemo .nav3 .mem:active{transform:scale(.94)}
 #appMemo .nav3 .mem.on{background:var(--ac);color:var(--acf);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
-#appMemo .mmrow{margin-top:12px;justify-content:space-between}#appMemo .mmore{margin-top:22px}#appMemo .mml{margin-bottom:6px}#appMemo .mmb{font-size:14px;padding:7px 14px}
+#appMemo .mmrow{margin-top:12px;justify-content:space-between}#appMemo .mmore{margin-top:22px}#appMemo .mml{margin-bottom:6px}#appMemo .mmb{font-size:14px;padding:7px 14px}#appMemo .mmb b{font-size:19px;line-height:1;font-weight:900;vertical-align:-1px;margin-right:2px}
 #appMemo .mml{display:flex;flex-direction:column;gap:2px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;max-width:300px}
 #appMemo .mml button{border:0;border-radius:10px;text-align:left;padding:10px 12px;font-size:15px;background:transparent}#appMemo .mml button.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--fg)}
 /* 🎙 소리 내어 암송 확인 */
@@ -135,7 +135,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.14.2';
+const MEMO_VERSION='1.14.3';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -453,7 +453,7 @@ const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
 let h=`<div class="row srrow">`+['60','180','U'].map(m=>B(SRN(m)+' ▾',`S.pk='${m}';R()`,S.sr==m&&!S.due)).join('')+`</div><h1>${T('성경암송 복습','Scripture memory review')}</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} ${T('암송 완료','memorized')}</small>`+(typeof iaBar=='function'?iaBar():'')+dueBar()+vrow();
 if(S.due&&!n){h+=dueDone()}
 else if(S.mode=='notes'){h+=nv()}
-else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?T('아직 추가한 구절이 없어요. 아래 ☰ 추가 메뉴 › 구절 추가에서 넣어 보세요.','No verses added yet. Add some under ☰ More menu › Add verses below.'):T('표시할 구절이 없어요. 필터를 바꿔 보세요.','No verses to show. Try another filter.')}</p></div>`}
+else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?T('아직 추가한 구절이 없어요. 아래 ⋮ 추가 메뉴 › 구절 추가에서 넣어 보세요.','No verses added yet. Add some under ⋮ More menu › Add verses below.'):T('표시할 구절이 없어요. 필터를 바꿔 보세요.','No verses to show. Try another filter.')}</p></div>`}
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${he(rf(v.r))}</b><br><small>${v.code} ${he(tt(v.t))}</small></div></div>`).join('')}
 else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${he(tt(v.t))} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
@@ -475,7 +475,7 @@ h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div clas
 const NP=n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?d[S.pos]:null;if(NP)h+=np(NP,n);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">${T('분류 이름 수정','Rename categories')}</div>`+cats().map(c=>`<div class="li"><b>${cl(c)}</b><input id="c${c}" value="${he(CN[c]||tt(CAT[c]||''))}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B(T('저장','Save'),'sc()','on')}${B(T('원본으로','Restore original'),'rc()')}${B(T('취소','Cancel'),'S.ce=false;R()')}</div></div>`:'';
 h+=S.hp?hpp():'';h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
-/* ☰ 추가 메뉴: 묵상 노트 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
+/* ⋮ 추가 메뉴: 묵상 노트 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
 if(!NP)h+=`<div class="mmore"><div class="row">`+(typeof iaBtn=='function'?iaBtn():'')+mmBtn()+`</div>`+mmList(NP,n)+`</div>`;
 h+=S.pk?pkp():'';
 h+=`<p class="q" style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${T('영어 본문: ','English text: ')}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
@@ -496,7 +496,7 @@ const TA='width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1p
 const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
-function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()">${T('☰ 추가 메뉴','☰ More menu')} ${S.mn?'▴':'▾'}</button>`}
+function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> ${T('추가 메뉴','More menu')} ${S.mn?'▴':'▾'}</button>`}
 function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B(T('📝 묵상 노트','📝 Meditation notes')+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B(T('ℹ️ 도움말 · 설정','ℹ️ Help · settings'),`S.hp=!S.hp;S.mn=false;S.msg='';R()`,S.hp)+B(T('➕ 구절 추가','➕ Add verses'),`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B(T('💾 백업·복원','💾 Backup · restore'),`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B(T('🖼 배경 설정','🖼 Background'),'S.bg=!S.bg;S.mn=false;R()',S.bg)+B(T('🏷 분류 이름 수정','🏷 Rename categories'),'S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B(T('✏️ 제목·본문 수정','✏️ Edit title · text'),'S.ed=true;S.mn=false;R()'):'')+B(S.rs?T('⚠️ 정말 초기화할까요?','⚠️ Really reset your progress?'):T('↺ 진도 초기화','↺ Reset progress'),`if(S.rs){M={};RV={};save();srv();S.rs=false;S.due=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
 function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${typeof iaBtn=='function'?iaBtn():''}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${T('이 말씀으로 묵상한 내용을 적어 보세요','Write your meditation on this verse')}" style="${TA}height:110px"></textarea><div class="big">${B(T('노트 저장','Save note'),'an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B(T('삭제','Delete'),'dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
@@ -615,7 +615,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <li>${T('위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>로 목록을 열고 구절을 골라요.','Open a list with <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top and pick a verse.')}</li>
 <li>${T('<b>🙈 가리기</b>를 누를 때마다 100 · 80 · 60 · 40 · 20%의 낱말이 가려져요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요.','Each tap on <b>🙈 Hide</b> hides 100 · 80 · 60 · 40 · 20% of the words. Tap a word or the reference to hide or show just that.')}</li>
 <li>${T('카드를 좌우로 밀거나 ‹ › 로 이전 · 다음 구절로 가요. 외운 구절은 <b>🌱 외웠어요</b>를 눌러 <b>✨ 외웠어요 ✓</b>로 표시해요.','Swipe the card or use ‹ › to move. Tap <b>🌱 Memorized</b> for verses you know.')}</li>
-<li>${T('카드 아래 <b>☰ 추가 메뉴</b>(구절 카드가 없을 때는 맨 아래)를 누르면 묵상 노트, 도움말 · 설정, 구절 추가, 백업·복원, 배경 설정, 분류 이름 수정, 제목·본문 수정, 진도 초기화가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣어요. 여러 구절을 한꺼번에 붙여 넣을 수도 있어요.','Tap <b>☰ More menu</b> below the card (at the bottom when there is no card) for Meditation notes, Help · settings, Add verses, Backup · restore, Background, Rename categories, Edit title · text and Reset progress. Add your own verses with <b>Add verses</b>, one at a time or many at once.')}</li>
+<li>${T('카드 아래 <b>⋮ 추가 메뉴</b>(구절 카드가 없을 때는 맨 아래)를 누르면 묵상 노트, 도움말 · 설정, 구절 추가, 백업·복원, 배경 설정, 분류 이름 수정, 제목·본문 수정, 진도 초기화가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣어요. 여러 구절을 한꺼번에 붙여 넣을 수도 있어요.','Tap <b>⋮ More menu</b> below the card (at the bottom when there is no card) for Meditation notes, Help · settings, Add verses, Backup · restore, Background, Rename categories, Edit title · text and Reset progress. Add your own verses with <b>Add verses</b>, one at a time or many at once.')}</li>
 <li>${T('기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꿀 때는 <b>백업·복원</b>의 글을 옮겨 붙여 넣어요.','Your data is saved only in this device’s browser. To move devices, copy the text in <b>Backup · restore</b> and paste it on the new device.')}</li>
 <li>${T('브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 열려요.','Use <b>Add to Home screen</b> in the browser menu to use it like an app; it works offline too.')}</li>
 <li>${T('카카오톡 같은 앱에서 링크를 열면 <b>Safari · 크롬으로 열기</b> 안내가 나와요. 다른 앱 안의 브라우저에서는 설치가 안 되고 기록이 사라질 수 있어요. 크롬 · Safari로 열면 <b>앱으로 설치</b> 안내가 나오고, 시작 화면과 아래쪽 단추 줄에 <b>📲 앱 설치</b> 단추가 있어요. 설치 안내는 설치할 때까지 늘 보이고(위쪽 막대의 ✕는 이번에만 숨겨요), 설치하면 <b>✅ 앱이 설치되어 있어요</b>가 보여요. 아래에서 지금 상태를 볼 수 있고, 잘못 알아봤으면 <b>설치 단추 다시 보이기</b>를 눌러요.','If you open the link inside an app like KakaoTalk, you’ll be asked to <b>open it in Safari or Chrome</b>. In-app browsers can’t install it and may lose your records. In Chrome or Safari you’ll be offered to <b>install the app</b>, and the start screen and the bottom button row have an <b>📲 Install app</b> button. These stay until it’s installed (✕ on the top bar hides it for this visit only); then it shows <b>✅ The app is installed</b> instead. The current status is shown below; if it’s wrong, tap <b>Show install button again</b>.')}</li></ul>
