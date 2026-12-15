@@ -1059,6 +1059,8 @@ body.prtopen{overflow:hidden}
 #appMemo .srrow{margin-top:2px}#appMemo .srrow button{flex:1;padding:10px 6px;font-size:15px;font-weight:700}
 #appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
 #appMemo .eye{display:flex;gap:4px;flex:none}#appMemo .eye button{padding:4px 9px;font-size:12px}
+#appMemo .lrow{display:flex;align-items:center;gap:6px;margin:10px 0 2px;font-size:13px;color:var(--mut);flex-wrap:wrap}#appMemo .lrow button{padding:5px 11px;font-size:13px}
+#memoZ{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:8px 16px;border-radius:12px;font-size:15px;font-weight:700;z-index:50;pointer-events:none;opacity:0;transition:opacity .25s}#memoZ.on{opacity:1}
 #appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
 #appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:0 10px}
 #appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;margin-top:calc(env(safe-area-inset-top) + 120px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
@@ -1081,8 +1083,8 @@ body.prtopen{overflow:hidden}
 #appMemo button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:18px}
 #appMemo button.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
 #appMemo .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:220px}
-#appMemo .tag{font-size:13px;color:var(--mut);margin-bottom:10px}#appMemo .ref{font-size:22px;font-weight:700;color:var(--ac);margin-bottom:8px}
-#appMemo .tx{font-size:18px;line-height:1.8;margin:0;word-break:keep-all}#appMemo .tx.en{font-size:16px;color:var(--mut);margin-top:12px;word-break:normal}#appMemo .q{margin-top:40px;text-align:center}
+#appMemo .tag{font-size:13px;color:var(--mut);margin-bottom:10px}#appMemo .ref{font-size:calc(var(--mfs,18px) + 4px);font-weight:700;color:var(--ac);margin-bottom:8px}
+#appMemo .tx{font-size:var(--mfs,18px);line-height:1.8;margin:0;word-break:keep-all}#appMemo .tx.en{font-size:calc(var(--mfs,18px) - 2px);color:var(--mut);margin-top:12px;word-break:normal}#appMemo .q{margin-top:40px;text-align:center}
 #appMemo .w{cursor:pointer}#appMemo .w.h{color:transparent;background:var(--line);border-radius:4px;user-select:none}
 #appMemo .big{display:flex;gap:8px;margin-top:12px}#appMemo .big button{flex:1;padding:12px;font-size:16px}
 #appMemo .li{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}#appMemo .li div{flex:1}
@@ -1136,7 +1138,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.136',
+  version:'2.3.137',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2967,6 +2969,8 @@ function guideHTML_EN(back){
     <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
+    <li><b>📖 Text</b>: below the progress bar, choose <b>Korean (KRV) · NIV · Both</b> for the card text. Your choice is saved.</li>
+    <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
       <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
       <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
@@ -3309,6 +3313,8 @@ function guideHTML(){
     <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
+    <li><b>📖 본문</b>: 진도 막대 아래 <b>한국어(개역개정) · 영어(NIV) · 함께 보기</b>로 카드에 보일 본문을 골라요. 고른 것은 저장돼요.</li>
+    <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
       <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
       <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (◀ ▶ 버튼도 돼요)</li>
@@ -8237,7 +8243,7 @@ const B=(t,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${t}</button>`;
 function R(){
 const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
 const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
-let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0])).join('')+`</div><h1>성경암송 복습</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} 암송 완료</small>`;
+let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0])).join('')+`</div><h1>성경암송 복습</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} 암송 완료</small>`+lrow();
 if(S.mode=='notes'){h+=nv()}
 else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${v.r}</b><br><small>${v.code} ${v.t}</small></div></div>`).join('')}
@@ -8299,6 +8305,8 @@ function ab(){const b=document.getElementById('appMemo');b.classList.toggle('has
 function bgp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">배경 설정</div><input type="file" accept="image/*" onchange="pk(this)" style="width:100%;font:inherit"><div class="row">${PR.map((g,k)=>`<button style="width:44px;height:32px;background:${g}" onclick="BG.v=PR[${k}];sbg();ab()"></button>`).join('')}</div><small>오른쪽으로 갈수록 글자 영역이 또렷해져요</small><input type="range" min="30" max="95" value="${BG.dim}" style="width:100%" oninput="BG.dim=+this.value;ab();sbg()"><div class="big">${B('배경 없애기',"BG.v='';sbg();ab();R()")}${B('닫기','S.bg=false;R()','on')}</div><small>${S.msg||''}</small></div>`}
 function pk(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);BG.v='url("'+c.toDataURL('image/jpeg',.72)+'")';S.msg=sbg()?'':'저장 공간이 부족해 이번에만 적용돼요';ab();R()};im.onerror=()=>{S.msg='이 사진은 불러올 수 없어요';R()};im.src=r.result};r.readAsDataURL(f)}
 function bw(s,v,z){const W=s.split(' '),n=Math.round(W.length*S.pct/100),hid=new Set(W.map((w,k)=>k).sort((a,b)=>hs(v.i*31+a+z+S.seed)-hs(v.i*31+b+z+S.seed)).slice(0,n));return W.map((w,k)=>`<span class="w${hid.has(k)?' h':''}" onclick="this.classList.toggle('h')">${w}</span>`).join(' ')}
+/* 📖 본문 고르기: 0 한국어(개역개정) · 1 영어(NIV) · 2 함께 */
+function lrow(){const L=HUB.en?['Korean (KRV)','NIV','Both']:['한국어(개역개정)','영어(NIV)','함께 보기'];return `<div class="lrow" data-noi18n>📖 ${HUB.en?'Text':'본문'}`+L.map((t,k)=>B(t,`S.lang=${k};se2();R()`,S.lang==k)).join('')+`</div>`}
 function bd(v,b){let a=[];if(S.lang!=1||!en(v))a.push([tv(v),'']);if(S.lang!=0&&en(v))a.push([en(v),' en']);return a.map((p,k)=>`<p class="tx${p[1]}">${b?bw(p[0],v,k*7):p[0]}</p>`).join('')}
 function sc(){cats().forEach(c=>{const t=document.getElementById('c'+c).value.trim();if(t)CN[c]=t});sc0();S.ce=false;R()}
 function rc(){CN={};sc0();S.ce=false;R()}
@@ -8347,10 +8355,25 @@ HUB.memo={
     save();sx();sh();se();sc0();su();sn();rb2();ab();R()}
 };
 S.pct=100;if(HUB.en)S.lang=1;try{Object.assign(S,JSON.parse(localStorage.getItem('eye61')||'{}'))}catch(e){}
-function se2(){try{localStorage.setItem('eye61',JSON.stringify({show:S.show,pct:S.pct}))}catch(e){}}
+try{const l=localStorage.getItem('mv-memolang');if(l!=null&&/^[012]$/.test(l))S.lang=+l}catch(e){}
+function se2(){try{localStorage.setItem('eye61',JSON.stringify({show:S.show,pct:S.pct}));localStorage.setItem('mv-memolang',String(S.lang))}catch(e){}}   // 본문 고르기는 따로 저장 (따로 쓰는 앱도 eye61을 씀)
 function bd0(v){const p=S.pct;S.pct=0;const r=bd(v,1);S.pct=p;return r}
 function hide(){if(!S.show){const P=[100,80,60,40,20];S.pct=P[(P.indexOf(S.pct)+1)%P.length]}S.show=false;S.rev=false;S.seed=Date.now()%1000;se2();R()}
 S.sr='60';S.mode='card';S.cat='*';S.only=false;S.shuf=false;S.dir=0;
+/* 두 손가락으로 벌리면 암송 글자가 커지고 오므리면 작아져요 (14~40, 크기는 저장) */
+(()=>{const box=document.getElementById('memoApp'),app=document.getElementById('appMemo'),MN=14,MX=40;let P=null,end=0,zt=0;
+const get=()=>{const f=+localStorage.getItem('mv-memofs');return f>=MN&&f<=MX?f:18};app.style.setProperty('--mfs',get()+'px');
+const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+const badge=f=>{let z=document.getElementById('memoZ');if(!z){z=document.createElement('div');z.id='memoZ';document.body.appendChild(z)}z.textContent=(HUB.en?'Text size ':'글자 크기 ')+f;z.classList.add('on');clearTimeout(zt);zt=setTimeout(()=>z.classList.remove('on'),900)};
+box.addEventListener('touchstart',e=>{if(e.touches.length!==2||e.target.closest('input,textarea,select'))return;const f=get();P={d0:dist(e),f0:f,f,raf:0}},{passive:true});
+box.addEventListener('touchmove',e=>{if(!P||e.touches.length!==2)return;e.preventDefault();
+  const f=Math.round(Math.min(MX,Math.max(MN,P.f0*dist(e)/P.d0)));if(f===P.f||P.raf)return;P.f=f;
+  P.raf=requestAnimationFrame(()=>{if(!P)return;P.raf=0;app.style.setProperty('--mfs',P.f+'px');badge(P.f)})},{passive:false});
+const stop=e=>{if(!P||(e.touches&&e.touches.length>=2))return;try{localStorage.setItem('mv-memofs',P.f)}catch(x){}P=null;end=Date.now()};
+box.addEventListener('touchend',stop,{passive:true});box.addEventListener('touchcancel',stop,{passive:true});
+box.addEventListener('click',e=>{if(Date.now()-end<400){e.stopImmediatePropagation();e.preventDefault()}},true);
+['gesturestart','gesturechange'].forEach(t=>box.addEventListener(t,e=>e.preventDefault(),{passive:false}));   // 아이폰: 화면 확대 대신 글자 크기
+})();
 /* 카드를 좌우로 밀어서 이전·다음 구절로 */
 (()=>{const box=document.getElementById('memoApp');let x0=null,y0=0;
 box.addEventListener('touchstart',e=>{const c=e.target.closest('.card'),f=box.querySelector('.card');
