@@ -1077,6 +1077,14 @@ body.prtopen{overflow:hidden}
 @media(prefers-color-scheme:dark){#mVoice .no{color:#ff8a80}#mVoice .vchd u{color:#ffab70}}
 #appMemo .vcb button{background:transparent;border-style:dashed}
 
+#appMemo .nav3{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+#appMemo .nav3 .nv{width:42px;height:42px;padding:0;border-radius:50%;font-size:26px;line-height:1;color:var(--ac);display:flex;align-items:center;justify-content:center;padding-bottom:3px}
+#appMemo .nav3 .mem{padding:8px 20px;font-size:15px;font-weight:700;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));color:var(--ac);transition:transform .15s,background .2s}
+#appMemo .nav3 .mem:active{transform:scale(.94)}
+#appMemo .nav3 .mem.on{background:var(--ac);color:var(--acf);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
+#appMemo .mmore{margin-top:22px}#appMemo .mmb{font-size:14px;padding:7px 14px}
+#appMemo .mml{display:flex;flex-direction:column;gap:2px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;max-width:300px}
+#appMemo .mml button{border:0;border-radius:10px;text-align:left;padding:10px 12px;font-size:15px;background:transparent}#appMemo .mml button.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--fg)}
 #memoZ{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:8px 16px;border-radius:12px;font-size:15px;font-weight:700;z-index:50;pointer-events:none;opacity:0;transition:opacity .25s}#memoZ.on{opacity:1}
 #appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
 #appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:0 10px}
@@ -1155,7 +1163,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.139',
+  version:'2.3.140',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1620,10 +1628,10 @@ Object.assign(D, {
 '예: "요한복음 3장 16절", "시편 23편"':'e.g. “John 3:16”, “Psalm 23”','예: "요한복음 3장 16절"':'e.g. “John 3:16”',
 '📥 영어 성경 받기':'📥 Download','받는 중…':'Downloading…',
 /* ── 성경암송 앱 ── */
-'성경암송 복습':'Scripture memory review','따로 열기':'Open separately','📱 따로 열기':'📱 Open separately','암송 복습만 따로 쓰는 앱':'Standalone memory-review app','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
+'성경암송 복습':'Scripture memory review','따로 열기':'Open separately','더보기':'More','⚠️ 정말 초기화할까요?':'⚠️ Really reset your progress?','구절 추가':'Add verses','백업·복원':'Backup · restore','배경 설정':'Background','이전':'Previous','다음':'Next','📱 따로 열기':'📱 Open separately','암송 복습만 따로 쓰는 앱':'Standalone memory-review app','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
 '하나님을 알아감':'Knowing God','사랑 안에서 자라감':'Growing in Love','믿음 안에서 자라감':'Growing in Faith','승리 안에서 행함':'Walking in Victory','그리스도를 증거함':'Witnessing for Christ',
 '예수 그리스도':'Jesus Christ','성령':'The Holy Spirit','하나님':'God','사랑으로 말함':'Speaking in Love','사랑으로 대함':'Relating in Love','사랑으로 행함':'Acting in Love','약속':'Promises','믿음':'Faith','승리':'Victory','순결':'Purity','전도':'Evangelism','변명':'Excuses','그리스도 안에 있는 신자의 위치':'The believer’s position in Christ',
-'구절':'verses','암송 완료':'memorized','아직 추가한 구절이 없어요. 아래 구절 추가에서 넣어 보세요.':'No verses added yet. Add some under “Add verses” below.','표시할 구절이 없어요. 필터를 바꿔 보세요.':'No verses to show. Try another filter.',
+'구절':'verses','암송 완료':'memorized','아직 추가한 구절이 없어요. 아래 ⚙️ 더보기 › 구절 추가에서 넣어 보세요.':'No verses added yet. Add some under ⚙️ More › Add verses below.','표시할 구절이 없어요. 필터를 바꿔 보세요.':'No verses to show. Try another filter.',
 '구절 출처':'Reference','주제 제목':'Topic','본문':'Text','원본으로':'Restore original','보이기':'Show','가리기':'Hide','👁 보이기':'👁 Show',
 '낱말을 누르면 가려지고 다시 누르면 보여요':'Tap a word to hide it, tap again to show it','낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'Tap words to hide them · tap empty space to hide again','낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요':'Each tap hides or shows a word · tap empty space to show all',
 '외웠어요':'Memorized','새로 가리기':'Hide new words','분류 이름 수정':'Rename categories','구절 추가':'Add verses','백업·복원':'Backup · restore','백업 · 복원':'Backup · restore','배경 설정':'Background','제목·본문 수정':'Edit title · text','정말 초기화할까요?':'Really reset your progress?','진도 초기화':'Reset progress',
@@ -2991,10 +2999,10 @@ function guideHTML_EN(back){
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
       <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
-      <li>Mark progress with <b>Got it ✓</b> and keep a <b>meditation note</b> for each verse.</li>
-      <li><b>Swipe the card left/right</b> for the previous · next verse (◀ ▶ also work).</li>
+      <li>Tap <b>🌱 Memorized</b> below the card (it turns into <b>✨ Memorized ✓</b>) to record progress, and keep a <b>meditation note</b> for each verse.</li>
+      <li><b>Swipe the card left/right</b> for the previous · next verse (‹ › also work).</li>
       <li>It reopens at <b>the verse you were on last</b>.</li>
-      <li>Add your own verses with <b>Add verse</b>.</li>
+      <li>Tap <b>⚙️ More</b> at the bottom for <b>Add verses · Backup · restore · Background · Rename categories · Edit title · text · Reset progress</b>. Add your own verses with <b>Add verses</b>.</li>
       <li>Both the <b>60 and 180 verses</b> use the Korean <b>개역개정</b> and the English <b>NIV (2011)</b>. Verses you edited yourself with <b>Edit title · text</b> keep your edits.</li>
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer journal and answers',`
@@ -3336,10 +3344,10 @@ function guideHTML(){
     <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
       <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
-      <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (◀ ▶ 버튼도 돼요)</li>
+      <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (‹ › 버튼도 돼요)</li>
       <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
-      <li><b>외웠어요 ✓</b>로 진도를 기록하고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
-      <li><b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li>
+      <li>카드 아래 <b>🌱 외웠어요</b>를 누르면 <b>✨ 외웠어요 ✓</b>로 바뀌며 진도가 기록되고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
+      <li>아래 <b>⚙️ 더보기</b>를 누르면 <b>구절 추가 · 백업·복원 · 배경 설정 · 분류 이름 수정 · 제목·본문 수정 · 진도 초기화</b>가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li>
       <li><b>60구절 · 180구절</b> 모두 한국어 <b>개역개정</b>, 영어 <b>NIV(2011)</b> 본문이에요. 예전에 <b>제목·본문 수정</b>으로 직접 고친 구절은 고친 내용이 그대로 남아요.</li></ul>`)}
   ${sec('🙏','기도노트와 응답',`
     <ul><li>첫 화면 아래 <b>기도</b>를 누르면 바로 <b>📒 기도노트</b>가 보여요. 내가 적은 기도가 날짜순으로 모여 있어요.</li>
@@ -8264,7 +8272,7 @@ const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
 const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
 let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0])).join('')+`</div><h1>성경암송 복습</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} 암송 완료</small>`+lrow();
 if(S.mode=='notes'){h+=nv()}
-else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
+else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 ⚙️ 더보기 › 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${v.r}</b><br><small>${v.code} ${v.t}</small></div></div>`).join('')}
 else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${v.t} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
@@ -8272,14 +8280,15 @@ const ref=`<div class="ref"><span class="w${S.rh?' h':''}" onclick="S.rh=!S.rh;t
 if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${v.r}" placeholder="구절 출처" style="width:100%;font:inherit;font-weight:700;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><input id="et" value="${v.t}" placeholder="주제 제목" style="width:100%;font:inherit;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><textarea id="ed" style="width:100%;height:170px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box">${tv(v)}</textarea><textarea id="ee" placeholder="NIV 본문" style="${TA}height:120px;margin-top:6px">${he(en(v))}</textarea></div><div class="big">${B('저장','sv()','on')}${B('원본으로','rv()')}${v.u?B('삭제','dv()'):''}${B('취소','S.ed=false;R()')}</div>`}else if(S.mode=='card'){
 const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}<br><span>구절 주소도 누르면 가려지고, 다시 누르면 보여요</span></div></div>`;
-h+=`<div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`;
+h+=`${nav3(v)}`;
 }else{
-h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div><div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div><div class="big">${B('새로 가리기','S.seed=Date.now()%1000;R()')}</div>`}
+h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div class="big">${B('새로 가리기','S.seed=Date.now()%1000;R()')}</div>`}
 }
 if(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed)h+=np(d[S.pos]);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">분류 이름 수정</div>`+cats().map(c=>`<div class="li"><b>${c}</b><input id="c${c}" value="${CN[c]||CAT[c]}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B('저장','sc()','on')}${B('원본으로','rc()')}${B('취소','S.ce=false;R()')}</div></div>`:'';
 h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
-h+=`<div class="row" style="margin-top:24px">`+B('구절 추가',`S.ad=!S.ad;S.msg='';R()`)+B('백업·복원',`S.bk=!S.bk;S.msg='';R()`)+B('배경 설정','S.bg=!S.bg;R()')+B('분류 이름 수정','S.ce=!S.ce;R()')+(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?B('제목·본문 수정','S.ed=true;R()'):'')+B(S.rs?'정말 초기화할까요?':'진도 초기화',`if(S.rs){M={};save();S.rs=false}else S.rs=true;R()`)+`</div>`;
+/* ⚙️ 더보기: 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에 */
+h+=`<div class="mmore"><button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()">⚙️ 더보기 ${S.mn?'▴':'▾'}</button>`+(S.mn?`<div class="mml">`+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:'')+`</div>`;
 h+=S.pk?pkp():'';
 h+=`<p class="q" data-noi18n style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${HUB.en?'English text: ':'영어 본문: '}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
 document.getElementById('memoApp').innerHTML=h;
@@ -8325,6 +8334,8 @@ function bgp(){return `<div class="card" style="min-height:0;margin-top:16px"><d
 function pk(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);BG.v='url("'+c.toDataURL('image/jpeg',.72)+'")';S.msg=sbg()?'':'저장 공간이 부족해 이번에만 적용돼요';ab();R()};im.onerror=()=>{S.msg='이 사진은 불러올 수 없어요';R()};im.src=r.result};r.readAsDataURL(f)}
 function bw(s,v,z){const W=s.split(' '),n=Math.round(W.length*S.pct/100),hid=new Set(W.map((w,k)=>k).sort((a,b)=>hs(v.i*31+a+z+S.seed)-hs(v.i*31+b+z+S.seed)).slice(0,n));return W.map((w,k)=>`<span class="w${hid.has(k)?' h':''}" onclick="this.classList.toggle('h')">${w}</span>`).join(' ')}
 /* 📖 본문 고르기: 0 한국어(개역개정) · 1 영어(NIV) · 2 함께 */
+/* ◀ 외웠어요 ▶ */
+function nav3(v){const d=!!M[v.i];return `<div class="nav3"><button class="nv" onclick="go(-1)" aria-label="이전">‹</button><button class="mem${d?' on':''}" onclick="tg(${v.i})">${d?'✨ 외웠어요 ✓':'🌱 외웠어요'}</button><button class="nv" onclick="go(1)" aria-label="다음">›</button></div>`}
 function lrow(){const L=HUB.en?['Korean (KRV)','NIV','Both']:['한국어(개역개정)','영어(NIV)','함께 보기'];return `<div class="lrow" data-noi18n>📖 ${HUB.en?'Text':'본문'}`+L.map((t,k)=>B(t,`S.lang=${k};se2();R()`,S.lang==k)).join('')+`</div>`}
 function bd(v,b){let a=[];if(S.lang!=1||!en(v))a.push([tv(v),'']);if(S.lang!=0&&en(v))a.push([en(v),' en']);return a.map((p,k)=>`<p class="tx${p[1]}">${b?bw(p[0],v,k*7):p[0]}</p>`).join('')}
 function sc(){cats().forEach(c=>{const t=document.getElementById('c'+c).value.trim();if(t)CN[c]=t});sc0();S.ce=false;R()}
