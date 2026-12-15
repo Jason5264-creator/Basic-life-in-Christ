@@ -1058,7 +1058,7 @@ body.prtopen{overflow:hidden}
 
 #appMemo .srrow{margin-top:2px}#appMemo .srrow button{flex:1;padding:10px 6px;font-size:15px;font-weight:700}
 #appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
-#appMemo .eye{display:flex;gap:4px;flex:none}#appMemo .eye button{padding:4px 9px;font-size:12px}
+#appMemo .ctop{flex-wrap:wrap}#appMemo .ctop .tag{flex:1 1 150px}#appMemo .eye{display:flex;gap:4px;flex:none;margin-left:auto}#appMemo .eye button.vcb{border-style:dashed}#appMemo .eye button{padding:4px 9px;font-size:12px}
 #appMemo .lrow{display:flex;align-items:center;gap:6px;margin:10px 0 2px;font-size:13px;color:var(--mut);flex-wrap:wrap}#appMemo .lrow button{padding:5px 11px;font-size:13px}
 /* 🎙 소리 내어 암송 확인 */
 #mVoice{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 10px 20px;overflow-y:auto;box-sizing:border-box}
@@ -2987,7 +2987,7 @@ function guideHTML_EN(back){
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
     <li><b>📖 Text</b>: below the progress bar, choose <b>Korean (KRV) · NIV · Both</b> for the card text. Your choice is saved.</li>
-    <li><b>🎙 Recite aloud with eyes closed · check</b>: tap the button below the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
+    <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
       <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
@@ -3332,7 +3332,7 @@ function guideHTML(){
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
     <li><b>📖 본문</b>: 진도 막대 아래 <b>한국어(개역개정) · 영어(NIV) · 함께 보기</b>로 카드에 보일 본문을 골라요. 고른 것은 저장돼요.</li>
-    <li><b>🎙 눈 감고 소리 내어 암송 · 확인</b>: 카드 아래 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
+    <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
     <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
       <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
@@ -8270,9 +8270,9 @@ else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${v.t} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
 const ref=`<div class="ref"><span class="w${S.rh?' h':''}" onclick="S.rh=!S.rh;this.classList.toggle('h')">${v.r}</span></div>`,tx=bd(v);
 if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${v.r}" placeholder="구절 출처" style="width:100%;font:inherit;font-weight:700;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><input id="et" value="${v.t}" placeholder="주제 제목" style="width:100%;font:inherit;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><textarea id="ed" style="width:100%;height:170px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box">${tv(v)}</textarea><textarea id="ee" placeholder="NIV 본문" style="${TA}height:120px;margin-top:6px">${he(en(v))}</textarea></div><div class="big">${B('저장','sv()','on')}${B('원본으로','rv()')}${v.u?B('삭제','dv()'):''}${B('취소','S.ed=false;R()')}</div>`}else if(S.mode=='card'){
-const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}</span>`;
+const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}<br><span>구절 주소도 누르면 가려지고, 다시 누르면 보여요</span></div></div>`;
-h+=`<div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`+vcBtn(v);
+h+=`<div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`;
 }else{
 h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div><div class="big">${B('◀','go(-1)')}${B(M[v.i]?'외웠어요 ✓':'외웠어요','tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div><div class="big">${B('새로 가리기','S.seed=Date.now()%1000;R()')}</div>`}
 }
@@ -8391,7 +8391,7 @@ const vname=k=>k=='NIV'?'NIV':T('개역개정','Korean (KRV)'),VK='KRV';
    녹음 파일은 만들지 않고 저장하지도 않아요. 인식은 브라우저(크롬은 구글 음성 서버)가 해요. */
 const VC={st:'',v:null};
 const vcSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
-function vcBtn(v){return `<div class="big vcb">${B(T('🎙 눈 감고 소리 내어 암송 · 확인','🎙 Recite aloud with eyes closed · check'),'vcOpen('+v.i+')')}</div>`}
+function vcBtn(v){return `<button class="vcb" onclick="vcOpen(${v.i})" title="${T('눈 감고 소리 내어 암송 · 확인','Recite aloud with eyes closed · check')}">${T('🎙 눈감고 암송','🎙 Recite')}</button>`}   // 👁 보이기 · 🙈 가리기 옆 단추
 function vcTxt(v){const a=txs(v);return a[0]?a[0][1]:''}
 function vcBeep(f,n){try{const C=window.AudioContext||window.webkitAudioContext;VC.ac=VC.ac||new C();const a=VC.ac;if(a.state=='suspended')a.resume();
   for(let k=0;k<(n||1);k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*.22;o.frequency.value=f;o.connect(g);g.connect(a.destination);
