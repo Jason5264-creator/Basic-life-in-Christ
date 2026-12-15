@@ -1082,7 +1082,7 @@ body.prtopen{overflow:hidden}
 #appMemo .nav3 .mem{padding:8px 20px;font-size:15px;font-weight:700;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));color:var(--ac);transition:transform .15s,background .2s}
 #appMemo .nav3 .mem:active{transform:scale(.94)}
 #appMemo .nav3 .mem.on{background:var(--ac);color:var(--acf);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
-#appMemo .mmore{margin-top:22px}#appMemo .mmb{font-size:14px;padding:7px 14px}
+#appMemo .mmore{margin-top:22px}#appMemo .mml{margin-bottom:6px}#appMemo .mmb{font-size:14px;padding:7px 14px}
 #appMemo .mml{display:flex;flex-direction:column;gap:2px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;max-width:300px}
 #appMemo .mml button{border:0;border-radius:10px;text-align:left;padding:10px 12px;font-size:15px;background:transparent}#appMemo .mml button.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--fg)}
 #memoZ{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:8px 16px;border-radius:12px;font-size:15px;font-weight:700;z-index:50;pointer-events:none;opacity:0;transition:opacity .25s}#memoZ.on{opacity:1}
@@ -1163,7 +1163,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.140',
+  version:'2.3.141',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1628,10 +1628,10 @@ Object.assign(D, {
 '예: "요한복음 3장 16절", "시편 23편"':'e.g. “John 3:16”, “Psalm 23”','예: "요한복음 3장 16절"':'e.g. “John 3:16”',
 '📥 영어 성경 받기':'📥 Download','받는 중…':'Downloading…',
 /* ── 성경암송 앱 ── */
-'성경암송 복습':'Scripture memory review','따로 열기':'Open separately','더보기':'More','⚠️ 정말 초기화할까요?':'⚠️ Really reset your progress?','구절 추가':'Add verses','백업·복원':'Backup · restore','배경 설정':'Background','이전':'Previous','다음':'Next','📱 따로 열기':'📱 Open separately','암송 복습만 따로 쓰는 앱':'Standalone memory-review app','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
+'성경암송 복습':'Scripture memory review','따로 열기':'Open separately','더보기':'More','메뉴':'Menu','⚠️ 정말 초기화할까요?':'⚠️ Really reset your progress?','구절 추가':'Add verses','백업·복원':'Backup · restore','배경 설정':'Background','이전':'Previous','다음':'Next','📱 따로 열기':'📱 Open separately','암송 복습만 따로 쓰는 앱':'Standalone memory-review app','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
 '하나님을 알아감':'Knowing God','사랑 안에서 자라감':'Growing in Love','믿음 안에서 자라감':'Growing in Faith','승리 안에서 행함':'Walking in Victory','그리스도를 증거함':'Witnessing for Christ',
 '예수 그리스도':'Jesus Christ','성령':'The Holy Spirit','하나님':'God','사랑으로 말함':'Speaking in Love','사랑으로 대함':'Relating in Love','사랑으로 행함':'Acting in Love','약속':'Promises','믿음':'Faith','승리':'Victory','순결':'Purity','전도':'Evangelism','변명':'Excuses','그리스도 안에 있는 신자의 위치':'The believer’s position in Christ',
-'구절':'verses','암송 완료':'memorized','아직 추가한 구절이 없어요. 아래 ⚙️ 더보기 › 구절 추가에서 넣어 보세요.':'No verses added yet. Add some under ⚙️ More › Add verses below.','표시할 구절이 없어요. 필터를 바꿔 보세요.':'No verses to show. Try another filter.',
+'구절':'verses','암송 완료':'memorized','아직 추가한 구절이 없어요. 아래 ☰ 메뉴 › 구절 추가에서 넣어 보세요.':'No verses added yet. Add some under ☰ Menu › Add verses below.','표시할 구절이 없어요. 필터를 바꿔 보세요.':'No verses to show. Try another filter.',
 '구절 출처':'Reference','주제 제목':'Topic','본문':'Text','원본으로':'Restore original','보이기':'Show','가리기':'Hide','👁 보이기':'👁 Show',
 '낱말을 누르면 가려지고 다시 누르면 보여요':'Tap a word to hide it, tap again to show it','낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'Tap words to hide them · tap empty space to hide again','낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요':'Each tap hides or shows a word · tap empty space to show all',
 '외웠어요':'Memorized','새로 가리기':'Hide new words','분류 이름 수정':'Rename categories','구절 추가':'Add verses','백업·복원':'Backup · restore','백업 · 복원':'Backup · restore','배경 설정':'Background','제목·본문 수정':'Edit title · text','정말 초기화할까요?':'Really reset your progress?','진도 초기화':'Reset progress',
@@ -2999,10 +2999,10 @@ function guideHTML_EN(back){
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
       <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
-      <li>Tap <b>🌱 Memorized</b> below the card (it turns into <b>✨ Memorized ✓</b>) to record progress, and keep a <b>meditation note</b> for each verse.</li>
+      <li>Tap <b>🌱 Memorized</b> below the card (it turns into <b>✨ Memorized ✓</b>) to record progress, and keep a <b>meditation note</b> (☰ Menu › Meditation notes) for each verse.</li>
       <li><b>Swipe the card left/right</b> for the previous · next verse (‹ › also work).</li>
       <li>It reopens at <b>the verse you were on last</b>.</li>
-      <li>Tap <b>⚙️ More</b> at the bottom for <b>Add verses · Backup · restore · Background · Rename categories · Edit title · text · Reset progress</b>. Add your own verses with <b>Add verses</b>.</li>
+      <li>Tap <b>☰ Menu</b> next to <b>📖 Open in Bible</b> below the card for <b>Meditation notes · Add verses · Backup · restore · Background · Rename categories · Edit title · text · Reset progress</b>. Add your own verses with <b>Add verses</b>.</li>
       <li>Both the <b>60 and 180 verses</b> use the Korean <b>개역개정</b> and the English <b>NIV (2011)</b>. Verses you edited yourself with <b>Edit title · text</b> keep your edits.</li>
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer journal and answers',`
@@ -3346,8 +3346,8 @@ function guideHTML(){
       <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
       <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (‹ › 버튼도 돼요)</li>
       <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
-      <li>카드 아래 <b>🌱 외웠어요</b>를 누르면 <b>✨ 외웠어요 ✓</b>로 바뀌며 진도가 기록되고, 구절마다 <b>묵상 노트</b>를 남길 수 있어요.</li>
-      <li>아래 <b>⚙️ 더보기</b>를 누르면 <b>구절 추가 · 백업·복원 · 배경 설정 · 분류 이름 수정 · 제목·본문 수정 · 진도 초기화</b>가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li>
+      <li>카드 아래 <b>🌱 외웠어요</b>를 누르면 <b>✨ 외웠어요 ✓</b>로 바뀌며 진도가 기록되고, 구절마다 <b>☰ 메뉴 › 묵상 노트</b>를 남길 수 있어요.</li>
+      <li>카드 아래 <b>📖 성경에서 열기</b> 옆 <b>☰ 메뉴</b>를 누르면 <b>묵상 노트 · 구절 추가 · 백업·복원 · 배경 설정 · 분류 이름 수정 · 제목·본문 수정 · 진도 초기화</b>가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li>
       <li><b>60구절 · 180구절</b> 모두 한국어 <b>개역개정</b>, 영어 <b>NIV(2011)</b> 본문이에요. 예전에 <b>제목·본문 수정</b>으로 직접 고친 구절은 고친 내용이 그대로 남아요.</li></ul>`)}
   ${sec('🙏','기도노트와 응답',`
     <ul><li>첫 화면 아래 <b>기도</b>를 누르면 바로 <b>📒 기도노트</b>가 보여요. 내가 적은 기도가 날짜순으로 모여 있어요.</li>
@@ -8272,7 +8272,7 @@ const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
 const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
 let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0])).join('')+`</div><h1>성경암송 복습</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} 암송 완료</small>`+lrow();
 if(S.mode=='notes'){h+=nv()}
-else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 ⚙️ 더보기 › 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
+else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 ☰ 메뉴 › 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${v.r}</b><br><small>${v.code} ${v.t}</small></div></div>`).join('')}
 else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${v.t} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
@@ -8284,11 +8284,11 @@ h+=`${nav3(v)}`;
 }else{
 h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div class="big">${B('새로 가리기','S.seed=Date.now()%1000;R()')}</div>`}
 }
-if(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed)h+=np(d[S.pos]);
+const NP=n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?d[S.pos]:null;if(NP)h+=np(NP,n);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">분류 이름 수정</div>`+cats().map(c=>`<div class="li"><b>${c}</b><input id="c${c}" value="${CN[c]||CAT[c]}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B('저장','sc()','on')}${B('원본으로','rc()')}${B('취소','S.ce=false;R()')}</div></div>`:'';
 h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
-/* ⚙️ 더보기: 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에 */
-h+=`<div class="mmore"><button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()">⚙️ 더보기 ${S.mn?'▴':'▾'}</button>`+(S.mn?`<div class="mml">`+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:'')+`</div>`;
+/* ☰ 메뉴: 묵상 노트 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
+if(!NP)h+=`<div class="mmore"><div class="row">`+mmBtn()+`</div>`+mmList(NP,n)+`</div>`;
 h+=S.pk?pkp():'';
 h+=`<p class="q" data-noi18n style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${HUB.en?'English text: ':'영어 본문: '}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
 document.getElementById('memoApp').innerHTML=h;
@@ -8308,7 +8308,9 @@ const TA='width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1p
 const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
-function np(v){const a=N[v.i]||[];let h=`<div class="row" style="margin-top:12px">${B('묵상 노트 ('+a.length+')','S.nt=!S.nt;R()',S.nt)}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`;if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="이 말씀으로 묵상한 내용을 적어 보세요" style="${TA}height:110px"></textarea><div class="big">${B('노트 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
+function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()">${'☰ 메뉴'} ${S.mn?'▴':'▾'}</button>`}
+function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('📝 묵상 노트'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
+function np(v,n){const a=N[v.i]||[];let h=`<div class="row" style="margin-top:12px">${B('📖 성경에서 열기','ob('+v.i+')')}${mmBtn()}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="이 말씀으로 묵상한 내용을 적어 보세요" style="${TA}height:110px"></textarea><div class="big">${B('노트 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
 function gt(i){S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
