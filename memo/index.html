@@ -101,6 +101,22 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .dueb button{flex:none;padding:6px 12px;font-size:13px}#appMemo .dueb.q0{background:var(--card);color:var(--mut);font-size:13px}
 #appMemo .big.due button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}#appMemo .big.due small{font-size:11px;color:inherit;opacity:.8}
 #appMemo .q.dui{margin-top:10px;font-size:12px}
+/* 🎙 소리 내어 암송 확인 */
+#mVoice{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 10px 20px;overflow-y:auto;box-sizing:border-box}
+#mVoice .vcp{background:var(--card);color:var(--fg);width:100%;max-width:560px;border-radius:16px;padding:18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);box-sizing:border-box;margin:auto 0}
+#mVoice .vcr{font-weight:800;font-size:18px;color:var(--ac);margin-bottom:8px}#mVoice .vcr small{font-weight:600;color:var(--mut)}
+#mVoice .vcs{font-size:13px;color:var(--mut)}
+#mVoice .vcl{text-align:center;min-height:60vh;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+#mVoice .vcm{font-size:64px;margin:14px auto;width:110px;height:110px;line-height:110px;border-radius:50%;background:rgba(214,64,64,.12);animation:vcp 1.4s ease-in-out infinite}
+@keyframes vcp{0%,100%{box-shadow:0 0 0 0 rgba(214,64,64,.35)}50%{box-shadow:0 0 0 18px rgba(214,64,64,0)}}
+#mVoice .vch{font-size:14px;color:var(--mut);opacity:.75;max-height:30vh;overflow:auto}
+#mVoice .vcsc{display:flex;align-items:baseline;gap:10px;margin:6px 0}#mVoice .vcsc b{font-size:34px;color:var(--ac)}
+#mVoice .tx{font-size:calc(19px * var(--fs,1));line-height:1.8}#mVoice .tx.en{font-size:calc(17px * var(--fs,1))}
+#mVoice .vct span,#mVoice .vk{border-radius:4px;padding:0 2px}
+#mVoice .ok{background:rgba(47,160,110,.16)}#mVoice .pt{background:rgba(240,150,30,.32);font-weight:700}#mVoice .no{background:rgba(220,60,60,.22);color:#c0392b;font-weight:700;text-decoration:line-through dotted}
+#mVoice .vchd{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}#mVoice .vchd p{margin:4px 0;font-size:15px}#mVoice .vchd u{text-decoration-color:#d35400;text-decoration-thickness:2px;color:#d35400}
+@media(prefers-color-scheme:dark){#mVoice .no{color:#ff8a80}#mVoice .vchd u{color:#ffab70}}
+#appMemo .vcb button{background:transparent;border-style:dashed}
 </style>
 </head>
 <body>
@@ -111,7 +127,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.10.0';
+const MEMO_VERSION='1.11.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -443,8 +459,8 @@ if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${he(v.r)}" placehold
 else if(S.mode=='card'){
 const eye=`<span class="eye">${B(T('👁 보이기','👁 Show'),'S.show=true;S.rev=false;se2();R()',S.show)}${B(T('🙈 가리기','🙈 Hide')+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?T('낱말을 누르면 가려지고 다시 누르면 보여요','Tap a word to hide it, tap again to show it'):S.rev?T('낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요','Tap words to hide them · tap empty space to hide again'):T('낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요','Each tap hides or shows a word · tap empty space to show all')}<br><span>${T('구절 주소도 누르면 가려지고, 다시 누르면 보여요','Tap the reference to hide it, tap again to show it')}</span></div></div>`;
-if(S.due){const r=RV[v.i]||{n:0};h+=`<div class="big due">${B(T('😕 다시 볼래요','😕 Again')+`<small>${rl(1)}</small>`,'gr(0)')}${B(T('🙂 기억해요','🙂 I remember')+`<small>${rl(INT[Math.min((r.n||0)+1,INT.length-1)])}</small>`,'gr(1)','on')}</div>`}
-else h+=`<div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`+dueInfo(v);
+if(S.due){const r=RV[v.i]||{n:0};h+=`<div class="big due">${B(T('😕 다시 볼래요','😕 Again')+`<small>${rl(1)}</small>`,'gr(0)')}${B(T('🙂 기억해요','🙂 I remember')+`<small>${rl(INT[Math.min((r.n||0)+1,INT.length-1)])}</small>`,'gr(1)','on')}</div>`+(typeof vcBtn=='function'?vcBtn(v):'')}
+else h+=`<div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`+(typeof vcBtn=='function'?vcBtn(v):'')+dueInfo(v);
 }else{
 h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div><div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div><div class="big">${B(T('새로 가리기','Hide new words'),'S.seed=Date.now()%1000;R()')}</div>`}
 }
@@ -573,6 +589,9 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <h3>🌅 ${T('시작 화면','Start screen')}</h3>
 <p>${T('앱을 열 때 <b>여호수아 1:8</b> 말씀과 오늘 복습할 구절 · 지금까지 외운 구절 수를 먼저 보여 줘요. <b>복습 시작하기</b>를 누르면 바로 오늘 복습으로 가고, 아무 곳이나 누르면 앱이 시작돼요.','When the app opens, it first shows <b>Joshua 1:8</b> with today’s review count and how many verses you’ve memorized. Tap <b>Start review</b> to go straight to today’s review, or tap anywhere to begin.')}</p>
 <div class="row">${B(T('켜기','On'),"try{localStorage.removeItem('memo-splash')}catch(e){}R()",spOn())}${B(T('끄기','Off'),"try{localStorage.setItem('memo-splash','0')}catch(e){}R()",!spOn())}${B(T('미리 보기','Preview'),'splash()')}</div>
+<h3>🎙 ${T('소리 내어 암송 · 확인','Recite aloud · check')}</h3>
+<p>${T('카드 아래 <b>🎙 눈 감고 소리 내어 암송 · 확인</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite aloud with eyes closed · check</b> under the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
+<p><small>${T('카드에 보이는 첫 번째 본문(고른 암송 버전)과 견줘요. 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지도 저장하지도 않지만, 크롬의 음성 인식은 인터넷(구글 음성 서버)을 써요. 안드로이드는 크롬, 아이폰은 Safari, 컴퓨터는 크롬 · 엣지에서 되고, 카카오톡 안에서는 안 돼요. 처음에 마이크 허용을 물으면 <b>허용</b>을 눌러 주세요. 음성 인식이 잘못 알아듣는 경우도 있어요.','It checks against the first text on the card (your chosen version), ignoring spacing and punctuation. No recording is made or saved, but Chrome’s speech recognition uses the internet (Google’s speech service). Works in Chrome on Android, Safari on iPhone and Chrome · Edge on a computer — not inside KakaoTalk. Tap <b>Allow</b> when asked for the microphone. Speech recognition can mishear words too.')}</small></p>
 <h3>📅 ${T('복습 일정','Review schedule')}</h3>
 <p>${T('<b>외웠어요</b>를 누른 구절은 다음 날부터 복습 일정에 들어가요. 복습할 날이 된 구절이 있으면 위쪽에 <b>📅 오늘 복습할 구절</b>이 보이고, <b>복습 시작</b>을 누르면 60 · 180 · 내 구절을 섞어 차례로 보여 줘요(처음엔 모두 가려져 있어요. 카드를 누르면 보여요).','Verses you mark <b>Memorized</b> enter the review schedule from the next day. When some are due, <b>📅 verses to review today</b> appears at the top; tap <b>Start review</b> to go through them across 60 · 180 · My verses (the text starts hidden — tap the card to see it).')}</p>
 <ul><li>${T('<b>🙂 기억해요</b>: 다음 복습까지 간격이 1 → 3 → 7 → 14 → 30 → 60 → 120일로 늘어나요.','<b>🙂 I remember</b>: the gap until the next review grows 1 → 3 → 7 → 14 → 30 → 60 → 120 days.')}</li>
@@ -723,6 +742,87 @@ function iaBar(){if(IA.standalone||!IA.mobile)return '';try{if(sessionStorage.ge
 addEventListener('appinstalled',iaMark);
 R();   // 📲 설치 막대를 그리려고 한 번 더 그려요
 if(document.getElementById('mSplash'))window.afterSplash=()=>setTimeout(()=>instAsk(0),700);else setTimeout(()=>instAsk(0),1200);
+</script>
+<script>
+/* ── 🎙 소리 내어 암송 확인: 눈을 감고 외운 말을 음성 인식으로 받아, 구절 본문과 글자 단위로 견줘요 ──
+   녹음 파일은 만들지 않고 저장하지도 않아요. 인식은 브라우저(크롬은 구글 음성 서버)가 해요. */
+const VC={st:'',v:null};
+const vcSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+function vcBtn(v){return `<div class="big vcb">${B(T('🎙 눈 감고 소리 내어 암송 · 확인','🎙 Recite aloud with eyes closed · check'),'vcOpen('+v.i+')')}</div>`}
+function vcTxt(v){const a=txs(v);return a[0]?a[0][1]:''}
+function vcBeep(f,n){try{const C=window.AudioContext||window.webkitAudioContext;VC.ac=VC.ac||new C();const a=VC.ac;if(a.state=='suspended')a.resume();
+  for(let k=0;k<(n||1);k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*.22;o.frequency.value=f;o.connect(g);g.connect(a.destination);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.start(t);o.stop(t+.18)}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(n>1?[60,80,60]:80)}catch(e){}}
+function vcOpen(i){const v=V.find(x=>x.i==i);if(!v)return;vcStop(1);VC.v=v;VC.st=vcSR()?'ready':'nosr';VC.res=null;vcDraw()}
+function vcClose(){vcStop(1);VC.st='';const o=document.getElementById('mVoice');if(o)o.remove()}
+function vcStop(abort){clearInterval(VC.tm);clearTimeout(VC.to);if(VC.r){const r=VC.r;VC.r=null;r.onend=r.onresult=r.onerror=null;try{abort?r.abort():r.stop()}catch(e){}}}
+function vcStart(){const SR=vcSR();if(!SR){VC.st='nosr';vcDraw();return}
+  VC.lang=/[가-힣]/.test(vcTxt(VC.v))?'ko-KR':'en-US';
+  Object.assign(VC,{st:'listen',base:'',cur:'',err:'',fin:0,t0:Date.now(),last:Date.now(),quick:0,res:null});
+  vcBeep(880,1);vcDraw();setTimeout(()=>{if(VC.st=='listen')vcRec()},250);VC.tm=setInterval(vcTick,400)}
+/* 안드로이드 크롬의 continuous 모드는 같은 말을 겹쳐 내놓는 일이 있어서, 안드로이드는 한 마디씩 받고 다시 켜요 */
+function vcRec(){const SR=vcSR(),r=new SR(),t0=Date.now();let got=false;
+  r.lang=VC.lang;r.continuous=!IA.android;r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{let f='',it='';for(let k=0;k<e.results.length;k++){const x=e.results[k];if(x.isFinal)f+=' '+x[0].transcript;else it+=' '+x[0].transcript}
+    VC.cur=(f+' '+it).trim();VC.last=Date.now();got=true;vcLive()};
+  r.onerror=e=>{if(e.error=='no-speech'||e.error=='aborted')return;VC.err=e.error};
+  r.onend=()=>{if(VC.r!==r)return;VC.r=null;if(VC.cur){VC.base+=' '+VC.cur;VC.cur=''}
+    if(VC.st!='listen')return;
+    if(VC.err){vcStop(1);VC.st='err';vcBeep(330,2);vcDraw();return}
+    VC.quick=(!got&&!VC.base.trim()&&Date.now()-t0<1000)?VC.quick+1:0;
+    if(VC.quick>=4){vcStop(1);VC.err='audio-capture';VC.st='err';vcDraw();return}
+    if(VC.fin){vcDone();return}
+    try{vcRec()}catch(e){vcDone()}};
+  VC.r=r;try{r.start()}catch(e){VC.r=null;VC.err='start';VC.st='err';vcDraw()}}
+const vcHeard=()=>(VC.base+' '+VC.cur).replace(/\s+/g,' ').trim();
+/* 말이 끝나고 5초 조용하면(아무 말도 없으면 15초) 저절로 끝나요. 화면을 누르면 바로 끝나요 */
+function vcTick(){if(VC.st!='listen')return;const q=Date.now()-VC.last,h=vcHeard();
+  if((h&&q>5000)||(!h&&q>15000)||Date.now()-VC.t0>180000)vcFinish()}
+function vcFinish(){if(VC.st!='listen'||VC.fin)return;VC.fin=1;clearInterval(VC.tm);
+  if(VC.r){try{VC.r.stop()}catch(e){}VC.to=setTimeout(vcDone,1500)}else vcDone()}
+function vcDone(){if(VC.st!='listen')return;vcStop(1);VC.fin=0;const h=vcHeard();
+  VC.res=h?vcCmp(vcTxt(VC.v),h):null;VC.st='result';vcBeep(660,2);vcDraw()}
+/* 글자 맞추기: 띄어쓰기 · 문장부호는 빼고, 영어는 소문자 · 숫자 낱말로 맞춰요 */
+const VNUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12'};
+const vcN=w=>{w=w.toLowerCase().replace(/[’']/g,'');return (VNUM[w.replace(/[^a-z]/g,'')]||w).replace(/[^0-9a-z가-힣ㄱ-ㆎ]/g,'')};
+function vcChars(s){const W=s.split(/\s+/).filter(Boolean),c=[];W.forEach((w,k)=>{for(const ch of vcN(w))c.push([ch,k])});return{W,c}}
+function vcCmp(t,h){const A=vcChars(t),H=vcChars(h),a=A.c.slice(0,800),b=H.c.slice(0,800),n=a.length,m=b.length;
+  const D=[];for(let i=0;i<=n;i++)D.push(new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=a[i][0]==b[j][0]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  const ma=new Uint8Array(n),mb=new Uint8Array(m);let i=0,j=0;
+  while(i<n&&j<m){if(a[i][0]==b[j][0]){ma[i]=mb[j]=1;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+  const tw=A.W.map(()=>[0,0]),hw=H.W.map(()=>[0,0]);a.forEach((x,k)=>{tw[x[1]][1]++;tw[x[1]][0]+=ma[k]});b.forEach((x,k)=>{hw[x[1]][1]++;hw[x[1]][0]+=mb[k]});
+  const st=([g,n])=>!n?'ok':g/n>=.8?'ok':g/n>=.4?'pt':'no';
+  return{tw:A.W.map((w,k)=>[w,st(tw[k])]),hw:H.W.map((w,k)=>[w,hw[k][1]&&hw[k][0]/hw[k][1]<.5?'x':'']),
+    sc:n?Math.round(100*ma.reduce((s,x)=>s+x,0)/n):0,nm:A.W.filter((w,k)=>st(tw[k])=='no').length,np:A.W.filter((w,k)=>st(tw[k])=='pt').length}}
+function vcLive(){const e=document.getElementById('vcLive');if(e)e.textContent=vcHeard()||'…'}
+function vcErr(k){return k=='not-allowed'||k=='service-not-allowed'?T('마이크 사용이 막혀 있어요. 주소창 옆 🔒(또는 ⋮ › 설정 › 사이트 설정 › 마이크)에서 이 사이트의 마이크를 <b>허용</b>한 뒤 다시 해 보세요. 아이폰은 설정 › Safari › 마이크에서 허용해요.','The microphone is blocked. Allow the microphone for this site (🔒 next to the address bar, or ⋮ › Settings › Site settings › Microphone), then try again. On iPhone: Settings › Safari › Microphone.')
+  :k=='audio-capture'?T('마이크를 찾지 못했어요. 마이크가 연결돼 있는지, 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요.','No microphone was found. Check that one is connected and not being used by another app.')
+  :k=='network'?T('음성 인식에는 인터넷 연결이 필요해요. 연결을 확인하고 다시 해 보세요.','Speech recognition needs an internet connection. Check your connection and try again.')
+  :k=='language-not-supported'?T('이 브라우저는 이 언어의 음성 인식을 지원하지 않아요.','This browser can’t recognize speech in this language.')
+  :T('음성 인식이 멈췄어요','Speech recognition stopped')+` (${he(k)}). `+T('다시 해 보세요.','Please try again.')}
+function vcDraw(){if(!VC.st||!VC.v)return;let o=document.getElementById('mVoice');
+  if(!o){o=document.createElement('div');o.id='mVoice';(document.getElementById('appMemo')||document.body).appendChild(o)}
+  const v=VC.v,ref=`<div class="vcr">${he(rf(v.r))}${v.t?` · <small>${he(tt(v.t))}</small>`:''}</div>`,x=B(T('닫기','Close'),'vcClose()');let h='';
+  if(VC.st=='nosr')h=`${ref}<p>${T('이 브라우저는 음성 인식을 지원하지 않아요.','This browser doesn’t support speech recognition.')}</p><p class="vcs">${IA.kakao?T('카카오톡 안에서는 안 돼요. 오른쪽 위 ⋮ › <b>다른 브라우저로 열기</b>로 크롬(아이폰은 Safari)에서 열어 주세요.','It doesn’t work inside KakaoTalk. Use ⋮ › <b>Open in another browser</b> to open it in Chrome (Safari on iPhone).'):T('안드로이드는 <b>크롬</b>, 아이폰은 <b>Safari</b>(iOS 14.5 이상), 컴퓨터는 <b>크롬 · 엣지</b>에서 써 주세요.','Use <b>Chrome</b> on Android, <b>Safari</b> on iPhone (iOS 14.5+), or <b>Chrome · Edge</b> on a computer.')}</p><div class="big">${x}</div>`;
+  else if(VC.st=='ready')h=`${ref}<p>${T('이 구절을 떠올리고, <b>시작</b>을 누른 뒤 “삐” 소리가 나면 <b>눈을 감고</b> 본문을 소리 내어 암송해요.','Bring this verse to mind, tap <b>Start</b>, and after the beep <b>close your eyes</b> and recite the text aloud.')}</p>
+<p class="vcs">${T('다 말하고 5초쯤 조용하면 “삐삐” 하고 저절로 끝나요(화면을 눌러도 끝나요). 그러면 눈을 뜨고 틀린 곳을 확인해요.','When you stop for about 5 seconds, a double beep ends it (or tap the screen). Then open your eyes and see what was wrong.')}<br>${T('검사하는 본문','Checked against')}: <b>${he(vname((txs(v)[0]||[VK])[0]))}</b> · ${T('구절 주소는 말하지 않아도 돼요.','You don’t need to say the reference.')}</p>
+<div class="big">${B(T('🎙 시작','🎙 Start'),'vcStart()','on')}${x}</div>`;
+  else if(VC.st=='listen')h=`<div class="vcl" onclick="vcFinish()">${ref}<div class="vcm">🎙</div><b>${T('듣고 있어요… 눈을 감고 암송하세요','Listening… close your eyes and recite')}</b><p class="vcs">${T('다 말하면 잠깐 조용히 있거나 화면을 누르세요','When you’re done, pause for a moment or tap the screen')}</p><p id="vcLive" class="vch">${he(vcHeard())||'…'}</p></div>`;
+  else if(VC.st=='err')h=`${ref}<p>${vcErr(VC.err)}</p><div class="big">${B(T('다시 하기','Try again'),'vcStart()','on')}${x}</div>`;
+  else if(VC.st=='result'){const r=VC.res,g=S.due?`<div class="big due">${B(T('😕 다시 볼래요','😕 Again'),'vcClose();gr(0)',r&&r.sc<90)}${B(T('🙂 기억해요','🙂 I remember'),'vcClose();gr(1)',r&&r.sc>=90)}</div>`:'';
+    h=!r?`${ref}<p>${T('아무 말도 듣지 못했어요. 마이크 가까이에서 또렷하게 말해 보세요.','Nothing was heard. Speak clearly, close to the microphone.')}</p><div class="big">${B(T('다시 하기','Try again'),'vcStart()','on')}${x}</div>`
+    :`${ref}<div class="vcsc"><b>${r.sc}%</b> <small>${r.nm||r.np?(r.nm?T(`빠뜨린 낱말 ${r.nm}`,`${r.nm} missed`):'')+(r.nm&&r.np?' · ':'')+(r.np?T(`조금 틀린 낱말 ${r.np}`,`${r.np} partly wrong`):''):T('모두 맞았어요! 🎉','All correct! 🎉')}</small></div>
+<p class="tx vct${/[가-힣]/.test(vcTxt(v))?'':' en'}">${r.tw.map(([w,s])=>`<span class="${s}">${he(w)}</span>`).join(' ')}</p>
+<p class="vcs"><span class="vk ok">${T('맞음','correct')}</span> <span class="vk pt">${T('조금 틀림','partly wrong')}</span> <span class="vk no">${T('빠뜨림','missed')}</span></p>
+<div class="vchd"><small>${T('들린 말 (밑줄 = 본문에 없는 말)','What was heard (underlined = not in the verse)')}</small><p>${r.hw.map(([w,s])=>s?`<u>${he(w)}</u>`:he(w)).join(' ')}</p></div>
+<p class="vcs">${T('음성 인식이 잘못 알아들은 것일 수도 있어요.','Speech recognition can mishear words too.')}${S.due?' '+T('결과를 보고 아래에서 골라요.','Check the result, then choose below.'):''}</p>
+${g}<div class="big">${B(T('🎙 다시 하기','🎙 Try again'),'vcStart()',!S.due)}${x}</div>`}
+  o.innerHTML=`<div class="vcp">${h}</div>`}
+addEventListener('keydown',e=>{if(e.key=='Escape'&&VC.st)vcClose()});
+addEventListener('pagehide',()=>{if(VC.st=='listen')vcClose()});
+R();
 </script>
 <script>
 if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
