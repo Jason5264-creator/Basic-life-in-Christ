@@ -1116,6 +1116,8 @@ body.prtopen{overflow:hidden}
 #appMemo.hasbg #memoApp{background:color-mix(in srgb,var(--bg) var(--dim),transparent);min-height:100vh;backdrop-filter:blur(3px)}
 #memoBar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--ac);color:var(--acf)}
 #memoBar button{background:none;border:0;color:inherit;font-size:16px;font-weight:700;padding:6px 8px;border-radius:10px}
+#memoBar button,#memoBar a{white-space:nowrap;flex:none}#memoBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#memoBar button .bk{font-size:32px;font-weight:900;line-height:0;vertical-align:-3px;margin-right:4px;display:inline-block;transform:scaleX(1.15)}
 #memoBar span{font-weight:700;opacity:.85;font-size:15px}
 #memoBar a{margin-left:auto;color:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
 
@@ -1163,7 +1165,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.144',
+  version:'2.3.145',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1970,7 +1972,7 @@ HUB.t = (s, kind) => {
 <div id="btoast"></div>
 </div>
 <div id="appMemo" class="app-off">
-<div id="memoBar"><button onclick="HUB.showApp('note')">‹ 베이식 Life</button><span>· 말씀 · 암송</span><a href="memo/" target="_blank" rel="noopener" title="암송 복습만 따로 쓰는 앱">📱 따로 열기</a></div>
+<div id="memoBar"><button onclick="HUB.showApp('note')"><b class="bk">‹</b> 베이식 Life</button><span>· 말씀 · 암송</span><a href="memo/" target="_blank" rel="noopener" title="암송 복습만 따로 쓰는 앱">📱 따로 열기</a></div>
 <div id="memoApp"></div>
 </div>
 <script id="bibleData" type="application/octet-stream">
