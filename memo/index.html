@@ -101,6 +101,14 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .dueb button{flex:none;padding:6px 12px;font-size:13px}#appMemo .dueb.q0{background:var(--card);color:var(--mut);font-size:13px}
 #appMemo .big.due button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}#appMemo .big.due small{font-size:11px;color:inherit;opacity:.8}
 #appMemo .q.dui{margin-top:10px;font-size:12px}
+#appMemo .nav3{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+#appMemo .nav3 .nv{width:42px;height:42px;padding:0;border-radius:50%;font-size:26px;line-height:1;color:var(--ac);display:flex;align-items:center;justify-content:center;padding-bottom:3px}
+#appMemo .nav3 .mem{padding:8px 20px;font-size:15px;font-weight:700;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));color:var(--ac);transition:transform .15s,background .2s}
+#appMemo .nav3 .mem:active{transform:scale(.94)}
+#appMemo .nav3 .mem.on{background:var(--ac);color:var(--acf);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
+#appMemo .mmore{margin-top:22px}#appMemo .mmb{font-size:14px;padding:7px 14px}
+#appMemo .mml{display:flex;flex-direction:column;gap:2px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;max-width:300px}
+#appMemo .mml button{border:0;border-radius:10px;text-align:left;padding:10px 12px;font-size:15px;background:transparent}#appMemo .mml button.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--fg)}
 /* 🎙 소리 내어 암송 확인 */
 #mVoice{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 10px 20px;overflow-y:auto;box-sizing:border-box}
 #mVoice .vcp{background:var(--card);color:var(--fg);width:100%;max-width:560px;border-radius:16px;padding:18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);box-sizing:border-box;margin:auto 0}
@@ -127,7 +135,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.12.1';
+const MEMO_VERSION='1.13.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -445,7 +453,7 @@ const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
 let h=`<div class="row srrow">`+['60','180','U'].map(m=>B(SRN(m)+' ▾',`S.pk='${m}';R()`,S.sr==m&&!S.due)).join('')+`</div><h1>${T('성경암송 복습','Scripture memory review')}</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} ${T('암송 완료','memorized')}</small>`+(typeof iaBar=='function'?iaBar():'')+dueBar()+vrow();
 if(S.due&&!n){h+=dueDone()}
 else if(S.mode=='notes'){h+=nv()}
-else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?T('아직 추가한 구절이 없어요. 아래 구절 추가에서 넣어 보세요.','No verses added yet. Add some under “Add verses” below.'):T('표시할 구절이 없어요. 필터를 바꿔 보세요.','No verses to show. Try another filter.')}</p></div>`}
+else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?T('아직 추가한 구절이 없어요. 아래 ⚙️ 더보기 › 구절 추가에서 넣어 보세요.','No verses added yet. Add some under ⚙️ More › Add verses below.'):T('표시할 구절이 없어요. 필터를 바꿔 보세요.','No verses to show. Try another filter.')}</p></div>`}
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${he(rf(v.r))}</b><br><small>${v.code} ${he(tt(v.t))}</small></div></div>`).join('')}
 else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${he(tt(v.t))} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
@@ -460,14 +468,15 @@ else if(S.mode=='card'){
 const eye=`<span class="eye">${B(T('👁 보이기','👁 Show'),'S.show=true;S.rev=false;se2();R()',S.show)}${B(T('🙈 가리기','🙈 Hide')+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${typeof vcBtn=='function'?vcBtn(v):''}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?T('낱말을 누르면 가려지고 다시 누르면 보여요','Tap a word to hide it, tap again to show it'):S.rev?T('낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요','Tap words to hide them · tap empty space to hide again'):T('낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요','Each tap hides or shows a word · tap empty space to show all')}<br><span>${T('구절 주소도 누르면 가려지고, 다시 누르면 보여요','Tap the reference to hide it, tap again to show it')}</span></div></div>`;
 if(S.due){const r=RV[v.i]||{n:0};h+=`<div class="big due">${B(T('😕 다시 볼래요','😕 Again')+`<small>${rl(1)}</small>`,'gr(0)')}${B(T('🙂 기억해요','🙂 I remember')+`<small>${rl(INT[Math.min((r.n||0)+1,INT.length-1)])}</small>`,'gr(1)','on')}</div>`}
-else h+=`<div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div>`+dueInfo(v);
+else h+=`${nav3(v)}`+dueInfo(v);
 }else{
-h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div><div class="big">${B('◀','go(-1)')}${B(T('외웠어요','Memorized')+(M[v.i]?' ✓':''),'tg('+v.i+')',M[v.i])}${B('▶','go(1)')}</div><div class="big">${B(T('새로 가리기','Hide new words'),'S.seed=Date.now()%1000;R()')}</div>`}
+h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div class="big">${B(T('새로 가리기','Hide new words'),'S.seed=Date.now()%1000;R()')}</div>`}
 }
 if(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed)h+=np(d[S.pos]);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">${T('분류 이름 수정','Rename categories')}</div>`+cats().map(c=>`<div class="li"><b>${cl(c)}</b><input id="c${c}" value="${he(CN[c]||tt(CAT[c]||''))}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B(T('저장','Save'),'sc()','on')}${B(T('원본으로','Restore original'),'rc()')}${B(T('취소','Cancel'),'S.ce=false;R()')}</div></div>`:'';
 h+=S.hp?hpp():'';h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
-h+=`<div class="row" style="margin-top:24px">`+(typeof iaBtn=='function'?iaBtn():'')+B(T('ℹ️ 도움말 · 설정','ℹ️ Help · settings'),`S.hp=!S.hp;S.msg='';R()`,S.hp)+B(T('구절 추가','Add verses'),`S.ad=!S.ad;S.msg='';R()`)+B(T('백업·복원','Backup · restore'),`S.bk=!S.bk;S.msg='';R()`)+B(T('배경 설정','Background'),'S.bg=!S.bg;R()')+B(T('분류 이름 수정','Rename categories'),'S.ce=!S.ce;R()')+(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?B(T('제목·본문 수정','Edit title · text'),'S.ed=true;R()'):'')+B(S.rs?T('정말 초기화할까요?','Really reset your progress?'):T('진도 초기화','Reset progress'),`if(S.rs){M={};RV={};save();srv();S.rs=false;S.due=false}else S.rs=true;R()`)+`</div>`;
+/* ⚙️ 더보기: 도움말 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에 (📲 설치 단추는 밖에 그대로) */
+h+=`<div class="mmore"><div class="row">`+(typeof iaBtn=='function'?iaBtn():'')+`<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()">${T('⚙️ 더보기','⚙️ More')} ${S.mn?'▴':'▾'}</button></div>`+(S.mn?`<div class="mml">`+B(T('ℹ️ 도움말 · 설정','ℹ️ Help · settings'),`S.hp=!S.hp;S.mn=false;S.msg='';R()`,S.hp)+B(T('➕ 구절 추가','➕ Add verses'),`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B(T('💾 백업·복원','💾 Backup · restore'),`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B(T('🖼 배경 설정','🖼 Background'),'S.bg=!S.bg;S.mn=false;R()',S.bg)+B(T('🏷 분류 이름 수정','🏷 Rename categories'),'S.ce=!S.ce;S.mn=false;R()',S.ce)+(n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?B(T('✏️ 제목·본문 수정','✏️ Edit title · text'),'S.ed=true;S.mn=false;R()'):'')+B(S.rs?T('⚠️ 정말 초기화할까요?','⚠️ Really reset your progress?'):T('↺ 진도 초기화','↺ Reset progress'),`if(S.rs){M={};RV={};save();srv();S.rs=false;S.due=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:'')+`</div>`;
 h+=S.pk?pkp():'';
 h+=`<p class="q" style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${T('영어 본문: ','English text: ')}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
 document.getElementById('memoApp').innerHTML=h;
@@ -575,6 +584,8 @@ function pick(i){const v=V.find(x=>x.i==i);if(!v)return;if(S.due)dueEnd();Object
   const c=document.querySelector('#memoApp .card');if(c)window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70)}
 
 /* ── ℹ️ 도움말 · 설정: 언어 · 성경 버전 · 사용법 · 베이식 Life 소개 ── */
+/* ‹ 외웠어요 › */
+function nav3(v){const d=!!M[v.i];return `<div class="nav3"><button class="nv" onclick="go(-1)" aria-label="${T('이전','Previous')}">‹</button><button class="mem${d?' on':''}" onclick="tg(${v.i})">${d?T('✨ 외웠어요 ✓','✨ Memorized ✓'):T('🌱 외웠어요','🌱 Memorized')}</button><button class="nv" onclick="go(1)" aria-label="${T('다음','Next')}">›</button></div>`}
 function hpp(){const ks=Object.keys(W);
   return `<div class="card hp" style="min-height:0;margin-top:16px"><div class="tag">${T('ℹ️ 도움말 · 설정','ℹ️ Help · settings')}</div>
 <h3>🌐 ${T('화면 언어','Language')}</h3><div class="row">${B('한국어',"setLang('ko')",!HUB.en)}${B('English',"setLang('en')",HUB.en)}</div>
@@ -601,8 +612,8 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <h3>❓ ${T('사용법','How to use')}</h3><ul>
 <li>${T('위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>로 목록을 열고 구절을 골라요.','Open a list with <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top and pick a verse.')}</li>
 <li>${T('<b>🙈 가리기</b>를 누를 때마다 100 · 80 · 60 · 40 · 20%의 낱말이 가려져요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요.','Each tap on <b>🙈 Hide</b> hides 100 · 80 · 60 · 40 · 20% of the words. Tap a word or the reference to hide or show just that.')}</li>
-<li>${T('카드를 좌우로 밀거나 ◀ ▶로 이전 · 다음 구절로 가요. 외운 구절은 <b>외웠어요</b>를 눌러 표시해요.','Swipe the card or use ◀ ▶ to move. Tap <b>Memorized</b> for verses you know.')}</li>
-<li>${T('<b>구절 추가</b>로 내 구절을 넣어요. 여러 구절을 한꺼번에 붙여 넣을 수도 있어요.','Add your own verses with <b>Add verses</b>, one at a time or many at once.')}</li>
+<li>${T('카드를 좌우로 밀거나 ‹ › 로 이전 · 다음 구절로 가요. 외운 구절은 <b>🌱 외웠어요</b>를 눌러 <b>✨ 외웠어요 ✓</b>로 표시해요.','Swipe the card or use ‹ › to move. Tap <b>🌱 Memorized</b> for verses you know.')}</li>
+<li>${T('아래 <b>⚙️ 더보기</b>를 누르면 도움말 · 설정, 구절 추가, 백업·복원, 배경 설정, 분류 이름 수정, 제목·본문 수정, 진도 초기화가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣어요. 여러 구절을 한꺼번에 붙여 넣을 수도 있어요.','Tap <b>⚙️ More</b> at the bottom for Help · settings, Add verses, Backup · restore, Background, Rename categories, Edit title · text and Reset progress. Add your own verses with <b>Add verses</b>, one at a time or many at once.')}</li>
 <li>${T('기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꿀 때는 <b>백업·복원</b>의 글을 옮겨 붙여 넣어요.','Your data is saved only in this device’s browser. To move devices, copy the text in <b>Backup · restore</b> and paste it on the new device.')}</li>
 <li>${T('브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 열려요.','Use <b>Add to Home screen</b> in the browser menu to use it like an app; it works offline too.')}</li>
 <li>${T('카카오톡 같은 앱에서 링크를 열면 <b>Safari · 크롬으로 열기</b> 안내가 나와요. 다른 앱 안의 브라우저에서는 설치가 안 되고 기록이 사라질 수 있어요. 크롬 · Safari로 열면 <b>앱으로 설치</b> 안내가 나오고, 시작 화면과 아래쪽 단추 줄에 <b>📲 앱 설치</b> 단추가 있어요. 설치 안내는 설치할 때까지 늘 보이고(위쪽 막대의 ✕는 이번에만 숨겨요), 설치하면 <b>✅ 앱이 설치되어 있어요</b>가 보여요. 아래에서 지금 상태를 볼 수 있고, 잘못 알아봤으면 <b>설치 단추 다시 보이기</b>를 눌러요.','If you open the link inside an app like KakaoTalk, you’ll be asked to <b>open it in Safari or Chrome</b>. In-app browsers can’t install it and may lose your records. In Chrome or Safari you’ll be offered to <b>install the app</b>, and the start screen and the bottom button row have an <b>📲 Install app</b> button. These stay until it’s installed (✕ on the top bar hides it for this visit only); then it shows <b>✅ The app is installed</b> instead. The current status is shown below; if it’s wrong, tap <b>Show install button again</b>.')}</li></ul>
