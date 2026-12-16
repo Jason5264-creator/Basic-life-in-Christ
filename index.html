@@ -368,6 +368,9 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .gpf .gpith input{flex:1;min-width:0}
 #appNote .gpf .gprm{flex:none;border:none;background:none;font-size:16px;color:var(--mut);padding:4px 6px;cursor:pointer}
 #appNote .gpf .gpdel{color:#b3261e}
+#appNote .gpf .gpprt{margin-top:22px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:8px}#appNote .gpf .gpsz{display:flex;flex-direction:column;gap:6px;margin-top:2px}#appNote .gpf .gpsz>span{font-size:13px;color:var(--mut);font-weight:700}
+#appNote .gpf .gpprt small{font-weight:400;opacity:.8;font-size:12.5px;margin-left:2px}
+#appNote .gpf .gpprt.flash{animation:gpfl 1.2s}@keyframes gpfl{0%,60%{box-shadow:0 0 0 3px #2f6f5e}100%{box-shadow:none}}
 #gpPrint{display:none}
 @media print{
   html.gpprinting body>*:not(#gpPrint){display:none!important}
@@ -378,12 +381,15 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
   #gpPrint section+section{border-left:1px dashed #999;padding-left:9mm}
   #gpPrint h1{text-align:center;font-size:17pt;font-weight:500;margin:2mm 0 6mm;letter-spacing:.5px}
   #gpPrint .pm{display:flex;justify-content:space-between;font-size:10pt;margin:0 1mm 3mm}
-  #gpPrint table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;line-height:1.4}
+  #gpPrint table{width:calc(100% - 3px);margin-left:1px;border-collapse:collapse;table-layout:fixed;font-size:9pt;line-height:1.4}
   #gpPrint th,#gpPrint td{border:.6pt solid #555;padding:1.5mm 2mm;vertical-align:top;word-break:break-word}
   #gpPrint thead th{background:#ddd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:500;text-align:center;vertical-align:middle}
   #gpPrint .oat tbody tr{height:26mm}#gpPrint .oat th.ar{font-weight:500;text-align:center;vertical-align:middle;font-size:8.5pt;line-height:1.5}
   #gpPrint .tol{margin:0 0 3mm 5mm;padding:0;font-size:10pt;line-height:1.55}#gpPrint .tol .ev{float:right;margin-right:6mm}#gpPrint .tol .vt{display:block;font-size:8.5pt;color:#444}
   #gpPrint .to tbody tr{height:18mm}
+  #gpPrint .pg.half section{flex:0 0 calc(50% - 4.5mm);border-right:1px dashed #999;padding-right:9mm;position:relative}#gpPrint .pg.half section::after{content:'✂';position:absolute;right:-2.2mm;top:-1mm;font-size:9pt;color:#999;background:#fff}
+  #gpPrint .pg.one h1{font-size:20pt;margin:4mm 0 9mm}#gpPrint .pg.one .pm,#gpPrint .pg.one .tol{font-size:11.5pt}#gpPrint .pg.one table{font-size:10.5pt}
+  #gpPrint .pg.one .oat tbody tr{height:37mm}#gpPrint .pg.one .oat th.ar{font-size:10pt}#gpPrint .pg.one .to tbody tr{height:22mm}
 }
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
 #appNote .etitle{flex:1;font-weight:800;font-size:17px}
@@ -1228,7 +1234,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.154',
+  version:'2.3.155',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2519,6 +2525,7 @@ function prmSet(o){ try{ localStorage.setItem('hub-promise',JSON.stringify(Objec
    저장: localStorage 'bn-gp' = {cur, list:[{id,c,u, oat:{team,author,r:{sp:{o,a,t},…}}, to:{tr,ev,area,goal,verse,s,e,items:[{g,w,n,v,d}]}}], del:{id:지운 시각}} */
 const GP_AREAS=[['sp','영적','Spiritual'],['in','지적','Intellectual'],['so','사회적','Social'],['ph','신체적','Physical'],['mi','사역적','Ministry'],['fa','가정적','Family']];
 const GPV={tab:'oat', delAsk:false};
+const gpHalf=()=>{ try{ return localStorage.getItem('bn-gp-half')==='1'; }catch(e){ return false; } };
 function gpAll(){ try{ const G=JSON.parse(localStorage.getItem('bn-gp')||'null'); if(G&&Array.isArray(G.list)){ G.del=G.del||{}; return G; } }catch(e){} return {cur:null,list:[],del:{}}; }
 function gpSave(G){ try{ localStorage.setItem('bn-gp',JSON.stringify(G)); }catch(e){ toast(HUB.en?'Couldn’t save':'저장하지 못했어요'); } }
 function gpCur(G){ return G.list.find(p=>p.id===G.cur)||G.list[0]||null; }
@@ -2557,7 +2564,7 @@ function gpRender(){ const sh=$('#sheet'), y=sh.scrollTop; sh.innerHTML=gpHTML()
 function gpHTML(){
   const G=gpAll(), p=gpCur(G), en=HUB.en; if(!p) return '';
   const fld=(lab,path,val,o={})=>`<label class="f">${lab}</label>${o.ta?`<textarea data-gp="${path}" rows="${o.rows||2}" placeholder="${esc(o.ph||'')}">${esc(val||'')}</textarea>`:`<input data-gp="${path}" type="${o.type||'text'}" value="${esc(val||'')}" placeholder="${esc(o.ph||'')}">`}`;
-  let h=`<div class="ehead" style="background:#2f6f5e" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">🎯 ${en?'My growth plan':'나의 성장 계획'}</div><button class="iconbtn" data-a="gpprint" aria-label="${en?'Print · PDF':'인쇄 · PDF'}" title="${en?'Print · PDF':'인쇄 · PDF'}">🖨</button></div>
+  let h=`<div class="ehead" style="background:#2f6f5e" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">🎯 ${en?'My growth plan':'나의 성장 계획'}</div><button class="iconbtn" data-a="gpprint" data-v="pick" aria-label="${en?'Print · PDF':'인쇄 · PDF'}" title="${en?'Print · PDF':'인쇄 · PDF'}">🖨</button></div>
   <div class="ebody gpf" data-noi18n>`;
   h+=`<div class="gppick"><select data-gpsel aria-label="${en?'Plans':'계획 고르기'}">${G.list.map(x=>`<option value="${x.id}"${x.id===p.id?' selected':''}>${esc(gpLabel(x))}</option>`).join('')}</select><button class="btn" data-a="gp" data-v="new">➕ ${en?'New':'새 계획'}</button></div>`;
   h+=`<div class="chips gptabs" style="--c:#2f6f5e"><button class="chip ${GPV.tab==='oat'?'on':''}" data-a="gptab" data-v="oat">📋 OAT</button><button class="chip ${GPV.tab==='to'?'on':''}" data-a="gptab" data-v="to">🎯 ${en?'Training Objective':'훈련 목표 (TO)'}</button></div>`;
@@ -2580,7 +2587,10 @@ function gpHTML(){
         <div class="gprow2"><input data-gp="to.items.${i}.n" value="${esc(x.n||'')}" placeholder="When · ${en?'when':'언제'}"><input data-gp="to.items.${i}.v" value="${esc(x.v||'')}" placeholder="Evaluation · ${en?'review':'평가'}"></div></div>`; });
     h+=`<button class="btn full" data-a="gpadd">➕ ${en?'Add a row':'줄 추가'}</button>`;
   }
-  h+=`<button class="btn primary full mt" style="--c:#2f6f5e;margin-top:22px" data-a="gpprint">🖨 ${en?'Print · PDF (OAT and TO side by side, A4 landscape)':'인쇄 · PDF (OAT와 TO를 A4 가로 한 장에)'}</button>
+  h+=`<div class="gpprt" id="gpPrt"><div class="ctitle" style="font-size:15px">🖨 ${en?'Print · PDF':'인쇄 · PDF'}</div>
+    <button class="btn primary full" style="--c:#2f6f5e" data-a="gpprint" data-v="both">📋🎯 ${en?'OAT + TO together':'OAT · TO 함께'} <small>${en?'A4 landscape':'A4 가로 한 장'}</small></button>
+    <div class="gprow2"><button class="btn" data-a="gpprint" data-v="oat">📋 ${en?'OAT only':'OAT만'} <small>${gpHalf()?(en?'half A4':'A4 절반'):(en?'A4 portrait':'A4 세로')}</small></button><button class="btn" data-a="gpprint" data-v="to">🎯 ${en?'TO only':'TO만'} <small>${gpHalf()?(en?'half A4':'A4 절반'):(en?'A4 portrait':'A4 세로')}</small></button></div>
+    <div class="gpsz"><span>${en?'Size for one form':'하나만 뽑을 때 크기'}</span><div class="chips" style="--c:#2f6f5e">${[['0',en?'Full A4':'A4 한 장 가득'],['1',en?'Half A4 ✂️':'A4 절반 ✂️']].map(([x,n])=>`<button class="chip sm ${(gpHalf()?'1':'0')===x?'on':''}" data-a="gphalf" data-v="${x}">${n}</button>`).join('')}</div>${gpHalf()?`<div class="small mut">${en?'Prints on the left half of an A4 landscape sheet with a dashed line to cut along (A5 size).':'A4 가로 용지의 왼쪽 절반에 나오고, 가운데 점선을 따라 자르면 A5 크기가 돼요.'}</div>`:''}</div></div>
     <button class="btn full mt gpdel" data-a="gpdel">${GPV.delAsk?(en?'⚠️ Tap again to delete this plan':'⚠️ 한 번 더 누르면 이 계획을 지워요'):(en?'🗑 Delete this plan':'🗑 이 계획 지우기')}</button>
     <div class="small mut mt">${en?'Saved automatically as you type, and included in 💾 backups.':'적는 대로 저절로 저장되고, 💾 백업 파일에도 들어가요.'}</div></div>`;
   return h;
@@ -2602,7 +2612,8 @@ function gpAct(a,v){ const G=gpAll(), p=gpCur(G), en=HUB.en;
   if(a==='gpadd'){ p.to.items=p.to.items||[]; p.to.items.push({}); p.u=Date.now(); gpSave(G); gpRender(); const L=$('#sheet').querySelectorAll('.gpit'); const last=L[L.length-1]; if(last){ last.scrollIntoView({block:'center'}); const i=last.querySelector('input'); if(i) i.focus(); } return; }
   if(a==='gprm'){ const it=p.to.items[+v]||{}; if(((it.g||'')+(it.w||'')+(it.n||'')+(it.v||'')).trim()&&!confirm(en?'Remove this row?':'이 줄을 지울까요?')) return; p.to.items.splice(+v,1); p.u=Date.now(); gpSave(G); gpRender(); return; }
   if(a==='gpdel'){ if(!GPV.delAsk){ GPV.delAsk=true; gpRender(); return; } G.del[p.id]=Date.now(); G.list=G.list.filter(x=>x!==p); G.cur=G.list[0]?G.list[0].id:null; gpSave(G); GPV.delAsk=false; toast(en?'Deleted the plan':'계획을 지웠어요'); if(G.list.length) gpRender(); else closeSheet(); return; }
-  if(a==='gpprint'){ gpPrint(p); return; }
+  if(a==='gphalf'){ try{ localStorage.setItem('bn-gp-half',v); }catch(e){} gpRender(); return; }
+  if(a==='gpprint'){ if(v==='pick'){ const b=$('#gpPrt'); if(b){ b.scrollIntoView({behavior:'smooth',block:'center'}); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); } return; } gpPrint(p,v||'both'); return; }
 }
 function gpImport(d){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); let n=0;
   for(const [id,t] of Object.entries(d.del||{})) if(!(G.del[id]>=t)) G.del[id]=t;
@@ -2610,17 +2621,17 @@ function gpImport(d){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); 
   G.list=G.list.filter(x=>!(G.del[x.id]>=(x.u||0))); if(!gpCur(G)&&G.list[0]) G.cur=G.list[0].id; if(!G.list.some(x=>x.id===G.cur)) G.cur=G.list[0]?G.list[0].id:null;
   gpSave(G); return n; }
 /* 🖨 A4 가로 한 장: 왼쪽 OAT · 오른쪽 Training Objective (종이 양식과 같은 모양) */
-function gpPrint(p){ const en=HUB.en, O=p.oat||{}, R=O.r||{}, T=p.to||{}, V=gpVerse(T.verse);
+function gpPrint(p,mode){ mode=mode||'both'; const half=mode!=='both'&&gpHalf(), one=mode!=='both'&&!half; const en=HUB.en, O=p.oat||{}, R=O.r||{}, T=p.to||{}, V=gpVerse(T.verse);
   const br=s=>esc(s||'').replace(/\n/g,'<br>');
   const oat=`<h1>◐ OAT ◑</h1><div class="pm"><span><b>${en?'Team':'팀명'}:</b> ${esc(O.team)}</span><span><b>${en?'Written by':'작성자'}:</b> ${esc(O.author)}</span></div>
     <table class="oat"><colgroup><col style="width:7%"><col style="width:31%"><col style="width:42%"><col style="width:20%"></colgroup><thead><tr><th>${en?'Area':'영역'}</th><th>Objectives</th><th>Activities</th><th>Timetable</th></tr></thead><tbody>${GP_AREAS.map(([k,ko,e])=>{ const r=R[k]||{}; return `<tr><th class="ar">${en?e:ko.split('').join('<br>')}</th><td>${br(r.o)}</td><td>${br(r.a)}</td><td>${br(r.t)}</td></tr>`; }).join('')}</tbody></table>`;
-  const items=(T.items||[]).length?T.items:[{},{},{}], rows=items.map(x=>`<tr><td>${br((x||{}).g)}</td><td>${br((x||{}).w)}</td><td>${br((x||{}).n)}</td><td>${(x||{}).d?'✓ ':''}${br((x||{}).v)}</td></tr>`).join('')+'<tr class="pad"><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0,5-items.length));
+  const items=(T.items||[]).length?T.items:[{},{},{}], rows=items.map(x=>`<tr><td>${br((x||{}).g)}</td><td>${br((x||{}).w)}</td><td>${br((x||{}).n)}</td><td>${(x||{}).d?'✓ ':''}${br((x||{}).v)}</td></tr>`).join('')+'<tr class="pad"><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0,(one?8:5)-items.length));
   const to=`<h1>◐ Training Objective ◑</h1><ol class="tol"><li><b>${en?'Trainee':'훈련자'}:</b> ${esc(T.tr)}<span class="ev"><b>${en?'Evaluator':'평가자'}:</b> ${esc(T.ev)}</span></li><li><b>${en?'Training area':'훈련영역'}:</b> ${esc(T.area)}</li><li><b>${en?'Training objective':'훈련목표'}:</b> ${br(T.goal)}</li><li><b>${en?'Promise verse':'약속의 말씀'}:</b> ${esc(T.verse)}${V?` <span class="vt">${esc(V.text)}</span>`:''}</li><li><b>${en?'Training period':'훈련기간'}:</b> ${T.s?esc(T.s.replace(/-/g,'.'))+' ~ '+esc((T.e||'').replace(/-/g,'.')):''}</li><li><b>${en?'Training plan (in detail)':'훈련내용(구체적 계획)'}</b></li></ol>
     <table class="to"><colgroup><col style="width:20%"><col style="width:46%"><col style="width:14%"><col style="width:20%"></colgroup><thead><tr><th>${en?'Category':'구분'}</th><th>What &amp; How</th><th>When</th><th>Evaluation</th></tr></thead><tbody>${rows}</tbody></table>`;
   let box=document.getElementById('gpPrint'); if(!box){ box=document.createElement('div'); box.id='gpPrint'; document.body.appendChild(box); }
-  box.innerHTML=`<div class="pg"><section>${oat}</section><section>${to}</section></div>`;
+  box.innerHTML=`<div class="pg${one?' one':''}${half?' half':''}">${mode!=='to'?`<section>${oat}</section>`:''}${mode!=='oat'?`<section>${to}</section>`:''}</div>`;
   let st=document.getElementById('gpPrintCss'); if(!st){ st=document.createElement('style'); st.id='gpPrintCss'; document.head.appendChild(st); }
-  st.textContent='@page{size:A4 landscape;margin:9mm}';
+  st.textContent=one?'@page{size:A4 portrait;margin:12mm}':'@page{size:A4 landscape;margin:9mm}';   // 함께 · 절반: A4 가로
   document.documentElement.classList.add('gpprinting');
   const done=()=>{ document.documentElement.classList.remove('gpprinting'); st.textContent=''; window.removeEventListener('afterprint',done); };
   window.addEventListener('afterprint',done); setTimeout(()=>{ try{ window.print(); }catch(e){ toast(en?'Printing isn’t available here':'이 기기에서는 인쇄할 수 없어요'); } setTimeout(()=>document.addEventListener('pointerdown',done,{once:true}),800); },60); }
@@ -3195,7 +3206,7 @@ function guideHTML_EN(back){
       <li>Prayers other than Praise · Confession · Thanksgiving (Intercession, Petition or untagged) have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Filter the journal with the tag chips (<b>All · Praise · Confession · Thanksgiving · Intercession · Petition · No tag</b>) and <b>All / Praying / Answered</b>, or use 🔍 search. Tap an entry to open and edit it.</li>
       <li>On the home screen, <b>🙏 Latest prayer</b> appears below the <b>M’Cheyne plan</b>. Tap it to open that prayer, or <b>Prayer journal ›</b> to see them all.</li>
-      <li><b>🎯 My growth plan</b>: on the home screen, below the M’Cheyne plan, tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. Make a plan for each period and pick it from the list at the top. Tap 🖨 to print the OAT and TO side by side on <b>one A4 landscape page</b>, or save it as a PDF. Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
+      <li><b>🎯 My growth plan</b>: on the home screen, below the M’Cheyne plan, tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. Make a plan for each period and pick it from the list at the top. In 🖨 Print · PDF choose <b>OAT + TO together</b> (side by side on one A4 landscape page), <b>OAT only</b> or <b>TO only</b>, to print or save as a PDF. For one form choose <b>Full A4</b> (portrait) or <b>Half A4 ✂️</b> (left half of a landscape sheet — cut along the dashed line for A5). Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
       <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
@@ -3543,7 +3554,7 @@ function guideHTML(){
       <li>찬양 · 자백 · 감사가 아닌 기도(중보 · 간구 · 태그 없음)에는 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나오고, <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
       <li>기도노트 위의 태그 칩(<b>전체 · 찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없음</b>)과 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 🔍 검색으로 찾을 수 있어요. 기록을 누르면 바로 열려 고칠 수 있어요.</li>
       <li>첫 화면 <b>맥체인 읽기표</b> 아래에 <b>🙏 최근 기도노트</b>가 보여요. 누르면 그 기도가 열리고, <b>기도노트 ›</b>로 전체를 볼 수 있어요.</li>
-      <li><b>🎯 나의 성장 계획</b>: 첫 화면 맥체인 읽기표 아래 카드에서 <b>✍️ 계획 세우기</b>를 누르면 개인 훈련 계획표 두 가지를 적을 수 있어요. <b>📋 OAT</b>는 영적 · 지적 · 사회적 · 신체적 · 사역적 · 가정적 여섯 영역마다 <b>Objectives</b>(목표) · <b>Activities</b>(활동) · <b>Timetable</b>(일정)을 적고, 맨 위에 팀명 · 작성자를 적어요. <b>🎯 훈련 목표(TO)</b>는 훈련자 · 평가자 · 훈련영역 · 훈련목표 · 약속의 말씀(예: 빌 4:13 — 적으면 본문이 바로 나와요) · 훈련기간과, 훈련내용 줄마다 구분 · What & How · When · Evaluation을 적어요(➕ 줄 추가 · ✕ 줄 지우기). 적는 대로 저절로 저장돼요. 그러면 첫 화면 카드에 훈련목표 · 기간(D-day와 진행 막대) · 약속의 말씀 · <b>할 일</b>이 보이고, 할 일 앞 동그라미를 누르면 완료로 표시돼요. 계획은 기간마다 여러 개 만들어 위의 목록에서 골라 볼 수 있어요. 🖨를 누르면 OAT와 TO를 <b>A4 가로 한 장</b>에 나란히 인쇄하거나 PDF로 저장해요. 백업 파일에도 들어가요. 카드가 필요 없으면 <b>숨기기</b>를 누르고, ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요.</li>
+      <li><b>🎯 나의 성장 계획</b>: 첫 화면 맥체인 읽기표 아래 카드에서 <b>✍️ 계획 세우기</b>를 누르면 개인 훈련 계획표 두 가지를 적을 수 있어요. <b>📋 OAT</b>는 영적 · 지적 · 사회적 · 신체적 · 사역적 · 가정적 여섯 영역마다 <b>Objectives</b>(목표) · <b>Activities</b>(활동) · <b>Timetable</b>(일정)을 적고, 맨 위에 팀명 · 작성자를 적어요. <b>🎯 훈련 목표(TO)</b>는 훈련자 · 평가자 · 훈련영역 · 훈련목표 · 약속의 말씀(예: 빌 4:13 — 적으면 본문이 바로 나와요) · 훈련기간과, 훈련내용 줄마다 구분 · What & How · When · Evaluation을 적어요(➕ 줄 추가 · ✕ 줄 지우기). 적는 대로 저절로 저장돼요. 그러면 첫 화면 카드에 훈련목표 · 기간(D-day와 진행 막대) · 약속의 말씀 · <b>할 일</b>이 보이고, 할 일 앞 동그라미를 누르면 완료로 표시돼요. 계획은 기간마다 여러 개 만들어 위의 목록에서 골라 볼 수 있어요. 🖨 인쇄 · PDF에서 <b>OAT · TO 함께</b>(A4 가로 한 장에 나란히) · <b>OAT만</b> · <b>TO만</b>을 골라 인쇄하거나 PDF로 저장해요. 하나만 뽑을 때는 크기를 <b>A4 한 장 가득</b>(세로) 또는 <b>A4 절반 ✂️</b>(A4 가로 용지 왼쪽 절반, 점선을 따라 자르면 A5)로 골라요. 백업 파일에도 들어가요. 카드가 필요 없으면 <b>숨기기</b>를 누르고, ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요.</li>
       <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
     <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
@@ -3952,7 +3963,7 @@ document.addEventListener('click', async e => {
     case 'mmv': S.mmv = v; render(); break;
     case 'cal': CAL.pick=0; openCal(v||S.date); break;
     case 'gp': gpOpen(v); break;
-    case 'gptab': case 'gphide': case 'gpshow': case 'gpdone': case 'gpadd': case 'gprm': case 'gpdel': case 'gpprint': gpAct(a,v); break;
+    case 'gptab': case 'gphide': case 'gpshow': case 'gpdone': case 'gpadd': case 'gprm': case 'gpdel': case 'gpprint': case 'gphalf': gpAct(a,v); break;
     case 'calpick': CAL.pick=1; openCal(v||S.date); break;
     case 'calym': CAL.ym=!CAL.ym; calRender(); if(CAL.ym) setTimeout(()=>$('#calY')?.select(),30); break;
     case 'calyy': { const i=$('#calY'); if(i){ i.value=Math.min(2100,Math.max(1900,(+i.value||CAL.y)+(+v))); } break; }
