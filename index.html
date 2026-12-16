@@ -461,7 +461,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appBible{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
 #appBible button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #appBible .hidden{display:none!important}
-#appBible header,#appBible nav.tabs,#appBible #dock{transition:transform .28s ease,opacity .28s ease}
+#appBible header,#appBible nav.tabs,#appBible #dock,#appBible #vReader .chips{transition:transform .28s ease,opacity .28s ease}
+#appBible.imm #vReader .chips{transform:translateY(calc(-100% - 80px));opacity:0;pointer-events:none}
 #appBible.imm header{transform:translateY(-105%);opacity:0;pointer-events:none}
 #appBible.imm nav.tabs{transform:translateY(calc(100% + 2px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
 #appBible.imm #dock{transform:translateY(calc(100% + 80px + env(safe-area-inset-bottom)));opacity:0}
@@ -1241,7 +1242,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.159',
+  version:'2.3.160',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
