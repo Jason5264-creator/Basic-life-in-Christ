@@ -777,7 +777,8 @@ body.prtopen{overflow:hidden}
 /* 녹음·듣기 버튼 */
 #appBible #dock{position:fixed;left:0;right:0;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 64px);z-index:25;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 14px;pointer-events:none}
 #appBible #dock .drow{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;max-width:440px}
-#appBible #dock .darr{flex:none!important;width:42px;height:38px;padding:0!important;font-size:24px!important;line-height:1;border-radius:50%!important}
+#appBible #dock .darr{flex:none!important;width:42px;height:38px;padding:0!important;line-height:1;border:none!important;background:none!important;box-shadow:none!important;border-radius:12px!important;color:var(--accent);opacity:.85;filter:drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 4px var(--paper)) drop-shadow(0 1px 3px rgba(60,40,20,.25));transition:opacity .15s,transform .15s}
+#appBible #dock .darr svg{display:block;margin:auto}#appBible #dock .darr:active{opacity:1;transform:scale(.88)}
 #appBible.planmode #dock .darr{display:none!important}
 #appBible #dockHint{font-size:11px;letter-spacing:-.2px;line-height:1.35;color:var(--muted);text-align:center;background:rgba(246,242,234,.94);border-radius:10px;padding:2px 9px;max-width:100%}
 #appBible #dockHint b{color:var(--ink);font-weight:700}
@@ -1171,7 +1172,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.149',
+  version:'2.3.150',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1929,7 +1930,7 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas><canvas id="inkL"></canvas></div>
-<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장">‹</button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockNext" class="darr" aria-label="다음 장">›</button></div><div id="dockHint" data-noi18n></div></div>
+<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockNext" class="darr" aria-label="다음 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="dockHint" data-noi18n></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
 <div id="ekPop" class="hidden" data-noi18n></div>
 <div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="mem">🧠 <span class="sl"></span></button><button data-sel="mk">🖍 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div><div id="vmkPop" class="hidden" data-noi18n></div>
