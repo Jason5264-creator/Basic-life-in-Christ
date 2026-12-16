@@ -333,6 +333,58 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .lib .litem .lb button.pa{background:#03c75a;color:#fff;border-color:#03c75a}
 #appNote .lib summary small{font-weight:600;color:var(--mut);font-size:12px;margin-left:6px}
 #appNote .lib details.now summary{color:var(--navy)}
+#appNote .gpc{--c:#2f6f5e;border-left:4px solid #2f6f5e}
+#appNote .gpc .gpgoal{margin-top:8px;font-size:16px;font-weight:700;line-height:1.5;white-space:pre-line;cursor:pointer}
+#appNote .gpc .gpmeta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--mut)}
+#appNote .gpc .gpmeta b{color:#2f6f5e}
+#appNote .gpc .gpbar{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}#appNote .gpc .gpbar i{display:block;height:100%;background:#2f6f5e;border-radius:3px}
+#appNote .gpc .gpv{margin-top:10px;padding:8px 10px;border-radius:10px;background:#eef5f2;font-size:14px;line-height:1.55}
+#appNote .gpc .gpv b{font-size:12.5px;color:#2f6f5e;white-space:nowrap}
+#appNote .gptodo{list-style:none;margin:4px 0 0;padding:0}
+#appNote .gptodo li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.45}
+#appNote .gptodo li:last-child{border-bottom:none}
+#appNote .gptodo small{color:var(--mut);margin-left:4px}
+#appNote .gpck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #2f6f5e;background:#fff;padding:0;cursor:pointer;margin-top:1px}
+#appNote .gpck.on{background:#2f6f5e;box-shadow:inset 0 0 0 3px #fff}
+#appNote .gpf .gppick{display:flex;gap:8px;margin-top:10px}
+#appNote .gpf .gppick select{flex:1;min-width:0;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;color:var(--ink)}
+#appNote .gpf .gppick .btn{flex:none;padding:9px 12px;font-size:14px}
+#appNote .gpf .gptabs{margin-top:12px}
+#appNote .gpf .gprow2{display:flex;gap:10px}#appNote .gpf .gprow2>*{flex:1;min-width:0}
+#appNote .gpf .gpdates{align-items:center}#appNote .gpf .gpdates span{flex:none;color:var(--mut)}
+#appNote .gpf textarea{min-height:0!important}
+#appNote .gpf .gparea{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px;padding:0 12px}
+#appNote .gpf .gparea[open]{padding-bottom:12px}
+#appNote .gpf .gparea summary{display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;font-size:16px;list-style:none}
+#appNote .gpf .gparea summary::-webkit-details-marker{display:none}
+#appNote .gpf .gparea summary::after{content:'▾';margin-left:auto;color:var(--mut)}#appNote .gpf .gparea[open] summary::after{content:'▴'}
+#appNote .gpf .gparea summary small{color:var(--mut);font-size:12.5px;font-weight:400}
+#appNote .gpf .gparea label.f{margin-top:8px}
+#appNote .gpdot{width:8px;height:8px;border-radius:50%;background:#2f6f5e}
+#appNote .gpf .gpvp{font-size:14px;line-height:1.55;color:#2f6f5e;margin-top:6px}#appNote .gpf .gpvp:empty{display:none}
+#appNote .gpf .gpit{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+#appNote .gpf .gpit.done{opacity:.6}
+#appNote .gpf .gpith{display:flex;align-items:center;gap:8px}#appNote .gpf .gpith b{flex:none;width:22px;text-align:center;color:#2f6f5e}
+#appNote .gpf .gpith input{flex:1;min-width:0}
+#appNote .gpf .gprm{flex:none;border:none;background:none;font-size:16px;color:var(--mut);padding:4px 6px;cursor:pointer}
+#appNote .gpf .gpdel{color:#b3261e}
+#gpPrint{display:none}
+@media print{
+  html.gpprinting body>*:not(#gpPrint){display:none!important}
+  html.gpprinting #gpPrint{display:block!important;color:#111;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  html.gpprinting,html.gpprinting body{background:#fff!important}
+  #gpPrint .pg{display:flex;gap:9mm}
+  #gpPrint section{flex:1;min-width:0}
+  #gpPrint section+section{border-left:1px dashed #999;padding-left:9mm}
+  #gpPrint h1{text-align:center;font-size:17pt;font-weight:500;margin:2mm 0 6mm;letter-spacing:.5px}
+  #gpPrint .pm{display:flex;justify-content:space-between;font-size:10pt;margin:0 1mm 3mm}
+  #gpPrint table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;line-height:1.4}
+  #gpPrint th,#gpPrint td{border:.6pt solid #555;padding:1.5mm 2mm;vertical-align:top;word-break:break-word}
+  #gpPrint thead th{background:#ddd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:500;text-align:center;vertical-align:middle}
+  #gpPrint .oat tbody tr{height:26mm}#gpPrint .oat th.ar{font-weight:500;text-align:center;vertical-align:middle;font-size:8.5pt;line-height:1.5}
+  #gpPrint .tol{margin:0 0 3mm 5mm;padding:0;font-size:10pt;line-height:1.55}#gpPrint .tol .ev{float:right;margin-right:6mm}#gpPrint .tol .vt{display:block;font-size:8.5pt;color:#444}
+  #gpPrint .to tbody tr{height:18mm}
+}
 #appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
 #appNote .etitle{flex:1;font-weight:800;font-size:17px}
 #appNote .ebody{padding:6px 16px calc(40px + var(--badge));max-width:720px;margin:0 auto}
@@ -1176,7 +1228,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.153',
+  version:'2.3.154',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2463,6 +2515,115 @@ async function calImport(data, AUD, PH){ const L=calM(); let n=0;
 function prm(){ try{ return JSON.parse(localStorage.getItem('hub-promise')||'null')||{}; }catch(e){ return {}; } }
 function spOn(){ try{ return localStorage.getItem('hub-splash')!=='0'; }catch(e){ return true; } }
 function prmSet(o){ try{ localStorage.setItem('hub-promise',JSON.stringify(Object.assign(prm(),o))); }catch(e){} }
+/* 🎯 나의 성장 계획 — OAT 표(6영역 · 목표 · 활동 · 일정)와 훈련 목표(TO) 표. 오늘 화면 카드에서 열어요.
+   저장: localStorage 'bn-gp' = {cur, list:[{id,c,u, oat:{team,author,r:{sp:{o,a,t},…}}, to:{tr,ev,area,goal,verse,s,e,items:[{g,w,n,v,d}]}}], del:{id:지운 시각}} */
+const GP_AREAS=[['sp','영적','Spiritual'],['in','지적','Intellectual'],['so','사회적','Social'],['ph','신체적','Physical'],['mi','사역적','Ministry'],['fa','가정적','Family']];
+const GPV={tab:'oat', delAsk:false};
+function gpAll(){ try{ const G=JSON.parse(localStorage.getItem('bn-gp')||'null'); if(G&&Array.isArray(G.list)){ G.del=G.del||{}; return G; } }catch(e){} return {cur:null,list:[],del:{}}; }
+function gpSave(G){ try{ localStorage.setItem('bn-gp',JSON.stringify(G)); }catch(e){ toast(HUB.en?'Couldn’t save':'저장하지 못했어요'); } }
+function gpCur(G){ return G.list.find(p=>p.id===G.cur)||G.list[0]||null; }
+function gpNew(){ const t=today(), nm=HUB.name()||'', now=Date.now();
+  return {id:'gp'+now.toString(36)+Math.random().toString(36).slice(2,6), c:now, u:now, oat:{team:'',author:nm,r:{}}, to:{tr:nm,ev:'',area:'',goal:'',verse:'',s:t,e:addDays(t,89),items:[{},{},{}]}}; }
+const gpHidden=()=>{ try{ return localStorage.getItem('bn-gp-hide')==='1'; }catch(e){ return false; } };
+const gpDays=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const gpMD=s=>{ if(!s) return ''; const t=new Date(s+'T00:00'); return HUB.en?`${MON_EN[t.getMonth()]} ${t.getDate()}`:`${t.getMonth()+1}/${t.getDate()}`; };
+function gpLabel(p){ const T=p.to||{}, en=HUB.en; const g=(T.goal||'').trim().split('\n')[0]; const per=T.s?`${gpMD(T.s)}~${gpMD(T.e)}`:'';
+  return (g?g.slice(0,24)+(g.length>24?'…':''):(p.oat&&p.oat.team)||(en?'My plan':'나의 계획'))+(per?` · ${per}${T.s&&T.s.slice(0,4)!==today().slice(0,4)?' '+T.s.slice(0,4):''}`:''); }
+function gpVerse(ref){ ref=(ref||'').trim(); if(!ref) return null; try{ const r=HUB.bible&&HUB.bible.ready()&&HUB.bible.refText(ref,true); if(r&&r.text) return r; }catch(e){} return null; }
+function gpItems(T){ return (T.items||[]).filter(x=>x&&((x.g||'').trim()||(x.w||'').trim())); }
+
+function gpCardHTML(){
+  if(gpHidden()) return '';
+  const G=gpAll(), p=gpCur(G), en=HUB.en;
+  const head=`<div class="row between"><div class="ctitle" style="margin:0">🎯 ${en?'My growth plan':'나의 성장 계획'}</div>${p?`<button class="plink" data-a="gp">${en?'Open':'열기'} ›</button>`:''}</div>`;
+  if(!p) return `<div class="card gpc" data-noi18n>${head}<div class="small mut mt">${en?'Write your <b>OAT</b> (objectives · activities · timetable in six areas) and <b>Training Objective (TO)</b> and see them here every day.':'<b>OAT 표</b>(여섯 영역의 목표 · 활동 · 일정)와 <b>훈련 목표(TO)</b>를 적어 두면 여기서 날마다 볼 수 있어요.'}</div>
+    <div class="row mt" style="gap:8px"><button class="btn primary" style="flex:1" data-a="gp" data-v="new">✍️ ${en?'Make a plan':'계획 세우기'}</button><button class="btn" data-a="gphide">${en?'Hide':'숨기기'}</button></div></div>`;
+  const T=p.to||{}, d=today(); let dd='';
+  if(T.s&&T.e){ if(d<T.s) dd=en?`starts in ${gpDays(d,T.s)} days`:`시작까지 ${gpDays(d,T.s)}일`; else if(d<=T.e){ const n=gpDays(d,T.e); dd=n?`D-${n}`:(en?'last day':'오늘 마감'); } else dd=en?'period ended':'기간 끝'; }
+  const all=gpItems(T), done=all.filter(x=>x.d).length, todo=all.filter(x=>!x.d).slice(0,3), V=gpVerse(T.verse);
+  const goal=(T.goal||'').trim();
+  let h=`<div class="card gpc" data-noi18n>${head}`;
+  h+=`<div class="gpgoal" data-a="gp" data-v="to">${goal?esc(goal):`<span class="mut">${en?'Tap to write your training objective':'눌러서 훈련 목표를 적어 보세요'}</span>`}</div>`;
+  h+=`<div class="gpmeta">${T.area?`<span>📌 ${esc(T.area)}</span>`:''}${T.s?`<span>🗓 ${gpMD(T.s)} ~ ${gpMD(T.e)}</span>`:''}${dd?`<b>${dd}</b>`:''}${all.length?`<span>✓ ${done}/${all.length}</span>`:''}</div>`;
+  if(T.s&&T.e&&d>=T.s&&d<=T.e){ const tot=Math.max(1,gpDays(T.s,T.e)), pc=Math.min(100,Math.round(gpDays(T.s,d)/tot*100)); h+=`<div class="gpbar"><i style="width:${pc}%"></i></div>`; }
+  if(T.verse) h+=`<div class="gpv">🕊 ${V?`${esc(V.text)} <b>— ${esc(V.label||T.verse)}</b>`:`<b>${esc(T.verse)}</b>`}</div>`;
+  if(todo.length) h+=`<div class="small mut mt">${en?'To do':'할 일'}</div><ul class="gptodo">${todo.map(x=>{ const i=T.items.indexOf(x); return `<li><button class="gpck" data-a="gpdone" data-v="${i}" aria-label="${en?'Done':'완료'}"></button><span>${esc((x.w||x.g||'').trim().split('\n')[0])}${(x.n||'').trim()?` <small>${esc(x.n)}</small>`:''}</span></li>`; }).join('')}</ul>`;
+  return h+`</div>`;
+}
+
+function gpOpen(v){ const G=gpAll(); if(v==='new'||!G.list.length){ const p=gpNew(); G.list.unshift(p); G.cur=p.id; gpSave(G); GPV.tab=v==='to'?'to':'oat'; } else if(v==='to'||v==='oat') GPV.tab=v;
+  GPV.delAsk=false; openSheet(gpHTML()); }
+function gpRender(){ const sh=$('#sheet'), y=sh.scrollTop; sh.innerHTML=gpHTML(); sh.scrollTop=y; }
+function gpHTML(){
+  const G=gpAll(), p=gpCur(G), en=HUB.en; if(!p) return '';
+  const fld=(lab,path,val,o={})=>`<label class="f">${lab}</label>${o.ta?`<textarea data-gp="${path}" rows="${o.rows||2}" placeholder="${esc(o.ph||'')}">${esc(val||'')}</textarea>`:`<input data-gp="${path}" type="${o.type||'text'}" value="${esc(val||'')}" placeholder="${esc(o.ph||'')}">`}`;
+  let h=`<div class="ehead" style="background:#2f6f5e" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">🎯 ${en?'My growth plan':'나의 성장 계획'}</div><button class="iconbtn" data-a="gpprint" aria-label="${en?'Print · PDF':'인쇄 · PDF'}" title="${en?'Print · PDF':'인쇄 · PDF'}">🖨</button></div>
+  <div class="ebody gpf" data-noi18n>`;
+  h+=`<div class="gppick"><select data-gpsel aria-label="${en?'Plans':'계획 고르기'}">${G.list.map(x=>`<option value="${x.id}"${x.id===p.id?' selected':''}>${esc(gpLabel(x))}</option>`).join('')}</select><button class="btn" data-a="gp" data-v="new">➕ ${en?'New':'새 계획'}</button></div>`;
+  h+=`<div class="chips gptabs" style="--c:#2f6f5e"><button class="chip ${GPV.tab==='oat'?'on':''}" data-a="gptab" data-v="oat">📋 OAT</button><button class="chip ${GPV.tab==='to'?'on':''}" data-a="gptab" data-v="to">🎯 ${en?'Training Objective':'훈련 목표 (TO)'}</button></div>`;
+  if(GPV.tab==='oat'){ const O=p.oat||{}, R=O.r||{};
+    h+=`<div class="gprow2"><div>${fld(en?'Team':'팀명','oat.team',O.team)}</div><div>${fld(en?'Written by':'작성자','oat.author',O.author)}</div></div>`;
+    h+=`<p class="small mut" style="margin:14px 0 4px">${en?'For each area write <b>Objectives</b> (what you aim for), <b>Activities</b> (what you will do) and <b>Timetable</b> (when).':'영역마다 <b>Objectives</b>(목표) · <b>Activities</b>(활동) · <b>Timetable</b>(일정)을 적어요.'}</p>`;
+    for(const [k,ko,e] of GP_AREAS){ const r=R[k]||{}, has=[r.o,r.a,r.t].some(x=>(x||'').trim());
+      h+=`<details class="gparea"${has||k==='sp'?' open':''}><summary><b>${en?e:ko}</b>${has?'<span class="gpdot"></span>':''}<small>${en?ko:e}</small></summary>
+        ${fld('Objectives · '+(en?'goal':'목표'),`oat.r.${k}.o`,r.o,{ta:1})}${fld('Activities · '+(en?'what to do':'활동'),`oat.r.${k}.a`,r.a,{ta:1})}${fld('Timetable · '+(en?'when':'일정'),`oat.r.${k}.t`,r.t,{ph:en?'e.g. daily 6am · every Sunday':'예: 매일 아침 6시 · 매주 주일'})}</details>`; }
+  } else { const T=p.to||{}, V=gpVerse(T.verse);
+    h+=`<div class="gprow2"><div>${fld(en?'1. Trainee':'1. 훈련자','to.tr',T.tr)}</div><div>${fld(en?'Evaluator':'평가자','to.ev',T.ev)}</div></div>`;
+    h+=fld(en?'2. Training area':'2. 훈련영역','to.area',T.area,{ph:en?'e.g. Spiritual · Word':'예: 영적 · 말씀'});
+    h+=fld(en?'3. Training objective':'3. 훈련목표','to.goal',T.goal,{ta:1});
+    h+=fld(en?'4. Promise verse':'4. 약속의 말씀','to.verse',T.verse,{ph:en?'e.g. Phil 4:13':'예: 빌 4:13'})+`<div class="gpvp" id="gpVP">${V?`${esc(V.text)} <b>— ${esc(V.label||'')}</b>`:''}</div>`;
+    h+=`<label class="f">${en?'5. Training period':'5. 훈련기간'}</label><div class="gprow2 gpdates"><input type="date" data-gp="to.s" value="${esc(T.s||'')}"><span>~</span><input type="date" data-gp="to.e" value="${esc(T.e||'')}"></div>`;
+    h+=`<label class="f">${en?'6. Training plan (in detail)':'6. 훈련내용 (구체적 계획)'}</label>`;
+    (T.items||[]).forEach((x,i)=>{ x=x||{};
+      h+=`<div class="gpit${x.d?' done':''}"><div class="gpith"><b>${i+1}</b><input data-gp="to.items.${i}.g" value="${esc(x.g||'')}" placeholder="${en?'Category':'구분'}"><button class="gpck${x.d?' on':''}" data-a="gpdone" data-v="${i}" aria-label="${en?'Done':'완료'}"></button><button class="gprm" data-a="gprm" data-v="${i}" aria-label="${en?'Remove':'줄 지우기'}">✕</button></div>
+        <textarea data-gp="to.items.${i}.w" rows="2" placeholder="What & How · ${en?'what and how':'무엇을 어떻게'}">${esc(x.w||'')}</textarea>
+        <div class="gprow2"><input data-gp="to.items.${i}.n" value="${esc(x.n||'')}" placeholder="When · ${en?'when':'언제'}"><input data-gp="to.items.${i}.v" value="${esc(x.v||'')}" placeholder="Evaluation · ${en?'review':'평가'}"></div></div>`; });
+    h+=`<button class="btn full" data-a="gpadd">➕ ${en?'Add a row':'줄 추가'}</button>`;
+  }
+  h+=`<button class="btn primary full mt" style="--c:#2f6f5e;margin-top:22px" data-a="gpprint">🖨 ${en?'Print · PDF (OAT and TO side by side, A4 landscape)':'인쇄 · PDF (OAT와 TO를 A4 가로 한 장에)'}</button>
+    <button class="btn full mt gpdel" data-a="gpdel">${GPV.delAsk?(en?'⚠️ Tap again to delete this plan':'⚠️ 한 번 더 누르면 이 계획을 지워요'):(en?'🗑 Delete this plan':'🗑 이 계획 지우기')}</button>
+    <div class="small mut mt">${en?'Saved automatically as you type, and included in 💾 backups.':'적는 대로 저절로 저장되고, 💾 백업 파일에도 들어가요.'}</div></div>`;
+  return h;
+}
+function gpSet(path,val){ const G=gpAll(), p=gpCur(G); if(!p) return; const ks=path.split('.'); let o=p;
+  for(let i=0;i<ks.length-1;i++){ const k=ks[i]; if(o[k]==null||typeof o[k]!=='object') o[k]={}; o=o[k]; }
+  o[ks[ks.length-1]]=val; p.u=Date.now(); gpSave(G); }
+let gpVT=null;
+document.addEventListener('input',e=>{ const el=e.target.closest&&e.target.closest('#sheet [data-gp]'); if(!el) return; gpSet(el.dataset.gp,el.value);
+  if(el.tagName==='TEXTAREA'){ el.style.height='auto'; el.style.height=el.scrollHeight+2+'px'; }
+  if(el.dataset.gp==='to.verse'){ clearTimeout(gpVT); gpVT=setTimeout(()=>{ const b=$('#gpVP'), V=gpVerse(el.value); if(b) b.innerHTML=V?`${esc(V.text)} <b>— ${esc(V.label||'')}</b>`:''; },350); } });
+document.addEventListener('change',e=>{ const s=e.target.closest&&e.target.closest('#sheet [data-gpsel]'); if(!s) return; const G=gpAll(); G.cur=s.value; gpSave(G); GPV.delAsk=false; gpRender(); });
+function gpAct(a,v){ const G=gpAll(), p=gpCur(G), en=HUB.en;
+  if(a==='gptab'){ GPV.tab=v; GPV.delAsk=false; gpRender(); $('#sheet').scrollTop=0; return; }
+  if(a==='gphide'){ try{ localStorage.setItem('bn-gp-hide','1'); }catch(e){} toast(en?'Hidden. Show it again in ⚙️ Settings › 🎯 My growth plan':'숨겼어요. ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요'); render(); return; }
+  if(a==='gpshow'){ try{ localStorage.setItem('bn-gp-hide',v==='0'?'1':'0'); }catch(e){} openSettings(true); return; }
+  if(!p) return;
+  if(a==='gpdone'){ const it=p.to.items[+v]; if(!it) return; it.d=!it.d; p.u=Date.now(); gpSave(G); if($('#sheet').classList.contains('hidden')){ toast(it.d?(en?'✓ Done':'✓ 완료했어요'):(en?'Marked not done':'완료를 취소했어요')); render(); } else gpRender(); return; }
+  if(a==='gpadd'){ p.to.items=p.to.items||[]; p.to.items.push({}); p.u=Date.now(); gpSave(G); gpRender(); const L=$('#sheet').querySelectorAll('.gpit'); const last=L[L.length-1]; if(last){ last.scrollIntoView({block:'center'}); const i=last.querySelector('input'); if(i) i.focus(); } return; }
+  if(a==='gprm'){ const it=p.to.items[+v]||{}; if(((it.g||'')+(it.w||'')+(it.n||'')+(it.v||'')).trim()&&!confirm(en?'Remove this row?':'이 줄을 지울까요?')) return; p.to.items.splice(+v,1); p.u=Date.now(); gpSave(G); gpRender(); return; }
+  if(a==='gpdel'){ if(!GPV.delAsk){ GPV.delAsk=true; gpRender(); return; } G.del[p.id]=Date.now(); G.list=G.list.filter(x=>x!==p); G.cur=G.list[0]?G.list[0].id:null; gpSave(G); GPV.delAsk=false; toast(en?'Deleted the plan':'계획을 지웠어요'); if(G.list.length) gpRender(); else closeSheet(); return; }
+  if(a==='gpprint'){ gpPrint(p); return; }
+}
+function gpImport(d){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); let n=0;
+  for(const [id,t] of Object.entries(d.del||{})) if(!(G.del[id]>=t)) G.del[id]=t;
+  for(const q of d.list){ if(!q||!q.id) continue; const i=G.list.findIndex(x=>x.id===q.id); if(i>=0&&(G.list[i].u||0)>=(q.u||0)) continue; if(i>=0) G.list[i]=q; else G.list.push(q); n++; }
+  G.list=G.list.filter(x=>!(G.del[x.id]>=(x.u||0))); if(!gpCur(G)&&G.list[0]) G.cur=G.list[0].id; if(!G.list.some(x=>x.id===G.cur)) G.cur=G.list[0]?G.list[0].id:null;
+  gpSave(G); return n; }
+/* 🖨 A4 가로 한 장: 왼쪽 OAT · 오른쪽 Training Objective (종이 양식과 같은 모양) */
+function gpPrint(p){ const en=HUB.en, O=p.oat||{}, R=O.r||{}, T=p.to||{}, V=gpVerse(T.verse);
+  const br=s=>esc(s||'').replace(/\n/g,'<br>');
+  const oat=`<h1>◐ OAT ◑</h1><div class="pm"><span><b>${en?'Team':'팀명'}:</b> ${esc(O.team)}</span><span><b>${en?'Written by':'작성자'}:</b> ${esc(O.author)}</span></div>
+    <table class="oat"><colgroup><col style="width:7%"><col style="width:31%"><col style="width:42%"><col style="width:20%"></colgroup><thead><tr><th>${en?'Area':'영역'}</th><th>Objectives</th><th>Activities</th><th>Timetable</th></tr></thead><tbody>${GP_AREAS.map(([k,ko,e])=>{ const r=R[k]||{}; return `<tr><th class="ar">${en?e:ko.split('').join('<br>')}</th><td>${br(r.o)}</td><td>${br(r.a)}</td><td>${br(r.t)}</td></tr>`; }).join('')}</tbody></table>`;
+  const items=(T.items||[]).length?T.items:[{},{},{}], rows=items.map(x=>`<tr><td>${br((x||{}).g)}</td><td>${br((x||{}).w)}</td><td>${br((x||{}).n)}</td><td>${(x||{}).d?'✓ ':''}${br((x||{}).v)}</td></tr>`).join('')+'<tr class="pad"><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0,5-items.length));
+  const to=`<h1>◐ Training Objective ◑</h1><ol class="tol"><li><b>${en?'Trainee':'훈련자'}:</b> ${esc(T.tr)}<span class="ev"><b>${en?'Evaluator':'평가자'}:</b> ${esc(T.ev)}</span></li><li><b>${en?'Training area':'훈련영역'}:</b> ${esc(T.area)}</li><li><b>${en?'Training objective':'훈련목표'}:</b> ${br(T.goal)}</li><li><b>${en?'Promise verse':'약속의 말씀'}:</b> ${esc(T.verse)}${V?` <span class="vt">${esc(V.text)}</span>`:''}</li><li><b>${en?'Training period':'훈련기간'}:</b> ${T.s?esc(T.s.replace(/-/g,'.'))+' ~ '+esc((T.e||'').replace(/-/g,'.')):''}</li><li><b>${en?'Training plan (in detail)':'훈련내용(구체적 계획)'}</b></li></ol>
+    <table class="to"><colgroup><col style="width:20%"><col style="width:46%"><col style="width:14%"><col style="width:20%"></colgroup><thead><tr><th>${en?'Category':'구분'}</th><th>What &amp; How</th><th>When</th><th>Evaluation</th></tr></thead><tbody>${rows}</tbody></table>`;
+  let box=document.getElementById('gpPrint'); if(!box){ box=document.createElement('div'); box.id='gpPrint'; document.body.appendChild(box); }
+  box.innerHTML=`<div class="pg"><section>${oat}</section><section>${to}</section></div>`;
+  let st=document.getElementById('gpPrintCss'); if(!st){ st=document.createElement('style'); st.id='gpPrintCss'; document.head.appendChild(st); }
+  st.textContent='@page{size:A4 landscape;margin:9mm}';
+  document.documentElement.classList.add('gpprinting');
+  const done=()=>{ document.documentElement.classList.remove('gpprinting'); st.textContent=''; window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done); setTimeout(()=>{ try{ window.print(); }catch(e){ toast(en?'Printing isn’t available here':'이 기기에서는 인쇄할 수 없어요'); } setTimeout(()=>document.addEventListener('pointerdown',done,{once:true}),800); },60); }
 function lastPrayerHTML(){
   const C=CATS.prayer, r=RECS.filter(x=>x.cat==='prayer').sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
   return `<div class="card plast pnote" style="--c:${C.color}"><div class="row between"><div class="ctitle" style="margin:0">🙏 최근 기도노트</div><button class="plink" data-a="gosub" data-v="prayer|">기도노트 ›</button></div>
@@ -2473,7 +2634,7 @@ function lastPrayerHTML(){
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
   const ph = planHTML(d);
-  let h = verseHTML(d) + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
+  let h = verseHTML(d) + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + gpCardHTML() + lastPrayerHTML() + backupBannerHTML();
   h += `<div class="card hero"><div class="row between"><div><div class="big">🔥 ${streak()}일</div>
     <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div>
     <div class="small mut right">${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수</div></div>
@@ -2837,6 +2998,10 @@ async function openSettings(inPlace){
     <div class="card" data-noi18n><div class="ctitle">📅 ${HUB.en?'Calendar':'달력'}</div>
       <div class="small mut mt">${HUB.en?'Turn on or off what the 📅 Calendar shows: Korean public holidays, the Protestant church calendar, lunar dates and date memos (text · handwriting · voice).':'📅 달력에 보일 것을 켜고 꺼요. 한국 공휴일, 개신교 교회력, 음력, 날짜 메모(글 · 손글씨 · 음성).'}</div>
       ${calOptsHTML()}<button class="btn full mt" data-a="cal">📅 ${HUB.en?'Open the calendar':'달력 열기'}</button></div>
+    <div class="card" data-noi18n style="--c:#2f6f5e"><div class="ctitle">🎯 ${HUB.en?'My growth plan':'나의 성장 계획'}</div>
+      <div class="small mut mt">${HUB.en?'Your OAT and Training Objective (TO). Choose whether the card shows on the 🏠 Today screen.':'OAT 표와 훈련 목표(TO)예요. 🏠 오늘 화면에 카드를 보일지 고를 수 있어요.'}</div>
+      <div class="chips mt">${[['1',HUB.en?'Show on Today':'오늘 화면에 보이기'],['0',HUB.en?'Hide':'숨기기']].map(([x,n])=>`<button class="chip ${(gpHidden()?'0':'1')===x?'on':''}" data-a="gpshow" data-v="${x}">${n}</button>`).join('')}</div>
+      <button class="btn full mt" data-a="gp">🎯 ${HUB.en?'Open my plans':'계획 열기'}</button></div>
     <div class="card"><div class="ctitle">내 기록</div>
       <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 · 사진 ${nP}장 ${est?' · '+est:''}</div>
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
@@ -3030,6 +3195,7 @@ function guideHTML_EN(back){
       <li>Prayers other than Praise · Confession · Thanksgiving (Intercession, Petition or untagged) have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Filter the journal with the tag chips (<b>All · Praise · Confession · Thanksgiving · Intercession · Petition · No tag</b>) and <b>All / Praying / Answered</b>, or use 🔍 search. Tap an entry to open and edit it.</li>
       <li>On the home screen, <b>🙏 Latest prayer</b> appears below the <b>M’Cheyne plan</b>. Tap it to open that prayer, or <b>Prayer journal ›</b> to see them all.</li>
+      <li><b>🎯 My growth plan</b>: on the home screen, below the M’Cheyne plan, tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. Make a plan for each period and pick it from the list at the top. Tap 🖨 to print the OAT and TO side by side on <b>one A4 landscape page</b>, or save it as a PDF. Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
       <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
@@ -3377,6 +3543,7 @@ function guideHTML(){
       <li>찬양 · 자백 · 감사가 아닌 기도(중보 · 간구 · 태그 없음)에는 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나오고, <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
       <li>기도노트 위의 태그 칩(<b>전체 · 찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없음</b>)과 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 🔍 검색으로 찾을 수 있어요. 기록을 누르면 바로 열려 고칠 수 있어요.</li>
       <li>첫 화면 <b>맥체인 읽기표</b> 아래에 <b>🙏 최근 기도노트</b>가 보여요. 누르면 그 기도가 열리고, <b>기도노트 ›</b>로 전체를 볼 수 있어요.</li>
+      <li><b>🎯 나의 성장 계획</b>: 첫 화면 맥체인 읽기표 아래 카드에서 <b>✍️ 계획 세우기</b>를 누르면 개인 훈련 계획표 두 가지를 적을 수 있어요. <b>📋 OAT</b>는 영적 · 지적 · 사회적 · 신체적 · 사역적 · 가정적 여섯 영역마다 <b>Objectives</b>(목표) · <b>Activities</b>(활동) · <b>Timetable</b>(일정)을 적고, 맨 위에 팀명 · 작성자를 적어요. <b>🎯 훈련 목표(TO)</b>는 훈련자 · 평가자 · 훈련영역 · 훈련목표 · 약속의 말씀(예: 빌 4:13 — 적으면 본문이 바로 나와요) · 훈련기간과, 훈련내용 줄마다 구분 · What & How · When · Evaluation을 적어요(➕ 줄 추가 · ✕ 줄 지우기). 적는 대로 저절로 저장돼요. 그러면 첫 화면 카드에 훈련목표 · 기간(D-day와 진행 막대) · 약속의 말씀 · <b>할 일</b>이 보이고, 할 일 앞 동그라미를 누르면 완료로 표시돼요. 계획은 기간마다 여러 개 만들어 위의 목록에서 골라 볼 수 있어요. 🖨를 누르면 OAT와 TO를 <b>A4 가로 한 장</b>에 나란히 인쇄하거나 PDF로 저장해요. 백업 파일에도 들어가요. 카드가 필요 없으면 <b>숨기기</b>를 누르고, ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요.</li>
       <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
     <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
@@ -3640,6 +3807,7 @@ async function buildBackup(){
   if(HUB.bible) out.bible = await HUB.bible.exportData();
   if(HUB.memo) out.memo = HUB.memo.exportData();
   out.cal = await calExport();
+  out.gp = gpAll();
   out.profile = {name: HUB.name(), logo: HUB.logo()};
   return JSON.stringify(out);
 }
@@ -3745,6 +3913,7 @@ async function importJSON(file){
     if(data.bible && HUB.bible){ try { await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
     if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
     if(data.cal) await calImport(data.cal, AUD, PH);
+    if(data.gp) gpImport(data.gp);
     const pf = data.profile || {};
     if(pf.name && typeof pf.name==='string') HUB.setName(pf.name);
     if(pf.logo && typeof pf.logo==='string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo)) HUB.setLogo(pf.logo);
@@ -3782,6 +3951,8 @@ document.addEventListener('click', async e => {
     case 'mev': S.mev = v; render(); break;
     case 'mmv': S.mmv = v; render(); break;
     case 'cal': CAL.pick=0; openCal(v||S.date); break;
+    case 'gp': gpOpen(v); break;
+    case 'gptab': case 'gphide': case 'gpshow': case 'gpdone': case 'gpadd': case 'gprm': case 'gpdel': case 'gpprint': gpAct(a,v); break;
     case 'calpick': CAL.pick=1; openCal(v||S.date); break;
     case 'calym': CAL.ym=!CAL.ym; calRender(); if(CAL.ym) setTimeout(()=>$('#calY')?.select(),30); break;
     case 'calyy': { const i=$('#calY'); if(i){ i.value=Math.min(2100,Math.max(1900,(+i.value||CAL.y)+(+v))); } break; }
