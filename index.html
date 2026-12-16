@@ -1236,7 +1236,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.157',
+  version:'2.3.158',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2560,7 +2560,7 @@ function gpCardHTML(){
   return h+`</div>`;
 }
 
-function gpOpen(v){ GPV.pr=false; const G=gpAll(); if(v==='new'||!G.list.length){ const p=gpNew(); G.list.unshift(p); G.cur=p.id; gpSave(G); GPV.tab=v==='to'?'to':'oat'; } else if(v==='to'||v==='oat') GPV.tab=v;
+function gpOpen(v){ GPV.pr=false; const G=gpAll(); if(v==='new'||!G.list.length){ const p=gpNew(); G.list.unshift(p); G.cur=p.id; gpSave(G); } GPV.tab='oat';   // 열 때는 늘 📋 OAT부터
   GPV.delAsk=false; openSheet(gpHTML()); }
 function gpRender(){ const sh=$('#sheet'), y=sh.scrollTop; sh.innerHTML=gpHTML(); sh.scrollTop=y; }
 function gpHTML(){
