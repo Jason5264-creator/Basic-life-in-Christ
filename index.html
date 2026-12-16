@@ -1242,7 +1242,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.160',
+  version:'2.3.161',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3011,23 +3011,68 @@ async function openSettings(inPlace){
   let persisted=false; try { persisted = await navigator.storage.persisted(); } catch(e){}
   const html = `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">⚙️ 설정 · 백업</div></div>
   <div class="ebody">
-    <div class="card mt"><div class="ctitle">📘 사용 설명서</div>
-      <div class="small mut mt">화면 구성, 기록하는 법, 녹음, 성경 보기, 설치 · 업데이트 · 백업까지 자세히 안내해요.</div>
-      <button class="btn primary full mt" data-a="guide">📘 사용 설명서 열기</button></div>
+    <div class="card mt"><div class="ctitle">📱 전체 화면</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Hides the phone’s status bar (clock · battery) and the bottom navigation buttons, so the app fills the whole screen. When on, the app goes full screen as soon as you touch it after opening. To leave for a moment, swipe in from the top or bottom edge, or press Back.':'폰 맨 위 상태 표시줄(시계 · 배터리)과 아래 탐색 버튼을 숨겨 앱이 화면 전체를 차지해요. 켜 두면 앱을 연 뒤 화면을 한 번 누르는 순간 전체 화면이 돼요. 잠깐 빠져나오려면 화면 위나 아래 끝에서 쓸어 내리거나 뒤로 가기를 누르세요.'}</div>
+      ${HUB.canFull() ? `<div class="chips mt" id="fullChips">${[['1','켜기'],['0','끄기']].map(([k,n])=>`<button class="chip ${(HUB.full()?'1':'0')===k?'on':''}" data-a="full" data-v="${k}">${n}</button>`).join('')}</div>`
+        : `<div class="small mt" data-noi18n style="color:#b5651d">${HUB.en?'This phone’s browser doesn’t allow full screen (iPhone). Adding the app to the Home Screen gives the most screen space.':'이 폰의 브라우저(아이폰)는 전체 화면을 허락하지 않아요. 홈 화면에 앱으로 설치해 열면 화면을 가장 넓게 쓸 수 있어요.'}</div>`}
+    </div>
     <div class="card"><div class="ctitle">🌐 언어 / Language</div>
       <div class="small mut mt">${HUB.en ? 'Choose the language of the app. In English, the Bible shows in English (WEB).' : '앱 화면 글자를 영어로 바꿔요. 영어로 바꾸면 성경도 영어(WEB)로 보여요. · Switch the app to English.'}</div>
       <div class="chips mt" data-noi18n>${[['ko','한국어'],['en','English']].map(([l,n]) => `<button class="chip ${HUB.lang===l?'on':''}" data-a="lang" data-v="${l}">${n}</button>`).join('')}</div></div>
-    <div class="card" data-noi18n><div class="ctitle">📅 ${HUB.en?'Calendar':'달력'}</div>
-      <div class="small mut mt">${HUB.en?'Turn on or off what the 📅 Calendar shows: Korean public holidays, the Protestant church calendar, lunar dates and date memos (text · handwriting · voice).':'📅 달력에 보일 것을 켜고 꺼요. 한국 공휴일, 개신교 교회력, 음력, 날짜 메모(글 · 손글씨 · 음성).'}</div>
-      ${calOptsHTML()}<button class="btn full mt" data-a="cal">📅 ${HUB.en?'Open the calendar':'달력 열기'}</button></div>
-    <div class="card" data-noi18n style="--c:#2f6f5e"><div class="ctitle">🎯 ${HUB.en?'My growth plan':'나의 성장 계획'}</div>
-      <div class="small mut mt">${HUB.en?'Your OAT and Training Objective (TO). Choose whether the card shows on the 🏠 Today screen.':'OAT 표와 훈련 목표(TO)예요. 🏠 오늘 화면에 카드를 보일지 고를 수 있어요.'}</div>
-      <div class="chips mt">${[['1',HUB.en?'Show on Today':'오늘 화면에 보이기'],['0',HUB.en?'Hide':'숨기기']].map(([x,n])=>`<button class="chip ${(gpHidden()?'0':'1')===x?'on':''}" data-a="gpshow" data-v="${x}">${n}</button>`).join('')}</div>
-      <button class="btn full mt" data-a="gp">🎯 ${HUB.en?'Open my plans':'계획 열기'}</button></div>
+    <div class="card"><div class="ctitle">📘 사용 설명서</div>
+      <div class="small mut mt">화면 구성, 기록하는 법, 녹음, 성경 보기, 설치 · 업데이트 · 백업까지 자세히 안내해요.</div>
+      <button class="btn primary full mt" data-a="guide">📘 사용 설명서 열기</button></div>
+    <div class="card"><div class="ctitle">👤 내 이름 · 로고</div>
+      <div class="small mut mt">첫 화면 맨 위에 "이름의 베이식 Life"로 보여요. 비워 두면 "베이식 Life"만 보여요.</div>
+      <div class="row mt" style="gap:8px"><input id="nameIn" maxlength="20" placeholder="예) 홍길동" value="${esc(HUB.name())}" data-noi18n style="flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><button class="btn" data-a="setname">저장</button></div>
+      <div class="small mut mt">로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.</div>
+      <div class="row mt" style="gap:10px;align-items:center"><div class="logoprev" id="logoPrev">${HUB.logo()?`<img src="${HUB.logo()}" alt="">`:(HUB._wheel||'')}</div>
+        <label class="btn" for="logoIn" style="flex:1">🖼 로고 고르기</label><input type="file" id="logoIn" accept="image/*" hidden>
+        ${HUB.logo()?'<button class="btn" data-a="logoreset">기본으로</button>':''}</div>
+    </div>
     <div class="card"><div class="ctitle">내 기록</div>
       <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 · 사진 ${nP}장 ${est?' · '+est:''}</div>
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
       ${persisted?'<div class="small mt" style="color:#2e9a6f">✓ 자동 삭제 방지 설정됨</div>':'<button class="btn full mt" data-a="persist">저장 공간 자동 삭제 방지 요청</button>'}
+    </div>
+    <div class="card" data-noi18n><div class="ctitle">🕊 ${HUB.en?'Start screen · My promise verse':'시작 화면 · 나의 약속의 말씀'}</div>
+      <div class="small mut mt">${HUB.en?'When the app opens, a start screen with the logo shows briefly. Your promise verse appears above the logo.':'앱을 켤 때 로고가 담긴 시작 화면이 잠깐 보여요. 나의 약속의 말씀은 로고 위에 보여요.'}</div>
+      <button class="caltg mt ${spOn()?'on':''}" data-a="sptog" style="width:100%"><span>${HUB.en?'Show the start screen':'시작 화면 보이기'}</span><i>${spOn()?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐')}</i></button>
+      <div class="row mt" style="gap:8px"><input id="prRef" maxlength="40" placeholder="${HUB.en?'e.g. Isa 41:10':'예) 사 41:10'}" value="${esc(prm().r||'')}" style="flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><button class="btn" data-a="prload">${HUB.en?'Fill in the verse':'본문 불러오기'}</button></div>
+      <textarea id="prTxt" class="mt" rows="3" maxlength="400" placeholder="${HUB.en?'Type the verse, or fill it in from the reference':'말씀을 적거나, 위에 구절을 적고 본문 불러오기를 눌러요'}" style="width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;resize:vertical">${esc(prm().t||'')}</textarea>
+      <div class="row mt" style="gap:8px;flex-wrap:wrap"><button class="caltg ${prm().on!==false?'on':''}" data-a="prtog" style="flex:1"><span>${HUB.en?'Show the verse':'약속의 말씀 보이기'}</span><i>${prm().on!==false?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐')}</i></button><button class="btn" data-a="prprev">👁 ${HUB.en?'Preview':'미리보기'}</button></div>
+    </div>
+    <div class="card" data-noi18n style="--c:#2f6f5e"><div class="ctitle">🎯 ${HUB.en?'My growth plan':'나의 성장 계획'}</div>
+      <div class="small mut mt">${HUB.en?'Your OAT and Training Objective (TO). Choose whether the card shows on the 🏠 Today screen.':'OAT 표와 훈련 목표(TO)예요. 🏠 오늘 화면에 카드를 보일지 고를 수 있어요.'}</div>
+      <div class="chips mt">${[['1',HUB.en?'Show on Today':'오늘 화면에 보이기'],['0',HUB.en?'Hide':'숨기기']].map(([x,n])=>`<button class="chip ${(gpHidden()?'0':'1')===x?'on':''}" data-a="gpshow" data-v="${x}">${n}</button>`).join('')}</div>
+      <button class="btn full mt" data-a="gp">🎯 ${HUB.en?'Open my plans':'계획 열기'}</button></div>
+    <div class="card" data-noi18n><div class="ctitle">📅 ${HUB.en?'Calendar':'달력'}</div>
+      <div class="small mut mt">${HUB.en?'Turn on or off what the 📅 Calendar shows: Korean public holidays, the Protestant church calendar, lunar dates and date memos (text · handwriting · voice).':'📅 달력에 보일 것을 켜고 꺼요. 한국 공휴일, 개신교 교회력, 음력, 날짜 메모(글 · 손글씨 · 음성).'}</div>
+      ${calOptsHTML()}<button class="btn full mt" data-a="cal">📅 ${HUB.en?'Open the calendar':'달력 열기'}</button></div>
+    <div class="card"><div class="ctitle">🖌 앱 테두리 색</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Color of the top bar, buttons, tabs and the Morning · Evening card in the whole app.':'앱 전체의 맨 윗줄 · 단추 · 탭 · 아침 · 저녁 말씀 카드 색을 바꿔요.'}</div>
+      <div class="chips mt" id="frChips">${HUB.FRAMES.map(([id,n,c])=>`<button class="chip sm ${HUB.frame()===id?'on':''}" data-a="frame" data-v="${id}"><span class="fcsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
+    </div>
+    <div class="card"><div class="ctitle">🖼 배경 그림</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Lays a season or church-season picture under the whole app (Notes · Bible · Memory). <b>Auto</b> switches by itself to the picture for today’s church season or season.':'앱 전체(노트 · 성경 · 암송) 바탕에 계절이나 교회 절기 그림을 깔아요. <b>자동</b>은 오늘 날짜에 맞는 절기 · 계절 그림으로 저절로 바뀌어요.'}</div>
+      <div class="chips mt" id="thChips"><button class="chip sm ${HUB.theme()==='none'?'on':''}" data-a="theme" data-v="none" data-noi18n>${HUB.en?'None':'없음'}</button><button class="chip sm ${HUB.theme()==='auto'?'on':''}" data-a="theme" data-v="auto">✨ 자동</button></div>
+      <div class="small mut mt">계절</div>
+      <div class="chips" id="thChips2">${HUB.THEMES.slice(0,4).map(t=>`<button class="chip sm ${HUB.theme()===t[0]?'on':''}" data-a="theme" data-v="${t[0]}"><span class="thsw" style='background:${t[3]},${t[2]}'></span>${t[1]}</button>`).join('')}</div>
+      <div class="small mut mt">교회 절기</div>
+      <div class="chips" id="thChips3">${HUB.THEMES.slice(4).map(t=>`<button class="chip sm ${HUB.theme()===t[0]?'on':''}" data-a="theme" data-v="${t[0]}"><span class="thsw" style='background:${t[3]},${t[2]}'></span>${t[1]}</button>`).join('')}</div>
+      <div class="small mut mt" id="thNow" data-noi18n>${HUB.theme()==='auto'?(n=>HUB.en?`Today: <b>${HUB.I18N[n]||n}</b>`:`오늘은 <b>${n}</b> 그림이에요.`)((HUB.THEMES.find(t=>t[0]===HUB.autoTheme())||['',''])[1]):''}</div>
+    </div>
+    <div class="card"><div class="ctitle">🎨 배경색</div>
+      <div class="small mut mt">노트 화면 바탕색을 골라요.</div>
+      <div class="chips mt" id="bgChips">${HUB.BGS.map(([id,n,c]) => `<button class="chip sm ${HUB.theme()==='none'&&HUB.bg()===id?'on':''}" data-a="bg" data-v="${id}"><span class="bgsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
+    </div>
+    <div class="card"><div class="ctitle">🔤 글씨체</div>
+      <div class="small mut mt" data-noi18n>${HUB.en?'Typeface of the whole app. (The Bible text keeps its own typeface in Bible › Settings.) Other typefaces download once, so the first time needs the internet.':'앱 전체 글씨체를 바꿔요. (성경 본문 글씨체는 성경 › 설정에서 따로 골라요.) 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.'}</div>
+      <div class="chips mt" id="ufChips">${HUB.UFONTS.map(f=>(HUB.loadUFont(f),`<button class="chip sm ${HUB.ufont()===f[0]?'on':''}" data-a="ufont" data-v="${f[0]}" style='font-family:${f[2]}'>${f[1]}</button>`)).join('')}</div>
+    </div>
+    <div class="card"><div class="ctitle">글자 크기</div>
+      <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
+      <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
     </div>
     <div class="card setsec"><div class="ctitle">💾 백업</div>
       <div class="small mt" id="bkLast">${bkLastText()}</div>
@@ -3039,51 +3084,6 @@ async function openSettings(inPlace){
       <div class="ctitle" style="font-size:14.5px;margin-top:14px">⏰ 백업 알림</div>
       <div class="small mut" style="margin-top:2px">마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.</div>
       <div class="chips mt" id="bkEvery">${[[3,'3일'],[7,'7일'],[14,'14일'],[30,'30일'],[0,'끄기']].map(([d,n]) => `<button class="chip sm ${bkEvery()===d?'on':''}" data-a="bkevery" data-v="${d}">${n}</button>`).join('')}</div>
-    </div>
-    <div class="card"><div class="ctitle">글자 크기</div>
-      <div class="small mut mt">앱 전체 글자와 버튼 크기를 바꿔요. 📜 성경 본문은 성경 ⚙ 설정에서 따로 더 키울 수 있어요.</div>
-      <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
-    </div>
-    <div class="card"><div class="ctitle">👤 내 이름 · 로고</div>
-      <div class="small mut mt">첫 화면 맨 위에 "이름의 베이식 Life"로 보여요. 비워 두면 "베이식 Life"만 보여요.</div>
-      <div class="row mt" style="gap:8px"><input id="nameIn" maxlength="20" placeholder="예) 홍길동" value="${esc(HUB.name())}" data-noi18n style="flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><button class="btn" data-a="setname">저장</button></div>
-      <div class="small mut mt">로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.</div>
-      <div class="row mt" style="gap:10px;align-items:center"><div class="logoprev" id="logoPrev">${HUB.logo()?`<img src="${HUB.logo()}" alt="">`:(HUB._wheel||'')}</div>
-        <label class="btn" for="logoIn" style="flex:1">🖼 로고 고르기</label><input type="file" id="logoIn" accept="image/*" hidden>
-        ${HUB.logo()?'<button class="btn" data-a="logoreset">기본으로</button>':''}</div>
-    </div>
-    <div class="card" data-noi18n><div class="ctitle">🕊 ${HUB.en?'Start screen · My promise verse':'시작 화면 · 나의 약속의 말씀'}</div>
-      <div class="small mut mt">${HUB.en?'When the app opens, a start screen with the logo shows briefly. Your promise verse appears above the logo.':'앱을 켤 때 로고가 담긴 시작 화면이 잠깐 보여요. 나의 약속의 말씀은 로고 위에 보여요.'}</div>
-      <button class="caltg mt ${spOn()?'on':''}" data-a="sptog" style="width:100%"><span>${HUB.en?'Show the start screen':'시작 화면 보이기'}</span><i>${spOn()?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐')}</i></button>
-      <div class="row mt" style="gap:8px"><input id="prRef" maxlength="40" placeholder="${HUB.en?'e.g. Isa 41:10':'예) 사 41:10'}" value="${esc(prm().r||'')}" style="flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><button class="btn" data-a="prload">${HUB.en?'Fill in the verse':'본문 불러오기'}</button></div>
-      <textarea id="prTxt" class="mt" rows="3" maxlength="400" placeholder="${HUB.en?'Type the verse, or fill it in from the reference':'말씀을 적거나, 위에 구절을 적고 본문 불러오기를 눌러요'}" style="width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;resize:vertical">${esc(prm().t||'')}</textarea>
-      <div class="row mt" style="gap:8px;flex-wrap:wrap"><button class="caltg ${prm().on!==false?'on':''}" data-a="prtog" style="flex:1"><span>${HUB.en?'Show the verse':'약속의 말씀 보이기'}</span><i>${prm().on!==false?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐')}</i></button><button class="btn" data-a="prprev">👁 ${HUB.en?'Preview':'미리보기'}</button></div>
-    </div>
-    <div class="card"><div class="ctitle">🎨 배경색</div>
-      <div class="small mut mt">노트 화면 바탕색을 골라요.</div>
-      <div class="chips mt" id="bgChips">${HUB.BGS.map(([id,n,c]) => `<button class="chip sm ${HUB.theme()==='none'&&HUB.bg()===id?'on':''}" data-a="bg" data-v="${id}"><span class="bgsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
-    </div>
-    <div class="card"><div class="ctitle">🖼 배경 그림</div>
-      <div class="small mut mt" data-noi18n>${HUB.en?'Lays a season or church-season picture under the whole app (Notes · Bible · Memory). <b>Auto</b> switches by itself to the picture for today’s church season or season.':'앱 전체(노트 · 성경 · 암송) 바탕에 계절이나 교회 절기 그림을 깔아요. <b>자동</b>은 오늘 날짜에 맞는 절기 · 계절 그림으로 저절로 바뀌어요.'}</div>
-      <div class="chips mt" id="thChips"><button class="chip sm ${HUB.theme()==='none'?'on':''}" data-a="theme" data-v="none" data-noi18n>${HUB.en?'None':'없음'}</button><button class="chip sm ${HUB.theme()==='auto'?'on':''}" data-a="theme" data-v="auto">✨ 자동</button></div>
-      <div class="small mut mt">계절</div>
-      <div class="chips" id="thChips2">${HUB.THEMES.slice(0,4).map(t=>`<button class="chip sm ${HUB.theme()===t[0]?'on':''}" data-a="theme" data-v="${t[0]}"><span class="thsw" style='background:${t[3]},${t[2]}'></span>${t[1]}</button>`).join('')}</div>
-      <div class="small mut mt">교회 절기</div>
-      <div class="chips" id="thChips3">${HUB.THEMES.slice(4).map(t=>`<button class="chip sm ${HUB.theme()===t[0]?'on':''}" data-a="theme" data-v="${t[0]}"><span class="thsw" style='background:${t[3]},${t[2]}'></span>${t[1]}</button>`).join('')}</div>
-      <div class="small mut mt" id="thNow" data-noi18n>${HUB.theme()==='auto'?(n=>HUB.en?`Today: <b>${HUB.I18N[n]||n}</b>`:`오늘은 <b>${n}</b> 그림이에요.`)((HUB.THEMES.find(t=>t[0]===HUB.autoTheme())||['',''])[1]):''}</div>
-    </div>
-    <div class="card"><div class="ctitle">🖌 앱 테두리 색</div>
-      <div class="small mut mt" data-noi18n>${HUB.en?'Color of the top bar, buttons, tabs and the Morning · Evening card in the whole app.':'앱 전체의 맨 윗줄 · 단추 · 탭 · 아침 · 저녁 말씀 카드 색을 바꿔요.'}</div>
-      <div class="chips mt" id="frChips">${HUB.FRAMES.map(([id,n,c])=>`<button class="chip sm ${HUB.frame()===id?'on':''}" data-a="frame" data-v="${id}"><span class="fcsw" style="background:${c}"></span>${n}</button>`).join('')}</div>
-    </div>
-    <div class="card"><div class="ctitle">🔤 글씨체</div>
-      <div class="small mut mt" data-noi18n>${HUB.en?'Typeface of the whole app. (The Bible text keeps its own typeface in Bible › Settings.) Other typefaces download once, so the first time needs the internet.':'앱 전체 글씨체를 바꿔요. (성경 본문 글씨체는 성경 › 설정에서 따로 골라요.) 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.'}</div>
-      <div class="chips mt" id="ufChips">${HUB.UFONTS.map(f=>(HUB.loadUFont(f),`<button class="chip sm ${HUB.ufont()===f[0]?'on':''}" data-a="ufont" data-v="${f[0]}" style='font-family:${f[2]}'>${f[1]}</button>`)).join('')}</div>
-    </div>
-    <div class="card"><div class="ctitle">📱 전체 화면</div>
-      <div class="small mut mt" data-noi18n>${HUB.en?'Hides the phone’s status bar (clock · battery) and the bottom navigation buttons, so the app fills the whole screen. When on, the app goes full screen as soon as you touch it after opening. To leave for a moment, swipe in from the top or bottom edge, or press Back.':'폰 맨 위 상태 표시줄(시계 · 배터리)과 아래 탐색 버튼을 숨겨 앱이 화면 전체를 차지해요. 켜 두면 앱을 연 뒤 화면을 한 번 누르는 순간 전체 화면이 돼요. 잠깐 빠져나오려면 화면 위나 아래 끝에서 쓸어 내리거나 뒤로 가기를 누르세요.'}</div>
-      ${HUB.canFull() ? `<div class="chips mt" id="fullChips">${[['1','켜기'],['0','끄기']].map(([k,n])=>`<button class="chip ${(HUB.full()?'1':'0')===k?'on':''}" data-a="full" data-v="${k}">${n}</button>`).join('')}</div>`
-        : `<div class="small mt" data-noi18n style="color:#b5651d">${HUB.en?'This phone’s browser doesn’t allow full screen (iPhone). Adding the app to the Home Screen gives the most screen space.':'이 폰의 브라우저(아이폰)는 전체 화면을 허락하지 않아요. 홈 화면에 앱으로 설치해 열면 화면을 가장 넓게 쓸 수 있어요.'}</div>`}
     </div>
     <div class="card"><div class="ctitle">🔄 앱 버전</div>
       <div class="small mt">지금 버전 <b>${HUB.version}</b></div>
