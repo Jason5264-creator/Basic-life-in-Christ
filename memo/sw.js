@@ -1,5 +1,5 @@
 /* 성경암송 복습(memo/) 전용 서비스워커: 페이지는 인터넷 먼저(브라우저 저장본 말고 서버에 확인), 안 되면 저장해 둔 것 */
-const CACHE='memo-v39';
+const CACHE='memo-v40';
 const FILES=['./','manifest.webmanifest','../icons/icon-192.png','../icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('memo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
