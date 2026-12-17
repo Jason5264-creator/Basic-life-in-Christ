@@ -176,6 +176,29 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .mdset .row button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #888}
 #appMemo .mdpv{border-radius:12px;padding:22px 16px;text-align:center;margin-top:8px}#appMemo .mdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.8;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}#appMemo .mdpv cite{display:block;margin-top:10px;color:rgba(235,232,225,.45);font-style:normal}
 #appMemo .dueq{text-align:center;font-size:13px;color:var(--mut);margin:12px 0 -4px}
+/* 🧭 마인드맵 */
+html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
+#mMap{position:fixed;inset:0;z-index:112;background:var(--bg);color:var(--fg)}
+#mMap .mpbar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+#mMap .mpbar>b{font-size:16px;margin-right:auto;white-space:nowrap}#mMap .mpbar>b small{font-weight:500;color:var(--mut);font-size:12px;margin-left:6px}
+@media(max-width:520px){#mMap .mpbar>b{flex-basis:100%}}
+#mMap .mpbar button{font-size:13px;padding:5px 11px}
+#mMap .mpm{position:absolute;inset:0;touch-action:none;cursor:grab}#mMap svg{width:100%;height:100%;display:block}
+#mMap .lk{fill:none;opacity:.55}#mMap .nd{cursor:pointer}#mMap .nd text{dominant-baseline:central;fill:var(--fg)}
+#mMap .nd .bx{stroke-width:1.5}#mMap .nd.root .bx{fill:var(--ac);stroke:var(--ac)}#mMap .nd.root text{fill:var(--acf);font-weight:800}
+#mMap .nd .cnt,#mMap .nd .sub{font-size:11px;fill:var(--mut)}#mMap .nd.done .bx{stroke-width:2.5}
+#mMap .tg circle{stroke-width:1.5;fill:var(--card)}#mMap .tg text{font-size:12px;font-weight:800;text-anchor:middle}
+#mMap .mpz{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:2;display:flex;flex-direction:column;gap:6px}
+#mMap .mpz button{width:40px;height:40px;padding:0;font-size:18px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#mMap .mphint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);text-align:center;font-size:12px;color:var(--mut);pointer-events:none;transition:opacity .4s;padding:0 56px}
+#mMap .mpsh{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:14px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:62vh;overflow-y:auto;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;max-width:640px;margin:0 auto;box-sizing:border-box}
+#mMap .mpsh.show{transform:none;visibility:visible;transition:transform .25s}
+#mMap .mpsh .sr{font-size:calc(22px*var(--fs,1));font-weight:800;color:var(--ac)}#mMap .mpsh .sr small{font-size:14px}
+#mMap .mpsh .st{font-size:13px;color:var(--mut);margin-bottom:4px}
+#mMap .mpsh p{margin:6px 0;font-size:calc(17px*var(--fs,1));line-height:1.75;word-break:keep-all}#mMap .mpsh p.en{font-size:calc(15px*var(--fs,1));color:var(--mut);word-break:normal}
+#mMap .mpsh .vl{display:block;font-size:11px;color:var(--mut);margin-top:8px}
+#mMap .mpsh .hid{filter:blur(6px);cursor:pointer;user-select:none}
+#mMap .mpsh .row{display:flex;gap:6px;margin-top:10px}#mMap .mpsh .row button{flex:1;padding:9px 4px;font-size:13px}
 </style>
 </head>
 <body>
@@ -186,7 +209,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.22.3';
+const MEMO_VERSION='1.23.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -527,7 +550,7 @@ const NP=n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?d[S.pos]:null;if(NP)h+=np(N
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">${T('분류 이름 수정','Rename categories')}</div>`+cats().map(c=>`<div class="li"><b>${cl(c)}</b><input id="c${c}" value="${he(CN[c]||tt(CAT[c]||''))}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B(T('저장','Save'),'sc()','on')}${B(T('원본으로','Restore original'),'rc()')}${B(T('취소','Cancel'),'S.ce=false;R()')}</div></div>`:'';
 h+=S.hp?hpp():'';h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';h+=S.md?mdp():'';
 /* ⋮ 추가 메뉴: 묵상 기록 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
-if(!NP)h+=`<div class="mmore"><div class="row">`+(typeof iaBtn=='function'?iaBtn():'')+mmBtn()+`</div>`+mmList(NP,n)+`</div>`;
+if(!NP)h+=`<div class="mmore"><div class="row">`+(typeof iaBtn=='function'?iaBtn():'')+mmBtn()+(typeof mapBtn=='function'?mapBtn():'')+`</div>`+mmList(NP,n)+`</div>`;
 h+=S.pk?pkp():'';
 h+=`<p class="q" style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${T('영어 본문: ','English text: ')}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
 document.getElementById('memoApp').innerHTML=h;
@@ -549,7 +572,7 @@ const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> ${T('추가 메뉴','More menu')} ${S.mn?'▴':'▾'}</button>`}
 function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B(T('✍️ 묵상 기록','✍️ Meditation')+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B(T('ℹ️ 도움말 · 설정','ℹ️ Help · settings'),`S.hp=!S.hp;S.mn=false;S.msg='';R()`,S.hp)+B(T('➕ 구절 추가','➕ Add verses'),`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B(T('💾 백업·복원','💾 Backup · restore'),`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B(T('🖼 배경 설정','🖼 Background'),'S.bg=!S.bg;S.mn=false;R()',S.bg)+B(T('🌙 묵상 모드 설정','🌙 Meditation mode'),'S.md=!S.md;S.mn=false;R()',S.md)+B(T('🏷 분류 이름 수정','🏷 Rename categories'),'S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B(T('✏️ 제목·본문 수정','✏️ Edit title · text'),'S.ed=true;S.mn=false;R()'):'')+B(S.rs?T('⚠️ 정말 초기화할까요?','⚠️ Really reset your progress?'):T('↺ 진도 초기화','↺ Reset progress'),`if(S.rs){M={};RV={};save();srv();S.rs=false;S.due=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
-function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${typeof iaBtn=='function'?iaBtn():''}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${T('이 말씀으로 묵상한 내용을 적어 보세요','Write your meditation on this verse')}" style="${TA}height:110px"></textarea><div class="big">${B(T('기록 저장','Save'),'an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B(T('삭제','Delete'),'dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
+function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${typeof mapBtn=='function'?mapBtn():''}${typeof iaBtn=='function'?iaBtn():''}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${T('이 말씀으로 묵상한 내용을 적어 보세요','Write your meditation on this verse')}" style="${TA}height:110px"></textarea><div class="big">${B(T('기록 저장','Save'),'an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B(T('삭제','Delete'),'dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
 function gt(i){if(S.due)dueEnd();S.pl=false;S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
@@ -815,6 +838,8 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <h3>🌅 ${T('시작 화면','Start screen')}</h3>
 <p>${T('앱을 열 때 <b>여호수아 1:8</b> 말씀과 오늘 복습할 구절 · 지금까지 외운 구절 수를 먼저 보여 줘요. <b>복습 시작하기</b>를 누르면 바로 오늘 복습으로 가고, 아무 곳이나 누르면 앱이 시작돼요.','When the app opens, it first shows <b>Joshua 1:8</b> with today’s review count and how many verses you’ve memorized. Tap <b>Start review</b> to go straight to today’s review, or tap anywhere to begin.')}</p>
 <div class="row">${B(T('켜기','On'),"try{localStorage.removeItem('memo-splash')}catch(e){}R()",spOn())}${B(T('끄기','Off'),"try{localStorage.setItem('memo-splash','0')}catch(e){}R()",!spOn())}${B(T('미리 보기','Preview'),'splash()')}</div>
+<h3>🧭 ${T('마인드맵','Mind map')}</h3>
+<p>${T('아래쪽 <b>🧭 마인드맵</b>을 누르면 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리고 외워 보기</b>로 본문을 가린 채 떠올려 보거나 <b>📇 카드로 보기</b>로 그 구절 카드로 가요. 외운 구절에는 ✓가 붙고 가지마다 외운 수(예: 9/12)가 보여요. 손가락으로 끌어서 움직이고 두 손가락으로 확대 · 축소해요(컴퓨터는 마우스 휠). 위쪽 <b>분류만</b> · <b>모두 펼치기</b>, 휴대폰 뒤로 가기나 <b>✕ 닫기</b>로 닫아요.','Tap <b>🧭 Mind map</b> at the bottom to see the 60 and 180 verses as branches: <b>category → section → topic → verse</b>. Tap a branch to expand it, tap again to collapse it. Tap a verse to see its text; use <b>🙈 Hide to test myself</b> to recall it with the text hidden, or <b>📇 Open card</b> to go to that verse’s card. Memorized verses get a ✓ and each branch shows how many you’ve memorized (e.g. 9/12). Drag to move and pinch to zoom (mouse wheel on a computer). Use <b>Categories</b> · <b>Expand all</b> at the top; close with the phone’s back button or <b>✕ Close</b>.')}</p>
 <h3>🎙 ${T('소리 내어 암송 · 확인','Recite aloud · check')}</h3>
 <p>${T('카드 위쪽 👁 보이기 · 🙈 가리기 옆 <b>🎙 눈감고 암송</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite</b> next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
 <p><small>${T('카드에 보이는 첫 번째 본문(고른 암송 버전)과 견줘요. 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지도 저장하지도 않지만, 크롬의 음성 인식은 인터넷(구글 음성 서버)을 써요. 안드로이드는 크롬, 아이폰은 Safari, 컴퓨터는 크롬 · 엣지에서 되고, 카카오톡 안에서는 안 돼요. 처음에 마이크 허용을 물으면 <b>허용</b>을 눌러 주세요. 음성 인식이 잘못 알아듣는 경우도 있어요.','It checks against the first text on the card (your chosen version), ignoring spacing and punctuation. No recording is made or saved, but Chrome’s speech recognition uses the internet (Google’s speech service). Works in Chrome on Android, Safari on iPhone and Chrome · Edge on a computer — not inside KakaoTalk. Tap <b>Allow</b> when asked for the microphone. Speech recognition can mishear words too.')}</small></p>
@@ -1054,6 +1079,102 @@ ${g}<div class="big">${B(T('🎙 다시 하기','🎙 Try again'),'vcStart()',!S
   o.innerHTML=`<div class="vcp">${h}</div>`}
 addEventListener('keydown',e=>{if(e.key=='Escape'&&VC.st)vcClose()});
 addEventListener('pagehide',()=>{if(VC.st=='listen')vcClose()});
+R();
+</script>
+<script>
+/* ── 🧭 마인드맵: 60 · 180구절을 분류 → (소분류) → 주제 → 구절 가지로 보여요. 화면 위에 덮는 창(#mMap)이라 R()과 따로 그려요 ──
+   외운 표시는 M(m61), 분류 이름은 CN(c61) · CAT, 본문은 txs(v)(암송 버전 · 함께 보기)를 그대로 써요. 새 저장 키는 없어요. */
+const MP=(()=>{
+const COL=['#2f7d68','#c4573a','#3a6fb0','#8a5cb5','#b7841b'],FS={root:18,sr:16,cat:15,sec:14,top:14,v:13},GAPX=44,GAPY=8;
+let OPEN=new Set(),ROOT=null,NODES=[],TX=0,TY=0,SC=1,SV=null,HIDE=false,el=null,vp=null;
+const isOpen=n=>n.kind=='root'||OPEN.has(n.id),vis=n=>isOpen(n)?(n.ch||[]):[],allVs=n=>n.v?[n.v]:(n.ch||[]).flatMap(allVs);
+function build(){const id=(...a)=>a.join('/'),root={id:'R',label:T('성경 암송','Scripture Memory'),kind:'root',ch:[]};
+  const mk=(sr,name)=>{const n={id:id('R',sr),label:name,kind:'sr',ch:[]},vs=V.filter(v=>v.sr==sr);
+    [...new Set(vs.map(v=>v.c))].forEach((c,ci)=>{const col=COL[ci%5],cv=vs.filter(v=>v.c==c);
+      const cn={id:id(n.id,c),label:c+' '+(CN[c]||tt(CAT[c]||'')),kind:'cat',ch:[],col};n.ch.push(cn);
+      const gs=sr=='180'?[...new Set(cv.map(v=>v.code.slice(0,2)))].map(s=>{const g={id:id(cn.id,s),label:s+' '+tt(SEC[s]||''),kind:'sec',ch:[],col,vs:cv.filter(v=>v.code.slice(0,2)==s)};cn.ch.push(g);return g}):[Object.assign(cn,{vs:cv})];
+      gs.forEach(g=>{const tops=[];g.vs.forEach(v=>{let t=tops.find(x=>x.t==v.t);if(!t)tops.push(t={t:v.t,vs:[]});t.vs.push(v)});
+        tops.forEach((t,ti)=>{if(t.vs.length==1){const v=t.vs[0];g.ch.push({id:id(g.id,v.i),label:tt(t.t),sub:rf(v.r),kind:'v',v,col})}
+          else{const tn={id:id(g.id,'t'+ti),label:tt(t.t),kind:'top',ch:[],col};g.ch.push(tn);t.vs.forEach(v=>tn.ch.push({id:id(tn.id,v.i),label:rf(v.r),kind:'v',v,col}))}})})});
+    return n};
+  root.ch=[mk('60',T('60구절','60 Verses')),mk('180',T('180구절','180 Verses'))];
+  (function f(n,d){n.d=d;(n.ch||[]).forEach(c=>f(c,d+1))})(root,0);return root}
+const cv=document.createElement('canvas').getContext('2d');
+const tw=(s,fs,b)=>{cv.font=`${b?700:500} ${fs}px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif`;return cv.measureText(s).width};
+function size(n){const fs=FS[n.kind],b=n.kind!='v'&&n.kind!='top';n.fs=fs;const vs=allVs(n),dn=vs.filter(v=>M[v.i]).length;
+  n.cnt=n.kind=='v'||n.kind=='root'?'':(dn?dn+'/':'')+vs.length;n.lab=n.label+(n.kind=='v'&&!n.sub&&M[n.v.i]?' ✓':'');
+  let w=tw(n.lab,fs,b);if(n.sub)w=Math.max(w,tw(n.sub+' ✓',11));if(n.cnt)w+=tw(n.cnt,11)+8;
+  n.w=Math.ceil(w)+(n.kind=='root'?32:22);n.h=n.kind=='root'?44:n.sub?42:n.kind=='v'?28:32}
+function hgt(n){const c=vis(n);n.sh=c.length?Math.max(n.h,c.reduce((s,x)=>s+hgt(x),0)+GAPY*(c.length-1)):n.h;return n.sh}
+function place(n,x,yc,dir){n.x=dir>0?x:x-n.w;n.y=yc-n.h/2;n.dir=dir;const c=vis(n);if(!c.length)return;
+  let y=yc-(c.reduce((s,k)=>s+k.sh,0)+GAPY*(c.length-1))/2;const nx=dir>0?n.x+n.w+GAPX:n.x-GAPX;c.forEach(k=>{place(k,nx,y+k.sh/2,dir);y+=k.sh+GAPY})}
+function layout(){ROOT=build();(function f(n){size(n);(n.ch||[]).forEach(f)})(ROOT);const [a,b]=ROOT.ch;ROOT.x=-ROOT.w/2;ROOT.y=-ROOT.h/2;hgt(a);hgt(b);
+  if(innerWidth>=760){place(a,ROOT.x-GAPX,0,-1);place(b,ROOT.x+ROOT.w+GAPX,0,1)}   // 넓은 화면: 가운데에서 양쪽으로
+  else{const tot=a.sh+b.sh+GAPY*3;place(a,ROOT.x+ROOT.w+GAPX,-tot/2+a.sh/2,1);place(b,ROOT.x+ROOT.w+GAPX,tot/2-b.sh/2,1)}   // 휴대폰: 둘 다 오른쪽으로
+  NODES=[];(function f(n){NODES.push(n);vis(n).forEach(f)})(ROOT)}
+function link(p,c){const x1=c.dir>0?p.x+p.w:p.x,y1=p.y+p.h/2,x2=c.dir>0?c.x:c.x+c.w,y2=c.y+c.h/2,m=(x1+x2)/2;
+  return `<path class="lk" stroke="${c.col||'var(--ac)'}" stroke-width="${c.d<=2?3:2}" d="M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}"/>`}
+function draw(){let h='';NODES.forEach(n=>vis(n).forEach(c=>h+=link(n,c)));
+  NODES.forEach(n=>{const col=n.col||'var(--ac)',done=n.kind=='v'&&M[n.v.i],tx=n.kind=='root'?n.x+n.w/2:n.x+11,b=n.kind!='v'&&n.kind!='top';
+    const op=n.kind=='sr'?.14:n.kind=='cat'?.2:n.kind=='sec'?.13:n.kind=='top'?.07:done?.22:.03;
+    h+=`<g class="nd ${n.kind}${done?' done':''}" data-id="${he(n.id)}"><rect class="bx" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.kind=='v'?14:16}" ${n.kind=='root'?'':`fill="${col}" fill-opacity="${op}"`} stroke="${col}"/>`;
+    if(n.sub)h+=`<text x="${tx}" y="${n.y+14}" font-size="${n.fs}" font-weight="500">${he(n.lab)}</text><text class="sub" x="${tx}" y="${n.y+31}">${he(n.sub)}${done?' ✓':''}</text>`;
+    else h+=`<text x="${tx}" y="${n.y+n.h/2}" font-size="${n.fs}" font-weight="${b?700:500}" text-anchor="${n.kind=='root'?'middle':'start'}">${he(n.lab)}</text>`;
+    if(n.cnt)h+=`<text class="cnt" x="${n.x+n.w-9}" y="${n.y+n.h/2}" text-anchor="end">${n.cnt}</text>`;
+    if(n.ch&&n.ch.length&&n.kind!='root'&&!isOpen(n)){const cx=n.dir>0?n.x+n.w+11:n.x-11,cy=n.y+n.h/2;
+      h+=`<g class="tg"><circle cx="${cx}" cy="${cy}" r="9" stroke="${col}"/><text x="${cx}" y="${cy+.5}" fill="${col}">+</text></g>`}
+    h+='</g>'});
+  vp.innerHTML=h;apply()}
+const apply=()=>vp&&vp.setAttribute('transform',`translate(${TX},${TY}) scale(${SC})`);
+const topH=()=>{const b=el&&el.querySelector('.mpbar');return b?b.offsetHeight:0};
+function fit(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;NODES.forEach(n=>{x0=Math.min(x0,n.x-24);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x+n.w+24);y1=Math.max(y1,n.y+n.h)});
+  const W=innerWidth-20,H=innerHeight-topH()-60;SC=Math.max(.15,Math.min(1.3,W/(x1-x0),H/(y1-y0)));
+  TX=10+(W-(x1-x0)*SC)/2-x0*SC;TY=topH()+10+(H-(y1-y0)*SC)/2-y0*SC;apply()}
+function zoomAt(f,cx,cy){const s=Math.min(3,Math.max(.12,SC*f));f=s/SC;TX=cx-(cx-TX)*f;TY=cy-(cy-TY)*f;SC=s;apply()}
+/* 펼친 가지가 화면 밖이면 보이도록 옮겨요 (누른 가지는 화면 안에 남겨 둬요) */
+function reveal(n){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;(function f(k){x0=Math.min(x0,k.x);y0=Math.min(y0,k.y);x1=Math.max(x1,k.x+k.w+24);y1=Math.max(y1,k.y+k.h);vis(k).forEach(f)})(n);
+  const sx=v=>v*SC+TX,sy=v=>v*SC+TY,W=innerWidth,top=topH()+8,bot=innerHeight-12,ny0=sy(n.y),ny1=sy(n.y+n.h);let dx=0,dy=0;
+  if(sx(x1)>W-56)dx=-Math.min(sx(x1)-(W-56),sx(n.x)-10);if(sx(x0)+dx<10)dx+=10-(sx(x0)+dx);
+  if(sy(y1)-sy(y0)<=bot-top){if(sy(y1)>bot)dy=bot-sy(y1);if(sy(y0)+dy<top)dy=top-sy(y0)}else dy=Math.max(top-ny0,Math.min(0,bot-ny1))+(top-sy(y0)>0?Math.min(top-sy(y0),bot-ny1):0);
+  if(dx||dy){const x=TX,y=TY,t0=performance.now();(function an(t){const k=Math.min(1,(t-t0)/250),e=1-Math.pow(1-k,3);TX=x+dx*e;TY=y+dy*e;apply();if(k<1)requestAnimationFrame(an)})(t0)}}
+function keep(id,fn){const a=NODES.find(n=>n.id==id),ax=a?a.x:0,ay=a?a.y+a.h/2:0;fn();layout();const b=NODES.find(n=>n.id==id);
+  if(a&&b){TX+=(ax-b.x)*SC;TY+=(ay-(b.y+b.h/2))*SC}draw();if(b&&OPEN.has(id))reveal(b)}
+function tap(id){const n=NODES.find(x=>x.id==id);if(!n)return;hint('');
+  if(n.kind=='v'){sheet(n.v);return}if(n.kind=='root'){fit();return}
+  keep(id,()=>{if(OPEN.has(id))[...OPEN].forEach(k=>{if(k==id||k.startsWith(id+'/'))OPEN.delete(k)});else OPEN.add(id)})}
+function level(){OPEN=new Set(['R/60','R/180']);layout();draw();fit()}
+function all(){OPEN.clear();(function f(n){if(n.ch&&n.ch.length){OPEN.add(n.id);n.ch.forEach(f)}})(build());layout();draw();fit()}
+function sheet(v){SV=v;const s=el.querySelector('.mpsh'),a=txs(v);
+  s.innerHTML=`<div class="sr">${he(rf(v.r))}${M[v.i]?` <small>✓ ${T('외웠어요','Memorized')}</small>`:''}</div><div class="st">${he(v.code)} · ${he(tt(v.t))}</div>`+
+    a.map(p=>`${a.length>1?`<small class="vl">${he(vname(p[0]))}</small>`:''}<p class="${/[가-힣]/.test(p[1])?'':'en'}${HIDE?' hid':''}" onclick="this.classList.toggle('hid')">${esc(p[1])}</p>`).join('')+
+    `<div class="row">${B(HIDE?T('🙈 가려 두기 켬','🙈 Hiding on'):T('🙈 가리고 외워 보기','🙈 Hide to test myself'),'MP.hide()',HIDE)}${B(T('📇 카드로 보기','📇 Open card'),'MP.card()','on')}${B(T('닫기','Close'),'MP.shut()')}</div>`;
+  s.classList.add('show')}
+const shut=()=>{if(el)el.querySelector('.mpsh').classList.remove('show')};
+function hint(s){const h=el&&el.querySelector('.mphint');if(h){h.textContent=s;h.style.opacity=s?1:0}}
+function bar(){const n=V.filter(v=>(v.sr=='60'||v.sr=='180')&&M[v.i]).length;
+  el.querySelector('.mpbar').innerHTML=`<b>🧭 ${T('암송 마인드맵','Memory mind map')}<small>${n?T(`외운 구절 ${n}/240`,`${n}/240 memorized`):T('60 · 180구절','60 · 180 verses')}</small></b>${B(T('분류만','Categories'),'MP.level()')}${B(T('모두 펼치기','Expand all'),'MP.all()')}${B(T('✕ 닫기','✕ Close'),'MP.close()')}`}
+function open(){if(el)return;el=document.createElement('div');el.id='mMap';
+  el.innerHTML=`<div class="mpbar"></div><div class="mpm"><svg><g></g></svg></div><div class="mpz">${B('＋','MP.zoom(1.25)')}${B('－','MP.zoom(.8)')}${B('⤢','MP.fit()')}</div><div class="mphint"></div><div class="mpsh"></div>`;
+  (document.getElementById('appMemo')||document.body).appendChild(el);vp=el.querySelector('g');document.documentElement.classList.add('mpon');
+  const map=el.querySelector('.mpm'),P=new Map();let moved=0,pd=0,downT=null;
+  map.addEventListener('pointerdown',e=>{try{map.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;downT=P.size==1?e.target.closest('.nd'):null;
+    if(P.size==2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  map.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];
+    if(P.size==1){moved+=Math.abs(dx)+Math.abs(dy);TX+=dx;TY+=dy;apply()}P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size==2){moved=99;const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoomAt(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d}});
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(!P.size){if(moved<8&&downT)tap(downT.dataset.id);else if(moved<8)shut()}pd=0};
+  map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+  map.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.pow(1.0015,-e.deltaY),e.clientX,e.clientY)},{passive:false});
+  try{history.pushState({mpm:1},'')}catch(e){}
+  bar();level();hint(T('가지를 누르면 펼쳐지고, 구절을 누르면 본문이 보여요 · 끌어서 움직이고 두 손가락으로 확대해요','Tap a branch to expand it, tap a verse to see its text · drag to move, pinch to zoom'))}
+function closeNow(){if(!el)return;el.remove();el=null;vp=null;SV=null;document.documentElement.classList.remove('mpon')}
+function close(){if(el&&history.state&&history.state.mpm){history.back();return}closeNow()}
+addEventListener('popstate',()=>{if(el&&!(history.state&&history.state.mpm))closeNow()});   // 휴대폰 뒤로 가기: 마인드맵만 닫아요
+addEventListener('resize',()=>{if(el){layout();draw();fit()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&el){if(el.querySelector('.mpsh.show'))shut();else close()}});
+return{open,close,level,all,fit,shut,zoom:f=>zoomAt(f,innerWidth/2,innerHeight/2),hide:()=>{HIDE=!HIDE;sheet(SV)},
+  card:()=>{const i=SV&&SV.i;close();setTimeout(()=>{pick(i);window.scrollTo(0,0)},60)}}})();
+function mapBtn(){return `<button class="mmb" onclick="MP.open()">🧭 ${T('마인드맵','Mind map')}</button>`}
 R();
 </script>
 <script>
