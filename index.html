@@ -308,6 +308,13 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .mevbtns{position:relative;display:flex;gap:8px;margin-top:14px}
 #appNote .mevbtns button{flex:1;border:0;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.6);color:inherit}
 #appNote .evening .mevbtns button{background:rgba(255,255,255,.14)}
+#appNote .mevbtns button.mmmed{position:relative}
+#appNote .mevbtns .nbadge{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:20px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#appNote .mmed .mmedv{background:var(--soft,#f4f6fa);border-radius:12px;padding:12px 14px;margin-bottom:12px;line-height:1.6}
+#appNote .mmed .mmedv b{display:block;margin-bottom:4px}
+#appNote .mmed .mmedi{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+#appNote .mmed .mmedi[data-a]{cursor:pointer}
+#appNote .mmed .mmedi p{margin:4px 0 0;white-space:pre-wrap;line-height:1.6}
 #appNote .mevtext[data-a]{cursor:pointer}
 #appNote .mevspg{position:relative;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(138,75,18,.3)}
 #appNote .evening .mevspg{border-top-color:rgba(255,255,255,.22)}
@@ -1261,7 +1268,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.166',
+  version:'2.3.167',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1512,7 +1519,7 @@ Object.assign(D, {
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
 '☀️ 아침 말씀':'☀️ Morning','🌙 저녁 말씀':'🌙 Evening','스펄전 『아침과 저녁』 원문 보기':'Open Spurgeon’s Morning and Evening',
-'📖 성경에서 열기':'📖 Open in Bible','성경에서 열기':'Open in Bible','✍️ 묵상 기록하기':'✍️ Write a meditation','📚 신앙고전 · 명설교':'📚 Classics · Great Sermons',
+'📖 성경에서 열기':'📖 Open in Bible','성경에서 열기':'Open in Bible','✍️ 묵상 기록':'✍️ Meditation','📚 신앙고전 · 명설교':'📚 Classics · Great Sermons',
 '말씀을 불러오는 중…':'Loading the verse…','본문을 찾지 못했어요':'Could not find the passage',
 /* ── 오늘 화면 ── */
 '말씀과 기도를 함께 지킨 연속 일수':'Days in a row with both Word and Prayer','기록 수':'Entries','📅 맥체인 읽기표':'📅 M’Cheyne reading plan','읽으러 가기 ›':'Go read ›','최근 7일':'Last 7 days',
@@ -1733,7 +1740,7 @@ Object.assign(D, {
 '구절 출처':'Reference','주제 제목':'Topic','본문':'Text','원본으로':'Restore original','보이기':'Show','가리기':'Hide','👁 보이기':'👁 Show',
 '낱말을 누르면 가려지고 다시 누르면 보여요':'Tap a word to hide it, tap again to show it','낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'Tap words to hide them · tap empty space to hide again','낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요':'Each tap hides or shows a word · tap empty space to show all',
 '외웠어요':'Memorized','새로 가리기':'Hide new words','분류 이름 수정':'Rename categories','구절 추가':'Add verses','백업·복원':'Backup · restore','백업 · 복원':'Backup · restore','배경 설정':'Background','제목·본문 수정':'Edit title · text','정말 초기화할까요?':'Really reset your progress?','진도 초기화':'Reset progress',
-'묵상 노트':'Meditation notes','이 말씀으로 묵상한 내용을 적어 보세요':'Write your meditation on this verse','노트 저장':'Save note','아직 작성한 묵상 노트가 없어요. 카드나 빈칸 화면에서':'No meditation notes yet. From the card or fill-in screen, open',
+'묵상 기록':'Meditation','이 말씀으로 묵상한 내용을 적어 보세요':'Write your meditation on this verse','기록 저장':'Save','아직 적은 묵상 기록이 없어요. 카드 아래 ⋮ 추가 메뉴 › 묵상 기록이나 첫 화면 암송 카드의 ✍️ 묵상 기록에서 적어 보세요.':'No meditations yet. Write one from ⋮ More menu › Meditation below the card, or ✍️ Meditation on the Home memory card.',
 '를 열어 적어 보세요.':'and write one.','이 구절 보기':'View this verse','출처 (예: 요3:16)':'Reference (e.g. John 3:16)','출처로 개역개정 본문 채우기':'Fill text from the reference','주제 제목 (선택)':'Topic (optional)','한글 본문':'Korean text','본문 (선택)':'Text (optional)',
 '여러 구절 한꺼번에 붙여넣기':'Paste many verses at once','분류 줄(F. 이름), 주제 줄(1. 이름), 「출처 한글본문」 줄, 이어지는 영어 줄 형식을 인식해요.':'Recognises category lines (F. name), topic lines (1. name), “reference text” lines and following English lines.',
 '붙여넣은 구절 추가':'Add pasted verses','출처와 한글 본문을 입력해 주세요':'Enter a reference and text','내가 추가한 구절':'Verses I added','추가했어요. 계속 추가하거나 닫아 주세요':'Added. Add more or close.','구절을 추가했어요':'Verses added','새로 인식된 구절이 없어요':'No new verses recognised',
@@ -1804,7 +1811,7 @@ Object.assign(H, {
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
  'Tap a verse to mark it read · double-tap for a <b>meditation note</b> · long-press to <b>copy or make a verse card</b><br>Turn on <b>● Record</b> below and tap a verse to record it in your own voice',
-'백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 더 최근에 고친 쪽이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다. 성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 빼요 — 새 폰에서 다시 받거나 가져오면 돼요.':
+'백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·읽기 설정, 📚 성경암송 진도·내 구절·묵상 기록가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 더 최근에 고친 쪽이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다. 성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 빼요 — 새 폰에서 다시 받거나 가져오면 돼요.':
  'One backup file holds your Notes entries and recordings, 📜 Bible recordings, meditation notes, read marks and reading settings, and 📚 Scripture-memory progress, your verses and notes. When imported on another device, <b>the more recently edited version</b> of each entry is kept, missing entries are added and deleted entries are removed. Bible translation files (English Bibles, imported Bibles) are left out because they are large — download or import them again on a new phone.',
 '아이폰: Safari 아래쪽 공유 버튼(□↑) → 홈 화면에 추가 → 추가':'iPhone: in Safari tap the <b>Share button (□↑)</b> at the bottom → <b>Add to Home Screen</b> → <b>Add</b>',
 });
@@ -2389,7 +2396,7 @@ function verseHTML(d){
     <div class="mevtabs"><button data-a="mev" data-v="m" class="${M?'on':''}">☀️ 아침 말씀</button><button data-a="mev" data-v="e" class="${M?'':'on'}">🌙 저녁 말씀</button></div>
     <div class="mevtext" data-a="spg" title="스펄전 『아침과 저녁』 원문 보기">${text}</div>
     <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
-    <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록하기</button></div>
+    <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록</button></div>
     <div class="mevspg"><button class="spglib" data-a="lib">📚 신앙고전 · 명설교<b>›</b></button></div>
   </div>`;
 }
@@ -2433,9 +2440,24 @@ function memoDayHTML(d){
     <div class="mmtext">${words}</div>
     <div class="mevref">— <span class="w${S.mmrh?' h':''}" data-a="mmrh">${esc(lab)}</span>${tr?` <small>(${esc(tr)})</small>`:''}</div>
     <div class="mmhint">${en?'Tap a word to hide or show it':'낱말을 누르면 가려지고, 다시 누르면 보여요'}</div>
-    <div class="mevbtns"><button data-a="mmbible" data-v="${esc(mmRef(v.r))}">📖 ${en?'Open in Bible':'성경에서 보기'}</button><button data-a="mmmed" data-v="${w}">✍️ ${en?'Write a meditation':'묵상 기록하기'}</button></div>
+    <div class="mevbtns"><button data-a="mmbible" data-v="${esc(mmRef(v.r))}">📖 ${en?'Open in Bible':'성경에서 보기'}</button><button data-a="mmmed" data-v="${w}" class="mmmed">✍️ ${en?'Meditation':'묵상 기록'}${(n=>n?`<i class="nbadge">${n}</i>`:'')(HUB.memo.notes(v.i).length)}</button></div>
   </div>`;
 }
+/* ✍️ 묵상 기록 — 오늘의 암송 구절: 암송 복습(⋮ 추가 메뉴 › 묵상 기록)과 같은 기록(n61)을 보고 적어요 */
+let MMED=null;
+function mmMedHTML(){
+  const en=HUB.en, {i,lab,verse}=MMED, L=HUB.memo.notes(i).map((e,k)=>[e,k]).reverse();
+  const old=RECS.filter(r=>r.cat==='word' && r.sub==='med' && r.f && r.f.ref===lab).sort((a,b)=>b.date.localeCompare(a.date)||(b.updated||0)-(a.updated||0));
+  return `<div class="ehead" style="background:${CATS.word.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">✍️ ${en?'Meditation':'묵상 기록'}</div></div><div class="ebody mmed" data-noi18n>
+    <div class="mmedv"><b>${esc(lab)}</b><div>${esc(verse||'')}</div></div>
+    <textarea id="mmnt" placeholder="${en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}"></textarea>
+    <button class="btn primary full mt" data-a="mmnsave">${en?'Save':'기록 저장'}</button>
+    <div class="small mut mt">${en?'The same meditations show in Scripture memory (⋮ More menu › Meditation).':'여기 적은 기록은 암송 복습(⋮ 추가 메뉴 › 묵상 기록)에도 똑같이 보여요.'} <button class="plink" data-a="mmnrev">${en?'Review ›':'암송 복습 ›'}</button></div>
+    ${L.length?`<div class="ctitle mt">${en?`My meditations (${L.length})`:`내 묵상 기록 (${L.length})`}</div>`+L.map(([e,k])=>`<div class="mmedi"><div><small>${esc(e.d)}</small><p>${esc(e.s)}</p></div><button class="iconbtn" data-a="mmndel" data-v="${k}" aria-label="${en?'Delete':'지우기'}">🗑</button></div>`).join(''):''}
+    ${old.length?`<div class="ctitle mt">${en?'Also in Word › Meditation':'말씀 › 묵상에 적은 기록'}</div>`+old.map(r=>`<div class="mmedi" data-a="mmnold" data-v="${r.id}"><div><small>${esc(r.date)}</small><p>${esc(String(r.f.text||'').trim().slice(0,120)||snippetOf(r)||titleOf(r))}</p></div><b class="mut">›</b></div>`).join(''):''}
+  </div>`;
+}
+function mmMedRe(){ const sh=$('#sheet'); if(!MMED || !sh) return; const y=sh.scrollTop; sh.innerHTML=mmMedHTML(); sh.scrollTop=y; }
 /* ========= 📅 달력: 공휴일 · 개신교 교회력 · 음력 · 날짜 메모(글 · 손글씨 · 음성) ========= */
 const CAL={y:0,m:0,sel:null};
 let CALM=null, CREC=null;
@@ -3108,7 +3130,7 @@ async function openSettings(inPlace){
       <button class="btn" data-a="export">💾 백업 파일로 저장하기</button>
       <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
       <button class="btn" data-a="exporttxt">📝 글로만 내보내기 (읽기용 .txt)</button>
-      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·읽기 설정, 📚 성경암송 진도·내 구절·묵상 노트가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 <b>더 최근에 고친 쪽</b>이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다. 성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 빼요 — 새 폰에서 다시 받거나 가져오면 돼요.</div>
+      <div class="small mut mt">백업 파일 하나에 노트 기록·녹음, 📜 성경의 녹음·묵상 메모·읽음 표시·읽기 설정, 📚 성경암송 진도·내 구절·묵상 기록가 모두 들어갑니다. 다른 기기에서 가져오면 기록마다 <b>더 최근에 고친 쪽</b>이 남고, 없는 기록은 추가되며, 지운 기록은 지워집니다. 성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 빼요 — 새 폰에서 다시 받거나 가져오면 돼요.</div>
       <div class="ctitle" style="font-size:14.5px;margin-top:14px">⏰ 백업 알림</div>
       <div class="small mut" style="margin-top:2px">마지막 백업 후 이 기간이 지나면 첫 화면에서 알려 드려요.</div>
       <div class="chips mt" id="bkEvery">${[[3,'3일'],[7,'7일'],[14,'14일'],[30,'30일'],[0,'끄기']].map(([d,n]) => `<button class="chip sm ${bkEvery()===d?'on':''}" data-a="bkevery" data-v="${d}">${n}</button>`).join('')}</div>
@@ -3144,7 +3166,7 @@ function guideHTML_EN(back){
   ${sec('🚀','Getting started',`
     <ol>
       <li><b>Install it as an app</b> to open it straight from a home-screen icon. (See "📲 Install as an app" below.)</li>
-      <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Write a meditation</b>.</li>
+      <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Meditation</b>.</li>
       <li>Use the bottom tabs — <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading</b> — to record today.</li>
       <li>Once a week, use <b>⚙️ Settings › 💾 Backup › 📤 Send backup now</b> to keep a copy in a chat app or Drive. The home screen will remind you when it's time.</li>
     </ol>
@@ -3162,7 +3184,7 @@ function guideHTML_EN(back){
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
-      <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Write a meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. Tap the <b>🃏 Today’s memory verse</b> title to pick the list (<b>60 + 180 · 60 · 180 · My verses</b>) and see the order — tap any verse in the order to make it that day’s verse, or <b>Start from #1</b>.</li>
+      <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. Tap the <b>🃏 Today’s memory verse</b> title to pick the list (<b>60 + 180 · 60 · 180 · My verses</b>) and see the order — tap any verse in the order to make it that day’s verse, or <b>Start from #1</b>.</li>
       <li><b>🔥 Streak</b>: how many days in a row you recorded <u>both</u> Word and Prayer on the same day. The numbers below are this month's entries by area.</li>
       <li><b>📅 Reading plan</b>: the passage for the day and your progress. Tap to open the Bible there.</li>
       <li><b>Last 7 days</b>: a colored dot for each area you recorded. Tap a weekday to jump to it. <b>Swipe left/right or tap ‹ ›</b> to move a week at a time; <b>Back to latest</b> returns to this week.</li></ul>
@@ -3182,7 +3204,8 @@ function guideHTML_EN(back){
       <li>The verse is the text of that day's morning or evening reading in <b>Spurgeon's <i>Morning and Evening</i></b>. Move the date to see that day's verse.</li>
       <li><b>📖 Open in Bible</b>: opens the chapter so you can read the context.</li>
       <li><b>Tap the verse text</b> to open that day's reading of Spurgeon's <i>Morning and Evening</i> on BibleGateway.</li>
-      <li><b>✍️ Write a meditation</b>: opens Word › Meditation with the reference and text filled in.</li>
+      <li><b>✍️ Meditation</b> (Morning · Evening Word): opens Word › Meditation with the reference and text filled in.</li>
+      <li><b>✍️ Meditation</b> (memory verse): see and write meditations on that verse. They are the same as <b>⋮ More menu › Meditation</b> in Scripture memory, so whichever side you write on, both show them. When there are any, a count shows at the button’s top right.</li>
       <li>The text follows the app language: in English it uses your English Bible (WEB, or KJV if you chose it in Bible settings).</li></ul>
     <h4>📅 Calendar · date memos</h4>
     Open it with <b>📅 Calendar · memos</b> on the home weekly card, from the Diary menu, or ⚙️ Settings › 📅 Calendar › <b>Open the calendar</b>.
@@ -3232,10 +3255,10 @@ function guideHTML_EN(back){
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
       <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
-      <li>Tap <b>🌱 Memorized</b> below the card (it turns into <b>✨ Memorized ✓</b>) to record progress, and keep a <b>meditation note</b> (⋮ More menu › Meditation notes) for each verse.</li>
+      <li>Tap <b>🌱 Memorized</b> below the card (it turns into <b>✨ Memorized ✓</b>) to record progress, and keep a <b>meditation</b> (⋮ More menu › Meditation) for each verse — the same ones as ✍️ Meditation on the Home memory card.</li>
       <li><b>Swipe the card left/right</b> for the previous · next verse (‹ › also work).</li>
       <li>It reopens at <b>the verse you were on last</b>.</li>
-      <li>Tap <b>⋮ More menu</b> at the left below the card for <b>Meditation notes · Add verses · Backup · restore · Background · Rename categories · Edit title · text · Reset progress</b>. Add your own verses with <b>Add verses</b>.</li>
+      <li>Tap <b>⋮ More menu</b> at the left below the card for <b>Meditation · Add verses · Backup · restore · Background · Rename categories · Edit title · text · Reset progress</b>. Add your own verses with <b>Add verses</b>.</li>
       <li>Both the <b>60 and 180 verses</b> use the Korean <b>개역개정</b> and the English <b>NIV (2011)</b>. Verses you edited yourself with <b>Edit title · text</b> keep your edits.</li>
       <li>The language button switches verse text between Korean, English and both.</li></ul>`)}
   ${sec('🙏','Prayer journal and answers',`
@@ -3500,7 +3523,7 @@ function guideHTML(){
   ${sec('🚀','처음 시작하기',`
     <ol>
       <li><b>앱으로 설치</b>해 두면 홈 화면 아이콘으로 바로 열 수 있어요. (아래 "📲 앱으로 설치" 참고)</li>
-      <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록하기</b>를 눌러 적어 보세요.</li>
+      <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록</b>을 눌러 적어 보세요.</li>
       <li>아래 탭 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
       <li>일주일에 한 번은 <b>⚙️ 설정 › 💾 백업 › 📤 백업 바로 보내기</b>로 카톡이나 드라이브에 보관하세요. 때가 되면 첫 화면에서 알려 드려요.</li>
     </ol>
@@ -3513,7 +3536,7 @@ function guideHTML(){
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
-      <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록하기</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드 제목 <b>🃏 오늘의 암송 ▾</b>을 누르면 쓸 구절 목록(<b>60구절 + 180구절 · 60구절 · 180구절 · 내 구절</b>)을 고르고 순서를 볼 수 있어요. 순서에서 구절을 누르면 그 구절이 이날의 암송이 되고, <b>1번부터 다시</b>로 처음부터 시작해요.</li>
+      <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드 제목 <b>🃏 오늘의 암송 ▾</b>을 누르면 쓸 구절 목록(<b>60구절 + 180구절 · 60구절 · 180구절 · 내 구절</b>)을 고르고 순서를 볼 수 있어요. 순서에서 구절을 누르면 그 구절이 이날의 암송이 되고, <b>1번부터 다시</b>로 처음부터 시작해요.</li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
       <li><b>최근 7일</b>: 분야별로 기록한 날에 색 점이 찍혀요. 요일을 누르면 그날로 옮겨가요. 표를 <b>좌우로 밀거나 ‹ ›</b>를 누르면 한 주씩 넘어가고, <b>최근으로</b>를 누르면 이번 주로 돌아와요.</li></ul>
@@ -3533,7 +3556,8 @@ function guideHTML(){
       <li>말씀은 <b>스펄전 『아침과 저녁』</b>에서 그날 아침 · 저녁 묵상의 본문 구절이에요. 날짜를 옮기면 그날의 말씀이 나와요.</li>
       <li><b>📖 성경에서 열기</b>: 그 구절이 있는 장을 열어 앞뒤 문맥을 읽어요.</li>
       <li><b>말씀 글자를 누르면</b> 스펄전 『아침과 저녁』 그날의 묵상 원문 사이트(BibleGateway)가 열려요. 크롬 ⋮ › 번역으로 한국어로 볼 수 있어요.</li>
-      <li><b>✍️ 묵상 기록하기</b>: 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
+      <li><b>✍️ 묵상 기록</b>(아침 · 저녁 말씀): 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
+      <li><b>✍️ 묵상 기록</b>(오늘의 암송): 그 구절의 묵상 기록을 보고 새로 적어요. 성경암송의 <b>⋮ 추가 메뉴 › 묵상 기록</b>과 같은 기록이라 어디서 적어도 양쪽에 똑같이 보여요. 적은 기록이 있으면 단추 오른쪽 위에 개수가 보여요.</li>
       <li>본문은 언어에 맞춰 보여요. 한국어로 쓸 때는 성경 앱의 번역본과 상관없이 늘 <b>개역개정</b>으로 나와요.</li></ul>
     <h4>📅 달력 · 날짜 메모</h4>
     첫 화면 주간 카드의 <b>📅 달력 · 날짜 메모</b>, 일기 메뉴, 또는 ⚙️ 설정 › 📅 달력 › <b>달력 열기</b>로 열어요.
@@ -3585,8 +3609,8 @@ function guideHTML(){
       <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
       <li>카드를 <b>좌우로 밀면</b> 이전 · 다음 구절로 넘어가요. (‹ › 버튼도 돼요)</li>
       <li>다시 열면 <b>마지막으로 보던 구절</b>에서 이어서 시작해요.</li>
-      <li>카드 아래 <b>🌱 외웠어요</b>를 누르면 <b>✨ 외웠어요 ✓</b>로 바뀌며 진도가 기록되고, 구절마다 <b>⋮ 추가 메뉴 › 묵상 노트</b>를 남길 수 있어요.</li>
-      <li>카드 아래 왼쪽 <b>⋮ 추가 메뉴</b>를 누르면 <b>묵상 노트 · 구절 추가 · 백업·복원 · 배경 설정 · 분류 이름 수정 · 제목·본문 수정 · 진도 초기화</b>가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li>
+      <li>카드 아래 <b>🌱 외웠어요</b>를 누르면 <b>✨ 외웠어요 ✓</b>로 바뀌며 진도가 기록되고, 구절마다 <b>⋮ 추가 메뉴 › 묵상 기록</b>을 남길 수 있어요(첫 화면 암송 카드의 ✍️ 묵상 기록과 같은 기록이에요).</li>
+      <li>카드 아래 왼쪽 <b>⋮ 추가 메뉴</b>를 누르면 <b>묵상 기록 · 구절 추가 · 백업·복원 · 배경 설정 · 분류 이름 수정 · 제목·본문 수정 · 진도 초기화</b>가 펼쳐져요. <b>구절 추가</b>로 내 구절을 넣을 수 있어요.</li>
       <li><b>60구절 · 180구절</b> 모두 한국어 <b>개역개정</b>, 영어 <b>NIV(2011)</b> 본문이에요. 예전에 <b>제목·본문 수정</b>으로 직접 고친 구절은 고친 내용이 그대로 남아요.</li></ul>`)}
   ${sec('🙏','기도노트와 응답',`
     <ul><li>첫 화면 아래 <b>기도</b>를 누르면 바로 <b>📒 기도노트</b>가 보여요. 내가 적은 기도가 날짜순으로 모여 있어요.</li>
@@ -4033,8 +4057,13 @@ document.addEventListener('click', async e => {
     case 'mmbible': HUB.showApp('bible'); HUB.bible.open(v); break;
     case 'mmmed': { const P=mmPick(S.date); if(!P) break; const m=P[v==='m'?0:1];
       const res=HUB.bible && HUB.bible.ready() && HUB.bible.refText(mmRef(m.r), true);
-      const r=newRec('word','med',S.date); r.f.ref=res && res.label ? res.label : m.r;
-      r.f.verse=HUB.en ? (m.en || (res && res.text) || m.ko) : m.ko; openEditor(r, true); break; }
+      MMED={i:m.i, lab:res && res.label ? res.label : m.r, verse:HUB.en ? (m.en || (res && res.text) || m.ko) : m.ko};
+      openSheet(mmMedHTML(), ()=>{ MMED=null; }); setTimeout(()=>{ const t=$('#mmnt'); if(t && !HUB.memo.notes(MMED&&MMED.i).length) t.focus(); },60); break; }
+    case 'mmnsave': { if(!MMED) break; const t=$('#mmnt'); if(!HUB.memo.addNote(MMED.i, t && t.value)){ toast(HUB.en?'Write something first':'내용을 먼저 적어 주세요'); break; }
+      mmMedRe(); render(); toast(HUB.en?'Saved — also in Scripture memory':'저장했어요 · 암송 복습에도 보여요'); break; }
+    case 'mmndel': if(!MMED || !confirm(HUB.en?'Delete this meditation?':'이 묵상 기록을 지울까요?')) break; HUB.memo.delNote(MMED.i, +v); mmMedRe(); render(); break;
+    case 'mmnold': { const r=RECS.find(x=>x.id===v); if(r){ MMED=null; closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
+    case 'mmnrev': { const i=MMED&&MMED.i; MMED=null; closeSheet(); setTimeout(()=>HUB.memo.open(i,1),350); break; }
     case 'mevopen': HUB.showApp('bible'); HUB.bible.open(v); break;
     case 'spg': openSite(SPG(S.date)); break;
     case 'lib': openLib(); break;
@@ -8628,7 +8657,7 @@ h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div clas
 const NP=n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?d[S.pos]:null;if(NP)h+=np(NP,n);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">분류 이름 수정</div>`+cats().map(c=>`<div class="li"><b>${c}</b><input id="c${c}" value="${CN[c]||CAT[c]}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B('저장','sc()','on')}${B('원본으로','rc()')}${B('취소','S.ce=false;R()')}</div></div>`:'';
 h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
-/* ⋮ 추가 메뉴: 묵상 노트 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
+/* ⋮ 추가 메뉴: 묵상 기록 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
 if(!NP)h+=`<div class="mmore"><div class="row">`+mmBtn()+`</div>`+mmList(NP,n)+`</div>`;
 h+=S.pk?pkp():'';
 h+=`<p class="q" data-noi18n style="font-size:11px;opacity:.65;margin-top:22px;line-height:1.5">${HUB.en?'English text: ':'영어 본문: '}Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>`;
@@ -8650,12 +8679,12 @@ const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> 추가 메뉴 ${S.mn?'▴':'▾'}</button>`}
-function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('📝 묵상 노트'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
-function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="이 말씀으로 묵상한 내용을 적어 보세요" style="${TA}height:110px"></textarea><div class="big">${B('노트 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
+function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('✍️ 묵상 기록'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
+function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${HUB.en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}" style="${TA}height:110px"></textarea><div class="big">${B('기록 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
 function gt(i){S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
-function nv(){const L=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(N[v.i]||[]).length);if(!L.length)return `<div class="card"><p class="q">아직 작성한 묵상 노트가 없어요. 카드나 빈칸 화면에서 '묵상 노트'를 열어 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
+function nv(){const L=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(N[v.i]||[]).length);if(!L.length)return `<div class="card"><p class="q">아직 적은 묵상 기록이 없어요. 카드 아래 ⋮ 추가 메뉴 › 묵상 기록이나 첫 화면 암송 카드의 ✍️ 묵상 기록에서 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
 function ad1(c,t,r,x,e){U.push({i:Math.max(999,...U.map(u=>u.i))+1,c,t,r,x,e,u:1,code:c+'★'})}
 function ap(){const o=[...new Set(['uM',...V.filter(v=>v.sr=='U').map(v=>v.c)])].map(c=>`<option value="${c}">${he(cn(c))}</option>`).join('');return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">구절 추가</div><select id="ac" style="${TA}margin-bottom:6px">${o}</select><input id="ar" placeholder="출처 (예: 요3:16)" style="${TA}margin-bottom:6px"><button onclick="fillAr()" style="margin-bottom:6px">✍️ 출처로 개역개정 본문 채우기</button> <small id="arMsg"></small><input id="at" placeholder="주제 제목 (선택)" style="${TA}margin-bottom:6px"><textarea id="ax" placeholder="한글 본문" style="${TA}height:90px;margin-bottom:6px"></textarea><textarea id="ae" placeholder="NIV 본문 (선택)" style="${TA}height:70px"></textarea><div class="big">${B('구절 추가','av()','on')}</div><div class="tag" style="margin-top:14px">여러 구절 한꺼번에 붙여넣기</div><small>분류 줄(F. 이름), 주제 줄(1. 이름), 「출처 한글본문」 줄, 이어지는 영어 줄 형식을 인식해요.</small><textarea id="abk" style="${TA}height:120px;margin-top:6px"></textarea><div class="big">${B('붙여넣은 구절 추가','ab2()','on')}${B('닫기',`S.ad=false;S.msg='';R()`)}</div><small>${S.msg||''}</small></div>`}
 function av(){const g=k=>document.getElementById(k).value.trim(),r=g('ar'),x=g('ax');if(!r||!x){S.msg='출처와 한글 본문을 입력해 주세요';R();return}ad1(g('ac'),g('at')||'내가 추가한 구절',r,x,g('ae'));su();rb2();S.msg='추가했어요. 계속 추가하거나 닫아 주세요';R()}
@@ -8714,9 +8743,12 @@ HUB.memo={
   pick(d,src,start){const L=this.list(src),len=L.length;if(!len)return null;const n=Math.ceil(len/2);
     const k=((Math.round((new Date(d+'T00:00')-new Date((start||'2026-12-11')+'T00:00'))/864e5)%n)+n)%n;
     return [L[2*k%len],L[(2*k+1)%len]].map(v=>this.info(v,L))},
-  open(i){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();HUB.showApp('memo');window.scrollTo(0,0)},
+  open(i,nt){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,nt:!!nt,mn:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();HUB.showApp('memo');window.scrollTo(0,0)},
   has(r){const n=s=>String(s).replace(/\s/g,'');return U.some(u=>n(u.r)===n(r))},
   add(r,x,e,t){if(this.has(r))return false;ad1('uM',t||'내가 추가한 구절',r,x,e||'');if(!su()){U.pop();rb2();R();return 'full'}rb2();R();return true},   // 'full': 폰 저장 공간이 가득 차 저장 못 함
+  notes(i){return (N[i]||[]).slice()},   // ✍️ 묵상 기록: 첫 화면 암송 카드와 암송 복습이 같은 기록(n61)을 씀
+  addNote(i,t){t=String(t||'').trim();if(!t)return false;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R();return true},
+  delNote(i,k){if(!N[i])return;N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()},
   stats(){const o={};for(const sr of ['60','180','U']){const L=V.filter(v=>v.sr==sr);o[sr]={n:L.length,d:L.filter(v=>M[v.i]).length}}return o},
   exportData(){const ls={};for(const k of MEMO_KEYS){const v=localStorage.getItem(k);if(v!=null)ls[k]=v}return {app:'memorize60',ls}},
   importData(d){const ls=(d&&d.ls)||{},J=s=>{try{return JSON.parse(s)}catch(e){return null}};
