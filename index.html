@@ -134,6 +134,14 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;cursor:pointer}
 #appNote #picView{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
 #appNote #picView.hidden{display:none}
+#appNote #recPop{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#appNote #recPop.hidden{display:none}
+#appNote #recPop .rpbox{background:var(--bg,#fff);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.2);max-height:86vh;display:flex;flex-direction:column;gap:10px}
+#appNote #recPop .rph{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:16px}
+#appNote #recPop textarea{flex:1;min-height:160px;max-height:46vh;width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;resize:none;-webkit-user-select:text;user-select:text}
+#appNote #recPop .rpbtns{display:flex;gap:8px}
+#appNote #recPop .rpbtns .btn{flex:1;padding:11px 6px}
+#appNote .item[data-a="open"],#appNote .pnitem[data-a],#appNote .mmedi[data-a]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #appNote #picView .pvback{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;background:rgba(255,255,255,.92);color:#222;border:0;border-radius:20px;padding:9px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #appNote #picView img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 #appNote .vnotes{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
@@ -1268,7 +1276,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.168',
+  version:'2.3.169',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1932,6 +1940,7 @@ HUB.t = (s, kind) => {
 <nav id="nav"></nav>
 <div id="sheet" class="sheet hidden"></div>
 <div id="picView" class="hidden" data-a="closepic"></div>
+<div id="recPop" class="hidden" data-a="rpclose"></div>
 <div id="toast"></div>
 </div>
 <div id="appBible" class="app-off">
@@ -2806,9 +2815,44 @@ document.addEventListener('click', e => { const sm=e.target.closest('#sheet summ
 document.addEventListener('toggle', e => { const el=e.target; if(el!==dsUser || !el.closest('#sheet')) return; dsUser=null;
   if(el.open){ DS.push(el); history.pushState({sheet:1,det:1},''); }
   else { const i=DS.lastIndexOf(el); if(i>=0){ DS.splice(i,1); dsIgnore++; history.back(); } } }, true);
-window.addEventListener('popstate', () => { if(dsIgnore){ dsIgnore--; return; } if(!$('#picView').classList.contains('hidden')){ hidePic(); return; }
+window.addEventListener('popstate', () => { if(dsIgnore){ dsIgnore--; return; } if(!$('#picView').classList.contains('hidden')){ hidePic(); return; } if(!$('#recPop').classList.contains('hidden')){ rpHide(); return; }
   if(DS.length && !$('#sheet').classList.contains('hidden')){ const el=DS.pop(); el.open=false; return; } if(!$('#sheet').classList.contains('hidden')) finishClose(); });
 function hidePic(){ $('#picView').classList.add('hidden'); $('#picView').innerHTML=''; }
+/* 📋 저장한 기록을 꾹 누르면: 복사(고른 부분 또는 전체) · 공유 · 열기 — 카톡 · 메모 앱 등에 붙여 넣기 */
+const RP_SEL='.item[data-a="open"],.pnitem[data-a="pnopen"],.pnitem[data-a="ppopen"],.mmedi[data-a="mmnold"]';
+function recText(r){
+  const en=HUB.en, T=x=>en&&HUB.I18N&&HUB.I18N[x]||x, C=CATS[r.cat];
+  const out=[`${fmtDateLong(r.date)} · ${T(C.name)}${r.sub?' · '+(en&&typeof NT_EN!=='undefined'&&NT_EN[r.sub]||T(subName(r.cat,r.sub))):''}`];
+  for(const fd of schemaOf(r)){ const v=String((r.f||{})[fd.k]||'').trim(); if(!v) continue; const l=T(fd.label).replace(/^🔗\s*/,'');
+    out.push(fd.type==='area' ? `[${l}]\n${v}` : `${l}: ${v}`); }
+  const a=String((r.f||{}).answer||'').trim();
+  if(r.answered||a) out.push(`🙌 ${en?'Answered':'응답'}${r.answerDate?' '+fmtDate(r.answerDate):''}${a?'\n'+a:''}`);
+  return out.join('\n\n');
+}
+let RP=null, rpEat=false, rpEatTill=0, rpAt=0;
+function rpShow(id){ const r=RECS.find(x=>x.id===id); if(!r) return; RP=r; const en=HUB.en, p=$('#recPop');
+  p.innerHTML=`<div class="rpbox" data-noi18n><div class="rph"><span>📋 ${en?'Copy · share':'복사 · 공유'}</span><button class="iconbtn" data-a="rpclose" aria-label="${en?'Close':'닫기'}">✕</button></div>
+    <div class="small mut">${en?'Select part of the text to copy just that, or copy it all. You can also trim it here first.':'글을 골라(길게 눌러 끌어) 그 부분만 복사하거나, 그냥 누르면 전체를 복사해요. 여기서 고쳐서 보내도 돼요(기록은 그대로예요).'}</div>
+    <textarea id="rpText">${esc(recText(r))}</textarea>
+    <div class="rpbtns"><button class="btn primary" data-a="rpcopy">📋 ${en?'Copy':'복사'}</button><button class="btn primary" data-a="rpshare">📤 ${en?'Share':'공유'}</button><button class="btn" data-a="rpopen">✏️ ${en?'Open':'열기'}</button></div></div>`;
+  p.classList.remove('hidden'); history.pushState({recpop:1},''); }
+function rpHide(){ const p=$('#recPop'); p.classList.add('hidden'); p.innerHTML=''; RP=null; }
+function rpClose(){ if(history.state&&history.state.recpop) history.back(); else rpHide(); }
+function rpPart(){ const t=$('#rpText'); if(!t) return ''; const a=t.selectionStart, b=t.selectionEnd; return (b>a ? t.value.slice(a,b) : t.value).trim(); }
+async function rpCopy(txt){ try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
+  const t=document.createElement('textarea'); t.value=txt; t.style.cssText='position:fixed;opacity:0;top:0'; document.body.appendChild(t); t.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} t.remove(); return ok; }
+(()=>{ let it=null, tm=0, x0=0, y0=0;
+  const go=(el,sup)=>{ rpAt=Date.now(); if(sup) rpEat=true; try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} rpShow(el.dataset.v); };
+  const stop=()=>{ clearTimeout(tm); it=null; };
+  document.addEventListener('pointerdown',e=>{ if(e.button>0) return; const el=e.target.closest&&e.target.closest('#appNote '+RP_SEL.split(',').join(',#appNote ')); if(!el) return;
+    it=el; x0=e.clientX; y0=e.clientY; clearTimeout(tm); tm=setTimeout(()=>{ if(it===el){ it=null; go(el,1); } },550); },true);
+  document.addEventListener('pointermove',e=>{ if(it&&Math.hypot(e.clientX-x0,e.clientY-y0)>10) stop(); },true);
+  ['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,stop,true));
+  document.addEventListener('pointerup',()=>{ if(rpEat){ rpEat=false; rpEatTill=Date.now()+400; } },true);   // 꾹 누른 손을 뗄 때 생기는 클릭 한 번만 무시
+  document.addEventListener('contextmenu',e=>{ const el=e.target.closest&&e.target.closest('#appNote '+RP_SEL.split(',').join(',#appNote ')); if(!el) return; e.preventDefault();
+    if(Date.now()-rpAt>800){ const held=!!it; stop(); go(el,held); } },true);   // 컴퓨터: 오른쪽 클릭
+  document.addEventListener('click',e=>{ if(Date.now()<rpEatTill){ e.stopPropagation(); e.preventDefault(); } },true);
+})();
 async function finishClose(){ DS.length=0; const f=sheetOnClose; sheetOnClose=null; if(f) await f(); const s=$('#sheet'); s.classList.add('hidden'); s.innerHTML=''; render(); }
 
 /* ========= 편집기 ========= */
@@ -3193,6 +3237,11 @@ function guideHTML_EN(back){
     <h4>The phone's Back button</h4>
     <ul><li>Closes one thing at a time: an enlarged photo first, and in the library or this guide, any section you opened with +.</li>
       <li><b>🏠 Back to Home</b> at the bottom of the library and this guide goes straight to the home screen.</li></ul>
+    <h4>📋 Copy · share an entry</h4>
+    <ul><li><b>Long-press</b> a saved entry in a list (meditation, prayer and so on) to open <b>📋 Copy · share</b> (right-click on a computer). It shows the date, kind and what you wrote as plain text.</li>
+      <li><b>📋 Copy</b>: select part of the text (long-press and drag) to copy just that, or copy it all. Paste it into KakaoTalk, a notes app and so on.</li>
+      <li><b>📤 Share</b>: send it straight to another app with the phone’s share sheet. <b>✏️ Open</b> opens the entry to edit.</li>
+      <li>You can edit the text there before sending — the saved entry doesn’t change.</li></ul>
     <h4>Bottom tabs</h4>
     🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each area. Everything for an area is gathered on its page.
     <ul><li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
@@ -3545,6 +3594,11 @@ function guideHTML(){
     <h4>폰의 뒤로 버튼</h4>
     <ul><li>열린 화면을 하나씩 닫아요. 사진을 크게 볼 때는 사진만, 묵상 서재 · 설명서에서 + 로 펼친 칸이 있으면 그 칸부터 접혀요.</li>
       <li>묵상 서재 · 설명서 맨 아래 <b>🏠 첫 화면으로</b>를 누르면 한 번에 첫 화면으로 가요.</li></ul>
+    <h4>📋 기록 복사 · 공유</h4>
+    <ul><li>목록에 있는 묵상 · 기도 같은 저장한 기록을 <b>꾹 누르면</b> <b>📋 복사 · 공유</b> 창이 떠요(컴퓨터에서는 오른쪽 클릭). 날짜 · 종류와 적은 내용이 글로 정리돼 보여요.</li>
+      <li><b>📋 복사</b>: 글의 일부를 골라(길게 눌러 끌어) 두면 그 부분만, 고르지 않으면 전체를 복사해요. 카톡 · 메모 앱 등에 붙여 넣으세요.</li>
+      <li><b>📤 공유</b>: 폰의 공유 창으로 다른 앱에 바로 보내요. <b>✏️ 열기</b>는 그 기록을 열어 고쳐요.</li>
+      <li>창 안의 글은 보내기 전에 고쳐도 돼요. 저장한 기록은 바뀌지 않아요.</li></ul>
     <h4>아래 탭</h4>
     🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
     <ul><li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
@@ -4148,6 +4202,12 @@ document.addEventListener('click', async e => {
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
     case 'export': exportJSON(); break;
     case 'readcont': { const src=RECS.find(x=>x.id===v); if(!src) break; const r=newRec('reading','',today()); r.f.book=src.f.book; r.f.author=src.f.author||''; openEditor(r, true); break; }
+    case 'rpclose': if(e.target.closest('.rpbox')&&!e.target.closest('.rpbox [data-a="rpclose"]')) break; rpClose(); break;
+    case 'rpcopy': { const t=rpPart(); if(!t) break; const ok=await rpCopy(t); toast(ok?(HUB.en?'Copied. Paste it anywhere':'복사했어요. 원하는 곳에 붙여 넣으세요'):(HUB.en?'Couldn’t copy — select the text and copy it yourself':'복사하지 못했어요 — 글을 골라 직접 복사해 주세요')); break; }
+    case 'rpshare': { const t=rpPart(); if(!t) break;
+      if(navigator.share){ try{ await navigator.share({text:t}); }catch(err){ if(err&&err.name==='AbortError') break; const ok=await rpCopy(t); toast(ok?(HUB.en?'Sharing isn’t available — copied instead':'공유가 안 돼서 대신 복사했어요'):(HUB.en?'Couldn’t share':'공유하지 못했어요')); } }
+      else { const ok=await rpCopy(t); toast(ok?(HUB.en?'Sharing isn’t available here — copied instead':'이 기기에선 공유가 안 돼서 대신 복사했어요'):(HUB.en?'Couldn’t share':'공유하지 못했어요')); } break; }
+    case 'rpopen': { const r=RP; rpClose(); if(r) setTimeout(()=>{ if(!$('#sheet').classList.contains('hidden')){ if(MMED){ MMED=null; } closeSheet(); setTimeout(()=>openEditor(r),350); } else openEditor(r); },120); break; }
     case 'viewpic': { const pv=$('#picView'); pv.innerHTML=`<button class="pvback" data-a="closepic">‹ 돌아가기</button><img src="${v}" alt="사진">`; pv.classList.remove('hidden'); history.pushState({pic:1},''); break; }
     case 'closepic': if(history.state && history.state.pic) history.back(); else hidePic(); break;
     case 'delpic': if(confirm('이 사진을 삭제할까요?')){ await del('photos', v); ED.r.photos=(ED.r.photos||[]).filter(x=>x!==v); await saveRec(ED.r); renderPics(); } break;
