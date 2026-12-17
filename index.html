@@ -1229,6 +1229,13 @@ body.prtopen{overflow:hidden}
 @media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
 #appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
 #appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
+#mdMode{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
+#mdMode .mdin{max-width:34em;text-align:center}#mdMode .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
+#mdMode cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
+#mdMode .mdh{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:12px;transition:opacity 1s}#mdMode.hh .mdh{opacity:0}
+#appMemo .eye button.mdb{border-style:dashed}
+#appMemo .mdset .row button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #888}
+#appMemo .mdpv{border-radius:12px;padding:22px 16px;text-align:center;margin-top:8px}#appMemo .mdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.8;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}#appMemo .mdpv cite{display:block;margin-top:10px;color:rgba(235,232,225,.45);font-style:normal}
 #appMemo .dueq{text-align:center;font-size:13px;color:var(--mut);margin:12px 0 -4px}
 #appMemo .plrow{display:flex;align-items:center;gap:8px;margin:12px 0 4px}#appMemo .plrow.on{justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card))}
 #appMemo .plrow .plh{flex:1;min-width:0;text-align:left;border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:1px}#appMemo .plrow .plh b{font-size:15.5px}#appMemo .plrow .plh small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1318,7 +1325,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.180',
+  version:'2.3.181',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3374,6 +3381,7 @@ function guideHTML_EN(back){
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
     <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it (Korean (KRV) · NIV, plus versions you added in the separate memory app). <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
+    <li><b>🌙 Meditate</b> (next to 🎙 Recite): the screen goes dark and shows just the verse and its reference, small. Tap anywhere to close; swipe for the previous or next verse. Choose the background and text size in <b>⋮ More menu › 🌙 Meditation mode</b>.</li>
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
       <li>Flip through verses by topic and memorize with <b>👁 Show / 🙈 Hide</b> (hides some words for fill-in-the-blank practice). Tap the <b>reference</b> at the top of the card to hide it, and tap again to show it.</li>
@@ -3738,6 +3746,7 @@ function guideHTML(){
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
     <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요(개역개정 · NIV, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전). <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
+    <li><b>🌙 묵상</b>(🎙 눈감고 암송 옆): 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. 아무 곳이나 누르면 닫히고, 옆으로 밀면 이전 · 다음 구절로 바뀌어요. 바탕색과 글자 크기는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요.</li>
     <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
       <li>분류별 구절을 카드로 넘기며 <b>👁 보이기 / 🙈 가리기</b>(낱말 일부를 가려 빈칸 연습)로 외워요. 카드 위쪽 <b>구절 주소</b>도 누르면 가려지고, 다시 누르면 보여요.</li>
@@ -8785,7 +8794,7 @@ else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${v.t} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
 const ref=`<div class="ref"><span class="w${S.rh?' h':''}" onclick="S.rh=!S.rh;this.classList.toggle('h')">${v.r}</span></div>`,tx=bd(v);
 if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${v.r}" placeholder="구절 출처" style="width:100%;font:inherit;font-weight:700;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><input id="et" value="${v.t}" placeholder="주제 제목" style="width:100%;font:inherit;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><textarea id="ed" style="width:100%;height:170px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box">${tv(v)}</textarea><textarea id="ee" placeholder="NIV 본문" style="${TA}height:120px;margin-top:6px">${he(en(v))}</textarea></div><div class="big">${B('저장','sv()','on')}${B('원본으로','rv()')}${v.u?B('삭제','dv()'):''}${B('취소','S.ed=false;R()')}</div>`}else if(S.mode=='card'){
-const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}</span>`;
+const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}${mdBtn(v)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}<br><span>구절 주소도 누르면 가려지고, 다시 누르면 보여요</span></div></div>`;
 if(S.due){const r=MRV[v.i]||{n:0};h+=`<p class="dueq">🗓 ${PT('언제 다시 볼까요?','When should this come back?')}</p><div class="big due">${B(PT('😕 다시 볼래요','😕 Again')+`<small>${mrl(1)}</small>`,'dgr(0)')}${B(PT('🙂 기억해요','🙂 I remember')+`<small>${mrl(MINT[Math.min((r.n||0)+1,MINT.length-1)])}</small>`,'dgr(1)','on')}</div>`}
 else h+=`${nav3(v)}`;
@@ -8794,7 +8803,7 @@ h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div clas
 }
 const NP=n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?d[S.pos]:null;if(NP)h+=np(NP,n);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">분류 이름 수정</div>`+cats().map(c=>`<div class="li"><b>${c}</b><input id="c${c}" value="${CN[c]||CAT[c]}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B('저장','sc()','on')}${B('원본으로','rc()')}${B('취소','S.ce=false;R()')}</div></div>`:'';
-h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
+h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';h+=S.md?mdp():'';
 /* ⋮ 추가 메뉴: 묵상 기록 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
 if(!NP)h+=`<div class="mmore"><div class="row">`+mmBtn()+`</div>`+mmList(NP,n)+`</div>`;
 h+=S.pk?pkp():'';
@@ -8817,7 +8826,7 @@ const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> 추가 메뉴 ${S.mn?'▴':'▾'}</button>`}
-function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('✍️ 묵상 기록'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
+function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('✍️ 묵상 기록'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B(PT('🌙 묵상 모드 설정','🌙 Meditation mode'),'S.md=!S.md;S.mn=false;R()',S.md)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
 function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${HUB.en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}" style="${TA}height:110px"></textarea><div class="big">${B('기록 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
@@ -8890,6 +8899,31 @@ function dueDone(){const nx=nextDue(),k=doneToday();return `<div class="card"><p
 function dueInfo(v){const r=MRV[v.i];if(!M[v.i]||!r)return '';const n=mdd(r.due);
   return `<p class="q dui">📅 ${PT('다음 복습','Next review')}: ${n<=0?PT('오늘','today'):mmd(r.due)+' ('+mrl(n)+')'}${r.d?' · '+PT('마지막 복습','last reviewed')+' '+mmd(r.d):''}</p>`}
 /* 📖 오늘 구절: 누를 때마다 아래 카드가 오늘 구절을 차례로 (마지막 다음엔 첫 구절로) */
+/* ── 🌙 묵상 모드: 화면을 어둡게 하고 말씀과 구절 주소만 작게 (mv-mdbg 바탕색 · mv-mdfs 글자 크기 — 두 화면이 함께 써요)
+   누르면 닫히고, 옆으로 밀면 이전 · 다음 구절. 켜 있는 동안 화면이 꺼지지 않게 해요(지원하는 브라우저). */
+const MD_BG=[['#000000','검정','Black'],['#0b1426','밤하늘','Night blue'],['#0f1f18','짙은 초록','Deep green'],['#1f160e','짙은 갈색','Deep brown'],['#26262b','짙은 회색','Charcoal']];
+const MD_FS=[[14,'작게','Small'],[16,'보통','Medium'],[19,'크게','Large'],[23,'아주 크게','Extra large']];
+const mdBgV=()=>{const v=localStorage.getItem('mv-mdbg');return MD_BG.some(x=>x[0]==v)?v:'#000000'},mdFsV=()=>{const v=+localStorage.getItem('mv-mdfs');return MD_FS.some(x=>x[0]==v)?v:16};
+function mdBtn(v){return `<button class="mdb" onclick="mdOpen()" title="${PT('묵상 모드: 화면을 어둡게 하고 말씀만','Meditation mode: dark screen, just the verse')}">${PT('🌙 묵상','🌙 Meditate')}</button>`}
+let MDL=null;
+function mdDraw(){const o=document.getElementById('mdMode');if(!o)return;const v=deck()[S.pos];if(!v){mdClose();return}
+  const a=mtxs(v),ref=HUB.en&&HUB.t?HUB.t(v.r):v.r,fs=mdFsV();o.style.background=mdBgV();
+  o.querySelector('.mdin').innerHTML=a.slice(0,1).map(p=>`<p class="mdt" style="font-size:${fs}px">${he(p[1])}</p>`).join('')+`<cite style="font-size:${Math.round(fs*.78)}px">${he(ref)}</cite>`}
+function mdOpen(){mdClose();const o=document.createElement('div');o.id='mdMode';o.setAttribute('role','dialog');
+  o.innerHTML=`<div class="mdin"></div><small class="mdh">${PT('누르면 닫혀요 · 옆으로 밀면 다른 구절','Tap to close · swipe for another verse')}</small>`;document.body.appendChild(o);mdDraw();
+  let x0=null,y0=0,sw=0;o.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  o.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
+  o.addEventListener('click',()=>{if(Date.now()-sw<400)return;mdClose()});
+  setTimeout(()=>o.classList.add('hh'),2600);
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{MDL=l}).catch(()=>{})}catch(e){}}
+function mdClose(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+function mdSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}R()}
+function mdp(){const bg=mdBgV(),fs=mdFsV(),v=deck()[S.pos];
+  return `<div class="card mdset" style="min-height:0;margin-top:16px"><div class="tag">🌙 ${PT('묵상 모드 설정','Meditation mode')}</div>
+  <small>${PT('바탕색','Background')}</small><div class="row">${MD_BG.map(([c,k,e])=>`<button class="${bg==c?'on':''}" onclick="mdSet('mv-mdbg','${c}')"><i style="background:${c}"></i>${PT(k,e)}</button>`).join('')}</div>
+  <small>${PT('글자 크기','Text size')}</small><div class="row">${MD_FS.map(([n,k,e])=>`<button class="${fs==n?'on':''}" onclick="mdSet('mv-mdfs',${n})">${PT(k,e)}</button>`).join('')}</div>
+  <div class="mdpv" style="background:${bg}"><p style="font-size:${fs}px">${v?he((mtxs(v)[0]||['',''])[1]):''}</p><cite style="font-size:${Math.round(fs*.78)}px">${v?he(HUB.en&&HUB.t?HUB.t(v.r):v.r):''}</cite></div>
+  <div class="big">${B(PT('🌙 묵상 모드 켜기','🌙 Start meditation mode'),'mdOpen()','on')}${B(PT('닫기','Close'),'S.md=false;R()')}</div></div>`}
 /* 📅 복습: 외운 구절 가운데 날마다 몇 구절(mv-rvn, ⚙️ 계획에서 정해요)을 날짜마다 섞어 골라요 — 오늘 구절은 빼요.
    누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 같은 날엔 같은 구절이에요. */
 const rvN=()=>{const n=+(localStorage.getItem('mv-rvn')||3);return n>=1&&n<=20?n:3};

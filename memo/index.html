@@ -168,6 +168,13 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
 #appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
 #appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
+#mdMode{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
+#mdMode .mdin{max-width:34em;text-align:center}#mdMode .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
+#mdMode cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
+#mdMode .mdh{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:12px;transition:opacity 1s}#mdMode.hh .mdh{opacity:0}
+#appMemo .eye button.mdb{border-style:dashed}
+#appMemo .mdset .row button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #888}
+#appMemo .mdpv{border-radius:12px;padding:22px 16px;text-align:center;margin-top:8px}#appMemo .mdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.8;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}#appMemo .mdpv cite{display:block;margin-top:10px;color:rgba(235,232,225,.45);font-style:normal}
 #appMemo .dueq{text-align:center;font-size:13px;color:var(--mut);margin:12px 0 -4px}
 </style>
 </head>
@@ -179,7 +186,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.20.0';
+const MEMO_VERSION='1.21.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -509,7 +516,7 @@ if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${he(v.r)}" placehold
   `<small style="display:block;margin-top:6px">${T('다른 버전(ESV · KJV · 쉬운성경 …)은 ℹ️ 도움말 · 설정의 📖 성경 버전에서 먼저 추가해요.','To use another version (ESV · KJV · …), add it first under ℹ️ Help · settings › 📖 Bible versions.')}</small></div>`+
   `<div class="big">${B(T('저장','Save'),'sv()','on')}${B(T('원본으로','Restore original'),'rv()')}${v.u?B(T('삭제','Delete'),'dv()'):''}${B(T('취소','Cancel'),'S.ed=false;R()')}</div>`}
 else if(S.mode=='card'){
-const eye=`<span class="eye">${B(T('👁 보이기','👁 Show'),'S.show=true;S.rev=false;se2();R()',S.show)}${B(T('🙈 가리기','🙈 Hide')+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${typeof vcBtn=='function'?vcBtn(v):''}</span>`;
+const eye=`<span class="eye">${B(T('👁 보이기','👁 Show'),'S.show=true;S.rev=false;se2();R()',S.show)}${B(T('🙈 가리기','🙈 Hide')+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${typeof vcBtn=='function'?vcBtn(v):''}${mdBtn(v)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?T('낱말을 누르면 가려지고 다시 누르면 보여요','Tap a word to hide it, tap again to show it'):S.rev?T('낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요','Tap words to hide them · tap empty space to hide again'):T('낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요','Each tap hides or shows a word · tap empty space to show all')}<br><span>${T('구절 주소도 누르면 가려지고, 다시 누르면 보여요','Tap the reference to hide it, tap again to show it')}</span></div></div>`;
 if(S.due){const r=RV[v.i]||{n:0};h+=`<p class="dueq">🗓 ${T('언제 다시 볼까요?','When should this come back?')}</p><div class="big due">${B(T('😕 다시 볼래요','😕 Again')+`<small>${rl(1)}</small>`,'gr(0)')}${B(T('🙂 기억해요','🙂 I remember')+`<small>${rl(INT[Math.min((r.n||0)+1,INT.length-1)])}</small>`,'gr(1)','on')}</div>`}
 else h+=`${nav3(v)}`;
@@ -518,7 +525,7 @@ h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div clas
 }
 const NP=n&&(S.mode=='card'||S.mode=='blank')&&!S.ed?d[S.pos]:null;if(NP)h+=np(NP,n);
 h+=S.ce?`<div class="card" style="min-height:0;margin-top:16px"><div class="tag">${T('분류 이름 수정','Rename categories')}</div>`+cats().map(c=>`<div class="li"><b>${cl(c)}</b><input id="c${c}" value="${he(CN[c]||tt(CAT[c]||''))}" style="flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></div>`).join('')+`<div class="big">${B(T('저장','Save'),'sc()','on')}${B(T('원본으로','Restore original'),'rc()')}${B(T('취소','Cancel'),'S.ce=false;R()')}</div></div>`:'';
-h+=S.hp?hpp():'';h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';
+h+=S.hp?hpp():'';h+=S.ad?ap():'';h+=S.bk?kp():'';h+=S.bg?bgp():'';h+=S.md?mdp():'';
 /* ⋮ 추가 메뉴: 묵상 기록 · 구절 추가 · 백업 · 배경 · 분류 이름 · 제목 수정 · 진도 초기화를 한 단추 안에. 카드가 있으면 카드 아래 줄에, 없으면 맨 아래에 */
 if(!NP)h+=`<div class="mmore"><div class="row">`+(typeof iaBtn=='function'?iaBtn():'')+mmBtn()+`</div>`+mmList(NP,n)+`</div>`;
 h+=S.pk?pkp():'';
@@ -541,7 +548,7 @@ const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> ${T('추가 메뉴','More menu')} ${S.mn?'▴':'▾'}</button>`}
-function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B(T('✍️ 묵상 기록','✍️ Meditation')+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B(T('ℹ️ 도움말 · 설정','ℹ️ Help · settings'),`S.hp=!S.hp;S.mn=false;S.msg='';R()`,S.hp)+B(T('➕ 구절 추가','➕ Add verses'),`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B(T('💾 백업·복원','💾 Backup · restore'),`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B(T('🖼 배경 설정','🖼 Background'),'S.bg=!S.bg;S.mn=false;R()',S.bg)+B(T('🏷 분류 이름 수정','🏷 Rename categories'),'S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B(T('✏️ 제목·본문 수정','✏️ Edit title · text'),'S.ed=true;S.mn=false;R()'):'')+B(S.rs?T('⚠️ 정말 초기화할까요?','⚠️ Really reset your progress?'):T('↺ 진도 초기화','↺ Reset progress'),`if(S.rs){M={};RV={};save();srv();S.rs=false;S.due=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
+function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B(T('✍️ 묵상 기록','✍️ Meditation')+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B(T('ℹ️ 도움말 · 설정','ℹ️ Help · settings'),`S.hp=!S.hp;S.mn=false;S.msg='';R()`,S.hp)+B(T('➕ 구절 추가','➕ Add verses'),`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B(T('💾 백업·복원','💾 Backup · restore'),`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B(T('🖼 배경 설정','🖼 Background'),'S.bg=!S.bg;S.mn=false;R()',S.bg)+B(T('🌙 묵상 모드 설정','🌙 Meditation mode'),'S.md=!S.md;S.mn=false;R()',S.md)+B(T('🏷 분류 이름 수정','🏷 Rename categories'),'S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B(T('✏️ 제목·본문 수정','✏️ Edit title · text'),'S.ed=true;S.mn=false;R()'):'')+B(S.rs?T('⚠️ 정말 초기화할까요?','⚠️ Really reset your progress?'):T('↺ 진도 초기화','↺ Reset progress'),`if(S.rs){M={};RV={};save();srv();S.rs=false;S.due=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
 function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${typeof iaBtn=='function'?iaBtn():''}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${T('이 말씀으로 묵상한 내용을 적어 보세요','Write your meditation on this verse')}" style="${TA}height:110px"></textarea><div class="big">${B(T('기록 저장','Save'),'an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B(T('삭제','Delete'),'dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
@@ -661,6 +668,31 @@ function plRow(){const P=plPlan(td(0)),dn=V.filter(v=>M[v.i]).length;
 function plSt(L){return {n:L.length,d:L.filter(v=>M[v.i]).length}}
 function plMeter(o){const w=o.n?Math.round(o.d/o.n*100):0;return `<span class="plst"><i style="width:${w}%"></i></span><small>${o.d} / ${o.n}</small>`}
 /* 📖 오늘 구절: 누를 때마다 아래 카드가 오늘 구절을 차례로 (마지막 다음엔 첫 구절로) */
+/* ── 🌙 묵상 모드: 화면을 어둡게 하고 말씀과 구절 주소만 작게 (mv-mdbg 바탕색 · mv-mdfs 글자 크기 — 두 화면이 함께 써요)
+   누르면 닫히고, 옆으로 밀면 이전 · 다음 구절. 켜 있는 동안 화면이 꺼지지 않게 해요(지원하는 브라우저). */
+const MD_BG=[['#000000','검정','Black'],['#0b1426','밤하늘','Night blue'],['#0f1f18','짙은 초록','Deep green'],['#1f160e','짙은 갈색','Deep brown'],['#26262b','짙은 회색','Charcoal']];
+const MD_FS=[[14,'작게','Small'],[16,'보통','Medium'],[19,'크게','Large'],[23,'아주 크게','Extra large']];
+const mdBgV=()=>{const v=localStorage.getItem('mv-mdbg');return MD_BG.some(x=>x[0]==v)?v:'#000000'},mdFsV=()=>{const v=+localStorage.getItem('mv-mdfs');return MD_FS.some(x=>x[0]==v)?v:16};
+function mdBtn(v){return `<button class="mdb" onclick="mdOpen()" title="${T('묵상 모드: 화면을 어둡게 하고 말씀만','Meditation mode: dark screen, just the verse')}">${T('🌙 묵상','🌙 Meditate')}</button>`}
+let MDL=null;
+function mdDraw(){const o=document.getElementById('mdMode');if(!o)return;const v=deck()[S.pos];if(!v){mdClose();return}
+  const a=txs(v),ref=rf(v.r),fs=mdFsV();o.style.background=mdBgV();
+  o.querySelector('.mdin').innerHTML=a.slice(0,1).map(p=>`<p class="mdt" style="font-size:${fs}px">${he(p[1])}</p>`).join('')+`<cite style="font-size:${Math.round(fs*.78)}px">${he(ref)}</cite>`}
+function mdOpen(){mdClose();const o=document.createElement('div');o.id='mdMode';o.setAttribute('role','dialog');
+  o.innerHTML=`<div class="mdin"></div><small class="mdh">${T('누르면 닫혀요 · 옆으로 밀면 다른 구절','Tap to close · swipe for another verse')}</small>`;document.body.appendChild(o);mdDraw();
+  let x0=null,y0=0,sw=0;o.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  o.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
+  o.addEventListener('click',()=>{if(Date.now()-sw<400)return;mdClose()});
+  setTimeout(()=>o.classList.add('hh'),2600);
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{MDL=l}).catch(()=>{})}catch(e){}}
+function mdClose(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+function mdSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}R()}
+function mdp(){const bg=mdBgV(),fs=mdFsV(),v=deck()[S.pos];
+  return `<div class="card mdset" style="min-height:0;margin-top:16px"><div class="tag">🌙 ${T('묵상 모드 설정','Meditation mode')}</div>
+  <small>${T('바탕색','Background')}</small><div class="row">${MD_BG.map(([c,k,e])=>`<button class="${bg==c?'on':''}" onclick="mdSet('mv-mdbg','${c}')"><i style="background:${c}"></i>${T(k,e)}</button>`).join('')}</div>
+  <small>${T('글자 크기','Text size')}</small><div class="row">${MD_FS.map(([n,k,e])=>`<button class="${fs==n?'on':''}" onclick="mdSet('mv-mdfs',${n})">${T(k,e)}</button>`).join('')}</div>
+  <div class="mdpv" style="background:${bg}"><p style="font-size:${fs}px">${v?he((txs(v)[0]||['',''])[1]):''}</p><cite style="font-size:${Math.round(fs*.78)}px">${v?he(rf(v.r)):''}</cite></div>
+  <div class="big">${B(T('🌙 묵상 모드 켜기','🌙 Start meditation mode'),'mdOpen()','on')}${B(T('닫기','Close'),'S.md=false;R()')}</div></div>`}
 /* 📅 복습: 외운 구절 가운데 날마다 몇 구절(mv-rvn, ⚙️ 계획에서 정해요)을 날짜마다 섞어 골라요 — 오늘 구절은 빼요.
    누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 같은 날엔 같은 구절이에요. */
 const rvN=()=>{const n=+(localStorage.getItem('mv-rvn')||3);return n>=1&&n<=20?n:3};
@@ -769,6 +801,8 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <h3>🎙 ${T('소리 내어 암송 · 확인','Recite aloud · check')}</h3>
 <p>${T('카드 위쪽 👁 보이기 · 🙈 가리기 옆 <b>🎙 눈감고 암송</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite</b> next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
 <p><small>${T('카드에 보이는 첫 번째 본문(고른 암송 버전)과 견줘요. 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지도 저장하지도 않지만, 크롬의 음성 인식은 인터넷(구글 음성 서버)을 써요. 안드로이드는 크롬, 아이폰은 Safari, 컴퓨터는 크롬 · 엣지에서 되고, 카카오톡 안에서는 안 돼요. 처음에 마이크 허용을 물으면 <b>허용</b>을 눌러 주세요. 음성 인식이 잘못 알아듣는 경우도 있어요.','It checks against the first text on the card (your chosen version), ignoring spacing and punctuation. No recording is made or saved, but Chrome’s speech recognition uses the internet (Google’s speech service). Works in Chrome on Android, Safari on iPhone and Chrome · Edge on a computer — not inside KakaoTalk. Tap <b>Allow</b> when asked for the microphone. Speech recognition can mishear words too.')}</small></p>
+<h3>🌙 ${T('묵상 모드','Meditation mode')}</h3>
+<p>${T('카드 위쪽 <b>🌙 묵상</b>을 누르면 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. 아무 곳이나 누르면 닫히고, 옆으로 밀면 이전 · 다음 구절로 바뀌어요. 켜 있는 동안 화면이 꺼지지 않아요(지원하는 브라우저). 바탕색과 글자 크기는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요(베이식 Life와 함께 써요).','Tap <b>🌙 Meditate</b> at the top of the card: the screen goes dark and shows just the verse and its reference, small. Tap anywhere to close; swipe for the previous or next verse. The screen stays on while it’s open (where supported). Choose the background and text size in <b>⋮ More menu › 🌙 Meditation mode</b> (shared with Basic Life).')}</p>
 <h3>📅 ${T('복습','Review')}</h3>
 <p>${T('<b>외웠어요</b>를 누른 구절 가운데 날마다 몇 구절을 골라요 — <b>🔀 랜덤</b>(섞어서) 또는 <b>➡️ 순서대로</b>(날마다 다음 구절들로)(오늘 구절은 빼요. 같은 날엔 같은 구절이에요). 맨 위 줄의 <b>📅 복습</b>을 누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 하루에 몇 구절을 복습할지는 <b>⚙️ 계획</b>의 <b>📅 하루 복습 구절</b>에서 정해요(1 · 2 · 3 · 5 · 7 · 10). 베이식 Life의 🃏 성경암송 복습 화면과 같은 설정이라 두 곳에서 같은 구절이 나와요.','Each day a few verses are picked from the ones you marked <b>Memorized</b> — <b>🔀 Random</b> or <b>➡️ In order</b> (moving on each day) (not today’s verses; the same all day). Each tap on <b>📅 Review</b> in the top row changes the card below to the next one. Set how many in <b>⚙️ Plan</b> › <b>📅 Review a day</b> (1 · 2 · 3 · 5 · 7 · 10). Basic Life’s 🃏 Scripture memory screen uses the same setting, so both show the same verses.')}</p>
 <h3>📋 ${T('암송 계획표','Memory plan')}</h3>
