@@ -1261,7 +1261,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.164',
+  version:'2.3.165',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2572,7 +2572,7 @@ function gpItems(T){ return (T.items||[]).filter(x=>x&&((x.g||'').trim()||(x.w||
 function gpCardHTML(){
   if(gpHidden()) return '';
   const G=gpAll(), p=gpCur(G), en=HUB.en;
-  const head=`<div class="row between"><div class="ctitle" style="margin:0">🎯 ${en?'My growth plan':'나의 성장 계획'}</div>${p?`<div class="gphl"><button class="plink" data-a="gp" data-v="one">📄 ${en?'One page':'한 장 보기'}</button><button class="plink" data-a="gp">✏️ ${en?'Planning':'계획'} ›</button></div>`:''}</div>`;
+  const head=`<div class="row between"><div class="ctitle" style="margin:0">🎯 ${en?'My growth plan':'나의 성장 계획'}</div>${p?`<div class="gphl"><button class="plink" data-a="gp" data-v="one">📄 ${en?'One page':'한 장 보기'}</button><button class="plink" data-a="gp">✏️ ${en?'Plan':'계획'} ›</button></div>`:''}</div>`;
   if(!p) return `<div class="card gpc" data-noi18n>${head}<div class="small mut mt">${en?'Write your <b>OAT</b> (objectives · activities · timetable in six areas) and <b>Training Objective (TO)</b> and see them here every day.':'<b>OAT 표</b>(여섯 영역의 목표 · 활동 · 일정)와 <b>훈련 목표(TO)</b>를 적어 두면 여기서 날마다 볼 수 있어요.'}</div>
     <div class="row mt" style="gap:8px"><button class="btn primary" style="flex:1" data-a="gp" data-v="new">✍️ ${en?'Make a plan':'계획 세우기'}</button><button class="btn" data-a="gphide">${en?'Hide':'숨기기'}</button></div></div>`;
   const T=p.to||{}, d=today(); let dd='';
@@ -3245,7 +3245,7 @@ function guideHTML_EN(back){
       <li>Prayers other than Praise · Confession · Thanksgiving (Intercession, Petition or untagged) have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Filter the journal with the tag chips (<b>All · Praise · Confession · Thanksgiving · Intercession · Petition · No tag</b>) and <b>All / Praying / Answered</b>, or use 🔍 search. Tap an entry to open and edit it.</li>
       <li>On the home screen, <b>🙏 Latest prayer</b> appears below the <b>M’Cheyne plan</b>. Tap it to open that prayer, or <b>Prayer journal ›</b> to see them all.</li>
-      <li><b>🎯 My growth plan</b>: on the home screen, right below today’s verse (above the memory-verse card), tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. At the top right of the card, <b>📄 One page</b> opens the one-page view directly and <b>✏️ Planning</b> opens the forms at 📋 OAT. Make a plan for each period and pick it from the list at the top. The <b>📄 One page</b> tab shows the OAT and TO together like the paper forms, with the period, D-day, a progress bar and how many items are done at the top (side by side when the phone is turned sideways, or on a tablet or computer); <b>🖨 Print this page</b> below prints it on one A4 landscape page or saves a PDF. Tap <b>🖨</b> at the top right and choose <b>OAT + TO together</b> (side by side on one A4 landscape page), <b>OAT only</b> or <b>TO only</b>, to print or save as a PDF. For one form choose <b>Full A4</b> (portrait) or <b>Half A4 ✂️</b> (left half of a landscape sheet — cut along the dashed line for A5). Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
+      <li><b>🎯 My growth plan</b>: on the home screen, right below today’s verse (above the memory-verse card), tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. At the top right of the card, <b>📄 One page</b> opens the one-page view directly and <b>✏️ Plan</b> opens the forms at 📋 OAT. Make a plan for each period and pick it from the list at the top. The <b>📄 One page</b> tab shows the OAT and TO together like the paper forms, with the period, D-day, a progress bar and how many items are done at the top (side by side when the phone is turned sideways, or on a tablet or computer); <b>🖨 Print this page</b> below prints it on one A4 landscape page or saves a PDF. Tap <b>🖨</b> at the top right and choose <b>OAT + TO together</b> (side by side on one A4 landscape page), <b>OAT only</b> or <b>TO only</b>, to print or save as a PDF. For one form choose <b>Full A4</b> (portrait) or <b>Half A4 ✂️</b> (left half of a landscape sheet — cut along the dashed line for A5). Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
       <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
@@ -8305,7 +8305,7 @@ HUB.bible={
     const d=await db();
     const [keys,vals]=await new Promise((res,rej)=>{ const s=d.transaction('kv').objectStore('kv'); const a=s.getAllKeys(), g=s.getAll(); g.onsuccess=()=>res([a.result,g.result]); g.onerror=()=>rej(g.error); });
     const kv=[];
-    for(let i=0;i<keys.length;i++){ if(String(keys[i]).startsWith('tr:')||String(keys[i]).startsWith('hym:')||String(keys[i]).startsWith('dic:')||String(keys[i]).startsWith('wd:')) continue; let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
+    for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
   async importData(B){
