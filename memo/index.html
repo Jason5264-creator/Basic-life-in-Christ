@@ -186,7 +186,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.21.2';
+const MEMO_VERSION='1.22.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -689,9 +689,14 @@ function mdOpen(){if(document.getElementById('mdMode')){mdDraw();return}const o=
   o.addEventListener('touchend',e=>{if(Z){if(e.touches.length==0){zsave(Z.f);Z=null;sw=Date.now()}return}if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
   o.addEventListener('click',()=>{if(Date.now()-sw<400)return;mdClose()});
   setTimeout(()=>o.classList.add('hh'),2600);
-  try{history.pushState({mdm:1},'')}catch(e){}   // 휴대폰 뒤로 가기 → 묵상 모드만 닫고 복습 화면으로
+  try{history.pushState({mdm:1},'')}catch(e){}
+  if(mdFull()){try{const d=document.documentElement,q=d.requestFullscreen||d.webkitRequestFullscreen;if(q){const r=q.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}   // 시계 줄 · 홈 버튼 줄 숨기기   // 휴대폰 뒤로 가기 → 묵상 모드만 닫고 복습 화면으로
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{MDL=l}).catch(()=>{})}catch(e){}}
-function mdCloseNow(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+const mdFull=()=>localStorage.getItem('mv-mdfull')=='1';
+const mdFsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function mdFsExit(){try{if(mdFsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{if(!mdFsEl()&&document.getElementById('mdMode'))mdClose()}));   // 전체 화면이 풀리면(뒤로 가기 등) 묵상 모드도 닫아요
+function mdCloseNow(){mdFsExit();const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
 function mdClose(){if(document.getElementById('mdMode')&&history.state&&history.state.mdm){history.back();return}mdCloseNow()}
 window.addEventListener('popstate',()=>{if(document.getElementById('mdMode')&&!(history.state&&history.state.mdm))mdCloseNow()});
 function mdSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}R()}
@@ -699,6 +704,7 @@ function mdp(){const bg=mdBgV(),fs=mdFsV(),v=deck()[S.pos];
   return `<div class="card mdset" style="min-height:0;margin-top:16px"><div class="tag">🌙 ${T('묵상 모드 설정','Meditation mode')}</div>
   <small>${T('바탕색','Background')}</small><div class="row">${MD_BG.map(([c,k,e])=>`<button class="${bg==c?'on':''}" onclick="mdSet('mv-mdbg','${c}')"><i style="background:${c}"></i>${T(k,e)}</button>`).join('')}</div>
   <small>${T('글자 크기','Text size')}</small><div class="row">${MD_FS.map(([n,k,e])=>`<button class="${fs==n?'on':''}" onclick="mdSet('mv-mdfs',${n})">${T(k,e)}</button>`).join('')}</div>
+  <small>${T('전체 화면','Full screen')}</small><div class="row">${B(T('켜기 — 시계 줄 · 홈 버튼 줄 숨기기','On — hide the status and navigation bars'),"mdSet('mv-mdfull','1')",mdFull())}${B(T('끄기','Off'),"mdSet('mv-mdfull','0')",!mdFull())}</div>
   <div class="mdpv" style="background:${bg}"><p style="font-size:${fs}px">${v?he((txs(v)[0]||['',''])[1]):''}</p><cite style="font-size:${Math.round(fs*.78)}px">${v?he(rf(v.r)):''}</cite></div>
   <div class="big">${B(T('🌙 묵상 모드 켜기','🌙 Start meditation mode'),'mdOpen()','on')}${B(T('닫기','Close'),'S.md=false;R()')}</div></div>`}
 /* 📅 복습: 외운 구절 가운데 날마다 몇 구절(mv-rvn, ⚙️ 계획에서 정해요)을 날짜마다 섞어 골라요 — 오늘 구절은 빼요.
@@ -810,7 +816,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <p>${T('카드 위쪽 👁 보이기 · 🙈 가리기 옆 <b>🎙 눈감고 암송</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite</b> next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
 <p><small>${T('카드에 보이는 첫 번째 본문(고른 암송 버전)과 견줘요. 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지도 저장하지도 않지만, 크롬의 음성 인식은 인터넷(구글 음성 서버)을 써요. 안드로이드는 크롬, 아이폰은 Safari, 컴퓨터는 크롬 · 엣지에서 되고, 카카오톡 안에서는 안 돼요. 처음에 마이크 허용을 물으면 <b>허용</b>을 눌러 주세요. 음성 인식이 잘못 알아듣는 경우도 있어요.','It checks against the first text on the card (your chosen version), ignoring spacing and punctuation. No recording is made or saved, but Chrome’s speech recognition uses the internet (Google’s speech service). Works in Chrome on Android, Safari on iPhone and Chrome · Edge on a computer — not inside KakaoTalk. Tap <b>Allow</b> when asked for the microphone. Speech recognition can mishear words too.')}</small></p>
 <h3>🌙 ${T('묵상 모드','Meditation mode')}</h3>
-<p>${T('카드 위쪽 <b>🌙 묵상</b>을 누르면 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. 아무 곳이나 누르면 닫히고, 옆으로 밀면 이전 · 다음 구절로 바뀌어요. 두 손가락으로 벌리거나 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 켜 있는 동안 화면이 꺼지지 않아요(지원하는 브라우저). 바탕색과 글자 크기는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요(베이식 Life와 함께 써요).','Tap <b>🌙 Meditate</b> at the top of the card: the screen goes dark and shows just the verse and its reference, small. Tap anywhere to close; swipe for the previous or next verse; pinch (or use the mouse wheel) to resize the text. The screen stays on while it’s open (where supported). Choose the background and text size in <b>⋮ More menu › 🌙 Meditation mode</b> (shared with Basic Life).')}</p>
+<p>${T('카드 위쪽 <b>🌙 묵상</b>을 누르면 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. 아무 곳이나 누르면 닫히고, 옆으로 밀면 이전 · 다음 구절로 바뀌어요. 두 손가락으로 벌리거나 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 켜 있는 동안 화면이 꺼지지 않아요(지원하는 브라우저). 바탕색 · 글자 크기 · <b>전체 화면</b>(휴대폰 위 시계 줄과 아래 홈 버튼 줄 숨기기)은 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요. 전체 화면은 안드로이드에서 돼요(아이폰은 지원하지 않아요)(베이식 Life와 함께 써요).','Tap <b>🌙 Meditate</b> at the top of the card: the screen goes dark and shows just the verse and its reference, small. Tap anywhere to close; swipe for the previous or next verse; pinch (or use the mouse wheel) to resize the text. The screen stays on while it’s open (where supported). Choose the background, text size and <b>Full screen</b> (hides the phone’s status and navigation bars; Android only, not iPhone) in <b>⋮ More menu › 🌙 Meditation mode</b> (shared with Basic Life).')}</p>
 <h3>📅 ${T('복습','Review')}</h3>
 <p>${T('<b>외웠어요</b>를 누른 구절 가운데 날마다 몇 구절을 골라요 — <b>🔀 랜덤</b>(섞어서) 또는 <b>➡️ 순서대로</b>(날마다 다음 구절들로)(오늘 구절은 빼요. 같은 날엔 같은 구절이에요). 맨 위 줄의 <b>📅 복습</b>을 누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 하루에 몇 구절을 복습할지는 <b>⚙️ 계획</b>의 <b>📅 하루 복습 구절</b>에서 정해요(1 · 2 · 3 · 5 · 7 · 10). 베이식 Life의 🃏 성경암송 복습 화면과 같은 설정이라 두 곳에서 같은 구절이 나와요.','Each day a few verses are picked from the ones you marked <b>Memorized</b> — <b>🔀 Random</b> or <b>➡️ In order</b> (moving on each day) (not today’s verses; the same all day). Each tap on <b>📅 Review</b> in the top row changes the card below to the next one. Set how many in <b>⚙️ Plan</b> › <b>📅 Review a day</b> (1 · 2 · 3 · 5 · 7 · 10). Basic Life’s 🃏 Scripture memory screen uses the same setting, so both show the same verses.')}</p>
 <h3>📋 ${T('암송 계획표','Memory plan')}</h3>
