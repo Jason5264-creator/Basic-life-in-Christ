@@ -1160,6 +1160,10 @@ body.prtopen{overflow:hidden}
 #appMemo .srrow{margin-top:2px}#appMemo .srrow button{flex:1;padding:10px 6px;font-size:15px;font-weight:700}
 #appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
 #appMemo .ctop{flex-wrap:wrap}#appMemo .ctop .tag{flex:1 1 150px}#appMemo .eye{display:flex;gap:4px;flex:none;margin-left:auto}#appMemo .eye button.vcb{border-style:dashed}#appMemo .eye{gap:3px}#appMemo .eye button{padding:2px 7px;font-size:11px;line-height:1.5;border-radius:14px}
+#appMemo .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 2px;font-size:13px;color:var(--mut)}
+#appMemo .vrow select{font:inherit;font-size:13px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:44vw}
+#appMemo .vl{display:block;font-size:11px;color:var(--mut);margin-top:10px}#appMemo .vl+.tx.en{margin-top:2px}
+#appMemo .fsb{display:inline-flex;gap:4px;margin-left:auto}#appMemo .fsb button{padding:3px 10px;font-size:13px;font-weight:700;min-width:40px}
 #appMemo .lrow{display:flex;align-items:center;gap:6px;margin:10px 0 2px;font-size:13px;color:var(--mut);flex-wrap:wrap}#appMemo .lrow button{padding:5px 11px;font-size:13px}
 /* 🎙 소리 내어 암송 확인 */
 #mVoice{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 10px 20px;overflow-y:auto;box-sizing:border-box}
@@ -1304,7 +1308,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.176',
+  version:'2.3.177',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3358,7 +3362,7 @@ function guideHTML_EN(back){
     <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
-    <li><b>📖 Text</b>: below the progress bar, choose <b>Korean (KRV) · NIV · Both</b> for the card text. Your choice is saved.</li>
+    <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it (Korean (KRV) · NIV, plus versions you added in the separate memory app). <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
@@ -3722,7 +3726,7 @@ function guideHTML(){
     <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
-    <li><b>📖 본문</b>: 진도 막대 아래 <b>한국어(개역개정) · 영어(NIV) · 함께 보기</b>로 카드에 보일 본문을 골라요. 고른 것은 저장돼요.</li>
+    <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요(개역개정 · NIV, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전). <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
     <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
@@ -8762,7 +8766,7 @@ const B=(t,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${t}</button>`;
 function R(){
 const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
 const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
-let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0]&&!S.pl&&!S.due)).join('')+`</div>`+plRow()+(S.plp?plp():'')+dueBar()+lrow();
+let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0]&&!S.pl&&!S.due)).join('')+`</div>`+plRow()+(S.plp?plp():'')+dueBar()+vrow();
 if(S.mode=='notes'){h+=nv()}
 else if(S.due&&!n){h+=dueDone()}
 else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 ⋮ 추가 메뉴 › 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
@@ -8935,8 +8939,31 @@ function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=HUB.memo.groups(src),
   <p class="q plnote">${PT('구절을 누르면 그 구절 카드로 가요. 끝까지 가면 처음부터 다시 돌아요.','Tap a verse to go to its card. After the last verse it starts over.')}</p>${tb}
   <div class="big" style="margin-top:10px">${B(PT('4주 더 보기','Show 4 more weeks'),'S.plw=(S.plw||4)+4;R()')}${B(PT('1번부터 다시','Start from #1'),'plAt(0)')}</div>
   <div class="big" style="margin-top:10px">${B(PT('닫기','Close'),'S.plp=false;R()')}</div></div>`}
-function lrow(){const L=HUB.en?['Korean (KRV)','NIV','Both']:['한국어(개역개정)','영어(NIV)','함께 보기'];return `<div class="lrow" data-noi18n>📖 ${HUB.en?'Text':'본문'}`+L.map((t,k)=>B(t,`S.lang=${k};se2();R()`,S.lang==k)).join('')+`</div>`}
-function bd(v,b){let a=[];if(S.lang!=1||!en(v))a.push([tv(v),'']);if(S.lang!=0&&en(v))a.push([en(v),' en']);return a.map((p,k)=>`<p class="tx${p[1]}">${b?bw(p[0],v,k*7):p[0]}</p>`).join('')}
+/* ── 성경 버전 — 암송 복습 앱과 같은 설정을 함께 써요 ──
+   KRV(개역개정)와 NIV는 기본, 그 밖의 버전은 암송 복습 앱에서 이름을 정해 구절마다 적어 둬요. w61 = {버전 이름:{구절 번호:본문}}, vs61 = {v1:암송 버전, v2:함께 보기} */
+let MW={};try{MW=JSON.parse(localStorage.getItem('w61')||'{}')||{}}catch(e){}
+const MVK='KRV',MVN='NIV',mvers=()=>[MVK,MVN,...Object.keys(MW)],mvname=k=>k==MVK?PT('개역개정','Korean (KRV)'):k;
+function mvtx(v,k){return k==MVK?tv(v):k==MVN?en(v):((MW[k]||{})[v.i]||'')}
+let MVS=null;try{MVS=JSON.parse(localStorage.getItem('vs61')||'null')}catch(e){}
+if(!MVS||!MVS.v1){let l=null;try{l=localStorage.getItem('mv-memolang')}catch(e){}   // 예전 '본문' 고르기(0 한국어 · 1 영어 · 2 함께)를 이어받아요
+  MVS=l=='0'?{v1:MVK,v2:''}:l=='1'?{v1:MVN,v2:''}:l=='2'?{v1:MVK,v2:MVN}:{v1:HUB.en?MVN:MVK,v2:HUB.en?'':MVN}}
+const msvs=()=>{try{localStorage.setItem('vs61',JSON.stringify(MVS))}catch(e){}};
+function mvLoad(){try{MW=JSON.parse(localStorage.getItem('w61')||'{}')||{}}catch(e){}try{const o=JSON.parse(localStorage.getItem('vs61')||'null');if(o&&o.v1)MVS=o}catch(e){}
+  if(!mvers().includes(MVS.v1))MVS.v1=HUB.en?MVN:MVK;if(MVS.v2&&!mvers().includes(MVS.v2))MVS.v2=''}
+mvLoad();try{if(!localStorage.getItem('vs61'))msvs()}catch(e){}
+/* 카드에 보일 본문: 고른 버전 → 없으면 기본(영어 화면 NIV · 한국어 화면 개역개정) → 다른 기본 버전 */
+function mtxs(v){const def=HUB.en?MVN:MVK,a=[];
+  const k1=[MVS.v1,def,MVK,MVN].find(k=>mvtx(v,k));if(!k1)return a;
+  a.push([k1,mvtx(v,k1),k1!=MVS.v1]);
+  if(MVS.v2&&MVS.v2!=k1&&mvtx(v,MVS.v2))a.push([MVS.v2,mvtx(v,MVS.v2),false]);
+  return a}
+function mfsStep(d){const app=document.getElementById('appMemo');let f=+localStorage.getItem('mv-memofs');if(!(f>=14&&f<=40))f=18;f=Math.min(40,Math.max(14,f+d));
+  try{localStorage.setItem('mv-memofs',f)}catch(e){}app.style.setProperty('--mfs',f+'px')}
+function vrow(){mvLoad();const o=(sel,none)=>(none?`<option value="">${PT('없음','None')}</option>`:'')+mvers().map(k=>`<option value="${he(k).replace(/"/g,'&quot;')}"${k==sel?' selected':''}>${he(mvname(k))}</option>`).join('');
+  return `<div class="vrow" data-noi18n><label>📖 ${PT('암송 버전','Version')} <select onchange="MVS.v1=this.value;msvs();R()">${o(MVS.v1)}</select></label><label>${PT('함께 보기','Also show')} <select onchange="MVS.v2=this.value;msvs();R()">${o(MVS.v2,1)}</select></label><span class="fsb"><button onclick="mfsStep(-2)" aria-label="${PT('글자 작게','Smaller text')}">${PT('가','A')}−</button><button onclick="mfsStep(2)" aria-label="${PT('글자 크게','Larger text')}">${PT('가','A')}+</button></span></div>`}
+/* 본문 그리기: 두 개를 보이거나 다른 버전으로 대신 보일 때는 버전 이름을 붙여요 */
+function bd(v,b){const a=mtxs(v),lab=a.length>1||(a[0]&&a[0][2]);
+  return a.map((p,k)=>`${lab?`<small class="vl">${he(mvname(p[0]))}${p[2]?' · '+PT('고른 버전 본문이 없어 대신 보여요','shown because the chosen version has no text'):''}</small>`:''}<p class="tx${/[가-힣]/.test(p[1])?'':' en'}">${b?bw(p[1],v,k*7):he(p[1])}</p>`).join('')}
 function sc(){cats().forEach(c=>{const t=document.getElementById('c'+c).value.trim();if(t)CN[c]=t});sc0();S.ce=false;R()}
 function rc(){CN={};sc0();S.ce=false;R()}
 function sv(){const v=deck()[S.pos],g=k=>document.getElementById(k).value.trim(),t=g('ed'),r=g('er'),h=g('et');if(t){X[v.i]=t;sx()}const ee=g('ee');if(ee){E[v.i]=ee;se()}if(r)v.r=r;if(h)v.t=h;H[v.i]={r:v.r,t:v.t};sh();S.ed=false;R()}
@@ -8964,7 +8991,7 @@ function fillAr(){const r=document.getElementById('ar').value.trim(),m=document.
   document.getElementById('ax').value=res.text;m.textContent=res.label+' 본문을 넣었어요'}
 const mmG=v=>v.sr=='180'?v.code.slice(0,2):v.sr+':'+v.c;
 const mmGN=v=>v.sr=='180'?v.code.slice(0,2)+' '+(SEC[v.code.slice(0,2)]||''):v.sr=='U'?cn(v.c):v.c+' '+(CN[v.c]||CAT[v.c]||'');
-const MEMO_KEYS=['m61','x61','h61','e61','c61','u61','n61','bg61','rv61'];
+const MEMO_KEYS=['m61','x61','h61','e61','c61','u61','n61','bg61','rv61','w61','vs61'];
 HUB.memo={
   /* 첫 화면 '오늘의 암송': 고른 목록(기본 60구절 → 180구절)을 차례로 하루 2구절(아침 1 · 저녁 1)씩 — start 날짜에 첫 구절부터 시작해 한 바퀴 돌면 다시 처음부터 */
   list(src,gs){const L=src=='60'||src=='180'||src=='U'?V.filter(v=>v.sr==src):V.filter(v=>v.sr=='60').concat(V.filter(v=>v.sr=='180'));
@@ -8993,6 +9020,8 @@ HUB.memo={
     const n=J(ls['n61']);if(n)for(const i in n){const a=N[i]||(N[i]=[]);for(const e of n[i])if(!a.some(z=>z.d==e.d&&z.s==e.s))a.push(e)}
     const u=J(ls['u61']);if(Array.isArray(u))for(const x of u)if(!U.some(y=>y.r==x.r&&y.x==x.x)){if(U.some(y=>y.i==x.i))x.i=Math.max(999,...U.map(y=>y.i))+1;U.push(x)}
     const rv=J(ls['rv61']);if(rv&&typeof rv=='object')for(const i in rv)if(!MRV[i]||(rv[i].d||'')>(MRV[i].d||''))MRV[i]=rv[i];syncR();msrv();
+    const w=J(ls['w61']);if(w&&typeof w=='object'){for(const k in w)MW[k]=Object.assign(MW[k]||{},w[k]);try{localStorage.setItem('w61',JSON.stringify(MW))}catch(e){}}
+    if(ls['vs61']!=null&&localStorage.getItem('vs61')==null)localStorage.setItem('vs61',ls['vs61']);
     if(ls['bg61']!=null&&localStorage.getItem('bg61')==null)localStorage.setItem('bg61',ls['bg61']);
     save();sx();sh();se();sc0();su();sn();rb2();ab();R()}
 };
@@ -9008,8 +9037,7 @@ S.sr='60';S.mode='card';S.cat='*';S.only=false;S.shuf=false;S.dir=0;
 const T=(ko,en)=>HUB.en?en:ko;
 const IA=(()=>{const ua=navigator.userAgent;return{android:/android/i.test(ua),kakao:/KAKAOTALK/i.test(ua)}})();
 const rf=r=>HUB.en&&HUB.t?HUB.t(r):r,tt=s=>HUB.en&&HUB.t?HUB.t(s):s;   // 영어 화면: 구절 주소 · 주제도 영어로
-function txs(v){const a=[];if(S.lang!=1||!en(v))a.push(['KRV',tv(v)]);else a.push(['NIV',en(v)]);return a}
-const vname=k=>k=='NIV'?'NIV':T('개역개정','Korean (KRV)'),VK='KRV';
+const txs=mtxs,vname=mvname,VK=MVK;   // 암송 버전 고르기와 같은 본문
 /* ── 🎙 소리 내어 암송 확인: 눈을 감고 외운 말을 음성 인식으로 받아, 구절 본문과 글자 단위로 견줘요 ──
    녹음 파일은 만들지 않고 저장하지도 않아요. 인식은 브라우저(크롬은 구글 음성 서버)가 해요. */
 const VC={st:'',v:null};
