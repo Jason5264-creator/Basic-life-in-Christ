@@ -186,7 +186,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.21.1';
+const MEMO_VERSION='1.21.2';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -678,7 +678,7 @@ let MDL=null;
 function mdDraw(){const o=document.getElementById('mdMode');if(!o)return;const v=deck()[S.pos];if(!v){mdClose();return}
   const a=txs(v),ref=rf(v.r),fs=mdFsV();o.style.background=mdBgV();
   o.querySelector('.mdin').innerHTML=a.slice(0,1).map(p=>`<p class="mdt" style="font-size:${fs}px">${he(p[1])}</p>`).join('')+`<cite style="font-size:${Math.round(fs*.78)}px">${he(ref)}</cite>`}
-function mdOpen(){mdClose();const o=document.createElement('div');o.id='mdMode';o.setAttribute('role','dialog');
+function mdOpen(){if(document.getElementById('mdMode')){mdDraw();return}const o=document.createElement('div');o.id='mdMode';o.setAttribute('role','dialog');
   o.innerHTML=`<div class="mdin"></div><small class="mdh">${T('누르면 닫혀요 · 옆으로 밀면 다른 구절 · 두 손가락으로 글자 크기','Tap to close · swipe for another verse · pinch to resize')}</small>`;document.body.appendChild(o);mdDraw();
   let x0=null,y0=0,sw=0,Z=null;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   const zs=f=>{f=Math.round(Math.min(44,Math.max(12,f)));const t=o.querySelector('.mdt'),c=o.querySelector('cite');if(t)t.style.fontSize=f+'px';if(c)c.style.fontSize=Math.round(f*.78)+'px';return f};
@@ -689,8 +689,11 @@ function mdOpen(){mdClose();const o=document.createElement('div');o.id='mdMode';
   o.addEventListener('touchend',e=>{if(Z){if(e.touches.length==0){zsave(Z.f);Z=null;sw=Date.now()}return}if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
   o.addEventListener('click',()=>{if(Date.now()-sw<400)return;mdClose()});
   setTimeout(()=>o.classList.add('hh'),2600);
+  try{history.pushState({mdm:1},'')}catch(e){}   // 휴대폰 뒤로 가기 → 묵상 모드만 닫고 복습 화면으로
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{MDL=l}).catch(()=>{})}catch(e){}}
-function mdClose(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+function mdCloseNow(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+function mdClose(){if(document.getElementById('mdMode')&&history.state&&history.state.mdm){history.back();return}mdCloseNow()}
+window.addEventListener('popstate',()=>{if(document.getElementById('mdMode')&&!(history.state&&history.state.mdm))mdCloseNow()});
 function mdSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}R()}
 function mdp(){const bg=mdBgV(),fs=mdFsV(),v=deck()[S.pos];
   return `<div class="card mdset" style="min-height:0;margin-top:16px"><div class="tag">🌙 ${T('묵상 모드 설정','Meditation mode')}</div>

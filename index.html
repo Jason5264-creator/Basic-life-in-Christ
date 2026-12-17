@@ -1325,7 +1325,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.182',
+  version:'2.3.183',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -8909,7 +8909,7 @@ let MDL=null;
 function mdDraw(){const o=document.getElementById('mdMode');if(!o)return;const v=deck()[S.pos];if(!v){mdClose();return}
   const a=mtxs(v),ref=HUB.en&&HUB.t?HUB.t(v.r):v.r,fs=mdFsV();o.style.background=mdBgV();
   o.querySelector('.mdin').innerHTML=a.slice(0,1).map(p=>`<p class="mdt" style="font-size:${fs}px">${he(p[1])}</p>`).join('')+`<cite style="font-size:${Math.round(fs*.78)}px">${he(ref)}</cite>`}
-function mdOpen(){mdClose();const o=document.createElement('div');o.id='mdMode';o.setAttribute('role','dialog');
+function mdOpen(){if(document.getElementById('mdMode')){mdDraw();return}const o=document.createElement('div');o.id='mdMode';o.setAttribute('role','dialog');
   o.innerHTML=`<div class="mdin"></div><small class="mdh">${PT('누르면 닫혀요 · 옆으로 밀면 다른 구절 · 두 손가락으로 글자 크기','Tap to close · swipe for another verse · pinch to resize')}</small>`;document.body.appendChild(o);mdDraw();
   let x0=null,y0=0,sw=0,Z=null;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   const zs=f=>{f=Math.round(Math.min(44,Math.max(12,f)));const t=o.querySelector('.mdt'),c=o.querySelector('cite');if(t)t.style.fontSize=f+'px';if(c)c.style.fontSize=Math.round(f*.78)+'px';return f};
@@ -8920,8 +8920,11 @@ function mdOpen(){mdClose();const o=document.createElement('div');o.id='mdMode';
   o.addEventListener('touchend',e=>{if(Z){if(e.touches.length==0){zsave(Z.f);Z=null;sw=Date.now()}return}if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
   o.addEventListener('click',()=>{if(Date.now()-sw<400)return;mdClose()});
   setTimeout(()=>o.classList.add('hh'),2600);
+  try{history.pushState({mdm:1},'')}catch(e){}   // 휴대폰 뒤로 가기 → 묵상 모드만 닫고 복습 화면으로
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{MDL=l}).catch(()=>{})}catch(e){}}
-function mdClose(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+function mdCloseNow(){const o=document.getElementById('mdMode');if(o)o.remove();try{MDL&&MDL.release()}catch(e){}MDL=null}
+function mdClose(){if(document.getElementById('mdMode')&&history.state&&history.state.mdm){history.back();return}mdCloseNow()}
+window.addEventListener('popstate',()=>{if(document.getElementById('mdMode')&&!(history.state&&history.state.mdm))mdCloseNow()});
 function mdSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}R()}
 function mdp(){const bg=mdBgV(),fs=mdFsV(),v=deck()[S.pos];
   return `<div class="card mdset" style="min-height:0;margin-top:16px"><div class="tag">🌙 ${PT('묵상 모드 설정','Meditation mode')}</div>
