@@ -1268,7 +1268,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.167',
+  version:'2.3.168',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2440,14 +2440,16 @@ function memoDayHTML(d){
     <div class="mmtext">${words}</div>
     <div class="mevref">— <span class="w${S.mmrh?' h':''}" data-a="mmrh">${esc(lab)}</span>${tr?` <small>(${esc(tr)})</small>`:''}</div>
     <div class="mmhint">${en?'Tap a word to hide or show it':'낱말을 누르면 가려지고, 다시 누르면 보여요'}</div>
-    <div class="mevbtns"><button data-a="mmbible" data-v="${esc(mmRef(v.r))}">📖 ${en?'Open in Bible':'성경에서 보기'}</button><button data-a="mmmed" data-v="${w}" class="mmmed">✍️ ${en?'Meditation':'묵상 기록'}${(n=>n?`<i class="nbadge">${n}</i>`:'')(HUB.memo.notes(v.i).length)}</button></div>
+    <div class="mevbtns"><button data-a="mmbible" data-v="${esc(mmRef(v.r))}">📖 ${en?'Open in Bible':'성경에서 보기'}</button><button data-a="mmmed" data-v="${w}" class="mmmed">✍️ ${en?'Meditation':'묵상 기록'}${(n=>n?`<i class="nbadge">${n}</i>`:'')(HUB.memo.notes(v.i).length+mmOld(lab).length)}</button></div>
   </div>`;
 }
 /* ✍️ 묵상 기록 — 오늘의 암송 구절: 암송 복습(⋮ 추가 메뉴 › 묵상 기록)과 같은 기록(n61)을 보고 적어요 */
 let MMED=null;
+/* 예전(v2.3.167 전)에 암송 카드에서 적어 말씀 › 묵상에 있는 기록 — 숫자에 같이 세요 */
+const mmOld=lab=>RECS.filter(r=>r.cat==='word' && r.sub==='med' && r.f && r.f.ref===lab).sort((a,b)=>b.date.localeCompare(a.date)||(b.updated||0)-(a.updated||0));
 function mmMedHTML(){
   const en=HUB.en, {i,lab,verse}=MMED, L=HUB.memo.notes(i).map((e,k)=>[e,k]).reverse();
-  const old=RECS.filter(r=>r.cat==='word' && r.sub==='med' && r.f && r.f.ref===lab).sort((a,b)=>b.date.localeCompare(a.date)||(b.updated||0)-(a.updated||0));
+  const old=mmOld(lab);
   return `<div class="ehead" style="background:${CATS.word.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">✍️ ${en?'Meditation':'묵상 기록'}</div></div><div class="ebody mmed" data-noi18n>
     <div class="mmedv"><b>${esc(lab)}</b><div>${esc(verse||'')}</div></div>
     <textarea id="mmnt" placeholder="${en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}"></textarea>
@@ -3205,7 +3207,7 @@ function guideHTML_EN(back){
       <li><b>📖 Open in Bible</b>: opens the chapter so you can read the context.</li>
       <li><b>Tap the verse text</b> to open that day's reading of Spurgeon's <i>Morning and Evening</i> on BibleGateway.</li>
       <li><b>✍️ Meditation</b> (Morning · Evening Word): opens Word › Meditation with the reference and text filled in.</li>
-      <li><b>✍️ Meditation</b> (memory verse): see and write meditations on that verse. They are the same as <b>⋮ More menu › Meditation</b> in Scripture memory, so whichever side you write on, both show them. When there are any, a count shows at the button’s top right.</li>
+      <li><b>✍️ Meditation</b> (memory verse): see and write meditations on that verse. They are the same as <b>⋮ More menu › Meditation</b> in Scripture memory, so whichever side you write on, both show them. When there are any, a count shows at the button’s top right (earlier entries for that verse in Word › Meditation count too).</li>
       <li>The text follows the app language: in English it uses your English Bible (WEB, or KJV if you chose it in Bible settings).</li></ul>
     <h4>📅 Calendar · date memos</h4>
     Open it with <b>📅 Calendar · memos</b> on the home weekly card, from the Diary menu, or ⚙️ Settings › 📅 Calendar › <b>Open the calendar</b>.
@@ -3557,7 +3559,7 @@ function guideHTML(){
       <li><b>📖 성경에서 열기</b>: 그 구절이 있는 장을 열어 앞뒤 문맥을 읽어요.</li>
       <li><b>말씀 글자를 누르면</b> 스펄전 『아침과 저녁』 그날의 묵상 원문 사이트(BibleGateway)가 열려요. 크롬 ⋮ › 번역으로 한국어로 볼 수 있어요.</li>
       <li><b>✍️ 묵상 기록</b>(아침 · 저녁 말씀): 말씀 › 묵상 기록이 열리고 구절 주소와 본문이 미리 채워져요.</li>
-      <li><b>✍️ 묵상 기록</b>(오늘의 암송): 그 구절의 묵상 기록을 보고 새로 적어요. 성경암송의 <b>⋮ 추가 메뉴 › 묵상 기록</b>과 같은 기록이라 어디서 적어도 양쪽에 똑같이 보여요. 적은 기록이 있으면 단추 오른쪽 위에 개수가 보여요.</li>
+      <li><b>✍️ 묵상 기록</b>(오늘의 암송): 그 구절의 묵상 기록을 보고 새로 적어요. 성경암송의 <b>⋮ 추가 메뉴 › 묵상 기록</b>과 같은 기록이라 어디서 적어도 양쪽에 똑같이 보여요. 적은 기록이 있으면 단추 오른쪽 위에 개수가 보여요(전에 말씀 › 묵상에 적은 그 구절의 기록도 같이 세요).</li>
       <li>본문은 언어에 맞춰 보여요. 한국어로 쓸 때는 성경 앱의 번역본과 상관없이 늘 <b>개역개정</b>으로 나와요.</li></ul>
     <h4>📅 달력 · 날짜 메모</h4>
     첫 화면 주간 카드의 <b>📅 달력 · 날짜 메모</b>, 일기 메뉴, 또는 ⚙️ 설정 › 📅 달력 › <b>달력 열기</b>로 열어요.
