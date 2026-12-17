@@ -1292,7 +1292,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.172',
+  version:'2.3.173',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -8856,7 +8856,7 @@ function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=HUB.memo.groups(src),
   const L=HUB.memo.planList(src,gs),today=ptd(),P=HUB.mmPlan(today),cur=new Set(P?P.vs.map(v=>v.i):[]),st=HUB.memo.stats(),OG=HUB.memo.planGroups(src,gs);
   const ci=P&&P.vs[0]?Math.max(0,L.findIndex(v=>v.i==P.vs[0].i)):0,cv=L[ci];
   const WD=HUB.en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
-  const mdd=x=>{const t=new Date(x+'T00:00');return (t.getMonth()+1)+'/'+t.getDate()},q=x=>he(JSON.stringify(x));
+  const mdd=x=>{const t=new Date(x+'T00:00');return (t.getMonth()+1)+'/'+t.getDate()},q=x=>he(JSON.stringify(x)).replace(/"/g,'&quot;');
   const gn=x=>x.replace(/^(\S+) (.*)$/,(m,c,t)=>c+' '+PTT(t));
   const vr=v=>`<span class="plv" onclick="plOpen(${v.i})"><b>${he(v.code)}</b> ${he(PTT(v.t))} <small>${he(v.r)}${v.done?' ✓':''}</small></span>`;
   const mon=pAdd(today,-((new Date(today+'T00:00').getDay()+6)%7));let tb='';
@@ -8878,9 +8878,9 @@ function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=HUB.memo.groups(src),
   <h3>2. ${PT('범위 · 주제','Range · topics')} <small>${PT('여러 개 고를 수 있어요','pick one or more')}</small></h3><div class="plchips"><button class="${gon.size?'':'on'}" onclick="plGT('')">${PT('전체','All')} <small>${HUB.memo.list(src).length}</small></button>${G.map(x=>`<button class="${gon.has(x.g)?'on':''}" onclick="plGT(${q(x.g)})">${he(gn(x.name))} <small>${x.n}</small></button>`).join('')}</div>
   <h3>3. ${PT('방식','Pace')}</h3><div class="plgrid one">${HUB.MM_PACES.map(([k,ko,e,dk,de])=>`<button class="${pace==k?'on':''}" onclick="plPaceSet('${k}')"><b>${pace==k?'✓ ':''}${PT(ko,e)}</b><small>${PT(dk,de)}</small></button>`).join('')}</div>
   <h3>4. ${PT('오늘 구절 · 주제 순서','Today’s verse · topic order')}</h3>
-  ${cv?`<div class="plstart"><button onclick="plAt(${ci-(pace=='d1s'?1:2)})" aria-label="‹">‹</button><label class="plsel"><span><b>📍 ${he(cv.code)} ${he(PTT(cv.t))}</b><small>${he(cv.r)} · ${ci+1} / ${L.length} ▾</small></span><select onchange="plAt(+this.value)">${OG.map(x=>`<optgroup label="${he(gn(x.name))}">${L.map((v,j)=>[v,j]).filter(([v])=>mmG(v)==x.g).map(([v,j])=>`<option value="${j}"${j==ci?' selected':''}>${j+1}. ${he(v.code)} ${he(PTT(v.t))} · ${he(v.r)}${M[v.i]?' ✓':''}</option>`).join('')}</optgroup>`).join('')}</select></label><button onclick="plAt(${ci+(pace=='d1s'?1:2)})" aria-label="›">›</button></div>`:''}
+  ${cv?`<div class="plstart"><button onclick="plAt(${ci-(pace=='d1s'?1:2)})" aria-label="‹">‹</button><label class="plsel"><span><b>📍 ${he(cv.code)} ${he(PTT(cv.t))}</b><small>${he(cv.r)} · ${ci+1} / ${L.length} ▾</small></span><select onchange="plAt(+this.value)">${OG.map(x=>`<optgroup label="${he(gn(x.name)).replace(/"/g,'&quot;')}">${L.map((v,j)=>[v,j]).filter(([v])=>mmG(v)==x.g).map(([v,j])=>`<option value="${j}"${j==ci?' selected':''}>${j+1}. ${he(v.code)} ${he(PTT(v.t))} · ${he(v.r)}${M[v.i]?' ✓':''}</option>`).join('')}</optgroup>`).join('')}</select></label><button onclick="plAt(${ci+(pace=='d1s'?1:2)})" aria-label="›">›</button></div>`:''}
   <p class="q plnote">${PT('‹ › 로 하루치씩 옮기거나 가운데를 눌러 구절을 골라요. 고른 구절이 오늘 구절이 되고 복습표가 거기서부터 이어져요.','Move a day’s verses with ‹ ›, or tap the middle to pick a verse. It becomes today’s verse and the plan continues from it.')}</p>
-  ${OG.length>1?`<div class="plord">${OG.map((x,k)=>`<div class="plor" data-g="${he(x.g)}"><span class="no">${k+1}</span><span class="nm">${he(gn(x.name))} <small>${x.n}</small></span><button onclick="plMv(${k},-1)" ${k?'':'disabled'} aria-label="↑">↑</button><button onclick="plMv(${k},1)" ${k<OG.length-1?'':'disabled'} aria-label="↓">↓</button><span class="plgrip" aria-label="${PT('끌어서 옮기기','Drag to move')}">≡</span></div>`).join('')}</div>
+  ${OG.length>1?`<div class="plord">${OG.map((x,k)=>`<div class="plor" data-g="${he(x.g).replace(/"/g,'&quot;')}"><span class="no">${k+1}</span><span class="nm">${he(gn(x.name))} <small>${x.n}</small></span><button onclick="plMv(${k},-1)" ${k?'':'disabled'} aria-label="↑">↑</button><button onclick="plMv(${k},1)" ${k<OG.length-1?'':'disabled'} aria-label="↓">↓</button><span class="plgrip" aria-label="${PT('끌어서 옮기기','Drag to move')}">≡</span></div>`).join('')}</div>
   <p class="q plnote">${PT('≡ 를 꾹 잡고 위아래로 끌거나 ↑ ↓ 로 주제 순서를 바꿔요. 지금 구절에서 이어 가요.','Drag ≡ up or down, or use ↑ ↓, to change the topic order. It continues from the current verse.')} <button class="pllink" onclick="plOrdReset()">${PT('원래 순서로','Original order')}</button></p>`:''}
   <h3>5. ${PT('복습표','Plan')} <small>${PT(L.length+'구절',L.length+' verses')}</small></h3>
   <p class="q plnote">${PT('구절을 누르면 그 구절 카드로 가요. 끝까지 가면 처음부터 다시 돌아요.','Tap a verse to go to its card. After the last verse it starts over.')}</p>${tb}
