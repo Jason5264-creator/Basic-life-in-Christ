@@ -1261,7 +1261,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.165',
+  version:'2.3.166',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3103,7 +3103,7 @@ async function openSettings(inPlace){
       <div class="chips mt" id="zoomChips">${[[90,'작게'],[100,'보통'],[115,'크게'],[130,'더 크게'],[145,'아주 크게']].map(([z,n]) => `<button class="chip ${HUB.zoom()===z?'on':''}" data-a="zoom" data-v="${z}">${n}</button>`).join('')}</div>
     </div>
     <div class="card setsec"><div class="ctitle">💾 백업</div>
-      <div class="small mt" id="bkLast">${bkLastText()}</div>
+      <div class="small mt" id="bkLast">${bkLastText()}</div><div class="small mut" id="bkSize"></div>
       <button class="btn primary" data-a="share">📤 백업 바로 보내기 (카톡 · 드라이브 · 메일)</button>
       <button class="btn" data-a="export">💾 백업 파일로 저장하기</button>
       <label class="btn" for="importFile">📂 백업 파일 가져오기</label><input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
@@ -3459,8 +3459,9 @@ function guideHTML_EN(back){
       <li>The backup card in Settings shows your <b>last backup date</b>.</li></ul>
     <h4>Other buttons</h4>
     <ul><li><b>💾 Save backup file</b>: saves a .json file to the device without the share sheet (recordings, photos, your name and logo included). On Android a <b>Download</b> prompt appears at the bottom — tap <b>[Download]</b> to save it to your Downloads folder.</li>
+      <li><b>Backups hold only what you wrote or changed</b>: note entries · recordings · photos; Bible meditation notes · recordings · pen marks · read marks · bookmarks · settings; memory-verse progress; growth plans; calendar memos; your name · logo. App data such as Bible texts, commentaries, dictionaries and original-language data is left out (it downloads again when needed). The backup box in Settings shows the <b>backup file size</b>.</li>
       <li>Bible translation files (English Bibles, imported Bibles) are left out of backups because they are large, so the file is small and quick to make. Download or import them again on a new phone. Imported Bibles can be moved with <b>💾 Save a backup file (to move to another phone)</b> in the Translation card of 📜 Bible › ⚙︎ Settings (or the <b>💾</b> next to each translation).</li>
-      <li><b>Moving your added files</b>: your <b>📥 imported Bibles · 📚 commentaries · 🎵 hymnal (🎼 scores) · 📖 dictionaries · 🔤 word analysis</b> aren’t in the full backup either (large, copyrighted files). In 📜 Bible › ⚙︎ Settings, each card has <b>💾 Save a backup file (to move to another phone)</b>, which saves that card’s files as one .zip in Downloads. On the other phone, pick the .zip with the same card’s <b>📥 import</b> button and everything comes back (any card’s import button works — it goes to the right place). Imported commentaries are now also included in the full backup, list and all.</li>
+      <li><b>Moving your added files</b>: your <b>📥 imported Bibles · 📚 commentaries · 🎵 hymnal (🎼 scores) · 📖 dictionaries · 🔤 word analysis</b> aren’t in the full backup either (large, copyrighted files). In 📜 Bible › ⚙︎ Settings, each card has <b>💾 Save a backup file (to move to another phone)</b>, which saves that card’s files as one .zip in Downloads. On the other phone, pick the .zip with the same card’s <b>📥 import</b> button and everything comes back (any card’s import button works — it goes to the right place).</li>
       <li>If <b>📤 Send backup now</b> doesn't open the share sheet and the button changes to <b>“Ready — tap again to share”</b>, just tap it once more.</li>
       <li><b>📝 Export as text only</b>: saves every entry as readable text in date order. For printing or keeping — it can't be imported.</li>
       <li><b>Ask to keep storage</b>: asks the browser not to clear your entries on its own.</li></ul>
@@ -3811,8 +3812,9 @@ function guideHTML(){
       <li>설정의 백업 칸에서 <b>마지막 백업 날짜</b>를 확인할 수 있어요.</li></ul>
     <h4>그 밖의 버튼</h4>
     <ul><li><b>💾 백업 파일로 저장하기</b>: 공유 창 없이 기기에 .json 파일로 저장해요. (녹음 · 사진 · 내 이름 · 로고도 들어가요) 안드로이드에서는 화면 아래 <b>다운로드</b> 창이 뜨는데, 거기서 <b>[다운로드]</b>를 눌러야 폰의 다운로드 폴더에 저장돼요.</li>
+      <li><b>백업에는 내가 쓰고 바꾼 것만</b> 들어가요: 노트 기록 · 녹음 · 사진, 성경 묵상 메모 · 녹음 · 펜 표시 · 읽음 표시 · 책갈피 · 설정, 성경암송 진도, 성장 계획, 달력 메모, 내 이름 · 로고. 성경 본문 · 주석 · 사전 · 원어 같은 앱 기본 자료는 빠져요(필요할 때 다시 받아요). 설정의 백업 칸에 <b>백업 파일 크기</b>가 보여요.</li>
       <li>성경 번역본 파일(영어 성경 · 가져온 성경)은 크기가 커서 백업에서 빼요. 그래서 파일이 작고 빨리 만들어져요. 새 폰에서는 다시 받거나 가져오면 돼요. 가져온 성경은 📜 성경 › ⚙︎ 설정 번역본 칸의 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>(또는 역본마다 있는 <b>💾</b>)으로 따로 옮길 수 있어요.</li>
-      <li><b>넣은 파일 옮기기</b>: 내가 넣은 <b>📥 가져온 성경 · 📚 주석 · 🎵 찬송가(🎼 악보) · 📖 내 사전 · 🔤 원전 분해</b>도 전체 백업에는 들어가지 않아요(크고 저작권이 있는 파일이라서요). 📜 성경 › ⚙︎ 설정의 각 카드에 있는 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면 그 카드의 파일이 .zip 하나로 다운로드 폴더에 저장돼요. 다른 폰에서는 같은 카드의 <b>📥 가져오기</b> 단추로 그 .zip을 고르면 그대로 들어와요(다른 카드의 가져오기 단추로 골라도 알아서 제자리에 들어가요). 가져온 주석은 이제 전체 백업에도 목록까지 함께 들어가요.</li>
+      <li><b>넣은 파일 옮기기</b>: 내가 넣은 <b>📥 가져온 성경 · 📚 주석 · 🎵 찬송가(🎼 악보) · 📖 내 사전 · 🔤 원전 분해</b>도 전체 백업에는 들어가지 않아요(크고 저작권이 있는 파일이라서요). 📜 성경 › ⚙︎ 설정의 각 카드에 있는 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면 그 카드의 파일이 .zip 하나로 다운로드 폴더에 저장돼요. 다른 폰에서는 같은 카드의 <b>📥 가져오기</b> 단추로 그 .zip을 고르면 그대로 들어와요(다른 카드의 가져오기 단추로 골라도 알아서 제자리에 들어가요).</li>
       <li><b>📤 바로 보내기</b>를 눌렀는데 보내기 창이 안 뜨고 버튼이 <b>"준비됐어요 — 한 번 더 눌러 보내기"</b>로 바뀌면, 한 번 더 누르면 돼요.</li>
       <li><b>📝 글로만 내보내기</b>: 모든 기록을 날짜순 읽기용 텍스트로 저장해요. 인쇄 · 보관용이며, 이 파일로는 가져오기를 할 수 없어요.</li>
       <li><b>저장 공간 자동 삭제 방지 요청</b>: 브라우저가 기록을 임의로 지우지 않도록 요청해요.</li></ul>
@@ -3874,7 +3876,7 @@ async function exportJSON(){
 let BK_READY = null, BK_AT = 0, BK_BUSY = null;
 async function prepBackup(){            // 설정을 열 때 미리 만들어 두면, 📤 를 누르자마자 보내기 창이 떠요
   if(BK_BUSY) return BK_BUSY;
-  BK_BUSY = (async()=>{ try{ BK_READY = new File([await buildBackup()], `베이식Life-백업-${today()}.txt`, {type:'text/plain'}); BK_AT = Date.now(); } catch(e){ BK_READY = null; } finally { BK_BUSY = null; } })();
+  BK_BUSY = (async()=>{ try{ BK_READY = new File([await buildBackup()], `베이식Life-백업-${today()}.txt`, {type:'text/plain'}); BK_AT = Date.now(); const z=$('#bkSize'); if(z) z.textContent=(HUB.en?'Backup size: about ':'백업 파일 크기: 약 ')+(BK_READY.size<1048576?Math.max(1,Math.round(BK_READY.size/1024))+'KB':(BK_READY.size/1048576).toFixed(1)+'MB')+(HUB.en?' (only what you wrote or changed)':' (내가 쓰고 바꾼 것만)'); } catch(e){ BK_READY = null; } finally { BK_BUSY = null; } })();
   return BK_BUSY;
 }
 const bkEvery = () => { const v = localStorage.getItem('bn-backup-every'); return v==null ? 7 : +v; };
@@ -3897,6 +3899,7 @@ function backupDue(){
 }
 function backupBannerHTML(){
   const due = backupDue(); if(!due) return '';
+  if(!BK_READY && !BK_BUSY) setTimeout(prepBackup, 1200);   /* 첫 화면 📤 를 누르자마자 보내기 창이 뜨도록 미리 만들어 둬요 */
   return `<div class="bkbar"><div class="bkt"><b>💾 ${due.days==null ? '아직 백업한 적이 없어요' : `마지막 백업이 ${due.days}일 전이에요`}</b>
     <span>기록이 이 기기에만 있어요. 백업 파일을 카톡이나 드라이브로 보내 두세요.</span></div>
     <div class="bkb"><button data-a="share">📤 바로 보내기</button><button class="later" data-a="bksnooze">나중에</button></div></div>`;
@@ -8301,11 +8304,12 @@ HUB.bible={
     for(const k in OPEN_MEMOS){ const m=OPEN_MEMOS[k]; clearTimeout(m._t); await saveMemo(k,m); }
     const ls={}; for(const k of MV_KEYS){ const v=localStorage.getItem(k); if(v!=null) ls[k]=v; }
     // 성경 번역본 본문(tr:…)은 백업에서 빼요: 크고(수십 MB) 다시 받거나 가져오면 되니까요
-    delete ls['mv-trs']; if(ls['mv-tr'] && !/^"?(krv|web|kjv|ben)"?$/.test(ls['mv-tr'])) delete ls['mv-tr'];
+    delete ls['mv-trs']; delete ls['mv-cmts'];   /* 가져온 주석 파일도 빼요: 백업에는 내가 쓴 · 바꾼 것만 */
+    if(ls['mv-tr'] && !/^"?(krv|web|kjv|ben)"?$/.test(ls['mv-tr'])) delete ls['mv-tr'];
     const d=await db();
     const [keys,vals]=await new Promise((res,rej)=>{ const s=d.transaction('kv').objectStore('kv'); const a=s.getAllKeys(), g=s.getAll(); g.onsuccess=()=>res([a.result,g.result]); g.onerror=()=>rej(g.error); });
     const kv=[];
-    for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
+    for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase|cmt):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
   async importData(B){
