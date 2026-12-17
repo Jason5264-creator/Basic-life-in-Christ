@@ -1228,6 +1228,7 @@ body.prtopen{overflow:hidden}
 #appMemo .vrow select{max-width:none!important;font-size:12.5px!important;padding:3px 16px 3px 7px!important;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-position:calc(100% - 9px) 52%,calc(100% - 5px) 52%!important;background-size:4px 4px,4px 4px!important;background-repeat:no-repeat!important}
 @media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
 #appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
+#appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
 #appMemo .dueq{text-align:center;font-size:13px;color:var(--mut);margin:12px 0 -4px}
 #appMemo .plrow{display:flex;align-items:center;gap:8px;margin:12px 0 4px}#appMemo .plrow.on{justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card))}
 #appMemo .plrow .plh{flex:1;min-width:0;text-align:left;border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:1px}#appMemo .plrow .plh b{font-size:15.5px}#appMemo .plrow .plh small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1317,7 +1318,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.179',
+  version:'2.3.180',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3295,7 +3296,7 @@ function guideHTML_EN(back){
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>Review ›</b> at the top right).</li>
       <li><b>📋 Memory plan</b> (the <b>📖 Today · 📅 Review · ⚙️ Plan</b> row at the top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Tap <b>⚙️ Plan</b> to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first). When you open the screen, it starts at today’s first verse.
-      <li><b>📅 Review</b> (same row): verses you mark <b>Memorized</b> come back on a schedule (1 · 3 · 7 · 14 · 30 · 60 · 120 days). A red number shows how many are due today; tap it, and under each verse answer <b>When should this come back?</b> with <b>🙂 I remember</b> or <b>😕 Again</b> (tomorrow). Tap 📅 Review again to stop. It shares the same schedule as the separate memory app.
+      <li><b>📅 Review</b> (same row): each day a few verses are picked from the ones you marked <b>Memorized</b> — <b>🔀 Random</b> or <b>➡️ In order</b> (moving on each day) (not today’s verses). Each tap changes the card below to the next one. Set how many in <b>⚙️ Plan</b> › <b>📅 Review a day</b>; the separate memory app uses the same setting.
         <ul><li><b>List</b>: 60 + 180 · 60 · 180 · My verses.</li>
         <li><b>Range · topics</b>: pick one or more topics (A–E for the 60 verses, 1A–5C for the 180) to go through just those. <b>All</b> uses the whole list.</li>
         <li><b>Pace</b>: <b>2 a day</b> (morning · evening) · <b>2 a day + Sunday review</b> (2 a day Mon–Sat; Sunday has no new verses — review the week’s 12) · <b>1 a day + Sunday review</b> (one a day Mon–Sat; review the week’s 6 on Sunday) · <b>2 a week</b> (the same 2 verses all week, changing on Monday).</li>
@@ -3659,7 +3660,7 @@ function guideHTML(){
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>암송 복습 ›</b>로 가요).</li>
       <li><b>📋 암송 계획표</b>(🃏 성경암송 복습 화면 맨 위 <b>📖 오늘 구절 · 📅 복습 · ⚙️ 계획</b> 줄): 읽기표처럼 날마다 외울 구절을 정해 줘요. <b>⚙️ 계획</b>을 누르면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로). 화면을 열면 오늘 구절의 첫 구절부터 보여요.
-      <li><b>📅 복습</b>(같은 줄): <b>외웠어요</b>를 누른 구절은 잊지 않도록 1 · 3 · 7 · 14 · 30 · 60 · 120일 뒤에 다시 나와요. 오늘 복습할 구절 수가 빨간 숫자로 보이고, 누르면 말씀 아래에 <b>언제 다시 볼까요?</b>가 나오고 <b>🙂 기억해요</b> 또는 <b>😕 다시 볼래요</b>(내일 다시)를 골라요. 📅 복습을 한 번 더 누르면 멈춰요. 따로 쓰는 암송 복습 앱과 같은 일정을 함께 써요.
+      <li><b>📅 복습</b>(같은 줄): <b>외웠어요</b>를 누른 구절 가운데 날마다 몇 구절을 골라요 — <b>🔀 랜덤</b>(섞어서) 또는 <b>➡️ 순서대로</b>(날마다 다음 구절들로)(오늘 구절은 빼요). 누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 하루에 몇 구절을 복습할지는 <b>⚙️ 계획</b>의 <b>📅 하루 복습 구절</b>에서 정하고, 따로 쓰는 암송 복습 앱과 같은 설정을 써요.
         <ul><li><b>목록</b>: 60구절 + 180구절 · 60구절 · 180구절 · 내 구절.</li>
         <li><b>범위 · 주제</b>: 60구절은 A~E, 180구절은 1A~5C처럼 주제를 하나 또는 여러 개 골라 그 범위만 돌 수 있어요. <b>전체</b>는 목록 전부예요.</li>
         <li><b>방식</b>: <b>매일 2구절</b>(아침 · 저녁) · <b>매일 2구절 + 주일 복습</b>(월~토 2구절씩, 주일엔 진도 없이 그 주 12구절을 다시) · <b>매일 1구절 + 주일 복습</b>(월~토 1구절씩, 주일엔 그 주 6구절을 다시) · <b>일주일에 2구절</b>(한 주 내내 같은 2구절, 월요일에 바뀌어요).</li>
@@ -8787,7 +8788,7 @@ if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${v.r}" placeholder="
 const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}<br><span>구절 주소도 누르면 가려지고, 다시 누르면 보여요</span></div></div>`;
 if(S.due){const r=MRV[v.i]||{n:0};h+=`<p class="dueq">🗓 ${PT('언제 다시 볼까요?','When should this come back?')}</p><div class="big due">${B(PT('😕 다시 볼래요','😕 Again')+`<small>${mrl(1)}</small>`,'dgr(0)')}${B(PT('🙂 기억해요','🙂 I remember')+`<small>${mrl(MINT[Math.min((r.n||0)+1,MINT.length-1)])}</small>`,'dgr(1)','on')}</div>`}
-else h+=`${nav3(v)}`+dueInfo(v);
+else h+=`${nav3(v)}`;
 }else{
 h+=`<div class="card">${tag}${S.hr?hr(v):ref}${bd(v,1)}</div>${nav3(v)}<div class="big">${B('새로 가리기','S.seed=Date.now()%1000;R()')}</div>`}
 }
@@ -8853,13 +8854,12 @@ const PLS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},PL0=k=>{try{return l
 const plSrc=()=>PL0('mv-mmsrc')||'all',plGs=()=>{try{const a=JSON.parse(PL0('mv-mmg')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
 const plPace=()=>{const p=PL0('mv-mmpace');return (HUB.MM_PACES||[]).some(x=>x[0]==p)?p:'d2'};
 function plRow(){const P=HUB.mmPlan&&HUB.mmPlan(ptd()),st=HUB.memo.stats(),dn=st['60'].d+st['180'].d+st['U'].d;
-  const pn=P?P.vs.length:0,cv=!S.due&&!S.pl&&S.mode=='card'?deck()[S.pos]:null,tk=P&&cv?P.vs.findIndex(x=>x.i==cv.i):-1;
+  const pn=P?P.vs.length:0,cv=!S.pl&&S.mode=='card'?deck()[S.pos]:null,tk=P&&cv?P.vs.findIndex(x=>x.i==cv.i):-1;
   const codes=P?[...new Set(P.vs.map(v=>v.code))]:[],cs=he(codes.length>3?codes[0]+' … '+codes[codes.length-1]:codes.join(', '));
   const lab=P&&P.kind=='rev'?PT('🔁 주일 복습','🔁 Sunday review'):P&&P.kind=='week'?PT('📖 이번 주 구절','📖 This week'):PT('📖 오늘 구절','📖 Today');
-  mrvLoad();const L=dueL(),k=doneToday(),nx=L.length?null:nextDue();
-  const ds=L.length?PT(L.length+'구절 남았어요',L.length+' to go'):nx?(k?'✅ ':'')+PT('다음 '+mrl(mdd(nx.d))+' '+nx.n+'구절','Next '+mrl(mdd(nx.d))+' · '+nx.n):k?PT('✅ 다 했어요','✅ Done'):PT('아직 없어요','None yet');
+  const RL=rvList(),rn=RL.length,rk=cv?RL.findIndex(x=>x.i==cv.i):-1;
   return `<div class="plrow3"><button class="pt${S.pl||tk>=0?' on':''}"${P?'':' disabled'} onclick="plNext()"><b>${lab}</b><small>${S.pl?Math.min(S.pos+1,pn)+' / '+pn:codes.length?(tk>=0&&pn>1?he(P.vs[tk].code)+' · '+(tk+1)+' / '+pn:cs):PT('구절 없음','No verses')}</small></button>`
-   +`<button class="pt${S.due?' on':L.length?' hot':''}${S.dqi?' sel':''}" onclick="${S.due?'dueEnd()':L.length?'S.dqi=false;dueStart()':'S.dqi=!S.dqi;R()'}"><b>📅 ${PT('복습','Review')}${L.length&&!S.due?` <i class="nb">${L.length}</i>`:''}</b><small>${S.due?PT('남은 '+L.length+(k?' · 한 것 '+k:''),L.length+' left'+(k?' · '+k+' done':'')):ds}</small></button>`
+   +`<button class="pt${rk>=0?' on':''}"${rn?'':' disabled'} onclick="rvNext()"><b>📅 ${PT('복습','Review')}</b><small>${rn?(rk>=0&&rn>1?he(RL[rk].code)+' · '+(rk+1)+' / '+rn:PT(rn+'구절',rn+' verse'+(rn>1?'s':''))):PT('외운 구절 없음','None memorized')}</small></button>`
    +`<button class="pgear${S.plp?' sel':''}" onclick="S.plp=!S.plp;S.plw=4;R()" title="${PT('암송 계획표','Memory plan')}" aria-label="${PT('암송 계획표','Memory plan')}"><b>⚙️</b><small>${PT('계획','Plan')}</small></button></div>`}
 /* ── 📅 복습 일정 — 암송 복습 앱과 같은 기록(rv61 = {구절 번호:{n:단계, d:마지막 복습일, due:다음 복습일}})을 함께 써요
    '외웠어요'를 누른 구절만 일정에 들어가요. 🙂 기억해요 → 간격이 1·3·7·14·30·60·120일로 늘고, 😕 다시 → 내일 다시. */
@@ -8880,7 +8880,7 @@ function dueStart(){mrvLoad();S.pl=false;S.plp=false;S.due=true;S.mode='card';S.
 function dueEnd(){if(!S.due)return;S.due=false;if(S.pp){[S.show,S.pct]=S.pp;S.pp=null}S.pos=S.dp||0;S.rev=false;R()}
 function dgr(ok){const v=deck()[S.pos];if(!v)return;const n=ok?Math.min(((MRV[v.i]||{}).n||0)+1,MINT.length-1):0;
   MRV[v.i]={n,d:mtd(0),due:mtd(ok?MINT[n]:1)};msrv();S.rev=false;S.seed=Date.now()%1000;R()}
-function dueBar(){if(!S.due&&!S.dqi)return '';const L=dueL(),k=doneToday();
+function dueBar(){return '';const L=dueL(),k=doneToday();
   if(S.due)return '';
   if(0)return `<div class="dueb"><span>📅 <b>${PT('오늘 복습','Today’s review')}</b> · ${PT('남은 구절 '+L.length,L.length+' left')}${k?' · '+PT('한 것 '+k,k+' done'):''}</span>${B(PT('끝내기','Finish'),'dueEnd()')}</div>`;
   const nx=nextDue();
@@ -8890,6 +8890,20 @@ function dueDone(){const nx=nextDue(),k=doneToday();return `<div class="card"><p
 function dueInfo(v){const r=MRV[v.i];if(!M[v.i]||!r)return '';const n=mdd(r.due);
   return `<p class="q dui">📅 ${PT('다음 복습','Next review')}: ${n<=0?PT('오늘','today'):mmd(r.due)+' ('+mrl(n)+')'}${r.d?' · '+PT('마지막 복습','last reviewed')+' '+mmd(r.d):''}</p>`}
 /* 📖 오늘 구절: 누를 때마다 아래 카드가 오늘 구절을 차례로 (마지막 다음엔 첫 구절로) */
+/* 📅 복습: 외운 구절 가운데 날마다 몇 구절(mv-rvn, ⚙️ 계획에서 정해요)을 날짜마다 섞어 골라요 — 오늘 구절은 빼요.
+   누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 같은 날엔 같은 구절이에요. */
+const rvN=()=>{const n=+(localStorage.getItem('mv-rvn')||3);return n>=1&&n<=20?n:3};
+function rvList(){const d=ptd(),dn=Math.round(Date.parse(d+'T00:00Z')/864e5),P=HUB.mmPlan&&HUB.mmPlan(ptd()),ex=new Set(P?P.vs.map(x=>x.i):[]);
+  const h=x=>{let a=(dn*2654435761+x*40503)>>>0;a^=a>>>15;a=Math.imul(a,2246822519)>>>0;a^=a>>>13;return a};
+  const L=V.filter(v=>M[v.i]&&!ex.has(v.i)),n=Math.min(rvN(),L.length);
+  if(rvM()=='seq'){const o=((dn*n)%(L.length||1)+(L.length||1))%(L.length||1);return Array.from({length:n},(_,k)=>L[(o+k)%L.length])}   // 순서대로: 날마다 다음 구절들로
+  return L.sort((a,b)=>h(a.i)-h(b.i)).slice(0,n)}
+const rvM=()=>localStorage.getItem('mv-rvm')=='seq'?'seq':'rand';
+function rvMSet(m){try{localStorage.setItem('mv-rvm',m)}catch(e){}R()}
+function rvNext(){const L=rvList();if(!L.length)return;if(S.due)dueEnd();
+  const cv=!S.pl&&S.mode=='card'?deck()[S.pos]:null,k=cv?L.findIndex(x=>x.i==cv.i):-1,v=V.find(x=>x.i==L[(k+1)%L.length].i);if(!v)return;
+  Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,pl:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==v.i));R()}
+function rvNSet(n){try{localStorage.setItem('mv-rvn',String(n))}catch(e){}R()}
 function plNext(){const P=HUB.mmPlan&&HUB.mmPlan(ptd());if(!P||!P.vs.length)return;if(S.pl){plEnd();return}
   const cv=!S.due&&S.mode=='card'?deck()[S.pos]:null,k=cv?P.vs.findIndex(x=>x.i==cv.i):-1,v=V.find(x=>x.i==P.vs[(k+1)%P.vs.length].i);if(!v)return;
   if(S.due)dueEnd();Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,pl:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==v.i));R()}
@@ -8943,6 +8957,7 @@ function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=HUB.memo.groups(src),
   <h3>1. ${PT('목록','List')}</h3><div class="plgrid">${HUB.MM_SRCS.map(([k,ko,e])=>{const n=HUB.memo.list(k).length;return `<button class="${src==k?'on':''}" ${n?'':'disabled'} onclick="plSrcSet('${k}')"><b>${src==k?'✓ ':''}${PT(ko,e)}</b><small>${n?PT(n+'구절',n+' verses'):PT('아직 없어요','None yet')}</small></button>`}).join('')}</div>
   <h3>2. ${PT('범위 · 주제','Range · topics')} <small>${PT('여러 개 고를 수 있어요','pick one or more')}</small></h3><div class="plchips"><button class="${gon.size?'':'on'}" onclick="plGT('')">${PT('전체','All')} <small>${HUB.memo.list(src).length}</small></button>${G.map(x=>`<button class="${gon.has(x.g)?'on':''}" onclick="plGT(${q(x.g)})">${he(gn(x.name))} <small>${x.n}</small></button>`).join('')}</div>
   <h3>3. ${PT('방식','Pace')}</h3><div class="plgrid one">${HUB.MM_PACES.map(([k,ko,e,dk,de])=>`<button class="${pace==k?'on':''}" onclick="plPaceSet('${k}')"><b>${pace==k?'✓ ':''}${PT(ko,e)}</b><small>${PT(dk,de)}</small></button>`).join('')}</div>
+  <div class="plrvn">📅 ${PT('하루 복습 구절','Review a day')} ${[1,2,3,5,7,10].map(n=>`<button class="${rvN()==n?'on':''}" onclick="rvNSet(${n})">${n}</button>`).join('')}<span class="plrvm">${B(PT('🔀 랜덤','🔀 Random'),"rvMSet('rand')",rvM()=='rand')}${B(PT('➡️ 순서대로','➡️ In order'),"rvMSet('seq')",rvM()=='seq')}</span><small>${rvM()=='seq'?PT('외운 구절을 순서대로 날마다 다음 구절들로 (오늘 구절은 빼고)','Your memorized verses in order, moving on each day (not today’s)'):PT('외운 구절 가운데 날마다 섞어서 골라요 (오늘 구절은 빼고)','Picked at random each day from your memorized verses (not today’s)')}</small></div>
   <h3>4. ${PT('오늘 구절 · 주제 순서','Today’s verse · topic order')}</h3>
   ${cv?`<div class="plstart"><button onclick="plAt(${ci-(pace=='d1s'?1:2)})" aria-label="‹">‹</button><label class="plsel"><span><b>📍 ${he(cv.code)} ${he(PTT(cv.t))}</b><small>${he(cv.r)} · ${ci+1} / ${L.length} ▾</small></span><select onchange="plAt(+this.value)">${OG.map(x=>`<optgroup label="${he(gn(x.name)).replace(/"/g,'&quot;')}">${L.map((v,j)=>[v,j]).filter(([v])=>mmG(v)==x.g).map(([v,j])=>`<option value="${j}"${j==ci?' selected':''}>${j+1}. ${he(v.code)} ${he(PTT(v.t))} · ${he(v.r)}${M[v.i]?' ✓':''}</option>`).join('')}</optgroup>`).join('')}</select></label><button onclick="plAt(${ci+(pace=='d1s'?1:2)})" aria-label="›">›</button></div>`:''}
   <p class="q plnote">${PT('‹ › 로 하루치씩 옮기거나 가운데를 눌러 구절을 골라요. 고른 구절이 오늘 구절이 되고 계획표가 거기서부터 이어져요.','Move a day’s verses with ‹ ›, or tap the middle to pick a verse. It becomes today’s verse and the plan continues from it.')}</p>
