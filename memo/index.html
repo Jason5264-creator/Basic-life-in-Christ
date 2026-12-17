@@ -178,7 +178,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.19.0';
+const MEMO_VERSION='1.19.1';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -650,16 +650,20 @@ function plPlan(d){const L=plPL(plSrc(),plGs()),len=L.length;if(!len)return null
   const seen=new Set(),vs=[];for(const k of ks){const j=((k+off)%len+len)%len;if(seen.has(j))continue;seen.add(j);vs.push(L[j])}
   return {kind,pace,vs,L}}
 function plRow(){const P=plPlan(td(0)),dn=V.filter(v=>M[v.i]).length;
-  const pn=P?P.vs.length:0;
+  const pn=P?P.vs.length:0,cv=!S.due&&!S.pl&&S.mode=='card'?deck()[S.pos]:null,tk=P&&cv?P.vs.findIndex(x=>x.i==cv.i):-1;
   const codes=P?[...new Set(P.vs.map(v=>v.code))]:[],cs=he(codes.length>3?codes[0]+' … '+codes[codes.length-1]:codes.join(', '));
   const lab=P&&P.kind=='rev'?T('🔁 주일 복습','🔁 Sunday review'):P&&P.kind=='week'?T('📖 이번 주 구절','📖 This week'):T('📖 오늘 구절','📖 Today');
   const L=dueL(),k=doneToday(),nx=L.length?null:nextDue();
   const ds=L.length?T(L.length+'구절 남았어요',L.length+' to go'):nx?(k?'✅ ':'')+T('다음 '+rl(dd(nx.d))+' '+nx.n+'구절','Next '+rl(dd(nx.d))+' · '+nx.n):k?T('✅ 다 했어요','✅ Done'):T('아직 없어요','None yet');
-  return `<div class="plrow3"><button class="pt${S.pl?' on':''}"${P?'':' disabled'} onclick="${S.pl?'plEnd()':'plGo()'}"><b>${lab}</b><small>${S.pl?Math.min(S.pos+1,pn)+' / '+pn+' · '+T('다시 누르면 끝','tap to finish'):codes.length?cs:T('구절 없음','No verses')}</small></button>`
+  return `<div class="plrow3"><button class="pt${S.pl||tk>=0?' on':''}"${P?'':' disabled'} onclick="plNext()"><b>${lab}</b><small>${S.pl?Math.min(S.pos+1,pn)+' / '+pn:codes.length?(tk>=0&&pn>1?he(P.vs[tk].code)+' · '+(tk+1)+' / '+pn:cs):T('구절 없음','No verses')}</small></button>`
    +`<button class="pt${S.due?' on':L.length?' hot':''}${S.dqi?' sel':''}" onclick="${S.due?'dueEnd()':L.length?'S.dqi=false;dueStart()':'S.dqi=!S.dqi;R()'}"><b>📅 ${T('복습','Review')}${L.length&&!S.due?` <i class="nb">${L.length}</i>`:''}</b><small>${S.due?T('남은 '+L.length+(k?' · 한 것 '+k:''),L.length+' left'+(k?' · '+k+' done':'')):ds}</small></button>`
    +`<button class="pgear${S.plp?' sel':''}" onclick="S.plp=!S.plp;S.plw=4;R()" title="${T('암송 계획표','Memory plan')}" aria-label="${T('암송 계획표','Memory plan')}"><b>⚙️</b><small>${T('계획','Plan')}</small></button></div>`}
 function plSt(L){return {n:L.length,d:L.filter(v=>M[v.i]).length}}
 function plMeter(o){const w=o.n?Math.round(o.d/o.n*100):0;return `<span class="plst"><i style="width:${w}%"></i></span><small>${o.d} / ${o.n}</small>`}
+/* 📖 오늘 구절: 누를 때마다 아래 카드가 오늘 구절을 차례로 (마지막 다음엔 첫 구절로) */
+function plNext(){const P=plPlan(td(0));if(!P||!P.vs.length)return;if(S.pl){plEnd();return}
+  const cv=!S.due&&S.mode=='card'?deck()[S.pos]:null,k=cv?P.vs.findIndex(x=>x.i==cv.i):-1,v=V.find(x=>x.i==P.vs[(k+1)%P.vs.length].i);if(!v)return;
+  if(S.due)dueEnd();Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,pl:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==v.i));R()}
 function plGo(){if(S.due){S.due=false;if(S.pp){[S.show,S.pct]=S.pp;S.pp=null}}S.pl=true;S.nt=false;S.plp=false;S.mode='card';S.dp=S.pos;S.pos=0;S.rev=false;S.ed=false;S.pk=null;R();window.scrollTo(0,0)}
 function plEnd(){if(!S.pl)return;S.pl=false;S.pos=S.dp||0;S.rev=false;R()}
 function plRe(){S.pos=0;R()}
@@ -757,7 +761,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <li>${T('<b>외웠어요</b>를 다시 눌러 표시를 지우면 일정에서도 빠져요. 구절 카드 아래에서 다음 복습 날짜를 볼 수 있어요.','Un-marking <b>Memorized</b> removes the verse from the schedule. The next review date is shown under each verse card.')}</li>
 <li>${T('이미 외운 구절은 처음에 7일에 나눠서 일정에 넣어요. 베이식 Life의 🃏 성경암송 복습 화면과 같은 일정을 함께 써요(어느 쪽에서 복습해도 똑같이 기록돼요).','Verses already memorized are spread over the first 7 days. Basic Life’s 🃏 Scripture memory screen shares the same schedule (review in either place and it counts in both).')}</li></ul>
 <h3>📋 ${T('암송 계획표','Memory plan')}</h3>
-<p>${T('읽기표처럼 날마다 외울 구절을 정해 줘요. 맨 위 한 줄에 <b>📖 오늘 구절</b> · <b>📅 복습</b> · <b>⚙️ 계획</b>이 나란히 있어요. <b>⚙️ 계획</b>을 누르면 계획표가 펼쳐져요. 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, 그 아래에서 계획표를 정해요. 화면을 열면 오늘 구절의 첫 구절부터 보여요. <b>📖 오늘 구절</b>을 누르면 오늘 구절만 카드로 복습해요(한 번 더 누르면 끝나요).','Sets the verses for each day, like a reading plan. The top row holds <b>📖 Today</b> · <b>📅 Review</b> · <b>⚙️ Plan</b>. Tap <b>⚙️ Plan</b> to open the plan: <b>📊 Progress</b> (60 · 180 · My verses, and by topic) is at the top, and you set the plan below. The screen opens at today’s first verse. <b>📖 Today</b> reviews just today’s verses as cards (tap it again to finish).')}</p>
+<p>${T('읽기표처럼 날마다 외울 구절을 정해 줘요. 맨 위 한 줄에 <b>📖 오늘 구절</b> · <b>📅 복습</b> · <b>⚙️ 계획</b>이 나란히 있어요. <b>⚙️ 계획</b>을 누르면 계획표가 펼쳐져요. 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, 그 아래에서 계획표를 정해요. 화면을 열면 오늘 구절의 첫 구절부터 보여요. <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로).','Sets the verses for each day, like a reading plan. The top row holds <b>📖 Today</b> · <b>📅 Review</b> · <b>⚙️ Plan</b>. Tap <b>⚙️ Plan</b> to open the plan: <b>📊 Progress</b> (60 · 180 · My verses, and by topic) is at the top, and you set the plan below. The screen opens at today’s first verse. each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first).')}</p>
 <ul><li>${T('<b>목록</b>(60 · 180 · 내 구절)과 <b>범위 · 주제</b>(60구절 A~E, 180구절 1A~5C — 여러 개 고를 수 있어요)를 골라요.','Pick the <b>list</b> (60 · 180 · My verses) and <b>range · topics</b> (A–E for the 60, 1A–5C for the 180 — one or more).')}</li>
 <li>${T('<b>방식</b>: 매일 2구절 · 매일 2구절 + 주일 복습(주일엔 진도 없이 그 주 12구절) · 매일 1구절 + 주일 복습(그 주 6구절) · 일주일에 2구절(월요일에 바뀌어요).','<b>Pace</b>: 2 a day · 2 a day + Sunday review (no new verses on Sunday — review the week’s 12) · 1 a day + Sunday review (the week’s 6) · 2 a week (changes on Monday).')}</li>
 <li>${T('아래 표에 이번 주부터 날짜별 구절이 보여요. <b>📍 오늘 구절</b> 줄의 ‹ › 로 하루치씩 옮기거나 가운데를 눌러 구절을 골라 오늘 구절을 바꿔요. 주제 순서는 <b>≡</b> 를 꾹 잡고 끌거나 ↑ ↓ 로 바꾸고(<b>원래 순서로</b>도 있어요), 바꿔도 지금 구절에서 이어 가요. <b>1번부터 다시</b>로 처음부터 시작해요.','The plan lists the verses by date from this week. Change today’s verse on the <b>📍</b> row: ‹ › moves a day’s verses, or tap the middle to pick one. Reorder topics by dragging <b>≡</b> or with ↑ ↓ (<b>Original order</b> resets it); it continues from the current verse. <b>Start from #1</b> starts over.')}</li>
