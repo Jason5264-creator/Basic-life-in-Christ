@@ -169,7 +169,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.18.0';
+const MEMO_VERSION='1.18.1';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -580,7 +580,7 @@ function sv(){const v=deck()[S.pos],g=k=>document.getElementById(k).value.trim()
 function rv(){const v=deck()[S.pos];delete X[v.i];delete E[v.i];delete H[v.i];v.r=v.r0;v.t=v.t0;sx();se();sh();S.ed=false;R()}
 function go(k){const n=deck().length;S.ed=false;S.pos=(S.pos+k+n)%n;S.rev=false;R()}
 function tg(i){if(M[i]){delete M[i];delete RV[i]}else{M[i]=1;if(!RV[i])RV[i]={n:0,due:td(1)}}save();srv();R()}
-/* ── 📅 복습 일정 (이 앱만 씀: rv61 = {구절 번호:{n:단계, d:마지막 복습일, due:다음 복습일}}) ──
+/* ── 📅 복습 일정 (베이식 Life 암송 화면과 함께 씀: rv61 = {구절 번호:{n:단계, d:마지막 복습일, due:다음 복습일}}) ──
    '외웠어요'를 누른 구절만 일정에 들어가요. 🙂 기억해요 → 간격이 1·3·7·14·30·60·120일로 늘고, 😕 다시 → 내일 다시. */
 const INT=[1,3,7,14,30,60,120];
 let RV={};try{RV=JSON.parse(localStorage.getItem('rv61')||'{}')||{}}catch(e){}
@@ -746,7 +746,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <ul><li>${T('<b>🙂 기억해요</b>: 다음 복습까지 간격이 1 → 3 → 7 → 14 → 30 → 60 → 120일로 늘어나요.','<b>🙂 I remember</b>: the gap until the next review grows 1 → 3 → 7 → 14 → 30 → 60 → 120 days.')}</li>
 <li>${T('<b>😕 다시 볼래요</b>: 처음부터 다시, 내일 또 나와요.','<b>😕 Again</b>: starts over and comes back tomorrow.')}</li>
 <li>${T('<b>외웠어요</b>를 다시 눌러 표시를 지우면 일정에서도 빠져요. 구절 카드 아래에서 다음 복습 날짜를 볼 수 있어요.','Un-marking <b>Memorized</b> removes the verse from the schedule. The next review date is shown under each verse card.')}</li>
-<li>${T('이미 외운 구절은 처음에 7일에 나눠서 일정에 넣어요. 복습 일정은 이 앱에만 있어요(베이식 Life에는 없어요).','Verses already memorized are spread over the first 7 days. The schedule exists only in this app, not in Basic Life.')}</li></ul>
+<li>${T('이미 외운 구절은 처음에 7일에 나눠서 일정에 넣어요. 베이식 Life의 🃏 성경암송 복습 화면과 같은 일정을 함께 써요(어느 쪽에서 복습해도 똑같이 기록돼요).','Verses already memorized are spread over the first 7 days. Basic Life’s 🃏 Scripture memory screen shares the same schedule (review in either place and it counts in both).')}</li></ul>
 <h3>📋 ${T('암송 계획표','Memory plan')}</h3>
 <p>${T('읽기표처럼 날마다 외울 구절을 정해 줘요. 맨 위 한 줄에 <b>📖 오늘 구절</b> · <b>📅 복습</b> · <b>⚙️ 계획</b>이 나란히 있어요. <b>⚙️ 계획</b>을 누르면 계획표가 펼쳐져요. 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, 그 아래에서 계획표를 정해요. <b>📖 오늘 구절</b>을 누르면 오늘 구절만 카드로 복습해요(<b>끝내기</b>로 돌아와요).','Sets the verses for each day, like a reading plan. The top row holds <b>📖 Today</b> · <b>📅 Review</b> · <b>⚙️ Plan</b>. Tap <b>⚙️ Plan</b> to open the plan: <b>📊 Progress</b> (60 · 180 · My verses, and by topic) is at the top, and you set the plan below. <b>📖 Today</b> reviews just today’s verses as cards (<b>Finish</b> to go back).')}</p>
 <ul><li>${T('<b>목록</b>(60 · 180 · 내 구절)과 <b>범위 · 주제</b>(60구절 A~E, 180구절 1A~5C — 여러 개 고를 수 있어요)를 골라요.','Pick the <b>list</b> (60 · 180 · My verses) and <b>range · topics</b> (A–E for the 60, 1A–5C for the 180 — one or more).')}</li>
