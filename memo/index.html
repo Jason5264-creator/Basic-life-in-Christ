@@ -140,6 +140,17 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #appMemo .pld.sun>em{color:#c0392b}#appMemo .pld.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}#appMemo .pld>div{flex:1;min-width:0}
 #appMemo .plv{display:block;cursor:pointer}#appMemo .plv small{color:var(--mut)}#appMemo .pld summary{cursor:pointer;font-weight:600}
 #appMemo .plli{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}#appMemo .plli .no{min-width:26px;text-align:right;color:var(--mut);font-size:12px}#appMemo .plli.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}
+#appMemo .plstart{display:flex;align-items:stretch;gap:6px}#appMemo .plstart>button{flex:none;width:42px;border-radius:12px;font-size:20px;font-weight:800;padding:0}
+#appMemo .plsel{flex:1;min-width:0;position:relative;border:1.5px solid var(--ac);border-radius:12px;background:var(--card);padding:7px 10px;display:block;cursor:pointer}
+#appMemo .plsel span{display:flex;flex-direction:column}#appMemo .plsel b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#appMemo .plsel small{font-size:12px}
+#appMemo .plsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#appMemo .plord{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#appMemo .plor{display:flex;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid var(--line);background:var(--card);font-size:14px}#appMemo .plor:first-child{border-top:0}
+#appMemo .plor .no{min-width:20px;text-align:right;color:var(--mut);font-size:12px}#appMemo .plor .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appMemo .plor button{flex:none;width:32px;height:30px;padding:0;border-radius:9px;font-size:14px}#appMemo .plor button:disabled{opacity:.3}
+#appMemo .plgrip{flex:none;width:34px;height:30px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#appMemo .plor.drag{background:color-mix(in srgb,var(--ac) 14%,var(--card));box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative;z-index:2}
+#appMemo .pllink{border:0;background:none;padding:0 2px;color:var(--ac);font-weight:700;font-size:12.5px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -150,7 +161,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.16.0';
+const MEMO_VERSION='1.17.0';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -604,9 +615,13 @@ const plGN=v=>v.sr=='180'?v.code.slice(0,2)+' '+sec(v):v.sr=='U'?cn(v.c):v.c+' '
 function plList(src,gs){const L=src=='60'||src=='180'||src=='U'?V.filter(v=>v.sr==src):V.filter(v=>v.sr=='60').concat(V.filter(v=>v.sr=='180'));
   if(!gs||!gs.length)return L;const G=new Set(gs),F=L.filter(v=>G.has(plG(v)));return F.length?F:L}
 function plGroups(src){const m=new Map();for(const v of plList(src)){const g=plG(v);if(!m.has(g))m.set(g,{g,name:plGN(v),n:0});m.get(g).n++}return [...m.values()]}
+/* 복습표 순서: 고른 주제(없으면 전체)를 내가 정한 주제 순서(mv-mmgo — 베이식 Life와 같아요)대로 */
+function plOG(src,gs){const G=plGroups(src),sel=gs&&gs.length?G.filter(x=>gs.includes(x.g)):[],A=sel.length?sel:G;let go=[];try{go=JSON.parse(PL0('mv-mmgo')||'[]')}catch(e){}if(!Array.isArray(go))go=[];
+  const k=x=>{const i=go.indexOf(x.g);return i<0?1e6+A.indexOf(x):i};return A.slice().sort((a,b)=>k(a)-k(b))}
+function plPL(src,gs){const base=plList(src);return plOG(src,gs).flatMap(x=>base.filter(v=>plG(v)==x.g))}
 const plDn=d=>Math.round(Date.parse(d+'T00:00Z')/864e5),plNS=N=>N-Math.floor((N+3)/7),plWk=N=>Math.floor((N-4)/7),plSun=N=>((N-3)%7+7)%7===0;
 const plAdd=(d,n)=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-function plPlan(d){const L=plList(plSrc(),plGs()),len=L.length;if(!len)return null;
+function plPlan(d){const L=plPL(plSrc(),plGs()),len=L.length;if(!len)return null;
   const pace=plPace(),s=plDn(plStart0()),N=plDn(d),off=plOff();let kind='day',ks;
   if(pace=='w2'){const w=plWk(N)-plWk(s);ks=[2*w,2*w+1];kind='week'}
   else if(pace=='d2'){const k=N-s;ks=[2*k,2*k+1]}
@@ -629,8 +644,26 @@ function plGT(g){let a=plGs();a=!g?[]:a.includes(g)?a.filter(x=>x!=g):a.concat(g
 function plPaceSet(p){const P=plPlan(td(0)),j=P&&P.vs[0]?P.L.indexOf(P.vs[0]):0;PLS('mv-mmpace',p);PLS('mv-mmstart',td(0));PLS('mv-mmoff',String(Math.max(0,j)));plRe()}   // 방식을 바꿔도 지금 구절부터
 function plFrom(j){PLS('mv-mmstart',td(0));PLS('mv-mmoff',String(j));S.plp=false;plGo()}
 function plOpen(i){S.plp=false;pick(i)}
+function plAt(j){const n=plPL(plSrc(),plGs()).length;if(!n)return;j=((j%n)+n)%n;PLS('mv-mmstart',td(0));PLS('mv-mmoff',String(j));S.pos=0;R()}   // 📍 오늘 구절 바꾸기 (복습표는 펼친 채로)
+function plKeep(cur){const L=plPL(plSrc(),plGs()),j=cur==null?0:Math.max(0,L.findIndex(v=>v.i==cur));PLS('mv-mmstart',td(0));PLS('mv-mmoff',String(j));R()}
+function plSaveOrder(keys){const P=plPlan(td(0)),cur=P&&P.vs[0]?P.vs[0].i:null;let go=[];try{go=JSON.parse(PL0('mv-mmgo')||'[]')}catch(e){}if(!Array.isArray(go))go=[];
+  PLS('mv-mmgo',JSON.stringify(keys.concat(go.filter(g=>!keys.includes(g)))));plKeep(cur)}   // 순서를 바꿔도 지금 구절에서 이어 가요
+function plMv(k,d){const a=plOG(plSrc(),plGs()).map(x=>x.g),t=k+d;if(t<0||t>=a.length)return;[a[k],a[t]]=[a[t],a[k]];plSaveOrder(a)}
+function plOrdReset(){const P=plPlan(td(0)),cur=P&&P.vs[0]?P.vs[0].i:null;PLS('mv-mmgo','[]');plKeep(cur)}
+/* ≡ 끌어서 주제 순서 바꾸기 */
+(()=>{let dg=null;
+  document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#appMemo .plgrip');if(!g)return;const row=g.closest('.plor');if(!row)return;e.preventDefault();
+    dg={row,box:row.parentElement};row.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(x){}},true);
+  document.addEventListener('pointermove',e=>{if(!dg)return;e.preventDefault();let before=null;
+    for(const r of dg.box.querySelectorAll('.plor')){if(r===dg.row)continue;const b=r.getBoundingClientRect();if(e.clientY<b.top+b.height/2){before=r;break}}
+    if(before!==dg.row.nextElementSibling||!before)dg.box.insertBefore(dg.row,before);
+    if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-60)scrollBy(0,12)},{capture:true,passive:false});
+  const end=()=>{if(!dg)return;const keys=[...dg.box.querySelectorAll('.plor')].map(r=>r.dataset.g);dg.row.classList.remove('drag');dg=null;plSaveOrder(keys)};
+  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+})();
 function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=plGroups(src),gon=new Set(gs.filter(g=>G.some(x=>x.g==g)));
-  const L=plList(src,gs),P=plPlan(td(0)),cur=new Set(P?P.vs.map(v=>v.i):[]),today=td(0);
+  const L=plPL(src,gs),P=plPlan(td(0)),cur=new Set(P?P.vs.map(v=>v.i):[]),today=td(0),OG=plOG(src,gs);
+  const ci=P&&P.vs[0]?Math.max(0,L.indexOf(P.vs[0])):0,cv=L[ci],stp=pace=='d1s'?1:2;
   const WD=HUB.en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
   const mdd=x=>{const t=new Date(x+'T00:00');return (t.getMonth()+1)+'/'+t.getDate()};
   const q=x=>he(JSON.stringify(x));
@@ -652,11 +685,14 @@ function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=plGroups(src),gon=new
   <h3>1. ${T('목록','List')}</h3><div class="plgrid">${PL_SRCS.map(([k,ko,e])=>{const n=plList(k).length;return `<button class="${src==k?'on':''}" ${n?'':'disabled'} onclick="plSrcSet('${k}')"><b>${src==k?'✓ ':''}${T(ko,e)}</b><small>${n?T(n+'구절',n+' verses'):T('아직 없어요','None yet')}</small></button>`}).join('')}</div>
   <h3>2. ${T('범위 · 주제','Range · topics')} <small>${T('여러 개 고를 수 있어요','pick one or more')}</small></h3><div class="plchips"><button class="${gon.size?'':'on'}" onclick="plGT('')">${T('전체','All')} <small>${plList(src).length}</small></button>${G.map(x=>`<button class="${gon.has(x.g)?'on':''}" onclick="plGT(${q(x.g)})">${he(x.name)} <small>${x.n}</small></button>`).join('')}</div>
   <h3>3. ${T('방식','Pace')}</h3><div class="plgrid one">${PL_PACES.map(([k,ko,e,dk,de])=>`<button class="${pace==k?'on':''}" onclick="plPaceSet('${k}')"><b>${pace==k?'✓ ':''}${T(ko,e)}</b><small>${T(dk,de)}</small></button>`).join('')}</div>
-  <h3>4. ${T('복습표','Plan')} <small>${T(L.length+'구절',L.length+' verses')}</small></h3>
-  <p class="q" style="text-align:left;font-size:12.5px;margin:0">${T('구절을 누르면 그 구절 카드로 가요. 끝까지 가면 처음부터 다시 돌아요.','Tap a verse to go to its card. After the last verse it starts over.')}</p>${tb}
-  <div class="big" style="margin-top:10px">${B(T('4주 더 보기','Show 4 more weeks'),'S.plw=(S.plw||4)+4;R()')}${B(T('1번부터 다시','Start from #1'),'plFrom(0)')}</div>
-  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">${T('순서 — 오늘 구절 바꾸기','Order — change today’s verse')}</summary><p class="q" style="text-align:left;font-size:12.5px;margin:4px 0">${T('구절을 누르면 오늘부터 그 구절로 이어 가요.','Tap a verse to continue from it starting today.')}</p>
-  ${L.map((v,j)=>`<div class="plli${cur.has(v.i)?' on':''}" onclick="plFrom(${j})"><span class="no">${j+1}</span><span style="flex:1"><b>${v.code}</b> ${he(tt(v.t))} <small style="color:var(--mut)">${he(rf(v.r))}${M[v.i]?' ✓':''}</small></span></div>`).join('')}</details>
+  <h3>4. ${T('오늘 구절 · 주제 순서','Today’s verse · topic order')}</h3>
+  ${cv?`<div class="plstart"><button onclick="plAt(${ci-stp})" aria-label="‹">‹</button><label class="plsel"><span><b>📍 ${cv.code} ${he(tt(cv.t))}</b><small>${he(rf(cv.r))} · ${ci+1} / ${L.length} ▾</small></span><select onchange="plAt(+this.value)">${OG.map(x=>`<optgroup label="${he(x.name)}">${L.map((v,j)=>[v,j]).filter(([v])=>plG(v)==x.g).map(([v,j])=>`<option value="${j}"${j==ci?' selected':''}>${j+1}. ${v.code} ${he(tt(v.t))} · ${he(rf(v.r))}${M[v.i]?' ✓':''}</option>`).join('')}</optgroup>`).join('')}</select></label><button onclick="plAt(${ci+stp})" aria-label="›">›</button></div>`:''}
+  <p class="q plnote">${T('‹ › 로 하루치씩 옮기거나 가운데를 눌러 구절을 골라요. 고른 구절이 오늘 구절이 되고 복습표가 거기서부터 이어져요.','Move a day’s verses with ‹ ›, or tap the middle to pick a verse. It becomes today’s verse and the plan continues from it.')}</p>
+  ${OG.length>1?`<div class="plord">${OG.map((x,k)=>`<div class="plor" data-g="${he(x.g)}"><span class="no">${k+1}</span><span class="nm">${he(x.name)} <small>${x.n}</small></span><button onclick="plMv(${k},-1)" ${k?'':'disabled'} aria-label="↑">↑</button><button onclick="plMv(${k},1)" ${k<OG.length-1?'':'disabled'} aria-label="↓">↓</button><span class="plgrip" aria-label="${T('끌어서 옮기기','Drag to move')}">≡</span></div>`).join('')}</div>
+  <p class="q plnote">${T('≡ 를 꾹 잡고 위아래로 끌거나 ↑ ↓ 로 주제 순서를 바꿔요. 지금 구절에서 이어 가요.','Drag ≡ up or down, or use ↑ ↓, to change the topic order. It continues from the current verse.')} <button class="pllink" onclick="plOrdReset()">${T('원래 순서로','Original order')}</button></p>`:''}
+  <h3>5. ${T('복습표','Plan')} <small>${T(L.length+'구절',L.length+' verses')}</small></h3>
+  <p class="q plnote">${T('구절을 누르면 그 구절 카드로 가요. 끝까지 가면 처음부터 다시 돌아요.','Tap a verse to go to its card. After the last verse it starts over.')}</p>${tb}
+  <div class="big" style="margin-top:10px">${B(T('4주 더 보기','Show 4 more weeks'),'S.plw=(S.plw||4)+4;R()')}${B(T('1번부터 다시','Start from #1'),'plAt(0)')}</div>
   <div class="big" style="margin-top:10px">${B(T('닫기','Close'),'S.plp=false;R()')}</div></div>`}
 function dueInfo(v){const r=RV[v.i];if(!M[v.i]||!r)return '';const n=dd(r.due);
   return `<p class="q dui">📅 ${T('다음 복습','Next review')}: ${n<=0?T('오늘','today'):md(r.due)+' ('+rl(n)+')'}${r.d?' · '+T('마지막 복습','last reviewed')+' '+md(r.d):''}</p>`}
@@ -700,7 +736,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <p>${T('읽기표처럼 날마다 외울 구절을 정해 줘요. 맨 위 <b>📋 암송 복습표 ▾</b>를 누르면 펼쳐져요. 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, 그 아래에서 복습표를 정해요. 옆의 <b>오늘 구절 보기</b>를 누르면 오늘 구절만 카드로 복습해요(<b>끝내기</b>로 돌아와요).','Sets the verses for each day, like a reading plan. Tap <b>📋 Memory review plan ▾</b> at the top to open it: <b>📊 Progress</b> (60 · 180 · My verses, and by topic) is at the top, and you set the plan below. <b>Today’s verses</b> next to it reviews just today’s verses as cards (<b>Finish</b> to go back).')}</p>
 <ul><li>${T('<b>목록</b>(60 · 180 · 내 구절)과 <b>범위 · 주제</b>(60구절 A~E, 180구절 1A~5C — 여러 개 고를 수 있어요)를 골라요.','Pick the <b>list</b> (60 · 180 · My verses) and <b>range · topics</b> (A–E for the 60, 1A–5C for the 180 — one or more).')}</li>
 <li>${T('<b>방식</b>: 매일 2구절 · 매일 2구절 + 주일 복습(주일엔 진도 없이 그 주 12구절) · 매일 1구절 + 주일 복습(그 주 6구절) · 일주일에 2구절(월요일에 바뀌어요).','<b>Pace</b>: 2 a day · 2 a day + Sunday review (no new verses on Sunday — review the week’s 12) · 1 a day + Sunday review (the week’s 6) · 2 a week (changes on Monday).')}</li>
-<li>${T('아래 표에 이번 주부터 날짜별 구절이 보여요. <b>순서 — 오늘 구절 바꾸기</b>에서 구절을 누르면 오늘부터 그 구절로 이어 가요.','The plan lists the verses by date from this week. Under <b>Order — change today’s verse</b>, tap a verse to continue from it starting today.')}</li>
+<li>${T('아래 표에 이번 주부터 날짜별 구절이 보여요. <b>📍 오늘 구절</b> 줄의 ‹ › 로 하루치씩 옮기거나 가운데를 눌러 구절을 골라 오늘 구절을 바꿔요. 주제 순서는 <b>≡</b> 를 꾹 잡고 끌거나 ↑ ↓ 로 바꾸고(<b>원래 순서로</b>도 있어요), 바꿔도 지금 구절에서 이어 가요. <b>1번부터 다시</b>로 처음부터 시작해요.','The plan lists the verses by date from this week. Change today’s verse on the <b>📍</b> row: ‹ › moves a day’s verses, or tap the middle to pick one. Reorder topics by dragging <b>≡</b> or with ↑ ↓ (<b>Original order</b> resets it); it continues from the current verse. <b>Start from #1</b> starts over.')}</li>
 <li>${T('베이식 Life 첫 화면 🃏 오늘의 암송과 같은 설정이라, 한쪽에서 바꾸면 다른 쪽도 같이 바뀌어요(같은 폰 · 같은 브라우저일 때).','It shares its settings with the 🃏 memory verse card on the Basic Life home screen, so changing one changes the other (on the same phone and browser).')}</li></ul>
 <h3>❓ ${T('사용법','How to use')}</h3><ul>
 <li>${T('위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>로 목록을 열고 구절을 골라요.','Open a list with <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top and pick a verse.')}</li>
