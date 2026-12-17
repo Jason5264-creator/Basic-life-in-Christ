@@ -335,6 +335,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .lib details.now summary{color:var(--navy)}
 #appNote .gpc{--c:#2f6f5e;border-left:4px solid #2f6f5e}
 #appNote .gpc .gpgoal{margin-top:8px;font-size:16px;font-weight:700;line-height:1.5;white-space:pre-line;cursor:pointer}
+#appNote .gpc .gphl{display:flex;gap:14px;align-items:center;flex:none}
 #appNote .gpc .gpmeta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--mut)}
 #appNote .gpc .gpmeta b{color:#2f6f5e}
 #appNote .gpc .gpbar{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}#appNote .gpc .gpbar i{display:block;height:100%;background:#2f6f5e;border-radius:3px}
@@ -1260,7 +1261,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.162',
+  version:'2.3.163',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2571,7 +2572,7 @@ function gpItems(T){ return (T.items||[]).filter(x=>x&&((x.g||'').trim()||(x.w||
 function gpCardHTML(){
   if(gpHidden()) return '';
   const G=gpAll(), p=gpCur(G), en=HUB.en;
-  const head=`<div class="row between"><div class="ctitle" style="margin:0">🎯 ${en?'My growth plan':'나의 성장 계획'}</div>${p?`<button class="plink" data-a="gp">${en?'Open':'열기'} ›</button>`:''}</div>`;
+  const head=`<div class="row between"><div class="ctitle" style="margin:0">🎯 ${en?'My growth plan':'나의 성장 계획'}</div>${p?`<div class="gphl"><button class="plink" data-a="gp" data-v="one">📄 ${en?'One page':'한 장 보기'}</button><button class="plink" data-a="gp">${en?'Open':'열기'} ›</button></div>`:''}</div>`;
   if(!p) return `<div class="card gpc" data-noi18n>${head}<div class="small mut mt">${en?'Write your <b>OAT</b> (objectives · activities · timetable in six areas) and <b>Training Objective (TO)</b> and see them here every day.':'<b>OAT 표</b>(여섯 영역의 목표 · 활동 · 일정)와 <b>훈련 목표(TO)</b>를 적어 두면 여기서 날마다 볼 수 있어요.'}</div>
     <div class="row mt" style="gap:8px"><button class="btn primary" style="flex:1" data-a="gp" data-v="new">✍️ ${en?'Make a plan':'계획 세우기'}</button><button class="btn" data-a="gphide">${en?'Hide':'숨기기'}</button></div></div>`;
   const T=p.to||{}, d=today(); let dd='';
@@ -2587,7 +2588,7 @@ function gpCardHTML(){
   return h+`</div>`;
 }
 
-function gpOpen(v){ GPV.pr=false; const G=gpAll(); if(v==='new'||!G.list.length){ const p=gpNew(); G.list.unshift(p); G.cur=p.id; gpSave(G); } GPV.tab='oat';   // 열 때는 늘 📋 OAT부터
+function gpOpen(v){ GPV.pr=false; const G=gpAll(); if(v==='new'||!G.list.length){ const p=gpNew(); G.list.unshift(p); G.cur=p.id; gpSave(G); } GPV.tab=v==='one'?'one':'oat';   // 열 때는 늘 📋 OAT부터 (📄 한 장 보기 버튼은 한 장 보기로)
   GPV.delAsk=false; openSheet(gpHTML()); }
 function gpRender(){ const sh=$('#sheet'), y=sh.scrollTop; sh.innerHTML=gpHTML(); sh.scrollTop=y; }
 function gpHTML(){
@@ -3244,7 +3245,7 @@ function guideHTML_EN(back){
       <li>Prayers other than Praise · Confession · Thanksgiving (Intercession, Petition or untagged) have <b>🙌 Answered prayer</b>: check it to add the date answered, and write how God answered in the <b>Answer</b> box.</li>
       <li>Filter the journal with the tag chips (<b>All · Praise · Confession · Thanksgiving · Intercession · Petition · No tag</b>) and <b>All / Praying / Answered</b>, or use 🔍 search. Tap an entry to open and edit it.</li>
       <li>On the home screen, <b>🙏 Latest prayer</b> appears below the <b>M’Cheyne plan</b>. Tap it to open that prayer, or <b>Prayer journal ›</b> to see them all.</li>
-      <li><b>🎯 My growth plan</b>: on the home screen, right below today’s verse (above the memory-verse card), tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. Make a plan for each period and pick it from the list at the top. The <b>📄 One page</b> tab shows the OAT and TO together like the paper forms, with the period, D-day, a progress bar and how many items are done at the top (side by side when the phone is turned sideways, or on a tablet or computer); <b>🖨 Print this page</b> below prints it on one A4 landscape page or saves a PDF. Tap <b>🖨</b> at the top right and choose <b>OAT + TO together</b> (side by side on one A4 landscape page), <b>OAT only</b> or <b>TO only</b>, to print or save as a PDF. For one form choose <b>Full A4</b> (portrait) or <b>Half A4 ✂️</b> (left half of a landscape sheet — cut along the dashed line for A5). Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
+      <li><b>🎯 My growth plan</b>: on the home screen, right below today’s verse (above the memory-verse card), tap <b>✍️ Make a plan</b> to fill in two personal training forms. <b>📋 OAT</b>: for each of six areas — spiritual, intellectual, social, physical, ministry, family — write <b>Objectives</b>, <b>Activities</b> and a <b>Timetable</b>, with your team and name at the top. <b>🎯 Training Objective (TO)</b>: trainee, evaluator, training area, objective, promise verse (e.g. Phil 4:13 — the text appears as you type), training period, and rows of Category · What & How · When · Evaluation (➕ Add a row · ✕ remove). Everything saves as you type. The home card then shows your objective, period (D-day and a progress bar), promise verse and <b>To do</b> items — tap the circle to mark one done. <b>📄 One page</b> at the top right of the card opens the one-page view directly. Make a plan for each period and pick it from the list at the top. The <b>📄 One page</b> tab shows the OAT and TO together like the paper forms, with the period, D-day, a progress bar and how many items are done at the top (side by side when the phone is turned sideways, or on a tablet or computer); <b>🖨 Print this page</b> below prints it on one A4 landscape page or saves a PDF. Tap <b>🖨</b> at the top right and choose <b>OAT + TO together</b> (side by side on one A4 landscape page), <b>OAT only</b> or <b>TO only</b>, to print or save as a PDF. For one form choose <b>Full A4</b> (portrait) or <b>Half A4 ✂️</b> (left half of a landscape sheet — cut along the dashed line for A5). Plans are included in backups. Don’t need the card? Tap <b>Hide</b>; show it again in ⚙️ Settings › 🎯 My growth plan.</li>
       <li>Under <b>📷 Photos</b>, <b>📸 Camera</b> or <b>+ Add photos</b> you can keep photos of the people you pray for, prayer notes, or answers to prayer.</li></ul>`)}
   ${sec('🤝','Fellowship · Witness · Discipleship',`
     <ul><li><b>Fellowship</b>: who you were with, place · group, the Word you shared, what you talked about. Add photos with <b>📷 Photos › 📸 Camera</b> or <b>+ Add photos</b>.</li>
@@ -3593,7 +3594,7 @@ function guideHTML(){
       <li>찬양 · 자백 · 감사가 아닌 기도(중보 · 간구 · 태그 없음)에는 <b>🙌 기도 응답</b>이 있어요. 체크하면 응답 날짜가 나오고, <b>응답 내용</b> 칸에 어떻게 응답하셨는지 적어요.</li>
       <li>기도노트 위의 태그 칩(<b>전체 · 찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없음</b>)과 <b>모두 / 기도 중 / 응답받음</b>으로 골라 보고, 🔍 검색으로 찾을 수 있어요. 기록을 누르면 바로 열려 고칠 수 있어요.</li>
       <li>첫 화면 <b>맥체인 읽기표</b> 아래에 <b>🙏 최근 기도노트</b>가 보여요. 누르면 그 기도가 열리고, <b>기도노트 ›</b>로 전체를 볼 수 있어요.</li>
-      <li><b>🎯 나의 성장 계획</b>: 첫 화면 오늘의 말씀 바로 아래(암송 카드 위) 카드에서 <b>✍️ 계획 세우기</b>를 누르면 개인 훈련 계획표 두 가지를 적을 수 있어요. <b>📋 OAT</b>는 영적 · 지적 · 사회적 · 신체적 · 사역적 · 가정적 여섯 영역마다 <b>Objectives</b>(목표) · <b>Activities</b>(활동) · <b>Timetable</b>(일정)을 적고, 맨 위에 팀명 · 작성자를 적어요. <b>🎯 훈련 목표(TO)</b>는 훈련자 · 평가자 · 훈련영역 · 훈련목표 · 약속의 말씀(예: 빌 4:13 — 적으면 본문이 바로 나와요) · 훈련기간과, 훈련내용 줄마다 구분 · What & How · When · Evaluation을 적어요(➕ 줄 추가 · ✕ 줄 지우기). 적는 대로 저절로 저장돼요. 그러면 첫 화면 카드에 훈련목표 · 기간(D-day와 진행 막대) · 약속의 말씀 · <b>할 일</b>이 보이고, 할 일 앞 동그라미를 누르면 완료로 표시돼요. 계획은 기간마다 여러 개 만들어 위의 목록에서 골라 볼 수 있어요. <b>📄 한 장 보기</b> 탭을 누르면 OAT와 TO가 종이 양식처럼 한 장에 모여 보이고, 맨 위에 기간 · D-day · 진행 막대 · 완료 수가 나와요(폰을 가로로 돌리거나 태블릿 · PC에서는 두 표가 나란히). 아래 <b>🖨 이 모양 그대로 인쇄</b>를 누르면 A4 가로 한 장으로 인쇄 · PDF 저장돼요. 오른쪽 위 <b>🖨</b>를 누르면 뜨는 창에서 <b>OAT · TO 함께</b>(A4 가로 한 장에 나란히) · <b>OAT만</b> · <b>TO만</b>을 골라 인쇄하거나 PDF로 저장해요. 하나만 뽑을 때는 크기를 <b>A4 한 장 가득</b>(세로) 또는 <b>A4 절반 ✂️</b>(A4 가로 용지 왼쪽 절반, 점선을 따라 자르면 A5)로 골라요. 백업 파일에도 들어가요. 카드가 필요 없으면 <b>숨기기</b>를 누르고, ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요.</li>
+      <li><b>🎯 나의 성장 계획</b>: 첫 화면 오늘의 말씀 바로 아래(암송 카드 위) 카드에서 <b>✍️ 계획 세우기</b>를 누르면 개인 훈련 계획표 두 가지를 적을 수 있어요. <b>📋 OAT</b>는 영적 · 지적 · 사회적 · 신체적 · 사역적 · 가정적 여섯 영역마다 <b>Objectives</b>(목표) · <b>Activities</b>(활동) · <b>Timetable</b>(일정)을 적고, 맨 위에 팀명 · 작성자를 적어요. <b>🎯 훈련 목표(TO)</b>는 훈련자 · 평가자 · 훈련영역 · 훈련목표 · 약속의 말씀(예: 빌 4:13 — 적으면 본문이 바로 나와요) · 훈련기간과, 훈련내용 줄마다 구분 · What & How · When · Evaluation을 적어요(➕ 줄 추가 · ✕ 줄 지우기). 적는 대로 저절로 저장돼요. 그러면 첫 화면 카드에 훈련목표 · 기간(D-day와 진행 막대) · 약속의 말씀 · <b>할 일</b>이 보이고, 할 일 앞 동그라미를 누르면 완료로 표시돼요. 카드 오른쪽 위 <b>📄 한 장 보기</b>를 누르면 바로 한 장 보기로 열려요. 계획은 기간마다 여러 개 만들어 위의 목록에서 골라 볼 수 있어요. <b>📄 한 장 보기</b> 탭을 누르면 OAT와 TO가 종이 양식처럼 한 장에 모여 보이고, 맨 위에 기간 · D-day · 진행 막대 · 완료 수가 나와요(폰을 가로로 돌리거나 태블릿 · PC에서는 두 표가 나란히). 아래 <b>🖨 이 모양 그대로 인쇄</b>를 누르면 A4 가로 한 장으로 인쇄 · PDF 저장돼요. 오른쪽 위 <b>🖨</b>를 누르면 뜨는 창에서 <b>OAT · TO 함께</b>(A4 가로 한 장에 나란히) · <b>OAT만</b> · <b>TO만</b>을 골라 인쇄하거나 PDF로 저장해요. 하나만 뽑을 때는 크기를 <b>A4 한 장 가득</b>(세로) 또는 <b>A4 절반 ✂️</b>(A4 가로 용지 왼쪽 절반, 점선을 따라 자르면 A5)로 골라요. 백업 파일에도 들어가요. 카드가 필요 없으면 <b>숨기기</b>를 누르고, ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요.</li>
       <li>아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 기도하는 사람, 기도 제목 메모, 응답받은 순간을 사진으로 남길 수 있어요.</li></ul>`)}
   ${sec('🤝','교제 · 증거 · 양육',`
     <ul><li><b>교제</b>: 함께한 사람, 장소 · 모임, 나눈 말씀, 나눔 내용. 아래 <b>📷 사진</b>의 <b>📸 찍기</b>나 <b>+ 사진 추가</b>로 함께한 순간을 사진으로 남길 수 있어요.</li>
