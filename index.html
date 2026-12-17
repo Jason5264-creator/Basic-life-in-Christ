@@ -284,37 +284,6 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .mmv{padding:14px 16px 16px;border-radius:20px}
 #appNote .mmhead{border:0;background:none;padding:0;font-family:inherit;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;text-align:left}
 #appNote .mmhead small{font-size:12.5px;font-weight:600;color:var(--mut)}
-#appNote .mmlist .mmsrc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-#appNote .mmlist .mmsrc button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 10px;font-family:inherit;text-align:left;cursor:pointer;color:var(--ink)}
-#appNote .mmlist .mmsrc button b{display:block;font-size:14.5px}
-#appNote .mmlist .mmsrc button small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-#appNote .mmlist .mmsrc button.on{border-color:var(--navy);background:#eef2f8}
-#appNote .mmlist .mmsrc button:disabled{opacity:.5;cursor:default}
-#appNote .mmlist .mmrows{margin-top:8px}
-#appNote .mmlist .mmli{display:flex;align-items:center;gap:10px;padding:9px 6px;border-top:1px solid var(--line);cursor:pointer}
-#appNote .mmlist .mmli .no{min-width:30px;text-align:right;color:var(--mut);font-size:13px}
-#appNote .mmlist .mmli span{flex:1;font-size:14px;line-height:1.4}
-#appNote .mmlist .mmli small{color:var(--mut)}
-#appNote .mmlist .mmli em{font-style:normal;font-size:12.5px;font-weight:800;color:#8a4b12;white-space:nowrap}
-#appNote .mmlist .mmli.am,#appNote .mmlist .mmli.pm{background:#fff6e3;border-radius:10px}
-#appNote .mmlist .mmgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#appNote .mmlist .mmgs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
-#appNote .mmlist .mmgs button small{color:var(--mut);font-weight:600}
-#appNote .mmlist .mmgs button.on{border-color:var(--navy);background:var(--navy);color:#fff}
-#appNote .mmlist .mmgs button.on small{color:#dfe7f3}
-#appNote .mmlist .mmpace{grid-template-columns:1fr}
-#appNote .mmlist .mmplan{margin-top:8px}
-#appNote .mmlist .mmpw{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-top:10px;background:#fff}
-#appNote .mmlist .mmpwh{font-weight:800;font-size:14px;color:var(--navy);padding:2px 2px 6px}
-#appNote .mmlist .mmpwh small{color:var(--mut);font-weight:600}
-#appNote .mmlist .mmpd{display:flex;gap:10px;padding:7px 4px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
-#appNote .mmlist .mmpd>em{font-style:normal;font-weight:800;min-width:56px;color:var(--mut);white-space:nowrap}
-#appNote .mmlist .mmpd.sun>em{color:#c0392b}
-#appNote .mmlist .mmpd.on{background:#fff6e3;border-radius:10px}
-#appNote .mmlist .mmpd>div{flex:1;min-width:0}
-#appNote .mmlist .mmpv{display:block;cursor:pointer;padding:1px 0}
-#appNote .mmlist .mmpv small{color:var(--mut)}
-#appNote .mmlist .mmpd summary{cursor:pointer;font-weight:700}
 #appNote .mmv .mmrev{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(31,58,95,.07);border-radius:12px;padding:7px 10px;font-size:14px}
 #appNote .mmv .mmrevnav{display:flex;align-items:center;gap:6px;white-space:nowrap}
 #appNote .mmv .mmrevnav button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:32px;font-size:18px;font-weight:800;cursor:pointer;color:var(--navy)}
@@ -1235,6 +1204,21 @@ body.prtopen{overflow:hidden}
 @media(prefers-color-scheme:dark){#appMemo{--bg:#17181a;--fg:#ece9e2;--mut:#9a968c;--card:#212326;--line:#363a3e;--ac:#6fc2a8;--acf:#10201b}}
 #memoApp{max-width:560px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
 #appMemo h1{font-size:20px;margin:4px 0}#appMemo small,#appMemo .q{color:var(--mut)}
+#appMemo .plrow{display:flex;align-items:center;gap:8px;margin:12px 0 4px}#appMemo .plrow.on{justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+#appMemo .plrow .plh{flex:1;min-width:0;text-align:left;border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:1px}#appMemo .plrow .plh b{font-size:15.5px}#appMemo .plrow .plh small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appMemo .plrow .plh.on{background:var(--card);color:var(--fg);border-color:var(--ac)}#appMemo .plrow>button:last-child:not(.plh){flex:none}
+#appMemo .plp{min-height:0;margin:8px 0 12px;padding:16px}#appMemo .plp h3{font-size:15px;margin:16px 0 8px}#appMemo .plp h3:first-child{margin-top:0}#appMemo .plp h3 small{color:var(--mut);font-weight:500}#appMemo .plp .plnote{text-align:left!important;font-size:12.5px;margin:6px 0 0!important;padding:0!important}
+#appMemo .plsr{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14px}#appMemo .plsr>span:first-child{flex:0 0 42%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#appMemo .plsr small{flex:none;min-width:58px;text-align:right}
+#appMemo .plst{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}#appMemo .plst i{display:block;height:100%;background:var(--ac);border-radius:4px}
+#appMemo .plgd{margin-top:6px}#appMemo .plgd summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}
+#appMemo .plgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}#appMemo .plgrid.one{grid-template-columns:1fr}
+#appMemo .plgrid button{text-align:left;border-radius:12px;padding:9px 11px}#appMemo .plgrid button b{display:block;font-size:14px}#appMemo .plgrid button small{display:block;font-size:12px;opacity:.75;line-height:1.4;margin-top:2px}
+#appMemo .plchips{display:flex;flex-wrap:wrap;gap:6px}#appMemo .plchips button{font-size:13px;padding:5px 10px}#appMemo .plchips small{opacity:.7}#appMemo .plp button.on small{color:var(--acf)!important;opacity:.85}
+#appMemo .plw{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:8px}#appMemo .plwh{font-weight:700;font-size:14px;color:var(--ac);padding:4px 0}#appMemo .plwh small{color:var(--mut);font-weight:500}
+#appMemo .pld{display:flex;gap:10px;padding:6px 2px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}#appMemo .pld>em{font-style:normal;font-weight:700;min-width:54px;color:var(--mut);white-space:nowrap}
+#appMemo .pld.sun>em{color:#c0392b}#appMemo .pld.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}#appMemo .pld>div{flex:1;min-width:0}
+#appMemo .plv{display:block;cursor:pointer}#appMemo .plv small{color:var(--mut)}#appMemo .pld summary{cursor:pointer;font-weight:600}
+#appMemo .plli{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}#appMemo .plli .no{min-width:26px;text-align:right;color:var(--mut);font-size:12px}#appMemo .plli.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}
 #appMemo .pg{height:6px;background:var(--line);border-radius:3px;margin:6px 0 2px}#appMemo .pg i{display:block;height:100%;background:var(--ac);border-radius:3px}
 #appMemo .row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 #appMemo button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:18px}
@@ -1297,7 +1281,7 @@ body.prtopen{overflow:hidden}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.170',
+  version:'2.3.171',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2466,45 +2450,7 @@ function mmPlan(d){
 }
 const mmPick = d => { const P=mmPlan(d); return P ? P.vs : null; };
 const MM_SRCS = [['all','60구절 + 180구절','60 + 180 verses'],['60','60구절','60 verses'],['180','180구절','180 verses'],['U','내 구절','My verses']];
-let MMW=4;   // 복습표에 보이는 주 수
-function mmListHTML(){
-  const en=HUB.en, src=mmSrc(), gs=mmGs(), pace=mmPace(), T=(k,e)=>en?e:k, tr=x=>en&&HUB.I18N[x]||x;
-  const L=HUB.memo.list(src,gs).map((v,j,A)=>HUB.memo.info(v,A)), P=mmPlan(S.date), cur=new Set(P?P.vs.map(v=>v.i):[]);
-  const G=HUB.memo.groups(src), gon=new Set(gs.filter(g=>G.some(x=>x.g===g)));
-  const WD=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
-  const md=x=>{ const t=new Date(x+'T00:00'); return `${t.getMonth()+1}/${t.getDate()}`; };
-  const vrow=v=>`<span class="mmpv" data-a="mmpopen" data-v="${v.i}"><b>${esc(v.code)}</b> ${esc(tr(v.t))} <small>${esc(v.r)}${v.done?' ✓':''}</small></span>`;
-  const mon=addDays(S.date, -((new Date(S.date+'T00:00').getDay()+6)%7));
-  let tb='';
-  for(let w=0; w<MMW; w++){
-    const w0=addDays(mon,7*w), w6=addDays(w0,6);
-    tb+=`<div class="mmpw"><div class="mmpwh">${w===0?T('이번 주','This week'):w===1?T('다음 주','Next week'):T(`${w}주 뒤`,`In ${w} weeks`)} <small>${md(w0)}–${md(w6)}</small></div>`;
-    if(pace==='w2'){ const Q=mmPlan(w0); tb+=`<div class="mmpd${w===0?' on':''}"><em>📌 ${T('한 주','All week')}</em><div>${Q?Q.vs.map(vrow).join(''):''}</div></div>`; }
-    else for(let k=0;k<7;k++){ const d=addDays(w0,k), Q=mmPlan(d); if(!Q) continue;
-      const day=new Date(d+'T00:00').getDay();
-      tb+=`<div class="mmpd${d===S.date?' on':''}${day===0?' sun':''}"><em>${md(d)} ${WD[day]}</em><div>${Q.kind==='rev'
-        ? `<details><summary>🔁 ${T(`주일 복습 · 이번 주 ${Q.vs.length}구절`,`Sunday review · ${Q.vs.length} verses`)}</summary>${Q.vs.map(vrow).join('')}</details>`
-        : Q.vs.map(vrow).join('')}</div></div>`; }
-    tb+='</div>';
-  }
-  return `<div class="ehead" style="background:${CATS.word.color}"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📋 ${T('암송 복습표','Memory review plan')}</div></div><div class="ebody mmlist" data-noi18n>
-    <div class="small mut">${T('첫 화면 🃏 오늘의 암송 카드가 이 표대로 구절을 보여 줘요. 목록 · 범위 · 방식을 고르세요.','The Home 🃏 memory verse card follows this plan. Pick the list, range and pace.')}</div>
-    <div class="ctitle mt">1. ${T('목록','List')}</div>
-    <div class="mmsrc">${MM_SRCS.map(([k,ko,e])=>{ const n=HUB.memo.list(k).length;
-      return `<button data-a="mmsrc" data-v="${k}" class="${src===k?'on':''}" ${n?'':'disabled'}><b>${src===k?'✓ ':''}${en?e:ko}</b><small>${n ? T(`${n}구절`,`${n} verses`) : T('아직 없어요 — 성경암송에서 구절 추가','No verses yet — add them in Scripture memory')}</small></button>`; }).join('')}</div>
-    <div class="ctitle mt">2. ${T('범위 · 주제','Range · topics')} <small class="mut">${T('여러 개 고를 수 있어요','pick one or more')}</small></div>
-    <div class="mmgs"><button data-a="mmg" data-v="" class="${gon.size?'':'on'}">${T('전체','All')} <small>${HUB.memo.list(src).length}</small></button>${G.map(x=>`<button data-a="mmg" data-v="${esc(x.g)}" class="${gon.has(x.g)?'on':''}">${esc(x.name.replace(/^(\S+) (.*)$/,(m,c,t)=>c+' '+tr(t)))} <small>${x.n}</small></button>`).join('')}</div>
-    <div class="ctitle mt">3. ${T('방식','Pace')}</div>
-    <div class="mmsrc mmpace">${MM_PACES.map(([k,ko,e,dk,de])=>`<button data-a="mmpace" data-v="${k}" class="${pace===k?'on':''}"><b>${pace===k?'✓ ':''}${en?e:ko}</b><small>${en?de:dk}</small></button>`).join('')}</div>
-    <div class="row between mt"><div class="ctitle" style="margin:0">4. ${T('복습표','Plan')} <small class="mut">${T(`${L.length}구절`,`${L.length} verses`)}</small></div><button class="plink" data-a="mmstart" data-v="0">${T('1번부터 다시','Start from #1')}</button></div>
-    <div class="small mut">${T('구절을 누르면 성경암송에서 그 구절을 열어요. 끝까지 가면 처음부터 다시 돌아요.','Tap a verse to open it in Scripture memory. After the last verse it starts over.')}</div>
-    <div class="mmplan">${tb}</div>
-    <button class="btn full mt" data-a="mmmore">${T('4주 더 보기','Show 4 more weeks')}</button>
-    <details class="mt"><summary class="ctitle" style="display:list-item">${T('순서 — 오늘 구절 바꾸기','Order — change today’s verse')}</summary>
-    <div class="small mut">${T('구절을 누르면 오늘부터 그 구절로 이어 가요.','Tap a verse to continue from it starting today.')}</div>
-    <div class="mmrows">${L.map((v,j)=>`<div class="mmli ${cur.has(v.i)?'am':''}" data-a="mmstart" data-v="${j}"><b class="no">${j+1}</b><span><b>${esc(v.code)} ${esc(tr(v.t))}</b><br><small>${esc(v.r)}${v.done?' · ✓':''}</small></span>${cur.has(v.i)?`<em>${T('오늘','Today')}</em>`:''}</div>`).join('')}</div></details>
-  </div>`;
-}
+HUB.mmPlan = mmPlan; HUB.MM_SRCS = MM_SRCS; HUB.MM_PACES = MM_PACES;   // 📋 암송 복습표는 🃏 성경암송 복습 화면에서 (같은 계산)
 function memoDayHTML(d){
   const P=mmPlan(d); if(!P || !P.vs.length) return '';
   const n=P.vs.length, two=n===2 && P.kind==='day', ix=Math.max(0, Math.min(S.mmi!=null ? S.mmi : (two && mevAuto()==='e' ? 1 : 0), n-1));
@@ -2518,7 +2464,7 @@ function memoDayHTML(d){
   const hid=new Set(W.map((x,k)=>k).sort((a,b)=>hs(v.i*31+a+MMV.seed)-hs(v.i*31+b+MMV.seed)).slice(0,nh));
   const words=W.map((x,k)=>`<span class="w${hid.has(k)?' h':''}" data-a="mmw">${esc(x)}</span>`).join(' ');
   return `<div class="card mmv ${M?'morning':'evening'}" data-noi18n>
-    <div class="row between"><button class="mmhead" data-a="mmlist">🃏 ${en?'Today’s memory verse':'오늘의 암송'} <small>📋 ${en?'Plan':'복습표'} ▾</small></button><button class="plink" data-a="mmopen" data-v="${v.i}">${en?'Review ›':'암송 복습 ›'}</button></div>
+    <div class="row between"><div class="mmhead">🃏 ${en?'Today’s memory verse':'오늘의 암송'}</div><button class="plink" data-a="mmopen" data-v="${v.i}">${en?'Review ›':'암송 복습 ›'}</button></div>
     ${P.kind==='rev'
       ? `<div class="mmrev"><b>🔁 ${en?`Sunday review · this week’s ${n} verses`:`주일 복습 · 이번 주 ${n}구절`}</b><div class="mmrevnav"><button data-a="mmv" data-v="${(ix+n-1)%n}" aria-label="‹">‹</button><span>${ix+1} / ${n}</span><button data-a="mmv" data-v="${(ix+1)%n}" aria-label="›">›</button></div></div>`
       : n===2 ? `<div class="mevtabs mmtabs">${two
@@ -3311,8 +3257,8 @@ function guideHTML_EN(back){
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
-      <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. Tap <b>📋 Plan ▾</b> next to the card title to open the <b>Memory review plan</b>.</li>
-      <li><b>📋 Memory review plan</b>: like a reading plan, it sets the verses for each day.
+      <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory review plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>Review ›</b> at the top right).</li>
+      <li><b>📋 Memory review plan</b> (top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Open it to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; <b>Today’s verses</b> steps through just today’s verses as cards (<b>Finish</b> to go back).
         <ul><li><b>List</b>: 60 + 180 · 60 · 180 · My verses.</li>
         <li><b>Range · topics</b>: pick one or more topics (A–E for the 60 verses, 1A–5C for the 180) to go through just those. <b>All</b> uses the whole list.</li>
         <li><b>Pace</b>: <b>2 a day</b> (morning · evening) · <b>2 a day + Sunday review</b> (2 a day Mon–Sat; Sunday has no new verses — review the week’s 12) · <b>1 a day + Sunday review</b> (one a day Mon–Sat; review the week’s 6 on Sunday) · <b>2 a week</b> (the same 2 verses all week, changing on Monday).</li>
@@ -3674,13 +3620,13 @@ function guideHTML(){
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
-      <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드 제목 옆 <b>📋 복습표 ▾</b>를 누르면 <b>암송 복습표</b>가 열려요.</li>
-      <li><b>📋 암송 복습표</b>: 읽기표처럼 날마다 외울 구절을 정해 줘요.
+      <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 복습표</b>대로 구절을 보여 줘요(오른쪽 위 <b>암송 복습 ›</b>로 가요).</li>
+      <li><b>📋 암송 복습표</b>(🃏 성경암송 복습 화면 맨 위): 읽기표처럼 날마다 외울 구절을 정해 줘요. 펼치면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>오늘 구절 보기</b>를 누르면 오늘 구절만 카드로 넘기며 복습해요(<b>끝내기</b>로 돌아와요).
         <ul><li><b>목록</b>: 60구절 + 180구절 · 60구절 · 180구절 · 내 구절.</li>
         <li><b>범위 · 주제</b>: 60구절은 A~E, 180구절은 1A~5C처럼 주제를 하나 또는 여러 개 골라 그 범위만 돌 수 있어요. <b>전체</b>는 목록 전부예요.</li>
         <li><b>방식</b>: <b>매일 2구절</b>(아침 · 저녁) · <b>매일 2구절 + 주일 복습</b>(월~토 2구절씩, 주일엔 진도 없이 그 주 12구절을 다시) · <b>매일 1구절 + 주일 복습</b>(월~토 1구절씩, 주일엔 그 주 6구절을 다시) · <b>일주일에 2구절</b>(한 주 내내 같은 2구절, 월요일에 바뀌어요).</li>
         <li>주일 복습 날에는 카드에 <b>🔁 주일 복습</b>과 <b>‹ 1 / 12 ›</b>가 보여 그 주 구절을 하나씩 넘겨 가며 복습해요.</li>
-        <li>아래 <b>복습표</b>에 이번 주부터 날짜별 구절이 보이고(<b>4주 더 보기</b>), 구절을 누르면 성경암송에서 열려요. 오늘 구절을 바꾸려면 <b>순서 — 오늘 구절 바꾸기</b>에서 구절을 누르고, <b>1번부터 다시</b>로 처음부터 시작해요. 방식을 바꿔도 지금 구절부터 이어 가요.</li></ul></li>
+        <li><b>복습표</b>에 이번 주부터 날짜별 구절이 보이고(<b>4주 더 보기</b>), 구절을 누르면 성경암송에서 열려요. 오늘 구절을 바꾸려면 <b>순서 — 오늘 구절 바꾸기</b>에서 구절을 누르고, <b>1번부터 다시</b>로 처음부터 시작해요. 방식을 바꿔도 지금 구절부터 이어 가요.</li></ul></li>
       <li><b>🔥 연속 일수</b>: 말씀과 기도를 <u>같은 날 모두</u> 기록한 날이 며칠째 이어지는지 보여줘요. 아래 숫자는 이달의 분야별 기록 수예요.</li>
       <li><b>📅 읽기표</b>: 그날 읽을 본문과 진도. 누르면 바로 성경이 열려요.</li>
       <li><b>최근 7일</b>: 분야별로 기록한 날에 색 점이 찍혀요. 요일을 누르면 그날로 옮겨가요. 표를 <b>좌우로 밀거나 ‹ ›</b>를 누르면 한 주씩 넘어가고, <b>최근으로</b>를 누르면 이번 주로 돌아와요.</li></ul>
@@ -4199,16 +4145,6 @@ document.addEventListener('click', async e => {
     case 'mmhide': { if(!MMV.show){ const P=[100,80,60,40,20]; MMV.pct=P[(P.indexOf(MMV.pct)+1)%P.length]; } MMV.show=false; MMV.seed=Date.now()%1000;
       try{ localStorage.setItem('mv-mmshow','0'); localStorage.setItem('mv-mmpct',MMV.pct); }catch(e){} render(); break; }
     case 'mmopen': HUB.memo && HUB.memo.open(+v); break;
-    case 'mmpopen': closeSheet(); setTimeout(()=>HUB.memo && HUB.memo.open(+v),350); break;
-    case 'mmlist': if(HUB.memo){ MMW=4; openSheet(mmListHTML()); } break;
-    case 'mmsrc': case 'mmg': case 'mmpace': case 'mmmore': {
-      const set=(k,x)=>{ try{ localStorage.setItem(k,x); }catch(e){} };
-      if(a==='mmsrc'){ set('mv-mmsrc',v); set('mv-mmg','[]'); set('mv-mmstart',S.date); set('mv-mmoff','0'); }
-      else if(a==='mmg'){ let g=mmGs(); g = !v ? [] : g.includes(v) ? g.filter(x=>x!==v) : g.concat(v); set('mv-mmg',JSON.stringify(g)); set('mv-mmstart',S.date); set('mv-mmoff','0'); }
-      else if(a==='mmpace'){ const P=mmPlan(S.date), j=P&&P.vs[0] ? P.vs[0].no-1 : 0; set('mv-mmpace',v); set('mv-mmstart',S.date); set('mv-mmoff',String(j)); }   // 방식을 바꿔도 지금 구절부터 이어 가요
-      else MMW+=4;
-      S.mmi=null; { const sh=$('#sheet'), y=sh.scrollTop; sh.innerHTML=mmListHTML(); sh.scrollTop=y; } render(); break; }
-    case 'mmstart': try{ localStorage.setItem('mv-mmstart', S.date); localStorage.setItem('mv-mmoff', String(+v||0)); }catch(e){} S.mmi=0; closeSheet(); break;
     case 'mmbible': HUB.showApp('bible'); HUB.bible.open(v); break;
     case 'mmmed': { const P=mmPick(S.date); if(!P) break; const m=P[+v||0]; if(!m) break;
       const res=HUB.bible && HUB.bible.ready() && HUB.bible.refText(mmRef(m.r), true);
@@ -8796,12 +8732,12 @@ let M={};try{M=JSON.parse(localStorage.getItem('m61')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('m61',JSON.stringify(M))}catch(e){}};
 let S={show:false,hr:false,mode:'card',cat:'*',only:false,shuf:false,dir:0,pct:40,seed:1,pos:0,rev:false,rs:false,lang:2};
 const hs=n=>(n*2654435761)%4093;
-function deck(){let d=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(!S.only||!M[v.i]));if(S.shuf)d.sort((a,b)=>hs(a.i+S.seed)-hs(b.i+S.seed));return d}
+function deck(){if(S.pl){const P=HUB.mmPlan&&HUB.mmPlan(ptd());return P?P.vs.map(x=>V.find(v=>v.i==x.i)).filter(Boolean):[]}let d=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(!S.only||!M[v.i]));if(S.shuf)d.sort((a,b)=>hs(a.i+S.seed)-hs(b.i+S.seed));return d}
 const B=(t,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${t}</button>`;
 function R(){
 const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
 const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
-let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0])).join('')+`</div><h1>성경암송 복습</h1><div class="pg"><i style="width:${done/Math.max(SV.length,1)*100}%"></i></div><small>${done} / ${SV.length} 암송 완료</small>`+lrow();
+let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0]&&!S.pl)).join('')+`</div>`+plRow()+(S.plp?plp():'')+lrow();
 if(S.mode=='notes'){h+=nv()}
 else if(!n){h+=`<div class="card"><p class="q">${S.sr=='U'&&!V.some(v=>v.sr=='U')?'아직 추가한 구절이 없어요. 아래 ⋮ 추가 메뉴 › 구절 추가에서 넣어 보세요.':'표시할 구절이 없어요. 필터를 바꿔 보세요.'}</p></div>`}
 else if(S.mode=='list'){h+=d.map((v,k)=>`<div class="li"><input type="checkbox" ${M[v.i]?'checked':''} onchange="tg(${v.i})"><div onclick="S.mode='card';S.pos=${k};S.rev=false;R()"><b>${v.r}</b><br><small>${v.code} ${v.t}</small></div></div>`).join('')}
@@ -8844,7 +8780,7 @@ function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('✍️ 묵상 기�
 function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${HUB.en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}" style="${TA}height:110px"></textarea><div class="big">${B('기록 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
 function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
-function gt(i){S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
+function gt(i){S.pl=false;S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
 function nv(){const L=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(N[v.i]||[]).length);if(!L.length)return `<div class="card"><p class="q">아직 적은 묵상 기록이 없어요. 카드 아래 ⋮ 추가 메뉴 › 묵상 기록이나 첫 화면 암송 카드의 ✍️ 묵상 기록에서 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
 function ad1(c,t,r,x,e){U.push({i:Math.max(999,...U.map(u=>u.i))+1,c,t,r,x,e,u:1,code:c+'★'})}
 function ap(){const o=[...new Set(['uM',...V.filter(v=>v.sr=='U').map(v=>v.c)])].map(c=>`<option value="${c}">${he(cn(c))}</option>`).join('');return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">구절 추가</div><select id="ac" style="${TA}margin-bottom:6px">${o}</select><input id="ar" placeholder="출처 (예: 요3:16)" style="${TA}margin-bottom:6px"><button onclick="fillAr()" style="margin-bottom:6px">✍️ 출처로 개역개정 본문 채우기</button> <small id="arMsg"></small><input id="at" placeholder="주제 제목 (선택)" style="${TA}margin-bottom:6px"><textarea id="ax" placeholder="한글 본문" style="${TA}height:90px;margin-bottom:6px"></textarea><textarea id="ae" placeholder="NIV 본문 (선택)" style="${TA}height:70px"></textarea><div class="big">${B('구절 추가','av()','on')}</div><div class="tag" style="margin-top:14px">여러 구절 한꺼번에 붙여넣기</div><small>분류 줄(F. 이름), 주제 줄(1. 이름), 「출처 한글본문」 줄, 이어지는 영어 줄 형식을 인식해요.</small><textarea id="abk" style="${TA}height:120px;margin-top:6px"></textarea><div class="big">${B('붙여넣은 구절 추가','ab2()','on')}${B('닫기',`S.ad=false;S.msg='';R()`)}</div><small>${S.msg||''}</small></div>`}
@@ -8869,6 +8805,55 @@ function bw(s,v,z){const W=s.split(' '),n=Math.round(W.length*S.pct/100),hid=new
 /* 📖 본문 고르기: 0 한국어(개역개정) · 1 영어(NIV) · 2 함께 */
 /* ◀ 외웠어요 ▶ */
 function nav3(v){const d=!!M[v.i];return `<div class="nav3"><button class="nv" onclick="go(-1)" aria-label="이전">‹</button><button class="mem${d?' on':''}" onclick="tg(${v.i})">${d?'✨ 외웠어요 ✓':'🌱 외웠어요'}</button><button class="nv" onclick="go(1)" aria-label="다음">›</button></div>`}
+/* 📋 암송 복습표 · 📊 암송 진도 — 첫 화면 🃏 오늘의 암송 카드가 이 표대로 구절을 보여 줘요 (설정 mv-mm…, 계산은 HUB.mmPlan) */
+const PT=(k,e)=>HUB.en?e:k,PTT=x=>HUB.en&&HUB.I18N&&HUB.I18N[x]||x;
+const ptd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pAdd=(d,n)=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const PLS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},PL0=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const plSrc=()=>PL0('mv-mmsrc')||'all',plGs=()=>{try{const a=JSON.parse(PL0('mv-mmg')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const plPace=()=>{const p=PL0('mv-mmpace');return (HUB.MM_PACES||[]).some(x=>x[0]==p)?p:'d2'};
+function plRow(){const P=HUB.mmPlan&&HUB.mmPlan(ptd()),st=HUB.memo.stats(),dn=st['60'].d+st['180'].d+st['U'].d;
+  if(S.pl){const n=P?P.vs.length:0;return `<div class="plrow on"><span>📋 <b>${P&&P.kind=='rev'?PT('주일 복습','Sunday review'):PT('오늘의 암송','Today’s verses')}</b> · ${Math.min(S.pos+1,n)} / ${n}</span>${B(PT('끝내기','Finish'),'plEnd()')}</div>`}
+  const codes=P?[...new Set(P.vs.map(v=>v.code))]:[],lab=P&&P.kind=='rev'?PT('🔁 주일 복습','🔁 Sunday review'):P&&P.kind=='week'?PT('이번 주','This week'):PT('오늘','Today');
+  return `<div class="plrow"><button class="plh${S.plp?' on':''}" onclick="S.plp=!S.plp;S.plw=4;R()"><b>📋 ${PT('암송 복습표','Memory review plan')} ${S.plp?'▴':'▾'}</b><small>${codes.length?lab+' '+he(codes.length>3?codes[0]+' … '+codes[codes.length-1]:codes.join(', '))+' · ':''}${PT('외운 구절 '+dn,dn+' memorized')}</small></button>${P?B(PT('오늘 구절 보기','Today’s verses'),'plGo()','on'):''}</div>`}
+function plGo(){S.pl=true;S.plp=false;S.mode='card';S.dp=S.pos;S.pos=0;S.rev=false;S.ed=false;S.pk=null;S.nt=false;R();window.scrollTo(0,0)}
+function plEnd(){if(!S.pl)return;S.pl=false;S.pos=S.dp||0;S.rev=false;R()}
+function plSrcSet(k){PLS('mv-mmsrc',k);PLS('mv-mmg','[]');PLS('mv-mmstart',ptd());PLS('mv-mmoff','0');S.pos=0;R()}
+function plGT(g){let a=plGs();a=!g?[]:a.includes(g)?a.filter(x=>x!=g):a.concat(g);PLS('mv-mmg',JSON.stringify(a));PLS('mv-mmstart',ptd());PLS('mv-mmoff','0');S.pos=0;R()}
+function plPaceSet(p){const P=HUB.mmPlan(ptd()),j=P&&P.vs[0]?P.vs[0].no-1:0;PLS('mv-mmpace',p);PLS('mv-mmstart',ptd());PLS('mv-mmoff',String(Math.max(0,j)));S.pos=0;R()}   // 방식을 바꿔도 지금 구절부터
+function plFrom(j){PLS('mv-mmstart',ptd());PLS('mv-mmoff',String(j));plGo()}
+function plOpen(i){S.plp=false;pick(i)}
+function plBar(d,n){const w=n?Math.round(d/n*100):0;return `<span class="plst"><i style="width:${w}%"></i></span><small>${d} / ${n}</small>`}
+function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=HUB.memo.groups(src),gon=new Set(gs.filter(g=>G.some(x=>x.g==g)));
+  const L=HUB.memo.list(src,gs),today=ptd(),P=HUB.mmPlan(today),cur=new Set(P?P.vs.map(v=>v.i):[]),st=HUB.memo.stats();
+  const WD=HUB.en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
+  const mdd=x=>{const t=new Date(x+'T00:00');return (t.getMonth()+1)+'/'+t.getDate()},q=x=>he(JSON.stringify(x));
+  const gn=x=>x.replace(/^(\S+) (.*)$/,(m,c,t)=>c+' '+PTT(t));
+  const vr=v=>`<span class="plv" onclick="plOpen(${v.i})"><b>${he(v.code)}</b> ${he(PTT(v.t))} <small>${he(v.r)}${v.done?' ✓':''}</small></span>`;
+  const mon=pAdd(today,-((new Date(today+'T00:00').getDay()+6)%7));let tb='';
+  for(let w=0;w<(S.plw||4);w++){const w0=pAdd(mon,7*w);
+    tb+=`<div class="plw"><div class="plwh">${w==0?PT('이번 주','This week'):w==1?PT('다음 주','Next week'):PT(w+'주 뒤','In '+w+' weeks')} <small>${mdd(w0)}–${mdd(pAdd(w0,6))}</small></div>`;
+    if(pace=='w2'){const Q=HUB.mmPlan(w0);tb+=`<div class="pld${w==0?' on':''}"><em>📌 ${PT('한 주','All week')}</em><div>${Q?Q.vs.map(vr).join(''):''}</div></div>`}
+    else for(let k=0;k<7;k++){const d=pAdd(w0,k),Q=HUB.mmPlan(d);if(!Q)continue;const day=new Date(d+'T00:00').getDay();
+      if(d<(PL0('mv-mmstart')||'')){tb+=`<div class="pld"><em>${mdd(d)} ${WD[day]}</em><div><small>—</small></div></div>`;continue}
+      tb+=`<div class="pld${d==today?' on':''}${day==0?' sun':''}"><em>${mdd(d)} ${WD[day]}</em><div>${Q.kind=='rev'?`<details><summary>🔁 ${PT(`주일 복습 · 이번 주 ${Q.vs.length}구절`,`Sunday review · ${Q.vs.length} verses`)}</summary>${Q.vs.map(vr).join('')}</details>`:Q.vs.map(vr).join('')}</div></div>`}
+    tb+='</div>'}
+  const SR=[['60',PT('60구절','60 verses')],['180',PT('180구절','180 verses')],['U',PT('내 구절','My verses')]];
+  const gd=G.map(x=>{const A=HUB.memo.list(src).filter(v=>mmG(v)==x.g);return {name:x.name,n:A.length,d:A.filter(v=>M[v.i]).length}});
+  return `<div class="card plp">
+  <h3>📊 ${PT('암송 진도','Progress')}</h3>
+  ${SR.filter(([k])=>st[k].n).map(([k,nm])=>`<div class="plsr"><span>${nm}</span>${plBar(st[k].d,st[k].n)}</div>`).join('')}
+  <details class="plgd"><summary>${PT('주제별 진도','By topic')} <small>(${(HUB.MM_SRCS.find(x=>x[0]==src)||[,'',''])[HUB.en?2:1]})</small></summary>${gd.map(x=>`<div class="plsr"><span>${he(gn(x.name))}</span>${plBar(x.d,x.n)}</div>`).join('')}</details>
+  <p class="q plnote">${PT('카드 아래 🌱 외웠어요를 누른 구절이 외운 구절로 세어져요. 첫 화면 🃏 오늘의 암송 카드는 아래 복습표대로 구절을 보여 줘요.','Verses you mark 🌱 Memorized count as memorized. The Home 🃏 memory verse card follows the plan below.')}</p>
+  <h3>1. ${PT('목록','List')}</h3><div class="plgrid">${HUB.MM_SRCS.map(([k,ko,e])=>{const n=HUB.memo.list(k).length;return `<button class="${src==k?'on':''}" ${n?'':'disabled'} onclick="plSrcSet('${k}')"><b>${src==k?'✓ ':''}${PT(ko,e)}</b><small>${n?PT(n+'구절',n+' verses'):PT('아직 없어요','None yet')}</small></button>`}).join('')}</div>
+  <h3>2. ${PT('범위 · 주제','Range · topics')} <small>${PT('여러 개 고를 수 있어요','pick one or more')}</small></h3><div class="plchips"><button class="${gon.size?'':'on'}" onclick="plGT('')">${PT('전체','All')} <small>${HUB.memo.list(src).length}</small></button>${G.map(x=>`<button class="${gon.has(x.g)?'on':''}" onclick="plGT(${q(x.g)})">${he(gn(x.name))} <small>${x.n}</small></button>`).join('')}</div>
+  <h3>3. ${PT('방식','Pace')}</h3><div class="plgrid one">${HUB.MM_PACES.map(([k,ko,e,dk,de])=>`<button class="${pace==k?'on':''}" onclick="plPaceSet('${k}')"><b>${pace==k?'✓ ':''}${PT(ko,e)}</b><small>${PT(dk,de)}</small></button>`).join('')}</div>
+  <h3>4. ${PT('복습표','Plan')} <small>${PT(L.length+'구절',L.length+' verses')}</small></h3>
+  <p class="q plnote">${PT('구절을 누르면 그 구절 카드로 가요. 끝까지 가면 처음부터 다시 돌아요.','Tap a verse to go to its card. After the last verse it starts over.')}</p>${tb}
+  <div class="big" style="margin-top:10px">${B(PT('4주 더 보기','Show 4 more weeks'),'S.plw=(S.plw||4)+4;R()')}${B(PT('1번부터 다시','Start from #1'),'plFrom(0)')}</div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">${PT('순서 — 오늘 구절 바꾸기','Order — change today’s verse')}</summary><p class="q plnote">${PT('구절을 누르면 오늘부터 그 구절로 이어 가요.','Tap a verse to continue from it starting today.')}</p>
+  ${L.map((v,j)=>`<div class="plli${cur.has(v.i)?' on':''}" onclick="plFrom(${j})"><span class="no">${j+1}</span><span style="flex:1"><b>${he(v.code)}</b> ${he(PTT(v.t))} <small>${he(v.r)}${M[v.i]?' ✓':''}</small></span></div>`).join('')}</details>
+  <div class="big" style="margin-top:10px">${B(PT('닫기','Close'),'S.plp=false;R()')}</div></div>`}
 function lrow(){const L=HUB.en?['Korean (KRV)','NIV','Both']:['한국어(개역개정)','영어(NIV)','함께 보기'];return `<div class="lrow" data-noi18n>📖 ${HUB.en?'Text':'본문'}`+L.map((t,k)=>B(t,`S.lang=${k};se2();R()`,S.lang==k)).join('')+`</div>`}
 function bd(v,b){let a=[];if(S.lang!=1||!en(v))a.push([tv(v),'']);if(S.lang!=0&&en(v))a.push([en(v),' en']);return a.map((p,k)=>`<p class="tx${p[1]}">${b?bw(p[0],v,k*7):p[0]}</p>`).join('')}
 function sc(){cats().forEach(c=>{const t=document.getElementById('c'+c).value.trim();if(t)CN[c]=t});sc0();S.ce=false;R()}
@@ -8885,7 +8870,7 @@ function pkp(){const sr=S.pk,L=V.filter(v=>v.sr==sr);if(sr=='U')L.sort((a,b)=>(b
     b+=`<div class="pki${S.sr==sr&&deck()[S.pos]&&deck()[S.pos].i==v.i?' cur':''}" onclick="pick(${v.i})"><span class="pkc">${he(v.code)}</span><div><b>${he(v.t)}</b><small>${he(v.r)}</small></div>${M[v.i]?'<span class="pkm">✓</span>':''}</div>`}
   if(!L.length)b=`<p class="q" style="margin:30px 0">아직 추가한 구절이 없어요.</p><div class="big">${B('구절 추가하러 가기',"S.pk=null;S.ad=true;R();setTimeout(()=>document.getElementById('ar')?.scrollIntoView({block:'center'}),50)",'on')}</div>`;
   return `<div class="pk" onclick="if(event.target==this){S.pk=null;R()}"><div class="pks"><div class="pkh"><b>${nm}</b><small>${L.length}구절 · ${d} 암송 완료</small><button onclick="S.pk=null;R()">✕</button></div><div class="pkb">${b}</div></div></div>`}
-function pick(i){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();
+function pick(i){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,pl:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();
   const c=document.querySelector('#memoApp .card');if(c)window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70)}
 
 /* ── 베이식 Life와 연결 ── */
@@ -8909,7 +8894,7 @@ HUB.memo={
   pick(d,src,start){const L=this.list(src),len=L.length;if(!len)return null;const n=Math.ceil(len/2);
     const k=((Math.round((new Date(d+'T00:00')-new Date((start||'2026-12-11')+'T00:00'))/864e5)%n)+n)%n;
     return [L[2*k%len],L[(2*k+1)%len]].map(v=>this.info(v,L))},
-  open(i,nt){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,nt:!!nt,mn:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();HUB.showApp('memo');window.scrollTo(0,0)},
+  open(i,nt){const v=V.find(x=>x.i==i);if(!v)return;Object.assign(S,{pl:false,sr:v.sr,cat:'*',only:false,shuf:false,mode:'card',ed:false,pk:null,rev:false,nt:!!nt,mn:false});S.pos=Math.max(0,deck().findIndex(x=>x.i==i));R();HUB.showApp('memo');window.scrollTo(0,0)},
   has(r){const n=s=>String(s).replace(/\s/g,'');return U.some(u=>n(u.r)===n(r))},
   add(r,x,e,t){if(this.has(r))return false;ad1('uM',t||'내가 추가한 구절',r,x,e||'');if(!su()){U.pop();rb2();R();return 'full'}rb2();R();return true},   // 'full': 폰 저장 공간이 가득 차 저장 못 함
   notes(i){return (N[i]||[]).slice()},   // ✍️ 묵상 기록: 첫 화면 암송 카드와 암송 복습이 같은 기록(n61)을 씀
