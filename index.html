@@ -451,7 +451,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .ptag{display:inline-block;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700}
 #appNote .plast .pnitem{margin-bottom:0}
 #appNote .plast .pnx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#appNote .mmlinks{display:flex;gap:14px;align-items:center}#appNote .plink{border:0;background:none;color:var(--c);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0}
+#appNote .mmlinks{display:flex;gap:14px;align-items:center}#appNote .mmlinks .mmar{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#f5b800;color:#fff;font-style:normal;font-size:16px;font-weight:900;line-height:1;margin-right:5px;vertical-align:-3px;padding-bottom:2px;box-sizing:border-box}#appNote .mmlinks .plink{white-space:nowrap}#appNote .plink{border:0;background:none;color:var(--c);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0}
 #appNote .pna{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);line-height:1.6;font-size:15px}
 #appNote .clip{border-top:1px solid var(--line);padding:8px 0}
 #appNote .clip:first-child{border-top:0}
@@ -1349,7 +1349,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.192',
+  version:'2.3.193',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2528,11 +2528,11 @@ function memoDayHTML(d){
   if(en){ const t=v.en || (res && res.text); if(t){ txt=t; if(!v.en && res && res.tr) tr=res.tr; } }
   const lab=res && res.label ? res.label : v.r;
   const W=String(txt).split(/\s+/).filter(Boolean), hs=n=>(n*2654435761)%4093;
-  const nh=MMV.show ? 0 : Math.max(1, Math.round(W.length*MMV.pct/100));
+  const nh=0;   // 첫 화면 카드는 보이기 · 가리기 단추 없이 모두 보여요 (낱말을 누르면 그것만 가려요)
   const hid=new Set(W.map((x,k)=>k).sort((a,b)=>hs(v.i*31+a+MMV.seed)-hs(v.i*31+b+MMV.seed)).slice(0,nh));
   const words=W.map((x,k)=>`<span class="w${hid.has(k)?' h':''}" data-a="mmw">${esc(x)}</span>`).join(' ');
   return `<div class="card mmv ${M?'morning':'evening'}" data-noi18n>
-    <div class="row between"><div class="mmhead">🃏 ${en?'Today’s memory verse':'오늘의 암송'}</div><span class="mmlinks"><button class="plink" data-a="mmmd" data-v="${v.i}">🌙 ${en?'Meditate':'묵상'}</button><button class="plink" data-a="mmopen" data-v="${v.i}">${en?'Review ›':'암송 복습 ›'}</button></span></div>
+    <div class="row between"><div class="mmhead">🃏 ${en?'Today’s memory verse':'오늘의 암송'}</div><span class="mmlinks"><button class="plink" data-a="mmmd" data-v="${v.i}">🌙 ${en?'Meditate':'묵상모드'}</button><button class="plink" data-a="mmopen" data-v="${v.i}"><i class="mmar" aria-hidden="true">›</i>${en?'Review':'암송 복습'}</button></span></div>
     ${P.kind==='rev'
       ? `<div class="mmrev"><b>🔁 ${en?`Sunday review · this week’s ${n} verses`:`주일 복습 · 이번 주 ${n}구절`}</b><div class="mmrevnav"><button data-a="mmv" data-v="${(ix+n-1)%n}" aria-label="‹">‹</button><span>${ix+1} / ${n}</span><button data-a="mmv" data-v="${(ix+1)%n}" aria-label="›">›</button></div></div>`
       : n===2 ? `<div class="mevtabs mmtabs">${two
@@ -2540,7 +2540,6 @@ function memoDayHTML(d){
         : `<button data-a="mmv" data-v="0" class="${ix===0?'on':''}">📌 ${en?'This week 1':'이번 주 1'}</button><button data-a="mmv" data-v="1" class="${ix===1?'on':''}">📌 ${en?'This week 2':'이번 주 2'}</button>`}</div>`
       : ''}
     <div class="mmtag">${esc(v.code)} · ${esc(en && HUB.I18N[v.t] || v.t)} <small>· ${v.sr==='60'?(en?'60 verses':'60구절'):(en?'180 verses':'180구절')} ${v.no}/${v.total}${v.done?' · ✓':''}</small></div>
-    <div class="mmeye"><button data-a="mmshow" class="${MMV.show?'on':''}">👁 ${en?'Show':'보이기'}</button><button data-a="mmhide" class="${MMV.show?'':'on'}">🙈 ${en?'Hide':'가리기'}${MMV.show?'':' '+MMV.pct+'%'}</button></div>
     <div class="mmtext">${words}</div>
     <div class="mevref">— <span class="w${S.mmrh?' h':''}" data-a="mmrh">${esc(lab)}</span>${tr?` <small>(${esc(tr)})</small>`:''}</div>
     <div class="mmhint">${en?'Tap a word to hide or show it':'낱말을 누르면 가려지고, 다시 누르면 보여요'}</div>
@@ -3325,7 +3324,7 @@ function guideHTML_EN(back){
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
-      <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap <b>🙈 Hide</b> above the verse to cover some words (tap again: 100 · 80 · 60 · 40 · 20%), and <b>👁 Show</b> to see them all. Tap a word or the reference to hide or show just that. Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>Review ›</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>Review ›</b> at the top right). Tap <b>🌙 Meditate</b> at the top of the card for a dark screen with just the verse (swipe for today’s other verse).</li>
+      <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap a word or the reference to hide or show just that (to practice with words hidden, use <b>Review</b>). Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; the yellow <b>› Review</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>› Review</b> at the top right). Tap <b>🌙 Meditate</b> at the top of the card for a dark screen with just the verse (swipe for today’s other verse).</li>
       <li><b>📋 Memory plan</b> (the <b>📖 Today · 📅 Review · ⚙️ Plan</b> row at the top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Tap <b>⚙️ Plan</b> to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first); with the plan open, it closes the plan and goes straight to the verse. When you open the screen, it starts at today’s first verse.
       <li><b>📅 Review</b> (same row): each day a few verses are picked from the ones you marked <b>Memorized</b> — <b>🔀 Random</b> or <b>➡️ In order</b> (moving on each day) (not today’s verses). Each tap changes the card below to the next one. Set how many in <b>⚙️ Plan</b> › <b>📅 Review a day</b>; the separate memory app uses the same setting.
         <ul><li><b>List</b>: 60 + 180 · 60 · 180 · My verses.</li>
@@ -3691,7 +3690,7 @@ function guideHTML(){
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
-      <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 말씀 위의 <b>🙈 가리기</b>를 누르면 낱말 일부가 가려지고, 다시 누를 때마다 100 · 80 · 60 · 40 · 20%로 바뀌어요. <b>👁 보이기</b>는 모두 보여 줘요. 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요. 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>암송 복습 ›</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>암송 복습 ›</b>로 가요). 카드 위 <b>🌙 묵상</b>을 누르면 화면이 어두워지고 그 구절만 보여요(옆으로 밀면 오늘의 다른 구절).</li>
+      <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요(가리고 외워 보기는 <b>암송 복습</b>에서 해요). 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 노란 <b>› 암송 복습</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>› 암송 복습</b>으로 가요). 카드 위 <b>🌙 묵상모드</b>를 누르면 화면이 어두워지고 그 구절만 보여요(옆으로 밀면 오늘의 다른 구절).</li>
       <li><b>📋 암송 계획표</b>(🃏 성경암송 복습 화면 맨 위 <b>📖 오늘 구절 · 📅 복습 · ⚙️ 계획</b> 줄): 읽기표처럼 날마다 외울 구절을 정해 줘요. <b>⚙️ 계획</b>을 누르면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로). 계획표를 펼친 채 누르면 계획표가 닫히고 바로 그 구절로 가요. 화면을 열면 오늘 구절의 첫 구절부터 보여요.
       <li><b>📅 복습</b>(같은 줄): <b>외웠어요</b>를 누른 구절 가운데 날마다 몇 구절을 골라요 — <b>🔀 랜덤</b>(섞어서) 또는 <b>➡️ 순서대로</b>(날마다 다음 구절들로)(오늘 구절은 빼요). 누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 하루에 몇 구절을 복습할지는 <b>⚙️ 계획</b>의 <b>📅 하루 복습 구절</b>에서 정하고, 따로 쓰는 암송 복습 앱과 같은 설정을 써요.
         <ul><li><b>목록</b>: 60구절 + 180구절 · 60구절 · 180구절 · 내 구절.</li>
