@@ -194,10 +194,10 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #mMap .mpsh{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:14px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:62vh;overflow-y:auto;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;max-width:640px;margin:0 auto;box-sizing:border-box}
 #mMap .mpsh.show{transform:none;visibility:visible;transition:transform .25s}
 #mMap .mpsh .sr{font-size:calc(22px*var(--fs,1));font-weight:800;color:var(--ac)}#mMap .mpsh .sr small{font-size:14px}
-#mMap .mpsh .st{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:2px}#mMap .mpsh .sr.hid{filter:blur(6px);cursor:pointer;user-select:none}#mMap .mpsh .sr{cursor:pointer;margin-bottom:4px}
+#mMap .mpsh .st{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:2px}#mMap .mpsh .sr{cursor:pointer;margin-bottom:4px}
 #mMap .mpsh p{margin:6px 0;font-size:calc(17px*var(--fs,1));line-height:1.75;word-break:keep-all}#mMap .mpsh p.en{font-size:calc(15px*var(--fs,1));color:var(--mut);word-break:normal}
 #mMap .mpsh .vl{display:block;font-size:11px;color:var(--mut);margin-top:8px}
-#mMap .mpsh .hid{filter:blur(6px);cursor:pointer;user-select:none}
+#mMap .mpsh .hid{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}#mMap .mpsh .w{transition:filter .2s}#mMap .mpsh .hid .w{filter:blur(6px)}#mMap .mpsh .hid .w.rv{filter:none}
 #mMap .mpsh .row{display:flex;gap:6px;margin-top:10px}#mMap .mpsh .row button{flex:1;padding:9px 4px;font-size:13px}
 </style>
 </head>
@@ -209,7 +209,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.23.3';
+const MEMO_VERSION='1.23.4';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -843,7 +843,7 @@ ${ks.map(k=>`<div class="li"><b style="flex:1">${he(k)}</b><small>${Object.keys(
 <p>${T('앱을 열 때 <b>여호수아 1:8</b> 말씀과 오늘 복습할 구절 · 지금까지 외운 구절 수를 먼저 보여 줘요. <b>복습 시작하기</b>를 누르면 바로 오늘 복습으로 가고, 아무 곳이나 누르면 앱이 시작돼요.','When the app opens, it first shows <b>Joshua 1:8</b> with today’s review count and how many verses you’ve memorized. Tap <b>Start review</b> to go straight to today’s review, or tap anywhere to begin.')}</p>
 <div class="row">${B(T('켜기','On'),"try{localStorage.removeItem('memo-splash')}catch(e){}R()",spOn())}${B(T('끄기','Off'),"try{localStorage.setItem('memo-splash','0')}catch(e){}R()",!spOn())}${B(T('미리 보기','Preview'),'splash()')}</div>
 <h3>${T('마인드맵','Mind map')}</h3>
-<p>${T('맨 위 📖 오늘 구절 · 📅 복습 줄에서 ⚙️ 계획 앞의 <b>마인드맵</b>(가지 모양 단추)을 누르면 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>로 본문과 구절 주소를 가린 채 떠올려 보거나 <b>🌙 묵상</b>으로 그 구절을 묵상 모드로 봐요(닫으면 마인드맵으로 돌아와요). 외운 구절에는 ✓가 붙고 가지마다 외운 수(예: 9/12)가 보여요. 손가락으로 끌어서 움직이고 두 손가락으로 확대 · 축소해요(컴퓨터는 마우스 휠). 위쪽 <b>분류만</b> · <b>모두 펼치기</b>, 휴대폰 뒤로 가기나 <b>✕ 닫기</b>로 닫아요.','Tap <b>Mind map</b> (the branch-shaped button before ⚙️ Plan in the 📖 Today · 📅 Review row) to see the 60 and 180 verses as branches: <b>category → section → topic → verse</b>. Tap a branch to expand it, tap again to collapse it. Tap a verse to see its text; use <b>🙈 Hide to test myself</b> to recall it with the text hidden, or <b>📇 Open card</b> to go to that verse’s card. Memorized verses get a ✓ and each branch shows how many you’ve memorized (e.g. 9/12). Drag to move and pinch to zoom (mouse wheel on a computer). Use <b>Categories</b> · <b>Expand all</b> at the top; close with the phone’s back button or <b>✕ Close</b>.')}</p>
+<p>${T('맨 위 📖 오늘 구절 · 📅 복습 줄에서 ⚙️ 계획 앞의 <b>마인드맵</b>(가지 모양 단추)을 누르면 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>로 본문과 구절 주소를 가린 채 떠올려 보거나(가려진 곳을 톡 치면 보였다 가려지고, 손가락으로 문지르면 문지른 낱말만 드러나요) <b>🌙 묵상</b>으로 그 구절을 묵상 모드로 봐요(닫으면 마인드맵으로 돌아와요). 외운 구절에는 ✓가 붙고 가지마다 외운 수(예: 9/12)가 보여요. 손가락으로 끌어서 움직이고 두 손가락으로 확대 · 축소해요(컴퓨터는 마우스 휠). 위쪽 <b>분류만</b> · <b>모두 펼치기</b>, 휴대폰 뒤로 가기나 <b>✕ 닫기</b>로 닫아요.','Tap <b>Mind map</b> (the branch-shaped button before ⚙️ Plan in the 📖 Today · 📅 Review row) to see the 60 and 180 verses as branches: <b>category → section → topic → verse</b>. Tap a branch to expand it, tap again to collapse it. Tap a verse to see its text; use <b>🙈 Hide</b> to recall it with the text and reference hidden (tap a hidden part to show or hide it, or rub it with your finger to reveal just the words you rub), or <b>🌙 Meditate</b> to see it in meditation mode. Memorized verses get a ✓ and each branch shows how many you’ve memorized (e.g. 9/12). Drag to move and pinch to zoom (mouse wheel on a computer). Use <b>Categories</b> · <b>Expand all</b> at the top; close with the phone’s back button or <b>✕ Close</b>.')}</p>
 <h3>🎙 ${T('소리 내어 암송 · 확인','Recite aloud · check')}</h3>
 <p>${T('카드 위쪽 👁 보이기 · 🙈 가리기 옆 <b>🎙 눈감고 암송</b>을 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 <b>맞은 낱말(초록)</b> · <b>조금 틀린 낱말(주황)</b> · <b>빠뜨린 낱말(빨강)</b>과 맞은 비율(%)이 보이고, 들린 말 가운데 본문에 없는 말에는 밑줄이 그어져요. 오늘 복습 중이면 결과를 보고 🙂 / 😕를 바로 고를 수 있어요.','Tap <b>🎙 Recite</b> next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you’ll hear a beep. Close your eyes and recite the text aloud; when you stay quiet for about 5 seconds, a double beep ends it (or tap the screen). You then see the <b>correct (green)</b>, <b>partly wrong (orange)</b> and <b>missed (red)</b> words with a score (%), and words you said that aren’t in the verse are underlined. During today’s review you can pick 🙂 / 😕 right there.')}</p>
 <p><small>${T('카드에 보이는 첫 번째 본문(고른 암송 버전)과 견줘요. 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지도 저장하지도 않지만, 크롬의 음성 인식은 인터넷(구글 음성 서버)을 써요. 안드로이드는 크롬, 아이폰은 Safari, 컴퓨터는 크롬 · 엣지에서 되고, 카카오톡 안에서는 안 돼요. 처음에 마이크 허용을 물으면 <b>허용</b>을 눌러 주세요. 음성 인식이 잘못 알아듣는 경우도 있어요.','It checks against the first text on the card (your chosen version), ignoring spacing and punctuation. No recording is made or saved, but Chrome’s speech recognition uses the internet (Google’s speech service). Works in Chrome on Android, Safari on iPhone and Chrome · Edge on a computer — not inside KakaoTalk. Tap <b>Allow</b> when asked for the microphone. Speech recognition can mishear words too.')}</small></p>
@@ -1148,9 +1148,17 @@ function tap(id){const n=NODES.find(x=>x.id==id);if(!n)return;hint('');
   keep(id,()=>{if(OPEN.has(id))[...OPEN].forEach(k=>{if(k==id||k.startsWith(id+'/'))OPEN.delete(k)});else OPEN.add(id)})}
 function level(){OPEN=new Set(['R/60','R/180']);layout();draw();fit()}
 function all(){OPEN.clear();(function f(n){if(n.ch&&n.ch.length){OPEN.add(n.id);n.ch.forEach(f)}})(build());layout();draw();fit()}
+const wd=h=>h.split(/(\s+|<br>)/).map(w=>w&&!/^(\s+|<br>)$/.test(w)?`<span class="w">${w}</span>`:w).join('');
+let RUB=null,RUBD=false;
+function rub(s){const at=(x,y)=>{const w=document.elementFromPoint(x,y);if(w&&w.classList.contains('w')&&w.closest('.mpsh .hid'))w.classList.add('rv')};
+  s.addEventListener('pointerdown',e=>{RUBD=false;const t=e.target.closest&&e.target.closest('.hid');RUB=t?{x:e.clientX,y:e.clientY,m:false}:null});
+  s.addEventListener('pointermove',e=>{if(!RUB)return;if(!RUB.m){if(Math.hypot(e.clientX-RUB.x,e.clientY-RUB.y)<8)return;RUB.m=true;at(RUB.x,RUB.y)}
+    for(const dx of[-12,0,12])at(e.clientX+dx,e.clientY)});
+  const end=()=>{if(RUB&&RUB.m)RUBD=true;RUB=null};s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end)}
+function tg(t){if(RUBD){RUBD=false;return}t.classList.toggle('hid');t.querySelectorAll('.rv').forEach(w=>w.classList.remove('rv'))}
 function sheet(v){SV=v;const s=el.querySelector('.mpsh'),a=txs(v);
-  s.innerHTML=`<div class="st">${he(v.code)} ${he(tt(v.t))}${M[v.i]?` · ✓ ${T('외웠어요','Memorized')}`:''}</div><div class="sr${HIDE?' hid':''}" onclick="this.classList.toggle('hid')">${he(rf(v.r))}</div>`+
-    a.map(p=>`${a.length>1?`<small class="vl">${he(vname(p[0]))}</small>`:''}<p class="${/[가-힣]/.test(p[1])?'':'en'}${HIDE?' hid':''}" onclick="this.classList.toggle('hid')">${esc(p[1])}</p>`).join('')+
+  s.innerHTML=`<div class="st">${he(v.code)} ${he(tt(v.t))}${M[v.i]?` · ✓ ${T('외웠어요','Memorized')}`:''}</div><div class="sr${HIDE?' hid':''}" onclick="MP.tg(this)">${wd(he(rf(v.r)))}</div>`+
+    a.map(p=>`${a.length>1?`<small class="vl">${he(vname(p[0]))}</small>`:''}<p class="${/[가-힣]/.test(p[1])?'':'en'}${HIDE?' hid':''}" onclick="MP.tg(this)">${wd(esc(p[1]))}</p>`).join('')+
     `<div class="row">${B(T('🙈 가리기','🙈 Hide'),'MP.hide()',HIDE)}${B(T('🌙 묵상','🌙 Meditate'),'MP.md()','on')}${B(T('닫기','Close'),'MP.shut()')}</div>`;
   s.classList.add('show')}
 const shut=()=>{if(el)el.querySelector('.mpsh').classList.remove('show')};
@@ -1159,7 +1167,7 @@ function bar(){const n=V.filter(v=>(v.sr=='60'||v.sr=='180')&&M[v.i]).length;
   el.querySelector('.mpbar').innerHTML=`<b><svg class="mpi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7.5 11C11 11 12 5 16.8 5M7.6 12H16.8M7.5 13C11 13 12 19 16.8 19"/></svg> ${T('암송 마인드맵','Memory mind map')}<small>${n?T(`외운 구절 ${n}/240`,`${n}/240 memorized`):T('60 · 180구절','60 · 180 verses')}</small></b>${B(T('분류만','Categories'),'MP.level()')}${B(T('모두 펼치기','Expand all'),'MP.all()')}${B(T('✕ 닫기','✕ Close'),'MP.close()')}`}
 function open(){if(el)return;el=document.createElement('div');el.id='mMap';
   el.innerHTML=`<div class="mpbar"></div><div class="mpm"><svg><g></g></svg></div><div class="mpz">${B('＋','MP.zoom(1.25)')}${B('－','MP.zoom(.8)')}${B('⤢','MP.fit()')}</div><div class="mphint"></div><div class="mpsh"></div>`;
-  (document.getElementById('appMemo')||document.body).appendChild(el);vp=el.querySelector('g');document.documentElement.classList.add('mpon');
+  (document.getElementById('appMemo')||document.body).appendChild(el);rub(el.querySelector('.mpsh'));vp=el.querySelector('g');document.documentElement.classList.add('mpon');
   const map=el.querySelector('.mpm'),P=new Map();let moved=0,pd=0,downT=null;
   map.addEventListener('pointerdown',e=>{try{map.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;downT=P.size==1?e.target.closest('.nd'):null;
     if(P.size==2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
@@ -1176,7 +1184,7 @@ function close(){if(el&&history.state&&history.state.mpm){history.back();return}
 addEventListener('popstate',()=>{if(el&&!(history.state&&history.state.mpm))closeNow()});   // 휴대폰 뒤로 가기: 마인드맵만 닫아요
 addEventListener('resize',()=>{if(el){layout();draw();fit()}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&el){if(el.querySelector('.mpsh.show'))shut();else close()}});
-return{open,close,level,all,fit,shut,zoom:f=>zoomAt(f,innerWidth/2,innerHeight/2),hide:()=>{HIDE=!HIDE;sheet(SV)},
+return{open,close,level,all,fit,shut,tg,zoom:f=>zoomAt(f,innerWidth/2,innerHeight/2),hide:()=>{HIDE=!HIDE;sheet(SV)},
   md:()=>{if(SV)mdVerse(SV.i)},   // 🌙 묵상 모드로 (닫으면 마인드맵으로 돌아와요)
   card:()=>{const i=SV&&SV.i;close();setTimeout(()=>{pick(i);window.scrollTo(0,0)},60)}}})();
 function mapBtn(){return `<button class="mpb" onclick="MP.open()" title="${T('60 · 180구절 마인드맵','Mind map of the 60 · 180 verses')}">🧭 ${T('마인드맵','Mind map')}</button>`}   // 👁 보이기 · 🙈 가리기 · 🎙 · 🧭 · 🌙
