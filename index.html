@@ -1302,6 +1302,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #memoBar button,#memoBar a{white-space:nowrap;flex:none}#memoBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #memoBar button .bk{font-size:32px;font-weight:900;line-height:0;vertical-align:-3px;margin-right:4px;display:inline-block;transform:scaleX(1.15)}
 #memoBar span{font-weight:700;opacity:.85;font-size:15px}
+#memoBar .mpo{margin-left:auto;font-size:13px;font-weight:700;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9}#memoBar .mpo+a{margin-left:0}
 #memoBar a{margin-left:auto;color:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
 
 </style>
@@ -1348,7 +1349,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.189',
+  version:'2.3.190',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1813,7 +1814,7 @@ Object.assign(D, {
 '예: "요한복음 3장 16절", "시편 23편"':'e.g. “John 3:16”, “Psalm 23”','예: "요한복음 3장 16절"':'e.g. “John 3:16”',
 '📥 영어 성경 받기':'📥 Download','받는 중…':'Downloading…',
 /* ── 성경암송 앱 ── */
-'성경암송 복습':'Scripture memory review','따로 열기':'Open separately','더보기':'More','메뉴':'Menu','기능':'Tools','추가 메뉴':'More menu','⚠️ 정말 초기화할까요?':'⚠️ Really reset your progress?','구절 추가':'Add verses','백업·복원':'Backup · restore','배경 설정':'Background','이전':'Previous','다음':'Next','📱 따로 열기':'📱 Open separately','암송 복습만 따로 쓰는 앱':'Standalone memory-review app','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
+'성경암송 복습':'Scripture memory review','따로 열기':'Open separately','🧭 마인드맵':'🧭 Mind map','마인드맵':'Mind map','더보기':'More','메뉴':'Menu','기능':'Tools','추가 메뉴':'More menu','⚠️ 정말 초기화할까요?':'⚠️ Really reset your progress?','구절 추가':'Add verses','백업·복원':'Backup · restore','배경 설정':'Background','이전':'Previous','다음':'Next','📱 따로 열기':'📱 Open separately','암송 복습만 따로 쓰는 앱':'Standalone memory-review app','내 구절':'My verses','새로운 삶':'The New Life','그리스도를 전파함':'Proclaim Christ','하나님을 의뢰함':'Rely on God’s Resources','그리스도 제자의 자격':'Be Christ’s Disciple','그리스도를 닮아감':'Grow in Christlikeness',
 '하나님을 알아감':'Knowing God','사랑 안에서 자라감':'Growing in Love','믿음 안에서 자라감':'Growing in Faith','승리 안에서 행함':'Walking in Victory','그리스도를 증거함':'Witnessing for Christ',
 '예수 그리스도':'Jesus Christ','성령':'The Holy Spirit','하나님':'God','사랑으로 말함':'Speaking in Love','사랑으로 대함':'Relating in Love','사랑으로 행함':'Acting in Love','약속':'Promises','믿음':'Faith','승리':'Victory','순결':'Purity','전도':'Evangelism','변명':'Excuses','그리스도 안에 있는 신자의 위치':'The believer’s position in Christ',
 '구절':'verses','암송 완료':'memorized','아직 추가한 구절이 없어요. 아래 ⋮ 추가 메뉴 › 구절 추가에서 넣어 보세요.':'No verses added yet. Add some under ⋮ More menu › Add verses below.','표시할 구절이 없어요. 필터를 바꿔 보세요.':'No verses to show. Try another filter.',
@@ -2164,7 +2165,7 @@ HUB.t = (s, kind) => {
 <div id="btoast"></div>
 </div>
 <div id="appMemo" class="app-off">
-<div id="memoBar"><button onclick="HUB.showApp('note')"><b class="bk">‹</b> 베이식 Life</button><span>· 말씀 · 암송</span><a href="memo/" target="_blank" rel="noopener" title="암송 복습만 따로 쓰는 앱">📱 따로 열기</a></div>
+<div id="memoBar"><button onclick="HUB.showApp('note')"><b class="bk">‹</b> 베이식 Life</button><span>· 말씀 · 암송</span><button class="mpo" onclick="MP.open()" title="60 · 180구절 마인드맵">🧭 마인드맵</button><a href="memo/" target="_blank" rel="noopener" title="암송 복습만 따로 쓰는 앱">📱 따로 열기</a></div>
 <div id="memoApp"></div>
 </div>
 <script id="bibleData" type="application/octet-stream">
@@ -3404,7 +3405,7 @@ function guideHTML_EN(back){
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
     <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it (Korean (KRV) · NIV, plus versions you added in the separate memory app). <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
-    <li><b>🧭 Mind map</b> (before 🌙 Meditate): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
+    <li><b>🧭 Mind map</b> (top bar, before 📱 Open separately): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
     <li><b>🌙 Meditate</b> (next to 🎙 Recite): the screen goes dark and shows just the verse and its reference, small. Tap anywhere to close; swipe for the previous or next verse; pinch (or use the mouse wheel) to resize the text. Choose the background, text size and <b>Hide status and navigation bars</b> (Android only, not iPhone) in <b>⋮ More menu › 🌙 Meditation mode</b>.</li>
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
@@ -3770,7 +3771,7 @@ function guideHTML(){
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
     <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요(개역개정 · NIV, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전). <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
-    <li><b>🧭 마인드맵</b>(🌙 묵상 앞): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
+    <li><b>🧭 마인드맵</b>(맨 위 줄 📱 따로 열기 앞): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
     <li><b>🌙 묵상</b>(🎙 눈감고 암송 옆): 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. 아무 곳이나 누르면 닫히고, 옆으로 밀면 이전 · 다음 구절로 바뀌어요. 두 손가락으로 벌리거나 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 바탕색 · 글자 크기 · <b>시계 줄 · 홈 버튼 줄 숨기기</b>는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요. 숨기기는 안드로이드에서 돼요(아이폰은 지원하지 않아요).</li>
     <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
@@ -8820,7 +8821,7 @@ else{
 const v=d[S.pos],tag=`<div class="tag">${v.code} ${sec(v)} · ${v.t} · ${S.pos+1}/${n}${M[v.i]?' · ✓':''}</div>`;
 const ref=`<div class="ref"><span class="w${S.rh?' h':''}" onclick="S.rh=!S.rh;this.classList.toggle('h')">${v.r}</span></div>`,tx=bd(v);
 if(S.ed){h+=`<div class="card">${tag}<input id="er" value="${v.r}" placeholder="구절 출처" style="width:100%;font:inherit;font-weight:700;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><input id="et" value="${v.t}" placeholder="주제 제목" style="width:100%;font:inherit;margin-bottom:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box"><textarea id="ed" style="width:100%;height:170px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box">${tv(v)}</textarea><textarea id="ee" placeholder="NIV 본문" style="${TA}height:120px;margin-top:6px">${he(en(v))}</textarea></div><div class="big">${B('저장','sv()','on')}${B('원본으로','rv()')}${v.u?B('삭제','dv()'):''}${B('취소','S.ed=false;R()')}</div>`}else if(S.mode=='card'){
-const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}${typeof mapBtn=='function'?mapBtn():''}${mdBtn(v)}</span>`;
+const eye=`<span class="eye">${B('👁 보이기','S.show=true;S.rev=false;se2();R()',S.show)}${B('🙈 가리기'+(S.show?'':' '+S.pct+'%'),'hide()',!S.show)}${vcBtn(v,1)}${mdBtn(v)}</span>`;
 h+=`<div class="card" onclick="if(!event.target.closest('button,.w')){S.rev=!S.rev;R()}"><div class="ctop">${tag}${eye}</div>${ref}${S.show||S.rev?bd0(v):bd(v,1)}<div class="q" style="margin-top:14px;font-size:13px">${S.show?'낱말을 누르면 가려지고 다시 누르면 보여요':S.rev?'낱말을 눌러 가릴 수 있어요 · 빈 곳을 누르면 다시 가려져요':'낱말을 누를 때마다 가려지고 보여요 · 빈 곳을 누르면 모두 보여요'}<br><span>구절 주소도 누르면 가려지고, 다시 누르면 보여요</span></div></div>`;
 if(S.due){const r=MRV[v.i]||{n:0};h+=`<p class="dueq">🗓 ${PT('언제 다시 볼까요?','When should this come back?')}</p><div class="big due">${B(PT('😕 다시 볼래요','😕 Again')+`<small>${mrl(1)}</small>`,'dgr(0)')}${B(PT('🙂 기억해요','🙂 I remember')+`<small>${mrl(MINT[Math.min((r.n||0)+1,MINT.length-1)])}</small>`,'dgr(1)','on')}</div>`}
 else h+=`${nav3(v)}`;
