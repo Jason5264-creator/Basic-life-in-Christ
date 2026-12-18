@@ -944,6 +944,9 @@ body.prtopen{overflow:hidden}
 #appBible #dockPlay.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 #appBible #dock button{white-space:nowrap}
 @media (max-width:420px){ #appBible #dock .drow{gap:5px} #appBible #dock button:not(.darr){padding:8px 7px;gap:4px;font-size:13.5px} #appBible #dock .darr{width:38px!important} }
+#appBible #dock #dockMd{flex:0 0 auto;gap:3px;padding:6px 10px 6px 8px}#appBible #dock #dockMd .mdi{font-size:15px}#appBible #dock #dockMd .mdl{font-size:10px;line-height:1.15;text-align:left;letter-spacing:-.2px}#appBible #dock .drow.tight #dockMd{padding:6px 5px}#appBible #dock .drow.tight3 #dockMd{padding:6px 2px;gap:1px}#appBible #dock .drow.tight3 #dockMd .mdi{font-size:13px}#appBible #dock .drow.tight3 #dockMd .mdl{font-size:9px;letter-spacing:-.4px}
+#bmdMode .mdt{max-height:72vh;overflow-y:auto}
+#appBible .bmdpv{border-radius:14px;padding:22px 18px;text-align:center;margin-top:10px}#appBible .bmdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.85;font-family:"Noto Serif KR","Nanum Myeongjo",serif;word-break:keep-all}#appBible .bmdpv cite{display:block;margin-top:.9em;color:rgba(235,232,225,.45);font-style:normal}#appBible .fontchips button i.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
 #appBible #dockDic.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 #appBible #vReader.dicon .v{cursor:help}
 #appBible ::highlight(dicw){background-color:rgba(214,150,40,.38)}
@@ -1229,10 +1232,10 @@ body.prtopen{overflow:hidden}
 @media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
 #appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
 #appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
-#mdMode{touch-action:none;position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
-#mdMode .mdin{max-width:34em;text-align:center}#mdMode .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
-#mdMode cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
-#mdMode .mdh{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:12px;transition:opacity 1s}#mdMode.hh .mdh{opacity:0}
+:is(#mdMode,#bmdMode){touch-action:none;position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
+:is(#mdMode,#bmdMode) .mdin{max-width:34em;text-align:center}:is(#mdMode,#bmdMode) .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
+:is(#mdMode,#bmdMode) cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
+:is(#mdMode,#bmdMode) .mdh{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:12px;transition:opacity 1s}:is(#mdMode,#bmdMode).hh .mdh{opacity:0}
 #appMemo .eye button.mdb,#appMemo .eye button.mpb{border-style:dashed}#appMemo .eye{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;flex:0 1 auto;min-width:0}
 #appMemo .mdset .row button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #888}
 #appMemo .mdpv{border-radius:12px;padding:22px 16px;text-align:center;margin-top:8px}#appMemo .mdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.8;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}#appMemo .mdpv cite{display:block;margin-top:10px;color:rgba(235,232,225,.45);font-style:normal}
@@ -1349,7 +1352,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.194',
+  version:'2.3.195',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2068,6 +2071,7 @@ HUB.t = (s, kind) => {
       <button class="big ghost" id="rdReset" style="margin-top:10px">기본값으로 되돌리기</button>
       <p class="note">글꼴은 처음 고를 때 인터넷에서 한 번 받아 오고, 그 뒤로는 인터넷 없이도 보여요.</p>
     </div>
+    <div class="card" id="bmdCard" data-noi18n></div>
     <div class="card">
       <h3>🖨 인쇄 · PDF · 필사</h3>
       <button class="big" id="prtOpenBtn">🖨 성경 본문 인쇄 · PDF 만들기</button>
@@ -2114,7 +2118,7 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas><canvas id="inkL"></canvas></div>
-<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockNext" class="darr" aria-label="다음 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="dockHint" data-noi18n></div></div>
+<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockMd" data-noi18n><span class="mdi">🌙</span><span class="mdl">묵상<br>모드</span></button><button id="dockNext" class="darr" aria-label="다음 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="dockHint" data-noi18n></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
 <div id="ekPop" class="hidden" data-noi18n></div>
 <div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="mem">🧠 <span class="sl"></span></button><button data-sel="mk">🖍 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div><div id="vmkPop" class="hidden" data-noi18n></div>
@@ -3477,6 +3481,7 @@ function guideHTML_EN(back){
     <h4>Reading · Meditation</h4>
     <ul><li><b>Swipe left or right</b> on the text to go to the next or previous chapter (or tap ‹ › at both ends of the bottom bar).</li>
       <li><b>📖 Reading focus</b>: as you read on down, the title bar above and the menus below (‹ › · Play · Pen · tabs) slide away and the whole screen is the text. Scroll up a little — or reach the top, or the end of a chapter in swipe mode — and they come back. They stay put while the pen is on, while verses are selected, and during Play or Record. Turn it off in ⚙︎ Settings › Reading settings › <b>Reading focus</b>. With 📱 Full screen also on in ⚙️ Settings, the phone’s status bar hides too (on iPhone, in the app added to the Home Screen).</li>
+      <li><b>🌙 Meditation mode</b>: tap <b>🌙</b> next to ✏️ Pen in the bottom bar of the Bible for a dark screen with just one verse and its reference (starting from the verse at the top of the screen, or the verse you selected). Swipe sideways for the previous · next verse — it carries on into the previous · next chapter. Pinch to make the text bigger or smaller (mouse wheel on a computer). Tap the screen or press the phone’s back button to close it; if you moved to another chapter, that chapter opens at that verse. The screen stays on while it’s open. Choose the background, text size and whether to hide the status and navigation bars in ⚙︎ Settings › <b>🌙 Meditation mode</b> (shared with the memory screen’s meditation mode).</li>
       <li><b>↕ Scroll continuously</b>: in ⚙︎ Settings › Reading settings › <b>Turning chapters</b>, choose <b>↕ Scroll continuously</b> and the next chapter is added below as you reach the end of one, and the previous chapter above as you scroll up (on into the next or previous book). A heading such as “John 4” separates chapters, and the title at the top — and where the Bible reopens — follow the chapter at the top of the screen. In this mode swiping sideways doesn’t change chapters (so it can’t happen by accident); ‹ › still go to the previous or next chapter, and ▶ Play starts from the chapter you’re looking at. Choose <b>↔ Swipe sideways</b> to go back to one chapter at a time.</li>
       <li><b>Spread two fingers to make the text bigger, pinch to make it smaller</b> (14–36). The verse between your fingers stays in place, and the size is saved — the text size in ⚙︎ Settings follows it.</li>
       <li><b>📖 Lookup a word</b>: turn on <b>📖 Lookup</b> in the bottom bar, then tap a word (on a computer, just rest the mouse on it). A pop-up shows ① <b>My dictionaries</b> — the dictionary files you added (word endings are trimmed automatically, e.g. “loved” → love), ② the <b>matching original word</b> (Hebrew · Greek — dictionary form, Strong’s number and grammar, plus your Strong’s dictionary entry if you added one; tap to switch when there are several matches; Korean Bibles need a <b>🔤 Word analysis</b> file for this). <b>🔤 All original words of this verse</b> opens the verse’s Original window with that word selected — words in 📖 Lookup, whole verses in 🔤 Original, so nothing is shown twice, ③ links to <b>online dictionaries</b>. In a <b>Bengali Bible</b>, a tapped word shows its meaning from the <b>🔎 Biswas Bengali-English Dictionary</b> (the Samsad Bengali-English Dictionary at U. Chicago’s DSAL) at the top of the pop-up. Bible words carry endings and verb forms, so the app <b>finds the root</b> and looks that up too — ঈশ্বরের → ঈশ্বর, বললেন → বলা, ভালবাসলেন → ভালোবাসা, নেমে → নামা. When several roots are found they appear as buttons to switch between; compounds are split in two and looked up; <b>Open in Biswas dictionary ↗</b> shows the full page. It needs the internet, and names of people and places may be missing; a Bengali word list added to My dictionaries is searched with endings like -এর · -কে · -তে · -দের trimmed. The tapped verse moves to the top so the pop-up opens large, and dictionary entries are shown in full; when there’s more below, <b>▼ Scroll down for more</b> appears (tap it or swipe up). If a word isn’t found because its root couldn’t be worked out, tap <b>✏️</b> next to ✕, edit the word (e.g. remove an ending) and tap <b>Search</b>. The app remembers your edit and uses it the next time you tap that word; <b>↺ Undo</b> forgets it. The English–Korean pop-up you get by tapping an English word in the 📚 Notes or 🔤 Original windows has the same ✏️. Close it with ✕, the back button or a tap outside. Tap 📖 Lookup again to turn it off; holding a verse still selects it.</li>
@@ -3842,6 +3847,7 @@ function guideHTML(){
     <h4>읽기 · 묵상</h4>
     <ul><li>성경 본문을 <b>좌우로 밀면</b> 앞 장 · 다음 장으로 넘어가요 (아래 줄 양 끝의 ‹ › 버튼도 돼요).</li>
       <li><b>📖 말씀만 보기</b>: 성경을 읽어 내려가면 위 제목줄과 아래 메뉴(‹ › · 듣기 · 펜 · 탭)가 스르르 사라지고 화면 전체에 말씀만 보여요. 조금 위로 올리거나, 맨 위 · 장 끝(좌우로 밀기 방식)에 닿으면 메뉴가 다시 나와요. 펜을 켰을 때, 절을 고르는 중일 때, 듣기 · 녹음 중일 때는 숨지 않아요. ⚙︎ 설정 › 읽기 설정의 <b>말씀만 보기</b>에서 끌 수 있어요. ⚙️ 설정의 📱 전체 화면을 함께 켜 두면 폰의 상태 표시줄까지 숨어요(아이폰은 홈 화면에 추가한 앱에서).</li>
+      <li><b>🌙 묵상모드</b>: 성경 화면 아래 막대의 ✏️ 펜 옆 <b>🌙 묵상모드</b>를 누르면 화면이 어두워지고 말씀 한 구절과 장절만 보여요(화면 맨 위에 보이는 구절부터, 구절을 골라 두었으면 그 구절부터). 옆으로 밀면 앞 · 다음 구절로 가고 장 · 책 끝에서는 앞뒤 장으로 이어져요. 두 손가락으로 벌리고 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 화면을 누르거나 휴대폰 뒤로 가기를 누르면 닫히고, 다른 장으로 넘어갔으면 그 장 · 그 구절이 열려요. 켜 있는 동안 화면이 꺼지지 않아요. 바탕색 · 글자 크기 · 시계 줄 · 홈 버튼 줄 숨기기는 ⚙︎ 설정 › <b>🌙 묵상모드</b>에서 골라요(암송 화면의 묵상 모드와 같은 설정이에요).</li>
       <li><b>↕ 위아래 이어 읽기</b>: ⚙︎ 설정 › 읽기 설정의 <b>장 넘기기</b>에서 <b>↕ 위아래 이어 읽기</b>를 고르면, 장 끝까지 내려 읽을 때 다음 장이 아래에, 맨 위로 올리면 앞 장이 위에 저절로 이어 붙어요(책이 끝나면 다음 · 앞 책으로). 장 사이에는 ‘요한복음 4장’ 같은 장 제목이 들어가고, 맨 위 제목과 다음에 열 때의 위치는 지금 화면 맨 위에 보이는 장으로 바뀌어요. 이 방식에서는 좌우로 밀어도 장이 넘어가지 않아요(실수로 넘어가지 않게). ‹ › 버튼은 그대로 앞뒤 장으로 가고, ▶ 듣기는 지금 보는 장부터 들려줘요. <b>↔ 좌우로 밀기</b>를 고르면 예전처럼 한 장씩 보여요.</li>
       <li>본문을 <b>두 손가락으로 벌리면 글자가 커지고, 오므리면 작아져요</b>(14–36). 손가락 사이의 구절은 제자리에 그대로 있고, 바꾼 크기는 저장돼 ⚙︎ 설정의 글자 크기에도 똑같이 반영돼요.</li>
       <li><b>📖 단어 뜻 찾기</b>: 아래 줄의 <b>📖 사전</b>을 켜고 단어를 누르면(컴퓨터는 마우스를 단어 위에 잠깐 올려 두면) 팝업에 ① <b>내 사전</b> — 넣어 둔 사전 파일에서 찾은 뜻 (‘하나님이’ → 하나님, ‘영생을’ → 영생처럼 조사 · 어미는 알아서 떼고 찾아요), ② 누른 단어와 <b>짝인 원어</b> 풀이(히브리어 · 헬라어 — 사전형 · 스트롱 번호 · 문법, 스트롱 사전을 넣어 두었으면 그 뜻도. 짝이 여럿이면 눌러서 바꿔 봐요), ③ <b>인터넷 사전</b> 바로가기(표준국어대사전 · 네이버 · 다음, 영어는 네이버 영어사전 · Merriam-Webster · Wiktionary)가 나와요. <b>방글라어 성경</b>은 단어를 누르면 팝업 맨 위에 <b>🔎 Biswas 방글라-영어 사전</b>(시카고대 DSAL의 Samsad Bengali-English Dictionary)의 뜻이 바로 나와요. 성경 본문의 단어는 끝말이나 동사 활용이 붙어 있어서, 앱이 <b>어근을 찾아</b> 함께 찾아봐요 — ঈশ্বরের → ঈশ্বর, বললেন → বলা, ভালবাসলেন → ভালোবাসা, নেমে → নামা처럼요. 어근 후보가 여럿 찾아지면 위에 단추로 나와서 눌러 바꿔 볼 수 있어요. 붙여 쓴 말은 두 부분으로 나눠 찾아보고, <b>Biswas 사전에서 보기 ↗</b>를 누르면 사전 웹에서 전체를 볼 수 있어요. 인터넷이 있어야 하고, 사람 · 땅 이름은 사전에 없을 수 있어요. 내 사전에 방글라어 단어장을 넣어 두면 ‘-এর · -কে · -তে · -দের’ 같은 끝말을 떼고도 찾아 줘요. 누른 구절이 화면 위로 올라가 팝업이 넓게 열리고, 사전 뜻은 자르지 않고 전체가 나와요. 내용이 길면 아래에 <b>▼ 아래로 밀면 더 있어요</b>가 떠요(누르거나 위로 밀면 이어서 보여요). 어근을 못 찾아 뜻이 안 나오는 말은 ✕ 옆의 <b>✏️</b>를 눌러 말을 고친 뒤(끝말을 지우는 등) <b>찾기</b>를 누르면 그 말로 다시 찾아요. 고친 말은 기억해 두었다가 다음에 그 단어를 누르면 바로 고친 말로 찾고, <b>↺ 원래대로</b>를 누르면 잊어요. 📚 주석 · 🔤 원어 창에서 영어 단어를 눌러 뜨는 영한사전 팝업에도 같은 ✏️가 있어요. ✕ · 뒤로 가기 · 바깥을 누르면 닫혀요. 영어 성경은 뜻이 맞는 원어를 찾아 주고, 한국어 성경은 <b>🔤 원전 분해</b> 파일을 넣으면 짝인 원어를 찾아 줘요. 그 절의 원어 전체는 팝업의 <b>🔤 이 절의 원어 모두 보기</b>를 누르면 구절 원어 창에서 볼 수 있어요(누른 단어가 골라진 채로 열려요). 이렇게 <b>단어는 📖 사전, 구절은 🔤 원어</b>로 나뉘어 겹치지 않아요. 📖 사전을 다시 누르면 꺼지고, 켜 둔 동안에도 길게 누르면 구절이 골라져요.</li>
@@ -7142,6 +7148,69 @@ function inkSetOn(on){
   inkPaint(); paintHint();
 }
 $('#dockInk').onclick=()=>{ inkSetOn(!INK.on); if(INK.on) toast(INK.save?TT('✏️ 펜 · 📌 남기기: 그린 것이 저장돼요 · 두 손가락으로 넘겨요','✏️ Pen · 📌 Keep: what you draw is saved · scroll with two fingers'):TT('✏️ 펜: 한 손가락으로 긋고 칠해요 · 두 손가락으로 넘겨요 · 다음 화면으로 넘기면 지워져요 (📌 남기기를 켜면 저장)','✏️ Pen: draw with one finger · scroll with two · clears on the next screen (turn on 📌 Keep to save)'),3800); };
+/* ── 🌙 묵상모드 (성경): 화면을 어둡게 하고 말씀 한 구절과 장절만 — 암송의 🌙 묵상모드와 같은 모양 · 같은 설정
+   (mv-mdbg 바탕색 · mv-mdfs 글자 크기 · mv-mdfull 시계 줄 숨기기: ⚙︎ 설정 › 🌙 묵상모드, 암송 화면과 함께 써요)
+   화면 맨 위에 보이는 구절(골라 둔 구절이 있으면 그 구절)부터. 옆으로 밀면 앞 · 다음 구절(장 · 책을 넘어가요), 누르면 닫혀요. */
+const BMD_BG=[['#000000','검정','Black'],['#0b1426','밤하늘','Night blue'],['#0f1f18','짙은 초록','Deep green'],['#1f160e','짙은 갈색','Deep brown'],['#26262b','짙은 회색','Charcoal']];
+const BMD_FS=[[14,'작게','Small'],[16,'보통','Medium'],[19,'크게','Large'],[23,'아주 크게','Extra large']];
+const bmdBg=()=>{ const v=localStorage.getItem('mv-mdbg'); return BMD_BG.some(x=>x[0]===v)?v:'#000000'; };
+const bmdFs=()=>{ const v=+localStorage.getItem('mv-mdfs'); return v>=12&&v<=44?v:16; };
+const bmdFull=()=>localStorage.getItem('mv-mdfull')==='1';
+const bmdTxt=t=>String(t||'').replace(/\u0001[^\u0002]*\u0002/g,'').replace(/\s+/g,' ').trim();
+const bmdRef=(b,x)=>`${HUB.en?BOOKS[b].eng:BOOKS[b].ko} ${x.c}:${x.v}${x.ve?'-'+x.ve:''}`;
+let BMD=null;   // {b,c,i,L, k0}
+function bmdChap(b,c){ return segVerses({b,c1:c,c2:c}); }
+function bmdDraw(){ const o=$('#bmdMode'); if(!o||!BMD) return; const x=BMD.L[BMD.i]; if(!x) return; const fs=bmdFs(); o.style.background=bmdBg();
+  o.querySelector('.mdin').innerHTML=`<p class="mdt" style="font-size:${fs}px">${esc(bmdTxt(x.t))}</p><cite style="font-size:${Math.round(fs*.78)}px">${esc(bmdRef(BMD.b,x))}</cite>`; }
+function bmdStep(d){ if(!BMD) return; let {b,c,i}=BMD; i+=d;
+  if(i<0||i>=BMD.L.length){ c+=d; if(c<1){ b--; if(b<0) return; c=BIBLE[b].length; } else if(c>BIBLE[b].length){ b++; if(b>=BOOKS.length) return; c=1; }
+    const L=bmdChap(b,c); if(!L.length) return; BMD.b=b; BMD.c=c; BMD.L=L; i=d<0?L.length-1:0; }
+  BMD.i=i; bmdDraw(); }
+function bmdOpen(){ if(!BIBLE){ needBible(); return; }
+  let k=SEL&&SEL.size?[...SEL].sort((a,b)=>{const A=a.split('.').map(Number),B=b.split('.').map(Number);return A[0]-B[0]||A[1]-B[1]||A[2]-B[2];})[0]:null;
+  if(!k){ const h=bmHere(); if(!h){ toast(TT('먼저 성경 본문을 열어 주세요','Open a Bible passage first')); return; } k=`${h.b}.${h.c}.${h.v||1}`; }
+  const [b,c,v]=k.split('.').map(Number), L=bmdChap(b,c); if(!L.length) return;
+  let i=L.findIndex(x=>x.v<=v&&v<=(x.ve||x.v)); if(i<0) i=0;
+  if(SEL) selEnd();
+  BMD={b,c,i,L,k0:k};
+  const o=document.createElement('div'); o.id='bmdMode'; o.setAttribute('role','dialog');
+  o.innerHTML=`<div class="mdin"></div><small class="mdh">${TT('누르면 닫혀요 · 옆으로 밀면 앞 · 다음 구절 · 두 손가락으로 글자 크기','Tap to close · swipe for the previous · next verse · pinch to resize')}</small>`;
+  document.body.appendChild(o); bmdDraw();
+  let x0=null,y0=0,sw=0,Z=null; const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  const zs=f=>{ f=Math.round(Math.min(44,Math.max(12,f))); const t=o.querySelector('.mdt'),ci=o.querySelector('cite'); if(t) t.style.fontSize=f+'px'; if(ci) ci.style.fontSize=Math.round(f*.78)+'px'; return f; };
+  const zsave=f=>{ try{ localStorage.setItem('mv-mdfs',String(f)); }catch(x){} };
+  o.addEventListener('touchstart',e=>{ if(e.touches.length===2){ x0=null; Z={d0:dist(e),f0:bmdFs(),f:bmdFs()}; return; } if(Z) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  o.addEventListener('touchmove',e=>{ if(!Z||e.touches.length!==2) return; e.preventDefault(); Z.f=zs(Z.f0*dist(e)/Z.d0); },{passive:false});
+  o.addEventListener('wheel',e=>{ e.preventDefault(); zsave(zs(bmdFs()-Math.sign(e.deltaY)*2)); },{passive:false});
+  o.addEventListener('touchend',e=>{ if(Z){ if(e.touches.length===0){ zsave(Z.f); Z=null; sw=Date.now(); } return; } if(x0==null) return; const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0; x0=null; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){ sw=Date.now(); bmdStep(dx<0?1:-1); } },{passive:true});
+  o.addEventListener('click',()=>{ if(Date.now()-sw<400) return; bmdClose(); });
+  o.tabIndex=-1; o.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); bmdStep(1); } else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); bmdStep(-1); } else if(e.key==='Escape') bmdClose(); }); o.focus();
+  setTimeout(()=>o.classList.add('hh'),2600);
+  try{ history.pushState({bmd:1},''); }catch(e){}
+  if(bmdFull()){ try{ const d=document.documentElement,q=d.requestFullscreen||d.webkitRequestFullscreen; if(q){ const r=q.call(d,{navigationUI:'hide'}); if(r&&r.catch) r.catch(()=>{}); } }catch(e){} }
+  try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{ if(BMD) BMD.lock=l; else l.release(); }).catch(()=>{}); }catch(e){}
+}
+const bmdFsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function bmdCloseNow(){ const o=$('#bmdMode'); if(!o) return; o.remove(); try{ if(bmdFsEl()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){}
+  const m=BMD; BMD=null; if(!m) return; try{ m.lock&&m.lock.release(); }catch(e){}
+  const x=m.L[m.i]; if(!x||`${m.b}.${x.c}.${x.v}`===m.k0) return;   // 보던 구절 그대로면 화면도 그대로
+  const el=findVerseEl(m.b,x.c,x.v);
+  if(el) el.scrollIntoView({block:'center'}); else openChapter(m.b,x.c,x.v); }   // 다른 장으로 넘어갔으면 그 장 · 그 구절을 열어요
+function bmdClose(){ if($('#bmdMode')&&history.state&&history.state.bmd){ history.back(); return; } bmdCloseNow(); }
+window.addEventListener('popstate',()=>{ if($('#bmdMode')&&!(history.state&&history.state.bmd)) bmdCloseNow(); });
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{ if(!bmdFsEl()&&$('#bmdMode')&&bmdFull()) bmdClose(); }));
+function bmdBtn(){ const b=$('#dockMd'); if(!b) return; b.innerHTML=`<span class="mdi">🌙</span><span class="mdl">${HUB.en?'Medit.<br>mode':'묵상<br>모드'}</span>`; b.title=TT('🌙 묵상모드: 화면을 어둡게 하고 말씀만','🌙 Meditation mode: dark screen, just the verse'); b.setAttribute('aria-label',TT('묵상모드','Meditation mode')); }
+bmdBtn(); $('#dockMd').onclick=bmdOpen;
+/* ⚙︎ 설정 › 🌙 묵상모드 (암송 화면의 ⋮ 추가 메뉴 › 묵상 모드 설정과 같은 값) */
+function bmdCard(){ const el=$('#bmdCard'); if(!el) return; const bg=bmdBg(), fs=bmdFs(), fu=bmdFull();
+  el.innerHTML=`<h3>🌙 ${TT('묵상모드','Meditation mode')}</h3>
+  <p class="note" style="margin-top:0">${TT('아래 막대의 🌙 묵상모드를 누르면 화면이 어두워지고 말씀 한 구절과 장절만 보여요. 암송 화면의 묵상 모드와 같은 설정이에요.','Tap 🌙 in the bottom bar for a dark screen with just one verse and its reference. These settings are shared with the memory screen’s meditation mode.')}</p>
+  <div class="rdlab">${TT('바탕색','Background')}</div><div class="fontchips">${BMD_BG.map(([c,k,e])=>`<button data-bmd="mv-mdbg" data-v="${c}" class="${bg===c?'on':''}"><i class="sw" style="background:${c}"></i>${TT(k,e)}</button>`).join('')}</div>
+  <div class="rdlab">${TT('글자 크기','Text size')}</div><div class="fontchips">${BMD_FS.map(([n,k,e])=>`<button data-bmd="mv-mdfs" data-v="${n}" class="${fs===n?'on':''}">${TT(k,e)}</button>`).join('')}</div>
+  <div class="rdlab">${TT('시계 줄 · 홈 버튼 줄 숨기기','Hide status and navigation bars')}</div><div class="fontchips"><button data-bmd="mv-mdfull" data-v="1" class="${fu?'on':''}">${TT('켜기','On')}</button><button data-bmd="mv-mdfull" data-v="0" class="${fu?'':'on'}">${TT('끄기','Off')}</button></div>
+  <div class="bmdpv" style="background:${bg}"><p style="font-size:${fs}px">${HUB.en?'The LORD is my shepherd; I shall not want.':'여호와는 나의 목자시니 내게 부족함이 없으리로다'}</p><cite style="font-size:${Math.round(fs*.78)}px">${HUB.en?'Psalms 23:1':'시편 23:1'}</cite></div>`; }
+$('#bmdCard').onclick=e=>{ const b=e.target.closest('[data-bmd]'); if(!b) return; try{ localStorage.setItem(b.dataset.bmd,b.dataset.v); }catch(x){} bmdCard(); };
+bmdCard();
 $('#inkBar').addEventListener('click',async e=>{
   const en=HUB.en, k=e.target.closest('[data-ink]'); if(k){ const t=k.dataset.ink;
     if(t===INK.tool&&INK_B[t]) INK.panel=!INK.panel;   // 고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기
@@ -8055,7 +8124,7 @@ function renderSettings(){
   $('#fsRange').value=LS.get('mv-fs',19);
   $('#lhRange').value=LS.get('mv-lh',RD_DEF.lh); $('#vgRange').value=LS.get('mv-vg',RD_DEF.vg);
   const fid=LS.get('mv-font',RD_DEF.font);
-  chNavChips(); immChips();
+  chNavChips(); immChips(); bmdCard();
   $('#fontChips').innerHTML=BFONTS.map(f=>`<button data-font="${f.id}" class="${f.id===fid?'on':''}" style='font-family:${f.css}'>${f.name}</button>`).join('');
   BFONTS.forEach(loadBFont); rdLabels();
   $('#storeStat').textContent=`${esc(trName(TRID))} 녹음 ${Object.keys((RECS_ALL&&RECS_ALL[TRID])||{}).length}절 · 묵상 메모 ${Object.keys(MEMOS).length}개 (이 폰에 저장)`;
