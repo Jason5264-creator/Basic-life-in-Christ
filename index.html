@@ -1208,7 +1208,7 @@ body.prtopen{overflow:hidden}
 @media(prefers-color-scheme:dark){#appMemo{--bg:#17181a;--fg:#ece9e2;--mut:#9a968c;--card:#212326;--line:#363a3e;--ac:#6fc2a8;--acf:#10201b}}
 #memoApp{max-width:560px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
 #appMemo h1{font-size:20px;margin:4px 0}#appMemo small,#appMemo .q{color:var(--mut)}
-#appMemo .plrow3{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:12px 0 4px}
+#appMemo .plrow3{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;margin:12px 0 4px}
 #appMemo .plrow3>button{min-width:0;border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
 #appMemo .plrow3 b{font-size:15px;white-space:nowrap}#appMemo .plrow3 small{font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #appMemo .plrow3 .pgear{align-items:center;padding:9px 12px}#appMemo .plrow3 .pgear b{font-size:18px;line-height:1.1}
@@ -1221,7 +1221,7 @@ body.prtopen{overflow:hidden}
 #appMemo .big.due button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}#appMemo .big.due small{font-size:11px;color:inherit;opacity:.8}
 #appMemo .q.dui{margin-top:10px;font-size:12px}
 #appMemo .srrow button{padding:6px 4px!important;font-size:14px!important}
-#appMemo .plrow3{gap:6px;margin:8px 0 2px}#appMemo .plrow3>button{padding:6px 9px;border-radius:12px;gap:0}#appMemo .plrow3 b{font-size:14px}#appMemo .plrow3 small{font-size:11.5px}#appMemo .plrow3 .pgear{padding:6px 10px}#appMemo .plrow3 .pgear b{font-size:16px}
+#appMemo .plrow3{gap:6px;margin:8px 0 2px}#appMemo .plrow3>button{padding:6px 9px;border-radius:12px;gap:0}#appMemo .plrow3 b{font-size:14px}#appMemo .plrow3 small{font-size:11.5px}#appMemo .plrow3 .pgear{padding:6px 10px}#appMemo .plrow3 .pgear b{font-size:16px}#appMemo .plrow3 .pmap b{line-height:0;height:21px;display:flex;align-items:center;color:var(--ac)}#appMemo .plrow3 .pmap{padding:6px 8px}#mMap .mpbar .mpi{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px;color:var(--ac);margin-right:2px}
 #appMemo .plrow3 .pt.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
 #appMemo .vrow{flex-wrap:nowrap!important;gap:6px!important;margin:8px 0 2px!important;font-size:12.5px!important;white-space:nowrap}
 #appMemo .vrow label{display:flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0}#appMemo .vrow select{min-width:0}#appMemo .vrow .ve{font-style:normal}
@@ -1349,7 +1349,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.190',
+  version:'2.3.191',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2165,7 +2165,7 @@ HUB.t = (s, kind) => {
 <div id="btoast"></div>
 </div>
 <div id="appMemo" class="app-off">
-<div id="memoBar"><button onclick="HUB.showApp('note')"><b class="bk">‹</b> 베이식 Life</button><span>· 말씀 · 암송</span><button class="mpo" onclick="MP.open()" title="60 · 180구절 마인드맵">🧭 마인드맵</button><a href="memo/" target="_blank" rel="noopener" title="암송 복습만 따로 쓰는 앱">📱 따로 열기</a></div>
+<div id="memoBar"><button onclick="HUB.showApp('note')"><b class="bk">‹</b> 베이식 Life</button><span>· 말씀 · 암송</span><a href="memo/" target="_blank" rel="noopener" title="암송 복습만 따로 쓰는 앱">📱 따로 열기</a></div>
 <div id="memoApp"></div>
 </div>
 <script id="bibleData" type="application/octet-stream">
@@ -3405,7 +3405,7 @@ function guideHTML_EN(back){
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
     <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it (Korean (KRV) · NIV, plus versions you added in the separate memory app). <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
-    <li><b>🧭 Mind map</b> (top bar, before 📱 Open separately): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
+    <li><b>Mind map</b> (the branch-shaped button before ⚙️ Plan in the 📖 Today · 📅 Review row): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
     <li><b>🌙 Meditate</b> (next to 🎙 Recite): the screen goes dark and shows just the verse and its reference, small. Tap anywhere to close; swipe for the previous or next verse; pinch (or use the mouse wheel) to resize the text. Choose the background, text size and <b>Hide status and navigation bars</b> (Android only, not iPhone) in <b>⋮ More menu › 🌙 Meditation mode</b>.</li>
     <li><b>Spread two fingers to make the memory text bigger, pinch to make it smaller</b> (14–40). The size is saved.</li>
     <li>Tap <b>60 ▾ · 180 ▾ · My verses ▾</b> at the top to open the verse list right below the buttons; tap a verse to go to its card. In <b>My verses</b>, verses you collected with 🧠 Learn in the Bible come first, newest first.</li>
@@ -3771,7 +3771,7 @@ function guideHTML(){
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
     <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요(개역개정 · NIV, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전). <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
-    <li><b>🧭 마인드맵</b>(맨 위 줄 📱 따로 열기 앞): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
+    <li><b>마인드맵</b>(맨 위 📖 오늘 구절 · 📅 복습 줄의 ⚙️ 계획 앞, 가지 모양 단추): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
     <li><b>🌙 묵상</b>(🎙 눈감고 암송 옆): 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. 아무 곳이나 누르면 닫히고, 옆으로 밀면 이전 · 다음 구절로 바뀌어요. 두 손가락으로 벌리거나 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 바탕색 · 글자 크기 · <b>시계 줄 · 홈 버튼 줄 숨기기</b>는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요. 숨기기는 안드로이드에서 돼요(아이폰은 지원하지 않아요).</li>
     <li><b>두 손가락으로 벌리면 암송 글자가 커지고, 오므리면 작아져요</b>(14~40). 크기는 저장돼요.</li>
     <li>위쪽 <b>60구절 ▾ · 180구절 ▾ · 내 구절 ▾</b>을 누르면 단추 바로 아래로 구절 목록이 펼쳐져요. 구절을 누르면 그 카드로 가요. <b>내 구절</b>에서는 성경에서 🧠 암송으로 모은 구절이 맨 위에 최근 것부터 보여요.</li>
@@ -8896,6 +8896,7 @@ function plRow(){const P=HUB.mmPlan&&HUB.mmPlan(ptd()),st=HUB.memo.stats(),dn=st
   const RL=rvList(),rn=RL.length,rk=cv?RL.findIndex(x=>x.i==cv.i):-1;
   return `<div class="plrow3"><button class="pt${S.pl||tk>=0?' on':''}"${P?'':' disabled'} onclick="plNext()"><b>${lab}</b><small>${S.pl?Math.min(S.pos+1,pn)+' / '+pn:codes.length?(tk>=0&&pn>1?he(P.vs[tk].code)+' · '+(tk+1)+' / '+pn:cs):PT('구절 없음','No verses')}</small></button>`
    +`<button class="pt${rk>=0?' on':''}"${rn?'':' disabled'} onclick="rvNext()"><b>📅 ${PT('복습','Review')}</b><small>${rn?(rk>=0&&rn>1?he(RL[rk].code)+' · '+(rk+1)+' / '+rn:PT(rn+'구절',rn+' verse'+(rn>1?'s':''))):PT('외운 구절 없음','None memorized')}</small></button>`
+   +`<button class="pgear pmap" onclick="MP.open()" title="${PT('60 · 180구절 마인드맵','Mind map of the 60 · 180 verses')}" aria-label="${PT('마인드맵','Mind map')}"><b><svg class="mpi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7.5 11C11 11 12 5 16.8 5M7.6 12H16.8M7.5 13C11 13 12 19 16.8 19"/></svg></b><small>${PT('마인드맵','Mind map')}</small></button>`
    +`<button class="pgear${S.plp?' sel':''}" onclick="S.plp=!S.plp;S.plw=4;R()" title="${PT('암송 계획표','Memory plan')}" aria-label="${PT('암송 계획표','Memory plan')}"><b>⚙️</b><small>${PT('계획','Plan')}</small></button></div>`}
 /* ── 📅 복습 일정 — 암송 복습 앱과 같은 기록(rv61 = {구절 번호:{n:단계, d:마지막 복습일, due:다음 복습일}})을 함께 써요
    '외웠어요'를 누른 구절만 일정에 들어가요. 🙂 기억해요 → 간격이 1·3·7·14·30·60·120일로 늘고, 😕 다시 → 내일 다시. */
@@ -9300,7 +9301,7 @@ function sheet(v){SV=v;const s=el.querySelector('.mpsh'),a=txs(v);
 const shut=()=>{if(el)el.querySelector('.mpsh').classList.remove('show')};
 function hint(s){const h=el&&el.querySelector('.mphint');if(h){h.textContent=s;h.style.opacity=s?1:0}}
 function bar(){const n=V.filter(v=>(v.sr=='60'||v.sr=='180')&&M[v.i]).length;
-  el.querySelector('.mpbar').innerHTML=`<b>🧭 ${T('암송 마인드맵','Memory mind map')}<small>${n?T(`외운 구절 ${n}/240`,`${n}/240 memorized`):T('60 · 180구절','60 · 180 verses')}</small></b>${B(T('분류만','Categories'),'MP.level()')}${B(T('모두 펼치기','Expand all'),'MP.all()')}${B(T('✕ 닫기','✕ Close'),'MP.close()')}`}
+  el.querySelector('.mpbar').innerHTML=`<b><svg class="mpi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7.5 11C11 11 12 5 16.8 5M7.6 12H16.8M7.5 13C11 13 12 19 16.8 19"/></svg> ${T('암송 마인드맵','Memory mind map')}<small>${n?T(`외운 구절 ${n}/240`,`${n}/240 memorized`):T('60 · 180구절','60 · 180 verses')}</small></b>${B(T('분류만','Categories'),'MP.level()')}${B(T('모두 펼치기','Expand all'),'MP.all()')}${B(T('✕ 닫기','✕ Close'),'MP.close()')}`}
 function open(){if(el)return;el=document.createElement('div');el.id='mMap';
   el.innerHTML=`<div class="mpbar"></div><div class="mpm"><svg><g></g></svg></div><div class="mpz">${B('＋','MP.zoom(1.25)')}${B('－','MP.zoom(.8)')}${B('⤢','MP.fit()')}</div><div class="mphint"></div><div class="mpsh"></div>`;
   (document.getElementById('appMemo')||document.body).appendChild(el);vp=el.querySelector('g');document.documentElement.classList.add('mpon');
