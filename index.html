@@ -663,6 +663,17 @@ body.prtopen{overflow:hidden}
 #appBible .mhs.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 #appBible .mhs h5{margin:0 0 6px;font-size:calc(var(--cfs,15px) - .5px);color:var(--accent)}
 #appBible .mhs p,#appBible .mhin p{margin:0 0 8px;font-size:var(--cfs,15px);line-height:1.7;color:var(--ink)}
+#appBible .mywr{display:flex;justify-content:flex-end;margin:-2px 0 6px}
+#appBible .mywr button{padding:7px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+#appBible .myact{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}
+#appBible .myact small{margin-right:auto;color:var(--muted,#888);font-size:12px}
+#appBible .myact button{padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+#appBible .myact button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+#appBible .myform{display:flex;align-items:center;gap:8px;margin:4px 0 8px;font-size:14.5px;color:var(--ink)}
+#appBible .myform input{width:84px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+#appBible .myvs{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--ink);max-height:9em;overflow:auto}
+#appBible .myvs sup{color:var(--accent);margin:0 2px}
+#appBible #myT{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:var(--cfs,15px);line-height:1.7;resize:vertical;font-family:inherit}
 #appBible .mhs button{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
 #appBible .mhin{margin:4px 0 8px}
 #appBible .mhin summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14.5px;padding:4px 0}
@@ -1356,7 +1367,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.204',
+  version:'2.3.205',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3510,7 +3521,8 @@ function guideHTML_EN(back){
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
         <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
           <li>The New Testament follows the <b>Textus Receptus</b> (like the KJV). Data: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0.</li></ul></li>
-      <li><b>📚 Notes</b>: tap <b>📚 Notes</b> next to <b>🔀 Compare</b> in the bottom tab bar to open the commentary for the verse at the top of the screen (or the verses you selected). You can also long-press verses and tap 📚 Notes. It opens <b>Matthew Henry’s Concise Commentary</b> (1706) for the selected verse: the chapter outline and the notes for each group of verses (e.g. Verses 1–8), jumping straight to the note that covers your verse, outlined. Use <b>‹ ›</b> to move to the previous or next chapter, and <b>About this book</b> for the book introduction. The commentary is downloaded once per book the first time (internet needed); it is in the public domain. If you import <b>your own commentary files</b>, tabs appear at the top (<b>Matthew Henry · your commentaries</b>) so you can switch between them; the last tab you used opens first next time, and notes on a whole chapter are shown as <b>Chapter notes</b> (see <b>📥 Import commentary files</b> below).</li>
+      <li><b>📚 Notes</b>: tap <b>📚 Notes</b> next to <b>🔀 Compare</b> in the bottom tab bar to open the commentary for the verse at the top of the screen (or the verses you selected). You can also long-press verses and tap 📚 Notes. It opens <b>Matthew Henry’s Concise Commentary</b> (1706) for the selected verse: the chapter outline and the notes for each group of verses (e.g. Verses 1–8), jumping straight to the note that covers your verse, outlined. Use <b>‹ ›</b> to move to the previous or next chapter, and <b>About this book</b> for the book introduction. The commentary is downloaded once per book the first time (internet needed); it is in the public domain. If you import <b>your own commentary files</b>, tabs appear at the top (<b>Matthew Henry · your commentaries</b>) so you can switch between them; the last tab you used opens first next time, and notes on a whole chapter are shown as <b>Chapter notes</b> (see <b>📥 Import commentary files</b> below).
+        <ul><li><b>✍️ My notes</b>: you can build your own commentary. In the menu at the top of the commentary window choose <b>✍️ My notes</b>, or tap <b>✍️ Write my note</b> under the chapter name in any commentary. Set the verses (e.g. 1 – 3; leave it empty for a note on the whole chapter), check the verse text shown, write and tap <b>💾 Save</b>. Each note has <b>✏️ Edit</b> and <b>🗑 Delete</b>. Verse references you type (e.g. John 3:16) become links. My notes are saved on this phone and <b>included in backup files</b>; in ⚙︎ Settings › 📚 Commentaries, <b>📤 Export</b> saves them all as a text file.</li></ul></li>
       <li><b>🖼 Card</b> turns the verses into an image.
         <ul><li><b>Background</b>: Dawn · Sky · Paper · Night · Forest · Sunset · Gold · Black, <b>📷 My photo</b> (from your album) or <b>📸 Take a photo</b> (opens the camera), with darkening.</li>
           <li><b>Font</b> (Serif · Batang · Sans · Handwriting), <b>Text size</b>, <b>Shape</b> (Square · Portrait · Wallpaper).</li>
@@ -3879,7 +3891,8 @@ function guideHTML(){
       <li><b>📚 주석</b>: 맨 아래 탭 줄 <b>🔀 대조</b> 옆의 <b>📚 주석</b>을 누르면 화면 맨 위에 보이는 구절(골라 둔 구절이 있으면 그 구절)의 주석이 바로 열려요. 구절을 길게 눌러 고른 뒤 📚 주석을 눌러도 돼요. 고른 구절의 <b>매튜 헨리 주석</b>(간추린 주석, 1706)을 열어요. 그 장의 내용 요약과 구절 묶음별 해설(예: 1–8절)이 나오고, <b>고른 구절이 든 해설</b>로 바로 가서 테두리로 보여 줘요. 위의 <b>‹ ›</b>로 앞뒤 장 주석을 넘겨 보고, <b>이 책 소개</b>를 눌러 책 전체 소개도 읽을 수 있어요.
         <ul><li>주석은 <b>영어 원문</b>이에요.</li>
           <li>처음 볼 때 그 책 주석만 한 번 받아 폰에 저장해요(인터넷 필요). 저작권이 끝난 공개 자료예요.</li>
-          <li><b>내 주석 파일</b>을 가져오면 맨 위에 <b>매튜 헨리 · 가져온 주석</b> 탭이 생겨 눌러 바꿔 볼 수 있어요. 마지막에 본 탭이 다음에도 먼저 열려요. 장 전체 해설은 <b>이 장 해설</b>로 보여요. (가져오는 방법은 아래 <b>📥 주석 파일 가져오기</b>)</li></ul></li>
+          <li><b>내 주석 파일</b>을 가져오면 맨 위에 <b>매튜 헨리 · 가져온 주석</b> 탭이 생겨 눌러 바꿔 볼 수 있어요. 마지막에 본 탭이 다음에도 먼저 열려요. 장 전체 해설은 <b>이 장 해설</b>로 보여요. (가져오는 방법은 아래 <b>📥 주석 파일 가져오기</b>)</li>
+          <li><b>✍️ 내 주석</b>: 나만의 주석을 만들어 갈 수 있어요. 주석 창 맨 위 메뉴에서 <b>✍️ 내 주석</b>을 고르거나, 어느 주석에서든 장 이름 아래 <b>✍️ 내 주석 쓰기</b>를 눌러요. 절(예: 1 – 3, 비우면 장 전체 해설)을 정하고, 위에 보이는 본문을 보며 쓴 뒤 <b>💾 저장</b>을 눌러요. 해설마다 <b>✏️ 고치기</b> · <b>🗑 지우기</b>가 있어요. 쓴 글 속 구절 주소(예: 요 3:16)는 누를 수 있는 링크가 돼요. 내 주석은 이 폰에 저장되고 <b>백업 파일에도 들어가요</b>. ⚙︎ 설정 › 📚 주석의 <b>📤 내보내기</b>로 전체를 글 파일로 저장할 수 있어요.</li></ul></li>
       <li><b>🖼 카드</b>: 구절을 그림으로 만들어요.
         <ul><li><b>배경</b>: 새벽 · 하늘 · 종이 · 밤 · 숲 · 노을 · 금빛 · 검정, 또는 <b>📷 내 사진</b>(앨범에서) · <b>📸 찍어서 배경</b>(바로 카메라로 찍기). 사진은 어둡기를 조절할 수 있어요.</li>
           <li><b>글꼴</b>(명조 · 바탕 · 고딕 · 손글씨), <b>글자 크기</b>, <b>모양</b>(정사각 · 세로 · 배경화면).</li>
@@ -6216,6 +6229,8 @@ $('#prtOpenBtn')&&($('#prtOpenBtn').onclick=()=>openPrint());
 /* 📥 주석 파일 가져오기: e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm)
    가져온 주석은 이 폰에만 저장하고, 📚 주석 창 맨 위 메뉴에서 골라 봐요. */
 const cmtList=()=>LS.get('mv-cmts',[]);
+const myCmt=()=>LS.get('mv-mycmt',[]);
+const mySave=L=>LS.set('mv-mycmt',L);
 const MYB_IDX=new Map(MYB_NUM.map((n,i)=>[n,i]));
 /* 주석 속 성경 구절 링크: 글 안에 \u0001책.장.절.끝절\u0002보이는 글자\u0003 표시로 남겨 두었다가 화면에서 누를 수 있는 링크로 바꿔요 (책은 0부터) */
 const VRM=(b,c,v,v2,lab)=>(b>=0&&b<66&&c>0)?`\u0001${b}.${c}.${v||0}.${v2||0}\u0002${lab}\u0003`:lab;
@@ -6374,7 +6389,7 @@ async function importCommentary(file){
 function cmtCard(){
   const el=$('#cmtCard'); if(!el) return; const L=cmtList();
   el.innerHTML=`<h3>${TT('📚 주석','📚 Commentaries')}</h3>
-    ${cmtAll().map(x=>{ if(x.id==='mh') return `<div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>`; const c=L.find(y=>y.id===x.id); return `<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`; }).join('')}
+    ${cmtAll().map(x=>{ if(x.id==='my'){ const n=myCmt().length; return `<div class="cmtrow"><span>${TT('✍️ 내 주석','✍️ My notes')}<small>${TT(`내가 쓴 해설 ${n}개 · 백업에 들어감`,`${n} notes I wrote · in backups`)}</small></span>${n?`<button data-myexp>${TT('📤 내보내기','📤 Export')}</button>`:''}</div>`; } if(x.id==='mh') return `<div class="cmtrow"><span>${TT('매튜 헨리 주석 (간추린 주석)','Matthew Henry (Concise)')}<small>${TT('앱에 들어 있음 · 영어','built in · English')}</small></span></div>`; const c=L.find(y=>y.id===x.id); return `<div class="cmtrow"><span>${esc(c.name)}<small>${esc(c.fmt)} · ${TT(`해설 ${c.count.toLocaleString()}개`,`${c.count.toLocaleString()} notes`)}</small></span><button data-cmtdel="${c.id}">${TT('삭제','Delete')}</button></div>`; }).join('')}
     <label class="big ghost" style="cursor:pointer;margin-top:10px">${TT('📥 주석 파일 가져오기 (e-Sword · MySword · MyBible · theWord · 베들레헴)','📥 Import a commentary (e-Sword · MySword · MyBible · theWord · Bethlehem)')}<input type="file" id="cmtFile" hidden></label>
     ${L.length?fbBtn('cmt'):''}
     <p id="cmtStat" class="note cmtstat" hidden></p>
@@ -6382,6 +6397,7 @@ function cmtCard(){
   $('#cmtFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) importCommentary(f); };
 }
 $('#vSet').addEventListener('click',async e=>{
+  if(e.target.closest('[data-myexp]')){ myExport(); return; }
   const d=e.target.closest('[data-cmtdel]'); if(!d) return;
   const L=cmtList(), c=L.find(x=>x.id===d.dataset.cmtdel); if(!c) return;
   if(!confirm(TT(`"${c.name}" 주석을 지울까요?`,`Delete the commentary "${c.name}"?`))) return;
@@ -6400,12 +6416,14 @@ async function mhGet(b){
     v=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()); idbSet('mhc:'+b,v).catch(()=>{}); }
   return MH[b]=v; }
 async function openMhPick(keys){
-  const [b,c,v]=sortKeys(keys)[0].split('.').map(Number), en=HUB.en;
+  const SK=sortKeys(keys), [b,c,v]=SK[0].split('.').map(Number), en=HUB.en;
+  const v2=SK.map(k=>k.split('.').map(Number)).filter(x=>x[0]===b&&x[1]===c).reduce((m,x)=>Math.max(m,x[2]),v);
   const sel=LS.get('mv-cmtsel','mh');
-  MHS={b,c,v,src:sel==='mh'||cmtList().some(x=>x.id===sel)?sel:'mh'};
+  MHS={b,c,v,v2,src:sel==='mh'||sel==='my'||cmtList().some(x=>x.id===sel)?sel:'mh'};
   mhTitle();
   $('#mhPickBody').innerHTML=`<p class="note">${en?'Loading the commentary… (first time only, internet needed)':'주석을 받는 중이에요… (처음 한 번만, 인터넷 필요)'}</p>`;
   $('#mhPick').classList.remove('hidden'); history.pushState({vmh:1},'');
+  if(MHS.src==='my'){ myRender(true); return; }
   if(MHS.src!=='mh'){ await cmtRender(true); return; }
   try{ await mhGet(b); }catch(e){ $('#mhPickBody').innerHTML=`<p class="note">${en?'Couldn’t load the commentary. Check the internet and try again.':'주석을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}<br><small>${esc(e.message)}</small></p>`; return; }
   mhRender(true);
@@ -6413,7 +6431,7 @@ async function openMhPick(keys){
 function mhRender(jump){
   const {b,c,v}=MHS, en=HUB.en, d=MH[b], ch=d.c[c-1], name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장');
   const p=t=>`<p>${vrAuto(t)}</p>`;
-  let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>
+  let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<d.c.length?'':'disabled'}>›</button></div>${myWrBtn()}
     <p class="note" style="margin:0 2px 8px">${en?'Matthew Henry’s Concise Commentary (1706). Verses with your selection are highlighted.':'매튜 헨리(1662–1714)의 간추린 주석이에요. <b>영어 원문</b>이에요. 고른 구절이 든 해설은 테두리로 보여 줘요.'}</p>`;
   if(d.i&&d.i.length) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary>${d.i.map(p).join('')}</details>`;
   if(!ch){ h+=`<p class="note">${en?'No commentary for this chapter.':'이 장은 주석이 없어요.'}</p>`; }
@@ -6473,10 +6491,9 @@ $('#vrPop').addEventListener('click',e=>{
 });
 /* 팝업 맨 위(고정 줄)에서 주석 책을 바로 골라요 */
 function cmtTabs(){ return ''; }
-function cmtAll(){ const en=HUB.en, A=[{id:'mh',name:en?'Matthew Henry':'매튜 헨리'},...cmtList()], O=LS.get('mv-cmtord',null);
+function cmtAll(){ const en=HUB.en, A=[{id:'mh',name:en?'Matthew Henry':'매튜 헨리'},{id:'my',name:en?'✍️ My notes':'✍️ 내 주석'},...cmtList()], O=LS.get('mv-cmtord',null);
   if(!Array.isArray(O)) return A; const ix=id=>{ const k=O.indexOf(id); return k<0?1e6:k; }; return A.slice().sort((a,b)=>ix(a.id)-ix(b.id)||A.indexOf(a)-A.indexOf(b)); }
 function mhTitle(){ const L=cmtList(), en=HUB.en, el=$('#mhPickTitle'); if(!el) return; mhMenuClose();
-  if(!L.length){ el.textContent=`📚 ${en?'Commentary · Matthew Henry':'주석 · 매튜 헨리'}`; return; }
   const cur=cmtAll().find(x=>MHS&&x.id===MHS.src)||cmtAll()[0];
   el.innerHTML=`📚 <button id="mhSrcBtn" data-mhmenu aria-haspopup="listbox"><span>${esc(cur.name)}</span><i>▾</i></button>`; }
 function mhMenuEl(){ let m=$('#mhMenu'); if(!m){ m=document.createElement('div'); m.id='mhMenu'; m.className='mhmenu'; m.hidden=true; $('#mhPick .sheet').appendChild(m);
@@ -6493,7 +6510,7 @@ async function cmtRender(jump){
   const E=d.e.filter(x=>x[0]<=c&&c<=x[2]);
   const inR=x=>(c>x[0]||v>=x[1])&&(c<x[2]||v<=x[3]);
   let hit=-1, best=1e9; if(v) E.forEach((x,i)=>{ if(x[1]===0) return; const w=(x[2]-x[0])*1000+(x[3]-x[1]); if(inR(x)&&w<best){ best=w; hit=i; } });
-  let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<N?'':'disabled'}>›</button></div>`;
+  let h=cmtTabs()+`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<N?'':'disabled'}>›</button></div>${myWrBtn()}`;
   if(d.i) h+=`<details class="mhin"><summary>${en?'About this book':'이 책 소개'}</summary><div class="ct">${cmtHTML(d.i)}</div></details>`;
   if(!E.length) h+=`<p class="note">${en?'This commentary has no notes for this chapter.':'이 주석에는 이 장의 해설이 없어요.'}</p>`;
   E.forEach((x,i)=>{ const [c1,v1,c2,v2,t]=x;
@@ -6503,8 +6520,59 @@ async function cmtRender(jump){
   MHS.E=E; body.innerHTML=h; body.scrollTop=0;
   if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
 }
+/* ✍️ 내 주석: 구절(또는 장)마다 내가 쓴 해설 — 이 폰에 저장하고 백업 파일에도 들어가요. ⚙︎ 설정 › 📚 주석에서 글 파일로 내보내요. */
+const myLab=(x,en)=>!x.v1?(en?'Chapter notes':'이 장 해설'):x.v2>x.v1?(en?`Verses ${x.v1}–${x.v2}`:`${x.v1}–${x.v2}절`):(en?'Verse '+x.v1:x.v1+'절');
+function myWrBtn(){ return `<div class="mywr"><button data-mywr>✍️ ${HUB.en?'Write my note':'내 주석 쓰기'}</button></div>`; }
+function myRender(jump){
+  const {b,c,v}=MHS, en=HUB.en, name=en?BOOKS[b].eng:BOOKS[b].ko, unit=en?'':(b===18?'편':'장'), N=BOOKS[b].n, body=$('#mhPickBody');
+  const E=myCmt().filter(x=>x.b===b&&x.c===c).sort((x,y)=>x.v1-y.v1||x.v2-y.v2||x.u-y.u);
+  let hit=-1; if(v) E.forEach((x,i)=>{ if(hit<0&&x.v1&&v>=x.v1&&v<=(x.v2||x.v1)) hit=i; });
+  let h=`<div class="mhnav"><button data-mhc="${c-1}" ${c>1?'':'disabled'}>‹</button><b>${esc(name)} ${c}${unit}</b><button data-mhc="${c+1}" ${c<N?'':'disabled'}>›</button></div>
+    <div class="mywr"><button data-mywr>✍️ ${en?'Write a new note':'새 주석 쓰기'}</button></div>`;
+  if(!E.length) h+=`<p class="note">${en?'You have no notes for this chapter yet. Tap ✍️ to write one.':'이 장에는 아직 내 주석이 없어요. ✍️ 새 주석 쓰기를 눌러 써 보세요.'}</p>`;
+  E.forEach((x,i)=>{ h+=`<div class="mhs${i===hit?' on':''}"><h5>${myLab(x,en)}</h5><div class="ct">${cmtHTML(x.t)}</div>
+    <div class="myact"><small>${new Date(x.u).toLocaleDateString(en?'en':'ko')}</small><button data-myed="${x.id}">✏️ ${en?'Edit':'고치기'}</button><button data-mydel="${x.id}">🗑 ${en?'Delete':'지우기'}</button></div></div>`; });
+  h+=`<p class="note" style="margin-top:14px;font-size:12px">${en?'My notes are kept on this phone and included in backup files. Export them as a text file in ⚙︎ Settings › 📚 Commentaries.':'내 주석은 이 폰에 저장되고 백업 파일에도 함께 들어가요. ⚙︎ 설정 › 📚 주석에서 글 파일로 내보낼 수 있어요.'}</p>`;
+  body.innerHTML=h; body.scrollTop=0;
+  if(jump){ const on=body.querySelector('.mhs.on'); if(on) setTimeout(()=>{ body.scrollTop=on.offsetTop-body.offsetTop-8; },30); }
+}
+let MYED=null;
+function myEdit(id){
+  const {b,c,v,v2}=MHS, en=HUB.en, x=id?myCmt().find(y=>y.id===id):null, N=BOOKS[b].n, body=$('#mhPickBody');
+  MYED={id:x?x.id:null};
+  const a=x?x.v1:(v||''), z=x?(x.v2>x.v1?x.v2:''):(v&&v2>v?v2:'');
+  body.innerHTML=`<div class="mhnav"><b>${esc(en?BOOKS[b].eng:BOOKS[b].ko)} ${c}${en?'':(b===18?'편':'장')}</b></div>
+    <div class="myform"><label>${en?'Verse':'절'} <input id="myV1" type="number" inputmode="numeric" min="1" max="176" value="${a}" placeholder="${en?'all':'장 전체'}"></label>
+      <span>–</span><label><input id="myV2" type="number" inputmode="numeric" min="1" max="176" value="${z}" placeholder="${en?'(to)':'(까지)'}"></label></div>
+    <p class="myvs" hidden></p>
+    <textarea id="myT" rows="9" placeholder="${en?'Write your commentary… (verse references like John 3:16 become links)':'내 주석을 써 보세요… (요 3:16 같은 구절 주소는 누를 수 있는 링크가 돼요)'}">${esc(x?x.t:'')}</textarea>
+    <div class="myact"><button data-mycancel>${en?'Cancel':'취소'}</button><button class="pri" data-mysave>💾 ${en?'Save':'저장'}</button></div>`;
+  const pv=()=>{ const a=parseInt($('#myV1').value)||0, z=Math.max(a,parseInt($('#myV2').value)||0), el=body.querySelector('.myvs');
+    const h=a?versesIn(b,c,a,Math.min(z,a+29)).map(([n,t])=>`<sup>${n}</sup>${esc(cleanT(t))}`).join(' '):''; el.innerHTML=h; el.hidden=!h; };
+  $('#myV1').oninput=$('#myV2').oninput=pv; pv();
+  body.scrollTop=0; setTimeout(()=>{ const t=$('#myT'); if(t){ t.focus(); t.setSelectionRange(t.value.length,t.value.length); } },50);
+}
+function myDone(){
+  const t=($('#myT').value||'').replace(/\s+$/,''), en=HUB.en;
+  let v1=Math.max(0,parseInt($('#myV1').value)||0), v2=parseInt($('#myV2').value)||0;
+  if(!v1) v2=0; else if(v2<=v1) v2=0;
+  const L=myCmt(), x=MYED&&MYED.id?L.find(y=>y.id===MYED.id):null;
+  if(!t.trim()){ if(x&&confirm(TT('글이 비어 있어요. 이 주석을 지울까요?','The note is empty. Delete it?'))){ mySave(L.filter(y=>y!==x)); myRender(false); } else if(!x) toast(TT('먼저 주석을 써 주세요','Write something first')); return; }
+  if(x) Object.assign(x,{v1,v2,t,u:Date.now()}); else L.push({id:'m'+Date.now().toString(36),b:MHS.b,c:MHS.c,v1,v2,t,u:Date.now()});
+  mySave(L); MYED=null; if(v1) MHS.v=v1; myRender(true); if(typeof cmtCard==='function') cmtCard();
+  toast(en?'Note saved':'내 주석을 저장했어요');
+}
+function myExport(){
+  const en=HUB.en, L=myCmt().slice().sort((x,y)=>x.b-y.b||x.c-y.c||x.v1-y.v1||x.v2-y.v2);
+  if(!L.length){ toast(TT('아직 내 주석이 없어요','No notes yet')); return; }
+  const d=new Date(), ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const ref=x=>`${en?BOOKS[x.b].eng.replace(/^(\d)(?=\D)/,'$1 '):BOOKS[x.b].ko} ${x.c}${x.v1?':'+x.v1+(x.v2>x.v1?'-'+x.v2:''):''}`;
+  const txt=`${en?'✍️ My commentary':'✍️ 내 주석'} — ${ds}\n\n`+L.map(x=>`■ ${ref(x)}\n${x.t}\n`).join('\n');
+  downloadBlob(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'}),`my-commentary-${ds}.txt`);
+}
 async function mhShow(jump){
   mhTitle();
+  if(MHS.src==='my'){ myRender(jump); return; }
   if(MHS.src==='mh'){ try{ await mhGet(MHS.b); }catch(e){ $('#mhPickBody').innerHTML=cmtTabs()+`<p class="note">${HUB.en?'Couldn’t load the commentary. Check the internet and try again.':'주석을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}</p>`; return; } mhRender(jump); }
   else await cmtRender(jump); }
 function closeMhNow(){ $('#mhPick').classList.add('hidden'); }
@@ -6515,6 +6583,12 @@ $('#mhPick').addEventListener('click',async e=>{
   const vr=e.target.closest('[data-vr]'); if(vr){ e.preventDefault(); openVr(vr.dataset.vr); return; }
   if(e.target.closest('[data-mhmenu]')){ const m=$('#mhMenu'); if(m&&!m.hidden) mhMenuClose(); else mhMenuOpen(); return; }
   if(!e.target.closest('#mhMenu')) mhMenuClose();
+  if(e.target.closest('[data-mywr]')){ MHS.src='my'; LS.set('mv-cmtsel','my'); mhTitle(); myEdit(null); return; }
+  const me=e.target.closest('[data-myed]'); if(me){ myEdit(me.dataset.myed); return; }
+  const md=e.target.closest('[data-mydel]'); if(md){ const L=myCmt(), x=L.find(y=>y.id===md.dataset.mydel); if(!x) return;
+    if(!confirm(TT('이 주석을 지울까요?','Delete this note?'))) return; mySave(L.filter(y=>y!==x)); myRender(false); toast(TT('내 주석을 지웠어요','Note deleted')); return; }
+  if(e.target.closest('[data-mycancel]')){ myRender(true); return; }
+  if(e.target.closest('[data-mysave]')){ myDone(); return; }
   const sb=e.target.closest('[data-mhsrc]'); if(sb){ mhMenuClose(); MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
   const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; await mhShow(false); return; }
 });
@@ -8607,7 +8681,7 @@ async function sendToNote(k){
     toast(how==='new'?'베이식 Life › 말씀 › 묵상에 저장했어요':'베이식 Life의 이 구절 묵상 기록을 새 내용으로 바꿨어요',3000);
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
-const MV_KEYS=['mv-bmdvoice','mv-mdread','mv-vmk','mv-vmka','mv-vmkuc','mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-chx','mv-planview','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
+const MV_KEYS=['mv-mycmt','mv-bmdvoice','mv-mdread','mv-vmk','mv-vmka','mv-vmkuc','mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-chx','mv-planview','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
 HUB.bible={
   ready:()=>!!BASE,
@@ -8664,6 +8738,7 @@ HUB.bible={
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
       LS.set('mv-cmts',cl); }
+    { const my=J(ls['mv-mycmt']); if(Array.isArray(my)){ const L=myCmt(); for(const x of my){ if(!x||!x.id) continue; const i=L.findIndex(y=>y.id===x.id); if(i<0) L.push(x); else if((x.u||0)>(L[i].u||0)) L[i]=x; } mySave(L); } }
     for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
