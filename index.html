@@ -1247,6 +1247,7 @@ body.prtopen{overflow:hidden}
 @media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
 #appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
 #appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
+:is(#mdMode,#bmdMode),:is(#mdMode,#bmdMode) *{-webkit-tap-highlight-color:transparent;outline:none}
 :is(#mdMode,#bmdMode){touch-action:none;position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
 :is(#mdMode,#bmdMode) .mdin{max-width:34em;text-align:center}:is(#mdMode,#bmdMode) .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
 :is(#mdMode,#bmdMode) cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
@@ -1367,7 +1368,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.207',
+  version:'2.3.208',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -7326,10 +7327,15 @@ function bmdOpen(){ if(!BIBLE){ needBible(); return; }
   o.addEventListener('wheel',e=>{ e.preventDefault(); zsave(zs(bmdFs()-Math.sign(e.deltaY)*2)); },{passive:false});
   o.addEventListener('touchend',e=>{ if(Z){ if(e.touches.length===0){ zsave(Z.f); Z=null; sw=Date.now(); } return; } if(x0==null) return; const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0; x0=null; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){ sw=Date.now(); bmdStep(dx<0?1:-1); } },{passive:true});
   /* 한 번 톡 → 다음 구절, 두 번 톡톡 → 닫고 성경으로 (두 번째 톡을 잠깐 기다렸다가 넘겨요) */
-  let tapT=0, tapAt=0;
+  /* 톡 치면 기다리지 않고 바로 넘기고, 곧바로 한 번 더 치면(톡톡) 방금 넘긴 것을 되돌리고 닫아요 */
+  let tapAt=0, tapU=null;
   o.addEventListener('click',()=>{ if(Date.now()-sw<400) return; const now=Date.now();
-    if(tapT&&now-tapAt<320){ clearTimeout(tapT); tapT=0; bmdClose(); return; }
-    tapAt=now; tapT=setTimeout(()=>{ tapT=0; if($('#bmdMode')===o) bmdStep(1); },320); });
+    if(tapU&&now-tapAt<350){ const u=tapU; tapU=null;
+      if(BMD){ if(u.mk){ setRead(BMD.ctx,u.mk,false); BMD.rd.delete(u.mk); } if(u.moved){ bmdStep(-1); } BMD.t0=u.t0; }
+      bmdClose(); return; }
+    if(!BMD) return; const x=BMD.L[BMD.i], k=x?`${x.b??BMD.b}.${x.c}.${x.v}`:'', was=k&&isRead(BMD.ctx,k), i0=BMD.i, c0=BMD.c, b0=BMD.b;
+    tapU={t0:BMD.t0}; tapAt=now; bmdStep(1);
+    tapU.moved=BMD&&(BMD.i!==i0||BMD.c!==c0||BMD.b!==b0); tapU.mk=k&&!was&&isRead(BMD.ctx,k)?k:null; });
   o.tabIndex=-1; o.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); bmdStep(1); } else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); bmdStep(-1); } else if(e.key==='Escape') bmdClose(); }); o.focus();
   setTimeout(()=>o.classList.add('hh'),2600);
   try{ history.pushState({bmd:1},''); }catch(e){}
@@ -9174,7 +9180,7 @@ function mdOpen(){if(document.getElementById('mdMode')){mdDraw();return}const o=
   o.addEventListener('touchmove',e=>{if(!Z||e.touches.length!=2)return;e.preventDefault();Z.f=zs(Z.f0*dist(e)/Z.d0)},{passive:false});
   o.addEventListener('wheel',e=>{e.preventDefault();zsave(zs(mdFsV()-Math.sign(e.deltaY)*2))},{passive:false});   // 컴퓨터: 마우스 휠
   o.addEventListener('touchend',e=>{if(Z){if(e.touches.length==0){zsave(Z.f);Z=null;sw=Date.now()}return}if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
-  let tapT=0,tapAt=0;o.addEventListener('click',()=>{if(Date.now()-sw<400)return;const n=Date.now();if(tapT&&n-tapAt<320){clearTimeout(tapT);tapT=0;mdClose();return}tapAt=n;tapT=setTimeout(()=>{tapT=0;if(document.getElementById('mdMode')===o)mstep(1)},320)});   // 톡 → 다음 구절 · 톡톡 → 닫기
+  let tapAt=0,tapU=0;o.addEventListener('click',()=>{if(Date.now()-sw<400)return;const n=Date.now();if(tapU&&n-tapAt<350){tapU=0;mstep(-1);mdClose();return}tapAt=n;tapU=deck().length>1?1:0;if(!tapU)tapU=2;if(tapU==1)mstep(1)});   // 톡 → 바로 다음 구절 · 톡톡 → 방금 넘긴 것 되돌리고 닫기
   setTimeout(()=>o.classList.add('hh'),2600);
   try{history.pushState({mdm:1},'')}catch(e){}
   if(mdFull()){try{const d=document.documentElement,q=d.requestFullscreen||d.webkitRequestFullscreen;if(q){const r=q.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}   // 시계 줄 · 홈 버튼 줄 숨기기   // 휴대폰 뒤로 가기 → 묵상 모드만 닫고 복습 화면으로

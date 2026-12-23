@@ -168,6 +168,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
 #appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
 #appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
+#mdMode,#mdMode *{-webkit-tap-highlight-color:transparent;outline:none}
 #mdMode{touch-action:none;position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
 #mdMode .mdin{max-width:34em;text-align:center}#mdMode .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
 #mdMode cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
@@ -210,7 +211,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */
-const MEMO_VERSION='1.23.6';
+const MEMO_VERSION='1.23.7';
 /* 화면 언어: memo-lang(이 앱에서 고른 것) → hub-lang(베이식 Life 설정) → 폰 언어 */
 /* 설치 상태: 앱으로 열었는지(standalone), 휴대폰인지, 앱 안 브라우저(카카오톡 등)인지, 크롬 설치 창(evt) */
 var IA=(()=>{const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches),kakao=/KAKAOTALK/i.test(ua);
@@ -718,7 +719,7 @@ function mdOpen(){if(document.getElementById('mdMode')){mdDraw();return}const o=
   o.addEventListener('touchmove',e=>{if(!Z||e.touches.length!=2)return;e.preventDefault();Z.f=zs(Z.f0*dist(e)/Z.d0)},{passive:false});
   o.addEventListener('wheel',e=>{e.preventDefault();zsave(zs(mdFsV()-Math.sign(e.deltaY)*2))},{passive:false});   // 컴퓨터: 마우스 휠
   o.addEventListener('touchend',e=>{if(Z){if(e.touches.length==0){zsave(Z.f);Z=null;sw=Date.now()}return}if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&deck().length>1){sw=Date.now();go(dx<0?1:-1);mdDraw()}},{passive:true});
-  let tapT=0,tapAt=0;o.addEventListener('click',()=>{if(Date.now()-sw<400)return;const n=Date.now();if(tapT&&n-tapAt<320){clearTimeout(tapT);tapT=0;mdClose();return}tapAt=n;tapT=setTimeout(()=>{tapT=0;if(document.getElementById('mdMode')===o)mstep(1)},320)});   // 톡 → 다음 구절 · 톡톡 → 닫기
+  let tapAt=0,tapU=0;o.addEventListener('click',()=>{if(Date.now()-sw<400)return;const n=Date.now();if(tapU&&n-tapAt<350){tapU=0;mstep(-1);mdClose();return}tapAt=n;tapU=deck().length>1?1:0;if(!tapU)tapU=2;if(tapU==1)mstep(1)});   // 톡 → 바로 다음 구절 · 톡톡 → 방금 넘긴 것 되돌리고 닫기
   setTimeout(()=>o.classList.add('hh'),2600);
   try{history.pushState({mdm:1},'')}catch(e){}
   if(mdFull()){try{const d=document.documentElement,q=d.requestFullscreen||d.webkitRequestFullscreen;if(q){const r=q.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}   // 시계 줄 · 홈 버튼 줄 숨기기   // 휴대폰 뒤로 가기 → 묵상 모드만 닫고 복습 화면으로
