@@ -66,7 +66,7 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #wheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
 #wheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
 #wheelPop .wprim{position:absolute;inset:0;width:100%;height:100%}
-#wheelPop .wphub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:#c9962e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 8px rgba(120,80,20,.35)}
+#wheelPop .wphub{border:0;padding:0;font:inherit;font-size:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:#c9962e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 8px rgba(120,80,20,.35)}
 #wheelPop .wphub small{font-size:11.5px;font-weight:800;margin-top:1px}
 #wheelPop .wpb{position:absolute;left:50%;top:50%;width:76px;height:76px;border-radius:50%;border:2.5px solid var(--c);background:#fff;color:var(--c);font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 #wheelPop .wpb span{font-size:24px;line-height:1.1}
@@ -1502,7 +1502,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.217',
+  version:'2.3.218',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1751,7 +1751,7 @@ const D = HUB.I18N;
 Object.assign(D, {
 /* ── 공통 · 머리 ── */
 '설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
-'오늘':'Today','성경':'Bible','베이식삶':'Basic life','재정':'Finances','대조':'Compare','주석':'Notes','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
+'오늘':'Today','성경':'Bible','제자삶':'Disciple life','재정':'Finances','대조':'Compare','주석':'Notes','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
 '노트':'Notes','홈':'Home','🔗 앱 링크 보내기':'🔗 Share the app link','베이식 Life를 다른 분께 소개해 보세요. 링크를 받은 분은 폰에서 열고 앱으로 설치할 수 있어요.':'Introduce Basic Life to others. Anyone who gets the link can open it on their phone and install it as an app.','📤 링크 보내기':'📤 Share link','📋 링크 복사':'📋 Copy link','👤 내 이름 · 로고':'👤 My name · logo','로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.':'Logo: add your church or mission logo, or any picture you like. Near-square images look best.','🖼 로고 고르기':'🖼 Choose logo','기본으로':'Default','기본 수레바퀴 로고로 바꿨어요':'Switched back to the wheel logo','로고를 바꿨어요':'Logo changed','저장 공간이 부족해 로고를 넣지 못했어요':'Not enough storage to save the logo','이 그림은 열 수 없어요':'This image can’t be opened','첫 화면 맨 위에 "성경과 이름의 베이식 Life"로 보여요. 비워 두면 "성경과 베이식 Life"로 보여요.':'Shown at the top of the home screen as “The Bible & Name’s Basic Life”. Leave empty to show “The Bible & Basic Life”.','예) 홍길동':'e.g. John','이름을 저장했어요':'Name saved','이름을 지웠어요':'Name cleared','🏠 첫 화면으로':'🏠 Back to Home','읽기표':'Plan','찬송가':'Hymns','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
@@ -2372,7 +2372,7 @@ function linkPrev(t){             // 🔗 유튜브는 미리보기 그림, 다�
     let h=u; try{ h=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
     return `<a class="lk" ${a}>🔗 ${esc(h)}</a>`; }).join(''); }
 const HINT = {};   // 💡 기록 화면 설명은 모두 뺐어요
-const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['wheel','','베이식삶'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];   /* 말씀 · 기도 · 교제 · 증거 · 양육은 🛞 베이식삶에서 골라요 */
+const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['wheel','','제자삶'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];   /* 말씀 · 기도 · 교제 · 증거 · 양육은 🛞 제자삶에서 골라요 */
 const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
 
 /* ========= 유틸 ========= */
@@ -3354,19 +3354,19 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if
 
 function mnTrFocus(k){ const o=$('#mnTro'); if(!o||!MNV.tr) return; o.innerHTML=MNV.tr.ro(k); document.querySelectorAll('#main .mtband').forEach(r=>r.classList.toggle('on',r.dataset.k===k)); }
 document.addEventListener('mouseover',e=>{ const t=e.target.closest&&e.target.closest('#main [data-mn="trm"]'); if(t) mnTrFocus(t.dataset.v); });
-/* ========= 🛞 베이식삶: 그리스도를 중심으로 말씀 · 기도 · 교제 · 증거 · 양육 — 아래 탭을 누르면 바퀴 모양으로 골라요 ========= */
+/* ========= 🛞 제자삶: 그리스도를 중심으로 말씀 · 기도 · 교제 · 증거 · 양육 — 아래 탭을 누르면 바퀴 모양으로 골라요 ========= */
 const WHEEL_TABS=['word','prayer','fellow','witness','disciple'];
 const wheelIcon=()=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#8a5a2b" stroke-width="2.2"/><g stroke="#8a5a2b" stroke-width="1.7" stroke-linecap="round">${[0,1,2,3,4].map(i=>{ const a=(-90+72*i)*Math.PI/180; return `<line x1="${(12+3*Math.cos(a)).toFixed(2)}" y1="${(12+3*Math.sin(a)).toFixed(2)}" x2="${(12+9*Math.cos(a)).toFixed(2)}" y2="${(12+9*Math.sin(a)).toFixed(2)}"/>`; }).join('')}</g><circle cx="12" cy="12" r="3.1" fill="#c9962e" stroke="#8a5a2b" stroke-width="1.2"/></svg>`;
 function wheelPop(){ let o=$('#wheelPop'); if(o){ wheelClose(); return; } const en=HUB.en;
   o=document.createElement('div'); o.id='wheelPop'; o.setAttribute('data-noi18n','');
   const R=104, pos=WHEEL_TABS.map((k,i)=>{ const a=(-90+72*i)*Math.PI/180; return [k,Math.round(R*Math.cos(a)),Math.round(R*Math.sin(a))]; });
-  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Basic life':'베이식삶'}"><div class="wptit">${en?'Basic life':'베이식삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
+  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Disciple life':'제자삶'}"><div class="wptit">${en?'Disciple life':'제자삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
     <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wprim" aria-hidden="true"><circle r="132" fill="none" stroke="#e3d3b4" stroke-width="10"/>${pos.map(([k,x,y])=>`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#e3d3b4" stroke-width="6"/>`).join('')}</svg>
-      <div class="wphub">✝️<small>${en?'Christ':'그리스도'}</small></div>
+      <button class="wphub" data-wclose aria-label="${en?'Christ — close':'그리스도 — 닫기'}">✝️<small>${en?'Christ':'그리스도'}</small></button>
       ${pos.map(([k,x,y])=>{ const C=CATS[k]; return `<button class="wpb${S.tab===k?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color};transform:translate(calc(${x}px - 50%),calc(${y}px - 50%))"><span>${C.icon}</span>${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</button>`; }).join('')}</div>
-    <div class="wpfoot">${en?'Tap outside to close':'바깥을 누르면 닫혀요'}</div></div>`;
+    <div class="wpfoot">${en?'Tap ✝️ Christ or outside to close':'가운데 ✝️ 그리스도나 바깥을 누르면 닫혀요'}</div></div>`;
   document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
-  o.addEventListener('click',e=>{ if(e.target.closest('.wpb')) { setTimeout(wheelClose,0); return; } if(!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) wheelClose(); });
+  o.addEventListener('click',e=>{ if(e.target.closest('.wpb')) { setTimeout(wheelClose,0); return; } if(e.target.closest('[data-wclose]')||!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) wheelClose(); });
   try{ history.pushState({wheel:1},''); }catch(e){}
 }
 function wheelCloseNow(){ const o=$('#wheelPop'); if(o) o.remove(); }
@@ -3840,7 +3840,7 @@ function guideHTML_EN(back){
     <ol>
       <li><b>Install it as an app</b> to open it straight from a home-screen icon. (See "📲 Install as an app" below.)</li>
       <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Meditation</b>.</li>
-      <li>Use the bottom tabs — <b>🛞 Basic life</b> (📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship) · <b>📔 Journal · 📚 Reading</b> — to record today.</li>
+      <li>Use the bottom tabs — <b>🛞 Disciple life</b> (📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship) · <b>📔 Journal · 📚 Reading</b> — to record today.</li>
       <li>Once a week, use <b>⚙️ Settings › 💾 Backup › 📤 Send backup now</b> to keep a copy in a chat app or Drive. The home screen will remind you when it's time.</li>
     </ol>
     <div class="tip">💡 Everything is stored only on this phone. Nothing is sent to a server — but please do make backups.</div>`, true)}
@@ -3877,8 +3877,8 @@ function guideHTML_EN(back){
       <li><b>📤 Share</b>: send it straight to another app with the phone’s share sheet. <b>✏️ Open</b> opens the entry to edit.</li>
       <li>You can edit the text there before sending — the saved entry doesn’t change.</li></ul>
     <h4>Bottom tabs</h4>
-    🏠 Today · 📜 Bible · 🛞 Basic life · 📔 Journal · 📚 Reading · 💰 Finances — jump straight to each area. Everything for an area is gathered on its page.
-    <ul><li><b>🛞 Basic life</b>: tap it and a wheel opens with <b>Christ</b> at the hub and <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b> around it — tap one to go there (tap outside to close). While you’re in one of them, its icon shows as a small badge on the tab.</li>
+    🏠 Today · 📜 Bible · 🛞 Disciple life · 📔 Journal · 📚 Reading · 💰 Finances — jump straight to each area. Everything for an area is gathered on its page.
+    <ul><li><b>🛞 Disciple life</b>: tap it and a wheel opens with <b>Christ</b> at the hub and <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b> around it — tap one to go there. Tap <b>✝️ Christ</b> in the middle, or outside, to close it and stay where you were. While you’re in one of them, its icon shows as a small badge on the tab.</li>
       <li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
@@ -4215,7 +4215,7 @@ function guideHTML(){
     <ol>
       <li><b>앱으로 설치</b>해 두면 홈 화면 아이콘으로 바로 열 수 있어요. (아래 "📲 앱으로 설치" 참고)</li>
       <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록</b>을 눌러 적어 보세요.</li>
-      <li>아래 탭 <b>🛞 베이식삶</b>(📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육) · <b>📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
+      <li>아래 탭 <b>🛞 제자삶</b>(📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육) · <b>📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
       <li>일주일에 한 번은 <b>⚙️ 설정 › 💾 백업 › 📤 백업 바로 보내기</b>로 카톡이나 드라이브에 보관하세요. 때가 되면 첫 화면에서 알려 드려요.</li>
     </ol>
     <div class="tip">💡 모든 기록은 이 폰 안에만 저장돼요. 서버로 보내지 않으니 안심하고 쓰되, 백업은 꼭 해 주세요.</div>`, true)}
@@ -4247,8 +4247,8 @@ function guideHTML(){
       <li><b>📤 공유</b>: 폰의 공유 창으로 다른 앱에 바로 보내요. <b>✏️ 열기</b>는 그 기록을 열어 고쳐요.</li>
       <li>창 안의 글은 보내기 전에 고쳐도 돼요. 저장한 기록은 바뀌지 않아요.</li></ul>
     <h4>아래 탭</h4>
-    🏠 오늘 · 📜 성경 · 🛞 베이식삶 · 📔 일기 · 📚 독서 · 💰 재정 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
-    <ul><li><b>🛞 베이식삶</b>: 누르면 <b>그리스도</b>를 중심(바퀴 축)으로 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육</b>이 바퀴 모양으로 떠요. 하나를 누르면 그 화면으로 가요(바깥을 누르면 닫혀요). 그 다섯 화면 중 하나를 보는 동안에는 탭 위에 그 아이콘이 작게 보여요.</li>
+    🏠 오늘 · 📜 성경 · 🛞 제자삶 · 📔 일기 · 📚 독서 · 💰 재정 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
+    <ul><li><b>🛞 제자삶</b>: 누르면 <b>그리스도</b>를 중심(바퀴 축)으로 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육</b>이 바퀴 모양으로 떠요. 하나를 누르면 그 화면으로 가요. 가운데 <b>✝️ 그리스도</b>나 바깥을 누르면 원래 화면 그대로 닫혀요. 그 다섯 화면 중 하나를 보는 동안에는 탭 위에 그 아이콘이 작게 보여요.</li>
       <li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
       <li><b>🙏 기도</b>: ✍️ 기도 노트 작성, 📒 기록 보기</li>
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
