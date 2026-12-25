@@ -616,6 +616,48 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .bplan.memo60 b{font-size:17.5px;color:#1f3f66}
 #appNote .bplan.memo60 small{font-size:12.5px;color:#6b7c90}
 #appNote .bplan.memo60 .mmgo{font-size:24px;color:#8aa3c0;line-height:1}
+/* ✨ 오늘 화면 — 산뜻 · 모던: 테두리 대신 부드러운 그림자, 둥근 모서리, 여백 */
+#appNote #main.tday{padding-top:6px}
+#appNote .tgreet{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 4px 14px}
+#appNote .tgsub{border:0;background:none;padding:0;font:inherit;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.2px}
+#appNote .tgnav{display:flex;align-items:center;gap:6px;flex:none}
+#appNote .tgnav button:not(.tgback){width:36px;height:36px;border-radius:12px;border:0;background:#fff;box-shadow:0 1px 2px rgba(20,30,50,.08),0 4px 12px -4px rgba(20,30,50,.12);font-size:22px;line-height:1;color:var(--ink);cursor:pointer;font-family:inherit}
+#appNote #main.tday .mev .mevday{display:none}
+#appNote #main.tday .mev .mevtabs{margin-top:14px}
+#appNote .tgl{min-width:0}
+#appNote .tgnw{white-space:nowrap}
+#appNote .tghi{word-break:keep-all;font-size:23px;font-weight:800;letter-spacing:-.6px;color:var(--ink);margin-top:2px;line-height:1.25}
+#appNote .tghi b{color:var(--navy)}
+#appNote .tgic{display:inline-block;font-size:20px;vertical-align:1px}
+#appNote .tgback{padding:2px 9px!important;font-size:12px!important;vertical-align:1px;border:0;background:color-mix(in srgb,var(--navy) 10%,transparent);color:var(--navy);font:inherit;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;cursor:pointer;margin-left:2px}
+#appNote #main.tday .card{border:0;border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 10px 28px -6px rgba(20,30,50,.10)}
+#appNote #main.tday .card.mev{padding:8px 18px 18px;border-radius:26px;box-shadow:0 2px 4px rgba(20,30,50,.05),0 16px 36px -10px rgba(120,70,20,.28)}
+#appNote #main.tday .card.mev.evening{box-shadow:0 2px 4px rgba(20,30,50,.08),0 16px 36px -10px rgba(10,25,55,.45)}
+#appNote #main.tday .mevday{border-bottom:0;margin-bottom:6px}
+#appNote #main.tday .mevday .datebox b{font-size:14.5px;opacity:.8}
+#appNote #main.tday .mevbtns button{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#appNote #main.tday .mevspg{border-top:0;padding-top:4px}
+#appNote #main.tday .gpc{border-left:0;background:linear-gradient(135deg,#f3faf6 0%,#fff 60%)}
+#appNote #main.tday .ctitle{letter-spacing:-.3px;font-size:16.5px}
+#appNote #main.tday .btn{border-radius:14px}
+#appNote #main.tday .btn:not(.primary){border-color:transparent;background:#f3f1ec}
+#appNote #main.tday .bplan{border:0;border-radius:16px;background:color-mix(in srgb,var(--navy) 6%,#fff)}
+#appNote #main.tday .hero .hfire{font-size:30px;width:50px;height:50px;border-radius:16px;background:linear-gradient(140deg,#fff1e0,#ffd9b0);display:flex;align-items:center;justify-content:center}
+#appNote #main.tday .hero .right{white-space:nowrap;flex:none;margin-left:8px}
+#appNote #main.tday .hero>.row>.row{min-width:0;flex:1}
+#appNote #main.tday .hero .hfire{flex:none}
+#appNote #main.tday .hero .big{font-size:26px;letter-spacing:-.5px;line-height:1.1}
+#appNote #main.tday .mstat{gap:6px;margin-top:14px}
+#appNote #main.tday .mstat>div{background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:14px;padding:8px 0 6px}
+#appNote #main.tday .mstat b{color:var(--c);font-size:19px;line-height:1.2}
+#appNote #main.tday .mstat span{font-size:11px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#555)}
+#appNote #main.tday .wd{border-radius:12px;padding:4px 0;font-weight:600}
+#appNote #main.tday .dot{width:16px;height:16px;border-radius:6px;background:#efece6;line-height:16px}
+#appNote #main.tday .weekcard .wknav{border-radius:12px;background:#f3f1ec;font-size:22px}
+#appNote nav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(0,0,0,.06)}
+#appNote nav button{padding:6px 0 8px}
+#appNote nav button>span{display:flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:99px;transition:background .15s}
+#appNote nav button.on>span{background:color-mix(in srgb,var(--navy) 12%,transparent)}
 #appNote .bplan{margin-top:10px;background:#f4f7fb;border:1px solid #dde6f1;border-radius:12px;padding:9px 11px;cursor:pointer}
 
 /* ===== 말씀 보기 ===== */
@@ -1507,7 +1549,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.220',
+  version:'2.3.221',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2431,6 +2473,7 @@ function render(){
   $('#nav').innerHTML = TABS.map(([k,i,n]) => { const on=S.tab===k||(k==='wheel'&&WHEEL_TABS.includes(S.tab)), C=k==='wheel'&&on?CATS[S.tab]:null;
     return `<button data-a="tab" data-v="${k}" class="${on?'on':''}${k==='wheel'?' wtab':''}"><span>${k==='wheel'?wheelIcon():i}</span>${n}${C?`<em class="wcur" style="background:${C.color}">${C.icon}</em>`:''}</button>`; }).join('');
   renderMenu();
+  $('#main').classList.toggle('tday', S.tab==='today');
   S.tab==='today' ? renderToday() : S.tab==='money' ? renderMoney() : renderCat(S.tab);
 }
 function menuLinks(c){
@@ -2630,6 +2673,13 @@ function mevPick(d, w){
                  : {text:'빌립이 가로되 네가 마음을 온전히 하여 믿으면 가하니라 대답하여 가로되 내가 예수 그리스도께서 하나님의 아들인 줄 믿노라',label:'사도행전 8:37',tr:'개역한글'};
   return {ref, res};
 }
+/* 🏠 오늘 화면 맨 위 인사: 때에 맞는 인사 · 이름 · 오늘 날짜 */
+function greetHTML(d){ const en=HUB.en, h=new Date().getHours(), nm=(HUB.name&&HUB.name())||'', t=new Date(d+'T00:00');
+  const [ko,e,ic]=h<5?['고요한 새벽이에요','A quiet early morning','🌌']:h<11?['좋은 아침이에요','Good morning','☀️']:h<17?['평안한 오후예요','Good afternoon','🌤️']:h<21?['따뜻한 저녁이에요','Good evening','🌇']:['평안한 밤 되세요','Good night','🌙'];
+  const wd=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][t.getDay()]:'일월화수목금토'[t.getDay()]+'요일';
+  return `<div class="tgreet" data-noi18n><div class="tgl"><button class="tgsub" data-a="calpick" data-v="${d}">${d===today()?(en?'Today · ':'오늘 · '):''}${en?`${MON_EN[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()} · ${wd}`:`${t.getFullYear()}년 ${t.getMonth()+1}월 ${t.getDate()}일 ${wd}`} ▾</button>${d===today()?'':` <button class="tgback" data-a="goto" data-v="${today()}">${en?'Back to today':'오늘로'}</button>`}
+    <div class="tghi">${en?e:ko}${nm?`, <span class="tgnw"><b>${esc(nm)}</b>${en?'':'님'} <span class="tgic">${ic}</span></span>`:` <span class="tgic">${ic}</span>`}</div></div>
+    <div class="tgnav"><button data-a="day" data-v="-1" aria-label="${en?'Previous day':'이전 날'}">‹</button><button data-a="day" data-v="1" aria-label="${en?'Next day':'다음 날'}">›</button></div></div>`; }
 function verseHTML(d){
   const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m', isToday = d===today();
   const text = res && res.text ? esc(res.text) : `<span class="mevload">${HUB.bible && HUB.bible.ready() ? '본문을 찾지 못했어요' : '말씀을 불러오는 중…'}</span>`;
@@ -2984,11 +3034,11 @@ function lastPrayerHTML(){
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
   const ph = planHTML(d);
-  let h = verseHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
-  h += `<div class="card hero"><div class="row between"><div><div class="big">🔥 ${streak()}일</div>
-    <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div>
-    <div class="small mut right">${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수</div></div>
-    <div class="mstat">${Object.entries(CATS).map(([c,C]) => `<div><b style="color:${C.color}">${RECS.filter(r=>r.cat===c&&r.date.startsWith(ym)).length}</b><span>${C.name}</span></div>`).join('')}</div></div>`;
+  let h = greetHTML(d) + verseHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
+  h += `<div class="card hero"><div class="row between"><div class="row" style="gap:10px"><span class="hfire">🔥</span><div><div class="big">${streak()}일</div>
+    <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div></div>
+    <div class="small mut right" data-noi18n>${HUB.en?`${MON_EN[+ym.slice(5)-1]} ${ym.slice(0,4)}<br>entries`:`${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수`}</div></div>
+    <div class="mstat">${Object.entries(CATS).map(([c,C]) => `<div style="--c:${C.color}"><b>${RECS.filter(r=>r.cat===c&&r.date.startsWith(ym)).length}</b><span>${C.name}</span></div>`).join('')}</div></div>`;
   const end = addDays(d, S.wk*7), days = [...Array(7)].map((_,i) => addDays(end, i-6));
   const md = x => { const t=new Date(x+'T00:00'); return HUB.en ? `${MON_EN[t.getMonth()]} ${t.getDate()}` : `${t.getMonth()+1}월 ${t.getDate()}일`; };
   h += `<div class="card weekcard"><div class="row between"><button class="iconbtn dark wknav" data-a="wk" data-v="-1" aria-label="이전 주">‹</button>
@@ -3881,7 +3931,8 @@ function guideHTML_EN(back){
     <li><b>🖼 Background picture</b>: in ⚙️ Settings, choose a picture under the whole app (Notes · Bible · Memory): the seasons (spring · summer · autumn · winter) and the church seasons (Advent · Christmas · Epiphany · Lent · Easter · Pentecost · Creation season · Thanksgiving). <b>✨ Auto</b> switches by itself to the church season or season for today (Easter is worked out each year). <b>None</b> uses only the 🎨 background color.</li>
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
-      <li><b>Morning · Evening Word</b> card: the <b>date</b> is at the top — move a day at a time with ‹ ›, or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
+      <li><b>Greeting at the top</b>: a greeting for the time of day (Good morning · Good afternoon …) with your name (set in ⚙️ Settings).</li>
+      <li><b>Morning · Evening Word</b> card: the <b>date</b> is above the greeting — move a day at a time with ‹ › on the right (<b>Back to today</b> appears when you’re on another day), or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
       <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap a word or the reference to hide or show just that (to practice with words hidden, use <b>Review</b>). Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>👉 Review</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>👉 Review</b> at the top right). Tap <b>🌙 Meditate</b> at the top of the card for a dark screen with just the verse (swipe for today’s other verse).</li>
       <li><b>📋 Memory plan</b> (the <b>📖 Today · 📅 Review · ⚙️ Plan</b> row at the top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Tap <b>⚙️ Plan</b> to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first); with the plan open, it closes the plan and goes straight to the verse. When you open the screen, it starts at today’s first verse.
       <li><b>📅 Review</b> (same row): each day a few verses are picked from the ones you marked <b>Memorized</b> — <b>🔀 Random</b> or <b>➡️ In order</b> (moving on each day) (not today’s verses). Each tap changes the card below to the next one. Set how many in <b>⚙️ Plan</b> › <b>📅 Review a day</b>; the separate memory app uses the same setting.
@@ -4251,7 +4302,8 @@ function guideHTML(){
     <li><b>🖼 배경 그림</b>: ⚙️ 설정에서 앱 전체(노트 · 성경 · 암송) 바탕 그림을 골라요. 계절(봄 · 여름 · 가을 · 겨울)과 교회 절기(대림절 · 성탄절 · 주현절 · 사순절 · 부활절 · 성령강림절 · 창조절 · 추수감사절)가 있어요. <b>✨ 자동</b>을 고르면 오늘 날짜에 맞춰 절기나 계절 그림으로 저절로 바뀌어요 (부활절 날짜도 해마다 계산해요). <b>없음</b>을 고르면 🎨 배경색만 써요.</li>
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
-      <li><b>아침 · 저녁 말씀</b> 카드: 맨 위에 <b>날짜</b>가 있어요. ‹ › 로 하루씩 옮기거나 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
+      <li><b>맨 위 인사</b>: 시간에 맞는 인사(좋은 아침이에요 · 평안한 오후예요 …)와 이름(⚙️ 설정에서 적은 이름)이 보여요.</li>
+      <li><b>아침 · 저녁 말씀</b> 카드: 맨 위 인사 위에 <b>날짜</b>가 있어요. 오른쪽 ‹ › 로 하루씩 옮기거나(다른 날을 볼 때는 <b>오늘로</b>가 나타나요) 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
       <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요(가리고 외워 보기는 <b>암송 복습</b>에서 해요). 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>👉 암송 복습</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>👉 암송 복습</b>으로 가요). 카드 위 <b>🌙 묵상모드</b>를 누르면 화면이 어두워지고 그 구절만 보여요(옆으로 밀면 오늘의 다른 구절).</li>
       <li><b>📋 암송 계획표</b>(🃏 성경암송 복습 화면 맨 위 <b>📖 오늘 구절 · 📅 복습 · ⚙️ 계획</b> 줄): 읽기표처럼 날마다 외울 구절을 정해 줘요. <b>⚙️ 계획</b>을 누르면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로). 계획표를 펼친 채 누르면 계획표가 닫히고 바로 그 구절로 가요. 화면을 열면 오늘 구절의 첫 구절부터 보여요.
       <li><b>📅 복습</b>(같은 줄): <b>외웠어요</b>를 누른 구절 가운데 날마다 몇 구절을 골라요 — <b>🔀 랜덤</b>(섞어서) 또는 <b>➡️ 순서대로</b>(날마다 다음 구절들로)(오늘 구절은 빼요). 누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 하루에 몇 구절을 복습할지는 <b>⚙️ 계획</b>의 <b>📅 하루 복습 구절</b>에서 정하고, 따로 쓰는 암송 복습 앱과 같은 설정을 써요.
