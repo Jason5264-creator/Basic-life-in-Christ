@@ -104,6 +104,19 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .mntr .mttab table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
 #appNote .mntr .mttab th,#appNote .mntr .mttab td{padding:4px 3px;text-align:right;border-bottom:1px solid var(--line)}
 #appNote .mntr .mttab td:first-child{text-align:left;color:var(--mut)}
+#appNote .mngoal{width:100%;margin-top:6px}
+#appNote .mngoal .mnbar{margin-top:4px;background:#e4dbf3}
+#appNote .mngoal small{font-size:12px;color:#5c3d8f}
+#appNote .mngoal .mgy{display:block;margin-top:4px;color:#7a68a0}
+#appNote .mnpsum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut);margin:8px 0 4px}
+#appNote .mnpsum b{color:var(--ink,#222);font-size:13.5px}
+#appNote .mnplan .mnrow .mnl{width:112px}
+#appNote .mnpl{display:flex;flex-direction:column;gap:6px}
+#appNote .mnpl label{display:flex;align-items:center;gap:8px;font-size:14px}
+#appNote .mnpl label span{flex:1;min-width:0}
+#appNote .mnpl input{width:46%!important;text-align:right}
+#appNote .mnedit .mnpin{text-align:right}
+#appNote .mnptot{position:sticky;bottom:0;background:#fbf6ea;border:1px solid #efe3c8;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:13.5px}
 #appNote .mnday{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 4px;font-size:12.5px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:3px}
 #appNote .mnday i{font-style:normal}
 #appNote .mnit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:8px 2px;text-align:left;font-family:inherit;color:var(--ink,#222);cursor:pointer;border-radius:10px}
@@ -1443,7 +1456,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.213',
+  version:'2.3.214',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2966,6 +2979,55 @@ function mnFmt(v,M,sign){ const n=Math.abs(+v||0), s=n.toLocaleString(HUB.en?'en
   const t=c===''?s:(/^[가-힣]/.test(c)?s+c:c+s); return (sign&&v<0?'−':sign&&v>0?'+':'')+t; }
 const mnYM=()=>MNV.ym||(MNV.ym=today().slice(0,7));
 function mnShiftYM(ym,d){ let [y,m]=ym.split('-').map(Number); m+=d; while(m<1){m+=12;y--;} while(m>12){m-=12;y++;} return `${y}-${String(m).padStart(2,'0')}`; }
+/* 📋 재정 계획 · 🙏 헌금 목표 — 달마다 같은 계획(예상 수입 · 분류별 지출 계획)과 헌금 목표(수입의 % 또는 정한 금액)
+   M.plan={inc, cats:{분류:금액}} · M.goal={mode:'pct'|'amt', v} */
+const mnGiveCats=M=>mnCats(M,'out').filter(c=>c.g).map(c=>c.n);
+function mnGoalAmt(M,inc){ const G=M.goal||{}; if(G.mode==='pct'&&G.v>0) return Math.round((inc>0?inc:((M.plan||{}).inc||0))*G.v/100); if(G.mode==='amt'&&G.v>0) return +G.v; return 0; }
+function mnGoalHTML(M,ym,give,inc){ const G=M.goal||{}, en=HUB.en; if(!(G.v>0)) return '';
+  const tg=mnGoalAmt(M,inc), pc=tg?Math.round(give/tg*100):0, y=ym.slice(0,4), cy=today().slice(0,7);
+  const last=y<cy.slice(0,4)?12:y>cy.slice(0,4)?0:+cy.slice(5); let yg=0, yt=0;
+  const fm=M.tx.filter(x=>x.d&&x.d.startsWith(y)).reduce((m,x)=>Math.min(m,+x.d.slice(5,7)),13);   // 기록을 시작한 달부터
+  for(let mm=fm;mm<=last;mm++){ const k=`${y}-${String(mm).padStart(2,'0')}`, T=M.tx.filter(x=>x.d&&x.d.startsWith(k)); const mi=T.filter(x=>x.t==='in').reduce((a,x)=>a+(+x.a||0),0);
+    yg+=T.filter(x=>x.t==='out'&&mnCatOf(M,'out',x.c).g).reduce((a,x)=>a+(+x.a||0),0); yt+=G.mode==='pct'?Math.round(mi*G.v/100):+G.v; }
+  const lab=G.mode==='pct'?(en?`goal ${G.v}% of income`:`목표 수입의 ${G.v}%`):(en?`goal ${mnFmt(G.v,M)} a month`:`목표 한 달 ${mnFmt(G.v,M)}`);
+  return `<div class="mngoal"><div class="row between"><small>🎯 ${lab}</small><small><b>${tg?pc+'%':'—'}</b>${tg?` · ${give>=tg?(en?'reached ✓':'이뤘어요 ✓'):(en?'to go ':'남은 ')+mnFmt(tg-give,M)}`:(en?' · no income yet':' · 아직 수입이 없어요')}</small></div><div class="mnbar"><i style="width:${Math.min(100,pc)}%;background:#6a4ce2"></i></div>
+    ${last&&yt?`<small class="mgy">${en?`This year: ${mnFmt(yg,M)} of ${mnFmt(yt,M)} (${Math.round(yg/yt*100)}%)`:`올해 ${mnFmt(yg,M)} / ${mnFmt(yt,M)} (${Math.round(yg/yt*100)}%)`}</small>`:''}</div>`; }
+function mnPlanHTML(M,T,inc){ const en=HUB.en, P=M.plan||{}, pc=P.cats||{}, keys=Object.keys(pc).filter(k=>pc[k]>0);
+  const G=M.goal||{};
+  if(!keys.length&&!(P.inc>0)) return `<div class="card mnplan" data-noi18n><div class="ctitle" style="font-size:16px">📋 ${en?'Financial plan · giving goal':'재정 계획 · 헌금 목표'}</div>
+    <div class="small mut">${en?'Plan your expected income, how much to spend in each category, and a giving goal (a % of income or a set amount). Each month is then compared with the plan.':'한 달 예상 수입과 분류별로 쓸 돈, 헌금 목표(수입의 % 또는 정한 금액)를 정해 두면 달마다 계획과 비교해 보여 줘요.'}</div>
+    <button class="btn full mt" data-mn="plan">📋 ${en?'Make a plan':'계획 세우기'}</button></div>`;
+  const act={}; T.filter(x=>x.t==='out').forEach(x=>{ act[x.c]=(act[x.c]||0)+(+x.a||0); });
+  const sumP=keys.reduce((a,k)=>a+(+pc[k]||0),0), gT=mnGoalAmt(M,P.inc||0), left=(P.inc||0)-sumP-gT;
+  let h=`<div class="card mnplan" data-noi18n><div class="row between"><div class="ctitle" style="font-size:16px;margin:0">📋 ${en?'Financial plan':'재정 계획'}</div><button class="chip sm" data-mn="plan">✏️ ${en?'Edit':'고치기'}</button></div>`;
+  if(P.inc>0) h+=`<div class="mnpsum"><span>${en?'Expected income':'예상 수입'} <b>${mnFmt(P.inc,M)}</b></span><span>${en?'Planned spending':'계획 지출'} <b>${mnFmt(sumP,M)}</b></span>${gT?`<span>🙏 ${en?'Giving goal':'헌금 목표'} <b>${mnFmt(gT,M)}</b></span>`:''}<span>${en?'Left to save':'남길 돈'} <b class="${left<0?'pout':''}">${left<0?'−':''}${mnFmt(left,M)}</b></span></div>
+    <div class="mnrow"><span class="mnl">💼 ${en?'Income so far':'이 달 수입'}</span><span class="mnbar"><i style="width:${Math.min(100,Math.round(inc/P.inc*100))}%;background:#00a07a"></i></span><b>${mnFmt(inc,M)}</b><small>${Math.round(inc/P.inc*100)}%</small></div>`;
+  keys.sort((a,b)=>pc[b]-pc[a]).forEach(k=>{ const c=mnCatOf(M,'out',k), a=act[k]||0, r=Math.round(a/pc[k]*100);
+    h+=`<div class="mnrow"><span class="mnl">${c.e} ${esc(mnCatName(c))}</span><span class="mnbar"><i style="width:${Math.min(100,r)}%;background:${r>100?'#c0392b':r>=85?'#d98b1e':MN_COLOR}"></i></span><b class="${a>pc[k]?'pout':''}">${mnShort(a)} / ${mnShort(pc[k])}</b><small>${r}%</small></div>`; });
+  const other=Object.entries(act).filter(([k])=>!keys.includes(k)&&!mnCatOf(M,'out',k).g).reduce((a,[,v])=>a+v,0);
+  if(other) h+=`<div class="small mut mt">${en?'Spending outside the plan: ':'계획에 없는 지출: '}${mnFmt(other,M)}</div>`;
+  return h+`</div>`; }
+function mnPlanEdit(){ const M=mnAll(), en=HUB.en, P=M.plan||{}, pc=P.cats||{}, G=M.goal||{mode:'pct',v:0};
+  MNV.pg={mode:G.mode||'pct'};
+  const cats=mnCats(M,'out').filter(c=>!c.g);
+  openSheet(`<div class="ehead" style="background:${MN_COLOR}" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">📋 ${en?'Plan · giving goal':'재정 계획 · 헌금 목표'}</div></div>
+  <div class="ebody mnedit" style="--c:${MN_COLOR}" data-noi18n>
+    <div class="small mut">${en?'The same plan is used every month. Leave a box empty for no plan.':'계획은 달마다 똑같이 써요. 칸을 비우면 계획에서 빠져요.'}</div>
+    <label class="f">💼 ${en?'Expected income a month':'한 달 예상 수입'}</label><input class="mnpin" data-pk="inc" inputmode="decimal" value="${P.inc>0?(+P.inc).toLocaleString('en'):''}" placeholder="0">
+    <label class="f">🙏 ${en?'Giving goal':'헌금 목표'}</label><div class="mnseg mnpg"><button class="${MNV.pg.mode==='pct'?'on':''}" data-mn="pgm" data-v="pct">${en?'% of income':'수입의 %'}</button><button class="${MNV.pg.mode==='amt'?'on':''}" data-mn="pgm" data-v="amt">${en?'Set amount':'정한 금액'}</button></div>
+    <div class="row" style="gap:8px;align-items:center"><input id="mnGoalV" class="grow" inputmode="decimal" value="${G.v>0?(G.mode==='amt'?(+G.v).toLocaleString('en'):G.v):''}" placeholder="${MNV.pg.mode==='pct'?'10':'0'}"><span id="mnGoalU" class="small">${MNV.pg.mode==='pct'?'%':(en?'a month':'/ 한 달')}</span></div>
+    <div class="small mut">${en?'Giving = 🙏 offering categories (Tithe · Thanks · Missions · Relief · Other offering). e.g. 10% for the tithe.':'헌금 = 🙏 헌금 분류(십일조 · 감사 · 선교 · 구제 · 기타 헌금)를 모두 더한 것이에요. 예: 십일조는 10%.'}</div>
+    <label class="f">📋 ${en?'Spending plan by category (a month)':'분류별 지출 계획 (한 달)'}</label>
+    <div class="mnpl">${cats.map(c=>`<label><span>${c.e} ${esc(mnCatName(c))}</span><input class="mnpin" data-pk="${esc(c.n)}" inputmode="decimal" value="${pc[c.n]>0?(+pc[c.n]).toLocaleString('en'):''}" placeholder="—"></label>`).join('')}</div>
+    <div class="mnptot" id="mnPTot"></div>
+    <button class="btn primary full mt" data-mn="plansave">💾 ${en?'Save':'저장'}</button>
+    ${(P.inc>0||Object.keys(pc).length||G.v>0)?`<button class="btn full mt" data-mn="planclr">🗑 ${en?'Clear the plan and goal':'계획 · 목표 모두 지우기'}</button>`:''}</div>`);
+  const sh=$('#sheet'), num=v=>+String(v||'').replace(/[^\d.]/g,'')||0;
+  const tot=()=>{ const M=mnAll(), inc=num(sh.querySelector('[data-pk="inc"]').value); let sp=0; sh.querySelectorAll('.mnpl .mnpin').forEach(i=>sp+=num(i.value));
+    const gv=num($('#mnGoalV').value), g=MNV.pg.mode==='pct'?Math.round(inc*gv/100):gv, left=inc-sp-g;
+    $('#mnPTot').innerHTML=`${en?'Planned spending':'계획 지출'} <b>${mnFmt(sp,M)}</b>${g?` · 🙏 <b>${mnFmt(g,M)}</b>`:''}${inc?` · ${en?'left':'남길 돈'} <b class="${left<0?'pout':''}">${left<0?'−':''}${mnFmt(left,M)}</b>`:''}`; };
+  if(!MNV.pin){ MNV.pin=1; sh.addEventListener('input',e=>{ if(!sh.querySelector('#mnPTot')) return; const i=e.target; if(i.classList.contains('mnpin')||(i.id==='mnGoalV'&&MNV.pg.mode==='amt')){ const raw=i.value.replace(/[^\d.]/g,''), p=raw.split('.'); i.value=(p[0]?(+p[0]).toLocaleString('en'):'')+(p.length>1?'.'+p[1].slice(0,2):''); } MNV.ptot&&MNV.ptot(); }); }
+  MNV.ptot=tot; tot(); }
 /* 📈 월별 추이: 수입 · 지출 · 헌금을 달마다 나란히 (막대) — 누르면(마우스는 올리면) 그달 숫자, 표로 보기도 */
 const MN_TR=[['in','#00a07a','수입','Income'],['out','#e4672c','지출','Spending'],['give','#6a4ce2','헌금','Giving']];
 function mnTrend(M){ const en=HUB.en, n=+(localStorage.getItem('bn-mntr')||6)===12?12:6, cur=today().slice(0,7), sel=mnYM();
@@ -2999,8 +3061,9 @@ function renderMoney(){
     <div class="mnsum"><div><span>${en?'Income':'수입'}</span><b class="pin">${mnFmt(inc,M)}</b></div><div><span>${en?'Spending':'지출'}</span><b class="pout">${mnFmt(out,M)}</b></div><div><span>${en?'Left':'남은 돈'}</span><b class="${inc-out<0?'pout':''}">${inc-out<0?'−':''}${mnFmt(inc-out,M)}</b></div></div>`;
   if(M.budget>0){ const pc=Math.min(100,Math.round(out/M.budget*100)), left=M.budget-out;
     h+=`<div class="mnbud"><div class="row between small"><span>${en?'Budget':'예산'} ${mnFmt(M.budget,M)}</span><span class="${left<0?'pout':''}">${left<0?(en?'Over by ':'초과 ')+mnFmt(-left,M):(en?'Left ':'남은 예산 ')+mnFmt(left,M)}</span></div><div class="mnbar"><i style="width:${pc}%;background:${pc>=100?'var(--red,#c0392b)':pc>=85?'#d98b1e':MN_COLOR}"></i></div></div>`; }
-  h+=`<div class="mngive"><span>🙏 ${en?'Giving':'헌금'}</span><b>${mnFmt(give,M)}</b><small>${inc?(en?`${Math.round(give/inc*1000)/10}% of income`:`수입의 ${Math.round(give/inc*1000)/10}%`):''}${tithe&&inc?` · ${en?'tithe':'십일조'} ${Math.round(tithe/inc*1000)/10}%`:''}</small></div>
+  h+=`<div class="mngive"><span>🙏 ${en?'Giving':'헌금'}</span><b>${mnFmt(give,M)}</b><small>${inc?(en?`${Math.round(give/inc*1000)/10}% of income`:`수입의 ${Math.round(give/inc*1000)/10}%`):''}${tithe&&inc?` · ${en?'tithe':'십일조'} ${Math.round(tithe/inc*1000)/10}%`:''}</small>${mnGoalHTML(M,ym,give,inc)}</div>
     <div class="row mt" style="gap:8px"><button class="btn primary grow" data-mn="new" data-v="out">＋ ${en?'Spending':'지출 쓰기'}</button><button class="btn grow" data-mn="new" data-v="in">＋ ${en?'Income':'수입 쓰기'}</button></div></div>`;
+  h+=mnPlanHTML(M,T,inc);
   h+=mnTrend(M);
   // 분류별 지출
   const by={}; T.filter(x=>x.t==='out').forEach(x=>{ by[x.c]=(by[x.c]||0)+(+x.a||0); });
@@ -3058,6 +3121,7 @@ function mnImport(d){ if(!d||!Array.isArray(d.tx)) return 0; const M=mnAll(); le
   for(const x of d.tx){ if(!x||!x.id||M.del[x.id]) continue; const i=M.tx.findIndex(z=>z.id===x.id); if(i<0){ M.tx.push(x); n++; } else if((x.u||0)>(M.tx[i].u||0)){ M.tx[i]=x; n++; } }
   M.tx=M.tx.filter(x=>!M.del[x.id]); if(!M.budget&&d.budget) M.budget=d.budget; if(M.cur==null&&d.cur!=null) M.cur=d.cur;
   for(const k of ['out','in','hout','hin']) if(d.cats&&Array.isArray(d.cats[k])) M.cats[k]=[...new Set([...(M.cats[k]||[]),...d.cats[k]])];
+  for(const k of ['plan','goal']) if(d[k]&&(d[k].u||0)>((M[k]||{}).u||0)) M[k]=d[k];
   mnSave(M); return n; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if(!b||!b.closest('#main,#sheet')) return; e.preventDefault();
   const a=b.dataset.mn, v=b.dataset.v, en=HUB.en, M=mnAll();
@@ -3078,6 +3142,13 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if
   if(a==='catdel'){ const [t,n]=v.split('|'); if(MN_DEF[t].some(x=>x[0]===n)) M.cats['h'+t]=[...new Set([...(M.cats['h'+t]||[]),n])]; else M.cats[t]=(M.cats[t]||[]).filter(z=>z!==n); mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
   if(a==='catreset'){ M.cats.hout=[]; M.cats.hin=[]; mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
   if(a==='csv'){ mnCsv(v==='all'); return; }
+  if(a==='plan'){ mnPlanEdit(); return; }
+  if(a==='pgm'){ MNV.pg.mode=v; document.querySelectorAll('#sheet .mnpg button').forEach(x=>x.classList.toggle('on',x.dataset.v===v)); const u=$('#mnGoalU'), g=$('#mnGoalV'); if(u) u.textContent=v==='pct'?'%':(en?'a month':'/ 한 달'); if(g){ g.value=''; g.placeholder=v==='pct'?'10':'0'; g.dispatchEvent(new Event('input',{bubbles:true})); } return; }
+  if(a==='plansave'){ const sh=$('#sheet'), num=x=>+String(x||'').replace(/[^\d.]/g,'')||0, cats={}; let inc=0;
+    sh.querySelectorAll('.mnpin').forEach(i=>{ const k=i.dataset.pk, n=num(i.value); if(k==='inc') inc=n; else if(n>0) cats[k]=n; });
+    let gv=num($('#mnGoalV').value); if(MNV.pg.mode==='pct'&&gv>100){ toast(en?'Use a % up to 100':'100% 이하로 적어 주세요'); return; }
+    M.plan={inc,cats,u:Date.now()}; M.goal={mode:MNV.pg.mode,v:gv,u:Date.now()}; mnSave(M); closeSheet(); setTimeout(()=>{ if(S.tab==='money') renderMoney(); },60); toast(en?'Plan saved':'계획을 저장했어요'); return; }
+  if(a==='planclr'){ if(!confirm(en?'Clear the plan and the giving goal?':'재정 계획과 헌금 목표를 모두 지울까요?')) return; M.plan={u:Date.now()}; M.goal={u:Date.now()}; mnSave(M); closeSheet(); setTimeout(()=>{ if(S.tab==='money') renderMoney(); },60); return; }
   if(a==='trn'){ try{ localStorage.setItem('bn-mntr',v); }catch(x){} renderMoney(); const c=$('#main .mntr'); if(c) c.scrollIntoView({block:'center'}); return; }
   if(a==='trm'){ mnTrFocus(v); return; }
   if(a==='trgo'){ MNV.ym=v; renderMoney(); window.scrollTo(0,0); return; }
@@ -3616,7 +3687,7 @@ function guideHTML_EN(back){
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
       <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li>
-      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
+      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
@@ -3986,7 +4057,7 @@ function guideHTML(){
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
       <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li>
-      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
+      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
