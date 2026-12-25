@@ -55,6 +55,61 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote nav{position:fixed;bottom:calc(var(--badge) + env(safe-area-inset-bottom));left:0;right:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;z-index:5}
 #appNote::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--badge) + env(safe-area-inset-bottom));background:var(--bg);z-index:4}
 #appNote nav button{flex:1;background:none;border:0;padding:7px 0 9px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit}
+#appNote nav button{position:relative}
+#appNote nav button.wtab span svg{display:block}
+#appNote nav button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px #fff}
+#wheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
+#wheelPop.on{background:rgba(20,20,30,.38)}
+#wheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s}
+#wheelPop.on .wpbox{transform:none;opacity:1}
+#wheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
+#wheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
+#wheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
+#wheelPop .wprim{position:absolute;inset:0;width:100%;height:100%}
+#wheelPop .wphub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:#c9962e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 8px rgba(120,80,20,.35)}
+#wheelPop .wphub small{font-size:11.5px;font-weight:800;margin-top:1px}
+#wheelPop .wpb{position:absolute;left:50%;top:50%;width:76px;height:76px;border-radius:50%;border:2.5px solid var(--c);background:#fff;color:var(--c);font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#wheelPop .wpb span{font-size:24px;line-height:1.1}
+#wheelPop .wpb.on{background:var(--c);color:#fff}
+#wheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
+#appNote .mncard .mnmon{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 6px}
+#appNote .mncard .mnmon b{font-size:17px;min-width:120px;text-align:center}
+#appNote .mnsum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+#appNote .mnsum>div{background:var(--bg,#f7f4ee);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+#appNote .mnsum span{font-size:12px;color:var(--mut)}
+#appNote .mnsum b{font-size:15px;overflow-wrap:anywhere}
+#appNote .pin{color:#2e9a6f}
+#appNote .pout{color:#c0392b}
+#appNote .mnbud{margin-top:10px}
+#appNote .mnbar{display:block;height:8px;border-radius:99px;background:#eee6d8;overflow:hidden;flex:1;min-width:40px}
+#appNote .mnbar i{display:block;height:100%;border-radius:99px}
+#appNote .mnbud .mnbar{margin-top:5px}
+#appNote .mngive{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:12px;background:#f3eefa;color:#5c3d8f}
+#appNote .mngive b{font-size:15.5px}
+#appNote .mngive small{color:#7a68a0;font-size:12px}
+#appNote .mnrow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px}
+#appNote .mnrow .mnl{width:108px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appNote .mnrow b{flex:none;font-size:13px}
+#appNote .mnrow small{width:32px;flex:none;text-align:right;color:var(--mut)}
+#appNote .mnday{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 4px;font-size:12.5px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:3px}
+#appNote .mnday i{font-style:normal}
+#appNote .mnit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:8px 2px;text-align:left;font-family:inherit;color:var(--ink,#222);cursor:pointer;border-radius:10px}
+#appNote .mnit:active{background:#f5efe3}
+#appNote .mnit .mne{font-size:22px;width:30px;text-align:center;flex:none}
+#appNote .mnit .mnt{flex:1;min-width:0;display:flex;flex-direction:column}
+#appNote .mnit .mnt b{font-size:14.5px}
+#appNote .mnit .mnt small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appNote .mnit .mna{font-weight:800;font-size:15px;text-align:right;display:flex;flex-direction:column;flex:none}
+#appNote .mnit .mna small{font-weight:500;font-size:11.5px;color:var(--mut)}
+#appNote .mnset summary{font-weight:800;cursor:pointer}
+#appNote .mnset input,#appNote .mnedit input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;font-family:inherit;background:#fff}
+#appNote .mncat{display:inline-flex;align-items:center;gap:4px}
+#appNote .mncat button{border:0;background:none;color:var(--mut);font-size:12px;padding:0 0 0 2px;cursor:pointer}
+#appNote .mnedit .mnseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 4px}
+#appNote .mnedit .mnseg button{padding:11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+#appNote .mnedit .mnseg button.on{background:var(--c);border-color:var(--c);color:#fff}
+#appNote .mnedit .mnamt{font-size:24px!important;font-weight:800;text-align:right}
+#appNote .mnedit .chip.mng{border-color:#c9b3ea}
 #appNote nav button span{font-size:21px;filter:grayscale(1);opacity:.55}
 #appNote nav button.on{color:var(--navy);font-weight:800}
 #appNote nav button.on span,#appNote nav button[data-v="bible"] span{filter:none;opacity:1}   /* 📜 성경은 늘 컬러로 */
@@ -1368,7 +1423,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.210',
+  version:'2.3.211',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1617,7 +1672,7 @@ const D = HUB.I18N;
 Object.assign(D, {
 /* ── 공통 · 머리 ── */
 '설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
-'오늘':'Today','성경':'Bible','대조':'Compare','주석':'Notes','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
+'오늘':'Today','성경':'Bible','베이식삶':'Basic life','재정':'Finances','대조':'Compare','주석':'Notes','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
 '노트':'Notes','홈':'Home','🔗 앱 링크 보내기':'🔗 Share the app link','베이식 Life를 다른 분께 소개해 보세요. 링크를 받은 분은 폰에서 열고 앱으로 설치할 수 있어요.':'Introduce Basic Life to others. Anyone who gets the link can open it on their phone and install it as an app.','📤 링크 보내기':'📤 Share link','📋 링크 복사':'📋 Copy link','👤 내 이름 · 로고':'👤 My name · logo','로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.':'Logo: add your church or mission logo, or any picture you like. Near-square images look best.','🖼 로고 고르기':'🖼 Choose logo','기본으로':'Default','기본 수레바퀴 로고로 바꿨어요':'Switched back to the wheel logo','로고를 바꿨어요':'Logo changed','저장 공간이 부족해 로고를 넣지 못했어요':'Not enough storage to save the logo','이 그림은 열 수 없어요':'This image can’t be opened','첫 화면 맨 위에 "성경과 이름의 베이식 Life"로 보여요. 비워 두면 "성경과 베이식 Life"로 보여요.':'Shown at the top of the home screen as “The Bible & Name’s Basic Life”. Leave empty to show “The Bible & Basic Life”.','예) 홍길동':'e.g. John','이름을 저장했어요':'Name saved','이름을 지웠어요':'Name cleared','🏠 첫 화면으로':'🏠 Back to Home','읽기표':'Plan','찬송가':'Hymns','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
@@ -2238,7 +2293,7 @@ function linkPrev(t){             // 🔗 유튜브는 미리보기 그림, 다�
     let h=u; try{ h=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
     return `<a class="lk" ${a}>🔗 ${esc(h)}</a>`; }).join(''); }
 const HINT = {};   // 💡 기록 화면 설명은 모두 뺐어요
-const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['word','📖','말씀'],['prayer','🙏','기도'],['fellow','🤝','교제'],['witness','🕊️','증거'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서']];
+const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['wheel','','베이식삶'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];   /* 말씀 · 기도 · 교제 · 증거 · 양육은 🛞 베이식삶에서 골라요 */
 const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
 
 /* ========= 유틸 ========= */
@@ -2289,9 +2344,10 @@ try { Object.assign(S.sub, JSON.parse(localStorage.getItem('bn-sub')||'{}')); } 
 
 /* ========= 화면: 공통 ========= */
 function render(){
-  $('#nav').innerHTML = TABS.map(([k,i,n]) => `<button data-a="tab" data-v="${k}" class="${S.tab===k?'on':''}"><span>${i}</span>${n}</button>`).join('');
+  $('#nav').innerHTML = TABS.map(([k,i,n]) => { const on=S.tab===k||(k==='wheel'&&WHEEL_TABS.includes(S.tab)), C=k==='wheel'&&on?CATS[S.tab]:null;
+    return `<button data-a="tab" data-v="${k}" class="${on?'on':''}${k==='wheel'?' wtab':''}"><span>${k==='wheel'?wheelIcon():i}</span>${n}${C?`<em class="wcur" style="background:${C.color}">${C.icon}</em>`:''}</button>`; }).join('');
   renderMenu();
-  S.tab==='today' ? renderToday() : renderCat(S.tab);
+  S.tab==='today' ? renderToday() : S.tab==='money' ? renderMoney() : renderCat(S.tab);
 }
 function menuLinks(c){
   const C=CATS[c];
@@ -2863,6 +2919,133 @@ function weekShift(v){
     if(dx<0 && S.wk>=0) return; weekShift(dx<0?1:-1); }, {passive:true});
 })();
 
+/* ========= 💰 재정 (금전출납부): 청지기로서 맡겨 주신 재물을 기록하고 돌아봐요 — 이 기기에 저장 · 백업 파일에 함께 (bn-money) ========= */
+const MN_COLOR='#b07a1a', MN_GIVE='#7b52b8';
+const MN_DEF={out:[['십일조','🙏',1,'Tithe'],['감사헌금','🙏',1,'Thanks offering'],['선교헌금','🙏',1,'Missions'],['구제','🤲',1,'Relief · giving'],['기타 헌금','🙏',1,'Other offering'],['식비','🍚',0,'Food'],['주거 · 공과금','🏠',0,'Housing · bills'],['교통','🚌',0,'Transport'],['통신','📱',0,'Phone · internet'],['교육','📚',0,'Education'],['의료','💊',0,'Medical'],['생활용품','🧴',0,'Household'],['옷 · 미용','👕',0,'Clothes · care'],['경조사 · 선물','🎁',0,'Gifts · events'],['여가','☕',0,'Leisure'],['저축 · 투자','🏦',0,'Savings'],['기타','🏷️',0,'Other']],
+  in:[['급여','💼',0,'Salary'],['사업','🏪',0,'Business'],['용돈 · 선물','🎁',0,'Gifts'],['이자 · 환급','💹',0,'Interest · refunds'],['기타','🏷️',0,'Other']]};
+const MN_PAY=[['cash','현금','Cash'],['card','카드','Card'],['bank','계좌','Bank']];
+const MNV={ym:null, ed:null};
+function mnAll(){ try{ const M=JSON.parse(localStorage.getItem('bn-money')||'null'); if(M&&Array.isArray(M.tx)){ M.del=M.del||{}; M.cats=M.cats||{}; return M; } }catch(e){} return {tx:[],del:{},budget:0,cur:null,cats:{}}; }
+function mnSave(M){ try{ localStorage.setItem('bn-money',JSON.stringify(M)); }catch(e){ toast(HUB.en?'Could not save (storage full)':'저장하지 못했어요 (저장 공간 부족)'); } }
+function mnCats(M,t){ const add=(M.cats&&M.cats[t])||[], hide=(M.cats&&M.cats['h'+t])||[];
+  return [...MN_DEF[t].filter(x=>!hide.includes(x[0])).map(([n,e,g,en])=>({n,e,g:!!g,en})),...add.map(n=>({n,e:'🏷️',g:false,en:n,custom:1}))]; }
+const mnCatName=(c)=>HUB.en?(c.en||c.n):c.n;
+function mnCatOf(M,t,n){ return mnCats(M,t).find(x=>x.n===n)||MN_DEF[t].map(([n,e,g,en])=>({n,e,g:!!g,en})).find(x=>x.n===n)||{n,e:'🏷️',g:false,en:n}; }
+const mnCur=M=>M.cur!=null?M.cur:(HUB.en?'':'원');
+function mnFmt(v,M,sign){ const n=Math.abs(+v||0), s=n.toLocaleString(HUB.en?'en':'ko',{maximumFractionDigits:2}), c=mnCur(M||mnAll());
+  const t=c===''?s:(/^[가-힣]/.test(c)?s+c:c+s); return (sign&&v<0?'−':sign&&v>0?'+':'')+t; }
+const mnYM=()=>MNV.ym||(MNV.ym=today().slice(0,7));
+function mnShiftYM(ym,d){ let [y,m]=ym.split('-').map(Number); m+=d; while(m<1){m+=12;y--;} while(m>12){m-=12;y++;} return `${y}-${String(m).padStart(2,'0')}`; }
+function renderMoney(){
+  const M=mnAll(), en=HUB.en, ym=mnYM(), [y,m]=ym.split('-').map(Number);
+  const T=M.tx.filter(x=>x.d&&x.d.startsWith(ym)).sort((a,b)=>b.d.localeCompare(a.d)||(b.u||0)-(a.u||0));
+  const inc=T.filter(x=>x.t==='in').reduce((s,x)=>s+(+x.a||0),0), out=T.filter(x=>x.t==='out').reduce((s,x)=>s+(+x.a||0),0);
+  const give=T.filter(x=>x.t==='out'&&mnCatOf(M,'out',x.c).g).reduce((s,x)=>s+(+x.a||0),0);
+  const tithe=T.filter(x=>x.t==='out'&&x.c==='십일조').reduce((s,x)=>s+(+x.a||0),0);
+  let h=`<div class="card mncard" style="--c:${MN_COLOR}" data-noi18n><div class="ctitle">💰 ${en?'Finances':'재정'}</div><div class="small mut">${en?'As stewards, record and look back on what God has entrusted to us.':'청지기로서 하나님이 맡기신 재물을 기록하고 돌아봐요.'}</div>
+    <div class="mnmon"><button class="iconbtn dark" data-mn="ym" data-v="-1" aria-label="${en?'Previous month':'이전 달'}">‹</button><b>${en?`${MON_EN[m-1]} ${y}`:`${y}년 ${m}월`}</b><button class="iconbtn dark" data-mn="ym" data-v="1" aria-label="${en?'Next month':'다음 달'}">›</button></div>
+    <div class="mnsum"><div><span>${en?'Income':'수입'}</span><b class="pin">${mnFmt(inc,M)}</b></div><div><span>${en?'Spending':'지출'}</span><b class="pout">${mnFmt(out,M)}</b></div><div><span>${en?'Left':'남은 돈'}</span><b class="${inc-out<0?'pout':''}">${inc-out<0?'−':''}${mnFmt(inc-out,M)}</b></div></div>`;
+  if(M.budget>0){ const pc=Math.min(100,Math.round(out/M.budget*100)), left=M.budget-out;
+    h+=`<div class="mnbud"><div class="row between small"><span>${en?'Budget':'예산'} ${mnFmt(M.budget,M)}</span><span class="${left<0?'pout':''}">${left<0?(en?'Over by ':'초과 ')+mnFmt(-left,M):(en?'Left ':'남은 예산 ')+mnFmt(left,M)}</span></div><div class="mnbar"><i style="width:${pc}%;background:${pc>=100?'var(--red,#c0392b)':pc>=85?'#d98b1e':MN_COLOR}"></i></div></div>`; }
+  h+=`<div class="mngive"><span>🙏 ${en?'Giving':'헌금'}</span><b>${mnFmt(give,M)}</b><small>${inc?(en?`${Math.round(give/inc*1000)/10}% of income`:`수입의 ${Math.round(give/inc*1000)/10}%`):''}${tithe&&inc?` · ${en?'tithe':'십일조'} ${Math.round(tithe/inc*1000)/10}%`:''}</small></div>
+    <div class="row mt" style="gap:8px"><button class="btn primary grow" data-mn="new" data-v="out">＋ ${en?'Spending':'지출 쓰기'}</button><button class="btn grow" data-mn="new" data-v="in">＋ ${en?'Income':'수입 쓰기'}</button></div></div>`;
+  // 분류별 지출
+  const by={}; T.filter(x=>x.t==='out').forEach(x=>{ by[x.c]=(by[x.c]||0)+(+x.a||0); });
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]), mx=rows.length?rows[0][1]:1;
+  if(rows.length) h+=`<div class="card" data-noi18n><div class="ctitle" style="font-size:16px">📊 ${en?'Spending by category':'분류별 지출'}</div>${rows.map(([n,v])=>{ const c=mnCatOf(M,'out',n);
+    return `<div class="mnrow"><span class="mnl">${c.e} ${esc(mnCatName(c))}</span><span class="mnbar"><i style="width:${Math.max(2,Math.round(v/mx*100))}%;background:${c.g?MN_GIVE:MN_COLOR}"></i></span><b>${mnFmt(v,M)}</b><small>${out?Math.round(v/out*100):0}%</small></div>`; }).join('')}</div>`;
+  // 내역
+  h+=`<div class="card" data-noi18n><div class="ctitle" style="font-size:16px">🧾 ${en?'Entries':'내역'} <small class="mut">${T.length}</small></div>`;
+  if(!T.length) h+=`<div class="small mut">${en?'No entries this month yet. Tap ＋ Spending or ＋ Income above.':'이 달에는 아직 기록이 없어요. 위의 ＋ 지출 쓰기 · ＋ 수입 쓰기를 눌러 적어 보세요.'}</div>`;
+  let lastD='';
+  for(const x of T){ if(x.d!==lastD){ lastD=x.d; const dd=T.filter(z=>z.d===x.d), di=dd.filter(z=>z.t==='in').reduce((s,z)=>s+(+z.a||0),0), dout=dd.filter(z=>z.t==='out').reduce((s,z)=>s+(+z.a||0),0);
+      h+=`<div class="mnday"><span>${fmtDate(x.d)}</span><small>${di?`<i class="pin">+${mnFmt(di,M)}</i> `:''}${dout?`<i class="pout">−${mnFmt(dout,M)}</i>`:''}</small></div>`; }
+    const c=mnCatOf(M,x.t,x.c), pay=MN_PAY.find(p=>p[0]===x.p);
+    h+=`<button class="mnit" data-mn="edit" data-v="${x.id}"><span class="mne">${c.e}</span><span class="mnt"><b>${esc(mnCatName(c))}</b>${x.m?`<small>${esc(x.m)}</small>`:''}</span><span class="mna ${x.t==='in'?'pin':'pout'}">${x.t==='in'?'+':'−'}${mnFmt(x.a,M)}${pay?`<small>${en?pay[2]:pay[1]}</small>`:''}</span></button>`; }
+  h+=`</div>`;
+  // 설정
+  const cu=mnCur(M);
+  h+=`<details class="card mnset" data-noi18n><summary>⚙️ ${en?'Finance settings · export':'재정 설정 · 내보내기'}</summary>
+    <label class="f">${en?'Monthly budget (spending)':'한 달 예산 (지출)'}</label><div class="row" style="gap:8px"><input id="mnBud" inputmode="decimal" value="${M.budget>0?M.budget:''}" placeholder="${en?'none':'없음'}" class="grow"><button class="btn" data-mn="bud">${en?'Save':'저장'}</button></div>
+    <label class="f">${en?'Currency mark':'돈 단위 표시'}</label><div class="chips">${['원','₩','৳','$','€',''].map(u=>`<button class="chip ${cu===u?'on':''}" data-mn="cur" data-v="${u}">${u||(en?'none':'없음')}</button>`).join('')}</div>
+    ${['out','in'].map(t=>`<label class="f">${t==='out'?(en?'Spending categories':'지출 분류'):(en?'Income categories':'수입 분류')} <small class="mut">${en?'(✕ hides one)':'(✕ 누르면 숨겨요)'}</small></label><div class="chips">${mnCats(M,t).map(c=>`<span class="chip mncat">${c.e} ${esc(mnCatName(c))}<button data-mn="catdel" data-v="${t}|${esc(c.n)}" aria-label="${en?'Remove':'빼기'}">✕</button></span>`).join('')}</div>
+      <div class="row mt" style="gap:8px"><input id="mnNew${t}" placeholder="${en?'New category':'새 분류 이름'}" class="grow"><button class="btn" data-mn="catadd" data-v="${t}">＋ ${en?'Add':'추가'}</button></div>`).join('')}
+    ${(M.cats.hout||[]).length||(M.cats.hin||[]).length?`<button class="btn full mt" data-mn="catreset">↺ ${en?'Show hidden built-in categories again':'숨긴 기본 분류 다시 보이기'}</button>`:''}
+    <div class="row mt" style="gap:8px"><button class="btn grow" data-mn="csv" data-v="m">📤 ${en?'This month (CSV)':'이 달 엑셀(CSV)'}</button><button class="btn grow" data-mn="csv" data-v="all">📤 ${en?'All (CSV)':'전체 엑셀(CSV)'}</button></div>
+    <div class="small mut mt">${en?'Saved on this device only and included in backup files. CSV files open in Excel or Google Sheets.':'이 기기에만 저장되고 백업 파일에 함께 들어가요. CSV 파일은 엑셀 · 구글 스프레드시트에서 열려요.'}</div></details>`;
+  $('#main').innerHTML=h;
+}
+function mnEdit(id,type){
+  const M=mnAll(); let x=id?M.tx.find(z=>z.id===id):null;
+  MNV.ed=x?JSON.parse(JSON.stringify(x)):{id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:type||'out',d:(mnYM()===today().slice(0,7)?today():mnYM()+'-01'),a:'',c:'',p:type==='in'?'bank':'card',m:'',isNew:1};
+  openSheet('',()=>{ MNV.ed=null; }); mnEditDraw(); setTimeout(()=>{ const a=$('#mnAmt'); if(a&&!x) a.focus(); },80);
+}
+function mnEditDraw(){
+  const E=MNV.ed, M=mnAll(), en=HUB.en; if(!E) return; const cats=mnCats(M,E.t); if(!E.c||!cats.some(c=>c.n===E.c)&&E.isNew) E.c=E.c&&cats.some(c=>c.n===E.c)?E.c:'';
+  const col=E.t==='in'?'#2e9a6f':MN_COLOR;
+  $('#sheet').innerHTML=`<div class="ehead" style="background:${col}" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">💰 ${E.isNew?(en?'New entry':'새 기록'):(en?'Edit entry':'기록 고치기')}</div>${E.isNew?'':`<button class="iconbtn" data-mn="del" aria-label="${en?'Delete':'삭제'}">🗑</button>`}</div>
+  <div class="ebody mnedit" style="--c:${col}" data-noi18n>
+    <div class="mnseg"><button class="${E.t==='out'?'on':''}" data-mn="et" data-v="out">${en?'Spending':'지출'}</button><button class="${E.t==='in'?'on':''}" data-mn="et" data-v="in">${en?'Income':'수입'}</button></div>
+    <label class="f">${en?'Amount':'금액'}</label><input id="mnAmt" class="mnamt" inputmode="decimal" value="${E.a!==''?(+E.a).toLocaleString('en',{maximumFractionDigits:2}):''}" placeholder="0">
+    <label class="f">${en?'Date':'날짜'}</label><input type="date" id="mnDate" value="${E.d}">
+    <label class="f">${en?'Category':'분류'}</label><div class="chips">${cats.map(c=>`<button class="chip ${E.c===c.n?'on':''}${c.g?' mng':''}" data-mn="ec" data-v="${esc(c.n)}">${c.e} ${esc(mnCatName(c))}</button>`).join('')}</div>
+    <label class="f">${en?'Paid with':'결제 · 받은 곳'}</label><div class="chips">${MN_PAY.map(([k,ko,e])=>`<button class="chip ${E.p===k?'on':''}" data-mn="ep" data-v="${k}">${en?e:ko}</button>`).join('')}</div>
+    <label class="f">${en?'Note':'메모'}</label><input id="mnMemo" value="${esc(E.m||'')}" placeholder="${en?'e.g. groceries, Sunday offering':'예: 장보기, 주일 감사헌금'}">
+    <button class="btn primary full mt" data-mn="save">💾 ${en?'Save':'저장'}</button></div>`;
+  const a=$('#mnAmt'); a.oninput=()=>{ const raw=a.value.replace(/[^\d.]/g,''), p=raw.split('.'); const v=p[0]?(+p[0]).toLocaleString('en'):''; a.value=v+(p.length>1?'.'+p[1].slice(0,2):''); };
+}
+function mnGrab(){ const E=MNV.ed; if(!E) return; const a=$('#mnAmt'), d=$('#mnDate'), m=$('#mnMemo'); if(a) E.a=a.value.replace(/[^\d.]/g,''); if(d&&d.value) E.d=d.value; if(m) E.m=m.value.trim(); }
+function mnCsv(all){ const M=mnAll(), en=HUB.en, ym=mnYM(), L=M.tx.filter(x=>all||x.d.startsWith(ym)).sort((a,b)=>a.d.localeCompare(b.d));
+  if(!L.length){ toast(en?'No entries to export':'내보낼 기록이 없어요'); return; }
+  const q=s=>{ s=String(s==null?'':s); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  const head=en?['Date','Type','Category','Amount','Paid with','Note']:['날짜','구분','분류','금액','결제','메모'];
+  const rows=L.map(x=>{ const c=mnCatOf(M,x.t,x.c), p=MN_PAY.find(z=>z[0]===x.p); return [x.d,x.t==='in'?(en?'Income':'수입'):(en?'Spending':'지출'),mnCatName(c),(x.t==='in'?1:-1)*(+x.a||0),p?(en?p[2]:p[1]):'',x.m||''].map(q).join(','); });
+  download(`${en?'finances':'재정'}-${all?'all':ym}.csv`,new Blob(['\ufeff'+[head.join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'})); }
+function mnImport(d){ if(!d||!Array.isArray(d.tx)) return 0; const M=mnAll(); let n=0; Object.assign(M.del,d.del||{});
+  for(const x of d.tx){ if(!x||!x.id||M.del[x.id]) continue; const i=M.tx.findIndex(z=>z.id===x.id); if(i<0){ M.tx.push(x); n++; } else if((x.u||0)>(M.tx[i].u||0)){ M.tx[i]=x; n++; } }
+  M.tx=M.tx.filter(x=>!M.del[x.id]); if(!M.budget&&d.budget) M.budget=d.budget; if(M.cur==null&&d.cur!=null) M.cur=d.cur;
+  for(const k of ['out','in','hout','hin']) if(d.cats&&Array.isArray(d.cats[k])) M.cats[k]=[...new Set([...(M.cats[k]||[]),...d.cats[k]])];
+  mnSave(M); return n; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if(!b||!b.closest('#main,#sheet')) return; e.preventDefault();
+  const a=b.dataset.mn, v=b.dataset.v, en=HUB.en, M=mnAll();
+  if(a==='ym'){ MNV.ym=mnShiftYM(mnYM(),+v); renderMoney(); return; }
+  if(a==='new'){ mnEdit(null,v); return; }
+  if(a==='edit'){ mnEdit(v); return; }
+  if(a==='et'){ mnGrab(); MNV.ed.t=v; MNV.ed.c=''; MNV.ed.p=v==='in'?'bank':(MNV.ed.p==='bank'?'card':MNV.ed.p); mnEditDraw(); return; }
+  if(a==='ec'){ mnGrab(); MNV.ed.c=v; mnEditDraw(); return; }
+  if(a==='ep'){ mnGrab(); MNV.ed.p=MNV.ed.p===v?'':v; mnEditDraw(); return; }
+  if(a==='save'){ mnGrab(); const E=MNV.ed; if(!(+E.a>0)){ toast(en?'Enter the amount':'금액을 적어 주세요'); $('#mnAmt').focus(); return; } if(!E.c){ toast(en?'Choose a category':'분류를 골라 주세요'); return; }
+    const x={id:E.id,t:E.t,d:E.d,a:+E.a,c:E.c,p:E.p||'',m:E.m||'',u:Date.now()}; const i=M.tx.findIndex(z=>z.id===x.id); if(i<0) M.tx.push(x); else M.tx[i]=x;
+    mnSave(M); MNV.ym=x.d.slice(0,7); closeSheet(); setTimeout(()=>{ if(S.tab==='money') renderMoney(); },60); toast(en?'Saved':'저장했어요'); return; }
+  if(a==='del'){ if(!confirm(en?'Delete this entry?':'이 기록을 지울까요?')) return; M.tx=M.tx.filter(z=>z.id!==MNV.ed.id); M.del[MNV.ed.id]=Date.now(); mnSave(M); closeSheet(); setTimeout(()=>{ if(S.tab==='money') renderMoney(); },60); toast(en?'Deleted':'지웠어요'); return; }
+  if(a==='bud'){ const n=+String($('#mnBud').value).replace(/[^\d.]/g,'')||0; M.budget=n; mnSave(M); renderMoney(); const s=$('#main .mnset'); if(s) s.open=true; toast(n?(en?'Budget saved':'예산을 정했어요'):(en?'Budget cleared':'예산을 지웠어요')); return; }
+  if(a==='cur'){ M.cur=v; mnSave(M); renderMoney(); const s=$('#main .mnset'); if(s) s.open=true; return; }
+  if(a==='catadd'){ const inp=$('#mnNew'+v), n=(inp.value||'').trim(); if(!n) return; if(mnCats(M,v).some(c=>c.n===n||c.en===n)){ toast(en?'Already there':'이미 있어요'); return; }
+    const hk='h'+v; if((M.cats[hk]||[]).includes(n)) M.cats[hk]=M.cats[hk].filter(z=>z!==n); else M.cats[v]=[...(M.cats[v]||[]),n]; mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
+  if(a==='catdel'){ const [t,n]=v.split('|'); if(MN_DEF[t].some(x=>x[0]===n)) M.cats['h'+t]=[...new Set([...(M.cats['h'+t]||[]),n])]; else M.cats[t]=(M.cats[t]||[]).filter(z=>z!==n); mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
+  if(a==='catreset'){ M.cats.hout=[]; M.cats.hin=[]; mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
+  if(a==='csv'){ mnCsv(v==='all'); return; }
+});
+
+/* ========= 🛞 베이식삶: 그리스도를 중심으로 말씀 · 기도 · 교제 · 증거 · 양육 — 아래 탭을 누르면 바퀴 모양으로 골라요 ========= */
+const WHEEL_TABS=['word','prayer','fellow','witness','disciple'];
+const wheelIcon=()=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#8a5a2b" stroke-width="2.2"/><g stroke="#8a5a2b" stroke-width="1.7" stroke-linecap="round">${[0,1,2,3,4].map(i=>{ const a=(-90+72*i)*Math.PI/180; return `<line x1="${(12+3*Math.cos(a)).toFixed(2)}" y1="${(12+3*Math.sin(a)).toFixed(2)}" x2="${(12+9*Math.cos(a)).toFixed(2)}" y2="${(12+9*Math.sin(a)).toFixed(2)}"/>`; }).join('')}</g><circle cx="12" cy="12" r="3.1" fill="#c9962e" stroke="#8a5a2b" stroke-width="1.2"/></svg>`;
+function wheelPop(){ let o=$('#wheelPop'); if(o){ wheelClose(); return; } const en=HUB.en;
+  o=document.createElement('div'); o.id='wheelPop'; o.setAttribute('data-noi18n','');
+  const R=104, pos=WHEEL_TABS.map((k,i)=>{ const a=(-90+72*i)*Math.PI/180; return [k,Math.round(R*Math.cos(a)),Math.round(R*Math.sin(a))]; });
+  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Basic life':'베이식삶'}"><div class="wptit">${en?'Basic life':'베이식삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
+    <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wprim" aria-hidden="true"><circle r="132" fill="none" stroke="#e3d3b4" stroke-width="10"/>${pos.map(([k,x,y])=>`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#e3d3b4" stroke-width="6"/>`).join('')}</svg>
+      <div class="wphub">✝️<small>${en?'Christ':'그리스도'}</small></div>
+      ${pos.map(([k,x,y])=>{ const C=CATS[k]; return `<button class="wpb${S.tab===k?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color};transform:translate(calc(${x}px - 50%),calc(${y}px - 50%))"><span>${C.icon}</span>${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</button>`; }).join('')}</div>
+    <div class="wpfoot">${en?'Tap outside to close':'바깥을 누르면 닫혀요'}</div></div>`;
+  document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
+  o.addEventListener('click',e=>{ if(e.target.closest('.wpb')) { setTimeout(wheelClose,0); return; } if(!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) wheelClose(); });
+  try{ history.pushState({wheel:1},''); }catch(e){}
+}
+function wheelCloseNow(){ const o=$('#wheelPop'); if(o) o.remove(); }
+function wheelClose(){ if($('#wheelPop')&&history.state&&history.state.wheel){ history.back(); return; } wheelCloseNow(); }
+window.addEventListener('popstate',()=>{ if($('#wheelPop')&&!(history.state&&history.state.wheel)) wheelCloseNow(); });
+
 /* ========= 화면: 분야별 ========= */
 function renderCat(c){
   if(c==='prayer') return renderPrayer();
@@ -3330,7 +3513,7 @@ function guideHTML_EN(back){
     <ol>
       <li><b>Install it as an app</b> to open it straight from a home-screen icon. (See "📲 Install as an app" below.)</li>
       <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Meditation</b>.</li>
-      <li>Use the bottom tabs — <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading</b> — to record today.</li>
+      <li>Use the bottom tabs — <b>🛞 Basic life</b> (📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship) · <b>📔 Journal · 📚 Reading</b> — to record today.</li>
       <li>Once a week, use <b>⚙️ Settings › 💾 Backup › 📤 Send backup now</b> to keep a copy in a chat app or Drive. The home screen will remind you when it's time.</li>
     </ol>
     <div class="tip">💡 Everything is stored only on this phone. Nothing is sent to a server — but please do make backups.</div>`, true)}
@@ -3367,12 +3550,14 @@ function guideHTML_EN(back){
       <li><b>📤 Share</b>: send it straight to another app with the phone’s share sheet. <b>✏️ Open</b> opens the entry to edit.</li>
       <li>You can edit the text there before sending — the saved entry doesn’t change.</li></ul>
     <h4>Bottom tabs</h4>
-    🏠 Today · 📜 Bible · 📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship · 📔 Journal · 📚 Reading — jump straight to each area. Everything for an area is gathered on its page.
-    <ul><li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
+    🏠 Today · 📜 Bible · 🛞 Basic life · 📔 Journal · 📚 Reading · 💰 Finances — jump straight to each area. Everything for an area is gathered on its page.
+    <ul><li><b>🛞 Basic life</b>: tap it and a wheel opens with <b>Christ</b> at the hub and <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b> around it — tap one to go there (tap outside to close). While you’re in one of them, its icon shows as a small badge on the tab.</li>
+      <li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
-      <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li></ul>
+      <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li>
+      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
@@ -3703,7 +3888,7 @@ function guideHTML(){
     <ol>
       <li><b>앱으로 설치</b>해 두면 홈 화면 아이콘으로 바로 열 수 있어요. (아래 "📲 앱으로 설치" 참고)</li>
       <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록</b>을 눌러 적어 보세요.</li>
-      <li>아래 탭 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
+      <li>아래 탭 <b>🛞 베이식삶</b>(📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육) · <b>📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
       <li>일주일에 한 번은 <b>⚙️ 설정 › 💾 백업 › 📤 백업 바로 보내기</b>로 카톡이나 드라이브에 보관하세요. 때가 되면 첫 화면에서 알려 드려요.</li>
     </ol>
     <div class="tip">💡 모든 기록은 이 폰 안에만 저장돼요. 서버로 보내지 않으니 안심하고 쓰되, 백업은 꼭 해 주세요.</div>`, true)}
@@ -3735,12 +3920,14 @@ function guideHTML(){
       <li><b>📤 공유</b>: 폰의 공유 창으로 다른 앱에 바로 보내요. <b>✏️ 열기</b>는 그 기록을 열어 고쳐요.</li>
       <li>창 안의 글은 보내기 전에 고쳐도 돼요. 저장한 기록은 바뀌지 않아요.</li></ul>
     <h4>아래 탭</h4>
-    🏠 오늘 · 📜 성경 · 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
-    <ul><li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
+    🏠 오늘 · 📜 성경 · 🛞 베이식삶 · 📔 일기 · 📚 독서 · 💰 재정 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
+    <ul><li><b>🛞 베이식삶</b>: 누르면 <b>그리스도</b>를 중심(바퀴 축)으로 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육</b>이 바퀴 모양으로 떠요. 하나를 누르면 그 화면으로 가요(바깥을 누르면 닫혀요). 그 다섯 화면 중 하나를 보는 동안에는 탭 위에 그 아이콘이 작게 보여요.</li>
+      <li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
       <li><b>🙏 기도</b>: ✍️ 기도 노트 작성, 📒 기록 보기</li>
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
-      <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li></ul>
+      <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li>
+      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
@@ -4081,6 +4268,7 @@ async function buildBackup(){
   if(HUB.memo) out.memo = HUB.memo.exportData();
   out.cal = await calExport();
   out.gp = gpAll();
+  out.money = mnAll();
   out.profile = {name: HUB.name(), logo: HUB.logo()};
   return JSON.stringify(out);
 }
@@ -4188,6 +4376,7 @@ async function importJSON(file){
     if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
     if(data.cal) await calImport(data.cal, AUD, PH);
     if(data.gp) gpImport(data.gp);
+    if(data.money) mnImport(data.money);
     const pf = data.profile || {};
     if(pf.name && typeof pf.name==='string') HUB.setName(pf.name);
     if(pf.logo && typeof pf.logo==='string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo)) HUB.setLogo(pf.logo);
@@ -4263,7 +4452,7 @@ document.addEventListener('click', async e => {
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
-    case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } if(v==='word') S.sub.word='all';   /* 아래 📖 말씀 탭은 늘 '전체'부터 */
+    case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } if(v==='wheel'){ wheelPop(); break; } if(v==='word') S.sub.word='all';   /* 아래 📖 말씀 탭은 늘 '전체'부터 */
       S.tab=v; S.q=''; window.scrollTo(0,0); render(); break;
     case 'day': S.date=addDays(S.date, +v); S.wk=0; S.mmi=null; render(); break;
     case 'wk': weekShift(+v); break;
