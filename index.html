@@ -494,7 +494,46 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .gppop .gpprt{margin:0}
 #appNote .gpf .gpprt.flash{animation:gpfl 1.2s}@keyframes gpfl{0%,60%{box-shadow:0 0 0 3px #2f6f5e}100%{box-shadow:none}}
 #gpPrint{display:none}
+#mnPrint{display:none}
+.mnrep{color:#1d1d1f;font-size:13.5px}
+.mnrep .rph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #3a4a6b;padding-bottom:6px;margin:4px 0 10px}
+.mnrep .rpt{font-size:19px;font-weight:800;color:#3a4a6b}
+.mnrep .rps{font-size:12px;color:#777;margin-top:2px}
+.mnrep .rpe{color:#777}
+.mnrep .rptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mnrep .rptiles>div{background:#f6f4ef;border-radius:10px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:1px;min-width:0}
+.mnrep .rptiles span{font-size:11.5px;color:#777}
+.mnrep .rptiles b{font-size:14px;overflow-wrap:anywhere}
+.mnrep .rptiles small{font-size:10.5px;color:#888}
+.mnrep h4{margin:16px 0 6px;font-size:14.5px;color:#3a4a6b;border-left:4px solid #3a4a6b;padding-left:7px}
+.mnrep .rptb{width:100%;border-collapse:collapse;font-size:12.5px}
+.mnrep .rptb th,.mnrep .rptb td{padding:4px 4px;text-align:right;border-bottom:1px solid #e6e1d6;white-space:nowrap}
+.mnrep .rptb th{color:#777;font-weight:600}
+.mnrep .rptb td:first-child,.mnrep .rptb th:first-child{text-align:left}
+.mnrep .rptb tr.mx td{background:#fdf0e8}
+.mnrep .rptb tr.z td{color:#bbb}
+.mnrep .rptb tr.tot td{font-weight:800;border-top:2px solid #3a4a6b}
+.mnrep h4 .rpu{font-size:11px;color:#999;font-weight:400}
+.mnrep .rpsc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mnrep .rpmon{font-size:11.5px}.mnrep .rpmon th,.mnrep .rpmon td{padding:4px 3px}
+@media print{.mnrep .rpmon{font-size:12.5px}}
+.mnrep .rpn{font-size:11.5px;color:#888;margin-top:4px}
+.mnrep .rpr{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px}
+.mnrep .rpr span{width:104px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnrep .rpr i{flex:1;height:8px;background:#eee8dc;border-radius:99px;overflow:hidden;min-width:30px}
+.mnrep .rpr u{display:block;height:100%;border-radius:99px}
+.mnrep .rpr b{flex:none;font-size:12px}
+.mnrep .rpr small{width:40px;flex:none;text-align:right;color:#888}
+.mnrep .rppay{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}
+.mnrep .rpgoal{margin-top:12px;padding:8px 10px;border-radius:10px;background:#f3eefa;color:#5c3d8f;font-size:12.5px}
+.mnrep .rpv{margin:16px 0 4px;padding:10px 12px;border-radius:10px;background:#fbf6ea;font-size:12.5px;line-height:1.6;color:#5b4a2a}
+.mnrep .rpv small{display:block;text-align:right;color:#8a7a5a}
+.mnrep .pin{color:#2e9a6f}.mnrep .pout{color:#c0392b}
 @media print{
+  html.mnprinting body>*:not(#mnPrint){display:none!important}
+  html.mnprinting #mnPrint{display:block!important;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.mnprinting,html.mnprinting body{background:#fff!important}
+  #mnPrint h4,#mnPrint .rpr,#mnPrint .rptb tr{break-inside:avoid}
   html.gpprinting body>*:not(#gpPrint){display:none!important}
   html.gpprinting #gpPrint{display:block!important;color:#111;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
   html.gpprinting,html.gpprinting body{background:#fff!important}
@@ -1463,7 +1502,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.216',
+  version:'2.3.217',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3107,6 +3146,51 @@ function mnRecDraw(){ const R=MNV.re, M=mnAll(), en=HUB.en; if(!R) return; const
     <div class="small mut mt">${en?'Recorded entries appear in the list like any other and can be edited or deleted; a deleted one is not recorded again.':'자동으로 적힌 기록도 다른 기록처럼 고치거나 지울 수 있어요. 지운 기록은 다시 적지 않아요.'}</div></div>`;
   const a=$('#rcA'); a.oninput=()=>{ const raw=a.value.replace(/[^\d.]/g,''), p=raw.split('.'); a.value=(p[0]?(+p[0]).toLocaleString('en'):'')+(p.length>1?'.'+p[1].slice(0,2):''); }; }
 function mnRecGrab(){ const R=MNV.re; if(!R) return; const g=id=>$('#'+id); if(g('rcM')) R.m=g('rcM').value.trim(); if(g('rcA')) R.a=g('rcA').value.replace(/[^\d.]/g,''); if(g('rcD')) R.day=g('rcD').value; if(g('rcS')&&g('rcS').value) R.s=g('rcS').value; }
+/* 📑 연간 결산 보고서: 한 해의 수입 · 지출 · 헌금 · 저축 요약, 작년과 비교, 달마다 표, 분류별 · 헌금 · 수입 · 결제 방법, 저축 목표, 고정 지출 — 인쇄 · PDF · CSV */
+function mnYearData(M,y){ const T=M.tx.filter(x=>x.d&&x.d.startsWith(y)), sum=a=>a.reduce((s,x)=>s+(+x.a||0),0);
+  const O=T.filter(x=>x.t==='out'), I=T.filter(x=>x.t==='in'), G=O.filter(x=>mnCatOf(M,'out',x.c).g), SV=O.filter(x=>x.c===MN_SAVE);
+  const by=(L,t)=>{ const o={}; L.forEach(x=>o[x.c]=(o[x.c]||0)+(+x.a||0)); return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[mnCatOf(M,t,n),v]); };
+  const mon=Array.from({length:12},(_,i)=>{ const k=`${y}-${p2(i+1)}`, L=T.filter(x=>x.d.startsWith(k)); return {k,in:sum(L.filter(x=>x.t==='in')),out:sum(L.filter(x=>x.t==='out')),give:sum(L.filter(x=>x.t==='out'&&mnCatOf(M,'out',x.c).g)),n:L.length}; });
+  const pay={}; O.forEach(x=>{ const k=x.p||'-'; pay[k]=(pay[k]||0)+(+x.a||0); });
+  return {n:T.length,inc:sum(I),out:sum(O),give:sum(G),tithe:sum(O.filter(x=>x.c==='십일조')),save:sum(SV),fixed:sum(O.filter(x=>x.r)),outC:by(O,'out'),inC:by(I,'in'),giveC:by(G,'out'),mon,pay}; }
+function mnReportHTML(y,forPrint){ const M=mnAll(), en=HUB.en, D=mnYearData(M,y), P=mnYearData(M,String(+y-1)), f=v=>mnFmt(v,M), pc=(a,b)=>b?Math.round(a/b*1000)/10+'%':'—';
+  const nm=HUB.name&&HUB.name();
+  let h=`<div class="mnrep"><div class="rph"><div><div class="rpt">📑 ${en?`${y} Annual financial report`:`${y}년 재정 결산 보고서`}</div><div class="rps">${nm?esc(en?`${nm}'s Basic Life`:`${nm}의 베이식 Life`)+' · ':''}${en?'made':'만든 날'} ${today()}</div></div></div>`;
+  if(!D.n) return h+`<p class="rpe">${en?'No entries for this year.':'이 해에는 기록이 없어요.'}</p></div>`;
+  const left=D.inc-D.out;
+  h+=`<div class="rptiles"><div><span>${en?'Income':'수입'}</span><b class="pin">${f(D.inc)}</b></div><div><span>${en?'Spending':'지출'}</span><b class="pout">${f(D.out)}</b></div><div><span>${en?'Left':'남은 돈'}</span><b class="${left<0?'pout':''}">${left<0?'−':''}${f(left)}</b></div>
+    <div><span>🙏 ${en?'Giving':'헌금'}</span><b>${f(D.give)}</b><small>${en?'of income ':'수입의 '}${pc(D.give,D.inc)}${D.tithe?` · ${en?'tithe':'십일조'} ${pc(D.tithe,D.inc)}`:''}</small></div><div><span>🏦 ${en?'Saved':'저축'}</span><b>${f(D.save)}</b><small>${en?'of income ':'수입의 '}${pc(D.save,D.inc)}</small></div><div><span>🔁 ${en?'Fixed spending':'고정 지출'}</span><b>${f(D.fixed)}</b><small>${en?'of spending ':'지출의 '}${pc(D.fixed,D.out)}</small></div></div>`;
+  if(P.n){ const ch=(a,b,good)=>{ if(!b) return '—'; const d=Math.round((a-b)/b*1000)/10, up=d>0; return `<b class="${d===0?'':(up===good?'pin':'pout')}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)}%</b>`; };
+    h+=`<h4>${en?`Compared with ${+y-1}`:`${+y-1}년과 비교`}</h4><table class="rptb"><tr><th></th><th>${+y-1}</th><th>${y}</th><th>${en?'Change':'변화'}</th></tr>
+      ${[[en?'Income':'수입',D.inc,P.inc,true],[en?'Spending':'지출',D.out,P.out,false],[en?'Giving':'헌금',D.give,P.give,true],[en?'Saved':'저축',D.save,P.save,true]].map(([l,a,b,g])=>`<tr><td>${l}</td><td>${f(b)}</td><td>${f(a)}</td><td>${ch(a,b,g)}</td></tr>`).join('')}</table>`; }
+  const mxo=Math.max(...D.mon.map(m=>m.out)); const fn=v=>mnFmt(v,M).replace(/\s*원$/,'');
+  h+=`<h4>${en?'By month':'달마다'}${mnFmt(1,M).endsWith('원')?' <small class="rpu">(단위: 원)</small>':''}</h4><div class="rpsc"><table class="rptb rpmon"><tr><th></th><th>${en?'Income':'수입'}</th><th>${en?'Spending':'지출'}</th><th>${en?'Giving':'헌금'}</th><th>${en?'Left':'남은 돈'}</th></tr>
+    ${D.mon.map((m,i)=>`<tr class="${m.out&&m.out===mxo?'mx':''}${m.n?'':' z'}"><td>${en?MON_EN[i]:(i+1)+'월'}</td><td>${m.in?fn(m.in):'·'}</td><td>${m.out?fn(m.out):'·'}</td><td>${m.give?fn(m.give):'·'}</td><td>${m.n?(m.in-m.out<0?'−':'')+fn(m.in-m.out):'·'}</td></tr>`).join('')}
+    <tr class="tot"><td>${en?'Total':'합계'}</td><td>${fn(D.inc)}</td><td>${fn(D.out)}</td><td>${fn(D.give)}</td><td>${left<0?'−':''}${fn(left)}</td></tr></table></div>
+    <div class="rpn">${en?'Highlighted: the month with the most spending.':'색칠한 줄: 지출이 가장 많았던 달'} · ${en?'Monthly average spending ':'한 달 평균 지출 '}${f(Math.round(D.out/Math.max(1,D.mon.filter(m=>m.n).length)))}</div>`;
+  const bars=(L,tot,col)=>L.map(([c,v])=>`<div class="rpr"><span>${c.e} ${esc(mnCatName(c))}</span><i><u style="width:${Math.max(1,Math.round(v/L[0][1]*100))}%;background:${c.g?'#6a4ce2':col}"></u></i><b>${f(v)}</b><small>${pc(v,tot)}</small></div>`).join('');
+  if(D.outC.length) h+=`<h4>${en?'Spending by category':'분류별 지출'}</h4>${bars(D.outC,D.out,'#e4672c')}`;
+  if(D.giveC.length) h+=`<h4>🙏 ${en?'Giving':'헌금 내역'}</h4>${bars(D.giveC,D.give,'#6a4ce2')}`;
+  if(D.inC.length) h+=`<h4>${en?'Income by category':'분류별 수입'}</h4>${bars(D.inC,D.inc,'#00a07a')}`;
+  const pk=Object.entries(D.pay).sort((a,b)=>b[1]-a[1]);
+  if(pk.length) h+=`<h4>${en?'Spending by payment':'결제 방법별 지출'}</h4><div class="rppay">${pk.map(([k,v])=>{ const q=MN_PAY.find(z=>z[0]===k); return `<span>${q?(en?q[2]:q[1]):(en?'Not set':'안 정함')} <b>${f(v)}</b> (${pc(v,D.out)})</span>`; }).join('')}</div>`;
+  const GL=mnGoalList(M); if(GL.length) h+=`<h4>🏦 ${en?'Savings goals (now)':'저축 목표 (지금)'}</h4>${GL.map(g=>{ const sv=mnSaved(M,g), r=g.t?Math.round(sv/g.t*100):0; return `<div class="rpr"><span>${sv>=g.t?'🎉':'🎯'} ${esc(g.n)}</span><i><u style="width:${Math.min(100,r)}%;background:#257de0"></u></i><b>${f(sv)} / ${f(g.t)}</b><small>${r}%</small></div>`; }).join('')}`;
+  const G=M.goal||{}; if(G.v>0){ const tg=G.mode==='pct'?Math.round(D.inc*G.v/100):G.v*D.mon.filter(m=>m.n).length;
+    h+=`<div class="rpgoal">🎯 ${en?'Giving goal':'헌금 목표'} ${G.mode==='pct'?G.v+'%':f(G.v)+(en?'/month':'/달')}: ${f(D.give)} / ${f(tg)} (${pc(D.give,tg)})</div>`; }
+  return h+`<p class="rpv">“${en?'Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.':'각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라'}” <small>${en?'2 Corinthians 9:7':'고린도후서 9:7'}</small></p></div>`; }
+function mnReport(y){ MNV.ry=y||MNV.ry||mnYM().slice(0,4); const en=HUB.en, first=$('#sheet').classList.contains('hidden');
+  const html=`<div class="ehead" style="background:#3a4a6b" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">📑 ${en?'Annual report':'연간 결산 보고서'}</div></div>
+  <div class="ebody" data-noi18n><div class="mnmon"><button class="iconbtn dark" data-mn="ry" data-v="-1" aria-label="${en?'Previous year':'이전 해'}">‹</button><b>${en?MNV.ry:MNV.ry+'년'}</b><button class="iconbtn dark" data-mn="ry" data-v="1" aria-label="${en?'Next year':'다음 해'}">›</button></div>
+    ${mnReportHTML(MNV.ry)}
+    <div class="row mt" style="gap:8px"><button class="btn grow" data-mn="rprint">🖨 ${en?'Print · PDF':'인쇄 · PDF'}</button><button class="btn grow" data-mn="rcsv">📤 ${en?'This year (CSV)':'이 해 엑셀(CSV)'}</button></div>
+    <div class="small mut mt">${en?'To keep a PDF, choose “Save as PDF” as the printer.':'PDF로 남기려면 인쇄 창에서 프린터를 “PDF로 저장”으로 고르세요.'}</div></div>`;
+  if(first) openSheet(html); else { const sh=$('#sheet'); sh.innerHTML=html; sh.scrollTop=0; } }
+function mnPrint(){ const en=HUB.en; let box=document.getElementById('mnPrint'); if(!box){ box=document.createElement('div'); box.id='mnPrint'; document.body.appendChild(box); }
+  box.innerHTML=mnReportHTML(MNV.ry,true);
+  let st=document.getElementById('mnPrintCss'); if(!st){ st=document.createElement('style'); st.id='mnPrintCss'; document.head.appendChild(st); } st.textContent='@page{size:A4 portrait;margin:12mm}';
+  document.documentElement.classList.add('mnprinting');
+  const done=()=>{ document.documentElement.classList.remove('mnprinting'); st.textContent=''; window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done); setTimeout(()=>{ try{ window.print(); }catch(e){ toast(en?'Printing isn’t available here':'이 기기에서는 인쇄할 수 없어요'); } setTimeout(()=>document.addEventListener('pointerdown',done,{once:true}),800); },60); }
 /* 📈 월별 추이: 수입 · 지출 · 헌금을 달마다 나란히 (막대) — 누르면(마우스는 올리면) 그달 숫자, 표로 보기도 */
 const MN_TR=[['in','#00a07a','수입','Income'],['out','#e4672c','지출','Spending'],['give','#6a4ce2','헌금','Giving']];
 function mnTrend(M){ const en=HUB.en, n=+(localStorage.getItem('bn-mntr')||6)===12?12:6, cur=today().slice(0,7), sel=mnYM();
@@ -3142,7 +3226,8 @@ function renderMoney(){
   if(M.budget>0){ const pc=Math.min(100,Math.round(out/M.budget*100)), left=M.budget-out;
     h+=`<div class="mnbud"><div class="row between small"><span>${en?'Budget':'예산'} ${mnFmt(M.budget,M)}</span><span class="${left<0?'pout':''}">${left<0?(en?'Over by ':'초과 ')+mnFmt(-left,M):(en?'Left ':'남은 예산 ')+mnFmt(left,M)}</span></div><div class="mnbar"><i style="width:${pc}%;background:${pc>=100?'var(--red,#c0392b)':pc>=85?'#d98b1e':MN_COLOR}"></i></div></div>`; }
   h+=`<div class="mngive"><span>🙏 ${en?'Giving':'헌금'}</span><b>${mnFmt(give,M)}</b><small>${inc?(en?`${Math.round(give/inc*1000)/10}% of income`:`수입의 ${Math.round(give/inc*1000)/10}%`):''}${tithe&&inc?` · ${en?'tithe':'십일조'} ${Math.round(tithe/inc*1000)/10}%`:''}</small>${mnGoalHTML(M,ym,give,inc)}</div>
-    <div class="row mt" style="gap:8px"><button class="btn primary grow" data-mn="new" data-v="out">＋ ${en?'Spending':'지출 쓰기'}</button><button class="btn grow" data-mn="new" data-v="in">＋ ${en?'Income':'수입 쓰기'}</button></div></div>`;
+    <div class="row mt" style="gap:8px"><button class="btn primary grow" data-mn="new" data-v="out">＋ ${en?'Spending':'지출 쓰기'}</button><button class="btn grow" data-mn="new" data-v="in">＋ ${en?'Income':'수입 쓰기'}</button></div>
+    <button class="btn full mt" data-mn="report">📑 ${en?`${y} annual report`:`${y}년 연간 결산 보고서`}</button></div>`;
   h+=mnPlanHTML(M,T,inc);
   h+=mnGoalsHTML(M);
   h+=mnRecHTML(M);
@@ -3228,6 +3313,13 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if
   if(a==='catreset'){ M.cats.hout=[]; M.cats.hin=[]; mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
   if(a==='csv'){ mnCsv(v==='all'); return; }
   if(a==='plan'){ mnPlanEdit(); return; }
+  if(a==='report'){ mnReport(mnYM().slice(0,4)); return; }
+  if(a==='ry'){ mnReport(String(+MNV.ry+(+v))); return; }
+  if(a==='rprint'){ mnPrint(); return; }
+  if(a==='rcsv'){ const M2=mnAll(), y=MNV.ry, L=M2.tx.filter(x=>x.d&&x.d.startsWith(y)); if(!L.length){ toast(en?'No entries to export':'내보낼 기록이 없어요'); return; } const keep=MNV.ym; MNV.ym=y; const q=s=>{ s=String(s==null?'':s); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+    const head=en?['Date','Type','Category','Amount','Paid with','Note']:['날짜','구분','분류','금액','결제','메모'];
+    const rows=L.sort((a,b)=>a.d.localeCompare(b.d)).map(x=>{ const c=mnCatOf(M2,x.t,x.c), p=MN_PAY.find(z=>z[0]===x.p); return [x.d,x.t==='in'?(en?'Income':'수입'):(en?'Spending':'지출'),mnCatName(c),(x.t==='in'?1:-1)*(+x.a||0),p?(en?p[2]:p[1]):'',x.m||''].map(q).join(','); });
+    download(`finances-${y}.csv`,new Blob(['\ufeff'+[head.join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'})); MNV.ym=keep; return; }
   if(a==='rcnew'){ mnRecEdit(null); return; }
   if(a==='rced'){ mnRecEdit(v); return; }
   if(a==='rct'){ mnRecGrab(); MNV.re.t=v; MNV.re.c=''; MNV.re.g=''; mnRecDraw(); return; }
@@ -3792,7 +3884,7 @@ function guideHTML_EN(back){
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
       <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li>
-      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. <b>🏦 Savings goals</b> (＋ New goal): give a goal a name, target amount, an optional target date and what you’ve already saved. Record savings as <b>“Savings”</b> spending and pick the goal, or tap <b>＋ Save toward this</b> on the goal — the bar fills up. It shows what’s left and, with a date, the D-day and <b>how much to save each month</b>; reached goals turn 🎉. Edit or delete with ✏️ (your entries stay). <b>🔁 Recurring entries</b> (＋ Add): add money that goes out or comes in on the same day each month — rent, phone, insurance, salary, tithe — with a name, amount, <b>day of the month</b> (1–31 or last day), category, payment and start date, and it is <b>recorded by itself</b> on that day (when you open the app; months you missed are filled in later). The list shows your monthly fixed spending and the next date; tap one to edit it, <b>pause</b> it or delete it. Auto-recorded entries can be edited or deleted like any other, and a deleted one isn’t recorded again. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
+      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. <b>🏦 Savings goals</b> (＋ New goal): give a goal a name, target amount, an optional target date and what you’ve already saved. Record savings as <b>“Savings”</b> spending and pick the goal, or tap <b>＋ Save toward this</b> on the goal — the bar fills up. It shows what’s left and, with a date, the D-day and <b>how much to save each month</b>; reached goals turn 🎉. Edit or delete with ✏️ (your entries stay). <b>🔁 Recurring entries</b> (＋ Add): add money that goes out or comes in on the same day each month — rent, phone, insurance, salary, tithe — with a name, amount, <b>day of the month</b> (1–31 or last day), category, payment and start date, and it is <b>recorded by itself</b> on that day (when you open the app; months you missed are filled in later). The list shows your monthly fixed spending and the next date; tap one to edit it, <b>pause</b> it or delete it. Auto-recorded entries can be edited or deleted like any other, and a deleted one isn’t recorded again. <b>📑 Annual report</b> (the button on the top Finances card): one page with the year’s income · spending · left · giving (% of income, tithe %) · saved · fixed spending, a <b>comparison with last year</b> (▲▼ %), a month-by-month table (the highest-spending month highlighted, totals and monthly average), spending by category · giving · income by category · spending by payment, and savings and giving goals. ‹ › change the year; keep it with <b>🖨 Print · PDF</b> (choose “Save as PDF”) or <b>📤 This year (CSV)</b>. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
@@ -4162,7 +4254,7 @@ function guideHTML(){
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
       <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li>
-      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>🏦 저축 목표</b>(＋ 목표 만들기): 비상금 · 선교 여행처럼 이름 · 목표 금액 · 목표 날짜(안 정해도 돼요) · 지금까지 모은 돈을 적어요. 저축한 돈을 <b>‘저축 · 투자’</b> 지출로 적으면서 그 목표를 고르거나, 목표의 <b>＋ 이 목표에 저축하기</b>를 누르면 모은 돈 막대가 차올라요. 남은 금액과, 날짜를 정했으면 D-day와 <b>한 달에 얼마씩</b> 모으면 되는지 보여 주고, 다 모으면 🎉로 바뀌어요. ✏️로 고치거나 지워요(적어 둔 기록은 남아요). <b>🔁 고정 지출 · 수입</b>(＋ 추가): 월세 · 휴대폰 요금 · 보험료 · 급여 · 십일조처럼 달마다 같은 날 오가는 돈을 이름 · 금액 · <b>매달 며칠</b>(1–31일 · 말일) · 분류 · 결제 · 시작 날짜와 함께 추가하면, 그날이 되면(앱을 열 때) <b>저절로 적혀요</b>. 못 열었던 달도 나중에 열면 채워요. 목록에 한 달 고정 지출 합계와 다음 날짜가 보이고, 눌러서 고치거나 <b>멈춤</b> · 지우기를 해요. 자동으로 적힌 기록도 고치거나 지울 수 있고, 지운 기록은 다시 적지 않아요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
+      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>🏦 저축 목표</b>(＋ 목표 만들기): 비상금 · 선교 여행처럼 이름 · 목표 금액 · 목표 날짜(안 정해도 돼요) · 지금까지 모은 돈을 적어요. 저축한 돈을 <b>‘저축 · 투자’</b> 지출로 적으면서 그 목표를 고르거나, 목표의 <b>＋ 이 목표에 저축하기</b>를 누르면 모은 돈 막대가 차올라요. 남은 금액과, 날짜를 정했으면 D-day와 <b>한 달에 얼마씩</b> 모으면 되는지 보여 주고, 다 모으면 🎉로 바뀌어요. ✏️로 고치거나 지워요(적어 둔 기록은 남아요). <b>🔁 고정 지출 · 수입</b>(＋ 추가): 월세 · 휴대폰 요금 · 보험료 · 급여 · 십일조처럼 달마다 같은 날 오가는 돈을 이름 · 금액 · <b>매달 며칠</b>(1–31일 · 말일) · 분류 · 결제 · 시작 날짜와 함께 추가하면, 그날이 되면(앱을 열 때) <b>저절로 적혀요</b>. 못 열었던 달도 나중에 열면 채워요. 목록에 한 달 고정 지출 합계와 다음 날짜가 보이고, 눌러서 고치거나 <b>멈춤</b> · 지우기를 해요. 자동으로 적힌 기록도 고치거나 지울 수 있고, 지운 기록은 다시 적지 않아요. <b>📑 연간 결산 보고서</b>(재정 맨 위 카드의 버튼): 한 해의 수입 · 지출 · 남은 돈 · 헌금(수입 대비 %, 십일조 %) · 저축 · 고정 지출 요약, <b>작년과 비교</b>(▲▼ %), 달마다 표(지출이 가장 많은 달 색칠 · 합계 · 한 달 평균), 분류별 지출 · 헌금 내역 · 분류별 수입 · 결제 방법별 지출, 저축 목표 · 헌금 목표 달성을 한 장에 모아 보여 줘요. ‹ ›로 해를 바꾸고, <b>🖨 인쇄 · PDF</b>(인쇄 창에서 “PDF로 저장”)와 <b>📤 이 해 엑셀(CSV)</b>로 남겨요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
