@@ -303,6 +303,13 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .calg .cc em{font-style:normal;font-size:9.5px;line-height:1.15;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px}
 #appNote .calg .cc .hl{color:#c8372d;font-weight:700}
 #appNote .calg .cc .chl{color:#6b3fa0;font-weight:700}
+#appNote .calg .cc em.mnc{color:#c0392b;font-weight:700;font-size:9.5px}
+#appNote .calmn{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf6ea;border:1px solid #efe3c8}
+#appNote .calmn .cmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
+#appNote .calmn .cmh i{font-style:normal;font-weight:700;font-size:13px}
+#appNote .calmn .cmi{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-top:5px}
+#appNote .calmn .cmi small{color:var(--mut)}
+#appNote .calmn .pin{color:#2e9a6f}#appNote .calmn .pout{color:#c0392b}
 #appNote .calg .cc s{text-decoration:none;font-size:10px;line-height:1}
 #appNote .calg .cc u{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:.85}
 #appNote .calday .cdh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -1423,7 +1430,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.211',
+  version:'2.3.212',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2650,7 +2657,10 @@ const calSave=()=>{ try{ localStorage.setItem('bn-calmemo',JSON.stringify(CALM))
 const calMemo=d=>{ const m=calM()[d]; return m&&!m.del?{t:m.t||'',a:[...(m.a||[])],h:[...(m.h||[])]}:{t:'',a:[],h:[]}; };
 function calPut(d,m){ const e=!String(m.t||'').trim()&&!m.a.length&&!m.h.length; calM()[d]=e?{del:1,u:Date.now()}:{t:m.t,a:m.a,h:m.h,u:Date.now()}; calSave(); }
 const calHas=d=>{ const m=calM()[d]; return m&&!m.del?m:null; };
-const CAL_OPTS=[['hol','🎌 공휴일','🎌 Public holidays'],['church','✝️ 개신교 교회력','✝️ Church calendar'],['lunar','🌙 음력','🌙 Lunar dates'],['memo','📝 달력 메모 (글 · 손글씨 · 음성)','📝 Calendar memos (text · handwriting · voice)']];
+const CAL_OPTS=[['hol','🎌 공휴일','🎌 Public holidays'],['church','✝️ 개신교 교회력','✝️ Church calendar'],['lunar','🌙 음력','🌙 Lunar dates'],['memo','📝 달력 메모 (글 · 손글씨 · 음성)','📝 Calendar memos (text · handwriting · voice)'],['money','💰 그날 쓴 돈 (재정)','💰 Money spent (Finances)']];
+/* 💰 달력 칸에 그날 쓴 돈(지출 합계)을 짧게: 9,500 · 1.2만 · 3.5억 (영어 1.2k · 3.5M) */
+function mnShort(v){ v=Math.round(v); if(HUB.en){ return v>=1e6?(Math.round(v/1e5)/10)+'M':v>=1e4?(Math.round(v/100)/10)+'k':v.toLocaleString('en'); } return v>=1e8?(Math.round(v/1e7)/10)+'억':v>=1e4?(Math.round(v/1e3)/10)+'만':v.toLocaleString('ko'); }
+function mnDaySums(ym){ const o={}; if(!HUB.cal.on('money')) return o; for(const x of mnAll().tx){ if(!x.d||!x.d.startsWith(ym)) continue; const r=o[x.d]||(o[x.d]={out:0,in:0}); r[x.t==='in'?'in':'out']+=(+x.a||0); } return o; }
 function calOptsHTML(){ const en=HUB.en;
   return `<div class="calopts" data-noi18n>${CAL_OPTS.map(([k,ko,e])=>{ const on=HUB.cal.on(k); return `<button class="caltg ${on?'on':''}" data-a="caltog" data-v="${k}"><span>${en?e:ko}</span><i>${on?(en?'On':'켜짐'):(en?'Off':'꺼짐')}</i></button>`; }).join('')}</div>`; }
 function calInfo(ds){ const C=HUB.cal, o={};
@@ -2665,13 +2675,15 @@ function calHTML(){
   const W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
   let g=W.map((w,i)=>`<div class="cw${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('');
   for(let i=0;i<first;i++) g+='<div class="cc blank"></div>';
+  const MS=mnDaySums(`${y}-${pad(m)}`);
   for(let d=1;d<=days;d++){ const ds=`${y}-${pad(m)}-${pad(d)}`, w=(first+d-1)%7, I=calInfo(ds), mm=HUB.cal.on('memo')&&calHas(ds);
     const cls='cc'+(w===0||I.hol?' red':w===6?' sat':'')+(ds===t?' today':'')+(ds===sel?' sel':'');
     const lu=I.lu?`<i class="lu">${I.lu.leap?(en?'L':'윤'):''}${I.lu.d===1||d===1?I.lu.m+'.'+I.lu.d:I.lu.d}</i>`:'';
     const lab=I.hol?`<em class="hl">${esc(holName(I.hol[0]))}</em>`:I.ch&&(I.ch.day||I.ch.sunday)?`<em class="chl">${esc((I.ch.day||I.ch.sunday)[en?1:0])}</em>`:'';
     const bar=I.ch?`<u style="background:${I.ch.color[2]}"></u>`:'';
     const mk=mm?`<s>${[mm.t&&mm.t.trim()?'✏️':'',(mm.h||[]).length?'🖊':'',(mm.a||[]).length?'🎙':''].join('')}</s>`:'';
-    g+=`<button class="${cls}" data-a="calsel" data-v="${ds}"><b>${d}</b>${lu}${lab}${mk}${bar}</button>`; }
+    const mo=MS[ds]&&MS[ds].out?`<em class="mnc">−${mnShort(MS[ds].out)}</em>`:'';
+    g+=`<button class="${cls}" data-a="calsel" data-v="${ds}"><b>${d}</b>${lu}${lab}${mo}${mk}${bar}</button>`; }
   const mon=en?`${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`:`${y}년 ${m}월`;
   let h=`<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📅 ${en?'Calendar':'달력'}</div></div>
   <div class="ebody calv" data-noi18n>
@@ -2691,6 +2703,11 @@ function calDayHTML(ds){
     ${I.lu?`<small>${en?`Lunar ${I.lu.leap?'leap ':''}${I.lu.m}/${I.lu.d}`:`음력 ${I.lu.leap?'윤':''}${I.lu.m}월 ${I.lu.d}일`}</small>`:''}</div>`;
   if(I.hol) h+=`<div class="cdl hol">🎌 ${I.hol.map(n=>esc(holName(n))).join(' · ')}</div>`;
   if(I.ch){ const c=I.ch; h+=`<div class="cdl"><i class="cdot" style="background:${c.color[2]}"></i>${c.day?`<b>${esc(c.day[en?1:0])}</b> · `:''}${c.sunday?esc(c.sunday[en?1:0]):esc(en?(c.season[1].startsWith('after')?'Season '+c.season[1]:c.season[1]):c.season[0]+(c.season[0].endsWith('후')?'':' 절기'))} · ${en?c.color[1]:c.color[0]}</div>`; }
+  if(HUB.cal.on('money')){ const M=mnAll(), T=M.tx.filter(x=>x.d===ds).sort((a,b)=>(a.u||0)-(b.u||0));
+    if(T.length){ const out=T.filter(x=>x.t==='out').reduce((a,x)=>a+(+x.a||0),0), inc=T.filter(x=>x.t==='in').reduce((a,x)=>a+(+x.a||0),0);
+      h+=`<div class="calmn"><div class="cmh"><b>💰 ${en?'Money':'재정'}</b><span>${out?`<i class="pout">${en?'Spent':'지출'} ${mnFmt(out,M)}</i>`:''}${inc?` <i class="pin">${en?'In':'수입'} ${mnFmt(inc,M)}</i>`:''}</span></div>
+        ${T.map(x=>{ const c=mnCatOf(M,x.t,x.c); return `<div class="cmi"><span>${c.e} ${esc(mnCatName(c))}${x.m?` <small>${esc(x.m)}</small>`:''}</span><b class="${x.t==='in'?'pin':'pout'}">${x.t==='in'?'+':'−'}${mnFmt(x.a,M)}</b></div>`; }).join('')}
+        <button class="btn full mt" data-mn="calmn" data-v="${ds}">💰 ${en?'Open in Finances':'재정에서 보기'}</button></div>`; } }
   h+=`<button class="btn full mt" data-a="calgo" data-v="${ds}">🏠 ${en?'Records of this day':'이날 기록 보기'}</button>`;
   if(HUB.cal.on('memo')){ const mm=calMemo(ds), rec=CREC&&CREC.d===ds;
     h+=`<div class="ctitle mt">📝 ${en?'Memo':'메모'}</div>
@@ -3025,6 +3042,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if
   if(a==='catdel'){ const [t,n]=v.split('|'); if(MN_DEF[t].some(x=>x[0]===n)) M.cats['h'+t]=[...new Set([...(M.cats['h'+t]||[]),n])]; else M.cats[t]=(M.cats[t]||[]).filter(z=>z!==n); mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
   if(a==='catreset'){ M.cats.hout=[]; M.cats.hin=[]; mnSave(M); renderMoney(); $('#main .mnset').open=true; return; }
   if(a==='csv'){ mnCsv(v==='all'); return; }
+  if(a==='calmn'){ MNV.ym=v.slice(0,7); closeSheet(); setTimeout(()=>{ S.tab='money'; S.q=''; window.scrollTo(0,0); render(); },120); return; }
 });
 
 /* ========= 🛞 베이식삶: 그리스도를 중심으로 말씀 · 기도 · 교제 · 증거 · 양육 — 아래 탭을 누르면 바퀴 모양으로 골라요 ========= */
@@ -3557,7 +3575,7 @@ function guideHTML_EN(back){
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
       <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li>
-      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
+      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
@@ -3927,7 +3945,7 @@ function guideHTML(){
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
       <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li>
-      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
+      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
