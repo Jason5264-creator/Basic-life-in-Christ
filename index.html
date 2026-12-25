@@ -1510,46 +1510,60 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 <body class="app-note">
 <!-- 시작 화면: 앱이 켜질 때 잠깐 보이는 로고 · 나의 약속의 말씀 (탭하면 바로 넘어가요) -->
 <style>
-#splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 85% at 50% 42%,#ffffff 0%,#fbf8f1 45%,#efe6d2 100%);color:#1f3a5f;transition:opacity .6s ease,visibility .6s;-webkit-tap-highlight-color:transparent}
-#splash.out{opacity:0;visibility:hidden}
+#splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f7f8fb;color:#1f3a5f;transition:opacity .6s ease,visibility .6s,transform .6s ease;-webkit-tap-highlight-color:transparent;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+#splash.out{opacity:0;visibility:hidden;transform:scale(1.03)}
 #splash[hidden]{display:none}
-#splash .spin{display:flex;flex-direction:column;align-items:center;width:min(86vw,420px);text-align:center}
-#splash .spv{margin:0 0 30px;font:500 18px/1.75 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;letter-spacing:-.2px;color:#1f3a5f;word-break:keep-all;opacity:0;transform:translateY(8px);animation:spUp 1s .35s ease forwards}
-#splash .spv::before{content:"";display:block;width:26px;height:1px;margin:0 auto 14px;background:#c99a3e;opacity:.9}
-#splash .spv cite{display:block;margin-top:10px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:1.5px;color:#a77a2a;font-style:normal}
-#splash .spl{width:min(52vw,220px);aspect-ratio:359/326;opacity:0;transform:scale(.92);animation:spIn 1.1s .05s cubic-bezier(.2,.7,.2,1) forwards}
-#splash .spl svg,#splash .spl img{width:100%;height:100%;display:block}
-#splash .spl img{object-fit:contain;filter:drop-shadow(0 8px 18px rgba(31,58,95,.18))}
-#splash .spt{margin-top:22px;font:700 26px/1.2 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;letter-spacing:1px;color:#1f3a5f;opacity:0;animation:spUp .9s .45s ease forwards}
-#splash .sph{width:44px;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,#c99a3e,transparent);opacity:0;animation:spUp .9s .6s ease forwards}
-#splash .sps{font:500 11.5px/1.4 system-ui,sans-serif;letter-spacing:3.5px;text-transform:uppercase;color:#a77a2a;opacity:0;animation:spUp .9s .7s ease forwards}
-#splash .spsk{text-align:center;position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;font:12px system-ui,sans-serif;color:rgba(31,58,95,.4);letter-spacing:.5px}
+/* 부드럽게 번지는 빛 (금빛 · 하늘빛 · 살구빛) */
+#splash .spbg{position:absolute;inset:-20%;pointer-events:none}
+#splash .spbg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:spFloat 9s ease-in-out infinite alternate}
+#splash .spbg i:nth-child(1){width:62vmax;height:62vmax;left:-8%;top:-6%;background:radial-gradient(circle,#ffe3a8 0%,rgba(255,227,168,0) 70%)}
+#splash .spbg i:nth-child(2){width:58vmax;height:58vmax;right:-14%;top:22%;background:radial-gradient(circle,#cfe0ff 0%,rgba(207,224,255,0) 70%);animation-delay:-3s}
+#splash .spbg i:nth-child(3){width:50vmax;height:50vmax;left:12%;bottom:-18%;background:radial-gradient(circle,#ffd6c7 0%,rgba(255,214,199,0) 70%);animation-delay:-6s;opacity:.55}
+#splash .spin{position:relative;display:flex;flex-direction:column;align-items:center;width:min(86vw,420px);text-align:center}
+#splash .spv{margin:0 0 34px;padding:18px 20px 16px;border-radius:22px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -12px rgba(31,58,95,.25);font:500 17px/1.75 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;letter-spacing:-.2px;color:#1f3a5f;word-break:keep-all;opacity:0;transform:translateY(10px);animation:spUp 1s .35s ease forwards}
+#splash .spv cite{display:block;margin-top:8px;font:700 12px/1.4 system-ui,sans-serif;letter-spacing:1.2px;color:#b07d22;font-style:normal}
+#splash .spl{position:relative;width:min(44vw,180px);aspect-ratio:1;border-radius:34%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.6));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #fff inset,0 24px 50px -18px rgba(31,58,95,.35),0 4px 12px -4px rgba(31,58,95,.12);opacity:0;transform:translateY(10px) scale(.92);animation:spIn 1s .05s cubic-bezier(.2,.7,.2,1) forwards}
+#splash .spl::after{content:"";position:absolute;inset:-14px;border-radius:38%;border:1px solid rgba(201,154,62,.28);animation:spRing 2.6s 1s ease-out infinite;opacity:0}
+#splash .spl svg,#splash .spl img{width:74%;height:74%;display:block}
+#splash .spl img{object-fit:contain;filter:drop-shadow(0 6px 12px rgba(31,58,95,.18))}
+#splash .spt{margin-top:28px;font:800 30px/1.2 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.8px;color:#16243b;opacity:0;transform:translateY(8px);animation:spUp .9s .45s ease forwards;word-break:keep-all}
+#splash .spt b{background:linear-gradient(120deg,#c9962e,#e8b955 45%,#b07d22);-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash .sph{display:none}
+#splash .sps{margin-top:12px;padding:6px 14px;border-radius:99px;background:rgba(31,58,95,.06);font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.6px;color:#4a5c78;opacity:0;transform:translateY(8px);animation:spUp .9s .65s ease forwards}
+#splash .spsk{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;font:600 12.5px system-ui,sans-serif;color:rgba(31,58,95,.5);letter-spacing:.4px;opacity:0;animation:spUp .8s .9s ease forwards}
+#splash .spbar{width:72px;height:3px;border-radius:99px;background:rgba(31,58,95,.1);overflow:hidden}
+#splash .spbar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#c9962e,#e8b955);transform-origin:left;transform:scaleX(0);animation:spBar 1.7s linear forwards}
+@keyframes spFloat{to{transform:translate(4%,-5%) scale(1.08)}}
+@keyframes spRing{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes spBar{to{transform:scaleX(1)}}
 @keyframes spIn{to{opacity:1;transform:none}}
 @keyframes spUp{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash .spbg i,#splash .spl::after{animation:none!important}#splash .spbar{display:none}}
 </style>
-<div id="splash" data-noi18n hidden><div class="spin"><p class="spv" id="spV" hidden></p><div class="spl" id="spL"><img src="icons/logo.png" alt=""></div><div class="spt" id="spT"></div><div class="sph"></div><div class="sps" id="spS"></div></div><div class="spsk" id="spK"></div></div>
+<div id="splash" data-noi18n hidden><div class="spbg"><i></i><i></i><i></i></div><div class="spin"><p class="spv" id="spV" hidden></p><div class="spl" id="spL"><img src="icons/logo.png" alt=""></div><div class="spt" id="spT"></div><div class="sph"></div><div class="sps" id="spS"></div></div><div class="spsk"><span id="spK"></span><span class="spbar"><i id="spB"></i></span></div></div>
 <script>
 (function(){ var el=document.getElementById('splash'), L=localStorage, pv=null, en=false;
   try{ en=(L.getItem('hub-lang')||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en'))==='en'; pv=JSON.parse(L.getItem('hub-promise')||'null'); }catch(e){}
   window.HUB_SPLASH=function(force){ var T=document.getElementById('spT'), V=document.getElementById('spV'), n='', lg='';
     try{ n=(L.getItem('hub-name')||'').trim(); pv=JSON.parse(L.getItem('hub-promise')||'null'); }catch(e){}
-    T.textContent=n?(en?n+"'s Basic Life":n+'의 베이식 Life'):(en?'Basic Life':'베이식 Life');
+    var esc=function(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    T.innerHTML=(n?(en?esc(n)+"'s Basic ":esc(n)+'의 베이식 '):(en?'Basic ':'베이식 '))+'<b>Life</b>';
     document.getElementById('spS').textContent=en?'Basic Life in Christ':'그리스도 안에서 기본 삶';
     document.getElementById('spK').textContent=en?'Tap to start':'눌러서 시작';
     var has=pv&&pv.on!==false&&pv.t&&pv.t.trim();
     if(has){ V.textContent=pv.t.trim(); if(pv.r){ var c=document.createElement('cite'); c.textContent=pv.r; V.appendChild(c); } V.hidden=false; } else V.hidden=true;
     // 애니메이션 다시 시작(미리보기)
-    el.classList.remove('out'); el.hidden=false; el.querySelectorAll('.spv,.spl,.spt,.sph,.sps').forEach(function(x){ x.style.animation='none'; x.offsetHeight; x.style.animation=''; });
+    el.classList.remove('out'); el.hidden=false; el.querySelectorAll('.spv,.spl,.spt,.sph,.sps,.spsk').forEach(function(x){ x.style.animation='none'; x.offsetHeight; x.style.animation=''; });
     var done=false, close=function(){ if(done) return; done=true; el.classList.add('out'); setTimeout(function(){ el.hidden=true; },650); };
-    el.onclick=close; setTimeout(close, has?3600:1700); };
+    var ms=has?3600:1700, B=document.getElementById('spB'); if(B){ B.style.animation='none'; B.offsetHeight; B.style.animation='spBar '+ms+'ms linear forwards'; }
+    el.onclick=close; setTimeout(close, ms); };
   var first=true; try{ first=!sessionStorage.getItem('hub-splashed'); sessionStorage.setItem('hub-splashed','1'); }catch(e){}
   var off=false; try{ off=L.getItem('hub-splash')==='0'; }catch(e){}
   if(first&&!off) window.HUB_SPLASH(); })();
 </script>
 <script>
 window.HUB = {
-  version:'2.3.221',
+  version:'2.3.222',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
