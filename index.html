@@ -1008,6 +1008,18 @@ body.prtopen{overflow:hidden}
 #appBible nav.tabs button{flex:1;padding:10px 0 12px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
 #appBible nav.tabs button b{font-size:20px;font-weight:400;line-height:1}
 #appBible nav.tabs button.on{color:var(--accent);font-weight:700}@media (max-width:380px){#appBible nav.tabs button{font-size:12px;letter-spacing:-.3px}}
+/* 성경 앱 아랫줄도 제자삶 쪽과 같은 모양: 반투명 바탕 · 회색 아이콘 · 고른 탭은 둥근 칸 · 맨 왼쪽 앱 바꾸기 단추 ‖ */
+#appBible nav.tabs{background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(0,0,0,.06)}
+#appBible nav.tabs button{padding:6px 0 8px;font-size:11px;gap:1px;min-width:0;white-space:nowrap;letter-spacing:-.3px}
+#appBible nav.tabs button b{display:flex;align-items:center;justify-content:center;width:36px;height:28px;border-radius:99px;font-size:21px;filter:grayscale(1);opacity:.55;transition:background .15s}
+#appBible nav.tabs button.on{color:var(--accent);font-weight:800}
+#appBible nav.tabs button.on b{filter:none;opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#appBible nav.tabs button.apsw{flex:none;width:54px;color:#1f3a5f;font-weight:800}
+#appBible nav.tabs button.apsw b{width:40px;height:28px;font-size:21px;filter:none;opacity:1;background:linear-gradient(135deg,#e3eaf4,#c9d6e8)}
+#appBible nav.tabs button.apsw em{right:2px;top:0}
+#appBible nav.tabs .navsep{margin:0 1px}
+html[lang=en] #appBible nav.tabs button:not(.apsw){font-size:10px;letter-spacing:-.4px}
+@media (max-width:380px){#appBible nav.tabs button{font-size:10.5px}#appBible nav.tabs button b{width:32px;font-size:19px}}
 
 /* 본문 */
 #appBible .chapnav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
@@ -1591,7 +1603,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.231',
+  version:'2.3.232',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
