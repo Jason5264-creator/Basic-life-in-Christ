@@ -1585,7 +1585,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.229',
+  version:'2.3.230',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1834,7 +1834,7 @@ const D = HUB.I18N;
 Object.assign(D, {
 /* ── 공통 · 머리 ── */
 '설정':'Settings','베이식 Life':'Basic Life','그리스도 안에서 기본 삶':'The basic life in Christ',
-'오늘':'Today','성경':'Bible','제자삶':'Disciple life','재정':'Finances','대조':'Compare','주석':'Notes','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
+'오늘':'Today','성경':'Bible','제자삶':'Disciple','재정':'Finances','대조':'Compare','주석':'Notes','말씀':'Word','기도':'Prayer','증거':'Witness','교제':'Fellowship','양육':'Discipling','일기':'Diary','일기장':'Diary','독서':'Reading',
 '노트':'Notes','홈':'Home','🔗 앱 링크 보내기':'🔗 Share the app link','베이식 Life를 다른 분께 소개해 보세요. 링크를 받은 분은 폰에서 열고 앱으로 설치할 수 있어요.':'Introduce Basic Life to others. Anyone who gets the link can open it on their phone and install it as an app.','📤 링크 보내기':'📤 Share link','📋 링크 복사':'📋 Copy link','👤 내 이름 · 로고':'👤 My name · logo','로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.':'Logo: add your church or mission logo, or any picture you like. Near-square images look best.','🖼 로고 고르기':'🖼 Choose logo','기본으로':'Default','기본 수레바퀴 로고로 바꿨어요':'Switched back to the wheel logo','로고를 바꿨어요':'Logo changed','저장 공간이 부족해 로고를 넣지 못했어요':'Not enough storage to save the logo','이 그림은 열 수 없어요':'This image can’t be opened','첫 화면 맨 위에 "성경과 이름의 베이식 Life"로 보여요. 비워 두면 "성경과 베이식 Life"로 보여요.':'Shown at the top of the home screen as “The Bible & Name’s Basic Life”. Leave empty to show “The Bible & Basic Life”.','예) 홍길동':'e.g. John','이름을 저장했어요':'Name saved','이름을 지웠어요':'Name cleared','🏠 첫 화면으로':'🏠 Back to Home','읽기표':'Plan','찬송가':'Hymns','닫기':'Close','열기':'Open','삭제':'Delete','취소':'Cancel','저장':'Save','전체':'All','나중에':'Later','끄기':'Off','정지':'Stop','녹음':'Record',
 '메모':'Notes','제목':'Title','내용':'Content','날짜':'Date','종류':'Type','구분':'Role','이름':'Name','주제':'Topic','저자':'Author',
 /* ── 아침 · 저녁 말씀 ── */
@@ -3484,7 +3484,7 @@ const wheelIcon=()=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
 function wheelPop(){ let o=$('#wheelPop'); if(o){ wheelClose(); return; } const en=HUB.en;
   o=document.createElement('div'); o.id='wheelPop'; o.setAttribute('data-noi18n','');
   const R=104, pos=WHEEL_TABS.map((k,i)=>{ const a=(-90+72*i)*Math.PI/180; return [k,Math.round(R*Math.cos(a)),Math.round(R*Math.sin(a))]; });
-  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Disciple life':'제자삶'}"><button class="wpgp" data-wgp aria-label="${en?'My growth plan (OAT & TO)':'나의 성장 계획 (OAT & TO)'}">🎯<b>OAT&amp;TO</b></button><div class="wptit">${en?'Disciple life':'제자삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
+  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Disciple':'제자삶'}"><button class="wpgp" data-wgp aria-label="${en?'My growth plan (OAT & TO)':'나의 성장 계획 (OAT & TO)'}">🎯<b>OAT&amp;TO</b></button><div class="wptit">${en?'Disciple':'제자삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
     <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wprim" aria-hidden="true"><circle r="132" fill="none" stroke="#e3d3b4" stroke-width="10"/>${pos.map(([k,x,y])=>`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#e3d3b4" stroke-width="6"/>`).join('')}</svg>
       <button class="wphub" data-wclose aria-label="${en?'Christ — close':'그리스도 — 닫기'}">✝️<small>${en?'Christ':'그리스도'}</small></button>
       ${pos.map(([k,x,y])=>{ const C=CATS[k]; return `<button class="wpb${S.tab===k?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color};transform:translate(calc(${x}px - 50%),calc(${y}px - 50%))"><span>${C.icon}</span>${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</button>`; }).join('')}</div>
@@ -3965,7 +3965,7 @@ function guideHTML_EN(back){
     <ol>
       <li><b>Install it as an app</b> to open it straight from a home-screen icon. (See "📲 Install as an app" below.)</li>
       <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Meditation</b>.</li>
-      <li>Use the bottom tabs — <b>🛞 Disciple life</b> (📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship) · <b>📔 Journal · 📚 Reading</b> — to record today.</li>
+      <li>Use the bottom tabs — <b>🛞 Disciple</b> (📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship) · <b>📔 Journal · 📚 Reading</b> — to record today.</li>
       <li>Once a week, use <b>⚙️ Settings › 💾 Backup › 📤 Send backup now</b> to keep a copy in a chat app or Drive. The home screen will remind you when it's time.</li>
     </ol>
     <div class="tip">💡 Everything is stored only on this phone. Nothing is sent to a server — but please do make backups.</div>`, true)}
@@ -4005,9 +4005,9 @@ function guideHTML_EN(back){
       <li><b>📤 Share</b>: send it straight to another app with the phone’s share sheet. <b>✏️ Open</b> opens the entry to edit.</li>
       <li>You can edit the text there before sending — the saved entry doesn’t change.</li></ul>
     <h4>Bottom tabs</h4>
-    <b>📜 Bible ⇄</b> ‖ 🏠 Today · 🛞 Disciple life · 📔 Journal · 📚 Reading · 💰 Finances — the menus right of ‖ jump straight to each area. Everything for an area is gathered on its page.
-    <ul><li><b>App switch button</b> (far left): switches between the two apps. <b>📜 Bible ⇄</b> opens the Bible app, and the bottom bar becomes <b>🏠 Today ⇄</b> ‖ 📜 Bible · 🔀 Compare · 📚 Commentary · 📅 Plan · 🎵 Hymns · ⚙︎ Settings. Tap <b>🏠 Today ⇄</b> to come back to the Disciple life app (Today).</li></ul>
-    <ul><li><b>🛞 Disciple life</b>: tap it and a wheel opens with <b>Christ</b> at the hub and <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b> around it — tap one to go there. Tap <b>✝️ Christ</b> in the middle, or outside, to close it and stay where you were. <b>🎯 OAT&amp;TO</b> at the top right opens your growth plan (OAT · TO) right away. While you’re in one of them, its icon shows as a small badge on the tab.</li>
+    <b>📜 Bible ⇄</b> ‖ 🏠 Today · 🛞 Disciple · 📔 Journal · 📚 Reading · 💰 Finances — the menus right of ‖ jump straight to each area. Everything for an area is gathered on its page.
+    <ul><li><b>App switch button</b> (far left): switches between the two apps. <b>📜 Bible ⇄</b> opens the Bible app, and the bottom bar becomes <b>🏠 Today ⇄</b> ‖ 📜 Bible · 🔀 Compare · 📚 Commentary · 📅 Plan · 🎵 Hymns · ⚙︎ Settings. Tap <b>🏠 Today ⇄</b> to come back to the Disciple app (Today).</li></ul>
+    <ul><li><b>🛞 Disciple</b>: tap it and a wheel opens with <b>Christ</b> at the hub and <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b> around it — tap one to go there. Tap <b>✝️ Christ</b> in the middle, or outside, to close it and stay where you were. <b>🎯 OAT&amp;TO</b> at the top right opens your growth plan (OAT · TO) right away. While you’re in one of them, its icon shows as a small badge on the tab.</li>
       <li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
@@ -4219,7 +4219,7 @@ function guideHTML_EN(back){
           <li>The top of the Compare screen shows what you're comparing (e.g. <b>🔀 WEB · KJV · KRV</b>). Tap <b>✎ Choose</b> next to it — or tap the <b>🔀 Compare</b> tab again — to add or remove translations.</li>
           <li>Your choices are remembered. If you haven't picked any yet, tapping 🔀 Compare opens the window for you.</li></ul></li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
-      <li>Tap <b>🏠 Today ⇄</b> at the far left of the bottom bar to go back to the Disciple life app (Today). The menus right of <b>‖</b> are the Bible app’s.</li></ul>`)}
+      <li>Tap <b>🏠 Today ⇄</b> at the far left of the bottom bar to go back to the Disciple app (Today). The menus right of <b>‖</b> are the Bible app’s.</li></ul>`)}
   ${sec('📥','Import a Bible (e-Sword · theWord · txt)',`
     Bring in other translations from a file, then read, search and record them in the Bible screen.
     <h4>How to import</h4>
