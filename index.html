@@ -1576,7 +1576,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.227',
+  version:'2.3.228',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -4056,7 +4056,7 @@ function guideHTML_EN(back){
     <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
-    <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it — Korean (your installed NKRV, or the built-in KRV) · NIV, <b>the Bibles built into the app</b> (KJV · WEB · Bengali IRV …) and <b>Bibles you imported</b>, plus versions you added in the separate memory app. Pick a Bible and the verse text is taken from it (loaded once the first time), and the home <b>🃏 Today’s verse</b> card uses it too. <b>A− A+</b> change the text size. Both screens share these choices.</li>
+    <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it — Korean (your installed NKRV, or the built-in KRV) · NIV, <b>the Bibles built into the app</b> (KJV · WEB) and <b>Bibles you imported</b>, plus versions you added in the separate memory app. Pick a Bible and the verse text is taken from it (loaded once the first time), and the home <b>🃏 Today’s verse</b> card uses it too. <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
     <li><b>Mind map</b> (the branch-shaped button before ⚙️ Plan in the 📖 Today · 📅 Review row): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference; tap a hidden part to show or hide it, or rub it with your finger to reveal just the words you rub) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
     <li><b>🌙 Meditate</b> (next to 🎙 Recite): the screen goes dark and shows just the verse and its reference, small. <b>Tap for the next verse</b>, <b>double-tap to close</b>; swipe for the previous or next verse (on a computer, move the mouse to the left or right edge and click the <b>‹ ›</b> that appear, or use the ← → keys); pinch (or use the mouse wheel) to resize the text. The small hint at the bottom stays on screen until you’re used to it (the first 15 times). Choose the background, text size and <b>Hide status and navigation bars</b> (Android only, not iPhone) in <b>⋮ More menu › 🌙 Meditation mode</b>.</li>
@@ -4200,7 +4200,7 @@ function guideHTML_EN(back){
       <li>Every plan except M’Cheyne lets you set a <b>start date</b> — today or an earlier day.</li></ul>
     Tap a date on the calendar to open that day's passage. Green means finished; a dot means in progress. In a day’s passage, tap <b>📖 Open chapter</b> — in the top row next to ‹ Plan, or at the right of a heading (e.g. John 3 · 5/36) — to open the chapter you’re reading in the regular Bible view — at the verse you were reading — and swipe on to the next chapters. Tap the <b>📅 Plan</b> tab to go back. Holidays show in red; holiday and church-day names and the 1st and 15th of each lunar month appear in small type (following the 📅 Calendar display options).
     <h4>⚙︎ Bible settings</h4>
-    <ul><li><b>Translation</b>: WEB and KJV (English), 개역한글 (Korean Revised Version 1961, © Korean Bible Society) and the Bengali IRV are built in. The 개역개정 (NKRV) isn’t included for copyright reasons — install your own copy with <b>📥 Import a Bible</b> and the home verse and memory verses (Korean) use it too (any imported Bible whose name contains “개역개정”). Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list starts in the order <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text. In the list from the translation button at the top, <b>press and hold a translation and drag it up or down</b> to set your own order (the Settings list follows it).</li>
+    <ul><li><b>Translation</b>: WEB and KJV (English) and 개역한글 (Korean Revised Version 1961, © Korean Bible Society) are built in. Other Bibles, such as the Bengali IRV, can be added with <b>📥 Import a Bible</b>. The 개역개정 (NKRV) isn’t included for copyright reasons — install your own copy with <b>📥 Import a Bible</b> and the home verse and memory verses (Korean) use it too (any imported Bible whose name contains “개역개정”). Add other translations with <b>📥 Import a Bible</b> (see "Import a Bible" below). The list starts in the order <b>Korean Bibles (가나다) → English Bibles (A–Z) → other languages</b>; the language is detected from the text. In the list from the translation button at the top, <b>press and hold a translation and drag it up or down</b> to set your own order (the Settings list follows it).</li>
       <li><b>Switching quickly</b>: tap the translation button next to the book and chapter at the top (e.g. <b>KJV ▾</b>) and pick another — you stay on the same chapter.</li>
       <li><b>🔀 Compare tab</b> (bottom, between Bible and Plan): shows the same passage in several translations. Under each verse of your main translation come the translations you picked, in order.
         <ul><li>Pick them in the translation window (tap the translation button) under <b>🔀 Compare</b> — <b>as many as you like</b>. Tap to add (numbered ①②③ in the order shown), tap again to remove, or <b>Clear all</b>. The window stays open while you choose.</li>
@@ -4249,7 +4249,7 @@ function guideHTML_EN(back){
       <li>The hymnal file stays <b>on this phone only</b> — it is not part of the app or your backups. Hymn lyrics are copyrighted; use them for personal use only.</li></ul>
     <h4>💾 Save imported Bibles as files</h4>
     <ul><li>📜 Bible › <b>⚙︎ Settings</b> › in the Translation card, tap <b>💾 Save a backup file (to move to another phone)</b> below <b>📥 Import a Bible</b>. All the Bibles you imported are saved as one .zip file in your <b>Downloads</b> folder (the same way as commentaries, dictionaries and the other cards). On the other phone, pick that .zip with <b>📥 Import a Bible</b> and your imported Bibles come back, list and all.</li>
-      <li><b>Save one at a time</b>: every translation in the list — the built-in ones (개역한글 · KJV · WEB · Bengali IRV) and the ones you imported — has its own <b>💾</b> button. Tap it to save just that translation as a txt file.</li>
+      <li><b>Save one at a time</b>: every translation in the list — the built-in ones (개역한글 · KJV · WEB) and the ones you imported — has its own <b>💾</b> button. Tap it to save just that translation as a txt file.</li>
       <li>On a phone, tap <b>[Download]</b> if a Download prompt appears, and <b>[Allow]</b> if asked about multiple downloads.</li>
       <li>Keep them on your computer or new phone and pick them in <b>📥 Import a Bible</b> — the name and section headings come back. You can pick several files at once; each gets its own preview.</li>
       <li>The button appears only when you have imported a Bible. Keep copyrighted Bibles for your own devices only.</li></ul>
@@ -4430,7 +4430,7 @@ function guideHTML(){
     <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
-    <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요 — 한국어(설치한 개역개정, 없으면 개역한글) · NIV, <b>앱에 들어 있는 성경</b>(KJV · WEB · 방글라 IRV …)과 <b>내가 가져온(설치한) 성경</b>, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전. 성경을 고르면 그 성경에서 구절 본문을 찾아 보여 주고(처음 고를 때 한 번 읽어 와요), 첫 화면 <b>🃏 오늘의 암송</b> 카드도 그 버전으로 보여요. <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
+    <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요 — 한국어(설치한 개역개정, 없으면 개역한글) · NIV, <b>앱에 들어 있는 성경</b>(KJV · WEB)과 <b>내가 가져온(설치한) 성경</b>, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전. 성경을 고르면 그 성경에서 구절 본문을 찾아 보여 주고(처음 고를 때 한 번 읽어 와요), 첫 화면 <b>🃏 오늘의 암송</b> 카드도 그 버전으로 보여요. <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
     <li><b>마인드맵</b>(맨 위 📖 오늘 구절 · 📅 복습 줄의 ⚙️ 계획 앞, 가지 모양 단추): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요. 가려진 곳을 톡 치면 보였다 가려지고, 손가락으로 문지르면 문지른 낱말만 드러나요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
     <li><b>🌙 묵상</b>(🎙 눈감고 암송 옆): 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. <b>톡 치면 다음 구절</b>, <b>톡톡 두 번 치면 닫혀요</b>. 옆으로 밀면 이전 · 다음 구절로 바뀌어요(컴퓨터는 화면 왼쪽 · 오른쪽 가장자리로 마우스를 가져가면 나오는 <b>‹ ›</b>나 키보드 ← →). 두 손가락으로 벌리거나 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 아래 작은 사용법은 익숙해질 때까지(처음 15번 열 때) 계속 보여요. 바탕색 · 글자 크기 · <b>시계 줄 · 홈 버튼 줄 숨기기</b>는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요. 숨기기는 안드로이드에서 돼요(아이폰은 지원하지 않아요).</li>
@@ -4576,7 +4576,7 @@ function guideHTML(){
       <li>맥체인 말고는 <b>시작일</b>을 정할 수 있어요. 오늘부터 시작하거나 지난 날짜로 바꿔도 돼요.</li></ul>
     달력에서 날짜를 누르면 그날 본문이 열려요. 초록색은 다 읽은 날, 점은 읽는 중인 날이에요. 읽기표 본문의 제목 줄(예: 요한복음 3장 · 5/36절) 오른쪽이나 맨 위 줄(‹ 읽기표 옆)의 <b>📖 본문으로</b>를 누르면 지금 읽던 그 장이 일반 성경 화면으로 열려요. 읽던 절 그대로이고, 거기서 좌우로 밀어 앞뒤 장으로 이어 읽어요. 읽기표로 돌아가려면 <b>📅 읽기표</b> 탭을 누르세요. 공휴일은 빨간 숫자로, 공휴일 · 교회력 절기 이름과 음력 1일 · 15일은 작은 글씨로 보여요(📅 달력의 표시 설정을 따라요).
     <h4>⚙︎ 성경 설정</h4>
-    <ul><li><b>번역본</b>: 앱에 들어 있는 한국어 성경은 <b>개역한글</b>(1961, © 대한성서공회)이에요. <b>개역개정</b>은 저작권 때문에 앱에 넣지 않아요 — 가지고 있는 개역개정 파일을 <b>📥 성경책 가져오기</b>로 설치하면, 첫 화면 말씀과 암송 본문(한국어)도 그 개역개정으로 보여요(이름에 ‘개역개정’이 들어간 성경을 찾아 써요). 영어 <b>WEB · KJV</b>와 <b>방글라어(IRV)</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 처음에 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요. 맨 위 역본 버튼을 눌러 나오는 목록에서 역본을 <b>꾹 눌러 위아래로 끌면</b> 순서를 내 마음대로 바꿀 수 있어요(설정의 목록도 같은 순서가 돼요).</li>
+    <ul><li><b>번역본</b>: 앱에 들어 있는 한국어 성경은 <b>개역한글</b>(1961, © 대한성서공회)이에요. <b>개역개정</b>은 저작권 때문에 앱에 넣지 않아요 — 가지고 있는 개역개정 파일을 <b>📥 성경책 가져오기</b>로 설치하면, 첫 화면 말씀과 암송 본문(한국어)도 그 개역개정으로 보여요(이름에 ‘개역개정’이 들어간 성경을 찾아 써요). 영어 <b>WEB · KJV</b>도 들어 있어요 (처음 고를 때 한 번 받아요). 방글라어(IRV) 같은 다른 언어 성경도 <b>📥 성경책 가져오기</b>로 설치해 써요. 다른 번역본은 <b>📥 성경책 가져오기</b>로 추가해요 (아래 "성경책 가져오기" 참고). 번역본 목록은 처음에 <b>한글 성경(가나다순) → 영어 성경(ABC순) → 그 밖의 언어</b> 순서로 놓여요. 언어는 본문을 보고 저절로 알아내요. 맨 위 역본 버튼을 눌러 나오는 목록에서 역본을 <b>꾹 눌러 위아래로 끌면</b> 순서를 내 마음대로 바꿀 수 있어요(설정의 목록도 같은 순서가 돼요).</li>
       <li><b>역본 바로 바꾸기</b>: 맨 위 책 · 장 옆의 역본 버튼(예: <b>개역한글 ▾</b>)을 누르고 다른 역본을 고르면, 보던 장 그대로 그 역본으로 바뀌어요. 내가 가져온 성경도 목록에 나와요.</li>
       <li><b>🔀 대조 탭</b> (아래 성경과 읽기표 사이): 같은 본문을 여러 역본으로 함께 봐요. 기본 역본의 구절마다 그 아래에 고른 역본들이 차례로 나와요.
         <ul><li>역본 버튼을 누른 창의 <b>🔀 대조 보기</b>에서 함께 볼 역본을 <b>원하는 만큼</b> 골라요. 누르면 들어가고(①②③ 나오는 순서), 다시 누르면 빠져요. <b>모두 빼기</b>도 있어요. 고르는 동안 창은 열려 있어요.</li>
@@ -4625,7 +4625,7 @@ function guideHTML(){
       <li>찬송가 파일은 <b>이 폰에만</b> 저장되고 앱이나 백업 파일에는 들어가지 않아요. 찬송가 가사는 저작권이 있으니 개인 용도로만 써 주세요.</li></ul>
     <h4>💾 가져온 성경 파일로 저장하기</h4>
     <ul><li>📜 성경 › <b>⚙︎ 설정</b> › 번역본 칸의 <b>📥 성경책 가져오기</b> 아래 <b>💾 백업 파일로 저장 (다른 폰으로 옮기기)</b>를 누르면, 내가 가져온 성경이 모두 .zip 파일 하나로 <b>다운로드 폴더</b>에 저장돼요(주석 · 사전 등 다른 카드와 같은 방식). 다른 폰에서는 <b>📥 성경책 가져오기</b>로 그 .zip을 고르면 가져온 성경이 목록까지 그대로 들어와요.</li>
-      <li><b>하나씩 저장</b>: 번역본 목록의 역본마다 <b>💾</b> 버튼이 있어요. 앱에 들어 있는 역본(개역한글 · KJV · WEB · 방글라 IRV)도, 내가 가져온 성경도 그 역본 하나만 txt 파일로 저장해요.</li>
+      <li><b>하나씩 저장</b>: 번역본 목록의 역본마다 <b>💾</b> 버튼이 있어요. 앱에 들어 있는 역본(개역한글 · KJV · WEB)도, 내가 가져온 성경도 그 역본 하나만 txt 파일로 저장해요.</li>
       <li>폰에서는 "다운로드" 창이 뜨면 <b>[다운로드]</b>를, "여러 파일 다운로드" 허용을 물으면 <b>[허용]</b>을 눌러요.</li>
       <li>컴퓨터나 새 폰으로 옮겨 두었다가 <b>📥 성경책 가져오기</b>로 고르면 이름 · 소제목까지 그대로 다시 들어와요. 여러 파일을 한꺼번에 골라도 하나씩 미리보기가 나와요.</li>
       <li>이 버튼은 내가 가져온 성경이 있을 때만 보여요. 저작권이 있는 성경은 내 기기에 보관하는 용도로만 써 주세요.</li></ul>
@@ -5949,18 +5949,19 @@ function dayProgress(date){let r=0,n=0;for(const s of planFor(date)){const p=seg
 function refLabel(k){const [b,c,v]=k.split('.').map(Number);return `${BOOKS[b].ko} ${c}:${v}`;}
 /* 앱과 함께 올려 둔 영어 성경 (처음 고를 때 한 번 받아 이 폰에 저장) */
 const BUILTIN_TR={web:{name:'World English Bible (WEB)',file:'bible/web.json.gz',ko:'영어',en:'English',mb:'1.3'},
-  kjv:{name:'King James Version (KJV)',file:'bible/kjv.json.gz',ko:'영어',en:'English',mb:'1.3'},
-  ben:{name:'বাংলা বাইবেল (IRV)',file:'bible/ben.json.gz',ko:'방글라어 · IRV © Bridge Connectivity Solutions, CC BY-SA 4.0',en:'Bengali · IRV © Bridge Connectivity Solutions, CC BY-SA 4.0',mb:'1.6'}};
+  kjv:{name:'King James Version (KJV)',file:'bible/kjv.json.gz',ko:'영어',en:'English',mb:'1.3'}};
 /* 번역본 순서: 한글 성경(가나다) → 영어 성경(ABC) → 그 밖의 언어 */
-const BUILTIN_LANG={krv:'ko',web:'en',kjv:'en',ben:'bn'};
+const BUILTIN_LANG={krv:'ko',web:'en',kjv:'en'};
 function textLang(books){            // 본문으로 언어 알아내기
   let t=''; for(const b of [0,42,18,39]){ const ch=books&&books[b]&&books[b][0]; if(ch&&ch.length){ t=ch.slice(0,5).map(x=>x[1]).join(' '); break; } }
   if(/[가-힣]/.test(t)) return 'ko';
+  if(/[\u0980-\u09FF]/.test(t)) return 'bn';
   if(/\b(the|and|of|God|LORD)\b/.test(t)) return 'en';
   return t?'xx':'';
 }
-const nameLang=n=>/[가-힣]/.test(n)?'ko':/^[\x00-\x7f]+$/.test(n)?'en':'xx';
-const trLang=id=>BUILTIN_LANG[id]||((TRS.find(t=>t.id===id)||{}).lang)||nameLang(trName(id));
+const nameLang=n=>/[\u0980-\u09FF]|bengali|bangla|방글라|벵골/i.test(n)?'bn':/[가-힣]/.test(n)?'ko':/^[\x00-\x7f]+$/.test(n)?'en':'xx';
+const trLang=id=>BUILTIN_LANG[id]||(t=>t&&t.lang&&t.lang!=='xx'?t.lang:'')(TRS.find(t=>t.id===id))||nameLang(trName(id));
+const isBn=id=>trLang(id)==='bn';   // 방글라어 성경 (내가 가져온 것): 벵골 글꼴로 보여요
 /* 꾹 눌러 끌어서 순서 바꾸기 (손가락 · 마우스): box 안의 sel 줄을 옮기고, 놓으면 done(새 순서 id 목록) */
 function dragSort(box,sel,idOf,done){
   let it=null, tm=null, x0=0, y0=0, on=false, sc=null, ly=0, raf=0;
@@ -6091,7 +6092,7 @@ function parHTML(b,x){             // 대조 역본들의 같은 절
   let h='';
   for(const id of parOn()){ const ch=PARB[id][b]&&PARB[id][b][x.c-1]; if(!ch) continue;
     const end=x.ve||x.v, t=ch.filter(y=>(y[3]||y[0])>=x.v&&y[0]<=end).map(y=>String(y[1]).replace(/\u2029\u0001[^\u0002]*\u0002/g,' ').replace(/\u2029/g,' ')).join(' ').trim();
-    if(t) h+=`<span class="v2${id==='ben'?' bn':''}"><b>${esc(trShort(id))}</b>${esc(t)}</span>`; }
+    if(t) h+=`<span class="v2${isBn(id)?' bn':''}"><b>${esc(trShort(id))}</b>${esc(t)}</span>`; }
   return h;
 }
 async function loadOnePar(id){
@@ -6104,7 +6105,7 @@ async function loadOnePar(id){
   }catch(e){ bk=null; }
   if(!bk) return false;
   PARB[id]=bk;
-  if(id==='ben'&&!document.getElementById('gf-bn')){ const l=document.createElement('link'); l.id='gf-bn'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap'; document.head.appendChild(l); }
+  if(isBn(id)&&!document.getElementById('gf-bn')){ const l=document.createElement('link'); l.id='gf-bn'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap'; document.head.appendChild(l); }
   return true;
 }
 async function loadPar(){          // 고른 대조 역본을 모두 불러와요 (지워진 역본은 빼요)
@@ -8886,7 +8887,7 @@ $('#voice').addEventListener('click',e=>{if(e.target===$('#voice'))closeModals()
 
 /* ───────── 번역본 ───────── */
 /* 방글라어: 폰에 벵골 글꼴이 없어도 바르게 보이도록 웹 글꼴을 불러와요 */
-function bnFont(){ const on=TRID==='ben'; document.documentElement.classList.toggle('tr-bn',on);
+function bnFont(){ const on=isBn(TRID); document.documentElement.classList.toggle('tr-bn',on);
   if(on && !document.getElementById('gf-bn')){ const l=document.createElement('link'); l.id='gf-bn'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap'; document.head.appendChild(l); } }
 let HOME_EN=null, homeEnLoading=false;
 /* 📖 개역개정은 앱에 넣지 않아요(저작권) — 내가 가져온(설치한) 성경 가운데 이름이 개역개정인 것을 찾아
@@ -9232,7 +9233,7 @@ async function trExportFile(id){
   const out=[];
   books.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(x=>{ if(!x||!x[1]) return; out.push(`${b+1}\t${ci+1}\t${x[0]}${x[3]>x[0]?'-'+x[3]:''}\t${x[2]?`<TS>${flat(x[2])}<Ts>`:''}${flat(x[1])}`); })));
   out.push(`#title\t\t\t${flat(trName(id))}`, `#from\t\t\tBasic Life ${today()}`);
-  const BUILT_NM={krv:'KRV-Korean',kjv:'KJV',web:'WEB',ben:'Bengali-IRV'};
+  const BUILT_NM={krv:'KRV-Korean',kjv:'KJV',web:'WEB'};
   const nm=BUILT_NM[id] || String(trName(id)).replace(/[^A-Za-z0-9.-]+/g,'_').replace(/^[_.]+|[_.]+$/g,'').slice(0,40) || 'bible-'+(TRS.findIndex(t=>t.id===id)+1);   // 한글 파일 이름은 "download"로 바뀌는 폰이 있어 영문으로 (이름은 파일 안에 들어 있어요)
   return new File([out.join('\n')+'\n'], `${nm}-BasicLife.txt`, {type:'text/plain'});
 }
@@ -9318,6 +9319,8 @@ async function loadEmbedded(){
     for(const k of Object.keys(old)){ try{ const r=await idbGet('rec:'+k); if(r){ await idbSet(recKey(k,'krv'),r); await idbDel('rec:'+k); (RECS_ALL.krv||(RECS_ALL.krv={}))[k]=1; } }catch(e){} }
     LS.set('mv-recs2',RECS_ALL);
   }
+  if(!TRS.some(t=>t.id==='ben')){   // 방글라 IRV는 앱 기본에서 뺐어요 — 따로 설치해 써요
+    if(TRID==='ben'){ TRID='krv'; LS.set('mv-tr','krv'); } if(PARS.includes('ben')){ PARS=PARS.filter(x=>x!=='ben'); LS.set('mv-pars',PARS); } idbDel('tr:ben').catch(()=>{}); }
   if(!LS.get('mv-nkmig',0)){ LS.set('mv-nkmig',1); const nk=nkId(); if(TRID==='krv'&&nk) TRID=nk; }   // 예전에 기본(개역개정)으로 읽던 분은 설치한 개역개정 파일로 이어서
   loadHomeKo();
   if(TRID!=='krv') await useTranslation(TRID); else { BIBLE=BASE; await loadPar(); }
@@ -9379,7 +9382,7 @@ HUB.bible={
     let src=BIBLE, tid=TRID;
     if(home){
       if(!HUB.en){ if(nkId()!==HOME_KO_ID) loadHomeKo(); if(HOME_KO){ src=HOME_KO; tid=HOME_KO_ID; } else { src=BASE; tid='krv'; } }
-      else if(!BUILTIN_TR[TRID] || TRID==='ben'){ src=HOME_EN; tid='web'; if(!src) loadHomeEn(); }
+      else if(!BUILTIN_TR[TRID]){ src=HOME_EN; tid='web'; if(!src) loadHomeEn(); }
     }
     if(!src) return null;
     const r=refParse(raw); if(!r) return null;
