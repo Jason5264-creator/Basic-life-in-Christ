@@ -735,7 +735,6 @@ html.fc #appMemo #memoNav{--navy:var(--frame)}
 #appBible .v2{display:block;margin:.25em 0 .1em;padding:.15em 0 .15em .7em;border-left:3px solid var(--accent2);font-size:.86em;line-height:1.6;color:var(--muted)}
 #appBible .v2 b{font-family:"Noto Sans KR",sans-serif;font-size:.68em;color:var(--accent);margin-right:4px;letter-spacing:.2px}
 #appBible .v2.bn{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",serif}
-#appBible #calBtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:var(--ink,#3b2f25);opacity:.85;padding:0}#appBible #calBtn:active{background:rgba(0,0,0,.06)}
 @media (max-width:420px){ #appBible header{gap:7px} #appBible #trBtn{max-width:82px;padding:7px 8px} }
 #appBible #titleBtn{flex:1;text-align:left;font-size:19px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #appBible #trBtn{flex:none;max-width:96px;padding:7px 10px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-4px}
@@ -1628,7 +1627,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.236',
+  version:'2.3.237',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2305,7 +2304,6 @@ HUB.t = (s, kind) => {
   <span id="navArr" class="navarr hidden"><button id="navBack" aria-label="이전 보던 곳" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="navFwd" aria-label="다시 앞으로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
   <button id="bmBtn" class="hidden" data-noi18n aria-label="책갈피"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg></button>
   <button id="trBtn" class="hidden" data-noi18n aria-label="역본 바꾸기"></button>
-  <button id="calBtn" aria-label="달력" title="달력"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg></button>
   <button class="micBtn" id="srchBtn" aria-label="장절 · 성구 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><small>장절·성구</small></button>
 </header>
 
@@ -2955,8 +2953,7 @@ function calRender(){ const sh=$('#sheet'); if(!sh.querySelector('.calv')) retur
   document.addEventListener('click',e=>{ if(CAL.calSwiped&&Date.now()-CAL.calSwiped<400&&e.target.closest&&e.target.closest('#sheet .calg')){ e.stopPropagation(); e.preventDefault(); } },true);
   document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='calY'){ e.preventDefault(); const b=document.querySelector('#sheet .calmg button.on')||document.querySelector('#sheet .calmg button'); b&&b.click(); } });
 })();
-function openCal(ds, back){ const d=ds||S.date||today(); CAL.ym=false; CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d;
-  openSheet(calHTML(), ()=>{ if(CREC) CREC.mr.stop(); if(back) setTimeout(()=>{ if(HUB.cur==='note' && $('#sheet').classList.contains('hidden')) HUB.showApp(back); },350); }); calFill(); }   // back: 성경 앱 📅에서 열었으면 닫을 때 성경 앱으로
+function openCal(ds){ const d=ds||S.date||today(); CAL.ym=false; CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; openSheet(calHTML(), ()=>{ if(CREC) CREC.mr.stop(); }); calFill(); }
 let calT=null;
 document.addEventListener('input',e=>{ const ta=e.target.closest&&e.target.closest('#calTxt'); if(!ta) return; clearTimeout(calT);
   calT=setTimeout(()=>{ const d=ta.dataset.cd, m=calMemo(d); m.t=ta.value; calPut(d,m); const c=$(`#sheet .cc[data-v="${d}"]`); if(c){ const mm=calHas(d); let s=c.querySelector('s'); const v=mm?[mm.t&&mm.t.trim()?'✏️':'',(mm.h||[]).length?'🖊':'',(mm.a||[]).length?'🎙':''].join(''):''; if(!s&&v){ s=document.createElement('s'); c.insertBefore(s,c.querySelector('u')); } if(s) s.textContent=v; } },400); });
@@ -4065,7 +4062,7 @@ function guideHTML_EN(back){
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
       <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li>
       <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. <b>🏦 Savings goals</b> (＋ New goal): give a goal a name, target amount, an optional target date and what you’ve already saved. Record savings as <b>“Savings”</b> spending and pick the goal, or tap <b>＋ Save toward this</b> on the goal — the bar fills up. It shows what’s left and, with a date, the D-day and <b>how much to save each month</b>; reached goals turn 🎉. Edit or delete with ✏️ (your entries stay). <b>🔁 Recurring entries</b> (＋ Add): add money that goes out or comes in on the same day each month — rent, phone, insurance, salary, tithe — with a name, amount, <b>day of the month</b> (1–31 or last day), category, payment and start date, and it is <b>recorded by itself</b> on that day (when you open the app; months you missed are filled in later). The list shows your monthly fixed spending and the next date; tap one to edit it, <b>pause</b> it or delete it. Auto-recorded entries can be edited or deleted like any other, and a deleted one isn’t recorded again. <b>📑 Annual report</b> (the button on the top Finances card): one page with the year’s income · spending · left · giving (% of income, tithe %) · saved · fixed spending, a <b>comparison with last year</b> (▲▼ %), a month-by-month table (the highest-spending month highlighted, totals and monthly average), spending by category · giving · income by category · spending by payment, and savings and giving goals. ‹ › change the year; keep it with <b>🖨 Print · PDF</b> (choose “Save as PDF”) or <b>📤 This year (CSV)</b>. <b>🧾 Receipt photos</b>: when adding or editing an entry, attach receipts with <b>📷 Take photo</b> or <b>🖼 Choose</b> (several allowed). Tap a photo to enlarge it, ✕ to delete. Entries with a photo show 🧾 in the list. Photos stay on this device and go into the backup file. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
-    <h4>📅 Calendar at the top right</h4> The calendar button left of ☰ opens <b>📅 Calendar · date memos</b> right away (the month of the date you’re viewing). The Bible app has the same 📅 button next to 🔍 at the top; closing the calendar brings you back to the Bible.
+    <h4>📅 Calendar at the top right</h4> The calendar button left of ☰ opens <b>📅 Calendar · date memos</b> right away (the month of the date you’re viewing).
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
     <ul><li>This card is at the top of the <b>📚 Devotional library</b>, under <b>Spurgeon · Morning and Evening</b> (tap the <b>Spurgeon · Morning and Evening</b> row on the home screen).</li>
@@ -4442,7 +4439,7 @@ function guideHTML(){
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
       <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li>
       <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>🏦 저축 목표</b>(＋ 목표 만들기): 비상금 · 선교 여행처럼 이름 · 목표 금액 · 목표 날짜(안 정해도 돼요) · 지금까지 모은 돈을 적어요. 저축한 돈을 <b>‘저축 · 투자’</b> 지출로 적으면서 그 목표를 고르거나, 목표의 <b>＋ 이 목표에 저축하기</b>를 누르면 모은 돈 막대가 차올라요. 남은 금액과, 날짜를 정했으면 D-day와 <b>한 달에 얼마씩</b> 모으면 되는지 보여 주고, 다 모으면 🎉로 바뀌어요. ✏️로 고치거나 지워요(적어 둔 기록은 남아요). <b>🔁 고정 지출 · 수입</b>(＋ 추가): 월세 · 휴대폰 요금 · 보험료 · 급여 · 십일조처럼 달마다 같은 날 오가는 돈을 이름 · 금액 · <b>매달 며칠</b>(1–31일 · 말일) · 분류 · 결제 · 시작 날짜와 함께 추가하면, 그날이 되면(앱을 열 때) <b>저절로 적혀요</b>. 못 열었던 달도 나중에 열면 채워요. 목록에 한 달 고정 지출 합계와 다음 날짜가 보이고, 눌러서 고치거나 <b>멈춤</b> · 지우기를 해요. 자동으로 적힌 기록도 고치거나 지울 수 있고, 지운 기록은 다시 적지 않아요. <b>📑 연간 결산 보고서</b>(재정 맨 위 카드의 버튼): 한 해의 수입 · 지출 · 남은 돈 · 헌금(수입 대비 %, 십일조 %) · 저축 · 고정 지출 요약, <b>작년과 비교</b>(▲▼ %), 달마다 표(지출이 가장 많은 달 색칠 · 합계 · 한 달 평균), 분류별 지출 · 헌금 내역 · 분류별 수입 · 결제 방법별 지출, 저축 목표 · 헌금 목표 달성을 한 장에 모아 보여 줘요. ‹ ›로 해를 바꾸고, <b>🖨 인쇄 · PDF</b>(인쇄 창에서 “PDF로 저장”)와 <b>📤 이 해 엑셀(CSV)</b>로 남겨요. <b>🧾 영수증 사진</b>: 기록을 쓰거나 고칠 때 <b>📷 찍기</b> · <b>🖼 고르기</b>로 영수증 사진을 붙여요(여러 장). 사진을 누르면 크게 보이고 ✕로 지워요. 사진이 있는 기록은 내역에 🧾가 보여요. 사진은 이 기기에만 두고 백업 파일에 함께 들어가요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
-    <h4>오른쪽 위 📅 달력</h4> ☰ 설정 왼쪽의 달력 단추를 누르면 <b>📅 달력 · 날짜 메모</b>가 바로 열려요(보고 있는 날짜의 달). 성경 앱 맨 위 🔍 찾기 옆에도 같은 📅 단추가 있어요 — 달력을 닫으면 성경 앱으로 돌아와요.
+    <h4>오른쪽 위 📅 달력</h4> ☰ 설정 왼쪽의 달력 단추를 누르면 <b>📅 달력 · 날짜 메모</b>가 바로 열려요(보고 있는 날짜의 달).
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
     <ul><li>이 카드는 <b>📚 묵상 서재</b> 맨 위 <b>스펄전 『아침과 저녁』</b>에 있어요(첫 화면 <b>스펄전 아침 · 저녁 묵상</b> 줄을 눌러 열어요).</li>
@@ -5120,7 +5117,6 @@ HUB.paintHead();
 document.getElementById('memoNav')?.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; e.stopPropagation(); const v=b.dataset.v;
   if(v==='bible'){ HUB.showApp('bible'); return; } HUB.showApp('note'); if(v==='wheel'){ wheelPop(); return; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); });
 HUB.note = {
-  openCal(back){ HUB.showApp('note'); CAL.pick=0; openCal(S.date, back); },   // 📅 성경 앱 맨 위 달력 단추
   refresh(){ if(DB && $('#sheet').classList.contains('hidden')) render(); },
   openSettings(){ openSettings(); },
   home(){ S.tab='today'; S.q=''; if(DB && $('#sheet').classList.contains('hidden')) render(); window.scrollTo(0,0); },
@@ -8896,7 +8892,6 @@ function goRef(text){ const r=parseRef(text); if(!r){toast('구절을 알아듣�
 $('#refGo').onclick=()=>findGo($('#refInput').value);
 $('#refInput').addEventListener('keydown',e=>{if(e.key==='Enter')findGo(e.target.value);});
 $('#srchBtn').onclick=openSearch;
-$('#calBtn').onclick=()=>{ HUB.note && HUB.note.openCal && HUB.note.openCal('bible'); };   // 📅 달력: 닫으면 성경 앱으로 돌아와요
 $('#refMic').onclick=()=>wsMic();
 function refModeUpd(){
   const q=cleanQ($('#refInput').value), en=HUB.en, m=$('#refMode'), go=$('#refGo');
