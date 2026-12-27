@@ -357,6 +357,11 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .calg .cc .hl{color:#c8372d;font-weight:700}
 #appNote .calg .cc .chl{color:#6b3fa0;font-weight:700}
 #appNote .calg .cc em.mnc{color:#c0392b;font-weight:700;font-size:9.5px}
+#appNote .calg .cc .crd{display:flex;gap:2px;flex-wrap:wrap;padding:1px 2px 0;max-width:100%}#appNote .calg .cc .crd i{width:6px;height:6px;border-radius:50%;flex:none}
+#appNote .calrec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f5f7fb;border:1px solid #dde4ef}
+#appNote .calrec .cmh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:4px}#appNote .calrec .cmh span{font-size:12.5px;color:var(--mut)}
+#appNote .calrec .cri{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;margin-top:6px;font-family:inherit;cursor:pointer;color:inherit}
+#appNote .calrec .cre{font-size:19px;flex:none}#appNote .calrec .crt{display:flex;flex-direction:column;min-width:0;flex:1}#appNote .calrec .crt small{font-size:11.5px;color:var(--c);font-weight:700}#appNote .calrec .crt b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#appNote .calrec .cri>i{font-style:normal;color:var(--mut);flex:none}
 #appNote .calmn{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf6ea;border:1px solid #efe3c8}
 #appNote .calmn .cmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
 #appNote .calmn .cmh i{font-style:normal;font-weight:700;font-size:13px}
@@ -1627,7 +1632,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.237',
+  version:'2.3.238',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2881,7 +2886,7 @@ const calSave=()=>{ try{ localStorage.setItem('bn-calmemo',JSON.stringify(CALM))
 const calMemo=d=>{ const m=calM()[d]; return m&&!m.del?{t:m.t||'',a:[...(m.a||[])],h:[...(m.h||[])]}:{t:'',a:[],h:[]}; };
 function calPut(d,m){ const e=!String(m.t||'').trim()&&!m.a.length&&!m.h.length; calM()[d]=e?{del:1,u:Date.now()}:{t:m.t,a:m.a,h:m.h,u:Date.now()}; calSave(); }
 const calHas=d=>{ const m=calM()[d]; return m&&!m.del?m:null; };
-const CAL_OPTS=[['hol','🎌 공휴일','🎌 Public holidays'],['church','✝️ 개신교 교회력','✝️ Church calendar'],['lunar','🌙 음력','🌙 Lunar dates'],['memo','📝 달력 메모 (글 · 손글씨 · 음성)','📝 Calendar memos (text · handwriting · voice)'],['money','💰 그날 쓴 돈 (재정)','💰 Money spent (Finances)']];
+const CAL_OPTS=[['hol','🎌 공휴일','🎌 Public holidays'],['church','✝️ 개신교 교회력','✝️ Church calendar'],['lunar','🌙 음력','🌙 Lunar dates'],['memo','📝 달력 메모 (글 · 손글씨 · 음성)','📝 Calendar memos (text · handwriting · voice)'],['recs','📒 그날 기록 (제자삶 · 일기 · 독서)','📒 Records of the day (Disciple · Diary · Reading)'],['money','💰 그날 쓴 돈 (재정)','💰 Money spent (Finances)']];
 /* 💰 달력 칸에 그날 쓴 돈(지출 합계)을 짧게: 9,500 · 1.2만 · 3.5억 (영어 1.2k · 3.5M) */
 function mnShort(v){ v=Math.round(v); if(HUB.en){ return v>=1e6?(Math.round(v/1e5)/10)+'M':v>=1e4?(Math.round(v/100)/10)+'k':v.toLocaleString('en'); } return v>=1e8?(Math.round(v/1e7)/10)+'억':v>=1e4?(Math.round(v/1e3)/10)+'만':v.toLocaleString('ko'); }
 function mnDaySums(ym){ const o={}; if(!HUB.cal.on('money')) return o; for(const x of mnAll().tx){ if(!x.d||!x.d.startsWith(ym)) continue; const r=o[x.d]||(o[x.d]={out:0,in:0}); r[x.t==='in'?'in':'out']+=(+x.a||0); } return o; }
@@ -2899,7 +2904,7 @@ function calHTML(){
   const W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
   let g=W.map((w,i)=>`<div class="cw${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('');
   for(let i=0;i<first;i++) g+='<div class="cc blank"></div>';
-  const MS=mnDaySums(`${y}-${pad(m)}`);
+  const MS=mnDaySums(`${y}-${pad(m)}`), RD=calRecDays(`${y}-${pad(m)}`);
   for(let d=1;d<=days;d++){ const ds=`${y}-${pad(m)}-${pad(d)}`, w=(first+d-1)%7, I=calInfo(ds), mm=HUB.cal.on('memo')&&calHas(ds);
     const cls='cc'+(w===0||I.hol?' red':w===6?' sat':'')+(ds===t?' today':'')+(ds===sel?' sel':'');
     const lu=I.lu?`<i class="lu">${I.lu.leap?(en?'L':'윤'):''}${I.lu.d===1||d===1?I.lu.m+'.'+I.lu.d:I.lu.d}</i>`:'';
@@ -2907,7 +2912,8 @@ function calHTML(){
     const bar=I.ch?`<u style="background:${I.ch.color[2]}"></u>`:'';
     const mk=mm?`<s>${[mm.t&&mm.t.trim()?'✏️':'',(mm.h||[]).length?'🖊':'',(mm.a||[]).length?'🎙':''].join('')}</s>`:'';
     const mo=MS[ds]&&MS[ds].out?`<em class="mnc">−${mnShort(MS[ds].out)}</em>`:'';
-    g+=`<button class="${cls}" data-a="calsel" data-v="${ds}"><b>${d}</b>${lu}${lab}${mo}${mk}${bar}</button>`; }
+    const rd=RD[ds]?`<span class="crd">${CAL_RK.filter(k=>RD[ds][k]).map(k=>`<i style="background:${CATS[k].color}"></i>`).join('')}</span>`:'';
+    g+=`<button class="${cls}" data-a="calsel" data-v="${ds}"><b>${d}</b>${lu}${lab}${mo}${mk}${rd}${bar}</button>`; }
   const mon=en?`${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`:`${y}년 ${m}월`;
   let h=`<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">📅 ${en?'Calendar':'달력'}</div></div>
   <div class="ebody calv" data-noi18n>
@@ -2921,6 +2927,12 @@ function calHTML(){
     ${HUB.cal.on('church')?`<div class="small mut mt">${en?'Church colors: purple · white · green · red bar under each day. Season names follow common Korean Protestant use.':'날짜 아래 색 줄은 교회력 색(보라 · 흰색 · 초록 · 빨강)이에요. 절기 이름은 한국 개신교에서 흔히 쓰는 이름을 따랐어요.'}</div>`:''}
   </div>`;
   return h; }
+/* 📒 달력: 그날 쓴 기록 (제자삶 · 일기 · 독서) — 칸에는 분야 색 점, 날짜를 누르면 목록 */
+const CAL_RK=['word','prayer','fellow','witness','disciple','diary','reading'];
+function calRecDays(ym){ const o={}; if(!HUB.cal.on('recs')) return o; for(const r of RECS){ if(!r.date||!r.date.startsWith(ym)||!CATS[r.cat]) continue; (o[r.date]=o[r.date]||{})[r.cat]=1; } return o; }
+function calRecsHTML(ds){ if(!HUB.cal.on('recs')) return ''; const en=HUB.en, L=RECS.filter(r=>r.date===ds&&CATS[r.cat]).sort((a,b)=>CAL_RK.indexOf(a.cat)-CAL_RK.indexOf(b.cat)||(a.created||0)-(b.created||0));
+  if(!L.length) return '';
+  return `<div class="calrec"><div class="cmh"><b>📒 ${en?'Records':'그날 기록'}</b><span>${L.length}${en?'':'개'}</span></div>${L.map(r=>{ const C=CATS[r.cat]; return `<button class="cri" data-a="calrec1" data-v="${r.id}" style="--c:${C.color}"><span class="cre">${C.icon}</span><span class="crt"><small>${esc(label(r))}</small><b data-noi18n>${esc(titleOf(r))}</b></span><i>›</i></button>`; }).join('')}</div>`; }
 function calDayHTML(ds){
   const en=HUB.en, I=calInfo(ds), dt=new Date(ds+'T00:00'), W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
   let h=`<div class="card calday mt"><div class="cdh"><b>${en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]} ${dt.getDate()} (${W[dt.getDay()]})`:`${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`}</b>
@@ -2932,6 +2944,7 @@ function calDayHTML(ds){
       h+=`<div class="calmn"><div class="cmh"><b>💰 ${en?'Money':'재정'}</b><span>${out?`<i class="pout">${en?'Spent':'지출'} ${mnFmt(out,M)}</i>`:''}${inc?` <i class="pin">${en?'In':'수입'} ${mnFmt(inc,M)}</i>`:''}</span></div>
         ${T.map(x=>{ const c=mnCatOf(M,x.t,x.c); return `<div class="cmi"><span>${c.e} ${esc(mnCatName(c))}${x.m?` <small>${esc(x.m)}</small>`:''}</span><b class="${x.t==='in'?'pin':'pout'}">${x.t==='in'?'+':'−'}${mnFmt(x.a,M)}</b></div>`; }).join('')}
         <button class="btn full mt" data-mn="calmn" data-v="${ds}">💰 ${en?'Open in Finances':'재정에서 보기'}</button></div>`; } }
+  h+=calRecsHTML(ds);
   h+=`<button class="btn full mt" data-a="calgo" data-v="${ds}">🏠 ${en?'Records of this day':'이날 기록 보기'}</button>`;
   if(HUB.cal.on('memo')){ const mm=calMemo(ds), rec=CREC&&CREC.d===ds;
     h+=`<div class="ctitle mt">📝 ${en?'Memo':'메모'}</div>
@@ -4080,8 +4093,9 @@ function guideHTML_EN(back){
       <li><b>Lunar dates</b>: the small number at the top right of each date; the 1st of a lunar month shows as "month.day" (KASI standard data via korean-lunar-calendar, MIT).</li>
       <li><b>Swipe left</b> on the calendar for the <b>next month</b>, <b>right</b> for the <b>previous month</b> (or tap ‹ ›). Tap <b>“December 2026 ▾”</b> at the top to type a year (or change it with ‹ ›) and <b>tap a month</b> to jump there. <b>Today</b> brings you back to this month.</li>
       <li>Tap a date to see its lunar date, holiday and church day below; <b>🏠 Records of this day</b> opens that day's records.</li>
+      <li><b>📒 Records of the day</b>: days with Disciple (Word · Prayer · Fellowship · Witness · Discipling), Diary or Reading records get small dots in each area's color. Tap the date for that day's list, and tap one to open it. 💰 Finances shows as the money spent that day.</li>
       <li><b>Date memos</b>: <b>📝 Text</b> (saved as you type), <b>🖊 Handwriting</b> (colors · width · eraser) and <b>🎙 Voice memo</b> (■ Stop saves it). Days with memos show ✏️ 🖊 🎙 marks. Delete handwriting or voice with 🗑.</li>
-      <li><b>⚙️ Display options</b>: below the calendar or in ⚙️ Settings › 📅 Calendar, turn <b>holidays · church calendar · lunar dates · date memos</b> on or off one by one. Turning memos off doesn't delete them.</li>
+      <li><b>⚙️ Display options</b>: below the calendar or in ⚙️ Settings › 📅 Calendar, turn <b>holidays · church calendar · lunar dates · date memos · records of the day · money spent</b> on or off one by one. Turning memos off doesn't delete them.</li>
       <li>Date memos (text · handwriting · voice) are included in your <b>backup</b> file.</li></ul>
     <h4>📚 Devotional library (great sermons · church seasons)</h4>
     <ul><li>Open it with the <b>Spurgeon · Morning and Evening</b> row on the home screen, or <b>Word › 📚 Devotional library</b> in the top row.</li>
@@ -4457,8 +4471,9 @@ function guideHTML(){
       <li><b>음력</b>: 날짜 오른쪽 위 작은 숫자. 음력 1일은 "월.일"로 보여요(한국천문연구원 기준 자료, korean-lunar-calendar · MIT).</li>
       <li>달력을 <b>왼쪽으로 밀면 다음 달</b>, <b>오른쪽으로 밀면 이전 달</b>로 넘어가요(위의 ‹ ›도 돼요). 맨 위 <b>「2026년 12월 ▾」</b>를 누르면 연도를 적거나 ‹ ›로 바꾸고 <b>달을 눌러</b> 바로 그 달로 가요. <b>오늘</b>은 이번 달로 돌아와요.</li>
       <li>날짜를 누르면 아래에 그날의 음력 · 공휴일 · 교회력이 나오고, <b>🏠 이날 기록 보기</b>로 그날 기록 화면으로 가요.</li>
+      <li><b>📒 그날 기록</b>: 제자삶(말씀 · 기도 · 교제 · 증거 · 양육) · 일기 · 독서 기록이 있는 날은 달력 칸에 그 분야 색 점이 찍혀요. 날짜를 누르면 그날 기록 목록이 나오고, 하나를 누르면 그 기록이 바로 열려요. 💰 재정은 그날 쓴 돈으로 보여요.</li>
       <li><b>날짜 메모</b>: <b>📝 글</b>(적으면 바로 저장), <b>🖊 손글씨</b>(색 · 굵기 · 지우개), <b>🎙 음성 메모</b>(■ 정지로 저장). 메모가 있는 날은 달력에 ✏️ 🖊 🎙 표시가 붙어요. 손글씨 · 음성은 🗑로 지워요.</li>
-      <li><b>⚙️ 표시 설정 (켜고 끄기)</b>: 달력 아래나 ⚙️ 설정 › 📅 달력에서 <b>공휴일 · 교회력 · 음력 · 날짜 메모</b>를 하나씩 켜고 꺼요. 메모를 꺼도 적어 둔 메모는 지워지지 않아요.</li>
+      <li><b>⚙️ 표시 설정 (켜고 끄기)</b>: 달력 아래나 ⚙️ 설정 › 📅 달력에서 <b>공휴일 · 교회력 · 음력 · 날짜 메모 · 그날 기록 · 그날 쓴 돈</b>을 하나씩 켜고 꺼요. 메모를 꺼도 적어 둔 메모는 지워지지 않아요.</li>
       <li>날짜 메모(글 · 손글씨 · 음성)도 <b>백업</b> 파일에 함께 들어가요.</li></ul>
     <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
     <ul><li>첫 화면 <b>스펄전 아침 · 저녁 묵상</b> 줄이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
@@ -4938,6 +4953,7 @@ document.addEventListener('click', async e => {
     case 'caltoday': { const d=today(); CAL.y=+d.slice(0,4); CAL.m=+d.slice(5,7); CAL.sel=d; calRender(); break; }
     case 'calsel': if(CAL.pick){ S.date=v; S.tab='today'; closeSheet(); break; } CAL.sel=v; calRender(); { const c=$('#sheet .calday'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); } break;
     case 'caltog': HUB.cal.set(v,!HUB.cal.on(v)); if($('#sheet .calv')) calRender(); else { const on=HUB.cal.on(v); t.classList.toggle('on',on); t.querySelector('i').textContent=on?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐'); } if(HUB.bible&&HUB.bible.refresh) HUB.bible.refresh(); break;
+    case 'calrec1': { const r=RECS.find(x=>x.id===v); if(r){ closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
     case 'calgo': S.date=v; S.tab='today'; closeSheet(); break;
     case 'caldraw': calDraw(v); break;
     case 'calrec': calRec(v); break;
