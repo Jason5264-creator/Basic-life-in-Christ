@@ -60,6 +60,7 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote nav button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px #fff}
 #wheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
 #wheelPop.on{background:rgba(20,20,30,.38)}
+#wheelPop.on .wpbox{transform:none;opacity:1}
 #wheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s}
 #wheelPop.on .wpbox{transform:none;opacity:1}
 #wheelPop .wpbox{position:relative}
@@ -68,12 +69,17 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #wheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
 #wheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
 #wheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
-#wheelPop .wprim{position:absolute;inset:0;width:100%;height:100%}
-#wheelPop .wphub{border:0;padding:0;font:inherit;font-size:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:#c9962e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 8px rgba(120,80,20,.35)}
-#wheelPop .wphub small{font-size:11.5px;font-weight:800;margin-top:1px}
-#wheelPop .wpb{position:absolute;left:50%;top:50%;width:76px;height:76px;border-radius:50%;border:2.5px solid var(--c);background:#fff;color:var(--c);font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-#wheelPop .wpb span{font-size:24px;line-height:1.1}
-#wheelPop .wpb.on{background:var(--c);color:#fff}
+#wheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#wheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wps path{fill:color-mix(in srgb,var(--c) 14%,#fff);stroke:#fffdf8;stroke-width:4;transition:fill .15s}
+#wheelPop .wps:hover path,#wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 26%,#fff)}
+#wheelPop .wps.on path{fill:var(--c)}
+#wheelPop .wps text{text-anchor:middle;pointer-events:none}
+#wheelPop .wpe{font-size:30px}
+#wheelPop .wpn{font-size:16px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#wheelPop .wps.on .wpn{fill:#fff}
+#wheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:3;cursor:pointer}
+#wheelPop .wpct{text-anchor:middle;font-size:18px;font-weight:800;fill:#fff;cursor:pointer}
 #wheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
 #appNote .mncard .mnmon{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 6px}
 #appNote .mncard .mnmon b{font-size:17px;min-width:120px;text-align:center}
@@ -154,12 +160,6 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 /* 아랫줄 앱 바꾸기 단추 ‖ 메뉴 */
 #appNote nav .navsep,#appBible nav.tabs .navsep{flex:none;align-self:center;width:5px;height:30px;border-left:1.5px solid rgba(0,0,0,.18);border-right:1.5px solid rgba(0,0,0,.18);margin:0 3px}
 #appNote nav button.apsw,#appBible nav.tabs button.apsw{flex:1.05;position:relative;font-weight:800}
-#appNote nav button{min-width:0;white-space:nowrap;letter-spacing:-.3px}
-#appNote nav button.apsw{flex:none;width:54px}#appNote nav button.apsw>span{width:40px!important}#appNote nav button.apsw em{right:2px!important;top:0!important}
-html[lang=en] #appNote nav button:not(.apsw),.en #appNote nav button:not(.apsw){font-size:10px;letter-spacing:-.4px}
-#appNote nav button>span{width:36px!important}
-#appNote nav .navsep{margin:0 1px}
-@media (max-width:380px){#appNote nav button{font-size:10.5px}#appNote nav button>span{width:32px!important;font-size:19px}}
 #appNote nav button.apsw{color:#8a5a12}
 #appNote nav button.apsw>span{background:linear-gradient(135deg,#f6ead0,#ecd9ae)}
 #appBible nav.tabs button.apsw{color:#1f3a5f}
@@ -700,12 +700,6 @@ html.fc #appMemo #memoNav{--navy:var(--frame)}
 #appMemo #memoNav button.on span,#appMemo #memoNav button[data-v="bible"] span{filter:none;opacity:1}
 #appMemo #memoNav .navsep,#appBible nav.tabs .navsep{flex:none;align-self:center;width:5px;height:30px;border-left:1.5px solid rgba(0,0,0,.18);border-right:1.5px solid rgba(0,0,0,.18);margin:0 3px}
 #appMemo #memoNav button.apsw,#appBible nav.tabs button.apsw{flex:1.05;position:relative;font-weight:800}
-#appMemo #memoNav button{min-width:0;white-space:nowrap;letter-spacing:-.3px}
-#appMemo #memoNav button.apsw{flex:none;width:54px}#appMemo #memoNav button.apsw>span{width:40px!important}#appMemo #memoNav button.apsw em{right:2px!important;top:0!important}
-html[lang=en] #appMemo #memoNav button:not(.apsw),.en #appMemo #memoNav button:not(.apsw){font-size:10px;letter-spacing:-.4px}
-#appMemo #memoNav button>span{width:36px!important}
-#appMemo #memoNav .navsep{margin:0 1px}
-@media (max-width:380px){#appMemo #memoNav button{font-size:10.5px}#appMemo #memoNav button>span{width:32px!important;font-size:19px}}
 #appMemo #memoNav button.apsw{color:#8a5a12}
 #appMemo #memoNav button.apsw>span{background:linear-gradient(135deg,#f6ead0,#ecd9ae)}
 #appMemo #memoNav button.apsw em,#appBible nav.tabs button.apsw em{position:absolute;top:1px;right:calc(50% - 30px);font-style:normal;font-size:10px;font-weight:800;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);color:inherit;display:flex;align-items:center;justify-content:center}
@@ -1633,7 +1627,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.233',
+  version:'2.3.234',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2504,8 +2498,8 @@ function linkPrev(t){             // 🔗 유튜브는 미리보기 그림, 다�
     let h=u; try{ h=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
     return `<a class="lk" ${a}>🔗 ${esc(h)}</a>`; }).join(''); }
 const HINT = {};   // 💡 기록 화면 설명은 모두 뺐어요
-const TABS = [['word','📖','말씀'],['prayer','🙏','기도'],['fellow','🤝','교제'],['witness','🕊️','증거'],['disciple','🌱','양육'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];   /* 🏠 오늘은 맨 위 제목(로고)을 누르거나 성경 앱의 🏠 오늘 ⇄ 단추로 */
-const TAB_EN={word:'Word',prayer:'Prayer',fellow:'Fellow',witness:'Witness',disciple:'Nurture',diary:'Diary',reading:'Reading',money:'Money'};   // 아랫줄은 칸이 좁아 영어 이름을 짧게   /* 말씀 · 기도 · 교제 · 증거 · 양육은 🛞 제자삶에서 골라요 */
+const TABS = [['today','🏠','오늘'],['wheel','','제자삶'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];
+const TAB_EN={today:'Today',wheel:'Disciple',diary:'Diary',reading:'Reading',money:'Finances'};   /* 말씀 · 기도 · 교제 · 증거 · 양육은 제자삶에서 골라요 */
 const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
 
 /* ========= 유틸 ========= */
@@ -2556,9 +2550,10 @@ try { Object.assign(S.sub, JSON.parse(localStorage.getItem('bn-sub')||'{}')); } 
 
 /* ========= 화면: 공통 ========= */
 function render(){
-  /* 아랫줄: 맨 왼쪽은 앱 바꾸기(📜 성경 앱으로) ‖ 그 옆은 제자삶 메뉴 — 말씀 · 기도 · 교제 · 증거 · 양육 · 일기 · 독서 · 재정 */
-  const navH = act => `<button data-a="tab" data-v="bible" class="apsw"><span>📜</span>${HUB.en?'Bible':'성경'}<em><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M9.5 2.5 12 5 9.5 7.5M13 11H4M6.5 8.5 4 11l2.5 2.5"/></svg></em></button><i class="navsep" aria-hidden="true"></i>` + TABS.map(([k,i,n]) => { const on=act===k;
-    return `<button data-a="tab" data-v="${k}" class="${on?'on':''}" data-noi18n><span>${i}</span>${HUB.en?TAB_EN[k]:n}</button>`; }).join('');
+  /* 아랫줄: 맨 왼쪽은 앱 바꾸기(📜 성경 앱으로) ‖ 그 옆은 제자삶 메뉴 — 🏠 오늘 · 제자삶 · 일기 · 독서 · 재정 */
+  const navH = act => `<button data-a="tab" data-v="bible" class="apsw"><span>📜</span>${HUB.en?'Bible':'성경'}<em><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M9.5 2.5 12 5 9.5 7.5M13 11H4M6.5 8.5 4 11l2.5 2.5"/></svg></em></button><i class="navsep" aria-hidden="true"></i>` + TABS.map(([k,i,n]) => {
+    const on=act===k||(k==='wheel'&&WHEEL_TABS.includes(act)), C=k==='wheel'&&on?CATS[act]:null;
+    return `<button data-a="tab" data-v="${k}" class="${on?'on':''}${k==='wheel'?' wtab':''}" data-noi18n><span>${k==='wheel'?wheelIcon():i}</span>${HUB.en?TAB_EN[k]:n}${C?`<em class="wcur" style="background:${C.color}">${C.icon}</em>`:''}</button>`; }).join('');
   $('#nav').innerHTML = navH(S.tab); const mn=$('#memoNav'); if(mn) mn.innerHTML = navH('word');   // 🃏 암송 화면에도 같은 아랫줄 (말씀 › 암송이라 📖 말씀에 표시)
   renderMenu();
   $('#main').classList.toggle('tday', S.tab==='today');
@@ -3529,20 +3524,21 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if
 
 function mnTrFocus(k){ const o=$('#mnTro'); if(!o||!MNV.tr) return; o.innerHTML=MNV.tr.ro(k); document.querySelectorAll('#main .mtband').forEach(r=>r.classList.toggle('on',r.dataset.k===k)); }
 document.addEventListener('mouseover',e=>{ const t=e.target.closest&&e.target.closest('#main [data-mn="trm"]'); if(t) mnTrFocus(t.dataset.v); });
-/* ========= 🛞 제자삶: 그리스도를 중심으로 말씀 · 기도 · 교제 · 증거 · 양육 — 아래 탭을 누르면 바퀴 모양으로 골라요 ========= */
+/* ========= 제자삶: 그리스도를 중심으로 말씀 · 기도 · 교제 · 증거 · 양육 — 아래 탭을 누르면 바퀴 모양으로 골라요 ========= */
 const WHEEL_TABS=['word','prayer','fellow','witness','disciple'];
-const wheelIcon=()=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#8a5a2b" stroke-width="2.2"/><g stroke="#8a5a2b" stroke-width="1.7" stroke-linecap="round">${[0,1,2,3,4].map(i=>{ const a=(-90+72*i)*Math.PI/180; return `<line x1="${(12+3*Math.cos(a)).toFixed(2)}" y1="${(12+3*Math.sin(a)).toFixed(2)}" x2="${(12+9*Math.cos(a)).toFixed(2)}" y2="${(12+9*Math.sin(a)).toFixed(2)}"/>`; }).join('')}</g><circle cx="12" cy="12" r="3.1" fill="#c9962e" stroke="#8a5a2b" stroke-width="1.2"/></svg>`;
+const pieSeg=(r0,r1,a0,a1)=>{ const P=(r,a)=>`${(r*Math.cos(a*Math.PI/180)).toFixed(2)} ${(r*Math.sin(a*Math.PI/180)).toFixed(2)}`; return `M${P(r0,a0)}L${P(r1,a0)}A${r1} ${r1} 0 0 1 ${P(r1,a1)}L${P(r0,a1)}A${r0} ${r0} 0 0 0 ${P(r0,a0)}Z`; };   // 원을 다섯 조각으로 (가운데 작은 원은 비워 둬요)
+const wheelIcon=()=>`<svg viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true">${WHEEL_TABS.map((k,i)=>`<path d="${pieSeg(2.6,10.5,-126+72*i+4,-54+72*i-4)}" fill="${CATS[k].color}"/>`).join('')}</svg>`;
 function wheelPop(){ let o=$('#wheelPop'); if(o){ wheelClose(); return; } const en=HUB.en;
   o=document.createElement('div'); o.id='wheelPop'; o.setAttribute('data-noi18n','');
   const R=104, pos=WHEEL_TABS.map((k,i)=>{ const a=(-90+72*i)*Math.PI/180; return [k,Math.round(R*Math.cos(a)),Math.round(R*Math.sin(a))]; });
   o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Disciple':'제자삶'}"><button class="wpgp" data-wgp aria-label="${en?'My growth plan (OAT & TO)':'나의 성장 계획 (OAT & TO)'}">🎯<b>OAT&amp;TO</b></button><div class="wptit">${en?'Disciple':'제자삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
-    <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wprim" aria-hidden="true"><circle r="132" fill="none" stroke="#e3d3b4" stroke-width="10"/>${pos.map(([k,x,y])=>`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#e3d3b4" stroke-width="6"/>`).join('')}</svg>
-      <button class="wphub" data-wclose aria-label="${en?'Christ — close':'그리스도 — 닫기'}">✝️<small>${en?'Christ':'그리스도'}</small></button>
-      ${pos.map(([k,x,y])=>{ const C=CATS[k]; return `<button class="wpb${S.tab===k?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color};transform:translate(calc(${x}px - 50%),calc(${y}px - 50%))"><span>${C.icon}</span>${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</button>`; }).join('')}</div>
-    <div class="wpfoot">${en?'Tap ✝️ Christ or outside to close':'가운데 ✝️ 그리스도나 바깥을 누르면 닫혀요'}</div></div>`;
+    <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wppie">${WHEEL_TABS.map((k,i)=>{ const C=CATS[k], m=(-90+72*i)*Math.PI/180, on=S.tab===k, tx=(88*Math.cos(m)).toFixed(1), ty=(88*Math.sin(m)).toFixed(1);
+        return `<g class="wps${on?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color}" role="button" aria-label="${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}"><path d="${pieSeg(26,146,-126+72*i,-54+72*i)}"/><text x="${tx}" y="${(+ty-6).toFixed(1)}" class="wpe">${C.icon}</text><text x="${tx}" y="${(+ty+22).toFixed(1)}" class="wpn">${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</text></g>`; }).join('')}
+      <circle r="20" class="wpc" data-wclose/><text y="6" class="wpct" data-wclose>✝</text></svg></div>
+    <div class="wpfoot">${en?'Tap the center ✝ or outside to close':'가운데 ✝ 작은 원이나 바깥을 누르면 닫혀요'}</div></div>`;
   document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
   o.addEventListener('click',e=>{ if(e.target.closest('[data-wgp]')){ if(history.state&&history.state.wheel){ window.addEventListener('popstate',()=>setTimeout(()=>gpOpen(),0),{once:true}); history.back(); } else { wheelCloseNow(); gpOpen(); } return; }
-    if(e.target.closest('.wpb')) { setTimeout(wheelClose,0); return; } if(e.target.closest('[data-wclose]')||!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) wheelClose(); });
+    if(e.target.closest('.wps')) { setTimeout(wheelClose,0); return; } if(e.target.closest('[data-wclose]')||!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) wheelClose(); });
   try{ history.pushState({wheel:1},''); }catch(e){}
 }
 function wheelCloseNow(){ const o=$('#wheelPop'); if(o) o.remove(); }
@@ -4016,7 +4012,7 @@ function guideHTML_EN(back){
     <ol>
       <li><b>Install it as an app</b> to open it straight from a home-screen icon. (See "📲 Install as an app" below.)</li>
       <li>Read the <b>Morning · Evening Word</b> on the home screen. If it speaks to you, tap <b>✍️ Meditation</b>.</li>
-      <li>Use the bottom tabs — <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipling · 📔 Diary · 📚 Reading</b> — to record today.</li>
+      <li>Use the bottom tabs — <b>Disciple</b> (📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship) · <b>📔 Journal · 📚 Reading</b> — to record today.</li>
       <li>Once a week, use <b>⚙️ Settings › 💾 Backup › 📤 Send backup now</b> to keep a copy in a chat app or Drive. The home screen will remind you when it's time.</li>
     </ol>
     <div class="tip">💡 Everything is stored only on this phone. Nothing is sent to a server — but please do make backups.</div>`, true)}
@@ -4056,9 +4052,9 @@ function guideHTML_EN(back){
       <li><b>📤 Share</b>: send it straight to another app with the phone’s share sheet. <b>✏️ Open</b> opens the entry to edit.</li>
       <li>You can edit the text there before sending — the saved entry doesn’t change.</li></ul>
     <h4>Bottom tabs</h4>
-    <b>📜 Bible ⇄</b> ‖ 📖 Word · 🙏 Prayer · 🤝 Fellow(ship) · 🕊️ Witness · 🌱 Nurture (discipling) · 📔 Diary · 📚 Reading · 💰 Money (finances) — the menus right of ‖ jump straight to each area. Everything for an area is gathered on its page. Tap the title at the top (logo) to go back to <b>🏠 Today</b>.
-    <ul><li><b>App switch button</b> (far left): switches between the two apps. <b>📜 Bible ⇄</b> opens the Bible app, and the bottom bar becomes <b>🏠 Today ⇄</b> ‖ 📜 Bible · 🔀 Compare · 📚 Commentary · 📅 Plan · 🎵 Hymns · ⚙︎ Settings. Tap <b>🏠 Today ⇄</b> to come back to the Today screen.</li></ul>
-    <ul><li><b>The five areas of discipleship</b>: <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipling</b> are right on the bottom bar. Open 🎯 your growth plan (OAT · TO) from its card on the Today screen.</li>
+    <b>📜 Bible ⇄</b> ‖ 🏠 Today · Disciple · 📔 Journal · 📚 Reading · 💰 Finances — the menus right of ‖ jump straight to each area. Everything for an area is gathered on its page.
+    <ul><li><b>App switch button</b> (far left): switches between the two apps. <b>📜 Bible ⇄</b> opens the Bible app, and the bottom bar becomes <b>🏠 Today ⇄</b> ‖ 📜 Bible · 🔀 Compare · 📚 Commentary · 📅 Plan · 🎵 Hymns · ⚙︎ Settings. Tap <b>🏠 Today ⇄</b> to come back to the Disciple app (Today).</li></ul>
+    <ul><li><b>Disciple</b>: tap it and a circle split into five parts opens — <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipling</b>, with a small <b>✝</b> circle (Christ) in the middle. Tap a part to go there. Tap the center <b>✝</b>, or outside, to close it and stay where you were. <b>🎯 OAT&amp;TO</b> at the top right opens your growth plan (OAT · TO) right away. While you’re in one of them, its icon shows as a small badge on the tab.</li>
       <li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
@@ -4118,7 +4114,7 @@ function guideHTML_EN(back){
     <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
-    <li><b>Bottom bar</b>: the memory screen has the same bar as the Disciple side (<b>📜 Bible ⇄</b> ‖ 📖 Word · 🙏 Prayer · 🤝 Fellow · 🕊️ Witness · 🌱 Nurture · 📔 Diary · 📚 Reading · 💰 Money). Tap one to go straight there (memory is part of Word, so 📖 Word is highlighted).</li>
+    <li><b>Bottom bar</b>: the memory screen has the same bar as the Disciple side (<b>📜 Bible ⇄</b> ‖ 🏠 Today · Disciple · 📔 Diary · 📚 Reading · 💰 Finances). Tap one to go straight there (memory is part of Word, so Disciple shows a 📖 badge).</li>
     <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it — Korean (your installed NKRV, or the built-in KRV) · NIV, <b>the Bibles built into the app</b> (KJV · WEB) and <b>Bibles you imported</b>, plus versions you added in the separate memory app. Pick a Bible and the verse text is taken from it (loaded once the first time), and the home <b>🃏 Today’s verse</b> card uses it too. <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
     <li><b>Mind map</b> (the branch-shaped button before ⚙️ Plan in the 📖 Today · 📅 Review row): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference; tap a hidden part to show or hide it, or rub it with your finger to reveal just the words you rub) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
@@ -4397,7 +4393,7 @@ function guideHTML(){
     <ol>
       <li><b>앱으로 설치</b>해 두면 홈 화면 아이콘으로 바로 열 수 있어요. (아래 "📲 앱으로 설치" 참고)</li>
       <li>첫 화면의 <b>아침 · 저녁 말씀</b>을 읽고, 마음에 닿으면 <b>✍️ 묵상 기록</b>을 눌러 적어 보세요.</li>
-      <li>아래 탭 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
+      <li>아래 탭 <b>제자삶</b>(📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육) · <b>📔 일기 · 📚 독서</b>를 눌러 오늘 기록을 남겨요.</li>
       <li>일주일에 한 번은 <b>⚙️ 설정 › 💾 백업 › 📤 백업 바로 보내기</b>로 카톡이나 드라이브에 보관하세요. 때가 되면 첫 화면에서 알려 드려요.</li>
     </ol>
     <div class="tip">💡 모든 기록은 이 폰 안에만 저장돼요. 서버로 보내지 않으니 안심하고 쓰되, 백업은 꼭 해 주세요.</div>`, true)}
@@ -4432,9 +4428,9 @@ function guideHTML(){
       <li><b>📤 공유</b>: 폰의 공유 창으로 다른 앱에 바로 보내요. <b>✏️ 열기</b>는 그 기록을 열어 고쳐요.</li>
       <li>창 안의 글은 보내기 전에 고쳐도 돼요. 저장한 기록은 바뀌지 않아요.</li></ul>
     <h4>아래 탭</h4>
-    <b>📜 성경 ⇄</b> ‖ 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 · 💰 재정 — ‖ 오른쪽 메뉴는 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요. <b>🏠 오늘</b> 화면은 맨 위 제목(로고 · 성경과 베이식 Life)을 누르면 돌아와요.
-    <ul><li><b>맨 왼쪽 앱 바꾸기 단추</b>: 아랫줄 맨 왼쪽 단추로 두 앱을 오가요. 여기서 <b>📜 성경 ⇄</b>을 누르면 성경 앱으로 가고, 아랫줄이 <b>🏠 오늘 ⇄</b> ‖ 📜 성경 · 🔀 대조 · 📚 주석 · 📅 읽기표 · 🎵 찬송가 · ⚙︎ 설정으로 바뀌어요. 거기서 <b>🏠 오늘 ⇄</b>을 다시 누르면 제자삶 앱 오늘 화면으로 돌아와요.</li></ul>
-    <ul><li><b>제자삶 다섯 분야</b>: <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육</b>이 아랫줄에 바로 있어요. 🎯 나의 성장 계획(OAT · TO)은 오늘 화면의 카드에서 열어요.</li>
+    <b>📜 성경 ⇄</b> ‖ 🏠 오늘 · 제자삶 · 📔 일기 · 📚 독서 · 💰 재정 — ‖ 오른쪽 메뉴는 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
+    <ul><li><b>맨 왼쪽 앱 바꾸기 단추</b>: 아랫줄 맨 왼쪽 단추로 두 앱을 오가요. 여기서 <b>📜 성경 ⇄</b>을 누르면 성경 앱으로 가고, 아랫줄이 <b>🏠 오늘 ⇄</b> ‖ 📜 성경 · 🔀 대조 · 📚 주석 · 📅 읽기표 · 🎵 찬송가 · ⚙︎ 설정으로 바뀌어요. 거기서 <b>🏠 오늘 ⇄</b>을 다시 누르면 제자삶 앱(오늘 화면)으로 돌아와요.</li></ul>
+    <ul><li><b>제자삶</b>: 누르면 둥근 원이 다섯 조각으로 나뉘어 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육</b>이 떠요(가운데 작은 원 <b>✝</b>은 그리스도). 조각 하나를 누르면 그 화면으로 가요. 가운데 <b>✝</b>나 바깥을 누르면 원래 화면 그대로 닫혀요. 오른쪽 위 <b>🎯 OAT&amp;TO</b>를 누르면 나의 성장 계획(OAT · TO)이 바로 열려요. 그 다섯 화면 중 하나를 보는 동안에는 탭 위에 그 아이콘이 작게 보여요.</li>
       <li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
       <li><b>🙏 기도</b>: ✍️ 기도 노트 작성, 📒 기록 보기</li>
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
@@ -4494,7 +4490,7 @@ function guideHTML(){
     <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
-    <li><b>아랫줄</b>: 암송 화면 아래에도 제자삶 쪽과 같은 줄(<b>📜 성경 ⇄</b> ‖ 📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육 · 📔 일기 · 📚 독서 · 💰 재정)이 있어요. 누르면 그 화면으로 바로 가요(암송은 말씀에 속해 📖 말씀이 표시돼요).</li>
+    <li><b>아랫줄</b>: 암송 화면 아래에도 제자삶 쪽과 같은 줄(<b>📜 성경 ⇄</b> ‖ 🏠 오늘 · 제자삶 · 📔 일기 · 📚 독서 · 💰 재정)이 있어요. 누르면 그 화면으로 바로 가요(암송은 말씀에 속해 제자삶에 📖 표시가 붙어요).</li>
     <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요 — 한국어(설치한 개역개정, 없으면 개역한글) · NIV, <b>앱에 들어 있는 성경</b>(KJV · WEB)과 <b>내가 가져온(설치한) 성경</b>, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전. 성경을 고르면 그 성경에서 구절 본문을 찾아 보여 주고(처음 고를 때 한 번 읽어 와요), 첫 화면 <b>🃏 오늘의 암송</b> 카드도 그 버전으로 보여요. <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
     <li><b>마인드맵</b>(맨 위 📖 오늘 구절 · 📅 복습 줄의 ⚙️ 계획 앞, 가지 모양 단추): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요. 가려진 곳을 톡 치면 보였다 가려지고, 손가락으로 문지르면 문지른 낱말만 드러나요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
@@ -5113,11 +5109,10 @@ function refBtns(r,fd){
   return `<div class="brow">${r.cat==='word'&&r.sub==='read'?`<button class="dict" data-a="bplanfill" data-v="${fd.k}">📅 읽기표 본문 넣기</button>`:''}${hasVerse?`<button class="dict" data-a="bfill" data-v="${fd.k}">✍️ 구절 본문 채우기</button>`:''}<button class="dict" data-a="bopen" data-v="${fd.k}">📖 성경에서 열기</button></div>`;
 }
 HUB.paintHead();
-document.querySelector('#appNote header h1')?.addEventListener('click',e=>{ if(e.target.closest('button,a,input')) return; if(HUB.cur!=='note') return; S.tab='today'; S.wk=0; S.q=''; S.date=today(); window.scrollTo(0,0); render(); });   // 🏠 맨 위 제목(로고)을 누르면 오늘 화면으로
 { const h1=document.querySelector('#appNote header h1'); let w0=-1; if(h1&&window.ResizeObserver) new ResizeObserver(()=>{ const w=h1.clientWidth; if(w!==w0){ w0=w; HUB.fitHead(); } }).observe(h1); }   // 화면 너비가 바뀌거나 첫 화면이 보일 때 제목 크기 맞추기
 /* 🃏 암송 화면 아랫줄을 누르면: 📜 성경 앱으로, 또는 제자삶 쪽 그 화면으로 */
-document.getElementById('memoNav')?.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; const v=b.dataset.v;
-  if(v==='bible'){ HUB.showApp('bible'); return; } HUB.showApp('note'); if(v==='word') S.sub.word='all'; S.tab=v; S.q=''; window.scrollTo(0,0); render(); });
+document.getElementById('memoNav')?.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; e.stopPropagation(); const v=b.dataset.v;
+  if(v==='bible'){ HUB.showApp('bible'); return; } HUB.showApp('note'); if(v==='wheel'){ wheelPop(); return; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); });
 HUB.note = {
   refresh(){ if(DB && $('#sheet').classList.contains('hidden')) render(); },
   openSettings(){ openSettings(); },
