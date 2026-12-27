@@ -424,6 +424,12 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .mevspg .spglib{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:rgba(138,75,18,.12);color:inherit;text-align:left}
 #appNote .evening .mevspg .spglib{background:rgba(255,255,255,.12)}
 #appNote .mevspg .spglib b{float:right;opacity:.7}
+#appNote .libbar{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;font-family:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+#appNote .libbar .lbi{font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(201,162,39,.14);flex:none}
+#appNote .libbar .lbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#appNote .libbar .lbt b{font-size:15px}#appNote .libbar .lbt small{font-size:12.5px;opacity:.65}
+#appNote .libbar i{font-style:normal;font-size:20px;opacity:.45}
+#appNote .lib .mev{margin:0 0 10px}
 #appNote .lib .lsea{border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,var(--sc),#2b2140)}
 #appNote .lib .lsea .t{font-weight:800;font-size:17px}
 #appNote .lib .lsea .d{font-size:13px;opacity:.85;margin-top:3px;line-height:1.5}
@@ -1563,7 +1569,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.224',
+  version:'2.3.225',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1895,7 +1901,7 @@ Object.assign(D, {
 '📲 홈 화면에 설치하기':'📲 Install on home screen','✓ 앱으로 설치되어 있어요':'✓ Installed as an app',
 '⬆️ 새 버전으로 바꾸기':'⬆️ Update to new version','새 버전이 있어요':'A new version is available','이번 버전에서 바뀐 점':'What’s new',
 /* ── 묵상 서재 ── */
-'📚 묵상 서재':'📚 Devotional library','🎙️ 교회사의 명설교':'🎙️ Great sermons of church history','📖 신앙 고전':'📖 Christian classics','📜 오늘의 스펄전':'📜 Spurgeon today',
+'📚 묵상 서재':'📚 Devotional library','🎙️ 교회사의 명설교':'🎙️ Great sermons of church history','📖 신앙 고전':'📖 Christian classics','스펄전 『아침과 저녁』':'Spurgeon · Morning and Evening','📜 오늘의 스펄전':'📜 Spurgeon today',
 '🔗 원문 사이트로 가기':'🔗 Open the original site','오늘의 설교':'Today’s sermon','『아침과 저녁』 오늘의 묵상':'Morning and Evening — today',
 '날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집':'Spurgeon’s classic devotional — one reading every morning and evening',
 '스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요':'Read one of Spurgeon’s Metropolitan Tabernacle sermons every day',
@@ -2665,7 +2671,7 @@ function libHTML(){
   <div class="ebody guide lib">
   ${cur ? `<div class="lsea" style="--sc:${LIB[cur.key].color}"><div class="t">${LIB[cur.key].icon} ${HUB.en?'Now: '+HUB.t(LIB[cur.key].name):`지금은 ${LIB[cur.key].name}이에요`}</div><div class="d">${LIB[cur.key].desc}<br>${mdK(cur.from)} ~ ${mdK(cur.to)}</div></div>` : ''}
   <p class="small mut" style="margin:4px 2px 12px">${HUB.en?'Links to the original texts of great sermons and Christian classics. (Internet needed)':'유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. 한국어로 읽으려면 크롬의 <b>번역</b> 기능을 쓰세요. (인터넷 필요)'}</p>
-  ${sec('📜','오늘의 스펄전', fmtDate(d), libItem([`『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상`,'Morning and Evening','스펄전 · 매일 아침 · 저녁','날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집', SPG(d)]) + libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
+  ${sec('📜','스펄전 『아침과 저녁』', fmtDate(d), verseHTML(d,true) + libItem([`『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상`,'Morning and Evening','스펄전 · 매일 아침 · 저녁','날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집', SPG(d)]) + libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
   ${order.map(k => sec(LIB[k].icon, LIB[k].name+' 묵상', range(k), LIB[k].items.map(libItem).join(''), cur && cur.key===k, cur && cur.key===k)).join('')}
   ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
   ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
@@ -2673,7 +2679,10 @@ function libHTML(){
   <button class="btn full mt homebtn" data-a="gohome">🏠 첫 화면으로</button>
   </div>`;
 }
-function openLib(){ openSheet(libHTML()); }
+let LIBOPEN=false;
+function openLib(){ LIBOPEN=true; openSheet(libHTML(), ()=>{ LIBOPEN=false; }); }
+/* 묵상 서재가 열려 있으면 (아침 · 저녁 탭, 날짜를 바꿀 때) 그 자리에서 다시 그려요 */
+function libRe(){ const sh=$('#sheet'); if(!LIBOPEN || !sh || sh.classList.contains('hidden')) return; const y=sh.scrollTop, op=[...sh.querySelectorAll('details')].map(x=>x.open); sh.innerHTML=libHTML(); sh.querySelectorAll('details').forEach((x,i)=>{ if(op[i]!=null) x.open=op[i]; }); sh.scrollTop=y; }
 /* 스펄전 『아침과 저녁』(1865·1869, 공유 저작물) 날마다의 본문 — 1월 1일부터 12월 31일(2월 29일 포함) 366일 · 아침/저녁 */
 const SPG_REFS = '여호수아 5:12/아가 1:4|골로새서 4:2/이사야 41:1|이사야 49:8/누가복음 3:4|베드로후서 3:18/창세기 42:8|창세기 1:4/창세기 1:4|베드로전서 5:7/에스겔 33:22|빌립보서 1:21/아가 4:12|출애굽기 28:38/아가 1:2|예레미야 31:33/시편 100:2|디모데후서 4:8/욥기 19:26|누가복음 8:13/누가복음 22:32|고린도전서 3:23/욥기 36:2|열왕기상 22:48/열왕기하 6:6|이사야 63:1/마태복음 14:30|사무엘하 7:25/시편 109:4|이사야 41:14/다니엘 9:26|요한계시록 14:1/사무엘하 11:2|히브리서 4:9/누가복음 24:27|아가 3:1/누가복음 24:45|창세기 4:2/시편 119:37|로마서 11:26/사사기 15:18|에스겔 15:2/욥기 1:9|시편 89:19/아가 1:4|시편 91:3/누가복음 10:40|이사야 63:7/로마서 3:31|마태복음 6:26/누가복음 2:18|요한복음 1:16/누가복음 2:19|골로새서 1:28/누가복음 2:20|고린도후서 4:18/창세기 8:11|사무엘하 5:24/에베소서 1:11|예레미야 23:6/사무엘하 18:23|시편 138:5/사무엘하 1:26|히브리서 9:22/역대상 4:22|로마서 8:12/아가 1:7|호세아 3:1/여호수아 20:3|요한일서 4:14/마태복음 11:25|에베소서 6:18/야고보서 5:16|미가 2:10/요한계시록 11:12|마태복음 1:21/마태복음 1:21|사무엘하 5:23/누가복음 11:4|빌립보서 4:12/이사야 44:22|사도행전 4:13/요한계시록 2:4|고린도후서 1:5/요한복음 14:16|요한일서 3:1/로마서 8:1|열왕기하 25:30/누가복음 8:47|베드로후서 3:18/시편 45:8|빌립보서 4:11/느헤미야 9:20|창세기 25:11/에스겔 35:10|욥기 10:2/누가복음 15:18|에스겔 36:37/요한복음 1:41|고린도후서 7:6/마태복음 4:1|히브리서 13:5/사도행전 8:30|창세기 49:24/나훔 1:3|히브리서 13:5/마가복음 10:21|에스겔 34:26/스가랴 1:12|마태복음 3:7/요나 1:3|요나 2:9/레위기 13:13|시편 91:9/미가 5:2|시편 62:5/열왕기상 17:16|예레미야 31:3/고린도전서 2:12|아가 4:16/베드로전서 2:7|사무엘상 13:20/에베소서 3:8|이사야 48:10/마태복음 3:16|고린도후서 12:9/시편 36:8|데살로니가전서 5:6/시편 35:3|요한복음 3:7/잠언 18:12|마가복음 11:22/시편 118:8|사도행전 14:22/창세기 35:18|아가 5:16/요한복음 15:4|시편 30:6/욥기 14:1|로마서 7:13/이사야 62:12|마태복음 5:43/사무엘상 30:13|열왕기하 7:3/창세기 8:9|고린도전서 10:12/시편 39:1|디모데후서 2:1/역대하 31:21|시편 39:12/시편 19:13|갈라디아서 2:10/마태복음 5:9|갈라디아서 3:26/요한복음 15:9|로마서 4:20/룻기 2:14|아가 2:8/에베소서 5:25|요한복음 16:32/욥기 38:31|마태복음 26:39/요한복음 17:24|누가복음 22:44/누가복음 19:40|히브리서 5:7/누가복음 10:21|누가복음 22:48/요한복음 3:13|요한복음 18:8/마가복음 8:38|마태복음 26:56/마태복음 15:27|에베소서 3:19/에스겔 20:41|히브리서 5:8/아가 5:6|이사야 53:12/예레미야애가 3:40|이사야 53:5/사무엘하 21:10|아가 1:2/호세아 10:12|마태복음 27:14/이사야 53:10|요한복음 19:16/이사야 53:6|고린도후서 5:21/이사야 2:3|누가복음 23:26/잠언 15:33|히브리서 13:13/시편 118:12|시편 4:2/시편 51:14|누가복음 23:31/시편 23:4|누가복음 23:27/시편 18:35|누가복음 23:33/사도행전 27:23|시편 22:14/시편 25:18|시편 22:14/느헤미야 3:15|아가 1:13/레위기 1:4|시편 22:7/이사야 3:10|시편 22:1/시편 28:9|베드로전서 1:19/출애굽기 17:12|히브리서 12:24/요한복음 12:21|여호수아 2:21/창세기 32:12|마태복음 27:51/요한계시록 3:14|히브리서 2:14/사무엘상 18:17|욥기 19:25/로마서 8:34|사도행전 5:31/시편 91:5|로마서 8:37/요한계시록 5:6|느헤미야 9:38/아가 2:12|아가 2:10/요한계시록 3:20|고린도전서 11:24/요한계시록 16:15|시편 67:6/시편 10:16|시편 119:49/에스겔 3:7|예레미야 17:17/시편 149:4|민수기 14:2/시편 139:17|아가 5:13/아가 2:1|요한복음 17:15/히브리서 11:13|요한복음 16:33/시편 46:1|예레미야 16:20/베드로전서 1:23|고린도후서 6:16/잠언 16:20|요한일서 4:13/욥기 14:14|마태복음 12:15/요한복음 5:8|요한복음 5:13/욥기 22:21|에베소서 1:3/아가 7:11|고린도전서 15:20/요한복음 1:14|마태복음 28:20/여호수아 1:7|요한복음 14:21/창세기 46:3|시편 30:5/시편 119:57|로마서 8:17/이사야 40:11|사도행전 13:39/히브리서 12:23|디모데전서 6:17/열왕기하 3:16|요한일서 2:6/이사야 41:9|골로새서 2:9/히브리서 12:11|전도서 10:7/열왕기상 19:4|시편 17:7/호세아 11:4|베드로전서 2:3/창세기 42:2|시편 107:7/아가 1:16|시편 138:8/이사야 43:24|시편 66:20/빌립보서 1:27|시편 38:21/누가복음 24:33|시편 55:22/사도행전 14:22|사무엘하 9:13/사무엘하 9:8|로마서 8:30/예레미야애가 3:21|시편 45:7/여호수아 6:26|아가 2:15/로마서 6:6|사무엘하 15:23/시편 103:3|창세기 1:5/이사야 51:3|갈라디아서 5:17/마태복음 19:16|역대상 4:23/빌립보서 2:8|디도서 3:4/디모데전서 3:16|창세기 7:16/요한일서 4:8|욥기 40:4/고린도후서 11:22|시편 97:10/요한계시록 3:19|역대상 5:22/민수기 11:23|시편 126:3/요한복음 5:39|로마서 14:8/요한복음 5:39|요한일서 4:19/시편 76:3|다니엘 5:27/디모데후서 1:9|요한계시록 22:17/잠언 30:8|시편 37:4/다니엘 9:8|창세기 21:6/요한계시록 3:7|요한복음 10:28/시편 27:1|시편 12:1/민수기 21:17|이사야 54:5/아가 5:1|사도행전 2:4/아가 2:16|아모스 9:9/마가복음 1:18|시편 45:2/디모데후서 2:19|스가랴 6:13/히브리서 12:27|호세아 7:8/로마서 8:23|누가복음 11:27/다니엘 3:16|이사야 40:9/창세기 8:9|이사야 14:10/베드로후서 1:4|출애굽기 8:28/고린도전서 7:20|히브리서 12:2/출애굽기 7:12|데살로니가전서 4:14/역대하 32:31|요한복음 17:22/예레미야 32:17|스가랴 14:8/창세기 3:8|시편 33:21/시편 28:1|창세기 41:4/디모데후서 2:12|요한복음 17:17/시편 24:4|로마서 1:7/이사야 26:4|잠언 1:33/욥기 13:23|데살로니가전서 5:25/에스겔 16:6|사사기 16:6/시편 25:5|시편 103:2/창세기 1:4|에베소서 2:19/창세기 1:5|베드로전서 5:10/요엘 1:3|유다서 1:1/디모데후서 4:18|요나 4:9/시편 56:9|출애굽기 20:25/마태복음 28:1|레위기 6:13/마가복음 16:9|출애굽기 16:21/시편 102:13|데살로니가전서 1:4/열왕기상 18:40|민수기 2:31/요엘 2:8|신명기 5:24/마태복음 12:20|에베소서 1:14/예레미야 2:18|이사야 37:22/시편 42:9|예레미야 3:14/요한복음 19:5|오바댜 1:11/요한일서 1:7|출애굽기 14:13/요엘 2:11|창세기 39:12/호세아 5:15|베드로후서 1:5/시편 113:8|베드로후서 1:4/로마서 8:33|시편 73:22/사도행전 10:38|시편 73:23/요한복음 6:37|마가복음 14:72/요한복음 6:37|요한복음 17:23/역대상 9:33|룻기 2:2/시편 65:11|에베소서 1:11/룻기 2:17|요한계시록 21:23/누가복음 8:42|다니엘 11:32/학개 2:17|로마서 8:28/민수기 32:6|이사야 21:11/시편 72:19|아가 1:4/데살로니가전서 2:18|이사야 59:5/마가복음 9:23|요한계시록 21:23/마가복음 16:9|골로새서 3:4/마태복음 9:6|욥기 29:2/데살로니가후서 2:16|시편 97:1/창세기 9:14|시편 104:16/창세기 9:15|시편 92:4/출애굽기 3:7|창세기 24:63/에스겔 36:26|시편 29:2/로마서 8:23|시편 52:8/요한복음 11:4|예레미야 51:51/마가복음 15:23|미가 5:4/시편 31:4|사무엘하 23:1/느헤미야 3:8|잠언 11:25/이사야 45:19|아가 5:8/에베소서 3:8|이사야 65:19/에베소서 3:17|미가 2:13/출애굽기 22:6|아가 2:3/사도행전 8:37|시편 111:9/마가복음 9:15|민수기 14:11/시편 31:5|출애굽기 25:6/이사야 54:1|시편 51:1/민수기 6:4|시편 27:14/예레미야 17:14|이사야 51:5/요한일서 1:7|시편 73:24/시편 62:8|마가복음 1:30/요한복음 4:48|아가 1:7/시편 11:5|마가복음 1:41/레위기 19:36|시편 120:5/욥기 38:16|빌립보서 2:15/갈라디아서 5:18|마가복음 2:4/예레미야 49:23|호세아 14:8/에베소서 1:19|예레미야 33:3/요한계시록 4:4|마가복음 3:13/하박국 1:8|고린도후서 6:17/시편 5:8|나훔 1:2/시편 101:1|시편 84:6/누가복음 15:2|마가복음 4:36/시편 32:5|시편 112:7/시편 148:14|베드로후서 1:4/욥기 7:12|마가복음 9:19/신명기 1:38|갈라디아서 5:25/요한복음 10:27|갈라디아서 5:1/사무엘상 1:27|사사기 7:20/전도서 11:6|예레미야 32:41/시편 26:9|시편 149:2/시편 61:2|에베소서 1:6/마가복음 9:23|에스라 8:22/아가 5:2|로마서 3:26/고린도전서 1:30|스가랴 1:8/스가랴 11:2|신명기 33:29/아가 5:4|시편 33:13/열왕기상 18:43|레위기 13:13/아가 3:4|시편 66:2/전도서 9:4|아가 7:13/시편 84:11|골로새서 1:5/다니엘 10:11|히브리서 1:14/히브리서 2:18|스가랴 14:7/요한일서 2:1|열왕기상 19:8/마가복음 16:16|요한복음 4:14/민수기 12:1|민수기 11:11/이사야 36:5|누가복음 5:4/유다서 1:20|유다서 1:24/마태복음 15:23|유다서 1:24/예레미야 15:21|예레미야애가 3:41/로마서 8:30|시편 119:15/요한복음 14:26|고린도후서 7:10/아가 8:6|빌립보서 3:8/로마서 12:2|말라기 3:2/출애굽기 34:20|요한복음 21:12/시편 36:9|사무엘상 27:1/이사야 40:11|시편 65:11/사무엘상 15:22|고린도전서 3:1/욥기 35:10|에베소서 4:15/이사야 43:6|고린도후서 5:14/누가복음 24:38|호세아 14:4/요한복음 16:15|요한복음 6:67/누가복음 22:46|시편 104:16/요한복음 13:5|요한이서 1:2/룻기 2:3|학개 1:9/전도서 1:7|디모데후서 2:11/이사야 64:6|요한복음 15:19/아가 5:11|마태복음 6:9/누가복음 24:16|시편 9:1/아가 8:13|시편 51:10/호세아 13:5|빌레몬서 1:2/마태복음 24:39|말라기 3:6/시편 119:53|사도행전 9:11/역대하 30:27|고린도후서 12:9/시편 36:9|이사야 54:17/시편 100:4|이사야 44:3/히브리서 9:20|이사야 49:16/사도행전 1:8|골로새서 2:6/마가복음 14:14|골로새서 2:6/이사야 33:16|신명기 33:27/마태복음 10:25|신명기 33:27/시편 47:4|베드로전서 1:7/누가복음 6:12|요한복음 15:4/누가복음 18:1|스바냐 1:5/창세기 29:26|신명기 32:9/시편 68:28|예레미야애가 3:24/이사야 33:17|로마서 11:36/전도서 10:9|아가 4:12/시편 93:2|디도서 3:9/욥기 23:3|예레미야애가 3:58/잠언 30:26|에베소서 4:30/요한복음 12:2|호세아 12:12/빌립보서 3:10|요한일서 1:6/이사야 40:9|이사야 33:21/잠언 24:33|누가복음 4:18/로마서 9:15|전도서 9:10/스가랴 4:10|스가랴 3:1/에베소서 1:7|요한삼서 1:3/에스더 10:3|레위기 19:16/출애굽기 35:8|역대하 25:9/요한계시록 12:7|시편 74:17/시편 107:8|아가 4:7/전도서 1:14|아가 4:7/시편 24:8|사도행전 18:10/로마서 8:23|마태복음 7:7/스가랴 1:20|고린도전서 15:48/요한계시록 1:13|고린도전서 1:28/고린도전서 9:22|요한계시록 3:4/시편 68:10|이사야 30:18/이사야 32:18|데살로니가전서 4:17/사도행전 16:14|데살로니가전서 5:24/골로새서 3:24|하박국 3:6/호세아 5:7|에스라 7:22/이사야 54:12|시편 84:7/갈라디아서 2:20|룻기 1:14/이사야 54:11|마태복음 11:28/이사야 48:8|예레미야 2:2/요한복음 10:9|요엘 2:13/잠언 27:23|잠언 16:33/요한계시록 21:1|예레미야 31:3/마태복음 20:8|사무엘하 23:5/에스겔 16:10|이사야 41:10/신명기 32:5|누가복음 14:10/시편 74:16|고린도후서 8:9/이사야 40:5|이사야 7:14/욥기 1:5|고린도전서 15:45/마태복음 28:20|욥기 8:11/이사야 58:11|갈라디아서 2:20/마태복음 10:34|사무엘상 7:12/마태복음 22:42|전도서 7:8/사무엘하 2:26|요한복음 7:37/예레미야 8:20'.split('|').map(x=>x.split('/'));
 const SPG_DAYS = (()=>{ const a=[]; for(let m=1;m<=12;m++) for(let d=1;d<=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];d++) a.push(m*100+d); return a; })();
@@ -2694,20 +2703,24 @@ function greetHTML(d){ const en=HUB.en, h=new Date().getHours(), nm=(HUB.name&&H
   return `<div class="tgreet" data-noi18n><div class="tgl"><button class="tgsub" data-a="calpick" data-v="${d}">${d===today()?(en?'Today · ':'오늘 · '):''}${en?`${MON_EN[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()} · ${wd}`:`${t.getFullYear()}년 ${t.getMonth()+1}월 ${t.getDate()}일 ${wd}`} ▾</button>${d===today()?'':` <button class="tgback" data-a="goto" data-v="${today()}">${en?'Back to today':'오늘로'}</button>`}
     <div class="tghi">${en?e:ko}${nm?`, <span class="tgnw"><b>${esc(nm)}</b>${en?'':'님'} <span class="tgic">${ic}</span></span>`:` <span class="tgic">${ic}</span>`}</div></div>
     <div class="tgnav"><button data-a="day" data-v="-1" aria-label="${en?'Previous day':'이전 날'}">‹</button><button data-a="day" data-v="1" aria-label="${en?'Next day':'다음 날'}">›</button></div></div>`; }
-function verseHTML(d){
+function verseHTML(d, inLib){
   const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m', isToday = d===today();
   const text = res && res.text ? esc(res.text) : `<span class="mevload">${HUB.bible && HUB.bible.ready() ? '본문을 찾지 못했어요' : '말씀을 불러오는 중…'}</span>`;
   return `<div class="card mev ${M?'morning':'evening'}">
     <div class="mevdeco">${M ? '<span class="sun"></span>' : '<span class="moon"></span><i style="left:68%;top:9%"></i><i style="left:74%;top:22%"></i><i style="left:94%;top:8%"></i><i style="left:96%;top:26%"></i><i style="left:84%;top:5%"></i>'}</div>
     <div class="mevday"><button class="mevnav" data-a="day" data-v="-1" aria-label="이전 날">‹</button>
-      <button class="datebox" data-a="calpick" data-v="${d}"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b></button>
+      ${inLib?`<span class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b></span>`:`<button class="datebox" data-a="calpick" data-v="${d}"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b></button>`}
       <button class="mevnav" data-a="day" data-v="1" aria-label="다음 날">›</button></div>
     <div class="mevtabs"><button data-a="mev" data-v="m" class="${M?'on':''}">☀️ 아침 말씀</button><button data-a="mev" data-v="e" class="${M?'':'on'}">🌙 저녁 말씀</button></div>
     <div class="mevtext" data-a="spg" title="스펄전 『아침과 저녁』 원문 보기">${text}</div>
     <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
     <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록</button></div>
-    <div class="mevspg"><button class="spglib" data-a="lib">📚 신앙고전 · 명설교<b>›</b></button></div>
+    ${inLib?'':`<div class="mevspg"><button class="spglib" data-a="lib">📚 신앙고전 · 명설교<b>›</b></button></div>`}
   </div>`;
+}
+/* 🏠 첫 화면: 스펄전 아침 · 저녁 묵상은 📚 묵상 서재(신앙고전)로 옮겼어요 — 여기서 한 번에 열어요 */
+function libBarHTML(d){ const w=S.mev||mevAuto();
+  return `<button class="libbar" data-a="lib"><span class="lbi">${w==='m'?'☀️':'🌙'}</span><span class="lbt"><b>${HUB.en?'Spurgeon · Morning and Evening':'스펄전 아침 · 저녁 묵상'}</b><small>${HUB.en?'Classics · Great sermons':'📚 신앙고전 · 명설교'}</small></span><i>›</i></button>`;
 }
 
 /* 🃏 오늘의 암송 — 60 · 180구절에서 하루 2구절(☀️ 아침 · 🌙 저녁) */
@@ -3049,7 +3062,7 @@ function lastPrayerHTML(){
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
   const ph = planHTML(d);
-  let h = greetHTML(d) + verseHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
+  let h = greetHTML(d) + libBarHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
   h += `<div class="card hero"><div class="row between"><div class="row" style="gap:10px"><span class="hfire">🔥</span><div><div class="big">${streak()}일</div>
     <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div></div>
     <div class="small mut right" data-noi18n>${HUB.en?`${MON_EN[+ym.slice(5)-1]} ${ym.slice(0,4)}<br>entries`:`${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수`}</div></div>
@@ -3947,7 +3960,8 @@ function guideHTML_EN(back){
     <li><b>📱 Full screen</b>: in ⚙️ Settings, tap <b>On</b> to hide the phone’s status bar and bottom navigation buttons so the app fills the whole screen. When on, the app goes full screen the moment you touch it after opening (the browser needs one touch before it allows full screen). To leave for a moment, swipe in from the edge or press Back. iPhone browsers don’t support full screen.</li>
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Greeting at the top</b>: a greeting for the time of day (Good morning · Good afternoon …) with your name (set in ⚙️ Settings).</li>
-      <li><b>Morning · Evening Word</b> card: the <b>date</b> is above the greeting — move a day at a time with ‹ › on the right (<b>Back to today</b> appears when you’re on another day), or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day. <b>📚 Classics · Great Sermons</b> at the bottom opens the library.</li>
+      <li><b>Date</b>: above the greeting — move a day at a time with ‹ › on the right (<b>Back to today</b> appears when you’re on another day), or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day.</li>
+      <li><b>☀️/🌙 Spurgeon · Morning and Evening</b> row: opens the <b>📚 Devotional library (classics · great sermons)</b>, with that day’s Morning · Evening Word card at the top.</li>
       <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap a word or the reference to hide or show just that (to practice with words hidden, use <b>Review</b>). Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>👉 Review</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>👉 Review</b> at the top right). Tap <b>🌙 Meditate</b> at the top of the card for a dark screen with just the verse (swipe for today’s other verse).</li>
       <li><b>📋 Memory plan</b> (the <b>📖 Today · 📅 Review · ⚙️ Plan</b> row at the top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Tap <b>⚙️ Plan</b> to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first); with the plan open, it closes the plan and goes straight to the verse. When you open the screen, it starts at today’s first verse.
       <li><b>📅 Review</b> (same row): each day a few verses are picked from the ones you marked <b>Memorized</b> — <b>🔀 Random</b> or <b>➡️ In order</b> (moving on each day) (not today’s verses). Each tap changes the card below to the next one. Set how many in <b>⚙️ Plan</b> › <b>📅 Review a day</b>; the separate memory app uses the same setting.
@@ -3978,7 +3992,8 @@ function guideHTML_EN(back){
       <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. <b>🏦 Savings goals</b> (＋ New goal): give a goal a name, target amount, an optional target date and what you’ve already saved. Record savings as <b>“Savings”</b> spending and pick the goal, or tap <b>＋ Save toward this</b> on the goal — the bar fills up. It shows what’s left and, with a date, the D-day and <b>how much to save each month</b>; reached goals turn 🎉. Edit or delete with ✏️ (your entries stay). <b>🔁 Recurring entries</b> (＋ Add): add money that goes out or comes in on the same day each month — rent, phone, insurance, salary, tithe — with a name, amount, <b>day of the month</b> (1–31 or last day), category, payment and start date, and it is <b>recorded by itself</b> on that day (when you open the app; months you missed are filled in later). The list shows your monthly fixed spending and the next date; tap one to edit it, <b>pause</b> it or delete it. Auto-recorded entries can be edited or deleted like any other, and a deleted one isn’t recorded again. <b>📑 Annual report</b> (the button on the top Finances card): one page with the year’s income · spending · left · giving (% of income, tithe %) · saved · fixed spending, a <b>comparison with last year</b> (▲▼ %), a month-by-month table (the highest-spending month highlighted, totals and monthly average), spending by category · giving · income by category · spending by payment, and savings and giving goals. ‹ › change the year; keep it with <b>🖨 Print · PDF</b> (choose “Save as PDF”) or <b>📤 This year (CSV)</b>. <b>🧾 Receipt photos</b>: when adding or editing an entry, attach receipts with <b>📷 Take photo</b> or <b>🖼 Choose</b> (several allowed). Tap a photo to enlarge it, ✕ to delete. Entries with a photo show 🧾 in the list. Photos stay on this device and go into the backup file. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
-    <ul><li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
+    <ul><li>This card is at the top of the <b>📚 Devotional library</b>, under <b>Spurgeon · Morning and Evening</b> (tap the <b>Spurgeon · Morning and Evening</b> row on the home screen).</li>
+      <li>From 4 AM to 6 PM the <b>☀️ Morning Word</b> is shown; at other times the <b>🌙 Evening Word</b>. Switch with the tabs at the top.</li>
       <li>The verse is the text of that day's morning or evening reading in <b>Spurgeon's <i>Morning and Evening</i></b>. Move the date to see that day's verse.</li>
       <li><b>📖 Open in Bible</b>: opens the chapter so you can read the context.</li>
       <li><b>Tap the verse text</b> to open that day's reading of Spurgeon's <i>Morning and Evening</i> on BibleGateway.</li>
@@ -3996,9 +4011,9 @@ function guideHTML_EN(back){
       <li><b>⚙️ Display options</b>: below the calendar or in ⚙️ Settings › 📅 Calendar, turn <b>holidays · church calendar · lunar dates · date memos</b> on or off one by one. Turning memos off doesn't delete them.</li>
       <li>Date memos (text · handwriting · voice) are included in your <b>backup</b> file.</li></ul>
     <h4>📚 Devotional library (great sermons · church seasons)</h4>
-    <ul><li>Open it with the <b>📚 Classics · Great sermons</b> button at the bottom of the Word card, or <b>Word › 📚 Devotional library</b> in the top row.</li>
+    <ul><li>Open it with the <b>Spurgeon · Morning and Evening</b> row on the home screen, or <b>Word › 📚 Devotional library</b> in the top row.</li>
       <li><b>Seasonal readings</b>: sermons for Advent · Christmas · Lent · Holy Week · Easter · Pentecost. The current season opens at the top. (Easter is calculated every year.)</li>
-      <li><b>Today's Spurgeon</b>: that day's <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
+      <li><b>Spurgeon · Morning and Evening</b>: that day’s <b>Morning · Evening Word card</b> at the top (see “Morning · Evening Word” — ‹ › for the date, tabs for morning · evening, 📖 Open in Bible · ✍️ Meditation), then the original <i>Morning and Evening</i> reading and a daily Spurgeon sermon. They follow the date you choose.</li>
       <li><b>Great sermons · Christian classics</b>: Jonathan Edwards, John Wesley, Spurgeon, D. L. Moody, John Calvin, Martin Luther, George Whitefield, John Bunyan, John Owen, Richard Sibbes, Richard Baxter, Thomas Watson, John Knox, George Müller, Martyn Lloyd-Jones, M’Cheyne, John Chrysostom, Bonhoeffer, <i>My Utmost for His Highest</i>, <i>The Pilgrim’s Progress</i>, <i>The Imitation of Christ</i>, <i>Confessions</i>, <i>Abide in Christ</i> and the <i>Institutes</i>.</li>
       <li>Tap <b>🔗 Go to the original site</b> on any item to read the original text.</li></ul>`)}
   ${sec('✍️','Writing entries (all areas)',`
@@ -4318,7 +4333,8 @@ function guideHTML(){
     <li><b>📱 전체 화면</b>: ⚙️ 설정에서 <b>켜기</b>를 누르면 폰 위의 상태 표시줄과 아래 탐색 버튼이 숨고 앱이 화면 전체를 차지해요. 켜 두면 앱을 열고 화면을 한 번 누르는 순간 전체 화면이 돼요(브라우저가 터치 한 번은 있어야 전체 화면을 허락해요). 잠깐 빠져나오려면 화면 끝에서 쓸어 내리거나 뒤로 가기를 누르세요. 아이폰은 브라우저가 전체 화면을 지원하지 않아요.</li>
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>맨 위 인사</b>: 시간에 맞는 인사(좋은 아침이에요 · 평안한 오후예요 …)와 이름(⚙️ 설정에서 적은 이름)이 보여요.</li>
-      <li><b>아침 · 저녁 말씀</b> 카드: 맨 위 인사 위에 <b>날짜</b>가 있어요. 오른쪽 ‹ › 로 하루씩 옮기거나(다른 날을 볼 때는 <b>오늘로</b>가 나타나요) 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요. 카드 아래 <b>📚 신앙고전 · 명설교</b>로 묵상 서재를 열어요.</li>
+      <li><b>날짜</b>: 맨 위 인사 위에 있어요. 오른쪽 ‹ › 로 하루씩 옮기거나(다른 날을 볼 때는 <b>오늘로</b>가 나타나요) 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요.</li>
+      <li><b>☀️/🌙 스펄전 아침 · 저녁 묵상</b> 줄: 누르면 <b>📚 묵상 서재(신앙고전 · 명설교)</b>가 열리고 맨 위에 그날의 스펄전 아침 · 저녁 말씀 카드가 있어요.</li>
       <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요(가리고 외워 보기는 <b>암송 복습</b>에서 해요). 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>👉 암송 복습</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>👉 암송 복습</b>으로 가요). 카드 위 <b>🌙 묵상모드</b>를 누르면 화면이 어두워지고 그 구절만 보여요(옆으로 밀면 오늘의 다른 구절).</li>
       <li><b>📋 암송 계획표</b>(🃏 성경암송 복습 화면 맨 위 <b>📖 오늘 구절 · 📅 복습 · ⚙️ 계획</b> 줄): 읽기표처럼 날마다 외울 구절을 정해 줘요. <b>⚙️ 계획</b>을 누르면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로). 계획표를 펼친 채 누르면 계획표가 닫히고 바로 그 구절로 가요. 화면을 열면 오늘 구절의 첫 구절부터 보여요.
       <li><b>📅 복습</b>(같은 줄): <b>외웠어요</b>를 누른 구절 가운데 날마다 몇 구절을 골라요 — <b>🔀 랜덤</b>(섞어서) 또는 <b>➡️ 순서대로</b>(날마다 다음 구절들로)(오늘 구절은 빼요). 누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 하루에 몇 구절을 복습할지는 <b>⚙️ 계획</b>의 <b>📅 하루 복습 구절</b>에서 정하고, 따로 쓰는 암송 복습 앱과 같은 설정을 써요.
@@ -4349,7 +4365,8 @@ function guideHTML(){
       <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>🏦 저축 목표</b>(＋ 목표 만들기): 비상금 · 선교 여행처럼 이름 · 목표 금액 · 목표 날짜(안 정해도 돼요) · 지금까지 모은 돈을 적어요. 저축한 돈을 <b>‘저축 · 투자’</b> 지출로 적으면서 그 목표를 고르거나, 목표의 <b>＋ 이 목표에 저축하기</b>를 누르면 모은 돈 막대가 차올라요. 남은 금액과, 날짜를 정했으면 D-day와 <b>한 달에 얼마씩</b> 모으면 되는지 보여 주고, 다 모으면 🎉로 바뀌어요. ✏️로 고치거나 지워요(적어 둔 기록은 남아요). <b>🔁 고정 지출 · 수입</b>(＋ 추가): 월세 · 휴대폰 요금 · 보험료 · 급여 · 십일조처럼 달마다 같은 날 오가는 돈을 이름 · 금액 · <b>매달 며칠</b>(1–31일 · 말일) · 분류 · 결제 · 시작 날짜와 함께 추가하면, 그날이 되면(앱을 열 때) <b>저절로 적혀요</b>. 못 열었던 달도 나중에 열면 채워요. 목록에 한 달 고정 지출 합계와 다음 날짜가 보이고, 눌러서 고치거나 <b>멈춤</b> · 지우기를 해요. 자동으로 적힌 기록도 고치거나 지울 수 있고, 지운 기록은 다시 적지 않아요. <b>📑 연간 결산 보고서</b>(재정 맨 위 카드의 버튼): 한 해의 수입 · 지출 · 남은 돈 · 헌금(수입 대비 %, 십일조 %) · 저축 · 고정 지출 요약, <b>작년과 비교</b>(▲▼ %), 달마다 표(지출이 가장 많은 달 색칠 · 합계 · 한 달 평균), 분류별 지출 · 헌금 내역 · 분류별 수입 · 결제 방법별 지출, 저축 목표 · 헌금 목표 달성을 한 장에 모아 보여 줘요. ‹ ›로 해를 바꾸고, <b>🖨 인쇄 · PDF</b>(인쇄 창에서 “PDF로 저장”)와 <b>📤 이 해 엑셀(CSV)</b>로 남겨요. <b>🧾 영수증 사진</b>: 기록을 쓰거나 고칠 때 <b>📷 찍기</b> · <b>🖼 고르기</b>로 영수증 사진을 붙여요(여러 장). 사진을 누르면 크게 보이고 ✕로 지워요. 사진이 있는 기록은 내역에 🧾가 보여요. 사진은 이 기기에만 두고 백업 파일에 함께 들어가요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
-    <ul><li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
+    <ul><li>이 카드는 <b>📚 묵상 서재</b> 맨 위 <b>스펄전 『아침과 저녁』</b>에 있어요(첫 화면 <b>스펄전 아침 · 저녁 묵상</b> 줄을 눌러 열어요).</li>
+      <li>오전 4시 ~ 오후 6시에는 <b>☀️ 아침 말씀</b>, 그 밖의 시간에는 <b>🌙 저녁 말씀</b>이 자동으로 보여요. 위쪽 탭으로 바꿔 볼 수 있어요.</li>
       <li>말씀은 <b>스펄전 『아침과 저녁』</b>에서 그날 아침 · 저녁 묵상의 본문 구절이에요. 날짜를 옮기면 그날의 말씀이 나와요.</li>
       <li><b>📖 성경에서 열기</b>: 그 구절이 있는 장을 열어 앞뒤 문맥을 읽어요.</li>
       <li><b>말씀 글자를 누르면</b> 스펄전 『아침과 저녁』 그날의 묵상 원문 사이트(BibleGateway)가 열려요. 크롬 ⋮ › 번역으로 한국어로 볼 수 있어요.</li>
@@ -4367,9 +4384,9 @@ function guideHTML(){
       <li><b>⚙️ 표시 설정 (켜고 끄기)</b>: 달력 아래나 ⚙️ 설정 › 📅 달력에서 <b>공휴일 · 교회력 · 음력 · 날짜 메모</b>를 하나씩 켜고 꺼요. 메모를 꺼도 적어 둔 메모는 지워지지 않아요.</li>
       <li>날짜 메모(글 · 손글씨 · 음성)도 <b>백업</b> 파일에 함께 들어가요.</li></ul>
     <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
-    <ul><li>말씀 카드 맨 아래 <b>📚 신앙고전 · 명설교</b> 버튼이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
+    <ul><li>첫 화면 <b>스펄전 아침 · 저녁 묵상</b> 줄이나 맨 윗줄 <b>말씀 › 📚 묵상 서재</b>에서 열어요.</li>
       <li><b>절기 묵상</b>: 대림절 · 성탄절 · 사순절 · 고난주간 · 부활절 · 성령강림절 설교를 모아 두었어요. 날짜를 보고 지금 절기를 맨 위에 펼쳐 보여 줘요. (부활절 날짜는 해마다 자동 계산)</li>
-      <li><b>오늘의 스펄전</b>: 스펄전의 『아침과 저녁』 그날의 묵상과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
+      <li><b>스펄전 『아침과 저녁』</b>: 맨 위에 그날의 <b>아침 · 저녁 말씀 카드</b>가 있어요(아래 ‘아침 · 저녁 말씀’ 참고 — ‹ › 로 날짜, 탭으로 아침 · 저녁을 바꾸고, 📖 성경에서 열기 · ✍️ 묵상 기록). 그 아래에 『아침과 저녁』 그날의 묵상 원문과, 날마다 한 편씩 읽는 스펄전 설교가 있어요. 날짜를 옮기면 그날 것으로 바뀌어요.</li>
       <li><b>교회사의 명설교 · 신앙 고전</b>: 조나단 에드워즈, 존 웨슬리, 스펄전, D. L. 무디, 존 칼빈, 마르틴 루터, 조지 휫필드, 존 번연, 존 오웬, 리처드 십스, 리처드 백스터, 토마스 왓슨, 존 녹스, 조지 뮬러, 마틴 로이드 존스, 맥체인, 요한 크리소스톰의 설교, 본회퍼의 글과 『주님은 나의 최고봉』, 『천로역정』, 『그리스도를 본받아』, 『고백록』, 『그리스도 안에 거하라』, 『기독교 강요』가 있어요.</li>
       <li>항목마다 <b>🔗 원문 사이트로 가기</b>를 누르면 영어 원문 사이트가 열려요. 한국어로 읽으려면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르세요.</li></ul>`)}
   ${sec('✍️','기록하기 (공통)',`
@@ -4830,7 +4847,7 @@ document.addEventListener('click', async e => {
   const a=t.dataset.a, v=t.dataset.v||'';
   switch(a){
     case 'menu': S.menu = S.menu===v ? null : v; renderMenu(); break;
-    case 'mev': S.mev = v; render(); break;
+    case 'mev': S.mev = v; render(); libRe(); break;
     case 'mmv': S.mmi = +v||0; render(); break;
     case 'cal': CAL.pick=0; openCal(v||S.date); break;
     case 'gp': gpOpen(v); break;
@@ -4864,16 +4881,16 @@ document.addEventListener('click', async e => {
     case 'mmndel': if(!MMED || !confirm(HUB.en?'Delete this meditation?':'이 묵상 기록을 지울까요?')) break; HUB.memo.delNote(MMED.i, +v); mmMedRe(); render(); break;
     case 'mmnold': { const r=RECS.find(x=>x.id===v); if(r){ MMED=null; closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
     case 'mmnrev': { const i=MMED&&MMED.i; MMED=null; closeSheet(); setTimeout(()=>HUB.memo.open(i,1),350); break; }
-    case 'mevopen': HUB.showApp('bible'); HUB.bible.open(v); break;
+    case 'mevopen': if(LIBOPEN) closeSheet(); HUB.showApp('bible'); HUB.bible.open(v); break;
     case 'spg': openSite(SPG(S.date)); break;
     case 'lib': openLib(); break;
     case 'libgo': openSite(v); break;
-    case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; openEditor(r, true); break; }
+    case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; if(LIBOPEN){ closeSheet(); setTimeout(()=>openEditor(r, true),350); } else openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
     case 'diarytoday': { const ex=has(today(),'diary')[0]; openEditor(ex || newRec('diary','',today()), !ex); break; }
     case 'tab': if(v==='bible'){ HUB.showApp('bible'); break; } if(v==='wheel'){ wheelPop(); break; } if(v==='word') S.sub.word='all';   /* 아래 📖 말씀 탭은 늘 '전체'부터 */
       S.tab=v; S.q=''; window.scrollTo(0,0); render(); break;
-    case 'day': S.date=addDays(S.date, +v); S.wk=0; S.mmi=null; render(); break;
+    case 'day': S.date=addDays(S.date, +v); S.wk=0; S.mmi=null; render(); libRe(); break;
     case 'wk': weekShift(+v); break;
     case 'goto': S.date=v; S.wk=0; render(); break;
     case 'quick': { const [c,s]=v.split('|'); if(c==='word'&&s==='memo'){ HUB.showApp('memo'); break; } if(s){ const ex=has(S.date,c,s)[0]; if(ex){ openEditor(ex); break; } } openEditor(newRec(c,s,S.date), true); break; }
