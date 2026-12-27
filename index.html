@@ -150,7 +150,16 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .mnedit .chip.mng{border-color:#c9b3ea}
 #appNote nav button span{font-size:21px;filter:grayscale(1);opacity:.55}
 #appNote nav button.on{color:var(--navy);font-weight:800}
-#appNote nav button.on span,#appNote nav button[data-v="bible"] span{filter:none;opacity:1}   /* 📜 성경은 늘 컬러로 */
+#appNote nav button.on span,#appNote nav button[data-v="bible"] span{filter:none;opacity:1}
+/* 아랫줄 앱 바꾸기 단추 ‖ 메뉴 */
+#appNote nav .navsep,#appBible nav.tabs .navsep{flex:none;align-self:center;width:5px;height:30px;border-left:1.5px solid rgba(0,0,0,.18);border-right:1.5px solid rgba(0,0,0,.18);margin:0 3px}
+#appNote nav button.apsw,#appBible nav.tabs button.apsw{flex:1.05;position:relative;font-weight:800}
+#appNote nav button.apsw{color:#8a5a12}
+#appNote nav button.apsw>span{background:linear-gradient(135deg,#f6ead0,#ecd9ae)}
+#appBible nav.tabs button.apsw{color:#1f3a5f}
+#appBible nav.tabs button.apsw b{background:#dfe6f0;border-radius:99px;width:46px;height:24px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+#appNote nav button.apsw em,#appBible nav.tabs button.apsw em{position:absolute;top:1px;right:calc(50% - 30px);font-style:normal;font-size:10px;font-weight:800;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);color:inherit;display:flex;align-items:center;justify-content:center}
+#appNote nav button.apsw em svg,#appBible nav.tabs button.apsw em svg{width:10px;height:10px}   /* 📜 성경은 늘 컬러로 */
 #appNote .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
 #appNote .row{display:flex;align-items:center;gap:8px}
 #appNote .between{justify-content:space-between}
@@ -1576,7 +1585,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.228',
+  version:'2.3.229',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2357,7 +2366,7 @@ HUB.t = (s, kind) => {
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
 <nav class="tabs">
-  <button data-tab="note"><b>🏠</b>홈</button>
+  <button data-tab="note" class="apsw"><b>🏠</b>오늘<em><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M9.5 2.5 12 5 9.5 7.5M13 11H4M6.5 8.5 4 11l2.5 2.5"/></svg></em></button><i class="navsep" aria-hidden="true"></i>
   <button data-tab="vReader" class="on"><b>📜</b>성경</button>
   <button data-tab="vCmp"><b>🔀</b>대조</button>
   <button data-tab="cmt"><b>📚</b>주석</button>
@@ -2446,7 +2455,7 @@ function linkPrev(t){             // 🔗 유튜브는 미리보기 그림, 다�
     let h=u; try{ h=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
     return `<a class="lk" ${a}>🔗 ${esc(h)}</a>`; }).join(''); }
 const HINT = {};   // 💡 기록 화면 설명은 모두 뺐어요
-const TABS = [['today','🏠','오늘'],['bible','📜','성경'],['wheel','','제자삶'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];   /* 말씀 · 기도 · 교제 · 증거 · 양육은 🛞 제자삶에서 골라요 */
+const TABS = [['today','🏠','오늘'],['wheel','','제자삶'],['diary','📔','일기'],['reading','📚','독서'],['money','💰','재정']];   /* 말씀 · 기도 · 교제 · 증거 · 양육은 🛞 제자삶에서 골라요 */
 const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witness','증거'],['disciple','양육'],['diary','일기장'],['reading','독서']];
 
 /* ========= 유틸 ========= */
@@ -2497,7 +2506,8 @@ try { Object.assign(S.sub, JSON.parse(localStorage.getItem('bn-sub')||'{}')); } 
 
 /* ========= 화면: 공통 ========= */
 function render(){
-  $('#nav').innerHTML = TABS.map(([k,i,n]) => { const on=S.tab===k||(k==='wheel'&&WHEEL_TABS.includes(S.tab)), C=k==='wheel'&&on?CATS[S.tab]:null;
+  /* 아랫줄: 맨 왼쪽은 앱 바꾸기(📜 성경 앱으로) ‖ 그 옆은 제자삶 앱 메뉴 */
+  $('#nav').innerHTML = `<button data-a="tab" data-v="bible" class="apsw"><span>📜</span>${HUB.en?'Bible':'성경'}<em><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M9.5 2.5 12 5 9.5 7.5M13 11H4M6.5 8.5 4 11l2.5 2.5"/></svg></em></button><i class="navsep" aria-hidden="true"></i>` + TABS.map(([k,i,n]) => { const on=S.tab===k||(k==='wheel'&&WHEEL_TABS.includes(S.tab)), C=k==='wheel'&&on?CATS[S.tab]:null;
     return `<button data-a="tab" data-v="${k}" class="${on?'on':''}${k==='wheel'?' wtab':''}"><span>${k==='wheel'?wheelIcon():i}</span>${n}${C?`<em class="wcur" style="background:${C.color}">${C.icon}</em>`:''}</button>`; }).join('');
   renderMenu();
   $('#main').classList.toggle('tday', S.tab==='today');
@@ -3995,7 +4005,8 @@ function guideHTML_EN(back){
       <li><b>📤 Share</b>: send it straight to another app with the phone’s share sheet. <b>✏️ Open</b> opens the entry to edit.</li>
       <li>You can edit the text there before sending — the saved entry doesn’t change.</li></ul>
     <h4>Bottom tabs</h4>
-    🏠 Today · 📜 Bible · 🛞 Disciple life · 📔 Journal · 📚 Reading · 💰 Finances — jump straight to each area. Everything for an area is gathered on its page.
+    <b>📜 Bible ⇄</b> ‖ 🏠 Today · 🛞 Disciple life · 📔 Journal · 📚 Reading · 💰 Finances — the menus right of ‖ jump straight to each area. Everything for an area is gathered on its page.
+    <ul><li><b>App switch button</b> (far left): switches between the two apps. <b>📜 Bible ⇄</b> opens the Bible app, and the bottom bar becomes <b>🏠 Today ⇄</b> ‖ 📜 Bible · 🔀 Compare · 📚 Commentary · 📅 Plan · 🎵 Hymns · ⚙︎ Settings. Tap <b>🏠 Today ⇄</b> to come back to the Disciple life app (Today).</li></ul>
     <ul><li><b>🛞 Disciple life</b>: tap it and a wheel opens with <b>Christ</b> at the hub and <b>📖 Word · 🙏 Prayer · 🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b> around it — tap one to go there. Tap <b>✝️ Christ</b> in the middle, or outside, to close it and stay where you were. <b>🎯 OAT&amp;TO</b> at the top right opens your growth plan (OAT · TO) right away. While you’re in one of them, its icon shows as a small badge on the tab.</li>
       <li><b>📖 Word</b>: All · Reading · Listening · Study · Memory · Meditation, + New entry, 📒 View entries, and shortcuts 📜 Read the Bible · 📅 Today's plan · 🃏 Scripture memory review · 📚 Meditation library</li>
       <li><b>🙏 Prayer</b>: ✍️ Write a prayer, 📒 View entries</li>
@@ -4208,7 +4219,7 @@ function guideHTML_EN(back){
           <li>The top of the Compare screen shows what you're comparing (e.g. <b>🔀 WEB · KJV · KRV</b>). Tap <b>✎ Choose</b> next to it — or tap the <b>🔀 Compare</b> tab again — to add or remove translations.</li>
           <li>Your choices are remembered. If you haven't picked any yet, tapping 🔀 Compare opens the window for you.</li></ul></li>
       <li><b>Reading settings</b>: text size · line spacing · verse spacing · font (7 choices). Check the preview below, or <b>reset to defaults</b>.</li>
-      <li>Tap the <b>🏠 Home</b> tab at the bottom to return to the Basic Life home screen.</li></ul>`)}
+      <li>Tap <b>🏠 Today ⇄</b> at the far left of the bottom bar to go back to the Disciple life app (Today). The menus right of <b>‖</b> are the Bible app’s.</li></ul>`)}
   ${sec('📥','Import a Bible (e-Sword · theWord · txt)',`
     Bring in other translations from a file, then read, search and record them in the Bible screen.
     <h4>How to import</h4>
@@ -4369,7 +4380,8 @@ function guideHTML(){
       <li><b>📤 공유</b>: 폰의 공유 창으로 다른 앱에 바로 보내요. <b>✏️ 열기</b>는 그 기록을 열어 고쳐요.</li>
       <li>창 안의 글은 보내기 전에 고쳐도 돼요. 저장한 기록은 바뀌지 않아요.</li></ul>
     <h4>아래 탭</h4>
-    🏠 오늘 · 📜 성경 · 🛞 제자삶 · 📔 일기 · 📚 독서 · 💰 재정 — 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
+    <b>📜 성경 ⇄</b> ‖ 🏠 오늘 · 🛞 제자삶 · 📔 일기 · 📚 독서 · 💰 재정 — ‖ 오른쪽 메뉴는 분야별 기록 화면으로 바로 가요. 분야마다 할 일을 그 화면에 모아 두었어요.
+    <ul><li><b>맨 왼쪽 앱 바꾸기 단추</b>: 아랫줄 맨 왼쪽 단추로 두 앱을 오가요. 여기서 <b>📜 성경 ⇄</b>을 누르면 성경 앱으로 가고, 아랫줄이 <b>🏠 오늘 ⇄</b> ‖ 📜 성경 · 🔀 대조 · 📚 주석 · 📅 읽기표 · 🎵 찬송가 · ⚙︎ 설정으로 바뀌어요. 거기서 <b>🏠 오늘 ⇄</b>을 다시 누르면 제자삶 앱(오늘 화면)으로 돌아와요.</li></ul>
     <ul><li><b>🛞 제자삶</b>: 누르면 <b>그리스도</b>를 중심(바퀴 축)으로 <b>📖 말씀 · 🙏 기도 · 🤝 교제 · 🕊️ 증거 · 🌱 양육</b>이 바퀴 모양으로 떠요. 하나를 누르면 그 화면으로 가요. 가운데 <b>✝️ 그리스도</b>나 바깥을 누르면 원래 화면 그대로 닫혀요. 오른쪽 위 <b>🎯 OAT&amp;TO</b>를 누르면 나의 성장 계획(OAT · TO)이 바로 열려요. 그 다섯 화면 중 하나를 보는 동안에는 탭 위에 그 아이콘이 작게 보여요.</li>
       <li><b>📖 말씀</b>: 전체 · 읽기 · 듣기 · 공부 · 암송 · 묵상, + 새 기록, 📒 기록 보기, 그리고 바로가기 📜 성경 읽기 · 📅 오늘 읽기표 · 🃏 성경암송 복습 · 📚 묵상 서재</li>
       <li><b>🙏 기도</b>: ✍️ 기도 노트 작성, 📒 기록 보기</li>
@@ -4584,7 +4596,7 @@ function guideHTML(){
           <li>대조 화면 맨 위에 <b>🔀 개역한글 · KJV · WEB</b>처럼 함께 보는 역본이 나와요. 옆의 <b>✎ 역본 고르기</b>를 누르거나, 대조 화면에서 <b>🔀 대조</b> 탭을 한 번 더 누르면 역본을 넣고 뺄 수 있어요.</li>
           <li>고른 것은 다음에도 그대로예요. 아직 고른 역본이 없으면 🔀 대조 탭을 누를 때 고르는 창이 열려요.</li></ul></li>
       <li><b>읽기 설정</b>: 글자 크기 · 줄 간격 · 절 사이 간격 · 글꼴(명조 · 바탕 · 고딕 등 7가지). 아래 미리보기로 바로 확인하고, <b>기본값으로 되돌리기</b>도 있어요.</li>
-      <li>아래 <b>🏠 홈</b> 탭을 누르면 베이식 Life 첫 화면으로 돌아와요.</li></ul>`)}
+      <li>아랫줄 맨 왼쪽 <b>🏠 오늘 ⇄</b> 단추를 누르면 제자삶 앱 오늘 화면으로 돌아와요. 그 옆 <b>‖</b> 오른쪽이 성경 앱 메뉴예요.</li></ul>`)}
   ${sec('📥','성경책 가져오기 (e-Sword · theWord · txt)',`
     다른 번역본을 파일로 가져와 성경 화면에서 읽고, 찾고, 녹음할 수 있어요.
     <h4>가져오는 법</h4>
