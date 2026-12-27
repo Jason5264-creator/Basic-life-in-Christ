@@ -1563,7 +1563,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.223',
+  version:'2.3.224',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2752,7 +2752,8 @@ function memoDayHTML(d){
   const v=P.vs[ix], M=two ? ix===0 : mevAuto()==='m', en=HUB.en, w=ix;
   const res=HUB.bible && HUB.bible.ready() && HUB.bible.refText(mmRef(v.r), true);
   let txt=v.ko, tr='';
-  if(en){ const t=v.en || (res && res.text); if(t){ txt=t; if(!v.en && res && res.tr) tr=res.tr; } }
+  if(v.vt){ txt=v.vt; tr=v.vn; }   // 📖 암송 버전으로 고른 성경
+  else if(en){ const t=v.en || (res && res.text); if(t){ txt=t; if(!v.en && res && res.tr) tr=res.tr; } }
   const lab=res && res.label ? res.label : v.r;
   const W=String(txt).split(/\s+/).filter(Boolean), hs=n=>(n*2654435761)%4093;
   const nh=0;   // 첫 화면 카드는 보이기 · 가리기 단추 없이 모두 보여요 (낱말을 누르면 그것만 가려요)
@@ -4027,7 +4028,7 @@ function guideHTML_EN(back){
     <h4>🃏 Scripture memory review (60 · 180 · My verses)</h4>
     Open it from the bottom <b>📖 Word</b> tab › <b>🃏 Scripture memory review</b> (or the <b>Scripture memory review</b> card under Memory). Pick <b>60 · 180 · My verses</b> at the top; verses you collect with 🧠 Learn in the Bible are under <b>My verses</b>.
     <ul><li><b>📱 Standalone memory-review app</b>: for people who only want memory review without Basic Life, open <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> and add it to the home screen (or tap <b>📱 Open separately</b> at the top of the memory screen). Each person adds their own verses on their own device. Its screen can be in <b>English</b> (NIV first), and you can add <b>other Bible versions</b> such as ESV or KJV and memorize in them (ℹ️ Help · settings in that app). On the same phone and browser it shares records with Basic Life; use <b>Backup · restore</b> to move to another device.</li>
-    <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it (Korean (KRV) · NIV, plus versions you added in the separate memory app). <b>A− A+</b> change the text size. Both screens share these choices.</li>
+    <li><b>📖 Version · Also show</b>: choose the version to memorize and a second one to show under it — Korean (your installed NKRV, or the built-in KRV) · NIV, <b>the Bibles built into the app</b> (KJV · WEB · Bengali IRV …) and <b>Bibles you imported</b>, plus versions you added in the separate memory app. Pick a Bible and the verse text is taken from it (loaded once the first time), and the home <b>🃏 Today’s verse</b> card uses it too. <b>A− A+</b> change the text size. Both screens share these choices.</li>
     <li><b>🎙 Recite</b> (recite aloud with eyes closed and check): tap the button next to 👁 Show · 🙈 Hide at the top of the card, then <b>Start</b> — you hear a beep. Close your eyes and recite the text aloud; when you stop for about 5 seconds a double beep ends it (or tap the screen). You then see the words you got right (green), partly wrong (orange) and missed (red), with a score. It checks against the first text shown on the card (Korean or NIV) and ignores spacing and punctuation. No recording is made, but speech recognition needs the internet.</li>
     <li><b>Mind map</b> (the branch-shaped button before ⚙️ Plan in the 📖 Today · 📅 Review row): the 60 · 180 verses as branches — <b>category → section → topic → verse</b>. Tap a branch to expand or collapse it; tap a verse to see its text, with <b>🙈 Hide</b> (hides the text and reference; tap a hidden part to show or hide it, or rub it with your finger to reveal just the words you rub) or <b>🌙 Meditate</b> (meditation mode). Drag to move, pinch to zoom (mouse wheel on a computer). Same as the memory app.</li>
     <li><b>🌙 Meditate</b> (next to 🎙 Recite): the screen goes dark and shows just the verse and its reference, small. <b>Tap for the next verse</b>, <b>double-tap to close</b>; swipe for the previous or next verse (on a computer, move the mouse to the left or right edge and click the <b>‹ ›</b> that appear, or use the ← → keys); pinch (or use the mouse wheel) to resize the text. The small hint at the bottom stays on screen until you’re used to it (the first 15 times). Choose the background, text size and <b>Hide status and navigation bars</b> (Android only, not iPhone) in <b>⋮ More menu › 🌙 Meditation mode</b>.</li>
@@ -4398,7 +4399,7 @@ function guideHTML(){
     <h4>🃏 성경암송 복습 (60 · 180구절 · 내 구절)</h4>
     아래 <b>📖 말씀</b> 탭의 <b>🃏 성경암송 복습</b>(암송 칸에서는 <b>성경암송 복습</b> 카드)으로 열어요. 위쪽 <b>60구절 · 180구절 · 내 구절</b>로 고르고, 성경에서 🧠 암송으로 모은 구절은 <b>내 구절</b>에 있어요.
     <ul><li><b>📱 따로 쓰는 암송 복습 앱</b>: 베이식 Life 없이 암송 복습만 쓰려는 분은 <b>https://jason5264-creator.github.io/Basic-life-in-Christ/memo/</b> 를 열고 홈 화면에 추가하세요(암송 화면 위쪽 <b>📱 따로 열기</b>로도 열려요). 각자 자기 기기에 내 구절을 추가하고 복습해요. 화면을 <b>영어</b>로 바꿀 수 있고(영어면 NIV가 먼저), ESV · KJV 같은 <b>다른 성경 버전</b>을 추가해 그 본문으로 외울 수도 있어요(앱의 ℹ️ 도움말 · 설정). 같은 폰 · 같은 브라우저라면 베이식 Life의 암송 기록과 함께 쓰고, 다른 기기로 옮길 때는 <b>백업·복원</b>을 써요.</li>
-    <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요(한국어 · NIV, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전). <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
+    <li><b>📖 암송 버전 · 함께 보기</b>: 외울 버전과 그 아래 함께 볼 버전을 골라요 — 한국어(설치한 개역개정, 없으면 개역한글) · NIV, <b>앱에 들어 있는 성경</b>(KJV · WEB · 방글라 IRV …)과 <b>내가 가져온(설치한) 성경</b>, 그리고 따로 쓰는 암송 복습 앱에서 추가한 버전. 성경을 고르면 그 성경에서 구절 본문을 찾아 보여 주고(처음 고를 때 한 번 읽어 와요), 첫 화면 <b>🃏 오늘의 암송</b> 카드도 그 버전으로 보여요. <b>가− 가+</b>로 글자 크기를 바꿔요. 고른 버전은 암송 복습 앱과 함께 써요.</li>
     <li><b>🎙 눈감고 암송</b>: 카드 위쪽 👁 보이기 · 🙈 가리기 옆 단추를 누르고 <b>시작</b>을 누르면 “삐” 소리가 나요. 눈을 감고 본문을 소리 내어 외우고, 다 말한 뒤 5초쯤 조용하면 “삐삐” 하고 끝나요(화면을 눌러도 끝나요). 그러면 본문에 맞은 낱말(초록) · 조금 틀린 낱말(주황) · 빠뜨린 낱말(빨강)과 점수가 보여요. 카드에 처음 보이는 본문(한국어 또는 NIV)과 견주고, 띄어쓰기 · 문장부호는 따지지 않아요. 녹음 파일은 만들지 않지만 음성 인식에는 인터넷이 필요해요.</li>
     <li><b>마인드맵</b>(맨 위 📖 오늘 구절 · 📅 복습 줄의 ⚙️ 계획 앞, 가지 모양 단추): 60구절 · 180구절이 <b>분류 → 소분류 → 주제 → 구절</b> 가지로 한눈에 보여요. 가지를 누르면 펼쳐지고 다시 누르면 접혀요. 구절을 누르면 본문이 올라오고, <b>🙈 가리기</b>(본문과 구절 주소를 가려요. 가려진 곳을 톡 치면 보였다 가려지고, 손가락으로 문지르면 문지른 낱말만 드러나요)나 <b>🌙 묵상</b>(묵상 모드)을 고를 수 있어요. 끌어서 움직이고 두 손가락으로 확대해요(컴퓨터는 마우스 휠). 암송 복습 앱과 똑같아요.</li>
     <li><b>🌙 묵상</b>(🎙 눈감고 암송 옆): 화면이 어두워지고 말씀과 그 아래 구절 주소만 작게 보여요. <b>톡 치면 다음 구절</b>, <b>톡톡 두 번 치면 닫혀요</b>. 옆으로 밀면 이전 · 다음 구절로 바뀌어요(컴퓨터는 화면 왼쪽 · 오른쪽 가장자리로 마우스를 가져가면 나오는 <b>‹ ›</b>나 키보드 ← →). 두 손가락으로 벌리거나 오므리면 글자가 커지고 작아져요(컴퓨터는 마우스 휠). 아래 작은 사용법은 익숙해질 때까지(처음 15번 열 때) 계속 보여요. 바탕색 · 글자 크기 · <b>시계 줄 · 홈 버튼 줄 숨기기</b>는 <b>⋮ 추가 메뉴 › 🌙 묵상 모드 설정</b>에서 골라요. 숨기기는 안드로이드에서 돼요(아이폰은 지원하지 않아요).</li>
@@ -9317,8 +9318,16 @@ async function sendToNote(k){
 }
 const MV_KEYS=['mv-mdhint','mv-mycmt','mv-bmdvoice','mv-mdread','mv-vmk','mv-vmka','mv-vmkuc','mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-chx','mv-planview','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
+const TRC={}, trcBusy={};   // 🧠 암송 버전으로 고른 성경: 처음 쓸 때 한 번 읽어 두어요
+async function trcLoad(id){ if(TRC[id]||trcBusy[id]) return; trcBusy[id]=1;
+  try{ let B=await idbGet('tr:'+id); if(!B&&BUILTIN_TR[id]) B=await fetchBuiltin(id); if(B){ fixTags(B); TRC[id]=B; if(HUB.memoRefresh) HUB.memoRefresh(); if(HUB.note) HUB.note.refresh(); } }catch(e){} trcBusy[id]=0; }
 HUB.bible={
   ready:()=>!!BASE,
+  /* 암송 버전으로 고를 수 있는 성경: 앱에 든 것 + 내가 가져온 것 (설치한 개역개정은 기본 한국어 자리에서 쓰므로 빼요) */
+  trList(){ const nk=nkId(); return [...(nk?[{id:'krv',name:trName('krv')}]:[]),...Object.keys(BUILTIN_TR).map(id=>({id,name:trName(id)})),...TRS.filter(t=>t.id!==nk).map(t=>({id:t.id,name:t.name}))]; },
+  trName:id=>trName(id),
+  trText(raw,id){ const B=id==='krv'?BASE:id===TRID?BIBLE:id===HOME_KO_ID?HOME_KO:TRC[id]; if(!B){ trcLoad(id); return ''; }
+    const r=refParse(raw); if(!r||!r.v) return ''; const vs=versesIn(r.b,r.c,r.v,r.ve||r.v,B); const t=vs.map(x=>cleanT(x[1])).filter((x,i,a)=>x&&a.indexOf(x)===i).join(' ').trim(); return /^\(?없음\)?$/.test(t)?'':t; },
   nkName:()=>HOME_KO?trName(HOME_KO_ID):'',
   nkText(raw){ if(!HOME_KO) return ''; const r=refParse(raw); if(!r||!r.v) return ''; const vs=versesIn(r.b,r.c,r.v,r.ve||r.v,HOME_KO); const t=vs.map(x=>cleanT(x[1])).join(' ').trim(); return /^\(?없음\)?$/.test(t)?'':t; },
   parse:refParse,
@@ -9907,8 +9916,9 @@ function plp(){const src=plSrc(),gs=plGs(),pace=plPace(),G=HUB.memo.groups(src),
 /* ── 성경 버전 — 암송 복습 앱과 같은 설정을 함께 써요 ──
    한국어(설치한 개역개정 파일, 없으면 앱에 든 개역한글)와 NIV는 기본, 그 밖의 버전은 암송 복습 앱에서 이름을 정해 구절마다 적어 둬요. w61 = {버전 이름:{구절 번호:본문}}, vs61 = {v1:암송 버전, v2:함께 보기} */
 let MW={};try{MW=JSON.parse(localStorage.getItem('w61')||'{}')||{}}catch(e){}
-const MVK='KRV',MVN='NIV',mvers=()=>[MVK,MVN,...Object.keys(MW)],mvname=k=>k==MVK?PT(HUB.bible&&HUB.bible.nkName&&HUB.bible.nkName()?'개역개정':'개역한글',HUB.bible&&HUB.bible.nkName&&HUB.bible.nkName()?'Korean (NKRV)':'Korean (KRV)'):k;
-function mvtx(v,k){return k==MVK?tv(v):k==MVN?en(v):((MW[k]||{})[v.i]||'')}
+const MVK='KRV',MVN='NIV',mvTr=()=>(HUB.bible&&HUB.bible.trList?HUB.bible.trList():[]).map(t=>'tr:'+t.id),mvers=()=>[MVK,MVN,...mvTr(),...Object.keys(MW)],mvname=k=>k.startsWith('tr:')?(HUB.bible?HUB.bible.trName(k.slice(3)):k.slice(3)):k==MVK?PT(HUB.bible&&HUB.bible.nkName&&HUB.bible.nkName()?'개역개정':'개역한글',HUB.bible&&HUB.bible.nkName&&HUB.bible.nkName()?'Korean (NKRV)':'Korean (KRV)'):k;
+const mvRef=r=>String(r).replace(/(\d+),(\d+)$/,(m,a,b)=>+b===+a+1?a+'-'+b:m);
+function mvtx(v,k){return k==MVK?tv(v):k==MVN?en(v):k.startsWith('tr:')?((HUB.bible&&HUB.bible.trText(mvRef(v.r),k.slice(3)))||''):((MW[k]||{})[v.i]||'')}
 let MVS=null;try{MVS=JSON.parse(localStorage.getItem('vs61')||'null')}catch(e){}
 if(!MVS||!MVS.v1){let l=null;try{l=localStorage.getItem('mv-memolang')}catch(e){}   // 예전 '본문' 고르기(0 한국어 · 1 영어 · 2 함께)를 이어받아요
   MVS=l=='0'?{v1:MVK,v2:''}:l=='1'?{v1:MVN,v2:''}:l=='2'?{v1:MVK,v2:MVN}:{v1:HUB.en?MVN:MVK,v2:HUB.en?'':MVN}}
@@ -9924,7 +9934,7 @@ function mtxs(v){const def=HUB.en?MVN:MVK,a=[];
   return a}
 function mfsStep(d){const app=document.getElementById('appMemo');let f=+localStorage.getItem('mv-memofs');if(!(f>=14&&f<=40))f=18;f=Math.min(40,Math.max(14,f+d));
   try{localStorage.setItem('mv-memofs',f)}catch(e){}app.style.setProperty('--mfs',f+'px')}
-function vrow(){mvLoad();const o=(sel,none)=>(none?`<option value="">${PT('없음','None')}</option>`:'')+mvers().map(k=>`<option value="${he(k).replace(/"/g,'&quot;')}"${k==sel?' selected':''}>${he(k==MVK&&HUB.en?'KRV':mvname(k))}</option>`).join('');
+function vrow(){mvLoad();const o=(sel,none)=>(none?`<option value="">${PT('없음','None')}</option>`:'')+mvers().map(k=>`<option value="${he(k).replace(/"/g,'&quot;')}"${k==sel?' selected':''}>${he(k==MVK&&HUB.en?'KRV':(n=>(n.match(/\(([^()]+)\)\s*$/)||[])[1]||n)(mvname(k)))}</option>`).join('');
   return `<div class="vrow" data-noi18n><label><i class="ve">📖</i> ${PT('암송 버전','Version')} <select onchange="MVS.v1=this.value;msvs();R()">${o(MVS.v1)}</select></label><label>${PT('함께 보기','Also show')} <select onchange="MVS.v2=this.value;msvs();R()">${o(MVS.v2,1)}</select></label><span class="fsb"><button onclick="mfsStep(-2)" aria-label="${PT('글자 작게','Smaller text')}">${PT('가','A')}−</button><button onclick="mfsStep(2)" aria-label="${PT('글자 크게','Larger text')}">${PT('가','A')}+</button></span></div>`}
 /* 본문 그리기: 두 개를 보이거나 다른 버전으로 대신 보일 때는 버전 이름을 붙여요 */
 function bd(v,b){const a=mtxs(v),lab=a.length>1||(a[0]&&a[0][2]);
@@ -9968,7 +9978,7 @@ HUB.memo={
     const k=x=>{const i=go.indexOf(x.g);return i<0?1e6+A.indexOf(x):i};return A.slice().sort((a,b)=>k(a)-k(b))},
   planList(src,gs){const base=this.list(src);return this.planGroups(src,gs).flatMap(x=>base.filter(v=>mmG(v)==x.g))},
   groups(src){const m=new Map();for(const v of this.list(src)){const g=mmG(v);if(!m.has(g))m.set(g,{g,name:mmGN(v),n:0});m.get(g).n++}return [...m.values()]},
-  info(v,L){return {i:v.i,r:v.r,t:v.t,code:v.code,sec:sec(v),sr:v.sr,ko:tv(v),en:en(v),done:!!M[v.i],no:L.indexOf(v)+1,total:L.length}},
+  info(v,L){const a=mtxs(v)[0],dflt=HUB.en?MVN:MVK,pick=a&&MVS.v1!=dflt&&!a[2]?{vt:a[1],vn:mvname(a[0])}:{};return {...pick,i:v.i,r:v.r,t:v.t,code:v.code,sec:sec(v),sr:v.sr,ko:tv(v),en:en(v),done:!!M[v.i],no:L.indexOf(v)+1,total:L.length}},
   pick(d,src,start){const L=this.list(src),len=L.length;if(!len)return null;const n=Math.ceil(len/2);
     const k=((Math.round((new Date(d+'T00:00')-new Date((start||'2026-12-11')+'T00:00'))/864e5)%n)+n)%n;
     return [L[2*k%len],L[(2*k+1)%len]].map(v=>this.info(v,L))},
