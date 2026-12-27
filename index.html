@@ -1576,7 +1576,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.226',
+  version:'2.3.227',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -5240,7 +5240,7 @@ function cleanMyB(t){           // MyBible
   return ['',tidy(t)];
 }
 function newBooks(){ const books=BOOKS.map(()=>[]); let count=0; const seen=new Set();
-  const put=(b,c,v,t,h)=>{ if(b<0||b>65||!c||!v||!t) return; const k=b+'.'+c+'.'+v; if(seen.has(k)) return; seen.add(k); const ch=books[b][c-1]||(books[b][c-1]=[]); ch.push(h?[v,t,h]:[v,t]); count++; };
+  const put=(b,c,v,t,h,ve)=>{ if(b<0||b>65||!c||!v||!t) return; const k=b+'.'+c+'.'+v; if(seen.has(k)) return; seen.add(k); const ch=books[b][c-1]||(books[b][c-1]=[]); ch.push(ve>v?[v,t,h||'',ve]:h?[v,t,h]:[v,t]); count++; };   // ve: 두 절을 한 절로 묶은 끝 절 (신6:18-19)
   const done=(fmt,title)=>{ books.forEach(bk=>{ for(let i=0;i<bk.length;i++){ if(!bk[i]) bk[i]=[]; else bk[i].sort((a,b)=>a[0]-b[0]); } }); return {books,count,missing:BOOKS.filter((b,i)=>!books[i].length).map(b=>b.ko),fmt,title}; };
   return {put,done}; }
 function parseTheWord(text,part){
@@ -5333,7 +5333,8 @@ function parseTabbed(text){                 // 책 [탭] 장 [탭] 절 [탭] 본
     let b=/^\d+$/.test(c[0].trim())?+c[0]-1:alias.get(norm(c[0])); if(b===undefined) continue;
     const parts=c.slice(3).join(' ').split(/<MH>([\s\S]*?)<Mh>/); let [h,t]=cleanTW(parts[0]);   // <MH>: 절 중간 소제목 (베이식 Life에서 보낸 파일)
     for(let i=1;i<parts.length;i+=2){ const hh=tidy(parts[i]), rest=cleanTW(parts[i+1]||'')[1]; if(rest) t+= t ? '\u2029'+(hh?'\u0001'+hh+'\u0002':'')+rest : rest; }
-    B.put(b,+c[1],+c[2],t,h); ok++; }
+    const vm=String(c[2]).trim().match(/^(\d+)(?:-(\d+))?$/); if(!vm) continue;
+    B.put(b,+c[1],+vm[1],t,h,vm[2]?+vm[2]:0); ok++; }
   return ok>1000?B.done('txt',''):null;
 }
 
@@ -9229,7 +9230,7 @@ async function trExportFile(id){
   if(!books) throw new Error(HUB.en?'Translation text not found':'번역본 본문을 찾지 못했어요');
   const flat=x=>String(x||'').replace(/\u2029(?:\u0001([^\u0002]*)\u0002)?/g,(m,h)=>`<MH>${h||''}<Mh>`).replace(/[\u0001\u0002]/g,'').replace(/[\t\r\n\u2028|]+/g,' ').trim();
   const out=[];
-  books.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(x=>{ if(!x||!x[1]) return; out.push(`${b+1}\t${ci+1}\t${x[0]}\t${x[2]?`<TS>${flat(x[2])}<Ts>`:''}${flat(x[1])}`); })));
+  books.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(x=>{ if(!x||!x[1]) return; out.push(`${b+1}\t${ci+1}\t${x[0]}${x[3]>x[0]?'-'+x[3]:''}\t${x[2]?`<TS>${flat(x[2])}<Ts>`:''}${flat(x[1])}`); })));
   out.push(`#title\t\t\t${flat(trName(id))}`, `#from\t\t\tBasic Life ${today()}`);
   const BUILT_NM={krv:'KRV-Korean',kjv:'KJV',web:'WEB',ben:'Bengali-IRV'};
   const nm=BUILT_NM[id] || String(trName(id)).replace(/[^A-Za-z0-9.-]+/g,'_').replace(/^[_.]+|[_.]+$/g,'').slice(0,40) || 'bible-'+(TRS.findIndex(t=>t.id===id)+1);   // 한글 파일 이름은 "download"로 바뀌는 폰이 있어 영문으로 (이름은 파일 안에 들어 있어요)
