@@ -1637,7 +1637,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.239',
+  version:'2.3.240',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -5328,7 +5328,8 @@ function cleanMyB(t){           // MyBible
   return ['',tidy(t)];
 }
 function newBooks(){ const books=BOOKS.map(()=>[]); let count=0; const seen=new Set();
-  const put=(b,c,v,t,h,ve)=>{ if(b<0||b>65||!c||!v||!t) return; const k=b+'.'+c+'.'+v; if(seen.has(k)) return; seen.add(k); const ch=books[b][c-1]||(books[b][c-1]=[]); ch.push(ve>v?[v,t,h||'',ve]:h?[v,t,h]:[v,t]); count++; };   // ve: 두 절을 한 절로 묶은 끝 절 (신6:18-19)
+  const sq=x=>String(x==null?'':x).replace(/[\u200b-\u200f\u2060\ufeff\u00ad\u115f\u1160\u3164\uffa0]/g,'').replace(/[\s\u2028\u3000]+/g,' ').trim();
+  const put=(b,c,v,t,h,ve)=>{ t=typeof t==='string'?t.split('\u2029').map(sq).filter((x,i)=>i===0||x.replace(/^\u0001[^\u0002]*\u0002/,'').trim()).join('\u2029').replace(/\u0001\s*\u0002/g,''):t; h=sq(h); if(b<0||b>65||!c||!v||!t) return; const k=b+'.'+c+'.'+v; if(seen.has(k)) return; seen.add(k); const ch=books[b][c-1]||(books[b][c-1]=[]); ch.push(ve>v?[v,t,h||'',ve]:h?[v,t,h]:[v,t]); count++; };   // ve: 두 절을 한 절로 묶은 끝 절 (신6:18-19)
   const done=(fmt,title)=>{ books.forEach(bk=>{ for(let i=0;i<bk.length;i++){ if(!bk[i]) bk[i]=[]; else bk[i].sort((a,b)=>a[0]-b[0]); } }); return {books,count,missing:BOOKS.filter((b,i)=>!books[i].length).map(b=>b.ko),fmt,title}; };
   return {put,done}; }
 function parseTheWord(text,part){
@@ -6150,8 +6151,9 @@ function updateTitle(){
     if(t.scrollWidth>t.clientWidth+1) t.style.fontSize='16px';      // 좁으면 글자를 조금 줄이고, 그래도 넘치면 줄임말
     if(t.scrollWidth>t.clientWidth+1){ t.style.fontSize=''; const ab=HUB.en?BOOKS[st.b].en:BOOKS[st.b].ab; t.innerHTML=`${esc(ab)} ${st.c}${HUB.en?'':unitOf(st.b)}<small>▾</small>`; } }
 }
+const vSq=x=>String(x==null?'':x).replace(/[\u200b-\u200f\u2060\ufeff\u00ad\u115f\u1160\u3164\uffa0]/g,'').replace(/[\s\u2028\u3000]+/g,' ').trim();   // 빈칸 · 보이지 않는 글자 · 줄바꿈만 있으면 빈 글로 (가져온 성경의 빈 줄 막기)
 function verseText(t){   // 구절 속 문단 나눔(U+2029): 소제목이 있으면 새 줄 + 소제목, 없으면 빈 줄 없이 이어서 한 칸 띄우기
-  return String(t).replace(/^\u2029+/,'').split('\u2029').map((p,i)=>{ if(!i) return esc(p); let h=''; p=p.replace(/^\u0001([^\u0002]*)\u0002/,(m,x)=>{h=x;return '';}); return h?`<span class="cont"><span class="hd">${esc(h)}</span>${esc(p)}</span>`:' '+esc(p); }).join('');
+  return String(t).replace(/^[\u2029\s]+/,'').split('\u2029').map((p,i)=>{ if(!i) return esc(vSq(p)); let h=''; p=p.replace(/^\u0001([^\u0002]*)\u0002/,(m,x)=>{h=vSq(x);return '';}); p=vSq(p); if(!h&&!p) return ''; return h?`<span class="cont"><span class="hd">${esc(h)}</span>${esc(p)}</span>`:' '+esc(p); }).join('');
 }
 function iconsHTML(k){
   let h='';
@@ -6213,7 +6215,7 @@ function sectionHTML(s,i,ctx,showHead){
   let lastC=null;
   for(const x of vs){
     if(s.c2>s.c1 && x.c!==lastC){ if(lastC!=null) html+=chDoneHTML(s.b,lastC,ctx,i); html+=`<div class="chsub">${esc(BOOKS[s.b].ko)} ${x.c}${unitOf(s.b)}</div>`; lastC=x.c; }
-    if(x.h) html+=`<div class="hd">${esc(x.h)}</div>`;
+    if(vSq(x.h)) html+=`<div class="hd">${esc(vSq(x.h))}</div>`;
     html+=`<p class="v${isRead(ctx,x.k)?' read':''}${SEL&&SEL.has(x.k)?' sel':''}${REC&&REC.kind==='verse'&&REC.k===x.k?' rec':''}${vmkCls(x.k)}" id="v${x.k.replace(/\./g,'_')}" data-k="${x.k}" data-s="${i}"${x.ve?` data-ve="${x.ve}"`:''}><span class="n">${x.v}${x.ve?'-'+x.ve:''}</span>${vmkEmo(x.k)}${verseText(x.t)}${iconsHTML(x.k)}${parHTML(s.b,x)}</p>`+memoPrevHTML(x.k);
   }
   if(s.c2>s.c1 && lastC!=null) html+=chDoneHTML(s.b,lastC,ctx,i);
