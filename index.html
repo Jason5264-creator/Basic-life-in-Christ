@@ -1049,6 +1049,11 @@ body.prtopen{overflow:hidden}
 #appBible nav.tabs .navsep{margin:0 1px}
 html[lang=en] #appBible nav.tabs button:not(.apsw){font-size:10px;letter-spacing:-.4px}
 @media (max-width:380px){#appBible nav.tabs button{font-size:10.5px}#appBible nav.tabs button b{width:32px;font-size:19px}}
+/* 맨 왼쪽 📜 성경 ⇄ / 🏠 오늘 ⇄ 단추: 세 앱(제자삶 · 성경 · 암송)에서 크기 · 글자 · 위치를 똑같이 — 바뀔 때 크기가 달라지지 않게 */
+#appNote nav button.apsw,#appMemo #memoNav button.apsw,#appBible nav.tabs button.apsw{flex:none!important;width:58px!important;height:58px;box-sizing:border-box;padding:6px 0 8px!important;gap:1px!important;font-size:11px!important;line-height:14px;letter-spacing:-.3px;font-weight:800;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;justify-content:flex-start}
+#appNote nav button.apsw>span,#appMemo #memoNav button.apsw>span,#appBible nav.tabs button.apsw>b{width:44px!important;height:28px!important;font-size:21px!important;line-height:28px;border-radius:99px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;flex:none}
+#appNote nav button.apsw em,#appMemo #memoNav button.apsw em,#appBible nav.tabs button.apsw em{top:0!important;right:1px!important}
+#appNote nav .navsep,#appMemo #memoNav .navsep,#appBible nav.tabs .navsep{margin:0 3px!important;width:5px!important;flex:none!important;box-sizing:border-box}
 
 /* 본문 */
 #appBible .chapnav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
@@ -1632,7 +1637,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.238',
+  version:'2.3.239',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
