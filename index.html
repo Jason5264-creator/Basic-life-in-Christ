@@ -145,6 +145,11 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .mnit .mnt small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #appNote .mnit .mna{font-weight:800;font-size:15px;text-align:right;display:flex;flex-direction:column;flex:none}
 #appNote .mnit .mna small{font-weight:500;font-size:11.5px;color:var(--mut)}
+#appNote .mnitr{display:flex;align-items:center;gap:2px}
+#appNote .mnitr .mnit{flex:1;min-width:0}
+#appNote .mnitr .idel{margin:0 0 0 2px}
+#appNote .idel{flex:none;background:none;border:0;padding:3px 5px;margin:-3px -3px -3px 0;font-size:13.5px;line-height:1.2;color:var(--mut);opacity:.55;cursor:pointer;border-radius:8px}
+#appNote .idel:active{background:#f1ede4;opacity:1}
 #appNote .mnset summary{font-weight:800;cursor:pointer}
 #appNote .mnset input,#appNote .mnedit input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;font-family:inherit;background:#fff}
 #appNote .mncat{display:inline-flex;align-items:center;gap:4px}
@@ -189,6 +194,7 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .item .meta{font-size:12px;color:var(--mut)}
 #appNote .item .t{font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #appNote .item .s{font-size:14px;color:#555;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#appNote .ihead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #appNote .ans{color:#2e9a6f;font-weight:700}
 #appNote .empty{text-align:center;color:var(--mut);padding:36px 0;font-size:14px}
 #appNote .cnt{margin:4px 2px -2px}
@@ -360,7 +366,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .calg .cc .crd{display:flex;gap:2px;flex-wrap:wrap;padding:1px 2px 0;max-width:100%}#appNote .calg .cc .crd i{width:6px;height:6px;border-radius:50%;flex:none}
 #appNote .calrec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f5f7fb;border:1px solid #dde4ef}
 #appNote .calrec .cmh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:4px}#appNote .calrec .cmh span{font-size:12.5px;color:var(--mut)}
-#appNote .calrec .cri{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;margin-top:6px;font-family:inherit;cursor:pointer;color:inherit}
+#appNote .calrec .cri{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;margin-top:6px;font-family:inherit;font-size:14px;cursor:pointer;color:inherit}
 #appNote .calrec .cre{font-size:19px;flex:none}#appNote .calrec .crt{display:flex;flex-direction:column;min-width:0;flex:1}#appNote .calrec .crt small{font-size:11.5px;color:var(--c);font-weight:700}#appNote .calrec .crt b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#appNote .calrec .cri>i{font-style:normal;color:var(--mut);flex:none}
 #appNote .calmn{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf6ea;border:1px solid #efe3c8}
 #appNote .calmn .cmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
@@ -386,6 +392,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .calai{position:relative;display:flex;align-items:center;gap:6px;margin-top:6px;padding-right:34px}
 #appNote .calai audio{flex:1;min-width:0;height:36px}
 #appNote .calai button{top:4px}
+#appNote .calday .calmdel{display:block;margin:8px 0 0 auto;border:0;background:none;padding:4px 0;font:inherit;font-size:13px;color:var(--mut);cursor:pointer}
 #appNote .calset summary{font-weight:700;cursor:pointer;padding:6px 0}
 #appNote .calopts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 #appNote .caltg{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14.5px;cursor:pointer;color:var(--ink);text-align:left}
@@ -610,6 +617,8 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .pnday{margin:18px 2px 6px;font-weight:800;color:var(--c);font-size:14px}
 #appNote .pnitem{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
 #appNote .pnk{font-size:12.5px;color:var(--mut,#888);margin-bottom:4px}
+#appNote .pnkh{display:flex;align-items:center;gap:8px;min-height:0}
+#appNote .pnkh .idel{margin-left:auto}
 #appNote .pnt{font-weight:700;font-size:16px;margin-bottom:4px}
 #appNote .pnx{line-height:1.65;white-space:normal}
 #appNote .lkta{min-height:0;font-size:14.5px}
@@ -1649,7 +1658,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.246',
+  version:'2.3.247',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2561,6 +2570,22 @@ const all = s => req(store(s).getAll());
 
 let RECS = [];
 async function saveRec(r){ r.updated=Date.now(); await put('records', r); const i=RECS.findIndex(x=>x.id===r.id); if(i<0) RECS.push(r); else RECS[i]=r; }
+/* 🗑 기록 지우기: 기록지 · 녹음 · 사진을 함께 지우고(다른 기기에도 지운 것으로 알려요) 화면을 다시 그려요 */
+async function delRec(rr, tomb){ for(const id of rr.audios||[]) await del('audios', id); for(const id of rr.photos||[]) await del('photos', id); await del('records', rr.id); RECS = RECS.filter(x => x.id!==rr.id); if(tomb) addTomb(rr.id); }
+async function delRecAsk(id){
+  const r = RECS.find(x => x.id===id); if(!r) return;
+  const en = HUB.en, m = (r.audios||[]).length + (r.photos||[]).length;
+  if(!confirm(en ? `Delete this record?${m?' Its recordings and photos will be deleted too.':''}` : `이 기록을 지울까요?${m?' 녹음·사진도 함께 지워져요.':''}`)) return;
+  await delRec(r, true); toast('삭제했어요'); redrawLists();
+}
+function redrawLists(){
+  const sh = $('#sheet');
+  if(!sh.classList.contains('hidden')){
+    if(sh.querySelector('.calv')){ calRender(); render(); return; }   // 달력의 그날 기록 목록
+    if(RN) renderRNote(); else if(PN) renderPNote();
+  }
+  render();
+}
 function newRec(cat,sub,date){ return {id:uid(), cat, sub:sub||'', date:date||today(), f: cat==='disciple'?{role:'양육함'}:cat==='reading'?{status:'읽는 중'}:{}, audios:[], photos:[], created:Date.now(), updated:Date.now()}; }
 function isEmpty(r){ return !Object.entries(r.f||{}).some(([k,v]) => k!=='role' && k!=='status' && String(v).trim()) && !(r.audios||[]).length && !(r.photos||[]).length; }
 function titleOf(r){ const f=r.f||{}; if(r.cat==='reading' && f.book) return f.book + (f.range ? ` · ${f.range}` : ''); return f.title || f.book || f.ref || f.target || f.person || f.material || (f.text||'').split('\n')[0] || (HUB.en?'(Untitled)':'(제목 없음)'); }
@@ -2608,7 +2633,7 @@ function closeMenu(){ if(S.menu){ S.menu=null; renderMenu(); } }
 function itemHTML(r, showCat){
   const C=CATS[r.cat], n=(r.audios||[]).length, sn=snippetOf(r);
   return `<div class="item" data-a="open" data-v="${r.id}" style="--c:${C.color}">
-    <div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${r.cat==='reading'&&r.f.status==='다 읽음'?' · ✓ 다 읽음':''}${(r.photos||[]).length?` · 📷${r.photos.length}`:''}${n?` · 🎧${n}`:''}${r.f&&r.f.link&&urlsOf(r.f.link).length?(urlsOf(r.f.link).some(ytId)?' · ▶':' · 🔗'):''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div>
+    <div class="ihead"><div class="meta">${fmtDate(r.date)} · ${showCat?label(r):(r.sub?subName(r.cat,r.sub):C.name)}${r.cat==='reading'&&r.f.status==='다 읽음'?' · ✓ 다 읽음':''}${(r.photos||[]).length?` · 📷${r.photos.length}`:''}${n?` · 🎧${n}`:''}${r.f&&r.f.link&&urlsOf(r.f.link).length?(urlsOf(r.f.link).some(ytId)?' · ▶':' · 🔗'):''}${r.answered?' · <span class="ans">🙌 응답</span>':''}${r.review&&r.review.count?` · 복습 ${r.review.count}회`:''}</div><button class="idel" data-a="delitem" data-v="${r.id}" aria-label="${HUB.en?'Delete':'삭제'}">🗑</button></div>
     <div class="t" data-noi18n>${esc(titleOf(r))}</div>${sn?`<div class="s" data-noi18n>${esc(sn)}</div>`:''}</div>`;
 }
 
@@ -2988,7 +3013,7 @@ const CAL_RK=['word','prayer','fellow','witness','disciple','diary','reading'];
 function calRecDays(ym){ const o={}; if(!HUB.cal.on('recs')) return o; for(const r of RECS){ if(!r.date||!r.date.startsWith(ym)||!CATS[r.cat]) continue; (o[r.date]=o[r.date]||{})[r.cat]=1; } return o; }
 function calRecsHTML(ds){ if(!HUB.cal.on('recs')) return ''; const en=HUB.en, L=RECS.filter(r=>r.date===ds&&CATS[r.cat]).sort((a,b)=>CAL_RK.indexOf(a.cat)-CAL_RK.indexOf(b.cat)||(a.created||0)-(b.created||0));
   if(!L.length) return '';
-  return `<div class="calrec"><div class="cmh"><b>📒 ${en?'Records':'그날 기록'}</b><span>${L.length}${en?'':'개'}</span></div>${L.map(r=>{ const C=CATS[r.cat]; return `<button class="cri" data-a="calrec1" data-v="${r.id}" style="--c:${C.color}"><span class="cre">${C.icon}</span><span class="crt"><small>${esc(label(r))}</small><b data-noi18n>${esc(titleOf(r))}</b></span><i>›</i></button>`; }).join('')}</div>`; }
+  return `<div class="calrec"><div class="cmh"><b>📒 ${en?'Records':'그날 기록'}</b><span>${L.length}${en?'':'개'}</span></div>${L.map(r=>{ const C=CATS[r.cat]; return `<div class="cri" data-a="calrec1" data-v="${r.id}" style="--c:${C.color}"><span class="cre">${C.icon}</span><span class="crt"><small>${esc(label(r))}</small><b data-noi18n>${esc(titleOf(r))}</b></span><button class="idel" data-a="delitem" data-v="${r.id}" aria-label="${en?'Delete':'삭제'}">🗑</button><i>›</i></div>`; }).join('')}</div>`; }
 function calDayHTML(ds){
   const en=HUB.en, I=calInfo(ds), dt=new Date(ds+'T00:00'), W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
   let h=`<div class="card calday mt"><div class="cdh"><b>${en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]} ${dt.getDate()} (${W[dt.getDay()]})`:`${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`}</b>
@@ -3007,7 +3032,8 @@ function calDayHTML(ds){
       <textarea id="calTxt" data-cd="${ds}" rows="3" placeholder="${en?'Write a memo for this day':'이날 메모를 적어 보세요'}">${esc(mm.t)}</textarea>
       <div class="calmb"><button data-a="caldraw" data-v="${ds}">🖊 ${en?'Handwriting':'손글씨'}</button><button id="calRecBtn" class="${rec?'on':''}" data-a="calrec" data-v="${ds}">${rec?'■ '+(en?'Stop':'정지'):'🎙 '+(en?'Voice memo':'음성 메모')}</button></div>
       <div class="calh">${mm.h.map(id=>`<div class="calhi"><img data-ph="${id}" alt=""><button data-a="calhdel" data-v="${ds}|${id}" aria-label="delete">✕</button></div>`).join('')}</div>
-      <div class="cala">${mm.a.map((id,k)=>`<div class="calai"><span>🎙 ${k+1}</span><audio controls preload="none" data-au="${id}"></audio><button data-a="caladel" data-v="${ds}|${id}" aria-label="delete">✕</button></div>`).join('')}</div>`; }
+      <div class="cala">${mm.a.map((id,k)=>`<div class="calai"><span>🎙 ${k+1}</span><audio controls preload="none" data-au="${id}"></audio><button data-a="caladel" data-v="${ds}|${id}" aria-label="delete">✕</button></div>`).join('')}</div>
+      ${(String(mm.t||'').trim()||mm.h.length||mm.a.length)?`<button class="calmdel" data-a="calmdel" data-v="${ds}">🗑 ${en?'Delete this day’s memo':'이날 메모 지우기'}</button>`:''}`; }
   return h+'</div>'; }
 async function calFill(){ const sh=$('#sheet');
   for(const im of sh.querySelectorAll('img[data-ph]')){ const p=await get('photos',im.dataset.ph).catch(()=>null); if(p&&p.blob) im.src=URL.createObjectURL(p.blob); }
@@ -3307,7 +3333,7 @@ function mnGoalsHTML(M){ const en=HUB.en, L=mnGoalList(M);
   for(const g of L){ const sv=mnSaved(M,g), pc=g.t>0?Math.round(sv/g.t*100):0, left=Math.max(0,g.t-sv), done=g.t>0&&sv>=g.t;
     let due=''; if(g.due&&!done){ const dd=Math.round((new Date(g.due+'T00:00')-new Date(t+'T00:00'))/864e5); const mo=Math.max(1,Math.ceil(dd/30.44));
       due=dd<0?`<span class="pout">${en?`${-dd} days past the date`:`날짜가 ${-dd}일 지났어요`}</span>`:`D-${dd} · ${en?`save ${mnFmt(Math.ceil(left/mo),M)} a month`:`한 달에 ${mnFmt(Math.ceil(left/mo),M)}씩 모으면 돼요`}`; }
-    h+=`<div class="mnsg${done?' done':''}"><div class="row between"><b>${done?'🎉':'🎯'} ${esc(g.n)}</b><button class="iconbtn sgic" data-mn="sged" data-v="${g.id}" aria-label="${en?'Edit':'고치기'}">✏️</button></div>
+    h+=`<div class="mnsg${done?' done':''}"><div class="row between"><b>${done?'🎉':'🎯'} ${esc(g.n)}</b><span class="row" style="gap:2px"><button class="iconbtn sgic" data-mn="sged" data-v="${g.id}" aria-label="${en?'Edit':'고치기'}">✏️</button><button class="iconbtn sgic" data-mn="sgdelrow" data-v="${g.id}" aria-label="${en?'Delete':'삭제'}">🗑</button></span></div>
       <div class="mnbar"><i style="width:${Math.min(100,pc)}%;background:${done?'#00a07a':'#257de0'}"></i></div>
       <div class="row between small"><span><b>${mnFmt(sv,M)}</b> / ${mnFmt(g.t,M)} (${pc}%)</span><span>${done?(en?'Reached! ✓':'이뤘어요! ✓'):(en?'to go ':'남은 ')+mnFmt(left,M)}</span></div>
       ${due?`<div class="small mut">${due}${g.due?` · ${g.due}`:''}</div>`:g.due&&done?`<div class="small mut">${g.due}</div>`:''}
@@ -3345,7 +3371,7 @@ function mnRecHTML(M){ const en=HUB.en, L=mnRecList(M).sort((a,b)=>(a.t===b.t?0:
   const tot=L.filter(r=>r.on&&r.t==='out').reduce((a,r)=>a+(+r.a||0),0);
   if(tot) h+=`<div class="small mut mt">${en?'Fixed spending a month: ':'한 달 고정 지출: '}<b class="pout">${mnFmt(tot,M)}</b></div>`;
   for(const r of L){ const c=mnCatOf(M,r.t,r.c), nx=r.on?mnRecNext(r):'';
-    h+=`<button class="mnit${r.on?'':' off'}" data-mn="rced" data-v="${r.id}"><span class="mne">${c.e}</span><span class="mnt"><b>${esc(r.m||mnCatName(c))}</b><small>${en?'Every month, ':'매달 '}${mnDayLab(r.day,en)}${r.on?(nx?` · ${en?'next':'다음'} ${+nx.slice(5,7)}/${+nx.slice(8)}`:''):` · ${en?'paused':'멈춤'}`}${r.m?` · ${esc(mnCatName(c))}`:''}</small></span><span class="mna ${r.t==='in'?'pin':'pout'}">${r.t==='in'?'+':'−'}${mnFmt(r.a,M)}</span></button>`; }
+    h+=`<div class="mnitr"><button class="mnit${r.on?'':' off'}" data-mn="rced" data-v="${r.id}"><span class="mne">${c.e}</span><span class="mnt"><b>${esc(r.m||mnCatName(c))}</b><small>${en?'Every month, ':'매달 '}${mnDayLab(r.day,en)}${r.on?(nx?` · ${en?'next':'다음'} ${+nx.slice(5,7)}/${+nx.slice(8)}`:''):` · ${en?'paused':'멈춤'}`}${r.m?` · ${esc(mnCatName(c))}`:''}</small></span><span class="mna ${r.t==='in'?'pin':'pout'}">${r.t==='in'?'+':'−'}${mnFmt(r.a,M)}</span></button><button class="idel" data-mn="rcdelrow" data-v="${r.id}" aria-label="${en?'Delete':'삭제'}">🗑</button></div>`; }
   return h+`</div>`; }
 function mnRecEdit(id){ const M=mnAll(), r=id?mnRecList(M).find(x=>x.id===id):null;
   MNV.re=r?JSON.parse(JSON.stringify(r)):{id:'f'+Date.now().toString(36),t:'out',a:'',c:'',p:'bank',m:'',day:String(+today().slice(8)),s:today(),on:true,isNew:1};
@@ -3465,7 +3491,7 @@ function renderMoney(){
   for(const x of T){ if(x.d!==lastD){ lastD=x.d; const dd=T.filter(z=>z.d===x.d), di=dd.filter(z=>z.t==='in').reduce((s,z)=>s+(+z.a||0),0), dout=dd.filter(z=>z.t==='out').reduce((s,z)=>s+(+z.a||0),0);
       h+=`<div class="mnday"><span>${fmtDate(x.d)}</span><small>${di?`<i class="pin">+${mnFmt(di,M)}</i> `:''}${dout?`<i class="pout">−${mnFmt(dout,M)}</i>`:''}</small></div>`; }
     const c=mnCatOf(M,x.t,x.c), pay=MN_PAY.find(p=>p[0]===x.p);
-    h+=`<button class="mnit" data-mn="edit" data-v="${x.id}"><span class="mne">${c.e}</span><span class="mnt"><b>${esc(mnCatName(c))}${x.ph&&x.ph.length?` <span class="mnrc" title="${en?'Receipt':'영수증'}">🧾</span>`:''}</b>${x.m?`<small>${esc(x.m)}</small>`:''}</span><span class="mna ${x.t==='in'?'pin':'pout'}">${x.t==='in'?'+':'−'}${mnFmt(x.a,M)}${pay?`<small>${en?pay[2]:pay[1]}</small>`:''}</span></button>`; }
+    h+=`<div class="mnitr"><button class="mnit" data-mn="edit" data-v="${x.id}"><span class="mne">${c.e}</span><span class="mnt"><b>${esc(mnCatName(c))}${x.ph&&x.ph.length?` <span class="mnrc" title="${en?'Receipt':'영수증'}">🧾</span>`:''}</b>${x.m?`<small>${esc(x.m)}</small>`:''}</span><span class="mna ${x.t==='in'?'pin':'pout'}">${x.t==='in'?'+':'−'}${mnFmt(x.a,M)}${pay?`<small>${en?pay[2]:pay[1]}</small>`:''}</span></button><button class="idel" data-mn="delrow" data-v="${x.id}" aria-label="${en?'Delete':'삭제'}">🗑</button></div>`; }
   h+=`</div>`;
   // 설정
   const cu=mnCur(M);
@@ -3544,6 +3570,9 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if
     const x={id:E.id,t:E.t,d:E.d,a:+E.a,c:E.c,p:E.p||'',m:E.m||'',u:Date.now()}; if(E.ph&&E.ph.length) x.ph=E.ph.slice(); E.saved=1; { const old=(M.tx.find(z=>z.id===E.id)||{}).ph||[]; for(const id of old) if(!(x.ph||[]).includes(id)) del('photos',id).catch(()=>{}); } if(E.t==='out'&&E.c===MN_SAVE&&E.g) x.g=E.g; const i=M.tx.findIndex(z=>z.id===x.id); if(i<0) M.tx.push(x); else M.tx[i]=x;
     mnSave(M); MNV.ym=x.d.slice(0,7); closeSheet(); setTimeout(()=>{ if(S.tab==='money') renderMoney(); },60); toast(en?'Saved':'저장했어요'); return; }
   if(a==='del'){ if(!confirm(en?'Delete this entry?':'이 기록을 지울까요?')) return; { const o=M.tx.find(z=>z.id===MNV.ed.id); for(const id of [...new Set([...(o&&o.ph||[]),...(MNV.ed.ph||[])])]) del('photos',id).catch(()=>{}); MNV.ed.saved=1; } M.tx=M.tx.filter(z=>z.id!==MNV.ed.id); M.del[MNV.ed.id]=Date.now(); mnSave(M); closeSheet(); setTimeout(()=>{ if(S.tab==='money') renderMoney(); },60); toast(en?'Deleted':'지웠어요'); return; }
+  if(a==='delrow'){ const x=M.tx.find(z=>z.id===v); if(!x||!confirm(en?'Delete this entry?':'이 기록을 지울까요?')) return; for(const id of x.ph||[]) del('photos',id).catch(()=>{}); M.tx=M.tx.filter(z=>z.id!==v); M.del[v]=Date.now(); mnSave(M); renderMoney(); toast(en?'Deleted':'지웠어요'); return; }
+  if(a==='rcdelrow'){ if(!(M.rec||[]).some(x=>x.id===v)||!confirm(en?'Delete this recurring entry? (Entries already recorded stay.)':'이 고정 지출 · 수입을 지울까요? (이미 적힌 기록은 남아요)')) return; M.rec=(M.rec||[]).filter(x=>x.id!==v); M.del[v]=Date.now(); mnSave(M); renderMoney(); return; }
+  if(a==='sgdelrow'){ if(!(M.goals||[]).some(x=>x.id===v)||!confirm(en?'Delete this savings goal? (Your entries stay.)':'이 저축 목표를 지울까요? (적어 둔 기록은 그대로 남아요)')) return; M.goals=(M.goals||[]).filter(x=>x.id!==v); M.del[v]=Date.now(); mnSave(M); renderMoney(); return; }
   if(a==='bud'){ const n=+String($('#mnBud').value).replace(/[^\d.]/g,'')||0; M.budget=n; mnSave(M); renderMoney(); const s=$('#main .mnset'); if(s) s.open=true; toast(n?(en?'Budget saved':'예산을 정했어요'):(en?'Budget cleared':'예산을 지웠어요')); return; }
   if(a==='cur'){ M.cur=v; mnSave(M); renderMoney(); const s=$('#main .mnset'); if(s) s.open=true; return; }
   if(a==='catadd'){ const inp=$('#mnNew'+v), n=(inp.value||'').trim(); if(!n) return; if(mnCats(M,v).some(c=>c.n===n||c.en===n)){ toast(en?'Already there':'이미 있어요'); return; }
@@ -3646,10 +3675,10 @@ function renderPrayer(){
   renderList();
 }
 const pkind = r => r.sub ? subName('prayer',r.sub) : '';
-function pnItemHTML(r, act){
+function pnItemHTML(r, act, del){
   const nl=t=>esc(t).replace(/\n/g,'<br>'), t=(r.f.target||'').trim(), x=(r.f.text||'').trim(), a=(r.f.answer||'').trim(), k=pkind(r);
   const tags=[k?`<span class="ptag">${k}</span>`:'', r.answered?`🙌 응답${r.answerDate?' '+fmtDate(r.answerDate):''}`:''].filter(Boolean).join(' · ');
-  return `<div class="pnitem" data-a="${act}" data-v="${r.id}">${tags?`<div class="pnk">${tags}</div>`:''}
+  return `<div class="pnitem" data-a="${act}" data-v="${r.id}">${tags||del?`<div class="pnk pnkh">${tags?`<span>${tags}</span>`:''}${del?`<button class="idel" data-a="delitem" data-v="${r.id}" aria-label="${HUB.en?'Delete':'삭제'}">🗑</button>`:''}</div>`:''}
     ${t?`<div class="pnt" data-noi18n>${nl(t)}</div>`:''}${x?`<div class="pnx" data-noi18n>${nl(x)}</div>`:''}
     ${a?`<div class="pna"><b>🙌 응답 내용</b><br><span data-noi18n>${nl(a)}</span></div>`:''}</div>`;
 }
@@ -3661,7 +3690,7 @@ function renderList(){
     if(q) L=L.filter(r=>(Object.values(r.f||{}).join(' ')+' '+r.date).toLowerCase().includes(q));
     L.sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
     let h=`<div class="small mut cnt">${L.length}개</div>`, cur='';
-    for(const r of L){ if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; } h+=pnItemHTML(r,'ppopen'); }
+    for(const r of L){ if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; } h+=pnItemHTML(r,'ppopen',1); }
     $('#list').innerHTML = L.length ? h : `<div class="empty" data-noi18n>${HUB.en?'No prayers yet.<br>Tap <b>✍️ Write a prayer</b> above to write your first one.':'아직 기도 노트가 없어요.<br>위의 <b>✍️ 기도 노트 작성</b>으로 첫 기도를 적어 보세요.'}</div>`;
     return;
   }
@@ -3713,12 +3742,12 @@ async function rpCopy(txt){ try{ await navigator.clipboard.writeText(txt); retur
 (()=>{ let it=null, tm=0, x0=0, y0=0;
   const go=(el,sup)=>{ rpAt=Date.now(); if(sup) rpEat=true; try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} rpShow(el.dataset.v); };
   const stop=()=>{ clearTimeout(tm); it=null; };
-  document.addEventListener('pointerdown',e=>{ if(e.button>0) return; const el=e.target.closest&&e.target.closest('#appNote '+RP_SEL.split(',').join(',#appNote ')); if(!el) return;
+  document.addEventListener('pointerdown',e=>{ if(e.button>0) return; if(e.target.closest&&e.target.closest('.idel')) return; const el=e.target.closest&&e.target.closest('#appNote '+RP_SEL.split(',').join(',#appNote ')); if(!el) return;
     it=el; x0=e.clientX; y0=e.clientY; clearTimeout(tm); tm=setTimeout(()=>{ if(it===el){ it=null; go(el,1); } },550); },true);
   document.addEventListener('pointermove',e=>{ if(it&&Math.hypot(e.clientX-x0,e.clientY-y0)>10) stop(); },true);
   ['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,stop,true));
   document.addEventListener('pointerup',()=>{ if(rpEat){ rpEat=false; rpEatTill=Date.now()+400; } },true);   // 꾹 누른 손을 뗄 때 생기는 클릭 한 번만 무시
-  document.addEventListener('contextmenu',e=>{ const el=e.target.closest&&e.target.closest('#appNote '+RP_SEL.split(',').join(',#appNote ')); if(!el) return; e.preventDefault();
+  document.addEventListener('contextmenu',e=>{ if(e.target.closest&&e.target.closest('.idel')) return; const el=e.target.closest&&e.target.closest('#appNote '+RP_SEL.split(',').join(',#appNote ')); if(!el) return; e.preventDefault();
     if(Date.now()-rpAt>800){ const held=!!it; stop(); go(el,held); } },true);   // 컴퓨터: 오른쪽 클릭
   document.addEventListener('click',e=>{ if(Date.now()<rpEatTill){ e.stopPropagation(); e.preventDefault(); } },true);
 })();
@@ -3734,10 +3763,7 @@ function openEditor(r, isNew){
     clearTimeout(saveT);
     const rr = ED.r;
     if(ED.deleted || isEmpty(rr)){
-      for(const id of rr.audios||[]) await del('audios', id);
-      for(const id of rr.photos||[]) await del('photos', id);
-      await del('records', rr.id); RECS = RECS.filter(x => x.id!==rr.id);
-      if(ED.deleted && !ED.isNew) addTomb(rr.id);
+      await delRec(rr, ED.deleted && !ED.isNew);
       if(ED.deleted) toast('삭제했어요');
     } else { await saveRec(rr); }
     ED.urls.forEach(u => URL.revokeObjectURL(u)); ED = null;
@@ -3920,7 +3946,7 @@ function renderRNote(){   // 말씀(읽기 · 듣기 · 공부 · 암송 · 묵�
     if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; }
     const fs=schemaOf(r), f=r.f||{}, head=fs[0]&&fs[0].type==='line' ? String(f[fs[0].k]||'').trim() : '';
     const body=fs.slice(head||(fs[0]&&fs[0].type==='line')?1:0).map(x=>{ const v=typeof f[x.k]==='string'?f[x.k].trim():''; return v?(x.type==='link'?`<div class="pnx lkprev">${linkPrev(v)}</div>`:`<div class="pnx"><b class="rnl">${x.label.split(' — ')[0]}</b><br><span data-noi18n>${nl(v)}</span></div>`):''; }).join('');
-    h+=`<div class="pnitem" data-a="pnopen" data-v="${r.id}">${A&&r.sub?`<div class="pnk"><span class="ptag">${subName('word',r.sub)}</span></div>`:''}${head?`<div class="pnt" data-noi18n>${nl(head)}</div>`:''}${body}</div>`;
+    h+=`<div class="pnitem" data-a="pnopen" data-v="${r.id}"><div class="pnk pnkh">${A&&r.sub?`<span class="ptag">${subName('word',r.sub)}</span>`:''}<button class="idel" data-a="delitem" data-v="${r.id}" aria-label="${HUB.en?'Delete':'삭제'}">🗑</button></div>${head?`<div class="pnt" data-noi18n>${nl(head)}</div>`:''}${body}</div>`;
   }
   if(!L.length) h+=`<div class="empty">아직 기록이 없어요.</div>`;
   sheet.innerHTML=h+`</div>`;
@@ -3938,7 +3964,7 @@ function renderPNote(){
   let cur='';
   for(const r of L){
     if(r.date!==cur){ cur=r.date; h+=`<div class="pnday">${fmtDateLong(r.date)}</div>`; }
-    h+=pnItemHTML(r,'pnopen');
+    h+=pnItemHTML(r,'pnopen',1);
   }
   if(!L.length) h+=`<div class="empty">아직 기도 기록이 없어요.</div>`;
   h+=`</div>`;
@@ -4130,7 +4156,7 @@ function guideHTML_EN(back){
       <li><b>🤝 Fellowship · 🕊️ Witness · 🌱 Discipleship</b>: + New entry, 📒 View entries</li>
       <li><b>📔 Journal</b>: 📔 Write today's journal (opens today's if you already wrote one), 📒 View entries, 📅 Calendar · date memos</li>
       <li><b>📚 Reading</b>: 📚 Record today's book, 📒 View entries, and 📖 Continue reading when a book is in progress</li>
-      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit or 🗑 delete it; ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. <b>🏦 Savings goals</b> (＋ New goal): give a goal a name, target amount, an optional target date and what you’ve already saved. Record savings as <b>“Savings”</b> spending and pick the goal, or tap <b>＋ Save toward this</b> on the goal — the bar fills up. It shows what’s left and, with a date, the D-day and <b>how much to save each month</b>; reached goals turn 🎉. Edit or delete with ✏️ (your entries stay). <b>🔁 Recurring entries</b> (＋ Add): add money that goes out or comes in on the same day each month — rent, phone, insurance, salary, tithe — with a name, amount, <b>day of the month</b> (1–31 or last day), category, payment and start date, and it is <b>recorded by itself</b> on that day (when you open the app; months you missed are filled in later). The list shows your monthly fixed spending and the next date; tap one to edit it, <b>pause</b> it or delete it. Auto-recorded entries can be edited or deleted like any other, and a deleted one isn’t recorded again. <b>📑 Annual report</b> (the button on the top Finances card): one page with the year’s income · spending · left · giving (% of income, tithe %) · saved · fixed spending, a <b>comparison with last year</b> (▲▼ %), a month-by-month table (the highest-spending month highlighted, totals and monthly average), spending by category · giving · income by category · spending by payment, and savings and giving goals. ‹ › change the year; keep it with <b>🖨 Print · PDF</b> (choose “Save as PDF”) or <b>📤 This year (CSV)</b>. <b>🧾 Receipt photos</b>: when adding or editing an entry, attach receipts with <b>📷 Take photo</b> or <b>🖼 Choose</b> (several allowed). Tap a photo to enlarge it, ✕ to delete. Entries with a photo show 🧾 in the list. Photos stay on this device and go into the backup file. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
+      <li><b>💰 Finances</b> (cash book): record what God has entrusted to you as a steward. Tap <b>＋ Spending</b> or <b>＋ Income</b> and enter the amount, date, category (offerings — 🙏 Tithe · Thanks offering · Missions · Relief · Other offering — plus Food, Housing · bills, Transport and more), what you paid with (Cash · Card · Bank) and a note. Each month shows <b>Income · Spending · Left</b>, your <b>giving</b> total and its share of income (and the tithe %), <b>spending by category</b> bars, a <b>📈 Monthly trend</b> chart (income · spending · giving side by side for the last 6 or 12 months — tap a month for its numbers, including what’s left, and <b>Open this month ›</b>; there’s also <b>View as a table</b>), and the entries by day — tap one to edit it, or tap the small 🗑 on the right to delete it (it asks to confirm); ‹ › change the month. The 📅 calendar also shows <b>money spent</b> in each day (e.g. −12k); tap a day for that day’s entries and <b>💰 Open in Finances</b> (turn it off in the calendar’s ⚙️ Display options). <b>📋 Financial plan · giving goal</b> (Make a plan · ✏️ Edit): set your <b>expected income</b>, a <b>spending plan by category</b>, and a <b>giving goal</b> (a % of income — e.g. 10% for the tithe — or a set amount). You then see expected income · planned spending · giving goal · left to save, and a <b>spent / planned</b> bar for each category (orange from 85%, red when over). The giving box shows this month’s % of the goal and what’s still to go, plus <b>this year’s</b> giving / goal. The same plan applies every month and is included in backups. <b>🏦 Savings goals</b> (＋ New goal): give a goal a name, target amount, an optional target date and what you’ve already saved. Record savings as <b>“Savings”</b> spending and pick the goal, or tap <b>＋ Save toward this</b> on the goal — the bar fills up. It shows what’s left and, with a date, the D-day and <b>how much to save each month</b>; reached goals turn 🎉. Edit with ✏️, or delete with 🗑 on the card (it asks to confirm; your entries stay). <b>🔁 Recurring entries</b> (＋ Add): add money that goes out or comes in on the same day each month — rent, phone, insurance, salary, tithe — with a name, amount, <b>day of the month</b> (1–31 or last day), category, payment and start date, and it is <b>recorded by itself</b> on that day (when you open the app; months you missed are filled in later). The list shows your monthly fixed spending and the next date; tap one to edit it or <b>pause</b> it, or tap 🗑 on the right to delete it. Auto-recorded entries can be edited or deleted like any other, and a deleted one isn’t recorded again. <b>📑 Annual report</b> (the button on the top Finances card): one page with the year’s income · spending · left · giving (% of income, tithe %) · saved · fixed spending, a <b>comparison with last year</b> (▲▼ %), a month-by-month table (the highest-spending month highlighted, totals and monthly average), spending by category · giving · income by category · spending by payment, and savings and giving goals. ‹ › change the year; keep it with <b>🖨 Print · PDF</b> (choose “Save as PDF”) or <b>📤 This year (CSV)</b>. <b>🧾 Receipt photos</b>: when adding or editing an entry, attach receipts with <b>📷 Take photo</b> or <b>🖼 Choose</b> (several allowed). Tap a photo to enlarge it, ✕ to delete. Entries with a photo show 🧾 in the list. Photos stay on this device and go into the backup file. In <b>⚙️ Finance settings</b>: a monthly <b>budget</b> (shows what’s left, or how much you’re over), the currency mark (원 · ₩ · ৳ · $ · € · none), adding your own categories or hiding built-in ones, and <b>📤 CSV export</b> (this month or all) for Excel or Google Sheets. Saved on this device and included in backup files.</li></ul>
     <h4>📅 Calendar at the top right</h4> The calendar button left of ☰ opens <b>📅 Calendar · date memos</b> right away (the month of the date you’re viewing).
     <h4>☰ at the top right (Settings)</h4> Settings · Language · 👤 My name · logo · 🔗 Share the app link · Backup · Text size · 🎨 Background color · App version · Install · this guide`)}
   ${sec('☀️','Morning · Evening Word',`
@@ -4150,7 +4176,7 @@ function guideHTML_EN(back){
       <li><b>Swipe left</b> on the calendar for the <b>next month</b>, <b>right</b> for the <b>previous month</b> (or tap ‹ ›). Tap <b>“December 2026 ▾”</b> at the top to type a year (or change it with ‹ ›) and <b>tap a month</b> to jump there. <b>Today</b> brings you back to this month.</li>
       <li>Tap a date to see its lunar date, holiday and church day below; <b>🏠 Records of this day</b> opens that day's records.</li>
       <li><b>📒 Records of the day</b>: days with Disciple (Word · Prayer · Fellowship · Witness · Discipling), Diary or Reading records get small dots in each area's color. Tap the date for that day's list, and tap one to open it. 💰 Finances shows as the money spent that day.</li>
-      <li><b>Date memos</b>: <b>📝 Text</b> (saved as you type), <b>🖊 Handwriting</b> (colors · width · eraser) and <b>🎙 Voice memo</b> (■ Stop saves it). Days with memos show ✏️ 🖊 🎙 marks. Delete handwriting or voice with 🗑.</li>
+      <li><b>Date memos</b>: <b>📝 Text</b> (saved as you type), <b>🖊 Handwriting</b> (colors · width · eraser) and <b>🎙 Voice memo</b> (■ Stop saves it). Days with memos show ✏️ 🖊 🎙 marks. Delete handwriting or voice one at a time with ✕, or delete the whole day’s memo (text · handwriting · voice) with <b>🗑 Delete this day’s memo</b> (after confirming).</li>
       <li><b>⚙️ Display options</b>: below the calendar or in ⚙️ Settings › 📅 Calendar, turn <b>holidays · church calendar · lunar dates · date memos · records of the day · money spent</b> on or off one by one. Turning memos off doesn't delete them.</li>
       <li>Date memos (text · handwriting · voice) are included in your <b>backup</b> file.</li></ul>
     <h4>📚 Devotional library (great sermons · church seasons)</h4>
@@ -4165,7 +4191,7 @@ function guideHTML_EN(back){
       <li>When you're done, tap <b>Save and close</b> or ‹ at the top left.</li></ol>
     <ul><li>If you close without writing anything, no entry is created.</li>
       <li>Change the <b>date</b> at the top to move the entry to another day.</li>
-      <li>Tap an entry in a list to open and edit it. To delete it, tap 🗑 at the top right.</li>
+      <li>Tap an entry in a list to open and edit it. To delete it, tap 🗑 on the right of the list or 🗑 at the top right of the entry — it always asks you to confirm first.</li>
       <li>Use <b>🔍 Search</b> above each list to find text or dates.</li></ul>`)}
   ${sec('📖','Word entries',`
     <ul><li><b>Reading</b>: the passage you read and what you learned. <b>📅 Insert today's plan</b> fills in the day's passage.</li>
@@ -4508,7 +4534,7 @@ function guideHTML(){
       <li><b>🤝 교제 · 🕊️ 증거 · 🌱 양육</b>: + 새 기록, 📒 기록 보기</li>
       <li><b>📔 일기</b>: 📔 오늘 일기 쓰기(오늘 쓴 일기가 있으면 그 일기가 열려요), 📒 기록 보기, 📅 달력 · 날짜 메모</li>
       <li><b>📚 독서</b>: 📚 오늘 읽은 책 기록, 📒 기록 보기, 읽는 중인 책이 있으면 📖 이어 읽기</li>
-      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치거나 🗑 지워요. ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>🏦 저축 목표</b>(＋ 목표 만들기): 비상금 · 선교 여행처럼 이름 · 목표 금액 · 목표 날짜(안 정해도 돼요) · 지금까지 모은 돈을 적어요. 저축한 돈을 <b>‘저축 · 투자’</b> 지출로 적으면서 그 목표를 고르거나, 목표의 <b>＋ 이 목표에 저축하기</b>를 누르면 모은 돈 막대가 차올라요. 남은 금액과, 날짜를 정했으면 D-day와 <b>한 달에 얼마씩</b> 모으면 되는지 보여 주고, 다 모으면 🎉로 바뀌어요. ✏️로 고치거나 지워요(적어 둔 기록은 남아요). <b>🔁 고정 지출 · 수입</b>(＋ 추가): 월세 · 휴대폰 요금 · 보험료 · 급여 · 십일조처럼 달마다 같은 날 오가는 돈을 이름 · 금액 · <b>매달 며칠</b>(1–31일 · 말일) · 분류 · 결제 · 시작 날짜와 함께 추가하면, 그날이 되면(앱을 열 때) <b>저절로 적혀요</b>. 못 열었던 달도 나중에 열면 채워요. 목록에 한 달 고정 지출 합계와 다음 날짜가 보이고, 눌러서 고치거나 <b>멈춤</b> · 지우기를 해요. 자동으로 적힌 기록도 고치거나 지울 수 있고, 지운 기록은 다시 적지 않아요. <b>📑 연간 결산 보고서</b>(재정 맨 위 카드의 버튼): 한 해의 수입 · 지출 · 남은 돈 · 헌금(수입 대비 %, 십일조 %) · 저축 · 고정 지출 요약, <b>작년과 비교</b>(▲▼ %), 달마다 표(지출이 가장 많은 달 색칠 · 합계 · 한 달 평균), 분류별 지출 · 헌금 내역 · 분류별 수입 · 결제 방법별 지출, 저축 목표 · 헌금 목표 달성을 한 장에 모아 보여 줘요. ‹ ›로 해를 바꾸고, <b>🖨 인쇄 · PDF</b>(인쇄 창에서 “PDF로 저장”)와 <b>📤 이 해 엑셀(CSV)</b>로 남겨요. <b>🧾 영수증 사진</b>: 기록을 쓰거나 고칠 때 <b>📷 찍기</b> · <b>🖼 고르기</b>로 영수증 사진을 붙여요(여러 장). 사진을 누르면 크게 보이고 ✕로 지워요. 사진이 있는 기록은 내역에 🧾가 보여요. 사진은 이 기기에만 두고 백업 파일에 함께 들어가요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
+      <li><b>💰 재정</b>(금전출납부): 청지기로서 하나님이 맡기신 재물을 기록해요. <b>＋ 지출 쓰기</b> · <b>＋ 수입 쓰기</b>를 눌러 금액 · 날짜 · 분류(헌금 — 🙏 십일조 · 감사헌금 · 선교헌금 · 구제 · 기타 헌금, 그리고 식비 · 주거 · 공과금 · 교통 등) · 결제(현금 · 카드 · 계좌) · 메모를 적어요. 달마다 <b>수입 · 지출 · 남은 돈</b>, <b>헌금 합계</b>와 수입 대비 비율(십일조 % 포함), <b>분류별 지출</b> 막대, 날짜별 내역이 보여요. <b>📈 월별 추이</b>는 최근 6개월 · 12개월의 수입 · 지출 · 헌금을 달마다 막대로 나란히 보여 줘요. 막대를 누르면 그달 숫자(남은 돈 포함)가 아래에 나오고 <b>이 달 보기 ›</b>로 그달로 가요. <b>표로 보기</b>도 있어요. 내역을 누르면 고치고, 오른쪽 작은 🗑을 누르면 지워요(확인 후). ‹ ›로 달을 넘겨요. 달력(📅)에도 날짜 칸마다 <b>그날 쓴 돈</b>(예: −1.2만)이 보이고, 날짜를 누르면 그날 내역과 <b>💰 재정에서 보기</b>가 나와요(달력 ⚙️ 표시 설정에서 끌 수 있어요). <b>📋 재정 계획 · 헌금 목표</b>(계획 세우기 · ✏️ 고치기): 한 달 <b>예상 수입</b>, <b>분류별 지출 계획</b>, <b>헌금 목표</b>(수입의 % — 예: 십일조 10% — 또는 정한 금액)를 정하면, 예상 수입 · 계획 지출 · 헌금 목표 · 남길 돈과 분류마다 <b>쓴 돈 / 계획</b> 막대(85%부터 주황, 넘으면 빨강)가 보여요. 헌금 칸에는 이 달 목표 대비 %와 남은 금액, <b>올해</b> 헌금 / 목표가 나와요. 계획은 달마다 똑같이 쓰고 백업에도 들어가요. <b>🏦 저축 목표</b>(＋ 목표 만들기): 비상금 · 선교 여행처럼 이름 · 목표 금액 · 목표 날짜(안 정해도 돼요) · 지금까지 모은 돈을 적어요. 저축한 돈을 <b>‘저축 · 투자’</b> 지출로 적으면서 그 목표를 고르거나, 목표의 <b>＋ 이 목표에 저축하기</b>를 누르면 모은 돈 막대가 차올라요. 남은 금액과, 날짜를 정했으면 D-day와 <b>한 달에 얼마씩</b> 모으면 되는지 보여 주고, 다 모으면 🎉로 바뀌어요. ✏️로 고치고, 카드의 🗑으로 지워요(확인 후 · 적어 둔 기록은 남아요). <b>🔁 고정 지출 · 수입</b>(＋ 추가): 월세 · 휴대폰 요금 · 보험료 · 급여 · 십일조처럼 달마다 같은 날 오가는 돈을 이름 · 금액 · <b>매달 며칠</b>(1–31일 · 말일) · 분류 · 결제 · 시작 날짜와 함께 추가하면, 그날이 되면(앱을 열 때) <b>저절로 적혀요</b>. 못 열었던 달도 나중에 열면 채워요. 목록에 한 달 고정 지출 합계와 다음 날짜가 보이고, 눌러서 고치거나 <b>멈춤</b>을 하고, 오른쪽 🗑으로 지워요. 자동으로 적힌 기록도 고치거나 지울 수 있고, 지운 기록은 다시 적지 않아요. <b>📑 연간 결산 보고서</b>(재정 맨 위 카드의 버튼): 한 해의 수입 · 지출 · 남은 돈 · 헌금(수입 대비 %, 십일조 %) · 저축 · 고정 지출 요약, <b>작년과 비교</b>(▲▼ %), 달마다 표(지출이 가장 많은 달 색칠 · 합계 · 한 달 평균), 분류별 지출 · 헌금 내역 · 분류별 수입 · 결제 방법별 지출, 저축 목표 · 헌금 목표 달성을 한 장에 모아 보여 줘요. ‹ ›로 해를 바꾸고, <b>🖨 인쇄 · PDF</b>(인쇄 창에서 “PDF로 저장”)와 <b>📤 이 해 엑셀(CSV)</b>로 남겨요. <b>🧾 영수증 사진</b>: 기록을 쓰거나 고칠 때 <b>📷 찍기</b> · <b>🖼 고르기</b>로 영수증 사진을 붙여요(여러 장). 사진을 누르면 크게 보이고 ✕로 지워요. 사진이 있는 기록은 내역에 🧾가 보여요. 사진은 이 기기에만 두고 백업 파일에 함께 들어가요. <b>⚙️ 재정 설정</b>에서 한 달 <b>예산</b>(남은 예산 · 초과 금액 표시), 돈 단위(원 · ₩ · ৳ · $ · € · 없음), 내 분류 추가 · 기본 분류 숨기기, <b>📤 엑셀(CSV) 내보내기</b>(이 달 · 전체)를 해요. 이 기기에 저장되고 백업 파일에 함께 들어가요.</li></ul>
     <h4>오른쪽 위 📅 달력</h4> ☰ 설정 왼쪽의 달력 단추를 누르면 <b>📅 달력 · 날짜 메모</b>가 바로 열려요(보고 있는 날짜의 달).
     <h4>오른쪽 위 ☰ (설정)</h4> 설정 · 언어 · 👤 내 이름 · 로고 · 백업 · 글자 크기 · 🎨 배경색 · 앱 버전 · 🔗 앱 링크 보내기 · 설치 · 이 설명서`)}
   ${sec('☀️','아침 · 저녁 말씀',`
@@ -4528,7 +4554,7 @@ function guideHTML(){
       <li>달력을 <b>왼쪽으로 밀면 다음 달</b>, <b>오른쪽으로 밀면 이전 달</b>로 넘어가요(위의 ‹ ›도 돼요). 맨 위 <b>「2026년 12월 ▾」</b>를 누르면 연도를 적거나 ‹ ›로 바꾸고 <b>달을 눌러</b> 바로 그 달로 가요. <b>오늘</b>은 이번 달로 돌아와요.</li>
       <li>날짜를 누르면 아래에 그날의 음력 · 공휴일 · 교회력이 나오고, <b>🏠 이날 기록 보기</b>로 그날 기록 화면으로 가요.</li>
       <li><b>📒 그날 기록</b>: 제자삶(말씀 · 기도 · 교제 · 증거 · 양육) · 일기 · 독서 기록이 있는 날은 달력 칸에 그 분야 색 점이 찍혀요. 날짜를 누르면 그날 기록 목록이 나오고, 하나를 누르면 그 기록이 바로 열려요. 💰 재정은 그날 쓴 돈으로 보여요.</li>
-      <li><b>날짜 메모</b>: <b>📝 글</b>(적으면 바로 저장), <b>🖊 손글씨</b>(색 · 굵기 · 지우개), <b>🎙 음성 메모</b>(■ 정지로 저장). 메모가 있는 날은 달력에 ✏️ 🖊 🎙 표시가 붙어요. 손글씨 · 음성은 🗑로 지워요.</li>
+      <li><b>날짜 메모</b>: <b>📝 글</b>(적으면 바로 저장), <b>🖊 손글씨</b>(색 · 굵기 · 지우개), <b>🎙 음성 메모</b>(■ 정지로 저장). 메모가 있는 날은 달력에 ✏️ 🖊 🎙 표시가 붙어요. 손글씨 · 음성은 ✕로 하나씩 지우고, <b>🗑 이날 메모 지우기</b>로 그날 메모(글 · 손글씨 · 음성)를 한꺼번에 지워요(확인 후).</li>
       <li><b>⚙️ 표시 설정 (켜고 끄기)</b>: 달력 아래나 ⚙️ 설정 › 📅 달력에서 <b>공휴일 · 교회력 · 음력 · 날짜 메모 · 그날 기록 · 그날 쓴 돈</b>을 하나씩 켜고 꺼요. 메모를 꺼도 적어 둔 메모는 지워지지 않아요.</li>
       <li>날짜 메모(글 · 손글씨 · 음성)도 <b>백업</b> 파일에 함께 들어가요.</li></ul>
     <h4>📚 묵상 서재 (명설교 · 절기 묵상)</h4>
@@ -4543,7 +4569,7 @@ function guideHTML(){
       <li>다 쓰면 <b>저장하고 닫기</b> 또는 왼쪽 위 ‹ 를 눌러요.</li></ol>
     <ul><li>아무것도 적지 않고 닫으면 기록이 만들어지지 않아요.</li>
       <li>위쪽 <b>날짜</b>를 바꾸면 다른 날의 기록으로 옮겨져요.</li>
-      <li>목록에서 기록을 누르면 다시 열어 고칠 수 있어요. 지우려면 오른쪽 위 🗑.</li>
+      <li>목록에서 기록을 누르면 다시 열어 고칠 수 있어요. 지우려면 목록의 오른쪽 🗑 또는 기록 오른쪽 위 🗑을 누르세요(실수로 지우지 않도록 꼭 한 번 더 물어봐요).</li>
       <li>각 목록 위의 <b>🔍 검색</b>으로 내용 · 날짜를 찾을 수 있어요.</li></ul>`)}
   ${sec('📖','말씀 기록',`
     <ul><li><b>읽기</b>: 읽은 본문과 깨달은 점. <b>📅 읽기표 본문 넣기</b>를 누르면 그날 읽기표 본문이 채워져요.</li>
@@ -5010,11 +5036,14 @@ document.addEventListener('click', async e => {
     case 'calsel': if(CAL.pick){ S.date=v; S.tab='today'; closeSheet(); break; } CAL.sel=v; calRender(); { const c=$('#sheet .calday'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); } break;
     case 'caltog': HUB.cal.set(v,!HUB.cal.on(v)); if($('#sheet .calv')) calRender(); else { const on=HUB.cal.on(v); t.classList.toggle('on',on); t.querySelector('i').textContent=on?(HUB.en?'On':'켜짐'):(HUB.en?'Off':'꺼짐'); } if(HUB.bible&&HUB.bible.refresh) HUB.bible.refresh(); break;
     case 'calrec1': { const r=RECS.find(x=>x.id===v); if(r){ closeSheet(); setTimeout(()=>openEditor(r),350); } break; }
+    case 'delitem': await delRecAsk(v); break;
     case 'calgo': S.date=v; S.tab='today'; closeSheet(); break;
     case 'caldraw': calDraw(v); break;
     case 'calrec': calRec(v); break;
     case 'calhdel': case 'caladel': { const [d,id]=v.split('|'); if(!confirm(HUB.en?'Delete this?':'지울까요?')) break; const m=calMemo(d);
       if(a==='calhdel'){ m.h=m.h.filter(x=>x!==id); await del('photos',id); } else { m.a=m.a.filter(x=>x!==id); await del('audios',id); } calPut(d,m); calRender(); break; }
+    case 'calmdel': { const m=calMemo(v); if(!(String(m.t||'').trim()||m.h.length||m.a.length)||!confirm(HUB.en?'Delete this day’s memo (text, handwriting, voice)?':'이날 메모(글 · 손글씨 · 음성)를 모두 지울까요?')) break;
+      for(const id of m.h) await del('photos',id); for(const id of m.a) await del('audios',id); calPut(v,{t:'',a:[],h:[]}); calRender(); break; }
     case 'mmw': case 'mmrh': t.classList.toggle('h'); if(a==='mmrh') S.mmrh=t.classList.contains('h'); break;
     case 'mmshow': MMV.show=true; try{ localStorage.setItem('mv-mmshow','1'); }catch(e){} render(); break;
     case 'mmhide': { if(!MMV.show){ const P=[100,80,60,40,20]; MMV.pct=P[(P.indexOf(MMV.pct)+1)%P.length]; } MMV.show=false; MMV.seed=Date.now()%1000;
@@ -5064,8 +5093,8 @@ document.addEventListener('click', async e => {
     case 'sub': { const [c,s]=v.split('|'); S.sub[c]=s; S.q=''; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); render(); break; }
     case 'pf': S.pfilter=v; render(); break;
     case 'review': openReview(); break;
-    case 'pnote': PN=v==='cur'&&S.pn?{...S.pn}:{sub:'all',ans:'all'}; openSheet(''); renderPNote(); break;
-    case 'rnote': { const [rc,rs]=v.includes('|')?v.split('|'):['word',v]; RN={cat:rc,sub:rs}; } openSheet(''); renderRNote(); break;
+    case 'pnote': PN=v==='cur'&&S.pn?{...S.pn}:{sub:'all',ans:'all'}; RN=null; openSheet(''); renderPNote(); break;
+    case 'rnote': { const [rc,rs]=v.includes('|')?v.split('|'):['word',v]; RN={cat:rc,sub:rs}; } PN=null; openSheet(''); renderRNote(); break;
     case 'rnsub': RN.sub=v; renderRNote(); $('#sheet').scrollTop=0; break;
     case 'pnsub': PN.sub=v; renderPNote(); break;
     case 'ppsub': S.pn.sub=v; render(); break;
@@ -9936,7 +9965,7 @@ function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn
 function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('✍️ 묵상 기록'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B(PT('🌙 묵상 모드 설정','🌙 Meditation mode'),'S.md=!S.md;S.mn=false;R()',S.md)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
 function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${HUB.en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}" style="${TA}height:110px"></textarea><div class="big">${B('기록 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
 function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
-function dn(i,k){N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
+function dn(i,k){if(!N[i]||!confirm(HUB.en?'Delete this meditation?':'이 묵상 기록을 지울까요?'))return;N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
 function gt(i){if(S.due)dueEnd();S.pl=false;S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
 function nv(){const L=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(N[v.i]||[]).length);if(!L.length)return `<div class="card"><p class="q">아직 적은 묵상 기록이 없어요. 카드 아래 ⋮ 추가 메뉴 › 묵상 기록이나 첫 화면 암송 카드의 ✍️ 묵상 기록에서 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
 function ad1(c,t,r,x,e){U.push({i:Math.max(999,...U.map(u=>u.i))+1,c,t,r,x,e,u:1,code:c+'★'})}
@@ -9950,7 +9979,7 @@ else if(last&&/^[A-Za-z"'“‘(]/.test(s)){last.e=(last.e?last.e+' ':'')+s.repl
 sc0();su();rb2();S.msg=n?n+'구절을 추가했어요':'새로 인식된 구절이 없어요';R()}
 function kp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">백업 · 복원</div><small>내 구절, 수정 내용, 노트, 진도가 담겨 있어요. 복사해서 메모 앱 등에 보관해 두세요.</small><textarea id="kb" style="${TA}height:120px;margin-top:6px" onfocus="this.select()">${he(JSON.stringify({M,X,H,E,CN,U,N}))}</textarea><div class="big">${B('이 내용으로 복원','rk()','on')}${B('닫기','S.bk=false;R()')}</div><small>${S.msg||''}</small></div>`}
 function rk(){try{const o=JSON.parse(document.getElementById('kb').value);M=o.M||{};X=o.X||{};H=o.H||{};E=o.E||{};CN=o.CN||{};U=o.U||[];N=o.N||{};save();sx();sh();se();sc0();su();sn();rb2();S.msg='복원했어요';S.bk=false}catch(e){S.msg='복원할 수 없는 내용이에요'}R()}
-function dv(){const v=deck()[S.pos];U=U.filter(u=>u.i!=v.i);[M,X,H,E,N,MRV].forEach(o=>delete o[v.i]);su();save();msrv();sx();sh();se();sn();rb2();S.ed=false;R()}
+function dv(){const v=deck()[S.pos];if(!v||!v.u)return;if(!confirm(HUB.en?'Delete this verse from My verses?':'내 구절에서 이 구절을 지울까요?'))return;U=U.filter(u=>u.i!=v.i);[M,X,H,E,N,MRV].forEach(o=>delete o[v.i]);su();save();msrv();sx();sh();se();sn();rb2();S.ed=false;R()}
 function tv(v){return X[v.i]||(v.sr!='U'&&HUB.bible&&HUB.bible.nkText&&HUB.bible.nkText(String(v.r).replace(/(\d+),(\d+)$/,(m,a,b)=>+b===+a+1?a+'-'+b:m)))||v.x}
 const PR=['linear-gradient(160deg,#cfe8df,#f6efe0)','linear-gradient(160deg,#1f2d3d,#3b2f4f)','linear-gradient(160deg,#f6d5c8,#f3e8c9)','linear-gradient(160deg,#c9d8f0,#e8dcf2)'];
 let BG={v:'',dim:70};try{BG=Object.assign(BG,JSON.parse(localStorage.getItem('bg61')||'{}'))}catch(e){}
