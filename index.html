@@ -761,8 +761,13 @@ html.fc #appMemo #memoNav{--navy:var(--frame)}
 #appBible .v2{display:block;margin:.25em 0 .1em;padding:.15em 0 .15em .7em;border-left:3px solid var(--accent2);font-size:.86em;line-height:1.6;color:var(--muted)}
 #appBible .v2 b{font-family:"Noto Sans KR",sans-serif;font-size:.68em;color:var(--accent);margin-right:4px;letter-spacing:.2px}
 #appBible .v2.bn{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",serif}
-@media (max-width:420px){ #appBible header{gap:7px} #appBible #trBtn{max-width:82px;padding:7px 8px} }
-#appBible #titleBtn{flex:1;text-align:left;font-size:19px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){ #appBible header{gap:7px} #appBible #trBtn{max-width:82px;padding:7px 8px} #appBible #chapBtn{font-size:13.5px;padding:3px 7px} }
+#appBible #tWrap{flex:1;min-width:0;display:flex;align-items:center;gap:2px}
+#appBible #titleBtn{flex:1;min-width:0;text-align:left;font-size:19px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible #tWrap.split #titleBtn{flex:0 1 auto}
+#appBible #chapBtn{flex:none;display:inline-flex;align-items:center;gap:1px;padding:3px 8px;border-radius:12px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:15px;font-weight:800;line-height:1.5;white-space:nowrap}
+#appBible #chapBtn small{font-size:10px;color:var(--accent2);font-weight:700;margin-left:1px}
+#appBible #chapBtn:active{background:rgba(138,79,36,.12)}
 #appBible #trBtn{flex:none;max-width:96px;padding:7px 10px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-4px}
 #appBible .trp .ck.pk{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
 #appBible .trp:not(.on) .ck.pk{background:none;border:1.5px solid var(--line)}
@@ -1427,13 +1432,29 @@ html[lang=en] #appBible nav.tabs button:not(.apsw){font-size:10px;letter-spacing
 #appBible .sheethead .x{padding:0 8px;font-size:20px;color:var(--muted)}
 #appBible #pickBody{overflow:auto;padding:6px 14px 20px}
 #appBible #pickBody h4{margin:16px 0 8px;font-size:14px;color:var(--muted)}
-#appBible .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#appBible .bgrid button{padding:11px 2px;border-radius:10px;background:var(--bg);font-size:14px;word-break:keep-all}
-#appBible .bgrid button.cur{background:var(--accent);color:#fff}
-#appBible .cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-#appBible .cgrid button{padding:12px 0;border-radius:10px;background:var(--bg);font-size:15px}
-#appBible .cgrid button.cur{background:var(--accent);color:#fff}
-#appBible .pickback{display:inline-block;margin:12px 0 4px;color:var(--accent);font-weight:700}
+#appBible .bksplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#appBible .bkcol{min-width:0}
+#appBible .bkcol.ot{padding-right:12px}
+#appBible .bkcol.nt{border-left:1px solid var(--line);padding-left:12px}
+#appBible #pickBody .bkcol h4{margin:14px 0 8px;font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.2px}
+#appBible #pickBody .bkcol.nt h4{color:var(--ok)}
+#appBible .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#appBible .bgrid button{min-height:42px;padding:6px 2px;border-radius:10px;background:var(--bg);font-size:13.5px;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;text-align:center}
+#appBible .bgrid button.cur{background:var(--accent);color:#fff;font-weight:700}
+#appBible .cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#appBible .cgrid button{min-height:44px;padding:10px 0;border-radius:10px;background:var(--bg);font-size:15px}
+#appBible .cgrid button.cur{background:var(--accent);color:#fff;font-weight:700}
+#appBible .pickhead{display:flex;align-items:center;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+#appBible #pickBody .pickhead h4{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+#appBible #pickBody .pickhead h4 small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px}
+#appBible .pickback{display:inline-block;flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:13.5px}
+@media (max-width:380px){
+  #appBible #pickBody{padding:6px 10px 20px}
+  #appBible .bkcol.ot{padding-right:8px}
+  #appBible .bkcol.nt{padding-left:8px}
+  #appBible .bgrid{gap:4px}
+  #appBible .bgrid button{font-size:12.5px;padding:5px 1px}
+}
 #appBible #voice{align-items:center}
 #appBible .vbox{background:var(--paper);border-radius:22px;padding:28px 22px 18px;width:min(88vw,380px);text-align:center}
 #appBible .pulse{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
@@ -1658,7 +1679,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.247',
+  version:'2.3.248',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2331,7 +2352,7 @@ HUB.t = (s, kind) => {
 </div>
 <div id="appBible" class="app-off">
 <header>
-  <button id="titleBtn">말씀 보기</button>
+  <div id="tWrap"><button id="titleBtn">말씀 보기</button><button id="chapBtn" class="hidden"></button></div>
   <span id="navArr" class="navarr hidden"><button id="navBack" aria-label="이전 보던 곳" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="navFwd" aria-label="다시 앞으로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
   <button id="bmBtn" class="hidden" data-noi18n aria-label="책갈피"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg></button>
   <button id="trBtn" class="hidden" data-noi18n aria-label="역본 바꾸기"></button>
@@ -4273,7 +4294,7 @@ function guideHTML_EN(back){
     <ul><li>Tap the brown <b>🔍 Find</b> button at the top — one place for both references and words. Type a word (e.g. <b>love</b>, or <b>god love</b>) to find every verse containing it, or a reference to open it. When the window opens the <b>🎤 is already listening</b> — just say it. To type instead, tap the box (or simply start typing on a computer) and the mic turns off; tap 🎤 to listen again.</li>
       <li>With numbers (John 3:16, Psalm 23) it <b>📖 goes to the verse</b>; with words only it <b>🔍 searches</b>. A small line under the box shows which, and the button changes to <b>Go / Find</b>.</li>
       <li>Choose where to look: <b>All / Old Testament / New Testament / 📚 By book</b> (any of the 66). Tap a <b>book name · count</b> above the results to see just that book. Tap a result to open it.</li>
-      <li>Tap the <b>title at the top (e.g. Genesis 1 ▾)</b> to pick a book and chapter, or type something like <b>"John 3:16"</b> or <b>"Ps 23"</b>.</li>
+      <li>Tap the <b>book name at the top (e.g. Genesis ▾)</b> to pick a book — Old Testament in two columns on the left, New Testament in two columns on the right — or tap the <b>chapter number (e.g. 1 ▾)</b> beside it to pick a chapter of the book you are reading. You can also type something like <b>"John 3:16"</b> or <b>"Ps 23"</b>.</li>
       <li>Tap <b>🔍 Find</b> and just say "John chapter 3 verse 16" to open it, or "love" to search.</li>
       <li><b>🤖 Smart guessing</b>: it understands slightly wrong or misheard references too — "Jon 3 16", "John three sixteen", "Philipians 4 13", "Psalm twenty three". Run-together numbers are split sensibly ("John 316" → John 3:16). When the voice engine hears several possibilities, it picks the one that is a real passage.</li>
       <li>If no verse has your exact words, it shows <b>🤖 Closest verses (best guess)</b> — say or type the verse the way you remember it (e.g. "come to me all who are weary") and it finds the nearest verses. A misspelled word gets <b>Did you mean …?</b> suggestions you can tap.</li>
@@ -4650,7 +4671,7 @@ function guideHTML(){
     <ul><li>위쪽 갈색 <b>🔍 장절·성구</b> 버튼 하나로 장절 찾기와 성구 찾기를 함께 해요. <b>사랑</b>, <b>하나님 사랑</b>처럼 낱말을 넣으면 그 낱말이 들어간 구절을 모두 찾고, 장절을 넣으면 그 구절이 열려요. 버튼을 누르면 <b>🎤가 바로 켜져 듣고 있어요</b>. 그냥 말하면 돼요("믿음 찾아줘", "요한복음 3장 16절"). 글로 적고 싶으면 칸을 누르면(컴퓨터는 바로 글자를 치면) 마이크가 꺼져요. 다시 들으려면 🎤를 눌러요.</li>
       <li>숫자가 있으면(요3:16, 시편 23편) <b>📖 장절 바로가기</b>, 낱말만 있으면 <b>🔍 성구 찾기</b>예요. 찾기 칸 바로 아래에 어느 쪽인지 작게 보여 주고, 버튼도 <b>바로가기 / 찾기</b>로 바뀌어요.</li>
       <li>찾을 범위는 <b>전체 / 구약 / 신약 / 📚 책별</b>(66권 중 고르기)로 정해요. 결과 위의 <b>책 이름 · 개수</b>를 누르면 그 책 결과만 봐요. 결과를 누르면 그 구절이 열려요.</li>
-      <li>위쪽 <b>제목(예: 창세기 1장 ▾)</b>을 누르면 책 · 장을 고르거나 <b>"요3:16", "시편 23편"</b>처럼 입력해 열어요.</li>
+      <li>맨 위 <b>책 이름(예: 창세기 ▾)</b>을 누르면 구약(왼쪽 두 칸) · 신약(오른쪽 두 칸)에서 책을 고르고, 바로 옆 <b>장 숫자(예: 1장 ▾)</b>를 누르면 지금 읽는 책의 장을 바로 고를 수 있어요. <b>"요3:16", "시편 23편"</b>처럼 입력해도 열려요.</li>
       <li><b>🔍 장절·성구</b>를 누르고 바로 "요한복음 3장 16절"처럼 말하면 그 장절이 바로 열려요.</li>
       <li><b>🤖 알아서 추측해요</b>: 책 이름을 조금 다르게 말하거나 잘못 들려도 가장 가까운 책으로 찾아요 ("요안복음", "시변 23편", "로마써", "고린도 전서", "요한 1서"). "요한복음 316"처럼 숫자가 붙어 있으면 3장 16절로 나눠 봐요. 음성 인식이 여러 후보를 들으면 실제로 있는 장절을 골라요.</li>
       <li>낱말이 꼭 맞는 구절이 없으면 <b>🤖 비슷한 구절 (추측)</b>을 보여 줘요. 기억나는 대로 말하거나 적어 보세요 ("여호와는 나에 목자 시니" → 시편 23:1). "사랑을"처럼 조사가 붙어도 "사랑"으로 다시 찾고, 글자가 틀리면 <b>혹시 이 낱말인가요?</b>로 비슷한 낱말을 골라 줘요.</li>
@@ -6233,15 +6254,19 @@ function trShort(id){
   return trName(id);
 }
 function updateTitle(){
-  const t=$('#titleBtn'), tb=$('#trBtn');
+  const t=$('#titleBtn'), tb=$('#trBtn'), cb=$('#chapBtn'), tw=$('#tWrap'), split=(st.tab==='vReader'&&st.mode==='free');
+  t.style.fontSize='';
+  if(tw) tw.classList.toggle('split',split);
+  if(cb){ cb.classList.add('hidden'); cb.innerHTML=''; }
   tb.classList.toggle('hidden',st.tab!=='vReader'); $('#bmBtn').classList.toggle('hidden',st.tab!=='vReader'); bmIcon(); const po=parOn(); hiTabs(); tb.innerHTML=esc(trShort(TRID))+' ▾'+(po.length?`<small>+ ${esc(trShort(po[0]))}${po.length>1?` +${po.length-1}`:''}</small>`:''); navUI();
   if(st.tab==='vPlan'){t.innerHTML='성경 읽기표';return;}
   if(st.tab==='vHym'){t.innerHTML=HY.open?`${HY.open.k==='r'?TT('교독문 ','Reading '):''}${HY.open.n}${HY.open.k==='r'?TT('번',''):TT('장','')}<small>${esc(HY.open.t)}</small>`:TT('🎵 찬송가','🎵 Hymns');return;}
   if(st.tab==='vSet'){t.innerHTML=`<svg class="tbk" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${TT('설정','Settings')}`;return;}
   if(st.mode==='plan') t.innerHTML=`${fmtMD(st.date)} 읽기<small>▾ 책 찾기</small>`;
-  else{ t.innerHTML=`${BOOKS[st.b].ko} ${st.c}${unitOf(st.b)}<small>▾</small>`; t.style.fontSize='';
+  else{ t.innerHTML=`${esc(BOOKS[st.b].ko)}<small>▾</small>`;
+    if(cb){ cb.classList.remove('hidden'); cb.innerHTML=`${st.c}${unitOf(st.b)}<small>▾</small>`; cb.setAttribute('aria-label',HUB.en?`Choose chapter · ${BOOKS[st.b].ko}`:`${BOOKS[st.b].ko} 장 고르기`); }
     if(t.scrollWidth>t.clientWidth+1) t.style.fontSize='16px';      // 좁으면 글자를 조금 줄이고, 그래도 넘치면 줄임말
-    if(t.scrollWidth>t.clientWidth+1){ t.style.fontSize=''; const ab=HUB.en?BOOKS[st.b].en:BOOKS[st.b].ab; t.innerHTML=`${esc(ab)} ${st.c}${HUB.en?'':unitOf(st.b)}<small>▾</small>`; } }
+    if(t.scrollWidth>t.clientWidth+1){ t.style.fontSize=''; const ab=HUB.en?BOOKS[st.b].en:BOOKS[st.b].ab; t.innerHTML=`${esc(ab)}<small>▾</small>`; } }
 }
 const vSq=x=>String(x==null?'':x).replace(/[\u200b-\u200f\u2060\ufeff\u00ad\u115f\u1160\u3164\uffa0]/g,'').replace(/[\s\u2028\u3000]+/g,' ').trim();   // 빈칸 · 보이지 않는 글자 · 줄바꿈만 있으면 빈 글로 (가져온 성경의 빈 줄 막기)
 function verseText(t){   // 구절 속 문단 나눔(U+2029): 소제목이 있으면 새 줄 + 소제목, 없으면 빈 줄 없이 이어서 한 칸 띄우기
@@ -8884,15 +8909,20 @@ $('#vPlan').addEventListener('click',e=>{
 });
 
 /* ───────── 책·장 고르기 ───────── */
-function openPicker(){ $('#picker').classList.remove('hidden'); $('#refInput').value=''; pickBooks(); if(typeof refModeUpd==='function') refModeUpd(); }
+function openPicker(mode){ $('#picker').classList.remove('hidden'); $('#refInput').value=''; if(mode==='chapters') pickChapters(st.mode==='free'?st.b:0); else pickBooks(); if(typeof refModeUpd==='function') refModeUpd(); }
 function closeModals(){ if(typeof wsMicStop==='function') wsMicStop(); $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); stopListen(); }
-function pickBooks(){
-  const btn=(b,i)=>`<button data-pb="${i}" class="${i===st.b&&st.mode==='free'?'cur':''}">${esc(b.ko)}</button>`;
-  $('#pickBody').innerHTML=`<h4>구약</h4><div class="bgrid">${BOOKS.slice(0,39).map((b,i)=>btn(b,i)).join('')}</div><h4>신약</h4><div class="bgrid">${BOOKS.slice(39).map((b,i)=>btn(b,i+39)).join('')}</div>`;
+function bookListHTML(){
+  const en=HUB.en, cur=st.mode==='free'?st.b:-1;
+  const btn=i=>`<button data-pb="${i}" class="${i===cur?'cur':''}"${i===cur?' aria-current="true"':''}>${esc(BOOKS[i].ko)}</button>`;
+  const col=(a,z,cls,title)=>`<div class="bkcol ${cls}"><h4>${title}</h4><div class="bgrid">${BOOKS.slice(a,z).map((_,j)=>btn(a+j)).join('')}</div></div>`;
+  return `<div class="bksplit">${col(0,39,'ot',en?'Old Testament':'구약')}${col(39,66,'nt',en?'New Testament':'신약')}</div>`;
 }
+function pickBooks(){ $('#pickBody').innerHTML=bookListHTML(); $('#pickBody').scrollTop=0; }
 function pickChapters(b){
-  const n=(BIBLE&&BIBLE[b].length)||BOOKS[b].n; let h=`<button class="pickback" data-pback>‹ 목록</button><h4>${esc(BOOKS[b].ko)}</h4><div class="cgrid">`;
-  for(let c=1;c<=n;c++) h+=`<button data-pc="${c}" data-b="${b}" class="${b===st.b&&c===st.c&&st.mode==='free'?'cur':''}">${c}</button>`;
+  const en=HUB.en, n=(BIBLE&&BIBLE[b].length)||BOOKS[b].n, u=unitOf(b);
+  const cnt=en?`${n} chapter${n===1?'':'s'}`:`${n}${u}`;
+  let h=`<div class="pickhead"><button class="pickback" data-pback>‹ ${en?'Books':'책 선택'}</button><h4>${esc(BOOKS[b].ko)} <small>${cnt}</small></h4></div><div class="cgrid">`;
+  for(let c=1;c<=n;c++){ const cur=(b===st.b&&c===st.c&&st.mode==='free'); h+=`<button data-pc="${c}" data-b="${b}" class="${cur?'cur':''}"${cur?' aria-current="true"':''}>${c}</button>`; }
   $('#pickBody').innerHTML=h+'</div>'; $('#pickBody').scrollTop=0;
 }
 $('#picker').addEventListener('click',e=>{
@@ -8925,8 +8955,7 @@ function searchIntro(){
   const en=HUB.en;
   $('#pickBody').innerHTML=scopeHTML()+`<p class="srnone">${en?(SR?'<b>Just speak</b> — the 🎤 is already listening (tap the box to type instead). ':'')+'Say or type a <b>reference</b> (<b>John 3:16</b>, “Psalm twenty three”) to open it, or a <b>word</b> (<b>love</b>) to find every verse containing it.':(SR?'<b>바로 말해 보세요</b> — 🎤가 켜져 듣고 있어요 (적으려면 칸을 누르세요). ':'')+'<b>장절</b>(<b>요3:16</b>, “요한복음 3장 16절”, “시편 23편”)을 말하면 그 구절이 열리고, <b>낱말</b>(<b>사랑</b>)이면 그 낱말이 들어간 구절을 찾아요.'}<br><br>${en?'Choose where to look first if you like: all, Old / New Testament, or one book.':'찾을 범위(전체 · 구약 · 신약 · 책별)를 먼저 골라도 돼요.'}</p><h4>${en?'Or pick a book':'또는 책 고르기'}</h4>`;
   const bx=document.createElement('div'); $('#pickBody').appendChild(bx);
-  const btn=(b,i)=>`<button data-pb="${i}">${esc(b.ko)}</button>`;
-  bx.innerHTML=`<div class="bgrid">${BOOKS.map(btn).join('')}</div>`;
+  bx.innerHTML=bookListHTML();
 }
 /* 낱말 찾기가 비었을 때: AI처럼 추측해서 찾아 줘요 */
 const PARTICLE=/(으로써|으로서|에게서|에서|에게|께서|으로|부터|까지|처럼|보다|이라|하셨으니|하셨다|하시니|합니다|했습니다|하시고|하시는|하신|하사|하는|하여|하고|하다|해요|이시니|이니|이요|을|를|이|가|은|는|에|의|도|과|와|로|만|요)$/;
@@ -9033,7 +9062,8 @@ function refModeUpd(){
 $('#refInput').addEventListener('input',e=>{ if(wsRec&&e.isTrusted) wsMicStop(); refModeUpd(); });
 $('#refInput').addEventListener('pointerdown',()=>{ if(wsRec) wsMicStop(); });   // 칸을 누르면 글로 적기
 $('#picker').addEventListener('change',e=>{ if(e.target.id==='srBook'){ const v=+e.target.value; if(v<0) return; WS.scope='book'; WS.book=v; wordSearch(); } });
-$('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker(); else if(st.tab==='vPlan') showTab('vReader'); else if(st.tab==='vSet'){ const b=st.prevTab&&st.prevTab!=='vSet'?st.prevTab:'vReader'; if(b==='vReader') openChapter(st.b,st.c); else showTab(b); } };
+$('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker('books'); else if(st.tab==='vPlan') showTab('vReader'); else if(st.tab==='vSet'){ const b=st.prevTab&&st.prevTab!=='vSet'?st.prevTab:'vReader'; if(b==='vReader') openChapter(st.b,st.c); else showTab(b); } };
+$('#chapBtn').onclick=()=>{ if(st.tab==='vReader'&&st.mode==='free') openPicker('chapters'); };
 
 /* ───────── 말로 구절 찾기 ───────── */
 const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
