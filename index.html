@@ -1649,7 +1649,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.245',
+  version:'2.3.246',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -4100,7 +4100,7 @@ function guideHTML_EN(back){
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Greeting at the top</b>: a greeting for the time of day (Good morning · Good afternoon …) with your name (set in ⚙️ Settings).</li>
       <li><b>Date</b>: above the greeting — move a day at a time with ‹ › on the right (<b>Back to today</b> appears when you’re on another day), or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day.</li>
-      <li><b>📖 Daily Bible QT</b>: the card shows today’s Daily Bible (매일성경) passage range from the Scripture Union Korea reading plan (e.g. <b>Isaiah 63:15 - 64:12</b>), and tapping the green <b>Read today’s QT</b> button opens that passage right in the app’s Bible reader at its first verse. On another day the button reads <b>Read QT</b>. <b>🌐 SU commentary</b> opens the Scripture Union Korea site for the passage and commentary (the text isn’t in the app for copyright reasons). <b>✍️ QT journal</b> opens Word › Meditation starting with “Daily Bible QT · ” — add today’s reference and write your meditation. If you already wrote one that day it opens, and the button shows the count.</li>
+      <li><b>📖 Daily Bible QT</b>: the card shows today’s Daily Bible (매일성경) passage range from the Scripture Union Korea reading plan (e.g. <b>Isaiah 63:15 - 64:12</b>), and tapping the green <b>Read today’s QT</b> button opens that passage right in the app’s Bible reader at its first verse. On another day the button reads <b>Read QT</b>. <b>🌐 SU commentary</b> opens the Scripture Union Korea site for the passage and commentary (the text isn’t in the app for copyright reasons). <b>✍️ QT journal</b> opens Word › Meditation with that day’s reference (e.g. Isaiah 63:15 - 64:12) and passage text already filled in — one verse per line, with a [Chapter 64] line where the range crosses chapters. Just add your meditation. If you already wrote one that day it opens unchanged, and the button shows the count.</li>
       <li><b>☀️/🌙 Spurgeon · Morning and Evening</b> row: opens the <b>📚 Devotional library (classics · great sermons)</b>, with that day’s Morning · Evening Word card at the top.</li>
       <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap a word or the reference to hide or show just that (to practice with words hidden, use <b>Review</b>). Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>👉 Review</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>👉 Review</b> at the top right). Tap <b>🌙 Meditate</b> at the top of the card for a dark screen with just the verse (swipe for today’s other verse).</li>
       <li><b>📋 Memory plan</b> (the <b>📖 Today · 📅 Review · ⚙️ Plan</b> row at the top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Tap <b>⚙️ Plan</b> to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first); with the plan open, it closes the plan and goes straight to the verse. When you open the screen, it starts at today’s first verse.
@@ -4478,7 +4478,7 @@ function guideHTML(){
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>맨 위 인사</b>: 시간에 맞는 인사(좋은 아침이에요 · 평안한 오후예요 …)와 이름(⚙️ 설정에서 적은 이름)이 보여요.</li>
       <li><b>날짜</b>: 맨 위 인사 위에 있어요. 오른쪽 ‹ › 로 하루씩 옮기거나(다른 날을 볼 때는 <b>오늘로</b>가 나타나요) 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요.</li>
-      <li><b>📖 오늘의 매일성경 큐티</b>: 카드에 성서유니온 매일성경 진도표의 오늘 본문 범위가 보이고(예: <b>이사야 63:15 - 64:12</b>), 초록색 <b>오늘 QT 읽기</b> 단추를 누르면 앱의 성경에서 그 책·장의 첫 절로 바로 열려요. 다른 날을 볼 때는 <b>QT 읽기</b> 단추가 돼요. <b>🌐 성서유니온 해설</b>은 성서유니온 사이트의 오늘 본문과 해설을 열어요(본문 글은 저작권 때문에 앱에 넣지 않았어요). <b>✍️ 큐티 기록</b>을 누르면 말씀 › 묵상 기록이 ‘매일성경 · ’으로 열려요 — 뒤에 오늘 본문 주소를 적고 묵상을 적어요. 그날 이미 적었으면 그 기록이 열리고, 단추에 개수가 보여요.</li>
+      <li><b>📖 오늘의 매일성경 큐티</b>: 카드에 성서유니온 매일성경 진도표의 오늘 본문 범위가 보이고(예: <b>이사야 63:15 - 64:12</b>), 초록색 <b>오늘 QT 읽기</b> 단추를 누르면 앱의 성경에서 그 책·장의 첫 절로 바로 열려요. 다른 날을 볼 때는 <b>QT 읽기</b> 단추가 돼요. <b>🌐 성서유니온 해설</b>은 성서유니온 사이트의 오늘 본문과 해설을 열어요(본문 글은 저작권 때문에 앱에 넣지 않았어요). <b>✍️ 큐티 기록</b>을 누르면 말씀 › 묵상 기록이 열리며 그날 본문 주소(예: 이사야 63:15 - 64:12)와 구절 본문이 저절로 채워져요 — 장이 넘으면 [64장] 표시와 함께 절마다 한 줄로 들어가요. 묵상만 적으면 돼요. 그날 이미 적은 기록이 있으면 덮어쓰지 않고 그대로 열리고, 단추에 개수가 보여요.</li>
       <li><b>☀️/🌙 스펄전 아침 · 저녁 묵상</b> 줄: 누르면 <b>📚 묵상 서재(신앙고전 · 명설교)</b>가 열리고 맨 위에 그날의 스펄전 아침 · 저녁 말씀 카드가 있어요.</li>
       <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요(가리고 외워 보기는 <b>암송 복습</b>에서 해요). 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>👉 암송 복습</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>👉 암송 복습</b>으로 가요). 카드 위 <b>🌙 묵상모드</b>를 누르면 화면이 어두워지고 그 구절만 보여요(옆으로 밀면 오늘의 다른 구절).</li>
       <li><b>📋 암송 계획표</b>(🃏 성경암송 복습 화면 맨 위 <b>📖 오늘 구절 · 📅 복습 · ⚙️ 계획</b> 줄): 읽기표처럼 날마다 외울 구절을 정해 줘요. <b>⚙️ 계획</b>을 누르면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로). 계획표를 펼친 채 누르면 계획표가 닫히고 바로 그 구절로 가요. 화면을 열면 오늘 구절의 첫 구절부터 보여요.
@@ -5040,8 +5040,15 @@ document.addEventListener('click', async e => {
       if(!q){ toast(HUB.en?'The Daily Bible reading plan isn’t available yet':'오늘 매일성경 진도표를 아직 불러오지 못했어요'); break; }
       qtOpen(q, S.date); break; }
     case 'qtgo': openSite(QT_URL); break;
-    case 'qtmed': { const ex=RECS.filter(r=>r.cat==='word'&&r.sub==='med'&&r.date===S.date&&r.f&&r.f.qt).pop(); if(ex){ openEditor(ex); break; }
-      const r=newRec('word','med',S.date); r.f.qt=1; r.f.ref=HUB.en?'Daily Bible QT · ':'매일성경 · '; openEditor(r, true); break; }
+    case 'qtmed': { const ex=RECS.filter(r=>r.cat==='word'&&r.sub==='med'&&r.date===S.date&&r.f&&r.f.qt).pop(); if(ex){ openEditor(ex); break; }   // 그날 이미 적은 기록은 그대로 열어요 (덮어쓰지 않아요)
+      let q=qtDay(S.date); if(!q){ await qtLoad(); q=qtDay(S.date); }   // 진도표를 아직 못 불러왔으면 기다렸다가
+      const r=newRec('word','med',S.date); r.f.qt=1; r.f.ref=q?qtFull(q,HUB.en):(HUB.en?'Daily Bible QT · ':'매일성경 · ');
+      const res=q&&HUB.bible&&HUB.bible.ready()?HUB.bible.refText(r.f.ref, true, true):null;   // 묵상 구절 · 구절 본문을 저절로 (장이 넘어도 펼쳐서)
+      if(res&&res.text) r.f.verse=res.text;
+      openEditor(r, true);
+      if(!(res&&res.text)) toast(q?(HUB.en?'The Bible text isn’t ready yet — tap ✍️ Fill in verse text in a moment':'성경 본문을 아직 불러오지 못했어요 — 잠시 뒤 ✍️ 구절 본문 채우기를 눌러 주세요')
+                              :(HUB.en?'Couldn’t load the Daily Bible passage range — type the reference yourself':'매일성경 본문 범위를 불러오지 못했어요 — 묵상 구절을 직접 적어 주세요'));
+      break; }
     case 'libgo': openSite(v); break;
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; if(LIBOPEN){ closeSheet(); setTimeout(()=>openEditor(r, true),350); } else openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
@@ -5112,7 +5119,7 @@ document.addEventListener('click', async e => {
     case 'bplan': HUB.showApp('bible'); HUB.bible.openDay(v); break;
     case 'bplanfill': { const tp=HUB.bible.todayPlan(ED.r.date); if(!tp){ toast('성경 본문을 여는 중이에요. 잠시 후 다시 눌러 주세요'); break; } if(!tp.labels.length){ toast('이 날은 읽기표 기간이 아니에요'); break; } ED.r.f[v]=tp.labels.join(', '); queueSave(); renderEditor(); break; }
     case 'bfill': { const ref=ED.r.f[v]||''; if(!ref.trim()){ toast('먼저 구절 주소를 적어 주세요. 예) 요한복음 3:16'); break; }
-      const res=HUB.bible.refText(ref, true);
+      const res=HUB.bible.refText(ref, true, !!ED.r.f.qt);   // ✍️ 큐티 기록은 절마다 한 줄로 (자동 채우기와 같은 모양)
       if(!res){ toast(HUB.bible.ready()?'구절 주소를 알아보지 못했어요. 예) 요한복음 3:16':'성경 본문을 여는 중이에요. 잠시 후 다시 눌러 주세요'); break; }
       if(!res.text){ toast('절까지 적어 주세요. 예) 시편 23:1-3'); break; }
       if(String(ED.r.f.verse||'').trim() && ED.r.f.verse!==res.text && !confirm('구절 본문 칸에 적힌 내용을 바꿀까요?')) break;
@@ -9495,11 +9502,17 @@ $('#goBackup').onclick=()=>{ HUB.showApp('note'); HUB.note.openSettings(); };
 $('#openGuide').onclick=()=>{ HUB.showApp('note'); HUB.note.openGuide(); };
 const cleanT=t=>String(t||'').replace(/\u0001[^\u0002]*\u0002/g,'').replace(/\u2029/g,' ').replace(/\s{2,}/g,' ').trim();
 function refParse(raw){
-  let s=String(raw||'').split(/[,;·\n]/)[0].replace(/[–—~]/g,'-'), ve=null, m;
-  if((m=s.match(/(\d+)\s*[:：]\s*(\d+)\s*-\s*(\d+)/))){ ve=+m[3]; s=s.replace(/(\d+\s*[:：]\s*\d+)\s*-\s*\d+/,'$1'); }
+  let s=String(raw||'').split(/[,;·\n]/)[0].replace(/[–—~]/g,'-'), ve=null, c2=null, m;
+  if((m=s.match(/(\d+)\s*[:：]\s*(\d+)\s*-\s*(\d+)\s*[:：]\s*(\d+)/))){   // 장을 넘는 범위: 이사야 63:15 - 64:12
+    c2=+m[3]; ve=+m[4]; s=s.replace(/(\d+)\s*[:：]\s*\d+\s*-\s*\d+\s*[:：]\s*\d+/,'$1:'+m[2]);
+  }
+  else if((m=s.match(/(\d+)\s*[:：]\s*(\d+)\s*-\s*(\d+)/))){ ve=+m[3]; s=s.replace(/(\d+\s*[:：]\s*\d+)\s*-\s*\d+/,'$1'); }
   else s=s.replace(/(\d+)\s*-\s*\d+\s*(장|편)/,'$1$2');
   if(!s.trim()) return null;
-  const r=parseRef(s); if(!r) return null; r.ve=ve&&r.v&&ve>r.v?ve:null; return r;
+  const r=parseRef(s); if(!r) return null;
+  r.c2=c2&&r.c&&c2>r.c?c2:null;
+  r.ve=ve&&r.v&&(ve>r.v||r.c2)?ve:null;
+  return r;
 }
 function versesIn(b,c,v1,v2,src=BIBLE){
   return (src&&src[b]&&src[b][c-1]||[]).filter(([v,t,h,ve])=>(ve||v)>=v1&&v<=v2);
@@ -9541,7 +9554,7 @@ HUB.bible={
   },
   /* home=true: 첫 화면 말씀 · 노트 본문 채우기 — 성경 앱 번역본과 상관없이 앱 언어에 맞춰요
      (한국어 → 내가 설치한 개역개정 파일, 없으면 개역한글, English → 성경 앱이 영어 번역본이면 그것, 아니면 WEB) */
-  refText(raw, home){
+  refText(raw, home, lines){   // lines=true: 절마다 한 줄 (✍️ 큐티 기록) — 장이 넘는 범위는 새 장 앞에 "[64장]" 줄
     let src=BIBLE, tid=TRID;
     if(home){
       if(!HUB.en){ if(nkId()!==HOME_KO_ID) loadHomeKo(); if(HOME_KO){ src=HOME_KO; tid=HOME_KO_ID; } else { src=BASE; tid='krv'; } }
@@ -9549,8 +9562,17 @@ HUB.bible={
     }
     if(!src) return null;
     const r=refParse(raw); if(!r) return null;
-    const label=`${BOOKS[r.b].ko} ${r.c}:${r.v}${r.ve?'-'+r.ve:''}`;
+    const label=r.c2 ? `${BOOKS[r.b].ko} ${r.c}:${r.v} - ${r.c2}:${r.ve}` : `${BOOKS[r.b].ko} ${r.c}:${r.v}${r.ve?'-'+r.ve:''}`;
     if(!r.v) return {text:'',label,tr:trName(tid)};
+    if(r.c2 || (lines && r.ve && r.ve>r.v)){
+      const rows=[], c2=r.c2||r.c;
+      for(let c=r.c; c<=c2; c++){
+        const vs=versesIn(r.b, c, c===r.c?r.v:1, c===c2?(r.ve||999):999, src); if(!vs.length) return null;
+        if(c>r.c) rows.push(HUB.en?`[Chapter ${c}]`:`[${c}${unitOf(r.b)}]`);
+        for(const x of vs) rows.push(`${x[0]} ${cleanT(x[1])}`);
+      }
+      return {text:rows.join('\n'),label,tr:trName(tid)};
+    }
     const vs=versesIn(r.b,r.c,r.v,r.ve||r.v,src); if(!vs.length) return null;
     const text=vs.length===1?cleanT(vs[0][1]):vs.map(x=>`${x[0]} ${cleanT(x[1])}`).join(' ');
     return {text,label,tr:trName(tid)};
