@@ -1,5 +1,6 @@
 /* 베이식 Life 오프라인 지원
    - 페이지(index.html)는 인터넷이 되면 항상 최신으로 받고, 안 되면 저장해 둔 것을 씁니다.
+   - data/daily-bible-plan.json(매일성경 읽기표)도 인터넷이 되면 항상 새로 받아 저장해 두고, 안 되면 저장해 둔 것을 씁니다.
    - 아이콘 같은 나머지 파일은 저장해 둔 것을 먼저 씁니다.
    - version.json(새 버전 확인)은 항상 인터넷에서 받습니다. */
 const CACHE = 'basic-life-v3';
@@ -26,6 +27,18 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
   if (url.pathname.endsWith('/version.json')) return;
+  // 매일성경 읽기표: 인터넷이 되면 늘 새로 받아 저장해 두고(새 달 반영), 인터넷이 안 되면 저장해 둔 것을 씁니다
+  if (url.pathname.endsWith('/data/daily-bible-plan.json')) {
+    e.respondWith(
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
+        if (!res.ok) throw new Error('daily-bible-plan ' + res.status);
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
