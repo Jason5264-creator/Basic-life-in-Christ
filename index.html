@@ -650,7 +650,7 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .bplan.memo60 b{font-size:17.5px;color:#1f3f66}
 #appNote .bplan.memo60 small{font-size:12.5px;color:#6b7c90}
 #appNote .bplan.memo60 .mmgo{font-size:24px;color:#8aa3c0;line-height:1}
-/* ✨ 오늘 화면 — 산뜻 · 모던: 테두리 대신 부드러운 그림자, 둥근 모서리, 여백 */
+/* ✨ 오늘 화면 — 차분한 홈: 테두리·그림자 없는 흰 카드(20px), 넉넉한 여백, 초록 주 단추는 오늘 QT 하나 */
 #appNote #main.tday{padding-top:6px}
 #appNote .tgreet{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 4px 14px}
 #appNote .tgsub{border:0;background:none;padding:0;font:inherit;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.2px}
@@ -664,18 +664,29 @@ html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdpre
 #appNote .tghi b{color:var(--navy)}
 #appNote .tgic{display:inline-block;font-size:20px;vertical-align:1px}
 #appNote .tgback{padding:2px 9px!important;font-size:12px!important;vertical-align:1px;border:0;background:color-mix(in srgb,var(--navy) 10%,transparent);color:var(--navy);font:inherit;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;cursor:pointer;margin-left:2px}
-#appNote #main.tday .card{border:0;border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 10px 28px -6px rgba(20,30,50,.10)}
+#appNote #main.tday .card{border:0;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:none;background:var(--card)}
 #appNote #main.tday .card.mev{padding:8px 18px 18px;border-radius:26px;box-shadow:0 2px 4px rgba(20,30,50,.05),0 16px 36px -10px rgba(120,70,20,.28)}
 #appNote #main.tday .card.mev.evening{box-shadow:0 2px 4px rgba(20,30,50,.08),0 16px 36px -10px rgba(10,25,55,.45)}
 #appNote #main.tday .mevday{border-bottom:0;margin-bottom:6px}
 #appNote #main.tday .mevday .datebox b{font-size:14.5px;opacity:.8}
 #appNote #main.tday .mevbtns button{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 #appNote #main.tday .mevspg{border-top:0;padding-top:4px}
-#appNote #main.tday .gpc{border-left:0;background:linear-gradient(135deg,#f3faf6 0%,#fff 60%)}
+#appNote #main.tday .qtbar{margin:0 0 14px;padding:18px;border:0;border-radius:20px;background:var(--card);box-shadow:none}
+#appNote #main.tday .libbar{margin:0 0 14px;padding:16px 18px;border:0;border-radius:20px;background:var(--card);box-shadow:none}
+#appNote #main.tday .qtbar .qtb button{border:0;border-radius:14px;padding:11px 8px;background:color-mix(in srgb,var(--navy) 6%,var(--card));color:var(--ink)}
+#appNote #main.tday .qtbar .qtb button.qtmain{background:#2e7d6e;color:#fff;font-size:15px;font-weight:800;padding:13px 10px}
+#appNote #main.tday .qtbar .qtb button.qtmain:active{background:#26685c}
+#appNote #main.tday .gpc{border-left:0;background:var(--card)}
+#appNote #main.tday .gpc .gpv{background:color-mix(in srgb,#2f6f5e 8%,var(--card))}
+#appNote #main.tday .card.mmv{background:var(--card)}
+#appNote #main.tday .mmv .mevtabs button.on{background:var(--card);color:var(--navy)}
+#appNote #main.tday .mmv .mevbtns button{border:0;border-radius:14px;background:color-mix(in srgb,var(--navy) 6%,var(--card));color:var(--navy);box-shadow:none}
 #appNote #main.tday .ctitle{letter-spacing:-.3px;font-size:16.5px}
 #appNote #main.tday .btn{border-radius:14px}
-#appNote #main.tday .btn:not(.primary){border-color:transparent;background:#f3f1ec}
-#appNote #main.tday .bplan{border:0;border-radius:16px;background:color-mix(in srgb,var(--navy) 6%,#fff)}
+#appNote #main.tday .btn:not(.primary){border-color:transparent;background:color-mix(in srgb,var(--navy) 6%,var(--card));color:var(--navy)}
+#appNote #main.tday .btn.gpnew{background:color-mix(in srgb,#2f6f5e 10%,var(--card));color:#2f6f5e}
+#appNote #main.tday .bplan{margin-top:0;padding:16px 18px;border:0;border-radius:20px;background:var(--card);box-shadow:none}
+#appNote #main.tday .plast .pnitem{border:0;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,var(--card));padding:12px 14px}
 #appNote #main.tday .hero .hfire{font-size:30px;width:50px;height:50px;border-radius:16px;background:linear-gradient(140deg,#fff1e0,#ffd9b0);display:flex;align-items:center;justify-content:center}
 #appNote #main.tday .hero .right{white-space:nowrap;flex:none;margin-left:8px}
 #appNote #main.tday .hero>.row>.row{min-width:0;flex:1}
@@ -1638,7 +1649,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 window.HUB = {
-  version:'2.3.244',
+  version:'2.3.245',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -2833,9 +2844,9 @@ function qtOpen(q, d){
 }
 function qtBarHTML(d){ const en=HUB.en, n=RECS.filter(r=>r.cat==='word'&&r.sub==='med'&&r.date===d&&r.f&&r.f.qt).length;
   const q=qtDay(d); if(!q) qtLoad();
-  const full=q ? qtFull(q,en) : '', tag=d===today() ? (en?'Today’s QT':'오늘 QT') : 'QT';
+  const full=q ? qtFull(q,en) : '', isToday=d===today();
   return `<div class="qtbar"><div class="qth"><span class="lbi">📖</span><span class="lbt"><b>${en?'Daily Bible QT':'오늘의 매일성경 큐티'}</b><small>${q?esc(full):(en?'Scripture Union Korea · reading plan':'성서유니온 매일성경 진도표')}</small></span></div>
-    <div class="qtb"><button class="qtmain" data-a="qtopen">${q?`📖 ${tag} · ${esc(full)}`:(en?'📖 Today’s passage':'📖 오늘 본문 보기')}</button></div>
+    <div class="qtb"><button class="qtmain" data-a="qtopen">${isToday?(en?'Read today’s QT':'오늘 QT 읽기'):(en?'Read QT':'QT 읽기')}</button></div>
     <div class="qtb"><button data-a="qtmed">${en?'✍️ QT journal':'✍️ 큐티 기록'}${n?` <i class="nbadge">${n}</i>`:''}</button><button data-a="qtgo">${en?'🌐 SU commentary':'🌐 성서유니온 해설'}</button></div></div>`; }
 /* 🏠 첫 화면: 스펄전 아침 · 저녁 묵상은 📚 묵상 서재(신앙고전)로 옮겼어요 — 여기서 한 번에 열어요 */
 function libBarHTML(d){ const w=S.mev||mevAuto();
@@ -3079,7 +3090,7 @@ function gpCardHTML(){
   const G=gpAll(), p=gpCur(G), en=HUB.en;
   const head=`<div class="row between"><div class="ctitle" style="margin:0">🎯 ${en?'My growth plan':'나의 성장 계획'}</div>${p?`<div class="gphl"><button class="plink" data-a="gp" data-v="one">📄 ${en?'One page':'한 장 보기'}</button><button class="plink" data-a="gp">✏️ ${en?'Plan':'계획'} ›</button></div>`:''}</div>`;
   if(!p) return `<div class="card gpc" data-noi18n>${head}<div class="small mut mt">${en?'Write your <b>OAT</b> (objectives · activities · timetable in six areas) and <b>Training Objective (TO)</b> and see them here every day.':'<b>OAT 표</b>(여섯 영역의 목표 · 활동 · 일정)와 <b>훈련 목표(TO)</b>를 적어 두면 여기서 날마다 볼 수 있어요.'}</div>
-    <div class="row mt" style="gap:8px"><button class="btn primary" style="flex:1" data-a="gp" data-v="new">✍️ ${en?'Make a plan':'계획 세우기'}</button><button class="btn" data-a="gphide">${en?'Hide':'숨기기'}</button></div></div>`;
+    <div class="row mt" style="gap:8px"><button class="btn gpnew" style="flex:1" data-a="gp" data-v="new">✍️ ${en?'Make a plan':'계획 세우기'}</button><button class="btn" data-a="gphide">${en?'Hide':'숨기기'}</button></div></div>`;
   const T=p.to||{}, d=today(); let dd='';
   if(T.s&&T.e){ if(d<T.s) dd=en?`starts in ${gpDays(d,T.s)} days`:`시작까지 ${gpDays(d,T.s)}일`; else if(d<=T.e){ const n=gpDays(d,T.e); dd=n?`D-${n}`:(en?'last day':'오늘 마감'); } else dd=en?'period ended':'기간 끝'; }
   const all=gpItems(T), done=all.filter(x=>x.d).length, todo=all.filter(x=>!x.d).slice(0,3), V=gpVerse(T.verse);
@@ -4089,7 +4100,7 @@ function guideHTML_EN(back){
     <li><b>🖌 App frame color · 🔤 Typeface</b>: in ⚙️ Settings, change the color of the top bar, buttons, tabs and the Morning · Evening card on the home screen in the whole app (navy · walnut · wine · forest green · purple · teal · blue · charcoal) and the typeface (default sans · Noto Sans · Nanum Gothic · Gowun Dodum · IBM Plex · Jua · Nanum Myeongjo · Gowun Batang · Gaegu handwriting). Each typeface button is shown in that typeface, so you can preview it. The Bible text has its own typeface in Bible › Settings. Typefaces other than the default download once, so the first time needs the internet.</li>
       <li><b>Greeting at the top</b>: a greeting for the time of day (Good morning · Good afternoon …) with your name (set in ⚙️ Settings).</li>
       <li><b>Date</b>: above the greeting — move a day at a time with ‹ › on the right (<b>Back to today</b> appears when you’re on another day), or tap the date to open the <b>📅 Calendar</b> (the same one, with holidays · church calendar · lunar dates · memo marks) and tap a date to go to that day.</li>
-      <li><b>📖 Daily Bible QT</b>: the button shows today’s Daily Bible (매일성경) passage range from the Scripture Union Korea reading plan (e.g. <b>📖 Today’s QT · Isaiah 63:15 - 64:12</b>), and tapping it opens that passage right in the app’s Bible reader at its first verse. <b>🌐 SU commentary</b> opens the Scripture Union Korea site for the passage and commentary (the text isn’t in the app for copyright reasons). <b>✍️ QT journal</b> opens Word › Meditation starting with “Daily Bible QT · ” — add today’s reference and write your meditation. If you already wrote one that day it opens, and the button shows the count.</li>
+      <li><b>📖 Daily Bible QT</b>: the card shows today’s Daily Bible (매일성경) passage range from the Scripture Union Korea reading plan (e.g. <b>Isaiah 63:15 - 64:12</b>), and tapping the green <b>Read today’s QT</b> button opens that passage right in the app’s Bible reader at its first verse. On another day the button reads <b>Read QT</b>. <b>🌐 SU commentary</b> opens the Scripture Union Korea site for the passage and commentary (the text isn’t in the app for copyright reasons). <b>✍️ QT journal</b> opens Word › Meditation starting with “Daily Bible QT · ” — add today’s reference and write your meditation. If you already wrote one that day it opens, and the button shows the count.</li>
       <li><b>☀️/🌙 Spurgeon · Morning and Evening</b> row: opens the <b>📚 Devotional library (classics · great sermons)</b>, with that day’s Morning · Evening Word card at the top.</li>
       <li><b>🃏 Today’s memory verse</b> card: two verses a day from the 60 and 180 memory verses, in order — <b>☀️ Morning</b> and <b>🌙 Evening</b> (it starts with the right one for the time of day). Tap a word or the reference to hide or show just that (to practice with words hidden, use <b>Review</b>). Below the verse: <b>📖 Open in Bible</b> and <b>✍️ Meditation</b>; <b>👉 Review</b> opens that verse in Scripture memory. The card follows the <b>📋 Memory plan</b> on the <b>🃏 Scripture memory</b> screen (go there with <b>👉 Review</b> at the top right). Tap <b>🌙 Meditate</b> at the top of the card for a dark screen with just the verse (swipe for today’s other verse).</li>
       <li><b>📋 Memory plan</b> (the <b>📖 Today · 📅 Review · ⚙️ Plan</b> row at the top of the 🃏 Scripture memory screen): like a reading plan, it sets the verses for each day. Tap <b>⚙️ Plan</b> to see <b>📊 Progress</b> (60 · 180 · My verses, and by topic) at the top; each tap on <b>📖 Today</b> changes the card below to the next of today’s verses (then back to the first); with the plan open, it closes the plan and goes straight to the verse. When you open the screen, it starts at today’s first verse.
@@ -4467,7 +4478,7 @@ function guideHTML(){
     <li><b>🖌 앱 테두리 색 · 🔤 글씨체</b>: ⚙️ 설정에서 앱 전체의 맨 윗줄 · 단추 · 탭 · 첫 화면 아침 · 저녁 말씀 카드 색(남색 · 호두나무 · 포도주 · 숲 초록 · 보라 · 청록 · 파랑 · 먹색)과 글씨체(기본 고딕 · 본고딕 · 나눔고딕 · 고운돋움 · IBM 플렉스 · 주아 · 나눔명조 · 고운바탕 · 개구 손글씨)를 바꿔요. 글씨체 단추는 그 글씨체로 보여서 미리 볼 수 있어요. 성경 본문 글씨체는 성경 › 설정에서 따로 골라요. 기본 고딕 말고는 처음 한 번 인터넷으로 받아요.</li>
       <li><b>맨 위 인사</b>: 시간에 맞는 인사(좋은 아침이에요 · 평안한 오후예요 …)와 이름(⚙️ 설정에서 적은 이름)이 보여요.</li>
       <li><b>날짜</b>: 맨 위 인사 위에 있어요. 오른쪽 ‹ › 로 하루씩 옮기거나(다른 날을 볼 때는 <b>오늘로</b>가 나타나요) 날짜를 눌러 <b>📅 달력</b>(공휴일 · 교회력 · 음력 · 메모 표시가 있는 같은 달력)에서 날짜를 누르면 그날로 가요.</li>
-      <li><b>📖 오늘의 매일성경 큐티</b>: 단추에 성서유니온 매일성경 진도표의 오늘 본문 범위가 보이고(예: <b>📖 오늘 QT · 이사야 63:15 - 64:12</b>), 누르면 앱의 성경에서 그 책·장의 첫 절로 바로 열려요. <b>🌐 성서유니온 해설</b>은 성서유니온 사이트의 오늘 본문과 해설을 열어요(본문 글은 저작권 때문에 앱에 넣지 않았어요). <b>✍️ 큐티 기록</b>을 누르면 말씀 › 묵상 기록이 ‘매일성경 · ’으로 열려요 — 뒤에 오늘 본문 주소를 적고 묵상을 적어요. 그날 이미 적었으면 그 기록이 열리고, 단추에 개수가 보여요.</li>
+      <li><b>📖 오늘의 매일성경 큐티</b>: 카드에 성서유니온 매일성경 진도표의 오늘 본문 범위가 보이고(예: <b>이사야 63:15 - 64:12</b>), 초록색 <b>오늘 QT 읽기</b> 단추를 누르면 앱의 성경에서 그 책·장의 첫 절로 바로 열려요. 다른 날을 볼 때는 <b>QT 읽기</b> 단추가 돼요. <b>🌐 성서유니온 해설</b>은 성서유니온 사이트의 오늘 본문과 해설을 열어요(본문 글은 저작권 때문에 앱에 넣지 않았어요). <b>✍️ 큐티 기록</b>을 누르면 말씀 › 묵상 기록이 ‘매일성경 · ’으로 열려요 — 뒤에 오늘 본문 주소를 적고 묵상을 적어요. 그날 이미 적었으면 그 기록이 열리고, 단추에 개수가 보여요.</li>
       <li><b>☀️/🌙 스펄전 아침 · 저녁 묵상</b> 줄: 누르면 <b>📚 묵상 서재(신앙고전 · 명설교)</b>가 열리고 맨 위에 그날의 스펄전 아침 · 저녁 말씀 카드가 있어요.</li>
       <li><b>🃏 오늘의 암송</b> 카드: 60구절 · 180구절을 차례로 하루 2구절씩 — <b>☀️ 아침 암송</b> 1구절, <b>🌙 저녁 암송</b> 1구절을 보여 줘요(시간에 맞는 쪽이 먼저 열려요). 낱말이나 구절 주소를 누르면 그것만 가리거나 보여요(가리고 외워 보기는 <b>암송 복습</b>에서 해요). 말씀 아래 <b>📖 성경에서 보기</b> · <b>✍️ 묵상 기록</b>, 위의 <b>👉 암송 복습</b>은 그 구절을 성경암송 화면에서 열어요. 카드는 <b>🃏 성경암송 복습</b> 화면의 <b>📋 암송 계획표</b>대로 구절을 보여 줘요(오른쪽 위 <b>👉 암송 복습</b>으로 가요). 카드 위 <b>🌙 묵상모드</b>를 누르면 화면이 어두워지고 그 구절만 보여요(옆으로 밀면 오늘의 다른 구절).</li>
       <li><b>📋 암송 계획표</b>(🃏 성경암송 복습 화면 맨 위 <b>📖 오늘 구절 · 📅 복습 · ⚙️ 계획</b> 줄): 읽기표처럼 날마다 외울 구절을 정해 줘요. <b>⚙️ 계획</b>을 누르면 맨 위에 <b>📊 암송 진도</b>(60 · 180 · 내 구절, 주제별)가 보이고, <b>📖 오늘 구절</b>을 누를 때마다 아래 카드가 오늘 구절로 차례로 바뀌어요(마지막 다음엔 첫 구절로). 계획표를 펼친 채 누르면 계획표가 닫히고 바로 그 구절로 가요. 화면을 열면 오늘 구절의 첫 구절부터 보여요.
