@@ -1,0 +1,44 @@
+name: 매일성경 읽기표 갱신
+
+# 성서유니온 매일성경 QT 읽기표(날짜별 본문 범위)를 받아 data/daily-bible-plan.json 을 갱신합니다.
+# 매달 1일과 20일, 한국 시간 09:15(UTC 00:15)에 돌고, 필요할 때 직접 실행할 수도 있습니다.
+
+on:
+  schedule:
+    - cron: '15 0 1,20 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-daily-bible-plan
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 읽기표 받아 저장하기
+        run: python3 scripts/fetch_daily_bible_plan.py
+
+      - name: 바뀐 게 있으면 커밋하고 푸시하기
+        run: |
+          git add data/daily-bible-plan.json
+          if git diff --cached --quiet; then
+            echo "바뀐 내용이 없어 커밋하지 않습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: 매일성경 읽기표 갱신 ($(TZ=Asia/Seoul date +%F))"
+          git push
