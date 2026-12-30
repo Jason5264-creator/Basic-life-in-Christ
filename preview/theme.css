@@ -1,0 +1,27 @@
+:host{--paper:#fcfaf4;--ink:#253d36;--line:#d9ded5;--accent:#205e50;--wash:#e5efe6}
+dialog{color:var(--ink);background:var(--paper);width:100%;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:0;font:16px/1.6 system-ui;overflow:hidden}
+dialog.dark{--paper:#192421;--ink:#f2eddf;--line:#40524b;--accent:#9ddac5;--wash:#2c433b;color-scheme:dark}
+*{box-sizing:border-box;overflow-wrap:anywhere}
+header,nav,.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+header{justify-content:space-between;padding:8px 3%;border-bottom:1px solid var(--line)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:transparent;min-height:44px;padding:7px 11px;max-width:100%}
+button{cursor:pointer}button:hover,[aria-pressed=true]{background:var(--wash);color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+main{display:grid;grid-template-columns:132px minmax(0,1.7fr) minmax(320px,1fr);min-height:0}
+nav{align-content:start;padding:24px 10px}nav button{width:100%;border:0}
+article,aside{overflow:auto;padding:clamp(14px,3vw,44px);border-left:1px solid var(--line)}
+article button,section button{display:block;text-align:left;width:100%;border:0}
+article button{font:var(--size,20px)/var(--leading,1.9) var(--face,serif)}
+small,b{color:var(--accent)}h2{font:600 24px serif;margin:16px 0}
+blockquote{margin:16px 0;padding:12px;border-left:3px solid var(--accent);background:var(--wash)}
+pre{white-space:pre-wrap;font:inherit;user-select:text}
+section{margin:14px 0;border-top:1px solid var(--line);padding-top:10px}
+form{display:flex;gap:4px;margin:12px 0}input{min-width:0;flex:1}form button{flex:none}
+@media(max-width:840px){
+main{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+nav{grid-row:2;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 0 max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+nav button{padding:4px 0;font-size:14px}
+main:not(.reading) article,.reading aside{display:none}
+header{font-size:14px}article,aside{border:none}
+}
