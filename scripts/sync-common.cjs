@@ -7,7 +7,8 @@ const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\n');
 const shared = ['shared/common','storage/database','storage/recovery'];
 const mainOnly = ['storage/storage','storage/backup','storage/validation','storage/restore'];
-const apps = {'index.html':[...shared,...mainOnly],'memo/index.html':shared};
+const memory=["catalog","verses","deck","review","progress","hints","notes"].map(name=>'memorize/'+name);
+const apps = {'index.html':[...shared,...mainOnly,...memory],'memo/index.html':[...shared,...memory]};
 
 function render(file, modules) {
   const html=read(file);

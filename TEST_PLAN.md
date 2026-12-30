@@ -44,3 +44,6 @@ node scripts/sync-common.cjs --check로 원본 동기화를 확인한다. node t
 
 ## Phase 2-C.2
 node tests/storage.cjs는 22f0ae6f153a19d9b37b1b5d89b2b66c4f661b58 커밋의 이전 코드와 새 모듈의 백업 결과를 비교한다. 시각을 고정한 가상 기록 2건, 복구 기록 제외, 버전 5조건, 잘못된 입력 8건을 검사한다. node tests/common.cjs는 DB로 이동한 함수 본문까지 합쳐 이전 복구 로직과 일치하는지 검사한다. Git 이력이 있는 로컬 개발 사본에서 실행한다. Phase 2-B.1의 Chrome·Edge 기본 및 확장 검사를 병행한다.
+
+## Phase 2-C.3
+Windows에서 BL_CHANNEL 환경 변수를 chrome과 msedge로 각각 지정하고 node tests/memorize.cjs를 실행한다. 이전 기준 Git 커밋 dbc172d5efd5ae2a8c200847038bcb8b45572c8b가 필요하다. 고정 시각에 구절 목록 전체, 카드 36조건, 복습 및 계획, 단어 표시, 기록 추가와 삭제를 앱별로 비교한다. 추가로 같은 격리 프로필에서 메인 → 독립 → 메인 순서로 다시 열어 사용자 구절·진도·묵상·일정 연결을 검사한다. 이 검사는 서비스 워커를 차단하고, 오프라인은 기존 기본 검사에서 별도로 확인한다.

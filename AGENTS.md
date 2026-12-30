@@ -11,3 +11,6 @@
 
 ## Phase 2-C.2
 저장 모듈은 src/storage/에서 수정하고 node scripts/sync-common.cjs로 두 앱을 동기화한다. node scripts/sync-common.cjs --check, node tests/common.cjs, node tests/storage.cjs와 TEST_PLAN.md의 기본·확장 브라우저 검사를 실행한다.
+
+## Phase 2-C.3
+암송 본문과 공통 계산은 src/memorize/에서 관리한다. HTML 생성 구역은 직접 수정하지 않는다. node scripts/sync-common.cjs와 --check 실행 후 기존 검사 및 두 브라우저의 node tests/memorize.cjs를 실행한다.
