@@ -40,3 +40,6 @@ src/search 6개 파일은 정규화, 주소, 유사도, 검색, 표시, 음성 �
 
 ## Phase 2-C.5~8
 src/reader, meditation, study의 12개 소스와 styles/main.css를 sync-common.cjs가 기존 위치에 삽입한다. 기존 함수가 바깥 변수에 접근하는 구조는 유지된다.
+
+## Phase 3 검토본
+scripts/preview.cjs로 기존 HTML에 preview/ 소스만 추가한 별도 preview.html 생성.

@@ -53,3 +53,6 @@ BL_CHANNEL=chrome 및 msedge에서 node tests/search.cjs로 9db073f와 비교. �
 
 ## Phase 2-C.5~8
 동기화 --check, common, storage, search, phase2a 기본·확장, memorize를 실행한다.
+
+## Phase 3 검토본
+node tests/preview.cjs로 Chrome과 Edge에서 360, 768, 1280px 화면과 구절 선택, 기존 앱 이동 검사.
