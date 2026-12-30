@@ -1710,24 +1710,116 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 </script>
 <script>
 
-window.HUB = {
-  // 요청 단위 성공이 아닌 트랜잭션 완료를 기다린다.
-  writeBatch(db,stores,rows){
-    if(!rows.length) return Promise.resolve();
-    return new Promise((resolve,reject)=>{
-      const tx=db.transaction(stores,'readwrite');
-      tx.oncomplete=()=>resolve();
-      tx.onabort=()=>reject(tx.error||new Error('저장이 취소됐어요'));
-      try {
-        for(const [store,key,value] of rows){
-          const s=tx.objectStore(store);
-          if(value===undefined) s.delete(key);
-          else if(s.keyPath===null) s.put(value,key);
-          else s.put(value);
+// BL recovery start — both offline entry points carry this identical bootstrap.
+window.BLRestore=(()=>{
+  const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
+  const lock=fn=>navigator.locks?navigator.locks.request('basic-life-restore',fn):fn();
+  const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  function open(name,version){
+    const r=indexedDB.open(name,version);
+    r.onupgradeneeded=()=>{
+      if(name==='basic-note'){
+        for(const k of ['records','audios','photos'])if(!r.result.objectStoreNames.contains(k))r.result.createObjectStore(k,{keyPath:'id'});
+      }else r.result.createObjectStore('kv');
+    };
+    return request(r);
+  }
+  function batch(db,stores,rows,insert=false){
+    if(!rows.length)return Promise.resolve();
+    return new Promise((ok,no)=>{
+      const tx=db.transaction(stores,'readwrite',{durability:'strict'});
+      tx.oncomplete=()=>ok();
+      tx.onabort=()=>no(tx.error||Error('저장 취소'));
+      try{
+        for(const [name,id,value] of rows){
+          const store=tx.objectStore(name);
+          if(value===undefined)store.delete(id);
+          else if(insert)store.add(value);
+          else if(store.keyPath===null)store.put(value,id);
+          else store.put(value);
         }
-      } catch(e){ tx.abort(); reject(e); }
+      }catch(e){try{tx.abort()}catch(_){}no(e)}
     });
-  },
+  }
+  const read=db=>request(db.transaction('photos').objectStore('photos').get(key));
+  const done=['photos',key,undefined];
+  async function recover(db){
+    const log=await read(db);
+    if(!log)return false;
+    if(log.version!==1)throw Error('복구 기록 형식 확인 필요');
+    // 재시도 시 이미 원복된 항목은 그대로 두고, 다른 탭의 새 값은 덮어쓰지 않는다.
+    const pending=[];
+    for(const [k,before,after] of log.settings){
+      const now=localStorage.getItem(k);
+      if(now===before)continue;
+      if(now!==after&&now!==null)throw Error('다른 창의 설정 변경');
+      pending.push([k,before]);
+    }
+    if(log.previous.length){
+      const bible=await open('malsseum-viewer',1);
+      try{await batch(bible,['kv'],log.previous)}finally{bible.close()}
+    }
+    for(const [k] of pending)localStorage.removeItem(k);
+    for(const [k,before] of pending)if(before!==null)localStorage.setItem(k,before);
+    await batch(db,['photos'],[done]);
+    return true;
+  }
+  function halt(){
+    document.body.inert=true;
+    const box=document.createElement('div');
+    box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#123;padding:12vh 8vw;font:18px/1.6 sans-serif';
+    box.textContent='복원을 안전하게 마칠 수 없어 편집을 중지했어요. 다른 앱 창을 닫고 저장 공간을 확인한 뒤 다시 열어 주세요. 사이트 데이터는 지우지 마세요.';
+    document.body.appendChild(box);
+  }
+  async function apply(db,settings,state,rows,write=batch){
+    if(api.blocked)throw Error('복구 확인 필요');
+    const changes=[];
+    for(const [k,v] of settings){
+      const old=localStorage.getItem(k);
+      if(old!==v)changes.push([k,old,v]);
+    }
+    const log={id:key,version:1,previous:state.previous,settings:changes};
+    // add rejects if an earlier recovery is still pending.
+    await batch(db,['photos'],[['photos',key,log]],true);
+    try{
+      if(state.kv.length)await write(state.db,['kv'],state.kv);
+      for(const [k,,v] of changes)localStorage.setItem(k,v);
+      // 이 트랜잭션 완료가 확정 지점이다.
+      await write(db,['records','audios','photos'],[...rows,done]);
+    }catch(e){
+      try{await recover(db)}catch(_){api.blocked=true;halt()}
+      throw e;
+    }
+  }
+  // 구형 암송 백업에 일정이 없으면 기존 일정과 새 진도를 쓰기 전에 조정한다.
+  function schedule(value,changes,deck,tomorrow){
+    const ids=deck.filter(v=>!v.u).map(v=>v.i).concat(value.U.map(x=>x.i));
+    const rv=value.RV||JSON.parse(localStorage.getItem('rv61')||'{}');
+    for(const i of Object.keys(rv))if(!value.M[i])delete rv[i];
+    let n=0;
+    for(const i of ids)if(value.M[i]&&!rv[i])rv[i]={n:0,due:tomorrow(1+(n++%7))};
+    value.RV=rv;
+    changes.set('rv61',JSON.stringify(rv));
+  }
+  const api={lock,batch,apply,schedule,blocked:false};
+  document.body.inert=true;
+  api.ready=lock(async()=>{
+    const db=await open('basic-note',2);
+    db.onversionchange=()=>db.close();
+    if(await recover(db)){
+      db.close();
+      try{sessionStorage.setItem('bl-recovered','1')}catch(_){}
+      location.reload();
+      return new Promise(()=>{});
+    }
+    document.body.inert=false;
+    return db;
+  }).catch(()=>{api.blocked=true;halt();return new Promise(()=>{})});
+  return api;
+})();
+// BL recovery end
+window.HUB = {
+  writeBatch:BLRestore.batch,
   version:'2.3.249',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
@@ -2631,9 +2723,6 @@ const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload
 
 /* ========= 저장소 (IndexedDB) ========= */
 let DB;
-function openDB(){ return new Promise((res,rej)=>{ const q=indexedDB.open('basic-note',2);
-  q.onupgradeneeded=()=>{ const d=q.result; for(const n of ['records','audios','photos']) if(!d.objectStoreNames.contains(n)) d.createObjectStore(n,{keyPath:'id'}); };
-  q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
 const store = (n,m='readonly') => DB.transaction(n,m).objectStore(n);
 const req = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
 const put = (s,v) => HUB.writeBatch(DB,[s],[[s,v.id,v]]).catch(e=>{toast('저장하지 못했어요. 저장 공간을 확인해 주세요.');throw e});
@@ -4947,7 +5036,7 @@ function showUpdBar(){
   bar.classList.remove('hidden');
 }
 async function buildBackup(){
-  const auds = await all('audios'), phs = await all('photos'), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:RECS, audios:[], photos:[], deleted:getTombs()};
+  const auds = await all('audios'), phs = (await all('photos')).filter(p=>!Array.isArray(p.id)), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:RECS, audios:[], photos:[], deleted:getTombs()};
   for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
   for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
   if(HUB.bible) out.bible = await HUB.bible.exportData();
@@ -5106,7 +5195,7 @@ async function restoreFile(file){
     validateRestore(data);
     if(!DB||!HUB.bible||!HUB.memo)throw Error();
   } catch(e){toast('백업 형식이나 첨부파일을 확인해 주세요. 복원을 시작하지 않았어요.');return false;}
-  const rows=[],pending=new Map(),undo=[],before=new Map();
+  const rows=[],pending=new Map(),undo=[];
   const write=(k,v)=>pending.set(k,v),save=(k,v)=>write(k,JSON.stringify(v));
   const put=(s,v)=>rows.push([s,v.id,v]);
   const state={write,save,undo,kv:[],previous:[]};
@@ -5163,26 +5252,14 @@ async function restoreFile(file){
     for(const t of JSON.parse(pending.get('bn-money')||localStorage.getItem('bn-money')||'{}').tx||[])keep([],t.ph);
     for(const r of existing)for(const s of ['audios','photos'])for(const i of r[s]||[])if(!live[s].has(i))rows.push([s,i,undefined]);
 
-    if(state.kv.length){
-      await HUB.writeBatch(state.db,['kv'],state.kv);
-      undo.push(()=>HUB.writeBatch(state.db,['kv'],state.previous));
-    }
-    for(const [k,v] of pending){
-      const old=localStorage.getItem(k);
-      if(old===v)continue;
-      localStorage.setItem(k,v);before.set(k,old);
-    }
-    await HUB.writeBatch(DB,['records','audios','photos'],rows);
+    await BLRestore.apply(DB,pending,state,rows,HUB.writeBatch);
     RECS=Array.from(records.values());
   }catch(e){
-    let failed=false;
-    // 먼저 공간을 확보한 뒤 이전 값을 넣어 할당량에 걸린 경우도 복구한다.
-    for(const k of before.keys())try{localStorage.removeItem(k)}catch(_){failed=true}
-    for(const [k,v] of before)if(v!==null)try{localStorage.setItem(k,v)}catch(_){failed=true}
+    let failed=BLRestore.blocked;
     for(const revert of undo.reverse())try{await revert()}catch(_){failed=true}
     toast(failed?'복구가 완전하지 않아요. 작업을 멈추고 백업을 보관해 주세요.':'복원 실패 · 이전 상태를 유지했어요. 파일과 저장 공간을 확인해 주세요.');
     return false;
-  }finally{document.body.inert=oldInert;}
+  }finally{document.body.inert=BLRestore.blocked||oldInert;}
   state.afterMemo?.(); HUB.paintHead();
   {
     const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
@@ -5450,7 +5527,12 @@ HUB.note = {
 
 /* ========= 시작 ========= */
 (async () => {
-  try { DB = await openDB(); RECS = await all('records'); }
+  try {
+    const db=await BLRestore.ready;
+    RECS=await req(db.transaction('records').objectStore('records').getAll());
+    DB=db;
+    try{if(sessionStorage.getItem('bl-recovered')){sessionStorage.removeItem('bl-recovered');toast('중단된 복원을 취소하고 이전 자료를 복구했어요.')}}catch(_){}
+  }
   catch(e){ $('#main').innerHTML='<p style="padding:20px">저장소를 열 수 없어요. 시크릿 모드가 아닌 일반 창에서 열어 주세요.</p>'; return; }
   render();
   if(navigator.onLine && location.protocol!=='file:') setTimeout(() => HUB.checkUpdate().then(showUpdBar).catch(()=>{}), 2500);
@@ -8661,23 +8743,86 @@ async function fbRestore(file){
   if(!file||file.size<22) return false;
   const h=new Uint8Array(await file.slice(0,4).arrayBuffer()); if(!(h[0]===0x50&&h[1]===0x4B)) return false;
   try{ if(!(await zipDir(file)).some(x=>x.name==='basic-life-files.json')) return false; }catch(e){ return false; }   // 끝부분 목록만 먼저 봐요
-  const F=await loadFflate(); if(!F) return false;
-  let u=new Uint8Array(await file.arrayBuffer()), man;
-  try{ const z=F.unzipSync(u,{filter:f=>f.name==='basic-life-files.json'}); if(!z['basic-life-files.json']) return false; man=JSON.parse(F.strFromU8(z['basic-life-files.json'])); }catch(e){ return false; }
-  if(!man||man.app!=='basic-life-files'||!FB_KINDS[man.kind]) return false;
-  const K=FB_KINDS[man.kind]; toast(TT(`${K.ko} 백업을 되살리는 중…`,`Restoring ${K.en}…`),8000);
-  const z=F.unzipSync(u); u=null;
-  if(man.kind==='wd') for(let b=0;b<66;b++) await idbDel('wd:b'+b).catch(()=>{});      // 원전 분해는 하나만: 바꿔 넣어요
-  for(const it of man.items||[]){ if(!z[it.j]) continue; let v=JSON.parse(F.strFromU8(z[it.j])); if(it.bin&&z[it.bin]){ v=v||{}; v.blob=new Blob([z[it.bin]],{type:it.type||''}); } await idbSet(it.k,v); }
-  const J=s=>{ try{ return JSON.parse(s); }catch(e){ return null; } }, ls=man.ls||{};
-  const merge=(key,arr)=>{ if(!Array.isArray(arr)) return; const L=LS.get(key,[]); for(const x of arr) if(x&&x.id&&!L.some(y=>y.id===x.id)) L.push(x); LS.set(key,L); };
-  if(man.kind==='cmt') merge('mv-cmts',J(ls['mv-cmts']));
-  if(man.kind==='tr'){ merge('mv-trs',J(ls['mv-trs'])); TRS=LS.get('mv-trs',[]); if(typeof renderSettings==='function'&&st.tab==='vSet') renderSettings(); else renderTrSave(); }
-  if(man.kind==='dic'){ merge('mv-dics',J(ls['mv-dics'])); DIC.idx=null; DIC.idxP=null; }
-  if(man.kind==='wd'){ const m=J(ls['mv-wd']); if(m){ LS.set('mv-wd',m); WD.meta=m; } WD.books={}; }
-  if(man.kind==='hym'){ HY.data=null; HY.sc=undefined; HY.open=null; }
-  cmtCard(); dicCard(); wdCard(); hymCard();
-  toast(TT(`✅ ${K.ko} 백업을 되살렸어요`,`✅ ${K.en} restored`),5000);
+  const F=await loadFflate();
+  try{
+    if(!F)throw Error();
+    const dir=await zipDir(file);
+    if(dir.some(x=>x.enc)||new Set(dir.map(x=>x.name)).size!==dir.length)throw Error();
+    const z=F.unzipSync(new Uint8Array(await file.arrayBuffer()));
+    // ZIP의 저장 크기와 CRC-32를 검사해 손상된 항목을 쓰기 전에 거부한다.
+    const table=Uint32Array.from({length:256},(_,n)=>{
+      for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;
+      return n;
+    });
+    for(const entry of dir){
+      const bytes=z[entry.name];
+      if(!bytes||bytes.length!==entry.us)throw Error();
+      let crc=0xffffffff;
+      for(const b of bytes)crc=table[(crc^b)&255]^(crc>>>8);
+      if(((crc^0xffffffff)>>>0)!==entry.crc)throw Error();
+    }
+    const decode=bytes=>JSON.parse(F.strFromU8(bytes),(k,v)=>{
+      if(['__proto__','constructor','prototype'].includes(k))throw Error();
+      return v;
+    });
+    const man=decode(z['basic-life-files.json']);
+    if(man.app!=='basic-life-files'||man.v!==1||!Object.hasOwn(FB_KINDS,man.kind)||
+       !Array.isArray(man.items)||!man.items.length)throw Error();
+    const K=FB_KINDS[man.kind],pending=new Map(),entries=new Map();
+    const pre=man.kind==='tr'?'tr:':K.pre[0];
+    for(const it of man.items){
+      if(typeof it.k!=='string'||!it.k.startsWith(pre)||entries.has(it.k)||
+         !/^f\d+\.json$/.test(it.j)||!z[it.j])throw Error();
+      const v=decode(z[it.j]);
+      if(!v||typeof v!=='object')throw Error();
+      if(it.bin){
+        if(!/^f\d+\.bin$/.test(it.bin)||!z[it.bin])throw Error();
+        v.blob=new Blob([z[it.bin]],{type:it.type||''});
+      }
+      entries.set(it.k,v);
+    }
+    const dbNote=await BLRestore.ready;
+    await BLRestore.lock(async()=>{
+      const state={db:await db(),kv:[],previous:[]};
+      for(const key of K.ls){
+        const incoming=decode(F.strToU8(man.ls[key]));
+        if(man.kind==='wd'){
+          if(!incoming||typeof incoming!=='object')throw Error();
+          pending.set(key,JSON.stringify(incoming));continue;
+        }
+        if(!Array.isArray(incoming)||!incoming.length)throw Error();
+        const expected=new Set(incoming.map(x=>String(x.id)));
+        if(expected.size!==incoming.length)throw Error();
+        for(const key of entries.keys()){
+          const suffix=key.slice(pre.length);
+          const id=man.kind==='cmt'?suffix.slice(0,suffix.lastIndexOf(':')):suffix;
+          if(!expected.has(id))throw Error();
+        }
+        const list=JSON.parse(localStorage.getItem(key)||'[]');
+        for(const x of incoming){
+          if(!x?.id)throw Error();
+          if(man.kind==='cmt'){
+            if(typeof x.books!=='string'||!Number.isFinite(x.count))throw Error();
+            for(const [i,b] of [...x.books].entries())if(b==='1'&&!entries.has('cmt:'+x.id+':'+i))throw Error();
+          }else if(!entries.has(pre+x.id)||man.kind==='dic'&&!Number.isFinite(x.n))throw Error();
+          if(!list.some(y=>y.id===x.id))list.push(x);
+        }
+        pending.set(key,JSON.stringify(list));
+      }
+      if(man.kind==='wd')for(let b=0;b<66;b++)if(!entries.has('wd:b'+b))entries.set('wd:b'+b,undefined);
+      for(const [k,v] of entries){
+        state.previous.push(['kv',k,await idbGet(k)]);
+        state.kv.push(['kv',k,v]);
+      }
+      await BLRestore.apply(dbNote,pending,state,[],HUB.writeBatch);
+    });
+    if(man.kind==='tr'){TRS=LS.get('mv-trs',[]);if(st.tab==='vSet')renderSettings();else renderTrSave()}
+    if(man.kind==='dic'){DIC.idx=null;DIC.idxP=null}
+    if(man.kind==='wd'){WD.meta=LS.get('mv-wd',null);WD.books={}}
+    if(man.kind==='hym'){HY.data=null;HY.sc=undefined;HY.open=null}
+    cmtCard();dicCard();wdCard();hymCard();
+    toast(TT(K.ko+' 백업을 되살렸어요',K.en+' restored'),5000);
+  }catch(e){toast(TT('자료 백업과 저장 공간을 확인해 주세요.','Check the backup file and storage.'),7000)}
   return true;
 }
 
@@ -9360,7 +9505,7 @@ async function zipDir(blob){
     let cs=v.getUint32(p+20,true), us=v.getUint32(p+24,true), lo=v.getUint32(p+42,true);
     const nb=cd.subarray(p+46,p+46+nl); let name; if(fl&0x800) name=new TextDecoder().decode(nb); else { try{ name=u8.decode(nb); }catch(_){ name=kr.decode(nb); } }
     if(cs===0xFFFFFFFF||us===0xFFFFFFFF||lo===0xFFFFFFFF){ let q=p+46+nl; const qe=q+xl; while(q+4<=qe){ const id=v.getUint16(q,true), ln=v.getUint16(q+2,true); if(id===1){ let r=q+4; if(us===0xFFFFFFFF){ us=Number(v.getBigUint64(r,true)); r+=8; } if(cs===0xFFFFFFFF){ cs=Number(v.getBigUint64(r,true)); r+=8; } if(lo===0xFFFFFFFF){ lo=Number(v.getBigUint64(r,true)); } } q+=4+ln; } }
-    out.push({name:name.replace(/\\/g,'/'), m, cs, lo, enc:fl&1}); p+=46+nl+xl+cl; }
+    out.push({name:name.replace(/\\/g,'/'), m, cs, us, crc:v.getUint32(p+16,true), lo, enc:fl&1}); p+=46+nl+xl+cl; }
   return out; }
 async function zipGet(blob,lo,m,cs,mime){
   const h=new DataView(await blob.slice(lo,lo+30).arrayBuffer()); if(h.getUint32(0,true)!==0x04034b50) throw new Error(TT('악보 파일이 손상됐어요','The score file is damaged'));
@@ -9715,6 +9860,7 @@ async function loadEmbedded(){
 }
 (async()=>{
   needBible(); updateTitle();
+  await BLRestore.ready;
   try{ BASE=await loadEmbedded(); }catch(e){ toast('성경 본문을 열지 못했어요: '+e.message,6000); return; }
   // 이전 녹음은 새 본문과 색인 저장이 끝난 뒤에만 정리한다.
   RECS_ALL=RECS_ALL||{};
@@ -10411,8 +10557,37 @@ else if(m=s.match(RF)){if(U.some(u=>u.r==m[1])){last=null;continue}ad1(c,t||'내
 else if(m=s.match(/^\d+\.\s*(.+)$/)){t=m[1];last=null}
 else if(last&&/^[A-Za-z"'“‘(]/.test(s)){last.e=(last.e?last.e+' ':'')+s.replace(/^["“]|["”]$/g,'')}}
 sc0();su();rb2();S.msg=n?n+'구절을 추가했어요':'새로 인식된 구절이 없어요';R()}
-function kp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">백업 · 복원</div><small>내 구절, 수정 내용, 노트, 진도가 담겨 있어요. 복사해서 메모 앱 등에 보관해 두세요.</small><textarea id="kb" style="${TA}height:120px;margin-top:6px" onfocus="this.select()">${he(JSON.stringify({M,X,H,E,CN,U,N}))}</textarea><div class="big">${B('이 내용으로 복원','rk()','on')}${B('닫기','S.bk=false;R()')}</div><small>${S.msg||''}</small></div>`}
-function rk(){try{const o=JSON.parse(document.getElementById('kb').value);M=o.M||{};X=o.X||{};H=o.H||{};E=o.E||{};CN=o.CN||{};U=o.U||[];N=o.N||{};save();sx();sh();se();sc0();su();sn();rb2();S.msg='복원했어요';S.bk=false}catch(e){S.msg='복원할 수 없는 내용이에요'}R()}
+function kp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">백업 · 복원</div><small>내 구절, 수정 내용, 노트, 진도가 담겨 있어요. 복사해서 메모 앱 등에 보관해 두세요.</small><textarea id="kb" style="${TA}height:120px;margin-top:6px" onfocus="this.select()">${he(JSON.stringify({M,X,H,E,CN,U,N,W:MW,RV:MRV}))}</textarea><div class="big">${B('이 내용으로 복원','rk()','on')}${B('닫기','S.bk=false;R()')}</div><small>${S.msg||''}</small></div>`}
+async function rk(){
+  const field=document.getElementById('kb');
+  const text=field.value;
+  const oldInert=document.body.inert;
+  document.body.inert=true;
+  try{
+    const db=await BLRestore.ready;
+    const value=JSON.parse(text,(k,v)=>{
+      if(['__proto__','prototype','constructor'].includes(k))throw Error();
+      return v;
+    });
+    const keys={M:'m61',X:'x61',H:'h61',E:'e61',CN:'c61',U:'u61',N:'n61',W:'w61',RV:'rv61'};
+    if(!Array.isArray(value.U)||!value.M||!value.U.every(v=>v&&Number.isSafeInteger(+v.i)&&+v.i>=1000&&typeof v.c==='string'&&typeof v.r==='string'&&typeof v.x==='string')||
+       new Set(value.U.map(v=>String(v.i))).size!==value.U.length)throw Error();
+    const changes=new Map();
+    for(const [name,k] of Object.entries(keys)){
+      if(!(name in value))continue;
+      const v=value[name];
+      if(!v||typeof v!=='object'||(name!=='U'&&Array.isArray(v)))throw Error();
+      if(name==='N'&&!Object.values(v).every(Array.isArray))throw Error();
+      changes.set(k,JSON.stringify(v));
+    }
+    BLRestore.schedule(value,changes,V,typeof mtd==='function'?mtd:td);
+    await BLRestore.lock(()=>BLRestore.apply(db,changes,{kv:[],previous:[]},[]));
+    ({M,X=X,H=H,E=E,CN=CN,U,N=N,W:MW=MW,RV:MRV=MRV}=value);
+    rb2();S.due=false;S.msg=(HUB.en?'Restored':'복원했어요');S.bk=false;
+  }catch(e){S.msg=(HUB.en?'Restore failed. Check backup and storage.':'복원하지 못했어요. 백업 내용과 저장 공간을 확인해 주세요.')}
+  finally{document.body.inert=BLRestore.blocked||oldInert}
+  R();
+}
 function dv(){const v=deck()[S.pos];if(!v||!v.u)return;if(!confirm(HUB.en?'Delete this verse from My verses?':'내 구절에서 이 구절을 지울까요?'))return;U=U.filter(u=>u.i!=v.i);[M,X,H,E,N,MRV].forEach(o=>delete o[v.i]);su();save();msrv();sx();sh();se();sn();rb2();S.ed=false;R()}
 function tv(v){return X[v.i]||(v.sr!='U'&&HUB.bible&&HUB.bible.nkText&&HUB.bible.nkText(String(v.r).replace(/(\d+),(\d+)$/,(m,a,b)=>+b===+a+1?a+'-'+b:m)))||v.x}
 const PR=['linear-gradient(160deg,#cfe8df,#f6efe0)','linear-gradient(160deg,#1f2d3d,#3b2f4f)','linear-gradient(160deg,#f6d5c8,#f3e8c9)','linear-gradient(160deg,#c9d8f0,#e8dcf2)'];
@@ -10938,7 +11113,7 @@ box.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[
   const k=dx<0?1:-1;go(k);const c=box.querySelector('.card');
   if(c&&c.animate)c.animate([{transform:`translateX(${k*40}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:180,easing:'ease-out'})},{passive:true});
 })();
-rb2();syncR();
+rb2();BLRestore.ready.then(()=>{syncR();R()});
 /* 마지막으로 보던 구절에서 다시 열기 */
 try{const P0=HUB.mmPlan&&HUB.mmPlan(ptd()),f=P0&&P0.vs[0]&&V.find(v=>v.i==P0.vs[0].i);   // 처음 열면 오늘 구절의 첫 구절부터
   if(f){S.sr=f.sr;S.pos=Math.max(0,deck().findIndex(v=>v.i==f.i))}

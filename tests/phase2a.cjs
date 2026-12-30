@@ -10,8 +10,9 @@ function check(label,ok){
   if(!ok)findings.push(label);
 }
 // Only the loopback response exposes the closed-over functions. No production file is edited.
-const html=read('index.html').toString().replace('HUB.note = {',
+const html=read('index.html').toString().replace('const FB_KINDS=', 'window.qaZip={fbRestore,fbSave,loadFflate,idbGet,idbDel};const FB_KINDS=').replace('HUB.note = {',
  'window.qa={buildBackup,importJSON,ready:()=>!!DB && Array.isArray(RECS)}; HUB.note = {');
+const served=html.replace("function downloadBlob(b,name){","function downloadBlob(b,name){window.savedQA=b;return;");
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://localhost').pathname.slice(prefix.length);
  const file=name===''?'index.html':name==='memo/'?'memo/index.html':name;
@@ -19,7 +20,7 @@ const server=http.createServer((req,res)=>{
    res.writeHead(404);res.end();return;
  }
  res.setHeader('Content-Type',({html:'text/html; charset=utf-8',js:'text/javascript',png:'image/png',wasm:'application/wasm',gz:'application/octet-stream'})[file.split('.').pop()]||'application/json');
- res.end(file==='index.html'?html:read(file));
+ res.end(file==='index.html'?served:read(file));
 });
 let browser,url;
 async function start(){
@@ -136,6 +137,12 @@ async function run(){
  url='http://localhost:'+server.address().port+prefix;
  browser=await chromium.launch({channel:process.env.BL_CHANNEL||'msedge',args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
  console.log(browser.version());
+ if(process.env.BL_EXTRA==='1'){
+   await require('./phase2b1.cjs')({chromium,url,start,ready,sample,restore,backup,check});
+   assert.deepEqual(errors,[]);
+   if(findings.length)process.exitCode=2;
+   return;
+ }
  const a=await start();
  assert.equal(await a.evaluate(()=>HUB.version),JSON.parse(read('version.json')).version);
  await restore(a,sample);

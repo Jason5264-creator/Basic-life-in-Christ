@@ -22,3 +22,19 @@ $LASTEXITCODE
 
 ## Phase 2-B
 위 실행 명령은 동일하다. 수정 전 5건 재현은 Phase 2-A 원본 테스트 기준이며, 확장된 tests/phase2a.cjs는 수정 후 양쪽 종료 0이 합격 기준이다. verifyFailures는 사전 거부 4건, 저장 공간 오류와 기록 삭제 트랜잭션 취소, 복구 직후와 재시작 후 재출력 값, 정상 삭제 병합을 확인한다. verifyLegacy는 구 녹음 재시도와 기존 버전 충돌을 확인한다. 자세한 결과와 잔여 위험은 PHASE_2B.md를 참조한다.
+
+## Phase 2-B.1
+Phase 2-A·2-B 기본 검사는 BL_EXTRA=0, 확장 검사는 BL_EXTRA=1로 각각 실행한다. Node와 Playwright 외에 다음 Git 커밋 객체가 필요하다. d809bc5(2.3.244), 27c9658(2.3.247), 9d9abb0(2.3.249). 확장 검사는 해당 버전 HTML로 격리된 브라우저에서 가상 묵상을 직접 저장하고 백업 v3를 생성한다. Playwright 임시 프로필에만 가상 자료를 생성한다. 실사용 프로필 경로를 지정하지 않는다.
+
+```powershell
+foreach ($channel in @('chrome','msedge')) {
+  $env:BL_CHANNEL = $channel
+  foreach ($extra in @('0','1')) {
+    $env:BL_EXTRA = $extra
+    node tests/phase2a.cjs
+    if ($LASTEXITCODE -ne 0) { throw "검사 실패 $channel / $extra" }
+  }
+}
+```
+
+합격 조건은 모든 실행의 종료 코드 0이다. 테스트에서만 로컬 HTML에 백업 함수와 다운로드 관찰 지점을 넣는다. 확장 검사는 최종 쓰기 직전 대기 지점에 도달한 뒤 해당 페이지의 렌더러를 강제 종료하고 임시 브라우저를 닫는다. 같은 프로필로 다시 열어 내보낸 시각을 제외한 백업 전체를 비교한다. 운영 사이트에서 이 절차를 실행하지 않는다.
