@@ -34,3 +34,6 @@ src/shared/common.js의 BLCommon은 날짜, 출력 문자열, 인식된 암송 �
 
 ## Phase 2-C.3
 두 앱에 src/memorize/ 모듈을 공통 삽입한다. catalog.js는 기존 RAW와 RAW2 본문, verses.js는 파싱과 사용자 구절, deck.js는 카드 선별과 이동, review.js는 일정 및 일일 복습, progress.js는 통계, hints.js는 가리기, notes.js는 노트 변경을 담당한다. 매번 현재 상태를 전달해 복원으로 교체되는 사용자 배열과 진도 객체를 반영한다. 계획 공급자, 본문 표시, 삭제 확인, 저장·복원은 앱별로 유지한다.
+
+## Phase 2-C.4
+src/search 6개 파일은 정규화, 주소, 유사도, 검색, 표시, 음성 후보를 분담한다.

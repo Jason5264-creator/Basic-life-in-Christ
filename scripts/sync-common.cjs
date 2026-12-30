@@ -8,7 +8,8 @@ const read = name => fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/
 const shared = ['shared/common','storage/database','storage/recovery'];
 const mainOnly = ['storage/storage','storage/backup','storage/validation','storage/restore'];
 const memory=["catalog","verses","deck","review","progress","hints","notes"].map(name=>'memorize/'+name);
-const apps = {'index.html':[...shared,...mainOnly,...memory],'memo/index.html':[...shared,...memory]};
+const search = ["search/normalize","search/reference","search/similarity","search/search","search/search-results","search/voice-search"];
+const apps = {'index.html':[...shared,...mainOnly,...search,...memory],'memo/index.html':[...shared,...memory]};
 
 function render(file, modules) {
   const html=read(file);

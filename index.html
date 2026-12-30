@@ -2167,6 +2167,320 @@ function createNoteRestore(app){
   return importJSON;
 }
 // END generated src/storage/restore.js
+// BEGIN generated src/search/normalize.js
+// 검색 전처리. 장절·본문·유사 검색은 각각 기존의 다른 정규화 규칙을 사용한다.
+const BLSearchText = (() => {
+  const norm = s => String(s).replace(/[\s.·_\-]/g,'').toLowerCase();
+  const cleanQ=t=>String(t||'').replace(/(을|를)?\s*(찾아\s*줘|찾아\s*주세요|찾아|검색\s*해\s*줘|검색|찾기)\s*$/,'').replace(/^(search( for)?|find)\s+/i,'').trim();
+  const PARTICLE=/(으로써|으로서|에게서|에서|에게|께서|으로|부터|까지|처럼|보다|이라|하셨으니|하셨다|하시니|합니다|했습니다|하시고|하시는|하신|하사|하는|하여|하고|하다|해요|이시니|이니|이요|을|를|이|가|은|는|에|의|도|과|와|로|만|요)$/;
+  const stemW=w=>{ if(!/[가-힣]$/.test(w)) return w.replace(/(ing|ed|es|s)$/i,m=>w.length-m.length>=3?'':m); const x=w.replace(PARTICLE,''); return x.length>=2?x:w; };
+  const flat=t=>String(t).toLowerCase().replace(/[\s.,;:!?'"“”‘’()\[\]·\-]/g,'');
+  const SINO = /[영공일이삼사오육륙칠팔구십백]+/g;
+  function sino(s){
+    const d={영:0,공:0,일:1,이:2,삼:3,사:4,오:5,육:6,륙:6,칠:7,팔:8,구:9};
+    let tot=0,cur=0;
+    for(const ch of s){ if(ch in d) cur=d[ch]; else if(ch==='십'){tot+=(cur||1)*10;cur=0;} else if(ch==='백'){tot+=(cur||1)*100;cur=0;} }
+    return tot+cur;
+  }
+  /* 소리가 비슷한 말도 알아듣기: 한글을 자모로 나눠 비교해요 (ㅂ/ㅍ, ㅐ/ㅔ, 받침 흐림은 조금만 다르게 봐요) */
+  function jamo(t){ let o=''; for(const ch of t){ const c=ch.charCodeAt(0)-0xAC00;
+    if(c>=0&&c<11172){ o+=String.fromCharCode(0x1100+Math.floor(c/588),0x1161+Math.floor(c%588/28)); const j=c%28; if(j) o+=String.fromCharCode(0x11A7+j); } else o+=ch; } return o; }
+  const JG=(()=>{ const g={}; let n=1;
+    [[0,1,15],[3,4,16],[7,8,17],[9,10],[12,13,14],[11,18],[2,5]].forEach(x=>{x.forEach(k=>g[0x1100+k]=n);n++;});
+    [[1,3,5,7,10,11,15],[4,8],[6,12],[13,18],[19,20],[0,2]].forEach(x=>{x.forEach(k=>g[0x1161+k]=n);n++;});
+    return g; })();
+  const jFin=c=>c>=0x11A8&&c<=0x11C2, jSoft=c=>jFin(c)||c===0x110B;
+  function jdist(a,b){            // 자모 편집 거리 (비슷한 소리는 싸게)
+    const A=[...a].map(x=>x.charCodeAt(0)), B=[...b].map(x=>x.charCodeAt(0)), m=A.length, n=B.length;
+    let prev=new Array(n+1), cur=new Array(n+1); prev[0]=0;
+    for(let j=1;j<=n;j++) prev[j]=prev[j-1]+(jSoft(B[j-1])?0.5:1);
+    for(let i=1;i<=m;i++){ const x=A[i-1], dx=jSoft(x)?0.5:1; cur[0]=prev[0]+dx;
+      for(let j=1;j<=n;j++){ const y=B[j-1];
+        const sub= x===y?0 : (JG[x]&&JG[x]===JG[y])?0.4 : (jFin(x)&&jFin(y))||(jSoft(x)&&jSoft(y))?0.5 : 1;
+        cur[j]=Math.min(prev[j-1]+sub, prev[j]+dx, cur[j-1]+(jSoft(y)?0.5:1)); }
+      [prev,cur]=[cur,prev]; }
+    return prev[n]; }
+  // 영어 숫자 말: "three sixteen" → 3 16, "one hundred nineteen" → 119, "first John" → 1 John
+  const EN_NUM=(()=>{ const m={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,first:1,second:2,third:3};
+    ['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'].forEach((w,i)=>m[w]=(i+2)*10); return m; })();
+  function enNums(t){
+    if(!/[a-z]/i.test(t)) return t;
+    t=String(t).replace(/\bverses?\b/gi,':').replace(/\b(chapter|psalms? number)\b/gi,' ');
+    const out=[]; let cur=null; const flush=()=>{ if(cur!==null){ out.push(String(cur)); cur=null; } };
+    for(const w of t.split(/\s+/)){ const k=w.toLowerCase().replace(/[^a-z]/g,'');
+      if(k==='hundred'){ cur=(cur||1)*100; continue; }
+      if(k==='and'&&cur!==null&&cur>=100&&cur%100===0) continue;
+      if(k in EN_NUM && w.length){ const v=EN_NUM[k];
+        if(cur!==null && ((cur>=20&&cur%10===0&&cur%100!==0&&v<10) || (cur>=100&&cur%100===0&&v<100))) cur+=v; else { flush(); cur=v; } continue; }
+      flush(); out.push(w); }
+    flush(); return out.join(' ');
+  }
+  function prepRef(raw){
+    let t=enNums(String(raw)).replace(/(\d)\s*[,.]?\s+(\d)/g,'$1:$2');      // "3 16" → 3:16
+    return norm(t).replace(/구절|성경|말씀|열어줘|보여줘|찾아줘|읽어줘|열어|보여|찾아|부터|까지|이요$|요$/g,'')
+      .replace(/^(그|저|음|어)+(?=[가-힣])/,'').replace(/([123])서/g,(m,d)=>['','일','이','삼'][d]+'서');
+  }
+  return Object.freeze({norm,cleanQ,stemW,flat,jamo,jFin,jdist,enNums,prepRef,sino,SINO});
+})();
+// END generated src/search/normalize.js
+// BEGIN generated src/search/reference.js
+// 책 별칭의 등록 순서와 길이 우선 정렬은 같은 길이 후보의 우선순위에 영향을 준다.
+function createReferenceSearch(BOOKS,englishNames,currentBible){
+  const {norm,jamo,jdist,enNums,prepRef,sino,SINO}=BLSearchText;
+  const VOICE_ALIASES = [];
+  BOOKS.forEach((b,i)=>[b.kr||b.ko,b.ab,...b.al].forEach(a=>{ if(/[가-힣]/.test(a)) VOICE_ALIASES.push([norm(a),i]); }));
+  // 영어로 적은 주소도 알아듣기 (John 3:16, 1 Cor 13, Psalm 23 …)
+  BOOKS.forEach((b,i)=>[b.en,b.eng,englishNames&&englishNames[i]].forEach(a=>{ if(a && norm(a).length>1) VOICE_ALIASES.push([norm(a),i]); }));
+  [['psalm',18],['songofsongs',21],['song',21],['jn',42],['jhn',42],['mt',39],['matt',39],['mk',40],['lk',41],['rom',44],['rev',65],['phil',49]].forEach(x=>VOICE_ALIASES.push(x));
+  VOICE_ALIASES.sort((a,b)=>b[0].length-a[0].length);
+  const FUZZ_AL=VOICE_ALIASES.filter(([a])=>a.length>=2&&(/[가-힣]/.test(a)?true:a.length>=4)).map(([a,i])=>[a,i,/[가-힣]/.test(a)?jamo(a):a]);
+  const NUMAT=/^(\d|[영공일이삼사오육륙칠팔구십백]+(장|편|절|:|$))/;
+  function fuzzyBook(s){            // 책 이름이 조금 틀려도 가장 가까운 책으로
+    let best=null;
+    for(let p=s.length;p>=1;p--){
+      if(p<s.length && !NUMAT.test(s.slice(p))) continue;
+      for(let st=0;st<=Math.min(2,p-2);st++){
+        const seg=s.slice(st,p), sj=/[가-힣]/.test(seg)?jamo(seg):seg;
+        for(const [a,i,aj] of FUZZ_AL){
+          if(Math.abs(aj.length-sj.length)>3) continue;
+          const d=jdist(sj,aj), sc=d/aj.length+st*0.05;
+          if(d<=(aj.length<=6?(a===aj?1:0.5):Math.max(1.6,aj.length*0.3)) && sc<=0.3 && (!best||sc<best.sc||(sc===best.sc&&a.length>best.a.length))) best={i,sc,p,a};
+        } }
+    }
+    return best;
+  }
+  function vCount(b,c){
+    const BIBLE=currentBible();
+    const ch=BIBLE&&BIBLE[b]&&BIBLE[b][c-1];
+    return ch&&ch.length?ch[ch.length-1][0]:0;
+  }
+  function fixCV(b,c,v){          // 장 · 절이 없는 번호면 "316" → 3:16 처럼 나눠 보기
+    const n=BOOKS[b].n;
+    if(c>n && v==null){ const d=String(c);
+      for(let k=1;k<d.length;k++){ const c2=+d.slice(0,k), v2=+d.slice(k); if(c2>=1&&c2<=n&&v2>=1&&(!currentBible()||v2<=vCount(b,c2))&&d[k]!=='0') return {c:c2,v:v2,ok:true}; } }
+    const ok=c>=1&&c<=n&&(!v||!currentBible()||v<=vCount(b,c));
+    return {c,v,ok};
+  }
+  function parseRef(raw){
+    let s = prepRef(raw);
+    let found=null, at=-1, fz=false;
+    for(const [a,i] of VOICE_ALIASES){
+      if(s.startsWith(a)){
+        if(a.length===1 && !/^[\d]/.test(s.slice(1)) && !/^[일이삼사오육칠팔구십백]+(장|편|:)/.test(s.slice(1))) continue;
+        found=[a,i]; at=0; break;
+      }
+    }
+    if(!found){
+      for(const [a,i] of VOICE_ALIASES){
+        if(a.length<2) continue;
+        const p=s.indexOf(a);
+        if(p>=0 && (at<0||p<at)){ found=[a,i]; at=p; }
+      }
+    }
+    let rest;
+    if(found) rest=s.slice(at+found[0].length);
+    else { const g=fuzzyBook(s); if(!g) return null; found=[g.a,g.i]; rest=s.slice(g.p); fz=true; }
+    rest=rest.replace(SINO,m=>String(sino(m)));
+    let c=null,v=null,m;
+    if((m=rest.match(/^(\d+)(?:장|편)(?:(\d+)(?:절|$))?/))){ c=+m[1]; v=m[2]?+m[2]:null; }
+    else if((m=rest.match(/^(\d+)[:.,](\d+)/))){ c=+m[1]; v=+m[2]; }
+    else if((m=rest.match(/\d+/g))){ c=+m[0]; v=m[1]?+m[1]:null; }
+    const f=fixCV(found[1], c||1, v);
+    if(fz && !f.ok) return null;          // 추측한 책에 그 장이 없으면 책이 아니에요
+    return {b:found[1], c:f.c, v:f.v, ok:f.ok, fz};
+  }
+  /* 음성 인식이 준 여러 후보 중 가장 그럴듯한 구절 주소 */
+  function pickRef(alts){
+    let best=null, br=9;
+    for(const t of alts){ if(!t||!refLike(t)) continue; const r=parseRef(t); if(!r) continue;
+      const rk=(r.ok?0:2)+(r.fz?1:0); if(rk<br){ br=rk; best=Object.assign(r,{t}); } }
+    return best;
+  }
+  function refLike(q){ q=enNums(q); const n=norm(q); return /\d|[일이삼사오육칠팔구십백]\s*(장|편|절)|\d\s*(장|편|절)/.test(q) || VOICE_ALIASES.some(([a])=>a===n); }
+  return {parseRef,refLike,pickRef,VOICE_ALIASES};
+}
+// END generated src/search/reference.js
+// BEGIN generated src/search/similarity.js
+// 현재 번역본에서 유사 문장과 낱말 후보를 계산한다. 정렬과 후보 수는 이전 규칙을 따른다.
+function createSimilaritySearch(currentBible){
+  const {flat,stemW,jamo,jFin,jdist}=BLSearchText;
+  let FLAT=null, FLATB=null, VOCAB=null;
+  function flatBible(){ const BIBLE=currentBible(); if(FLATB===BIBLE) return FLAT; FLAT=[]; VOCAB=null; FLATB=BIBLE;
+    BIBLE.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(([v,t])=>FLAT.push([b,ci+1,v,t,flat(t)])))); return FLAT; }
+  function guessVerses(q,R){         // 말한 문장과 가장 비슷한 구절 (두 글자 조각이 얼마나 겹치는지)
+    const f=flat(q); if(f.length<4) return [];
+    const G=[...new Set(Array.from({length:f.length-1},(_,i)=>f.slice(i,i+2)))];
+    const res=[];
+    for(const [b,c,v,t,ft] of flatBible()){ if(b<R[0]||b>R[1]) continue; let hit=0; for(const g of G) if(ft.includes(g)) hit++;
+      const sc=hit/G.length; if(sc>=0.6&&hit>=3) res.push([b,c,v,t,sc]); }
+    return res.sort((a,b)=>b[4]-a[4]).slice(0,30);
+  }
+  function similarWords(words){      // 소리 · 글자가 비슷한 낱말 (예: 사량 → 사랑)
+    if(!VOCAB){ flatBible(); const m=new Map(); for(const x of FLAT) for(const w of String(x[3]).toLowerCase().split(/[\s.,;:!?'"“”‘’()\[\]·]+/)) if(w.length>=2) m.set(w,(m.get(w)||0)+1);
+      VOCAB=[...m].map(([w,n])=>[w,n,/[가-힣]/.test(w)?jamo(w):w]); }
+    const out=[];
+    for(const q of words){ const sq=stemW(q), qj=/[가-힣]/.test(sq)?jamo(sq):sq; if(qj.length<2) continue; const c=[];
+      for(const [w,n,wj] of VOCAB){ const pj=wj.slice(0,qj.length+1);
+        if(Math.abs(pj.length-qj.length)>2||w===q) continue; const d=jdist(qj,pj.length>qj.length&&!jFin(pj.charCodeAt(pj.length-1))?pj.slice(0,qj.length):pj);
+        if(d>0&&d<=Math.max(1,qj.length*0.34)) c.push([stemW(w),d,n]); }
+      const seen=new Set(); c.sort((a,b)=>a[1]-b[1]||b[2]-a[2]).forEach(([w])=>{ if(!seen.has(w)&&w!==sq&&seen.size<6){ seen.add(w); out.push(w); } }); }
+    return [...new Set(out)].slice(0,8);
+  }
+  return {guessVerses,similarWords};
+}
+// END generated src/search/similarity.js
+// BEGIN generated src/search/search.js
+// 구절 주소는 [책(0부터), 장, 절, 본문] 순서다. 전체 건수와 책별 건수는 표시 한도와 무관하다.
+function createBibleSearch(currentBible){
+  const {stemW}=BLSearchText;
+  const {guessVerses,similarWords}=createSimilaritySearch(currentBible);
+  function runSearch(words,R){
+    const BIBLE=currentBible(),out=[],per={};
+    let total=0;
+    for(let b=R[0];b<=R[1];b++){
+      (BIBLE[b]||[]).forEach((chapter,index)=>{
+        for(const [verse,text] of chapter||[]){
+          const lower=String(text).toLowerCase();
+          if(!words.every(word=>lower.includes(word)))continue;
+          total++;
+          per[b]=(per[b]||0)+1;
+          if(out.length<300)out.push([b,index+1,verse,text]);
+        }
+      });
+    }
+    return {out,per,total};
+  }
+  function find(WS){
+    let words=WS.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const R={all:[0,65],ot:[0,38],nt:[39,65],book:[WS.book,WS.book]}[WS.scope]||[0,65];
+    let result=runSearch(words,R),replaced=false,guesses=[],sims=[];
+    if(!result.total){
+      const stems=words.map(stemW);
+      if(stems.join(' ')!==words.join(' ')){
+        const retry=runSearch(stems,R);
+        if(retry.total){result=retry;words=stems;replaced=true;}
+      }
+      if(!result.total){
+        guesses=guessVerses(WS.q,R);
+        if(!guesses.length||words.length<=2){
+          sims=similarWords(words.filter(w=>!runSearch([stemW(w)],[0,65]).total));
+        }
+      }
+    }
+    return {...result,words,replaced,guesses,sims};
+  }
+  return {runSearch,guessVerses,similarWords,find};
+}
+// END generated src/search/search.js
+// BEGIN generated src/search/search-results.js
+// 결과 HTML만 구성한다. 화면 열기·닫기와 클릭 처리는 앱이 담당한다.
+function createSearchResults({BOOKS,WS,HUB,esc,reference}){
+  const {parseRef,refLike,VOICE_ALIASES}=reference;
+  const {norm}=BLSearchText;
+  function scopeHTML(){
+    const en=HUB.en, chip=(k,n)=>`<button data-scope="${k}" class="${WS.scope===k?'on':''}">${n}</button>`;
+    const opt=(b,i)=>`<option value="${i}" ${WS.scope==='book'&&WS.book===i?'selected':''}>${esc(b.ko)}</option>`;
+    return `<div class="srchips">${chip('all',en?'All':'전체')}${chip('ot',en?'Old Testament':'구약')}${chip('nt',en?'New Testament':'신약')}
+    <select id="srBook" class="${WS.scope==='book'?'on':''}"><option value="-1">${en?'📚 By book ▾':'📚 책별 ▾'}</option><optgroup label="${en?'Old Testament':'구약'}">${BOOKS.slice(0,39).map(opt).join('')}</optgroup><optgroup label="${en?'New Testament':'신약'}">${BOOKS.slice(39).map((b,i)=>opt(b,i+39)).join('')}</optgroup></select></div>`;
+  }
+  function render({out,per,total,words,replaced,guesses,sims}){
+    const en=HUB.en;
+    const guessNote=replaced?(en?`🤖 Showing results for “${words.join(' ')}”`:`🤖 “${words.join(' ')}”(으)로 찾았어요`):'';
+    const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+    const hl=t=>esc(String(t)).replace(re,'<mark>$1</mark>');
+    const ref=refLike(WS.q)?null:parseRef(WS.q);
+    const where={all:en?'whole Bible':'성경 전체',ot:en?'Old Testament':'구약',nt:en?'New Testament':'신약',book:BOOKS[WS.book].ko}[WS.scope];
+    let h=scopeHTML();
+    if(ref && norm(WS.q).length>1 && VOICE_ALIASES.some(([a,i])=>i===ref.b&&norm(WS.q).includes(a)&&a.length>1)) h+=`<button class="srref" data-sref>📖 ${esc(BOOKS[ref.b].ko)} ${en?'open':'열기'} ›</button>`;
+    h+=`<h4>“${esc(WS.q)}” · ${esc(where)} · ${en?`${total.toLocaleString()} verse${total===1?'':'s'}`:`${total.toLocaleString()}절`}${total>300?(en?' (showing first 300)':' (처음 300절만 보여요)'):''}</h4>`;
+    const bk=Object.keys(per).map(Number);
+    if(WS.scope!=='book' && bk.length>1) h+=`<div class="srper">${bk.map(b=>`<button data-sbook="${b}">${esc(BOOKS[b].ko)} <i>${per[b]}</i></button>`).join('')}</div>`;
+    if(guessNote) h+=`<p class="srguess">${esc(guessNote)}</p>`;
+    if(!total && guesses.length){
+      h+=`<h4>🤖 ${en?'Closest verses (best guess)':'비슷한 구절 (추측)'} · ${guesses.length}</h4><div class="srlist" data-noi18n>${guesses.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${esc(String(t))}</div>`).join('')}</div>`; }
+    if(!total && sims.length) h+=`<p class="srguess">🤖 ${en?'Did you mean':'혹시 이 낱말인가요?'} ${sims.map(w=>`<button class="srsim" data-sq="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>`;
+    if(!total && !guesses.length && !sims.length) h+=`<p class="srnone">${en?'No verses found. Try another word, fewer words, or a wider range.':'찾은 구절이 없어요. 다른 낱말이나 더 짧게, 또는 범위를 넓혀 보세요.'}</p>`;
+    h+=`<div class="srlist" data-noi18n>${out.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${hl(t)}</div>`).join('')}</div>`;
+    return h;
+  }
+  return {scopeHTML,render};
+}
+// END generated src/search/search-results.js
+// BEGIN generated src/search/voice-search.js
+// 두 음성 입력 경로의 인식 후보 선택, 종료, 오류 처리. 마이크 권한 및 입력 언어 정책은 기존과 같다.
+function createVoiceSearch(deps){
+  const {HUB,BOOKS,WS,$,SR,DESK,toast,refModeUpd,findGo,runSearch,pickRef,
+    stopDictation,stopPlayback,recStop,TT,esc,unitOf,closeModals,openChapter,openPicker,wordSearch}=deps;
+  const {cleanQ}=BLSearchText;
+  const micErrHTML=HUB.micErrHTML;
+  let wsRec=null;
+  function wsMicStop(){ if(wsRec){ try{wsRec.abort();}catch(e){} wsRec=null; } $('#refMic').classList.remove('on'); const i=$('#refInput'); if(i&&i.dataset.ph){ i.placeholder=i.dataset.ph; } }
+  const micBox=k=>{ const h=micErrHTML(k); if(h) $('#pickBody').innerHTML=`<p class="srnone micerr">${h}</p>`; return !!h; };
+  async function wsMic(auto){
+    if(wsRec){ wsMicStop(); return; }
+    if(!SR){ if(auto) return; toast(HUB.en?'This browser does not support voice input — type it instead':'이 브라우저는 음성 인식을 지원하지 않아요. 글로 적어 주세요'); return; }
+    HUB.mic.off(); stopListen();
+    if(DESK){ try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
+      catch(err){ micBox(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; } }
+    if(auto && $('#picker').classList.contains('hidden')) return;
+    const inp=$('#refInput'); if(!inp.dataset.ph) inp.dataset.ph=inp.placeholder; const ph=inp.dataset.ph; inp.value=''; inp.placeholder=HUB.en?'Listening… speak now':'듣는 중… 말해 주세요';
+    wsRec=new SR(); wsRec.lang=HUB.en?'en-US':'ko-KR'; wsRec.interimResults=true; wsRec.maxAlternatives=5;
+    let last=null;   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나도, 마지막으로 들은 말로 찾아요
+    const fin=alts=>{ const t=bestAlt(alts); wsMicStop(); inp.placeholder=ph; inp.value=t; findGo(t); };
+    wsRec.onresult=e=>{ const r=e.results[e.results.length-1]; if(!r||!r[0]) return; inp.value=r[0].transcript; refModeUpd(); last=[...r].map(x=>x.transcript); if(r.isFinal) fin(last); };
+    wsRec.onerror=e=>{ wsMicStop(); inp.placeholder=ph; const k=e.error==='service-not-allowed'?'not-allowed':e.error;
+      if(k==='aborted') return; if((k==='no-speech'&&DESK)||['not-allowed','network','audio-capture'].includes(k)){ micBox(k); return; }
+      if(k==='no-speech'&&auto) return;     // 저절로 켠 마이크: 말이 없으면 조용히 꺼져요 (글로 적어도 돼요)
+      toast(k==='no-speech'?(HUB.en?'I didn’t hear anything — tap 🎤 and try again':'아무 말도 들리지 않았어요. 🎤를 다시 눌러 주세요'):(HUB.en?'Voice input error':'음성 인식 오류')); };
+    wsRec.onend=()=>{ if(!wsRec) return; if(last&&last[0]&&last[0].trim()) fin(last); else { wsMicStop(); inp.placeholder=ph; } };
+    try{ wsRec.start(); $('#refMic').classList.add('on'); }catch(err){ wsMicStop(); inp.placeholder=ph; }
+  }
+  function bestAlt(alts){           // 들은 후보 중: 구절 주소 → 본문에 실제로 있는 낱말 → 첫 후보
+    const r=pickRef(alts); if(r&&r.ok) return r.t;
+    if(deps.currentBible()){ let best=null, bn=0; for(const t of alts){ const q=cleanQ(t); if(!q) continue; const n=runSearch(q.toLowerCase().split(/\s+/).filter(Boolean),[0,65]).total; if(n>bn){ bn=n; best=t; } } if(best) return best; }
+    return r?r.t:alts[0];
+  }
+  let srec=null;
+  function stopListen(){ if(srec){try{srec.abort();}catch(e){} srec=null;} $('#pulse').classList.remove('on'); }
+  async function listen(){
+    if(deps.recording()) await recStop();
+    stopDictation(); stopPlayback();
+    $('#voice').classList.remove('hidden');
+    const vt=$('#vText');
+    if(!SR){ vt.innerHTML='이 브라우저는 음성 인식을 지원하지 않아요<small>제목을 눌러 직접 입력해 주세요</small>'; return; }
+    if(!deps.currentBible()){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
+    stopListen();
+    vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
+    HUB.mic.off();
+    if(DESK){   // 컴퓨터: 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요
+      try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
+      catch(err){ vt.innerHTML=micErrHTML(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; }
+      if(!$('#voice').classList.contains('hidden')) vt.innerHTML=TT('찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>','Say the passage to find<small>e.g. "John 3:16", "Psalm 23"</small>'); else return;
+    }
+    srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
+    let done=false, last=null; const t0=Date.now();
+    const fin=alts=>{
+        done=true;
+        const r=pickRef(alts);
+        { if(r){ vt.innerHTML=`${esc(BOOKS[r.b].ko)} ${r.c}${unitOf(r.b)}${r.v?' '+r.v+'절':''}<small>여는 중…</small>`; setTimeout(()=>{closeModals();openChapter(r.b,r.c,r.v);},350); return; } }
+        const said=cleanQ(bestAlt(alts)); if(said){ $('#voice').classList.add('hidden'); stopListen(); openPicker(); $('#refInput').value=said; refModeUpd(); WS.q=said; WS.scope='all'; wordSearch(); return; }
+        vt.innerHTML=`"${esc(alts[0])}"<small>성경 구절로 알아듣지 못했어요. 다시 말해 주세요.</small>`;
+    };
+    srec.onresult=e=>{
+      const res=e.results[e.results.length-1]; if(!res||!res[0]) return;
+      vt.innerHTML=esc(res[0].transcript)+'<small>듣는 중…</small>'; last=[...res].map(x=>x.transcript);
+      if(res.isFinal) fin(last);   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나면 아래 onend에서 마지막으로 들은 말로 찾아요
+    };
+    srec.onerror=e=>{ done=true; $('#pulse').classList.remove('on');
+      vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network' ? micErrHTML(e.error)
+        : e.error==='no-speech' ? (DESK ? micErrHTML('no-speech') : '아무 말도 들리지 않았어요<small>"다시 말하기"를 눌러 주세요</small>')
+        : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
+    srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done&&last&&last[0]&&last[0].trim()){ fin(last); return; } if(!done) vt.innerHTML = DESK&&Date.now()-t0<1500 ? micErrHTML('audio-capture') : '잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
+    try{ srec.start(); $('#pulse').classList.add('on'); }catch(err){ vt.innerHTML='음성 인식을 시작하지 못했어요<small>'+esc(err.message)+'</small>'; }
+  }
+  return {wsMic,wsMicStop,stopListen,listen,bestAlt,active:()=>!!wsRec};
+}
+// END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
   version:'2.3.249',
@@ -5763,7 +6077,7 @@ const BOOK_TABLE = [
 ["요한삼서","요삼","3 Jn","3John",1,"요한3서"],["유다서","유","Jude","Jude",1,"유다"],["요한계시록","계","Rev","Revelation",22,"계시록"]
 ];
 const BOOKS = BOOK_TABLE.map(([ko,ab,en,eng,n,al])=>({ko,ab,en,eng,n,al:al?al.split(' '):[]}));
-const norm = s => String(s).replace(/[\s.·_\-]/g,'').toLowerCase();
+const {norm,cleanQ}=BLSearchText;
 const BASE_ALIAS = new Map();
 BOOKS.forEach((b,i)=>[b.ko,b.ab,b.en,b.eng,...b.al].forEach(a=>{const k=norm(a);if(k&&!BASE_ALIAS.has(k))BASE_ALIAS.set(k,i);}));
 const EN2IDX = {}; BOOKS.forEach((b,i)=>EN2IDX[b.en]=i);
@@ -5987,119 +6301,12 @@ function parseTabbed(text){                 // 책 [탭] 장 [탭] 절 [탭] 본
 }
 
 /* ───────── 말한 구절 해석 ───────── */
-const VOICE_ALIASES = [];
-BOOKS.forEach((b,i)=>[b.kr||b.ko,b.ab,...b.al].forEach(a=>{ if(/[가-힣]/.test(a)) VOICE_ALIASES.push([norm(a),i]); }));
-// 영어로 적은 주소도 알아듣기 (John 3:16, 1 Cor 13, Psalm 23 …)
-BOOKS.forEach((b,i)=>[b.en,b.eng,HUB.BOOK_EN&&HUB.BOOK_EN[i]].forEach(a=>{ if(a && norm(a).length>1) VOICE_ALIASES.push([norm(a),i]); }));
-[['psalm',18],['songofsongs',21],['song',21],['jn',42],['jhn',42],['mt',39],['matt',39],['mk',40],['lk',41],['rom',44],['rev',65],['phil',49]].forEach(x=>VOICE_ALIASES.push(x));
+const currentBible=()=>BIBLE;
+const reference=createReferenceSearch(BOOKS,HUB.BOOK_EN,currentBible);
+const {parseRef,refLike,pickRef}=reference;
 // 영어 모드: 화면에 보이는 책 이름을 영어로 (찾기용 한글 이름은 그대로 둠)
 if(HUB.en){ BOOKS.forEach((b,i)=>{ b.kr=b.ko; b.ko=HUB.BOOK_EN[i]; });
   document.querySelectorAll('.rdprev').forEach(e=>e.innerHTML='<p><sup>1</sup>Yahweh is my shepherd: I shall lack nothing.</p><p><sup>2</sup>He makes me lie down in green pastures. He leads me beside still waters.</p><p><sup>3</sup>He restores my soul. He guides me in the paths of righteousness for his name’s sake.</p>'); }
-VOICE_ALIASES.sort((a,b)=>b[0].length-a[0].length);
-const SINO = /[영공일이삼사오육륙칠팔구십백]+/g;
-function sino(s){
-  const d={영:0,공:0,일:1,이:2,삼:3,사:4,오:5,육:6,륙:6,칠:7,팔:8,구:9};
-  let tot=0,cur=0;
-  for(const ch of s){ if(ch in d) cur=d[ch]; else if(ch==='십'){tot+=(cur||1)*10;cur=0;} else if(ch==='백'){tot+=(cur||1)*100;cur=0;} }
-  return tot+cur;
-}
-/* 소리가 비슷한 말도 알아듣기: 한글을 자모로 나눠 비교해요 (ㅂ/ㅍ, ㅐ/ㅔ, 받침 흐림은 조금만 다르게 봐요) */
-function jamo(t){ let o=''; for(const ch of t){ const c=ch.charCodeAt(0)-0xAC00;
-  if(c>=0&&c<11172){ o+=String.fromCharCode(0x1100+Math.floor(c/588),0x1161+Math.floor(c%588/28)); const j=c%28; if(j) o+=String.fromCharCode(0x11A7+j); } else o+=ch; } return o; }
-const JG=(()=>{ const g={}; let n=1;
-  [[0,1,15],[3,4,16],[7,8,17],[9,10],[12,13,14],[11,18],[2,5]].forEach(x=>{x.forEach(k=>g[0x1100+k]=n);n++;});
-  [[1,3,5,7,10,11,15],[4,8],[6,12],[13,18],[19,20],[0,2]].forEach(x=>{x.forEach(k=>g[0x1161+k]=n);n++;});
-  return g; })();
-const jFin=c=>c>=0x11A8&&c<=0x11C2, jSoft=c=>jFin(c)||c===0x110B;
-function jdist(a,b){            // 자모 편집 거리 (비슷한 소리는 싸게)
-  const A=[...a].map(x=>x.charCodeAt(0)), B=[...b].map(x=>x.charCodeAt(0)), m=A.length, n=B.length;
-  let prev=new Array(n+1), cur=new Array(n+1); prev[0]=0;
-  for(let j=1;j<=n;j++) prev[j]=prev[j-1]+(jSoft(B[j-1])?0.5:1);
-  for(let i=1;i<=m;i++){ const x=A[i-1], dx=jSoft(x)?0.5:1; cur[0]=prev[0]+dx;
-    for(let j=1;j<=n;j++){ const y=B[j-1];
-      const sub= x===y?0 : (JG[x]&&JG[x]===JG[y])?0.4 : (jFin(x)&&jFin(y))||(jSoft(x)&&jSoft(y))?0.5 : 1;
-      cur[j]=Math.min(prev[j-1]+sub, prev[j]+dx, cur[j-1]+(jSoft(y)?0.5:1)); }
-    [prev,cur]=[cur,prev]; }
-  return prev[n]; }
-// 영어 숫자 말: "three sixteen" → 3 16, "one hundred nineteen" → 119, "first John" → 1 John
-const EN_NUM=(()=>{ const m={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,first:1,second:2,third:3};
-  ['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'].forEach((w,i)=>m[w]=(i+2)*10); return m; })();
-function enNums(t){
-  if(!/[a-z]/i.test(t)) return t;
-  t=String(t).replace(/\bverses?\b/gi,':').replace(/\b(chapter|psalms? number)\b/gi,' ');
-  const out=[]; let cur=null; const flush=()=>{ if(cur!==null){ out.push(String(cur)); cur=null; } };
-  for(const w of t.split(/\s+/)){ const k=w.toLowerCase().replace(/[^a-z]/g,'');
-    if(k==='hundred'){ cur=(cur||1)*100; continue; }
-    if(k==='and'&&cur!==null&&cur>=100&&cur%100===0) continue;
-    if(k in EN_NUM && w.length){ const v=EN_NUM[k];
-      if(cur!==null && ((cur>=20&&cur%10===0&&cur%100!==0&&v<10) || (cur>=100&&cur%100===0&&v<100))) cur+=v; else { flush(); cur=v; } continue; }
-    flush(); out.push(w); }
-  flush(); return out.join(' ');
-}
-function prepRef(raw){
-  let t=enNums(String(raw)).replace(/(\d)\s*[,.]?\s+(\d)/g,'$1:$2');      // "3 16" → 3:16
-  return norm(t).replace(/구절|성경|말씀|열어줘|보여줘|찾아줘|읽어줘|열어|보여|찾아|부터|까지|이요$|요$/g,'')
-    .replace(/^(그|저|음|어)+(?=[가-힣])/,'').replace(/([123])서/g,(m,d)=>['','일','이','삼'][d]+'서');
-}
-const FUZZ_AL=VOICE_ALIASES.filter(([a])=>a.length>=2&&(/[가-힣]/.test(a)?true:a.length>=4)).map(([a,i])=>[a,i,/[가-힣]/.test(a)?jamo(a):a]);
-const NUMAT=/^(\d|[영공일이삼사오육륙칠팔구십백]+(장|편|절|:|$))/;
-function fuzzyBook(s){            // 책 이름이 조금 틀려도 가장 가까운 책으로
-  let best=null;
-  for(let p=s.length;p>=1;p--){
-    if(p<s.length && !NUMAT.test(s.slice(p))) continue;
-    for(let st=0;st<=Math.min(2,p-2);st++){
-      const seg=s.slice(st,p), sj=/[가-힣]/.test(seg)?jamo(seg):seg;
-      for(const [a,i,aj] of FUZZ_AL){
-        if(Math.abs(aj.length-sj.length)>3) continue;
-        const d=jdist(sj,aj), sc=d/aj.length+st*0.05;
-        if(d<=(aj.length<=6?(a===aj?1:0.5):Math.max(1.6,aj.length*0.3)) && sc<=0.3 && (!best||sc<best.sc||(sc===best.sc&&a.length>best.a.length))) best={i,sc,p,a};
-      } }
-  }
-  return best;
-}
-const vCount=(b,c)=>{ const ch=BIBLE&&BIBLE[b]&&BIBLE[b][c-1]; return ch&&ch.length?ch[ch.length-1][0]:0; };
-function fixCV(b,c,v){          // 장 · 절이 없는 번호면 "316" → 3:16 처럼 나눠 보기
-  const n=BOOKS[b].n;
-  if(c>n && v==null){ const d=String(c);
-    for(let k=1;k<d.length;k++){ const c2=+d.slice(0,k), v2=+d.slice(k); if(c2>=1&&c2<=n&&v2>=1&&(!BIBLE||v2<=vCount(b,c2))&&d[k]!=='0') return {c:c2,v:v2,ok:true}; } }
-  const ok=c>=1&&c<=n&&(!v||!BIBLE||v<=vCount(b,c));
-  return {c,v,ok};
-}
-function parseRef(raw){
-  let s = prepRef(raw);
-  let found=null, at=-1, fz=false;
-  for(const [a,i] of VOICE_ALIASES){
-    if(s.startsWith(a)){
-      if(a.length===1 && !/^[\d]/.test(s.slice(1)) && !/^[일이삼사오육칠팔구십백]+(장|편|:)/.test(s.slice(1))) continue;
-      found=[a,i]; at=0; break;
-    }
-  }
-  if(!found){
-    for(const [a,i] of VOICE_ALIASES){
-      if(a.length<2) continue;
-      const p=s.indexOf(a);
-      if(p>=0 && (at<0||p<at)){ found=[a,i]; at=p; }
-    }
-  }
-  let rest;
-  if(found) rest=s.slice(at+found[0].length);
-  else { const g=fuzzyBook(s); if(!g) return null; found=[g.a,g.i]; rest=s.slice(g.p); fz=true; }
-  rest=rest.replace(SINO,m=>String(sino(m)));
-  let c=null,v=null,m;
-  if((m=rest.match(/^(\d+)(?:장|편)(?:(\d+)(?:절|$))?/))){ c=+m[1]; v=m[2]?+m[2]:null; }
-  else if((m=rest.match(/^(\d+)[:.,](\d+)/))){ c=+m[1]; v=+m[2]; }
-  else if((m=rest.match(/\d+/g))){ c=+m[0]; v=m[1]?+m[1]:null; }
-  const f=fixCV(found[1], c||1, v);
-  if(fz && !f.ok) return null;          // 추측한 책에 그 장이 없으면 책이 아니에요
-  return {b:found[1], c:f.c, v:f.v, ok:f.ok, fz};
-}
-/* 음성 인식이 준 여러 후보 중 가장 그럴듯한 구절 주소 */
-function pickRef(alts){
-  let best=null, br=9;
-  for(const t of alts){ if(!t||!refLike(t)) continue; const r=parseRef(t); if(!r) continue;
-    const rk=(r.ok?0:2)+(r.fz?1:0); if(rk<br){ br=rk; best=Object.assign(r,{t}); } }
-  return best;
-}
 
 /* ───────── 맥체인 성경읽기표 (1월 1일 ~ 12월 31일) ───────── */
 const MCHEYNE_RAW = `
@@ -9443,81 +9650,25 @@ $('#picker').addEventListener('click',e=>{
 });
 /* ───────── 낱말로 구절 찾기 ───────── */
 const WS={q:'',scope:'all',book:0};
-const cleanQ=t=>String(t||'').replace(/(을|를)?\s*(찾아\s*줘|찾아\s*주세요|찾아|검색\s*해\s*줘|검색|찾기)\s*$/,'').replace(/^(search( for)?|find)\s+/i,'').trim();
-function refLike(q){ q=enNums(q); const n=norm(q); return /\d|[일이삼사오육칠팔구십백]\s*(장|편|절)|\d\s*(장|편|절)/.test(q) || VOICE_ALIASES.some(([a])=>a===n); }
 function findGo(text){
   const q=cleanQ(text); if(!q) return;
   if(refLike(q) && parseRef(q)){ goRef(q); return; }        // 구절 주소 · 책 이름
   WS.q=q; $('#refInput').value=q; refModeUpd(); wordSearch();
 }
-function scopeHTML(){
-  const en=HUB.en, chip=(k,n)=>`<button data-scope="${k}" class="${WS.scope===k?'on':''}">${n}</button>`;
-  const opt=(b,i)=>`<option value="${i}" ${WS.scope==='book'&&WS.book===i?'selected':''}>${esc(b.ko)}</option>`;
-  return `<div class="srchips">${chip('all',en?'All':'전체')}${chip('ot',en?'Old Testament':'구약')}${chip('nt',en?'New Testament':'신약')}
-    <select id="srBook" class="${WS.scope==='book'?'on':''}"><option value="-1">${en?'📚 By book ▾':'📚 책별 ▾'}</option><optgroup label="${en?'Old Testament':'구약'}">${BOOKS.slice(0,39).map(opt).join('')}</optgroup><optgroup label="${en?'New Testament':'신약'}">${BOOKS.slice(39).map((b,i)=>opt(b,i+39)).join('')}</optgroup></select></div>`;
-}
+const engine=createBibleSearch(currentBible);
+const {runSearch,guessVerses,similarWords}=engine;
+const {scopeHTML,render:renderSearchResults}=createSearchResults({BOOKS,WS,HUB,esc,reference});
 function searchIntro(){
   const en=HUB.en;
   $('#pickBody').innerHTML=scopeHTML()+`<p class="srnone">${en?(SR?'<b>Just speak</b> — the 🎤 is already listening (tap the box to type instead). ':'')+'Say or type a <b>reference</b> (<b>John 3:16</b>, “Psalm twenty three”) to open it, or a <b>word</b> (<b>love</b>) to find every verse containing it.':(SR?'<b>바로 말해 보세요</b> — 🎤가 켜져 듣고 있어요 (적으려면 칸을 누르세요). ':'')+'<b>장절</b>(<b>요3:16</b>, “요한복음 3장 16절”, “시편 23편”)을 말하면 그 구절이 열리고, <b>낱말</b>(<b>사랑</b>)이면 그 낱말이 들어간 구절을 찾아요.'}<br><br>${en?'Choose where to look first if you like: all, Old / New Testament, or one book.':'찾을 범위(전체 · 구약 · 신약 · 책별)를 먼저 골라도 돼요.'}</p><h4>${en?'Or pick a book':'또는 책 고르기'}</h4>`;
   const bx=document.createElement('div'); $('#pickBody').appendChild(bx);
   bx.innerHTML=bookListHTML();
 }
-/* 낱말 찾기가 비었을 때: AI처럼 추측해서 찾아 줘요 */
-const PARTICLE=/(으로써|으로서|에게서|에서|에게|께서|으로|부터|까지|처럼|보다|이라|하셨으니|하셨다|하시니|합니다|했습니다|하시고|하시는|하신|하사|하는|하여|하고|하다|해요|이시니|이니|이요|을|를|이|가|은|는|에|의|도|과|와|로|만|요)$/;
-const stemW=w=>{ if(!/[가-힣]$/.test(w)) return w.replace(/(ing|ed|es|s)$/i,m=>w.length-m.length>=3?'':m); const x=w.replace(PARTICLE,''); return x.length>=2?x:w; };
-const flat=t=>String(t).toLowerCase().replace(/[\s.,;:!?'"“”‘’()\[\]·\-]/g,'');
-let FLAT=null, FLATB=null, VOCAB=null;
-function flatBible(){ if(FLATB===BIBLE) return FLAT; FLAT=[]; VOCAB=null; FLATB=BIBLE;
-  BIBLE.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(([v,t])=>FLAT.push([b,ci+1,v,t,flat(t)])))); return FLAT; }
-function runSearch(words,R){
-  const out=[], per={}; let total=0;
-  for(let b=R[0];b<=R[1];b++) (BIBLE[b]||[]).forEach((ch,ci)=>{ for(const [v,t] of (ch||[])){ const lt=String(t).toLowerCase(); if(words.every(w=>lt.includes(w))){ total++; per[b]=(per[b]||0)+1; if(out.length<300) out.push([b,ci+1,v,t]); } } });
-  return {out,per,total};
-}
-function guessVerses(q,R){         // 말한 문장과 가장 비슷한 구절 (두 글자 조각이 얼마나 겹치는지)
-  const f=flat(q); if(f.length<4) return [];
-  const G=[...new Set(Array.from({length:f.length-1},(_,i)=>f.slice(i,i+2)))];
-  const res=[];
-  for(const [b,c,v,t,ft] of flatBible()){ if(b<R[0]||b>R[1]) continue; let hit=0; for(const g of G) if(ft.includes(g)) hit++;
-    const sc=hit/G.length; if(sc>=0.6&&hit>=3) res.push([b,c,v,t,sc]); }
-  return res.sort((a,b)=>b[4]-a[4]).slice(0,30);
-}
-function similarWords(words){      // 소리 · 글자가 비슷한 낱말 (예: 사량 → 사랑)
-  if(!VOCAB){ flatBible(); const m=new Map(); for(const x of FLAT) for(const w of String(x[3]).toLowerCase().split(/[\s.,;:!?'"“”‘’()\[\]·]+/)) if(w.length>=2) m.set(w,(m.get(w)||0)+1);
-    VOCAB=[...m].map(([w,n])=>[w,n,/[가-힣]/.test(w)?jamo(w):w]); }
-  const out=[];
-  for(const q of words){ const sq=stemW(q), qj=/[가-힣]/.test(sq)?jamo(sq):sq; if(qj.length<2) continue; const c=[];
-    for(const [w,n,wj] of VOCAB){ const pj=wj.slice(0,qj.length+1);
-      if(Math.abs(pj.length-qj.length)>2||w===q) continue; const d=jdist(qj,pj.length>qj.length&&!jFin(pj.charCodeAt(pj.length-1))?pj.slice(0,qj.length):pj);
-      if(d>0&&d<=Math.max(1,qj.length*0.34)) c.push([stemW(w),d,n]); }
-    const seen=new Set(); c.sort((a,b)=>a[1]-b[1]||b[2]-a[2]).forEach(([w])=>{ if(!seen.has(w)&&w!==sq&&seen.size<6){ seen.add(w); out.push(w); } }); }
-  return [...new Set(out)].slice(0,8);
-}
 function wordSearch(){
   if(!BIBLE){needBible();return;}
   if(!WS.q){ searchIntro(); return; }
-  const en=HUB.en; let words=WS.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const R={all:[0,65],ot:[0,38],nt:[39,65],book:[WS.book,WS.book]}[WS.scope]||[0,65];
-  let {out,per,total}=runSearch(words,R), guessNote='', guesses=[], sims=[];
-  if(!total){ const w2=words.map(stemW);
-    if(w2.join(' ')!==words.join(' ')){ const r2=runSearch(w2,R); if(r2.total){ ({out,per,total}=r2); words=w2; guessNote=en?`🤖 Showing results for “${w2.join(' ')}”`:`🤖 “${w2.join(' ')}”(으)로 찾았어요`; } }
-    if(!total){ guesses=guessVerses(WS.q,R); if(!guesses.length||words.length<=2) sims=similarWords(words.filter(w=>!runSearch([stemW(w)],[0,65]).total)); } }
-  const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
-  const hl=t=>esc(String(t)).replace(re,'<mark>$1</mark>');
-  const ref=refLike(WS.q)?null:parseRef(WS.q);
-  const where={all:en?'whole Bible':'성경 전체',ot:en?'Old Testament':'구약',nt:en?'New Testament':'신약',book:BOOKS[WS.book].ko}[WS.scope];
-  let h=scopeHTML();
-  if(ref && norm(WS.q).length>1 && VOICE_ALIASES.some(([a,i])=>i===ref.b&&norm(WS.q).includes(a)&&a.length>1)) h+=`<button class="srref" data-sref>📖 ${esc(BOOKS[ref.b].ko)} ${en?'open':'열기'} ›</button>`;
-  h+=`<h4>“${esc(WS.q)}” · ${esc(where)} · ${en?`${total.toLocaleString()} verse${total===1?'':'s'}`:`${total.toLocaleString()}절`}${total>300?(en?' (showing first 300)':' (처음 300절만 보여요)'):''}</h4>`;
-  const bk=Object.keys(per).map(Number);
-  if(WS.scope!=='book' && bk.length>1) h+=`<div class="srper">${bk.map(b=>`<button data-sbook="${b}">${esc(BOOKS[b].ko)} <i>${per[b]}</i></button>`).join('')}</div>`;
-  if(guessNote) h+=`<p class="srguess">${esc(guessNote)}</p>`;
-  if(!total && guesses.length){
-    h+=`<h4>🤖 ${en?'Closest verses (best guess)':'비슷한 구절 (추측)'} · ${guesses.length}</h4><div class="srlist" data-noi18n>${guesses.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${esc(String(t))}</div>`).join('')}</div>`; }
-  if(!total && sims.length) h+=`<p class="srguess">🤖 ${en?'Did you mean':'혹시 이 낱말인가요?'} ${sims.map(w=>`<button class="srsim" data-sq="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>`;
-  if(!total && !guesses.length && !sims.length) h+=`<p class="srnone">${en?'No verses found. Try another word, fewer words, or a wider range.':'찾은 구절이 없어요. 다른 낱말이나 더 짧게, 또는 범위를 넓혀 보세요.'}</p>`;
-  h+=`<div class="srlist" data-noi18n>${out.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${hl(t)}</div>`).join('')}</div>`;
-  $('#pickBody').innerHTML=h; $('#pickBody').scrollTop=0;
+  $('#pickBody').innerHTML=renderSearchResults(engine.find(WS));
+  $('#pickBody').scrollTop=0;
 }
 function openSearch(){            // 🔍 장절·성구: 창이 열리면서 바로 듣기 (칸을 누르거나 글자를 치면 마이크는 꺼져요)
   openPicker(); WS.q=''; searchIntro();
@@ -9525,33 +9676,14 @@ function openSearch(){            // 🔍 장절·성구: 창이 열리면서 �
   if(DESK||!SR) setTimeout(()=>$('#refInput').focus(),50);
 }
 /* 찾기 칸의 🎤: 말로 낱말 · 구절 찾기 */
-let wsRec=null;
-function wsMicStop(){ if(wsRec){ try{wsRec.abort();}catch(e){} wsRec=null; } $('#refMic').classList.remove('on'); const i=$('#refInput'); if(i&&i.dataset.ph){ i.placeholder=i.dataset.ph; } }
-const micBox=k=>{ const h=micErrHTML(k); if(h) $('#pickBody').innerHTML=`<p class="srnone micerr">${h}</p>`; return !!h; };
-async function wsMic(auto){
-  if(wsRec){ wsMicStop(); return; }
-  if(!SR){ if(auto) return; toast(HUB.en?'This browser does not support voice input — type it instead':'이 브라우저는 음성 인식을 지원하지 않아요. 글로 적어 주세요'); return; }
-  HUB.mic.off(); stopListen();
-  if(DESK){ try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
-    catch(err){ micBox(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; } }
-  if(auto && $('#picker').classList.contains('hidden')) return;
-  const inp=$('#refInput'); if(!inp.dataset.ph) inp.dataset.ph=inp.placeholder; const ph=inp.dataset.ph; inp.value=''; inp.placeholder=HUB.en?'Listening… speak now':'듣는 중… 말해 주세요';
-  wsRec=new SR(); wsRec.lang=HUB.en?'en-US':'ko-KR'; wsRec.interimResults=true; wsRec.maxAlternatives=5;
-  let last=null;   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나도, 마지막으로 들은 말로 찾아요
-  const fin=alts=>{ const t=bestAlt(alts); wsMicStop(); inp.placeholder=ph; inp.value=t; findGo(t); };
-  wsRec.onresult=e=>{ const r=e.results[e.results.length-1]; if(!r||!r[0]) return; inp.value=r[0].transcript; refModeUpd(); last=[...r].map(x=>x.transcript); if(r.isFinal) fin(last); };
-  wsRec.onerror=e=>{ wsMicStop(); inp.placeholder=ph; const k=e.error==='service-not-allowed'?'not-allowed':e.error;
-    if(k==='aborted') return; if((k==='no-speech'&&DESK)||['not-allowed','network','audio-capture'].includes(k)){ micBox(k); return; }
-    if(k==='no-speech'&&auto) return;     // 저절로 켠 마이크: 말이 없으면 조용히 꺼져요 (글로 적어도 돼요)
-    toast(k==='no-speech'?(HUB.en?'I didn’t hear anything — tap 🎤 and try again':'아무 말도 들리지 않았어요. 🎤를 다시 눌러 주세요'):(HUB.en?'Voice input error':'음성 인식 오류')); };
-  wsRec.onend=()=>{ if(!wsRec) return; if(last&&last[0]&&last[0].trim()) fin(last); else { wsMicStop(); inp.placeholder=ph; } };
-  try{ wsRec.start(); $('#refMic').classList.add('on'); }catch(err){ wsMicStop(); inp.placeholder=ph; }
-}
-function bestAlt(alts){           // 들은 후보 중: 구절 주소 → 본문에 실제로 있는 낱말 → 첫 후보
-  const r=pickRef(alts); if(r&&r.ok) return r.t;
-  if(BIBLE){ let best=null, bn=0; for(const t of alts){ const q=cleanQ(t); if(!q) continue; const n=runSearch(q.toLowerCase().split(/\s+/).filter(Boolean),[0,65]).total; if(n>bn){ bn=n; best=t; } } if(best) return best; }
-  return r?r.t:alts[0];
-}
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+const DESK=HUB.DESK;
+const voiceSearch=createVoiceSearch({
+  HUB,BOOKS,WS,$,SR,DESK,toast,refModeUpd,findGo,runSearch,pickRef,currentBible,
+  stopDictation,stopPlayback,recStop,TT,esc,unitOf,closeModals,openChapter,openPicker,wordSearch,
+  recording:()=>REC
+});
+const {wsMic,wsMicStop,stopListen,listen,bestAlt}=voiceSearch;
 function goRef(text){ const r=parseRef(text); if(!r){toast('구절을 알아듣지 못했어요. 예: 요한복음 3장 16절');return false;} closeModals(); openChapter(r.b,r.c,r.v); return true; }
 $('#refGo').onclick=()=>findGo($('#refInput').value);
 $('#refInput').addEventListener('keydown',e=>{if(e.key==='Enter')findGo(e.target.value);});
@@ -9564,54 +9696,13 @@ function refModeUpd(){
   else if(q){ go.textContent=en?'Find':'찾기'; m.className='refmode find'; m.innerHTML=`🔍 ${en?'Verse search':'성구 찾기'} → ${en?`verses containing <b>${esc(q)}</b>`:`“<b>${esc(q)}</b>” 들어간 구절`}`; }
   else { go.textContent=en?'Find':'찾기'; m.className='refmode'; m.innerHTML=en?'📖 <b>John 3:16</b> → go to the verse · 🔍 <b>love</b> → find verses':'📖 <b>요3:16</b> → 장절 바로가기 · 🔍 <b>사랑</b> → 성구 찾기'; }
 }
-$('#refInput').addEventListener('input',e=>{ if(wsRec&&e.isTrusted) wsMicStop(); refModeUpd(); });
-$('#refInput').addEventListener('pointerdown',()=>{ if(wsRec) wsMicStop(); });   // 칸을 누르면 글로 적기
+$('#refInput').addEventListener('input',e=>{ if(voiceSearch.active()&&e.isTrusted) wsMicStop(); refModeUpd(); });
+$('#refInput').addEventListener('pointerdown',()=>{ if(voiceSearch.active()) wsMicStop(); });   // 칸을 누르면 글로 적기
 $('#picker').addEventListener('change',e=>{ if(e.target.id==='srBook'){ const v=+e.target.value; if(v<0) return; WS.scope='book'; WS.book=v; wordSearch(); } });
 $('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker('books'); else if(st.tab==='vPlan') showTab('vReader'); else if(st.tab==='vSet'){ const b=st.prevTab&&st.prevTab!=='vSet'?st.prevTab:'vReader'; if(b==='vReader') openChapter(st.b,st.c); else showTab(b); } };
 $('#chapBtn').onclick=()=>{ if(st.tab==='vReader'&&st.mode==='free') openPicker('chapters'); };
 
 /* ───────── 말로 구절 찾기 ───────── */
-const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
-let srec=null;
-const DESK=HUB.DESK;
-const micErrHTML=HUB.micErrHTML;
-function stopListen(){ if(srec){try{srec.abort();}catch(e){} srec=null;} $('#pulse').classList.remove('on'); }
-async function listen(){
-  if(REC) await recStop();
-  stopDictation(); stopPlayback();
-  $('#voice').classList.remove('hidden');
-  const vt=$('#vText');
-  if(!SR){ vt.innerHTML='이 브라우저는 음성 인식을 지원하지 않아요<small>제목을 눌러 직접 입력해 주세요</small>'; return; }
-  if(!BIBLE){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
-  stopListen();
-  vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
-  HUB.mic.off();
-  if(DESK){   // 컴퓨터: 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요
-    try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
-    catch(err){ vt.innerHTML=micErrHTML(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; }
-    if(!$('#voice').classList.contains('hidden')) vt.innerHTML=TT('찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>','Say the passage to find<small>e.g. "John 3:16", "Psalm 23"</small>'); else return;
-  }
-  srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
-  let done=false, last=null; const t0=Date.now();
-  const fin=alts=>{
-      done=true;
-      const r=pickRef(alts);
-      { if(r){ vt.innerHTML=`${esc(BOOKS[r.b].ko)} ${r.c}${unitOf(r.b)}${r.v?' '+r.v+'절':''}<small>여는 중…</small>`; setTimeout(()=>{closeModals();openChapter(r.b,r.c,r.v);},350); return; } }
-      const said=cleanQ(bestAlt(alts)); if(said){ $('#voice').classList.add('hidden'); stopListen(); openPicker(); $('#refInput').value=said; refModeUpd(); WS.q=said; WS.scope='all'; wordSearch(); return; }
-      vt.innerHTML=`"${esc(alts[0])}"<small>성경 구절로 알아듣지 못했어요. 다시 말해 주세요.</small>`;
-  };
-  srec.onresult=e=>{
-    const res=e.results[e.results.length-1]; if(!res||!res[0]) return;
-    vt.innerHTML=esc(res[0].transcript)+'<small>듣는 중…</small>'; last=[...res].map(x=>x.transcript);
-    if(res.isFinal) fin(last);   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나면 아래 onend에서 마지막으로 들은 말로 찾아요
-  };
-  srec.onerror=e=>{ done=true; $('#pulse').classList.remove('on');
-    vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network' ? micErrHTML(e.error)
-      : e.error==='no-speech' ? (DESK ? micErrHTML('no-speech') : '아무 말도 들리지 않았어요<small>"다시 말하기"를 눌러 주세요</small>')
-      : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
-  srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done&&last&&last[0]&&last[0].trim()){ fin(last); return; } if(!done) vt.innerHTML = DESK&&Date.now()-t0<1500 ? micErrHTML('audio-capture') : '잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
-  try{ srec.start(); $('#pulse').classList.add('on'); }catch(err){ vt.innerHTML='음성 인식을 시작하지 못했어요<small>'+esc(err.message)+'</small>'; }
-}
 $('#vType').onclick=()=>{ stopListen(); closeModals(); openPicker(); setTimeout(()=>$('#refInput')&&$('#refInput').focus(),120); };
 $('#vAgain').onclick=listen;
 $('#vClose').onclick=closeModals;
