@@ -62,3 +62,6 @@ BL_FILE에 생성한 검토 HTML 경로 지정 후 두 채널에서 node tests/p
 
 ## Phase 5-A 검토본 안정화
 tests/preview.cjs로 1초 WAV 재생과 결과 변경 시 재생 요소 제거, 메모 검색, 1200개 모의 기록 전체 순서 및 재검색 검증. 실제 마이크는 별도 확인한다.
+
+## Phase 5-B 통합
+tests/preview.cjs는 통합 index.html의 시작 화면, 오늘 화면 진입, WEB 대조와 닫기 및 별도 파일을 검사한다. 테스트 데이터는 별도 브라우저에 한정한다.

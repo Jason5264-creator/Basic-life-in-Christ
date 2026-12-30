@@ -82,7 +82,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),buil
  console.log('PASS Phase 4, 1200 records');
  await click('기존 앱');
  assert.equal(await d.count(),0);
- await p.getByRole('button',{name:'새 화면',exact:true}).click({timeout:4000});
+ await p.getByRole('button',{name:'새 화면',exact:true}).last().click({timeout:4000});
  await click('연구');
  await click('말씀 카드');
  await p.locator('#cardView').waitFor({timeout:4000});
@@ -92,6 +92,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),buil
  await click('구절 메모와 녹음');
  await p.locator('.memo[data-mk] textarea').first().waitFor({timeout:4000});
  console.log('PASS card and memo');
+ const app=await browser.newPage({serviceWorkers:'block'});
+ app.on('pageerror',e=>errors.push(e.message));
+ await app.route('**/*',r=>r.request().url()===url?r.fulfill({contentType:'text/html; charset=utf-8',path:'index.html'}):r.request().url()===url+'bible/web.json.gz'?r.fulfill({path:'bible/web.json.gz'}):r.abort());
+ await app.goto(url);
+ await app.waitForFunction(()=>window.HUB?.previewReader?.ready()&&HUB.memo&&!document.body.inert);
+ assert.equal(await app.locator('dialog[open]').count(),0);
+ await app.evaluate(()=>{HUB.showApp('note');HUB.note.home()});
+ await app.locator('[data-workspace]:visible').first().click({timeout:5000});
+ const panel=app.locator('dialog[open]').last();
+ await panel.locator('nav button').nth(2).click({timeout:4000});
+ await panel.getByText('번역본 비교',{exact:true}).click();
+ await panel.locator('aside p').filter({hasText:/[a-z]{3}/i}).first().waitFor({timeout:5000});
+ await panel.getByText('기존 앱',{exact:true}).click();
+ assert.equal(await panel.count(),0);
+ console.log('PASS integrated');
  assert.deepEqual(errors,[]);
  if(process.env.BL_FILE){
    const file=await browser.newPage();

@@ -49,3 +49,6 @@ preview/reader.js와 notes.js가 기존 기능을 연결한다. scripts/preview.
 
 ## Phase 5-A 검토본 안정화
 본문 메모를 16개씩 읽고 새 검색이 시작되거나 화면을 떠나면 다음 묶음을 읽지 않는다. 검색 결과 화면은 40개씩 추가한다.
+
+## Phase 5-B 통합
+scripts/sync-common.cjs가 preview/의 기록·본문 연결부와 다섯 메뉴 화면을 index.html에 삽입한다. scripts/preview.cjs는 단독 실행용 영어 번역본 두 개를 내장한다.

@@ -17,12 +17,13 @@
     return el;
   }
   const d=add(root,'dialog');
-  d.setAttribute('aria-label','Basic Life 검토 화면');
+  d.setAttribute('aria-label','Basic Life');
   d.classList.toggle('dark',matchMedia('(prefers-color-scheme: dark)').matches);
   const header=add(d,'header');
-  add(header,'b','Basic Life · 검토본');
+  add(header,'b','Basic Life');
   const tools=add(header,'div');tools.className='row';
   btn(tools,'명암',()=>d.classList.toggle('dark'));
+  const standalone=!!window.HUB?.previewReader?.standalone;
   const back=btn(host,'새 화면',()=>{if(!d.open&&rows){show(tab);d.showModal()}});
   back.hidden=true;
   back.style.cssText='position:fixed;right:8px;bottom:76px;z-index:99999;background:#205e50;color:white;padding:12px;border-radius:16px';
@@ -150,7 +151,7 @@
       sel.value=article.style.getPropertyValue(prop)||values[0];
       sel.onchange=()=>article.style.setProperty(prop,sel.value);
     }
-    add(aside,'p','보기 설정은 검토 화면을 새로고침하면 초기화됩니다.');
+    add(aside,'p','보기 설정은 화면을 새로고침하면 초기화됩니다.');
   }
   function release(){for(const a of aside.querySelectorAll('audio')){a.pause();URL.revokeObjectURL(a.src)}}
   d.addEventListener('close',()=>{if(!d.open){release();aside.replaceChildren()}});
@@ -205,10 +206,16 @@
     if(!api?.ready()||!HUB.bible||!HUB.memo||document.body.inert)return false;
     read(...api.initial());
     if(!rows)read(0,1);
-    back.hidden=false;
+    back.hidden=!standalone;
     if(!d.open)d.showModal();
     return true;
   }
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-workspace]')||d.open)return;
+    tab=0;
+    if(!start())alert('성경을 준비하고 있습니다. 잠시 후 다시 열어 주세요.');
+  });
+  if(!standalone)return;
   let tries=0;
   const timer=setInterval(()=>{if(start()||++tries>=200)clearInterval(timer)},100);
 })();

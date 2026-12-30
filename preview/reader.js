@@ -1,4 +1,6 @@
+const reviewBooks=null;
 HUB.previewReader={
+  standalone:!!reviewBooks,
   ready:()=>!!BIBLE,
   initial:()=>[st.b,st.c],
   title:(b,c)=>BOOKS[b].ko+' '+c+'장',
@@ -11,7 +13,7 @@ HUB.previewReader={
     const [b,c,v]=k.split('.').map(Number);
     let books=id==='krv'?BASE:await idbGet('tr:'+id);
     if(!books&&BUILTIN_TR[id]){
-      const r=new Response(Uint8Array.from(atob(reviewBooks[id]),c=>c.charCodeAt(0)));
+      const r=!reviewBooks?await fetch(BUILTIN_TR[id].file):new Response(Uint8Array.from(atob(reviewBooks[id]),c=>c.charCodeAt(0)));
       if(!r.ok)throw Error();
       books=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
     }
