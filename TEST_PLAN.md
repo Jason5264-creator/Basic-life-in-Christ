@@ -50,3 +50,6 @@ Windows에서 BL_CHANNEL 환경 변수를 chrome과 msedge로 각각 지정하�
 
 ## Phase 2-C.4
 BL_CHANNEL=chrome 및 msedge에서 node tests/search.cjs로 9db073f와 비교. 한국어·영어 각각 주소 453, 검색 36, 음성 모의 15, 화면 5건 일치.
+
+## Phase 2-C.5~8
+동기화 --check, common, storage, search, phase2a 기본·확장, memorize를 실행한다.

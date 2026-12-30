@@ -9,7 +9,8 @@ const shared = ['shared/common','storage/database','storage/recovery'];
 const mainOnly = ['storage/storage','storage/backup','storage/validation','storage/restore'];
 const memory=["catalog","verses","deck","review","progress","hints","notes"].map(name=>'memorize/'+name);
 const search = ["search/normalize","search/reference","search/similarity","search/search","search/search-results","search/voice-search"];
-const apps = {'index.html':[...shared,...mainOnly,...search,...memory],'memo/index.html':[...shared,...memory]};
+const sections=["meditation/handwriting","meditation/audio","reader/import","reader/verses","reader/audio","meditation/verse-notes","study/commentary","study/original","study/dictionary","reader/ink","study/ai","reader/translations"];
+const apps = {'index.html':[...shared,...mainOnly,...search,...sections,...memory],'memo/index.html':[...shared,...memory]};
 
 function render(file, modules) {
   const html=read(file);
@@ -27,6 +28,13 @@ function render(file, modules) {
     new Script(source,{filename:name});
     next=next.slice(0,i+start.length)+'\n'+source+'\n'+next.slice(j);
     previous=next.indexOf(end);
+  }
+  if(file==='index.html'){
+    const css=read('src/styles/main.css').trimEnd();
+    const start='/* BEGIN generated src/styles/main.css */', end='/* END generated src/styles/main.css */';
+    const i=next.indexOf(start),j=next.indexOf(end);
+    if(i<0||j<=i||i!==next.lastIndexOf(start)||j!==next.lastIndexOf(end)||!css||/<\/style/i.test(css))throw Error('Invalid style block');
+    next=next.slice(0,i+start.length)+'\n'+css+'\n'+next.slice(j);
   }
   const scripts=[...next.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   new Script(scripts.map(s=>s[1]).join('\n;'),{filename:file});
