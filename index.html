@@ -1800,10 +1800,9 @@ const BLCommon = (() => {
 })();
 // END generated src/shared/common.js
 
-// BL recovery start — both offline entry points carry this identical bootstrap.
-window.BLRestore=(()=>{
-  const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
-  const lock=fn=>navigator.locks?navigator.locks.request('basic-life-restore',fn):fn();
+// BEGIN generated src/storage/database.js
+// 두 앱이 사용하는 IndexedDB 연결과 단일 트랜잭션 쓰기.
+const BLDatabase = (() => {
   const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
   function open(name,version){
     const r=indexedDB.open(name,version);
@@ -1831,6 +1830,15 @@ window.BLRestore=(()=>{
       }catch(e){try{tx.abort()}catch(_){}no(e)}
     });
   }
+  return Object.freeze({request,open,batch});
+})();
+// END generated src/storage/database.js
+// BEGIN generated src/storage/recovery.js
+// BL recovery start — both offline entry points carry this identical bootstrap.
+window.BLRestore=(()=>{
+  const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
+  const lock=fn=>navigator.locks?navigator.locks.request('basic-life-restore',fn):fn();
+  const {request,open,batch}=BLDatabase;
   const read=db=>request(db.transaction('photos').objectStore('photos').get(key));
   const done=['photos',key,undefined];
   async function recover(db){
@@ -1908,6 +1916,257 @@ window.BLRestore=(()=>{
   return api;
 })();
 // BL recovery end
+// END generated src/storage/recovery.js
+// BEGIN generated src/storage/storage.js
+// 저장소별 접근 방법을 분리한다. 이름·키·직렬화 형식은 기존 앱과 동일하다.
+const BLStorage = (() => {
+  const {request:req,open} = BLDatabase;
+
+  function notes(database, hub, onError) {
+    const store = (name,mode='readonly') => database().transaction(name,mode).objectStore(name);
+    const get = (name,id) => req(store(name).get(id));
+    const all = name => req(store(name).getAll());
+    const del = (name,id) => req(store(name,'readwrite').delete(id));
+    const put = (name,value) => hub.writeBatch(database(),[name],[[name,value.id,value]])
+      .catch(error=>{onError(error);throw error;});
+    return {store,req,get,all,del,put};
+  }
+
+  function bible(onError) {
+    let connection;
+    async function db(){
+      if(!connection)connection=await open('malsseum-viewer',1);
+      return connection;
+    }
+    async function idbGet(key){
+      const d=await db();
+      return req(d.transaction('kv').objectStore('kv').get(key));
+    }
+    async function change(operation){
+      const d=await db();
+      return new Promise((resolve,reject)=>{
+        const tx=d.transaction('kv','readwrite');
+        tx.oncomplete=()=>resolve();
+        tx.onabort=()=>reject(tx.error||Error('저장 취소'));
+        operation(tx.objectStore('kv'));
+      });
+    }
+    const idbSet=(key,value)=>change(s=>s.put(value,key));
+    const idbDel=key=>change(s=>s.delete(key));
+    const LS={
+      get(key,fallback){
+        try{
+          const raw=localStorage.getItem(key);
+          return raw==null?fallback:JSON.parse(raw);
+        }catch(_){return fallback;}
+      },
+      set(key,value){
+        try{localStorage.setItem(key,JSON.stringify(value));return true;}
+        catch(error){onError(error);return false;}
+      }
+    };
+    return {db,idbGet,idbSet,idbDel,LS};
+  }
+  return Object.freeze({notes,bible});
+})();
+// END generated src/storage/storage.js
+// BEGIN generated src/storage/backup.js
+// 일반 백업 v3. 화면과 파일 공유는 호출부가 담당한다.
+const BLBackup = (() => {
+  const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
+  function create({HUB,all,records,getTombs,calExport,gpAll,mnAll}) {
+    return async function buildBackup(){
+      const auds = await all('audios'), phs = (await all('photos')).filter(p=>!Array.isArray(p.id)), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:records(), audios:[], photos:[], deleted:getTombs()};
+      for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
+      for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
+      if(HUB.bible) out.bible = await HUB.bible.exportData();
+      if(HUB.memo) out.memo = HUB.memo.exportData();
+      out.cal = await calExport();
+      out.gp = gpAll();
+      out.money = mnAll();
+      out.profile = {name: HUB.name(), logo: HUB.logo()};
+      return JSON.stringify(out);
+    };
+  }
+  return Object.freeze({create,blobToDataURL});
+})();
+// END generated src/storage/backup.js
+// BEGIN generated src/storage/validation.js
+// 저장 장치에 쓰기 전에 백업 전체와 첨부 참조를 검사한다.
+const BLValidation = (() => {
+  function validateRestore(d){
+    const obj=x=>x && typeof x==='object' && !Array.isArray(x);
+    const id=x=>(typeof x==='string' && x.length>0 && !Object.hasOwn(Object.prototype,x)) || Number.isSafeInteger(x);
+    function requireValid(ok){ if(!ok) throw Error('백업 형식 또는 첨부파일을 확인해 주세요'); }
+    const binary=s=>typeof s==='string' && /^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(s) && (s.length-s.indexOf(',')-1)%4===0;
+    requireValid(d?.app==='basic-note' && Array.isArray(d.records) &&
+      (d.version===undefined || [1,2,3].includes(d.version)));
+    for(const k of ['deleted','cal','money','gp','profile','bible','memo'])
+      if(d[k]!=null) requireValid(obj(d[k]));
+    for(const t of Object.values(d.deleted||{})) requireValid(Number.isFinite(t)&&t>=0);
+    for(const list of [d.records,d.audios??[],d.photos??[]]){
+      requireValid(Array.isArray(list));
+      const seen=new Set();
+      for(const x of list){
+        requireValid(obj(x)&&id(x.id)&&!seen.has(x.id));seen.add(x.id);
+        if(list===d.records) requireValid(obj(x.f)&&typeof x.cat==='string'&&typeof x.date==='string'&&
+          (x.updated==null||Number.isFinite(x.updated)));
+        else requireValid(binary(x.data));
+      }
+    }
+    const refs=(list,items)=>{
+      if(list==null)return;
+      requireValid(Array.isArray(list)&&list.every(k=>items.has(k)));
+    };
+    const audio=new Set((d.audios||[]).map(x=>x.id)),photo=new Set((d.photos||[]).map(x=>x.id));
+    for(const r of d.records){refs(r.audios,audio);refs(r.photos,photo)}
+    for(const c of Object.values(d.cal||{})){requireValid(obj(c));if(!c.del){refs(c.a,audio);refs(c.h,photo)}}
+    if(d.gp) requireValid(Array.isArray(d.gp.list)&&d.gp.list.every(x=>obj(x)&&id(x.id)));
+    if(d.money){
+      requireValid(Array.isArray(d.money.tx));
+      for(const x of d.money.tx){requireValid(obj(x)&&id(x.id));refs(x.ph,photo)}
+    }
+    for(const [part,app] of [[d.bible,'malsseum-viewer'],[d.memo,'memorize60']]){
+      if(!part)continue;
+      requireValid(!part.app||part.app===app);
+      requireValid(obj(part.ls||{}));
+      for(const [key,v] of Object.entries(part.ls||{})){
+        requireValid(typeof v==='string');
+        if(key==='mv-mdhint'&&['on','off','auto'].includes(v))continue;
+        const parsed=JSON.parse(v,(k,value)=>{
+          requireValid(!['__proto__','prototype','constructor'].includes(k));return value;
+        });
+        if(['mv-bms','mv-trs','mv-cmts','mv-mycmt','u61'].includes(key))requireValid(Array.isArray(parsed));
+        if(['mv-read','mv-vmk','mv-chx','mv-recs2','m61','x61','h61','e61','n61','w61','rv61','c61'].includes(key))requireValid(obj(parsed));
+      }
+    }
+    const kv=d.bible?.kv??[],keys=new Set();
+    requireValid(Array.isArray(kv));
+    for(const pair of kv){
+      requireValid(Array.isArray(pair)&&pair.length===2);
+      const [k,v]=pair;
+      requireValid(typeof k==='string'&&k.length&&!keys.has(k));keys.add(k);
+      if(v?._blob)requireValid(binary(v.blob));
+    }
+    for(const [k,v] of kv)if(k.startsWith('memo:')){
+      requireValid(obj(v)&&typeof v.text==='string'&&Array.isArray(v.clips||[]));
+      for(const clip of v.clips||[])requireValid(keys.has('clip:'+clip.id));
+    }
+    if(d.memo?.ls?.u61){
+      const u=JSON.parse(d.memo.ls.u61);
+      requireValid(Array.isArray(u)&&u.every(x=>obj(x)&&id(x.i)&&Number.isSafeInteger(+x.i)&&+x.i>=1000&&typeof x.c==='string'&&typeof x.r==='string'&&typeof x.x==='string')&&new Set(u.map(x=>String(x.i))).size===u.length);
+    }
+  }
+  async function read(file){
+    const data=JSON.parse(await file.text(),(k,v)=>{
+      if(k==='__proto__'||k==='prototype'||k==='constructor')throw Error();
+      return v;
+    });
+    validateRestore(data);
+    return data;
+  }
+  return Object.freeze({read,validateRestore});
+})();
+// END generated src/storage/validation.js
+// BEGIN generated src/storage/restore.js
+function createNoteRestore(app){
+  const {HUB,toast,all,get,calM,calImport,gpImport,mnImport,closeSheet}=app;
+  // 일반 백업 복원 전용. 변경할 키만 준비하고 노트와 첨부는 마지막에 함께 확정한다.
+  let restoring=false;
+  async function importJSON(file){
+    if(restoring){ toast('복원이 진행 중이에요');return false; }
+    restoring=true;
+    const run=()=>restoreFile(file);
+    try{return await (BLRestore.lock(run));}
+    finally{restoring=false;}
+  }
+  async function restoreFile(file){
+    let data;
+    try {
+      data=await BLValidation.read(file);
+      if(!app.database()||!HUB.bible||!HUB.memo)throw Error();
+    } catch(e){toast('백업 형식이나 첨부파일을 확인해 주세요. 복원을 시작하지 않았어요.');return false;}
+    const rows=[],pending=new Map(),undo=[];
+    const write=(k,v)=>pending.set(k,v),save=(k,v)=>write(k,JSON.stringify(v));
+    const put=(s,v)=>rows.push([s,v.id,v]);
+    const state={write,save,undo,kv:[],previous:[]};
+    const oldInert=document.body.inert;
+    document.body.inert=true;
+    let added=0,updated=0,kept=0,removed=0;
+    try {
+      toast('가져오는 중…');
+      await app.invalidateBackup();
+      // 기존에 손상된 저장값을 빈 목록으로 덮어쓰지 않는다.
+      for(const key of ['bn-deleted','bn-gp','bn-calmemo','bn-money']){
+        const raw=localStorage.getItem(key);
+        if(raw==null)continue;
+        const value=JSON.parse(raw);
+        if(!value||typeof value!=='object'||Array.isArray(value)||
+           (key==='bn-money'&&!Array.isArray(value.tx))||
+           (key==='bn-gp'&&!Array.isArray(value.list)))throw Error('기존 저장 형식 오류');
+      }
+      const existing=await all('records'), records=new Map(existing.map(r=>[r.id,r]));
+      const tombs=JSON.parse(localStorage.getItem('bn-deleted')||'{}');
+      for(const [id,t] of Object.entries(data.deleted||{}))if(!tombs[id]||tombs[id]<t)tombs[id]=t;
+      save('bn-deleted',tombs);
+      const AUD=new Map((data.audios||[]).map(a=>[a.id,a])),PH=new Map((data.photos||[]).map(p=>[p.id,p]));
+      for(const r of existing)if(tombs[r.id]&&tombs[r.id]>=(r.updated||0)){
+        records.delete(r.id);rows.push(['records',r.id,undefined]);removed++;
+      }
+      for(const r of data.records){
+        if(tombs[r.id]&&tombs[r.id]>=(r.updated||0))continue;
+        const loc=records.get(r.id);
+        if(loc&&(loc.updated||0)>=(r.updated||0)){kept++;continue;}
+        for(const [s,map] of [['audios',AUD],['photos',PH]])for(const id of r[s]||[]){
+          if(!(await get(s,id))){
+            const {data:url,...rest}=map.get(id);
+            put(s,{...rest,blob:await (await fetch(url)).blob()});
+          }
+        }
+        put('records',r);records.set(r.id,r);loc?updated++:added++;
+      }
+      if(data.bible)await HUB.bible.importData(data.bible,state);
+      if(data.memo)HUB.memo.importData(data.memo,state);
+      if(data.cal){
+        undo.push(app.prepareCalendar());
+        await calImport(data.cal,AUD,PH,put,save);
+      }
+      if(data.gp)gpImport(data.gp,save);
+      if(data.money)await mnImport(data.money,PH,put,save);
+      const pf=data.profile||{};
+      if(typeof pf.name==='string'&&pf.name)write('hub-name',pf.name.trim().slice(0,20));
+      if(typeof pf.logo==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo))write('hub-logo',pf.logo);
+
+      // 공유 중인 달력·거래·다른 기록 첨부는 삭제하지 않는다.
+      const live={audios:new Set(),photos:new Set()};
+      const keep=(a,p)=>{for(const i of a||[])live.audios.add(i);for(const i of p||[])live.photos.add(i)};
+      for(const r of records.values())keep(r.audios,r.photos);
+      for(const m of Object.values(calM()))if(!m.del)keep(m.a,m.h);
+      for(const t of JSON.parse(pending.get('bn-money')||localStorage.getItem('bn-money')||'{}').tx||[])keep([],t.ph);
+      for(const r of existing)for(const s of ['audios','photos'])for(const i of r[s]||[])if(!live[s].has(i))rows.push([s,i,undefined]);
+
+      await BLRestore.apply(app.database(),pending,state,rows,HUB.writeBatch);
+      app.setRecords(Array.from(records.values()));
+    }catch(e){
+      let failed=BLRestore.blocked;
+      for(const revert of undo.reverse())try{await revert()}catch(_){failed=true}
+      toast(failed?'복구가 완전하지 않아요. 작업을 멈추고 백업을 보관해 주세요.':'복원 실패 · 이전 상태를 유지했어요. 파일과 저장 공간을 확인해 주세요.');
+      return false;
+    }finally{document.body.inert=BLRestore.blocked||oldInert;}
+    state.afterMemo?.(); HUB.paintHead();
+    {
+      const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
+      if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
+      if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
+      toast(parts.join(' · '));
+      closeSheet();
+      if(data.bible) setTimeout(()=>location.reload(), 2600);
+      return true;
+    }
+  }
+  return importJSON;
+}
+// END generated src/storage/restore.js
 window.HUB = {
   writeBatch:BLRestore.batch,
   version:'2.3.249',
@@ -2807,16 +3066,13 @@ const label = r => CATS[r.cat].name + (r.sub ? ' · '+subName(r.cat,r.sub) : '')
 const isPrayList = r => r.cat==='prayer' && !['praise','confess','thanks'].includes(r.sub);
 function toast(m){ const t=$('#toast'); t.textContent=m; t.style.opacity=1; clearTimeout(t._h); t._h=setTimeout(()=>t.style.opacity=0, 2200); }
 function download(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); }
-const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
+
 
 /* ========= 저장소 (IndexedDB) ========= */
 let DB;
-const store = (n,m='readonly') => DB.transaction(n,m).objectStore(n);
-const req = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
-const put = (s,v) => HUB.writeBatch(DB,[s],[[s,v.id,v]]).catch(e=>{toast('저장하지 못했어요. 저장 공간을 확인해 주세요.');throw e});
-const get = (s,id) => req(store(s).get(id));
-const del = (s,id) => req(store(s,'readwrite').delete(id));
-const all = s => req(store(s).getAll());
+const {store,req,put,get,del,all} = BLStorage.notes(
+  () => DB, HUB, () => toast('저장하지 못했어요. 저장 공간을 확인해 주세요.')
+);
 
 let RECS = [];
 async function saveRec(r){ r.updated=Date.now(); await put('records', r); const i=RECS.findIndex(x=>x.id===r.id); if(i<0) RECS.push(r); else RECS[i]=r; }
@@ -5123,18 +5379,9 @@ function showUpdBar(){
   bar.innerHTML=`<div class="ub"><span>🎉 새 버전 <b>${esc(L.version)}</b>이 나왔어요</span><button data-a="doupdate">업데이트</button><button class="x" data-a="updhide" aria-label="닫기">✕</button></div>`;
   bar.classList.remove('hidden');
 }
-async function buildBackup(){
-  const auds = await all('audios'), phs = (await all('photos')).filter(p=>!Array.isArray(p.id)), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:RECS, audios:[], photos:[], deleted:getTombs()};
-  for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
-  for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
-  if(HUB.bible) out.bible = await HUB.bible.exportData();
-  if(HUB.memo) out.memo = HUB.memo.exportData();
-  out.cal = await calExport();
-  out.gp = gpAll();
-  out.money = mnAll();
-  out.profile = {name: HUB.name(), logo: HUB.logo()};
-  return JSON.stringify(out);
-}
+const buildBackup = BLBackup.create({
+  HUB, all, records: () => RECS, getTombs, calExport, gpAll, mnAll
+});
 async function exportJSON(){
   toast('백업 파일을 만드는 중…');
   const data = BK_READY && Date.now()-BK_AT < 180000 ? await BK_READY.text() : await buildBackup();
@@ -5200,165 +5447,20 @@ async function shareBackup(){
 /* 지운 기록 표시: 다른 기기 백업을 가져올 때 지운 기록이 되살아나지 않도록 */
 function getTombs(){ try { return JSON.parse(localStorage.getItem('bn-deleted')||'{}'); } catch(e){ return {}; } }
 function addTomb(id){ const t=getTombs(); t[id]=Date.now(); localStorage.setItem('bn-deleted', JSON.stringify(t)); }
-function validateRestore(d){
-  const obj=x=>x && typeof x==='object' && !Array.isArray(x);
-  const id=x=>(typeof x==='string' && x.length>0 && !Object.hasOwn(Object.prototype,x)) || Number.isSafeInteger(x);
-  function requireValid(ok){ if(!ok) throw Error('백업 형식 또는 첨부파일을 확인해 주세요'); }
-  const binary=s=>typeof s==='string' && /^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(s) && (s.length-s.indexOf(',')-1)%4===0;
-  requireValid(d?.app==='basic-note' && Array.isArray(d.records) &&
-    (d.version===undefined || [1,2,3].includes(d.version)));
-  for(const k of ['deleted','cal','money','gp','profile','bible','memo'])
-    if(d[k]!=null) requireValid(obj(d[k]));
-  for(const t of Object.values(d.deleted||{})) requireValid(Number.isFinite(t)&&t>=0);
-  for(const list of [d.records,d.audios??[],d.photos??[]]){
-    requireValid(Array.isArray(list));
-    const seen=new Set();
-    for(const x of list){
-      requireValid(obj(x)&&id(x.id)&&!seen.has(x.id));seen.add(x.id);
-      if(list===d.records) requireValid(obj(x.f)&&typeof x.cat==='string'&&typeof x.date==='string'&&
-        (x.updated==null||Number.isFinite(x.updated)));
-      else requireValid(binary(x.data));
-    }
-  }
-  const refs=(list,items)=>{
-    if(list==null)return;
-    requireValid(Array.isArray(list)&&list.every(k=>items.has(k)));
-  };
-  const audio=new Set((d.audios||[]).map(x=>x.id)),photo=new Set((d.photos||[]).map(x=>x.id));
-  for(const r of d.records){refs(r.audios,audio);refs(r.photos,photo)}
-  for(const c of Object.values(d.cal||{})){requireValid(obj(c));if(!c.del){refs(c.a,audio);refs(c.h,photo)}}
-  if(d.gp) requireValid(Array.isArray(d.gp.list)&&d.gp.list.every(x=>obj(x)&&id(x.id)));
-  if(d.money){
-    requireValid(Array.isArray(d.money.tx));
-    for(const x of d.money.tx){requireValid(obj(x)&&id(x.id));refs(x.ph,photo)}
-  }
-  for(const [part,app] of [[d.bible,'malsseum-viewer'],[d.memo,'memorize60']]){
-    if(!part)continue;
-    requireValid(!part.app||part.app===app);
-    requireValid(obj(part.ls||{}));
-    for(const [key,v] of Object.entries(part.ls||{})){
-      requireValid(typeof v==='string');
-      if(key==='mv-mdhint'&&['on','off','auto'].includes(v))continue;
-      const parsed=JSON.parse(v,(k,value)=>{
-        requireValid(!['__proto__','prototype','constructor'].includes(k));return value;
-      });
-      if(['mv-bms','mv-trs','mv-cmts','mv-mycmt','u61'].includes(key))requireValid(Array.isArray(parsed));
-      if(['mv-read','mv-vmk','mv-chx','mv-recs2','m61','x61','h61','e61','n61','w61','rv61','c61'].includes(key))requireValid(obj(parsed));
-    }
-  }
-  const kv=d.bible?.kv??[],keys=new Set();
-  requireValid(Array.isArray(kv));
-  for(const pair of kv){
-    requireValid(Array.isArray(pair)&&pair.length===2);
-    const [k,v]=pair;
-    requireValid(typeof k==='string'&&k.length&&!keys.has(k));keys.add(k);
-    if(v?._blob)requireValid(binary(v.blob));
-  }
-  for(const [k,v] of kv)if(k.startsWith('memo:')){
-    requireValid(obj(v)&&typeof v.text==='string'&&Array.isArray(v.clips||[]));
-    for(const clip of v.clips||[])requireValid(keys.has('clip:'+clip.id));
-  }
-  if(d.memo?.ls?.u61){
-    const u=JSON.parse(d.memo.ls.u61);
-    requireValid(Array.isArray(u)&&u.every(x=>obj(x)&&id(x.i)&&Number.isSafeInteger(+x.i)&&+x.i>=1000&&typeof x.c==='string'&&typeof x.r==='string'&&typeof x.x==='string')&&new Set(u.map(x=>String(x.i))).size===u.length);
-  }
-}
-
-// 일반 백업 복원 전용. 변경할 키만 준비하고 노트와 첨부는 마지막에 함께 확정한다.
-let restoring=false;
-async function importJSON(file){
-  if(restoring){ toast('복원이 진행 중이에요');return false; }
-  restoring=true;
-  const run=()=>restoreFile(file);
-  try{return await (navigator.locks?navigator.locks.request('basic-life-restore',run):run());}
-  finally{restoring=false;}
-}
-async function restoreFile(file){
-  let data;
-  try {
-    data=JSON.parse(await file.text(),(k,v)=>{
-      if(k==='__proto__'||k==='prototype'||k==='constructor')throw Error();
-      return v;
-    });
-    validateRestore(data);
-    if(!DB||!HUB.bible||!HUB.memo)throw Error();
-  } catch(e){toast('백업 형식이나 첨부파일을 확인해 주세요. 복원을 시작하지 않았어요.');return false;}
-  const rows=[],pending=new Map(),undo=[];
-  const write=(k,v)=>pending.set(k,v),save=(k,v)=>write(k,JSON.stringify(v));
-  const put=(s,v)=>rows.push([s,v.id,v]);
-  const state={write,save,undo,kv:[],previous:[]};
-  const oldInert=document.body.inert;
-  document.body.inert=true;
-  let added=0,updated=0,kept=0,removed=0;
-  try {
-    toast('가져오는 중…');
+const importJSON = createNoteRestore({
+  HUB,toast,all,get,calM,calImport,gpImport,mnImport,closeSheet,
+  database: () => DB,
+  setRecords(records){ RECS = records; },
+  async invalidateBackup(){
     if(BK_BUSY)await BK_BUSY;
     BK_READY=null;
-    // 기존에 손상된 저장값을 빈 목록으로 덮어쓰지 않는다.
-    for(const key of ['bn-deleted','bn-gp','bn-calmemo','bn-money']){
-      const raw=localStorage.getItem(key);
-      if(raw==null)continue;
-      const value=JSON.parse(raw);
-      if(!value||typeof value!=='object'||Array.isArray(value)||
-         (key==='bn-money'&&!Array.isArray(value.tx))||
-         (key==='bn-gp'&&!Array.isArray(value.list)))throw Error('기존 저장 형식 오류');
-    }
-    const existing=await all('records'), records=new Map(existing.map(r=>[r.id,r]));
-    const tombs=JSON.parse(localStorage.getItem('bn-deleted')||'{}');
-    for(const [id,t] of Object.entries(data.deleted||{}))if(!tombs[id]||tombs[id]<t)tombs[id]=t;
-    save('bn-deleted',tombs);
-    const AUD=new Map((data.audios||[]).map(a=>[a.id,a])),PH=new Map((data.photos||[]).map(p=>[p.id,p]));
-    for(const r of existing)if(tombs[r.id]&&tombs[r.id]>=(r.updated||0)){
-      records.delete(r.id);rows.push(['records',r.id,undefined]);removed++;
-    }
-    for(const r of data.records){
-      if(tombs[r.id]&&tombs[r.id]>=(r.updated||0))continue;
-      const loc=records.get(r.id);
-      if(loc&&(loc.updated||0)>=(r.updated||0)){kept++;continue;}
-      for(const [s,map] of [['audios',AUD],['photos',PH]])for(const id of r[s]||[]){
-        if(!(await get(s,id))){
-          const {data:url,...rest}=map.get(id);
-          put(s,{...rest,blob:await (await fetch(url)).blob()});
-        }
-      }
-      put('records',r);records.set(r.id,r);loc?updated++:added++;
-    }
-    if(data.bible)await HUB.bible.importData(data.bible,state);
-    if(data.memo)HUB.memo.importData(data.memo,state);
-    if(data.cal){const old=CALM;CALM=JSON.parse(localStorage.getItem('bn-calmemo')||'{}');undo.push(()=>{CALM=old});await calImport(data.cal,AUD,PH,put,save);}
-    if(data.gp)gpImport(data.gp,save);
-    if(data.money)await mnImport(data.money,PH,put,save);
-    const pf=data.profile||{};
-    if(typeof pf.name==='string'&&pf.name)write('hub-name',pf.name.trim().slice(0,20));
-    if(typeof pf.logo==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo))write('hub-logo',pf.logo);
-
-    // 공유 중인 달력·거래·다른 기록 첨부는 삭제하지 않는다.
-    const live={audios:new Set(),photos:new Set()};
-    const keep=(a,p)=>{for(const i of a||[])live.audios.add(i);for(const i of p||[])live.photos.add(i)};
-    for(const r of records.values())keep(r.audios,r.photos);
-    for(const m of Object.values(calM()))if(!m.del)keep(m.a,m.h);
-    for(const t of JSON.parse(pending.get('bn-money')||localStorage.getItem('bn-money')||'{}').tx||[])keep([],t.ph);
-    for(const r of existing)for(const s of ['audios','photos'])for(const i of r[s]||[])if(!live[s].has(i))rows.push([s,i,undefined]);
-
-    await BLRestore.apply(DB,pending,state,rows,HUB.writeBatch);
-    RECS=Array.from(records.values());
-  }catch(e){
-    let failed=BLRestore.blocked;
-    for(const revert of undo.reverse())try{await revert()}catch(_){failed=true}
-    toast(failed?'복구가 완전하지 않아요. 작업을 멈추고 백업을 보관해 주세요.':'복원 실패 · 이전 상태를 유지했어요. 파일과 저장 공간을 확인해 주세요.');
-    return false;
-  }finally{document.body.inert=BLRestore.blocked||oldInert;}
-  state.afterMemo?.(); HUB.paintHead();
-  {
-    const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
-    if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
-    if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
-    toast(parts.join(' · '));
-    closeSheet();
-    if(data.bible) setTimeout(()=>location.reload(), 2600);
-    return true;
+  },
+  prepareCalendar(){
+    const old=CALM;
+    CALM=JSON.parse(localStorage.getItem('bn-calmemo')||'{}');
+    return ()=>{ CALM=old; };
   }
-}
+});
 function exportTXT(){
   const L=[...RECS].sort((a,b) => b.date.localeCompare(a.date) || a.cat.localeCompare(b.cat));
   let out='베이식 Life 기록\n', cur='';
@@ -6385,12 +6487,9 @@ function segLabel(s){
 //#CORE-END
 
 /* ───────── 저장소 ───────── */
-function idbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('malsseum-viewer',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
-let _db=null; const db=async()=>_db||(_db=await idbOpen());
-async function idbGet(k){const d=await db();return new Promise((res,rej)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
-async function idbSet(k,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
-async function idbDel(k){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){toast(HUB.en?'Save failed. Check storage.':'저장하지 못했어요. 저장 공간을 확인해 주세요.',5000);return false;}}};
+const {db,idbGet,idbSet,idbDel,LS} = BLStorage.bible(() =>
+  toast(HUB.en?'Save failed. Check storage.':'저장하지 못했어요. 저장 공간을 확인해 주세요.',5000)
+);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 
 let BASE=null, BIBLE=null;
@@ -10006,7 +10105,7 @@ async function sendToNote(k){
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
 const MV_KEYS=['mv-mdhint','mv-mycmt','mv-bmdvoice','mv-mdread','mv-vmk','mv-vmka','mv-vmkuc','mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-chx','mv-planview','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
-const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
+const b2d = BLBackup.blobToDataURL;
 const TRC={}, trcBusy={};   // 🧠 암송 버전으로 고른 성경: 처음 쓸 때 한 번 읽어 두어요
 async function trcLoad(id){ if(TRC[id]||trcBusy[id]) return; trcBusy[id]=1;
   try{ let B=await idbGet('tr:'+id); if(!B&&BUILTIN_TR[id]) B=await fetchBuiltin(id); if(B){ fixTags(B); TRC[id]=B; if(HUB.memoRefresh) HUB.memoRefresh(); if(HUB.note) HUB.note.refresh(); } }catch(e){} trcBusy[id]=0; }

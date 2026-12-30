@@ -41,3 +41,6 @@ foreach ($channel in @('chrome','msedge')) {
 
 ## Phase 2-C.1
 node scripts/sync-common.cjs --check로 원본 동기화를 확인한다. node tests/common.cjs는 로컬 기준 커밋 2bca5c84dfbf8bdef8407d5c0db86fc2e0f5d397의 이전 함수를 추출해 날짜 84조합과 표시 32건, 비교 문장 307쌍을 확인한다. Phase 2-B.1 명령으로 기본·확장 검사를 이어서 실행한다. 오프라인 연결 검사는 로컬 응답에서만 메인 앱 내부의 vcCmp를 노출하며 실제 앱에는 테스트 접근점을 추가하지 않는다.
+
+## Phase 2-C.2
+node tests/storage.cjs는 22f0ae6f153a19d9b37b1b5d89b2b66c4f661b58 커밋의 이전 코드와 새 모듈의 백업 결과를 비교한다. 시각을 고정한 가상 기록 2건, 복구 기록 제외, 버전 5조건, 잘못된 입력 8건을 검사한다. node tests/common.cjs는 DB로 이동한 함수 본문까지 합쳐 이전 복구 로직과 일치하는지 검사한다. Git 이력이 있는 로컬 개발 사본에서 실행한다. Phase 2-B.1의 Chrome·Edge 기본 및 확장 검사를 병행한다.

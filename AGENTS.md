@@ -8,3 +8,6 @@
 
 ## Phase 2-C.1
 공통 함수는 src/shared/common.js만 편집하고 node scripts/sync-common.cjs로 두 HTML을 갱신한다. 생성 구역을 직접 수정하지 않는다. node tests/common.cjs와 두 브라우저의 기본·확장 검사를 실행한다.
+
+## Phase 2-C.2
+저장 모듈은 src/storage/에서 수정하고 node scripts/sync-common.cjs로 두 앱을 동기화한다. node scripts/sync-common.cjs --check, node tests/common.cjs, node tests/storage.cjs와 TEST_PLAN.md의 기본·확장 브라우저 검사를 실행한다.

@@ -29,7 +29,12 @@ for(const file of ['index.html','memo/index.html']){
   const code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;');
   new vm.Script(code);
   const recovery=s=>s.split('// BL recovery start')[1].split('// BL recovery end')[0];
-  assert.equal(recovery(html),recovery(file==='index.html'?main:memo));
+  // DB로 옮긴 함수 본문까지 합쳐 기존 복구 코드 전체를 대조한다.
+  const database=read('src/storage/database.js');
+  const primitives=database.slice(database.indexOf('  const request='),database.indexOf('  return Object.freeze'));
+  assert.ok(html.includes(database.trimEnd()));
+  const combined=recovery(html).replace('  const {request,open,batch}=BLDatabase;\n',()=>primitives);
+  assert.equal(combined,recovery(file==='index.html'?main:memo));
 }
 for(const value of [null,undefined,0,false,'','a & b <c> "d" '+String.fromCharCode(39),'본문\n<img src=x>','&amp;']){
   assert.equal(core.noteText(value),note.esc(value));

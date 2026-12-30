@@ -298,10 +298,9 @@ const BLCommon = (() => {
 })();
 // END generated src/shared/common.js
 
-// BL recovery start — both offline entry points carry this identical bootstrap.
-window.BLRestore=(()=>{
-  const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
-  const lock=fn=>navigator.locks?navigator.locks.request('basic-life-restore',fn):fn();
+// BEGIN generated src/storage/database.js
+// 두 앱이 사용하는 IndexedDB 연결과 단일 트랜잭션 쓰기.
+const BLDatabase = (() => {
   const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
   function open(name,version){
     const r=indexedDB.open(name,version);
@@ -329,6 +328,15 @@ window.BLRestore=(()=>{
       }catch(e){try{tx.abort()}catch(_){}no(e)}
     });
   }
+  return Object.freeze({request,open,batch});
+})();
+// END generated src/storage/database.js
+// BEGIN generated src/storage/recovery.js
+// BL recovery start — both offline entry points carry this identical bootstrap.
+window.BLRestore=(()=>{
+  const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
+  const lock=fn=>navigator.locks?navigator.locks.request('basic-life-restore',fn):fn();
+  const {request,open,batch}=BLDatabase;
   const read=db=>request(db.transaction('photos').objectStore('photos').get(key));
   const done=['photos',key,undefined];
   async function recover(db){
@@ -406,6 +414,7 @@ window.BLRestore=(()=>{
   return api;
 })();
 // BL recovery end
+// END generated src/storage/recovery.js
 /* 따로 쓰는 성경암송 복습 앱 (베이식 Life 없이도 돼요).
    베이식 Life와 같은 사이트라서 같은 폰 · 같은 브라우저에서는 암송 기록(m61 · u61 …)을 함께 써요.
    화면 글은 T('한국어','English')로 적어요. */

@@ -1,27 +1,41 @@
 // node scripts/sync-common.cjs [--check]
+// 새 네트워크 요청 없이 독립 실행하도록 원본을 정해진 위치에 삽입한다.
 const fs = require('node:fs');
 const path = require('node:path');
+const {Script} = require('node:vm');
 const root = path.resolve(__dirname, '..');
-const read = name => fs.readFileSync(path.join(root, name), 'utf8').replace(/\r\n/g, '\n');
-const source = read('src/shared/common.js').trimEnd();
-const start = '// BEGIN generated src/shared/common.js';
-const end = '// END generated src/shared/common.js';
-if (/<\/script/i.test(source)) throw Error('인라인 스크립트 종료 문자열 확인 필요');
-new (require('node:vm').Script)(source);
-const edits = ['index.html','memo/index.html'].map(file => {
-  const html = read(file);
-  if (html.split(start).length !== 2 || html.split(end).length !== 2 ||
-      html.indexOf(start) > html.indexOf(end)) throw Error(file + ' 공통 코드 경계 오류');
-  const next = html.slice(0, html.indexOf(start) + start.length) + '\n' +
-    source + '\n' + html.slice(html.indexOf(end));
-  return {file, html, next};
-});
-for (const {file, html, next} of edits) {
-  if (html === next) continue;
-  if (process.argv.includes('--check')) {
-    console.error(file + ' 공통 코드 불일치');
-    process.exitCode = 1;
-  } else {
-    fs.writeFileSync(path.join(root, file), next);
+const read = name => fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\n');
+const shared = ['shared/common','storage/database','storage/recovery'];
+const mainOnly = ['storage/storage','storage/backup','storage/validation','storage/restore'];
+const apps = {'index.html':[...shared,...mainOnly],'memo/index.html':shared};
+
+function render(file, modules) {
+  const html=read(file);
+  let next=html, previous=-1;
+  for(const module of modules){
+    const name='src/'+module+'.js';
+    const start='// BEGIN generated '+name;
+    const end='// END generated '+name;
+    const i=next.indexOf(start), j=next.indexOf(end);
+    if(i<=previous || j<=i || i!==next.lastIndexOf(start) || j!==next.lastIndexOf(end))
+      throw Error(file+' 생성 구역 순서 또는 경계 오류 '+name);
+    const source=read(name).trimEnd();
+    if(!source || /<\/script|\/\/ (BEGIN|END) generated/i.test(source))
+      throw Error('삽입할 수 없는 원본 '+name);
+    new Script(source,{filename:name});
+    next=next.slice(0,i+start.length)+'\n'+source+'\n'+next.slice(j);
+    previous=next.indexOf(end);
   }
+  const scripts=[...next.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  new Script(scripts.map(s=>s[1]).join('\n;'),{filename:file});
+  return {file,html,next};
+}
+
+const edits=Object.entries(apps).map(([file,modules])=>render(file,modules));
+for(const {file,html,next} of edits){
+  if(html===next)continue;
+  if(process.argv.includes('--check')){
+    console.error(file+' 공통 코드 불일치');
+    process.exitCode=1;
+  }else fs.writeFileSync(path.join(root,file),next);
 }
