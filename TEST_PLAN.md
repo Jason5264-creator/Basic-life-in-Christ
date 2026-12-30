@@ -59,3 +59,6 @@ node tests/preview.cjs로 Chrome과 Edge에서 360, 768, 1280px 화면과 구절
 
 ## Phase 4 검토본
 BL_FILE에 생성한 검토 HTML 경로 지정 후 두 채널에서 node tests/preview.cjs 실행. 외부 네트워크 없이 본문과 대조 확인.
+
+## Phase 5-A 검토본 안정화
+tests/preview.cjs로 1초 WAV 재생과 결과 변경 시 재생 요소 제거, 메모 검색, 1200개 모의 기록 전체 순서 및 재검색 검증. 실제 마이크는 별도 확인한다.

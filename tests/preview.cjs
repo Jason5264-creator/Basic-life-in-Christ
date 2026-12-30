@@ -6,7 +6,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),buil
  const errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
  const url='http://127.0.0.1:36481/';
- await p.route('**/*',route=>route.request().url()===url?route.fulfill({contentType:'text/html; charset=utf-8',body:build().replace('HUB.previewNotes=()=>RECS.filter',`HUB.previewNotes=()=>[{cat:'prayer',date:'2026-12-30',f:{text:'모의기록 <img>'}}].filter`)}):route.abort());
+ await p.route('**/*',route=>route.request().url()===url?route.fulfill({contentType:'text/html; charset=utf-8',body:build().replace('HUB.previewNotes=',`HUB.seed=async blob=>{
+   await put('audios',{id:'mock',blob});
+   await saveRec({...newRec('prayer'),audios:['mock'],f:{text:'모의기록 <img>'}});
+   for(let i=0;i<1200;i++)RECS.push({...newRec('word'),f:{text:'대량 기록 '+i}});
+ };HUB.previewNotes=`).replace('HUB.previewReader={',`HUB.seedMemo=()=>saveMemo('0.1.1',{text:'검사용 구절',clips:[]});HUB.previewReader={`)}):route.abort());
  await p.goto(url);
  const d=p.locator('dialog[open]').last(),click=t=>d.getByRole('button',{name:t,exact:true}).first().click({timeout:4000});
  await d.waitFor({timeout:20000});
@@ -43,10 +47,39 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),buil
  await article.locator('section button').first().click({timeout:3000});
  assert.match(await area.locator('small').first().textContent(),/3:16/);
  await click('묵상');
+ await p.evaluate(async()=>{
+   const buffer=new ArrayBuffer(16044),view=new DataView(buffer);
+   for(const [at,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])
+     [...s].forEach((c,i)=>view.setUint8(at+i,c.charCodeAt(0)));
+   for(const [at,n] of [[4,16036],[16,16],[24,8000],[28,16000],[40,16000]])view.setUint32(at,n,true);
+   for(const [at,n] of [[20,1],[22,1],[32,2],[34,16]])view.setUint16(at,n,true);
+   await HUB.seed(new Blob([buffer],{type:'audio/wav'}));
+   await HUB.seedMemo();
+ });
  await query(area,'모의기록');
  await area.getByText('1건',{exact:true}).waitFor({timeout:4000});
  assert.equal(await area.locator('img').count(),0);
- console.log('PASS Phase 4');
+ await click('녹음 1 듣기');
+ const sound=area.locator('audio');
+ await sound.evaluate(async el=>{el.muted=true;await el.play()});
+ assert.equal(await sound.evaluate(el=>el.duration),1);
+ await query(area,'검사용 구절');
+ await area.getByText('메모 열기',{exact:true}).waitFor({timeout:4000});
+ assert.equal(await sound.count(),0);
+ console.log('PASS audio, memo');
+ await query(area,'대량');
+ await area.getByText('1200건',{exact:true}).waitFor({timeout:4000});
+ assert.equal(await area.locator('section section').count(),40);
+ await click('더 보기');
+ assert.equal(await area.locator('section section').count(),80);
+ const items=area.locator('section section p');
+ for(let i=2;i<30;i++)await click('더 보기');
+ assert.deepEqual(await items.allTextContents(),Array.from({length:1200},(_,i)=>'대량 기록 '+i));
+ assert.equal(await area.getByText('더 보기',{exact:true}).count(),0);
+ await query(area,'대량 기록 1199');
+ await area.getByText('1건',{exact:true}).waitFor({timeout:4000});
+ assert.equal(await items.textContent(),'대량 기록 1199');
+ console.log('PASS Phase 4, 1200 records');
  await click('기존 앱');
  assert.equal(await d.count(),0);
  await p.getByRole('button',{name:'새 화면',exact:true}).click({timeout:4000});

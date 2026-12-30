@@ -45,9 +45,9 @@
       const box=document.createElement('section'),id=++token;
       if(parent===aside)release();
       result.textContent='찾는 중…';
-      try{await submit(input.value.trim(),box)}
+      try{await submit(input.value.trim(),box,()=>token===id&&form.isConnected&&d.open)}
       catch{box.textContent='자료를 열 수 없습니다. 저장 상태를 확인해 주세요.'}
-      if(token===id)result.replaceChildren(box);
+      if(token===id&&form.isConnected&&d.open)result.replaceChildren(box);
     };
   }
   function searchBible(q,box){
@@ -68,11 +68,21 @@
     }
     btn(aside,'구절 메모와 녹음',()=>go(()=>api.launch(key(),'memo')));
     add(aside,'p','빈칸으로 검색하면 모든 말씀·기도 기록과 구절 메모가 보입니다.');
-    searchBox(aside,'날짜·내용·구절',async(q,box)=>{
+    searchBox(aside,'날짜·내용·구절',async(q,box,active)=>{
       const words=q.toLowerCase().split(/\s+/);
-      const found=[...HUB.previewNotes(),...await api.memos()].filter(r=>words.every(w=>(r.label+' '+r.text).toLowerCase().includes(w)));
+      const found=[...HUB.previewNotes(),...await api.memos(active)].filter(r=>words.every(w=>(r.label+' '+r.text).toLowerCase().includes(w)));
       add(box,'b',found.length+'건');
-      for(const r of found){
+      let offset=0;
+      function nextPage(){
+        for(const r of found.slice(offset,offset+40))renderRecord(r);
+        offset+=40;
+        if(offset<found.length)btn(box,'더 보기',e=>{
+          e.currentTarget.remove();
+          nextPage();
+        });
+      }
+      nextPage();
+      function renderRecord(r){
         const card=add(box,'section');
         add(card,'small',r.label+(r.audio?' · 녹음 '+r.audio+'개':''));
         add(card,'p',r.text);
@@ -143,7 +153,7 @@
     add(aside,'p','보기 설정은 검토 화면을 새로고침하면 초기화됩니다.');
   }
   function release(){for(const a of aside.querySelectorAll('audio')){a.pause();URL.revokeObjectURL(a.src)}}
-  d.addEventListener('close',()=>{release();aside.replaceChildren()});
+  d.addEventListener('close',()=>{if(!d.open){release();aside.replaceChildren()}});
   function show(i){
     release();
     tab=i;

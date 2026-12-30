@@ -46,3 +46,6 @@ scripts/preview.cjs로 기존 HTML에 preview/ 소스만 추가한 별도 previe
 
 ## Phase 4 검토본
 preview/reader.js와 notes.js가 기존 기능을 연결한다. scripts/preview.cjs는 비교용 WEB·KJV를 검토본에만 포함한다.
+
+## Phase 5-A 검토본 안정화
+본문 메모를 16개씩 읽고 새 검색이 시작되거나 화면을 떠나면 다음 묶음을 읽지 않는다. 검색 결과 화면은 40개씩 추가한다.

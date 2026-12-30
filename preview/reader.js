@@ -22,12 +22,17 @@ HUB.previewReader={
     if(r)return {ref:r};
     return engine.find({q:text,scope:'all',book:0});
   },
-  async memos(){
+  async memos(active){
     const result=[];
-    for(const k of Object.keys(MEMOS)){
-      if(!/^\d+\.\d+\.\d+$/.test(k)||!BOOKS[+k.split('.')[0]])continue;
+    const keys=Object.keys(MEMOS);
+    for(let i=0;i<keys.length;i+=16){
+      if(!active())return [];
+      const batch=await Promise.all(keys.slice(i,i+16).map(async k=>{
+      if(!/^\d+\.\d+\.\d+$/.test(k)||!BOOKS[+k.split('.')[0]])return;
       const m=await loadMemo(k);
-      result.push({label:refLabel(k),text:m.text||'',audio:m.clips?.length||0,key:k});
+      return {label:refLabel(k),text:m.text||'',audio:m.clips?.length||0,key:k};
+      }));
+      result.push(...batch.filter(Boolean));
     }
     return result;
   },
