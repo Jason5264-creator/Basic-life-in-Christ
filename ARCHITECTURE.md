@@ -43,3 +43,6 @@ src/reader, meditation, study의 12개 소스와 styles/main.css를 sync-common.
 
 ## Phase 3 검토본
 scripts/preview.cjs로 기존 HTML에 preview/ 소스만 추가한 별도 preview.html 생성.
+
+## Phase 4 검토본
+preview/reader.js와 notes.js가 기존 기능을 연결한다. scripts/preview.cjs는 비교용 WEB·KJV를 검토본에만 포함한다.

@@ -56,3 +56,6 @@ BL_CHANNEL=chrome 및 msedge에서 node tests/search.cjs로 9db073f와 비교. �
 
 ## Phase 3 검토본
 node tests/preview.cjs로 Chrome과 Edge에서 360, 768, 1280px 화면과 구절 선택, 기존 앱 이동 검사.
+
+## Phase 4 검토본
+BL_FILE에 생성한 검토 HTML 경로 지정 후 두 채널에서 node tests/preview.cjs 실행. 외부 네트워크 없이 본문과 대조 확인.

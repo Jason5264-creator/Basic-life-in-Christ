@@ -8,7 +8,8 @@ function build(){
     html=html.replace(marker,()=>source+'\n'+marker);
   }
   before('HUB.note = {',read('preview/notes.js'));
-  before('HUB.bible={',read('preview/reader.js'));
+  const books=Object.fromEntries(['web','kjv'].map(id=>[id,fs.readFileSync(path.resolve(__dirname,'../bible/'+id+'.json.gz')).toString('base64')]));
+  before('HUB.bible={', 'const reviewBooks='+JSON.stringify(books)+';\\n'.replace('\\n','\n')+read('preview/reader.js'));
   before('</body>','<script>\n'+read('preview/workspace.js').replace('/* THEME */',()=>JSON.stringify(read('preview/theme.css')))+'\n</script>');
   return html.replace("if('serviceWorker' in navigator && (location.protocol", "if(false && (location.protocol");
 }
