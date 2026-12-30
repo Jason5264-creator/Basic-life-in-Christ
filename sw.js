@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== FONTS).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => /^basic-life-v\d+$/.test(k) && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
@@ -42,9 +42,9 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
+        if (!res.ok) throw Error('page '+res.status);
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put('index.html', copy));
-        return res;
+        return caches.open(CACHE).then(c => c.put('index.html', copy)).catch(()=>{}).then(()=>res);
       }).catch(() => caches.match('index.html'))
     );
     return;

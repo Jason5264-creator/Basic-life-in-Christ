@@ -1709,7 +1709,25 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
   if(first&&!off) window.HUB_SPLASH(); })();
 </script>
 <script>
+
 window.HUB = {
+  // 요청 단위 성공이 아닌 트랜잭션 완료를 기다린다.
+  writeBatch(db,stores,rows){
+    if(!rows.length) return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction(stores,'readwrite');
+      tx.oncomplete=()=>resolve();
+      tx.onabort=()=>reject(tx.error||new Error('저장이 취소됐어요'));
+      try {
+        for(const [store,key,value] of rows){
+          const s=tx.objectStore(store);
+          if(value===undefined) s.delete(key);
+          else if(s.keyPath===null) s.put(value,key);
+          else s.put(value);
+        }
+      } catch(e){ tx.abort(); reject(e); }
+    });
+  },
   version:'2.3.249',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
@@ -1798,7 +1816,7 @@ HUB.verNewer = (a,b) => { const x=String(a).split('.').map(Number), y=String(b).
 HUB.checkUpdate = async () => { const r = await fetch('version.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(r.status); const v = await r.json(); HUB.latest = v; return v; };
 HUB.applyUpdate = async () => {
   try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); } catch(e){}
-  try { for(const k of await caches.keys()) if(k!=='basic-life-fonts') await caches.delete(k); } catch(e){}
+  try { for(const k of await caches.keys()) if(/^basic-life-v\d+$/.test(k) && k!=='basic-life-v3') await caches.delete(k); } catch(e){}
   location.reload();
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
@@ -2618,7 +2636,7 @@ function openDB(){ return new Promise((res,rej)=>{ const q=indexedDB.open('basic
   q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
 const store = (n,m='readonly') => DB.transaction(n,m).objectStore(n);
 const req = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
-const put = (s,v) => req(store(s,'readwrite').put(v));
+const put = (s,v) => HUB.writeBatch(DB,[s],[[s,v.id,v]]).catch(e=>{toast('저장하지 못했어요. 저장 공간을 확인해 주세요.');throw e});
 const get = (s,id) => req(store(s).get(id));
 const del = (s,id) => req(store(s,'readwrite').delete(id));
 const all = s => req(store(s).getAll());
@@ -3138,12 +3156,12 @@ function calDraw(d){ const en=HUB.en, o=document.createElement('div'); o.id='cal
       const ph={id:uid(),rid:'cal:'+d,blob,mime:'image/png',created:Date.now()}; await put('photos',ph); const m=calMemo(d); m.h.push(ph.id); calPut(d,m); o.remove(); calRender(); toast(en?'Handwriting saved':'손글씨를 저장했어요'); } }); }
 /* 백업 · 가져오기 */
 async function calExport(){ return calM(); }
-async function calImport(data, AUD, PH){ const L=calM(); let n=0;
+async function calImport(data, AUD, PH, put, save){ const L=calM(); let n=0;
   for(const [d,m] of Object.entries(data||{})){ const loc=L[d]; if(loc&&(loc.u||0)>=(m.u||0)) continue;
     if(!m.del){ for(const id of m.a||[]) if(AUD.has(id)&&!(await get('audios',id))){ const {data:x,...rest}=AUD.get(id); await put('audios',{...rest,blob:await (await fetch(x)).blob()}); }
       for(const id of m.h||[]) if(PH.has(id)&&!(await get('photos',id))){ const {data:x,...rest}=PH.get(id); await put('photos',{...rest,blob:await (await fetch(x)).blob()}); } }
     L[d]=m; n++; }
-  if(n) calSave(); return n; }
+  if(n) save('bn-calmemo',L); return n; }
 /* 🕊 나의 약속의 말씀 — 시작 화면(로고 위)에 보여요 */
 function prm(){ try{ return JSON.parse(localStorage.getItem('hub-promise')||'null')||{}; }catch(e){ return {}; } }
 function spOn(){ try{ return localStorage.getItem('hub-splash')!=='0'; }catch(e){ return true; } }
@@ -3249,11 +3267,11 @@ function gpAct(a,v){ const G=gpAll(), p=gpCur(G), en=HUB.en;
   if(a==='gphalf'){ try{ localStorage.setItem('bn-gp-half',v); }catch(e){} gpRender(); return; }
   if(a==='gpprint'){ if(v==='pick'){ GPV.pr=!GPV.pr; gpRender(); return; } GPV.pr=false; gpRender(); gpPrint(p,v||'both'); return; }
 }
-function gpImport(d){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); let n=0;
+function gpImport(d,save){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); let n=0;
   for(const [id,t] of Object.entries(d.del||{})) if(!(G.del[id]>=t)) G.del[id]=t;
   for(const q of d.list){ if(!q||!q.id) continue; const i=G.list.findIndex(x=>x.id===q.id); if(i>=0&&(G.list[i].u||0)>=(q.u||0)) continue; if(i>=0) G.list[i]=q; else G.list.push(q); n++; }
   G.list=G.list.filter(x=>!(G.del[x.id]>=(x.u||0))); if(!gpCur(G)&&G.list[0]) G.cur=G.list[0].id; if(!G.list.some(x=>x.id===G.cur)) G.cur=G.list[0]?G.list[0].id:null;
-  gpSave(G); return n; }
+  save('bn-gp',G); return n; }
 /* 🖨 A4 가로 한 장: 왼쪽 OAT · 오른쪽 Training Objective (종이 양식과 같은 모양) */
 function gpForms(p,pad){ const en=HUB.en, O=p.oat||{}, R=O.r||{}, T=p.to||{}, V=gpVerse(T.verse);
   const br=s=>esc(s||'').replace(/\n/g,'<br>');
@@ -3417,7 +3435,7 @@ function mnRecRun(){ const M=mnAll(), t=today(), have=new Set(M.tx.map(x=>x.id))
     for(let k=0;k<60&&(y<ty||(y===ty&&m<=tm));k++){ const d=mnRecDue(r,y,m), id=`r_${r.id}_${y}-${p2(m)}`;
       if(d>=r.s&&d<=t&&!have.has(id)&&!M.del[id]){ const x={id,t:r.t,d,a:+r.a,c:r.c,p:r.p||'',m:r.m||'',r:r.id,u:Date.now()}; if(r.g&&r.t==='out'&&r.c===MN_SAVE) x.g=r.g; M.tx.push(x); have.add(id); n++; }
       m++; if(m>12){m=1;y++;} } }
-  if(n) mnSave(M); return n; }
+  if(n) save('bn-money',M); return n; }
 setTimeout(()=>{ try{ const n=mnRecRun(); if(n){ toast(HUB.en?`🔁 Recorded ${n} recurring entr${n>1?'ies':'y'} in 💰 Finances`:`🔁 고정 지출 · 수입 ${n}건을 💰 재정에 자동으로 적었어요`,3000); if(S.tab==='money') renderMoney(); } }catch(e){} },1500);   // 앱을 열면(재정 화면이 아니어도) 지난 고정 기록을 채워요 — 달력에도 보이게
 const mnDayLab=(d,en)=>d==='L'?(en?'last day':'말일'):(en?`day ${d}`:`${d}일`);
 function mnRecHTML(M){ const en=HUB.en, L=mnRecList(M).sort((a,b)=>(a.t===b.t?0:a.t==='in'?-1:1)||((a.day==='L'?32:+a.day)-(b.day==='L'?32:+b.day)));
@@ -3604,7 +3622,7 @@ function mnCsv(all){ const M=mnAll(), en=HUB.en, ym=mnYM(), L=M.tx.filter(x=>all
   const head=en?['Date','Type','Category','Amount','Paid with','Note']:['날짜','구분','분류','금액','결제','메모'];
   const rows=L.map(x=>{ const c=mnCatOf(M,x.t,x.c), p=MN_PAY.find(z=>z[0]===x.p); return [x.d,x.t==='in'?(en?'Income':'수입'):(en?'Spending':'지출'),mnCatName(c),(x.t==='in'?1:-1)*(+x.a||0),p?(en?p[2]:p[1]):'',x.m||''].map(q).join(','); });
   download(`${en?'finances':'재정'}-${all?'all':ym}.csv`,new Blob(['\ufeff'+[head.join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'})); }
-async function mnImport(d,PH){ if(!d||!Array.isArray(d.tx)) return 0; const M=mnAll(); let n=0;
+async function mnImport(d,PH,put,save){ if(!d||!Array.isArray(d.tx)) return 0; const M=mnAll(); let n=0;
   if(PH) for(const x of d.tx) for(const id of (x&&x.ph)||[]) if(PH.has(id)&&!(await get('photos',id).catch(()=>null))){ const {data:q,...rest}=PH.get(id); await put('photos',{...rest,blob:await (await fetch(q)).blob()}); } Object.assign(M.del,d.del||{});
   for(const x of d.tx){ if(!x||!x.id||M.del[x.id]) continue; const i=M.tx.findIndex(z=>z.id===x.id); if(i<0){ M.tx.push(x); n++; } else if((x.u||0)>(M.tx[i].u||0)){ M.tx[i]=x; n++; } }
   M.tx=M.tx.filter(x=>!M.del[x.id]); if(!M.budget&&d.budget) M.budget=d.budget; if(M.cur==null&&d.cur!=null) M.cur=d.cur;
@@ -5005,56 +5023,176 @@ async function shareBackup(){
 /* 지운 기록 표시: 다른 기기 백업을 가져올 때 지운 기록이 되살아나지 않도록 */
 function getTombs(){ try { return JSON.parse(localStorage.getItem('bn-deleted')||'{}'); } catch(e){ return {}; } }
 function addTomb(id){ const t=getTombs(); t[id]=Date.now(); localStorage.setItem('bn-deleted', JSON.stringify(t)); }
-async function dropRecord(r){
-  for(const id of r.audios||[]) await del('audios', id);
-  for(const id of r.photos||[]) await del('photos', id);
-  await del('records', r.id);
+function validateRestore(d){
+  const obj=x=>x && typeof x==='object' && !Array.isArray(x);
+  const id=x=>(typeof x==='string' && x.length>0 && !Object.hasOwn(Object.prototype,x)) || Number.isSafeInteger(x);
+  function requireValid(ok){ if(!ok) throw Error('백업 형식 또는 첨부파일을 확인해 주세요'); }
+  const binary=s=>typeof s==='string' && /^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(s) && (s.length-s.indexOf(',')-1)%4===0;
+  requireValid(d?.app==='basic-note' && Array.isArray(d.records) &&
+    (d.version===undefined || [1,2,3].includes(d.version)));
+  for(const k of ['deleted','cal','money','gp','profile','bible','memo'])
+    if(d[k]!=null) requireValid(obj(d[k]));
+  for(const t of Object.values(d.deleted||{})) requireValid(Number.isFinite(t)&&t>=0);
+  for(const list of [d.records,d.audios??[],d.photos??[]]){
+    requireValid(Array.isArray(list));
+    const seen=new Set();
+    for(const x of list){
+      requireValid(obj(x)&&id(x.id)&&!seen.has(x.id));seen.add(x.id);
+      if(list===d.records) requireValid(obj(x.f)&&typeof x.cat==='string'&&typeof x.date==='string'&&
+        (x.updated==null||Number.isFinite(x.updated)));
+      else requireValid(binary(x.data));
+    }
+  }
+  const refs=(list,items)=>{
+    if(list==null)return;
+    requireValid(Array.isArray(list)&&list.every(k=>items.has(k)));
+  };
+  const audio=new Set((d.audios||[]).map(x=>x.id)),photo=new Set((d.photos||[]).map(x=>x.id));
+  for(const r of d.records){refs(r.audios,audio);refs(r.photos,photo)}
+  for(const c of Object.values(d.cal||{})){requireValid(obj(c));if(!c.del){refs(c.a,audio);refs(c.h,photo)}}
+  if(d.gp) requireValid(Array.isArray(d.gp.list)&&d.gp.list.every(x=>obj(x)&&id(x.id)));
+  if(d.money){
+    requireValid(Array.isArray(d.money.tx));
+    for(const x of d.money.tx){requireValid(obj(x)&&id(x.id));refs(x.ph,photo)}
+  }
+  for(const [part,app] of [[d.bible,'malsseum-viewer'],[d.memo,'memorize60']]){
+    if(!part)continue;
+    requireValid(!part.app||part.app===app);
+    requireValid(obj(part.ls||{}));
+    for(const [key,v] of Object.entries(part.ls||{})){
+      requireValid(typeof v==='string');
+      if(key==='mv-mdhint'&&['on','off','auto'].includes(v))continue;
+      const parsed=JSON.parse(v,(k,value)=>{
+        requireValid(!['__proto__','prototype','constructor'].includes(k));return value;
+      });
+      if(['mv-bms','mv-trs','mv-cmts','mv-mycmt','u61'].includes(key))requireValid(Array.isArray(parsed));
+      if(['mv-read','mv-vmk','mv-chx','mv-recs2','m61','x61','h61','e61','n61','w61','rv61','c61'].includes(key))requireValid(obj(parsed));
+    }
+  }
+  const kv=d.bible?.kv??[],keys=new Set();
+  requireValid(Array.isArray(kv));
+  for(const pair of kv){
+    requireValid(Array.isArray(pair)&&pair.length===2);
+    const [k,v]=pair;
+    requireValid(typeof k==='string'&&k.length&&!keys.has(k));keys.add(k);
+    if(v?._blob)requireValid(binary(v.blob));
+  }
+  for(const [k,v] of kv)if(k.startsWith('memo:')){
+    requireValid(obj(v)&&typeof v.text==='string'&&Array.isArray(v.clips||[]));
+    for(const clip of v.clips||[])requireValid(keys.has('clip:'+clip.id));
+  }
+  if(d.memo?.ls?.u61){
+    const u=JSON.parse(d.memo.ls.u61);
+    requireValid(Array.isArray(u)&&u.every(x=>obj(x)&&id(x.i)&&Number.isSafeInteger(+x.i)&&+x.i>=1000&&typeof x.c==='string'&&typeof x.r==='string'&&typeof x.x==='string')&&new Set(u.map(x=>String(x.i))).size===u.length);
+  }
 }
+
+// 일반 백업 복원 전용. 변경할 키만 준비하고 노트와 첨부는 마지막에 함께 확정한다.
+let restoring=false;
 async function importJSON(file){
+  if(restoring){ toast('복원이 진행 중이에요');return false; }
+  restoring=true;
+  const run=()=>restoreFile(file);
+  try{return await (navigator.locks?navigator.locks.request('basic-life-restore',run):run());}
+  finally{restoring=false;}
+}
+async function restoreFile(file){
   let data;
-  try { data = JSON.parse(await file.text()); if(data.app!=='basic-note' || !Array.isArray(data.records)) throw 0; }
-  catch(e){ toast('베이식 Life 백업 파일이 아니에요'); return; }
+  try {
+    data=JSON.parse(await file.text(),(k,v)=>{
+      if(k==='__proto__'||k==='prototype'||k==='constructor')throw Error();
+      return v;
+    });
+    validateRestore(data);
+    if(!DB||!HUB.bible||!HUB.memo)throw Error();
+  } catch(e){toast('백업 형식이나 첨부파일을 확인해 주세요. 복원을 시작하지 않았어요.');return false;}
+  const rows=[],pending=new Map(),undo=[],before=new Map();
+  const write=(k,v)=>pending.set(k,v),save=(k,v)=>write(k,JSON.stringify(v));
+  const put=(s,v)=>rows.push([s,v.id,v]);
+  const state={write,save,undo,kv:[],previous:[]};
+  const oldInert=document.body.inert;
+  document.body.inert=true;
+  let added=0,updated=0,kept=0,removed=0;
   try {
     toast('가져오는 중…');
-    // 1) 지운 기록 표시 합치기 (더 늦게 지운 시각을 남김)
-    const tombs = getTombs();
-    for(const [id,t] of Object.entries(data.deleted||{})) if(!tombs[id] || tombs[id] < t) tombs[id] = t;
-    localStorage.setItem('bn-deleted', JSON.stringify(tombs));
-    // 2) 이 기기에 있지만 다른 기기에서 그 뒤에 지운 기록은 지우기
-    let removed = 0;
-    for(const r of [...RECS]) if(tombs[r.id] && tombs[r.id] >= (r.updated||0)){ await dropRecord(r); removed++; }
-    RECS = await all('records');
-    // 3) 기록마다 더 최근에 고친 쪽을 남기기
-    const AUD = new Map((data.audios||[]).map(a => [a.id, a])), PH = new Map((data.photos||[]).map(p => [p.id, p]));
-    let added = 0, updated = 0, kept = 0;
-    for(const r of data.records){
-      if(tombs[r.id] && tombs[r.id] >= (r.updated||0)) continue;
-      const loc = RECS.find(x => x.id===r.id);
-      if(loc && (loc.updated||0) >= (r.updated||0)){ kept++; continue; }
-      for(const id of r.audios||[]) if(AUD.has(id) && !(await get('audios', id))){ const {data:d, ...rest}=AUD.get(id); await put('audios', {...rest, blob: await (await fetch(d)).blob()}); }
-      for(const id of r.photos||[]) if(PH.has(id) && !(await get('photos', id))){ const {data:d, ...rest}=PH.get(id); await put('photos', {...rest, blob: await (await fetch(d)).blob()}); }
-      if(loc){ // 더 새 기록에서 빠진 녹음 · 사진 정리
-        for(const id of loc.audios||[]) if(!(r.audios||[]).includes(id)) await del('audios', id);
-        for(const id of loc.photos||[]) if(!(r.photos||[]).includes(id)) await del('photos', id);
-      }
-      await put('records', r); loc ? updated++ : added++;
+    if(BK_BUSY)await BK_BUSY;
+    BK_READY=null;
+    // 기존에 손상된 저장값을 빈 목록으로 덮어쓰지 않는다.
+    for(const key of ['bn-deleted','bn-gp','bn-calmemo','bn-money']){
+      const raw=localStorage.getItem(key);
+      if(raw==null)continue;
+      const value=JSON.parse(raw);
+      if(!value||typeof value!=='object'||Array.isArray(value)||
+         (key==='bn-money'&&!Array.isArray(value.tx))||
+         (key==='bn-gp'&&!Array.isArray(value.list)))throw Error('기존 저장 형식 오류');
     }
-    RECS = await all('records');
-    if(data.bible && HUB.bible){ try { await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
-    if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
-    if(data.cal) await calImport(data.cal, AUD, PH);
-    if(data.gp) gpImport(data.gp);
-    if(data.money) await mnImport(data.money, PH);
-    const pf = data.profile || {};
-    if(pf.name && typeof pf.name==='string') HUB.setName(pf.name);
-    if(pf.logo && typeof pf.logo==='string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo)) HUB.setLogo(pf.logo);
+    const existing=await all('records'), records=new Map(existing.map(r=>[r.id,r]));
+    const tombs=JSON.parse(localStorage.getItem('bn-deleted')||'{}');
+    for(const [id,t] of Object.entries(data.deleted||{}))if(!tombs[id]||tombs[id]<t)tombs[id]=t;
+    save('bn-deleted',tombs);
+    const AUD=new Map((data.audios||[]).map(a=>[a.id,a])),PH=new Map((data.photos||[]).map(p=>[p.id,p]));
+    for(const r of existing)if(tombs[r.id]&&tombs[r.id]>=(r.updated||0)){
+      records.delete(r.id);rows.push(['records',r.id,undefined]);removed++;
+    }
+    for(const r of data.records){
+      if(tombs[r.id]&&tombs[r.id]>=(r.updated||0))continue;
+      const loc=records.get(r.id);
+      if(loc&&(loc.updated||0)>=(r.updated||0)){kept++;continue;}
+      for(const [s,map] of [['audios',AUD],['photos',PH]])for(const id of r[s]||[]){
+        if(!(await get(s,id))){
+          const {data:url,...rest}=map.get(id);
+          put(s,{...rest,blob:await (await fetch(url)).blob()});
+        }
+      }
+      put('records',r);records.set(r.id,r);loc?updated++:added++;
+    }
+    if(data.bible)await HUB.bible.importData(data.bible,state);
+    if(data.memo)HUB.memo.importData(data.memo,state);
+    if(data.cal){const old=CALM;CALM=JSON.parse(localStorage.getItem('bn-calmemo')||'{}');undo.push(()=>{CALM=old});await calImport(data.cal,AUD,PH,put,save);}
+    if(data.gp)gpImport(data.gp,save);
+    if(data.money)await mnImport(data.money,PH,put,save);
+    const pf=data.profile||{};
+    if(typeof pf.name==='string'&&pf.name)write('hub-name',pf.name.trim().slice(0,20));
+    if(typeof pf.logo==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo))write('hub-logo',pf.logo);
+
+    // 공유 중인 달력·거래·다른 기록 첨부는 삭제하지 않는다.
+    const live={audios:new Set(),photos:new Set()};
+    const keep=(a,p)=>{for(const i of a||[])live.audios.add(i);for(const i of p||[])live.photos.add(i)};
+    for(const r of records.values())keep(r.audios,r.photos);
+    for(const m of Object.values(calM()))if(!m.del)keep(m.a,m.h);
+    for(const t of JSON.parse(pending.get('bn-money')||localStorage.getItem('bn-money')||'{}').tx||[])keep([],t.ph);
+    for(const r of existing)for(const s of ['audios','photos'])for(const i of r[s]||[])if(!live[s].has(i))rows.push([s,i,undefined]);
+
+    if(state.kv.length){
+      await HUB.writeBatch(state.db,['kv'],state.kv);
+      undo.push(()=>HUB.writeBatch(state.db,['kv'],state.previous));
+    }
+    for(const [k,v] of pending){
+      const old=localStorage.getItem(k);
+      if(old===v)continue;
+      localStorage.setItem(k,v);before.set(k,old);
+    }
+    await HUB.writeBatch(DB,['records','audios','photos'],rows);
+    RECS=Array.from(records.values());
+  }catch(e){
+    let failed=false;
+    // 먼저 공간을 확보한 뒤 이전 값을 넣어 할당량에 걸린 경우도 복구한다.
+    for(const k of before.keys())try{localStorage.removeItem(k)}catch(_){failed=true}
+    for(const [k,v] of before)if(v!==null)try{localStorage.setItem(k,v)}catch(_){failed=true}
+    for(const revert of undo.reverse())try{await revert()}catch(_){failed=true}
+    toast(failed?'복구가 완전하지 않아요. 작업을 멈추고 백업을 보관해 주세요.':'복원 실패 · 이전 상태를 유지했어요. 파일과 저장 공간을 확인해 주세요.');
+    return false;
+  }finally{document.body.inert=oldInert;}
+  state.afterMemo?.(); HUB.paintHead();
+  {
     const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
     if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
     if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
     toast(parts.join(' · '));
     closeSheet();
     if(data.bible) setTimeout(()=>location.reload(), 2600);
-  } catch(e){ toast('가져오는 중 문제가 생겼어요: '+e.message); }
+    return true;
+  }
 }
 function exportTXT(){
   const L=[...RECS].sort((a,b) => b.date.localeCompare(a.date) || a.cat.localeCompare(b.cat));
@@ -6082,7 +6220,7 @@ let _db=null; const db=async()=>_db||(_db=await idbOpen());
 async function idbGet(k){const d=await db();return new Promise((res,rej)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 async function idbSet(k,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
 async function idbDel(k){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){toast(HUB.en?'Save failed. Check storage.':'저장하지 못했어요. 저장 공간을 확인해 주세요.',5000);return false;}}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 
 let BASE=null, BIBLE=null;
@@ -6563,7 +6701,7 @@ async function playNext(){
 /* ───────── 묵상 메모 ───────── */
 async function loadMemo(k){ return (await idbGet('memo:'+k))||{text:'',clips:[],t:Date.now()}; }
 async function saveMemo(k,m){
-  m.t=Date.now(); await idbSet('memo:'+k,m);
+  m.t=Date.now(); try{await idbSet('memo:'+k,m)}catch(e){toast(TT('묵상을 저장하지 못했어요. 저장 공간을 확인해 주세요.','Memo save failed. Check storage.'),5000);throw e}
   const has=m.text.trim()||m.clips.length;
   if(has) MEMOS[k]={p:m.text.trim().replace(/\s+/g,' ').slice(0,80),n:m.clips.length}; else delete MEMOS[k];
   LS.set('mv-memos',MEMOS);
@@ -8061,7 +8199,7 @@ function inkLive(pred){   // 긋는 중인 줄: 이것만 다시 그려서 펜�
   inkPath(inkLx,C.c,C.w,C.t,pts,C.o); }
 /* 저장 · 불러오기 */
 const inkSaveT={};
-function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>{}); },300); }
+function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>toast(TT('필기를 저장하지 못했어요','Failed to save handwriting'),5000)); },300); }
 async function inkLoadView(){
   const cks=new Set([...vr.querySelectorAll('.v[data-k]')].map(v=>inkCk(v.dataset.k)));
   for(const ck of [...INKS.keys()]) if(!cks.has(ck)) INKS.delete(ck);
@@ -9578,10 +9716,21 @@ async function loadEmbedded(){
 (async()=>{
   needBible(); updateTitle();
   try{ BASE=await loadEmbedded(); }catch(e){ toast('성경 본문을 열지 못했어요: '+e.message,6000); return; }
-  if(!RECS_ALL){ // 예전 버전 녹음 → 기본 한글 성경 녹음으로 옮기기
-    RECS_ALL={}; const old=LS.get('mv-recs',{});
-    for(const k of Object.keys(old)){ try{ const r=await idbGet('rec:'+k); if(r){ await idbSet(recKey(k,'krv'),r); await idbDel('rec:'+k); (RECS_ALL.krv||(RECS_ALL.krv={}))[k]=1; } }catch(e){} }
-    LS.set('mv-recs2',RECS_ALL);
+  // 이전 녹음은 새 본문과 색인 저장이 끝난 뒤에만 정리한다.
+  RECS_ALL=RECS_ALL||{};
+  const legacy=LS.get('mv-recs',{});
+  for(const k of Object.keys(legacy)){
+    try{
+      const key=recKey(k,'krv'),src='rec:'+k;
+      const old=await idbGet(src);
+      if(!old)continue;
+      const current=await idbGet(key);
+      if(!current)await idbSet(key,old);
+      (RECS_ALL.krv||(RECS_ALL.krv={}))[k]=1;
+      if(!LS.set('mv-recs2',RECS_ALL))break;
+      // 같은 키에 이미 다른 녹음이 있을 수 있으므로 덮어쓰거나 삭제하지 않는다.
+      if(!current)await idbDel(src);
+    }catch(e){toast(TT('이전 녹음을 보존했어요. 다음 실행 때 다시 확인해요.','Original recording retained. Will retry.'),5000);}
   }
   if(!TRS.some(t=>t.id==='ben')){   // 방글라 IRV는 앱 기본에서 뺐어요 — 따로 설치해 써요
     if(TRID==='ben'){ TRID='krv'; LS.set('mv-tr','krv'); } if(PARS.includes('ben')){ PARS=PARS.filter(x=>x!=='ben'); LS.set('mv-pars',PARS); } idbDel('tr:ben').catch(()=>{}); }
@@ -9688,22 +9837,27 @@ HUB.bible={
     for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase|cmt):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
-  async importData(B){
+  async importData(B,state){
+    const old={READ,VMK,CHX,RECS_ALL,BMS,TRS,MEMOS};
+    const next=JSON.parse(JSON.stringify(old));
+    state.undo.push(()=>{({READ,VMK,CHX,RECS_ALL,BMS,TRS,MEMOS}=old)});
+    ({READ,VMK,CHX,RECS_ALL,BMS,TRS,MEMOS}=next);
+    state.db=await db();
     const J=s=>{try{return JSON.parse(s);}catch(e){return null;}}, ls=B.ls||{};
-    const rd=J(ls['mv-read']); if(rd) for(const c in rd) READ[c]=Object.assign(READ[c]||{},rd[c]); LS.set('mv-read',READ);
-    const mk=J(ls['mv-vmk']); if(mk&&typeof mk==='object'){ for(const k in mk) if(!VMK[k]||(mk[k].t||0)>(VMK[k].t||0)) VMK[k]=mk[k]; LS.set('mv-vmk',VMK); }
-    const cx=J(ls['mv-chx']); if(cx&&typeof cx==='object'){ for(const k in cx) if(!(k in CHX)) CHX[k]=cx[k]; LS.set('mv-chx',CHX); }
-    const rc=J(ls['mv-recs2']); RECS_ALL=RECS_ALL||{}; if(rc) for(const t in rc) RECS_ALL[t]=Object.assign(RECS_ALL[t]||{},rc[t]); LS.set('mv-recs2',RECS_ALL);
+    const rd=J(ls['mv-read']); if(rd) for(const c in rd) READ[c]=Object.assign(READ[c]||{},rd[c]); state.save('mv-read',READ);
+    const mk=J(ls['mv-vmk']); if(mk&&typeof mk==='object'){ for(const k in mk) if(!VMK[k]||(mk[k].t||0)>(VMK[k].t||0)) VMK[k]=mk[k]; state.save('mv-vmk',VMK); }
+    const cx=J(ls['mv-chx']); if(cx&&typeof cx==='object'){ for(const k in cx) if(!(k in CHX)) CHX[k]=cx[k]; state.save('mv-chx',CHX); }
+    const rc=J(ls['mv-recs2']); RECS_ALL=RECS_ALL||{}; if(rc) for(const t in rc) RECS_ALL[t]=Object.assign(RECS_ALL[t]||{},rc[t]); state.save('mv-recs2',RECS_ALL);
 
-    const bm=J(ls['mv-bms']); if(Array.isArray(bm)){ for(const m of bm) if(m&&BOOKS[m.b]&&!BMS.some(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0))) BMS.push(m); bmSave(); }
-    const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); LS.set('mv-trs',TRS);
+    const bm=J(ls['mv-bms']); if(Array.isArray(bm)){ for(const m of bm) if(m&&BOOKS[m.b]&&!BMS.some(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0))) BMS.push(m); state.save('mv-bms',BMS); }
+    const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); state.save('mv-trs',TRS);
     { const cl=cmtList(), add=J(ls['mv-cmts'])||[];          // 주석: 목록도 함께 (예전 백업은 목록이 없어 이름 없이 되살려요)
       for(const c of add) if(c&&c.id&&!cl.some(x=>x.id===c.id)) cl.push(c);
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
-      LS.set('mv-cmts',cl); }
-    { const my=J(ls['mv-mycmt']); if(Array.isArray(my)){ const L=myCmt(); for(const x of my){ if(!x||!x.id) continue; const i=L.findIndex(y=>y.id===x.id); if(i<0) L.push(x); else if((x.u||0)>(L[i].u||0)) L[i]=x; } mySave(L); } }
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+      state.save('mv-cmts',cl); }
+    { const my=J(ls['mv-mycmt']); if(Array.isArray(my)){ const L=myCmt(); for(const x of my){ if(!x||!x.id) continue; const i=L.findIndex(y=>y.id===x.id); if(i<0) L.push(x); else if((x.u||0)>(L[i].u||0)) L[i]=x; } state.save('mv-mycmt',L); } }
+    for(const k of ['mv-cmp','mv-pars','mv-planview','mv-mdhint','mv-mdread','mv-vmka','mv-vmkuc','mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) state.write(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
       if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
@@ -9713,9 +9867,9 @@ HUB.bible={
       }
       if(k.startsWith('ink:')){ const cur=await idbGet(k); if(cur && (cur.t||0) >= (v.t||0)) continue; }   // 펜 · 형광펜: 더 최근 쪽을 남김
       if(v&&v._blob){ const blob=await (await fetch(v.blob)).blob(); v={...v,blob}; delete v._blob; }
-      await idbSet(k,v);
+      state.previous.push(['kv',k,await idbGet(k)]);state.kv.push(['kv',k,v]);
     }
-    LS.set('mv-memos',MEMOS);
+    state.save('mv-memos',MEMOS);
     return (B.kv||[]).length;
   }
 };
@@ -10176,18 +10330,24 @@ const RAW2=`1A1|예수님의 신성|요1:1,14|태초에 말씀이 계시니라 �
 const B1=RAW2.split('\n').map((l,i)=>{const[k,t,r,x,e]=l.split('|');return{i:100+i,c:k[0],code:k.slice(0,2)+'-'+k.slice(2),t,r,x,e:e||'',sr:'180'}});
 const B0=RAW.split('\n').map((l,i)=>{const[c,t,r,x,e]=l.split('|');return{i,c:c[0],code:c[0]+'-'+c[1],t,r,x,e,sr:'60'}});
 let U=[];try{U=JSON.parse(localStorage.getItem('u61')||'[]')}catch(e){}
-const su=()=>{try{localStorage.setItem('u61',JSON.stringify(U));return true}catch(e){return false}};   // 저장 공간이 가득 차면 false
+let memoWarned=false;
+function warnMemoStorage(){
+  if(memoWarned)return;
+  memoWarned=true;
+  setTimeout(()=>{alert(HUB.en?'Memorization data could not be saved. Check device storage.':'암송 기록을 저장하지 못했어요. 저장 공간을 확인해 주세요.');memoWarned=false},0);
+}
+const su=()=>{try{localStorage.setItem('u61',JSON.stringify(U));return true}catch(e){warnMemoStorage();return false}};   // 저장 공간이 가득 차면 false
 const V=[];
 const CAT={A:'새로운 삶',B:'그리스도를 전파함',C:'하나님을 의뢰함',D:'그리스도 제자의 자격',E:'그리스도를 닮아감',uM:'내 구절',1:'하나님을 알아감',2:'사랑 안에서 자라감',3:'믿음 안에서 자라감',4:'승리 안에서 행함',5:'그리스도를 증거함'};
 let CN={};try{CN=JSON.parse(localStorage.getItem('c61')||'{}')}catch(e){}
-const sc0=()=>{try{localStorage.setItem('c61',JSON.stringify(CN))}catch(e){}};
+const sc0=()=>{try{localStorage.setItem('c61',JSON.stringify(CN))}catch(e){warnMemoStorage()}};
 const cl=c=>c[0]=='u'?c.slice(1):c;const cn=c=>cl(c)+' '+(CN[c]||CAT[c]||'');
 const cats=()=>[...new Set(V.filter(v=>v.sr==S.sr).map(v=>v.c))];
 const SEC={'1A':'예수 그리스도','1B':'성령','1C':'하나님','2A':'사랑으로 말함','2B':'사랑으로 대함','2C':'사랑으로 행함','3A':'약속','3B':'말씀','3C':'믿음','4A':'승리','4B':'순결','4C':'기도','5A':'전도','5B':'변명','5C':'그리스도 안에 있는 신자의 위치'};
 const sec=v=>SEC[v.code.slice(0,2)]||'';
 const hr=v=>`<div class="ref"><span class="w h" onclick="this.classList.toggle('h')">${v.r}</span></div>`;
 let M={};try{M=JSON.parse(localStorage.getItem('m61')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('m61',JSON.stringify(M))}catch(e){}};
+const save=()=>{try{localStorage.setItem('m61',JSON.stringify(M))}catch(e){warnMemoStorage()}};
 let S={show:false,hr:false,mode:'card',cat:'*',only:false,shuf:false,dir:0,pct:40,seed:1,pos:0,rev:false,rs:false,lang:2};
 const hs=n=>(n*2654435761)%4093;
 function deck(){if(S.due)return dueL();if(S.pl){const P=HUB.mmPlan&&HUB.mmPlan(ptd());return P?P.vs.map(x=>V.find(v=>v.i==x.i)).filter(Boolean):[]}let d=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(!S.only||!M[v.i]));if(S.shuf)d.sort((a,b)=>hs(a.i+S.seed)-hs(b.i+S.seed));return d}
@@ -10222,13 +10382,13 @@ document.getElementById('memoApp').innerHTML=h;
 if(S.pk){const pk=document.querySelector('#appMemo .pks'),row=document.querySelector('#appMemo .srrow');if(pk&&row){const t=Math.max(10,Math.round(row.getBoundingClientRect().bottom+6));pk.style.marginTop=t+'px';pk.style.maxHeight=`calc(100dvh - ${t+14}px)`}}   // 60 · 180 · 내 구절 단추 바로 아래로 펼쳐요
 if(n&&d[S.pos])try{localStorage.setItem('last61',JSON.stringify({sr:S.sr,i:d[S.pos].i}))}catch(e){}}
 let X={};try{X=JSON.parse(localStorage.getItem('x61')||'{}')}catch(e){}
-const sx=()=>{try{localStorage.setItem('x61',JSON.stringify(X))}catch(e){}};
+const sx=()=>{try{localStorage.setItem('x61',JSON.stringify(X))}catch(e){warnMemoStorage()}};
 let H={};try{H=JSON.parse(localStorage.getItem('h61')||'{}')}catch(e){}
-const sh=()=>{try{localStorage.setItem('h61',JSON.stringify(H))}catch(e){}};
+const sh=()=>{try{localStorage.setItem('h61',JSON.stringify(H))}catch(e){warnMemoStorage()}};
 let E={};try{E=JSON.parse(localStorage.getItem('e61')||'{}')}catch(e){}
-const se=()=>{try{localStorage.setItem('e61',JSON.stringify(E))}catch(e){}};
+const se=()=>{try{localStorage.setItem('e61',JSON.stringify(E))}catch(e){warnMemoStorage()}};
 let N={};try{N=JSON.parse(localStorage.getItem('n61')||'{}')}catch(e){}
-const sn=()=>{try{localStorage.setItem('n61',JSON.stringify(N))}catch(e){}};
+const sn=()=>{try{localStorage.setItem('n61',JSON.stringify(N))}catch(e){warnMemoStorage()}};
 function rb(){V.length=0;B0.concat(B1).forEach(v=>V.push(Object.assign({r0:v.r,t0:v.t},v)));U.forEach(u=>{const c=/^u/.test(u.c)?u.c:'u'+u.c;V.push(Object.assign({r0:u.r,t0:u.t},u,{sr:'U',c,code:cl(c)+'★'}))})}
 function rb2(){rb();V.forEach(v=>{if(H[v.i]){v.r=H[v.i].r||v.r;v.t=H[v.i].t||v.t}})}
 const TA='width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box;';
@@ -10285,7 +10445,7 @@ function plRow(){const P=HUB.mmPlan&&HUB.mmPlan(ptd()),st=HUB.memo.stats(),dn=st
    '외웠어요'를 누른 구절만 일정에 들어가요. 🙂 기억해요 → 간격이 1·3·7·14·30·60·120일로 늘고, 😕 다시 → 내일 다시. */
 const MINT=[1,3,7,14,30,60,120];
 let MRV={};const mrvLoad=()=>{try{MRV=JSON.parse(localStorage.getItem('rv61')||'{}')||{}}catch(e){MRV={}}};mrvLoad();
-const msrv=()=>{try{localStorage.setItem('rv61',JSON.stringify(MRV))}catch(e){}};
+const msrv=()=>{try{localStorage.setItem('rv61',JSON.stringify(MRV))}catch(e){warnMemoStorage()}};
 const mtd=o=>{const d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const mdd=x=>Math.round((new Date(x+'T00:00')-new Date(mtd(0)+'T00:00'))/864e5);
 const mrl=n=>n<=0?PT('오늘','today'):n==1?PT('내일','tomorrow'):PT(n+'일 뒤','in '+n+' days');
@@ -10519,16 +10679,44 @@ HUB.memo={
   delNote(i,k){if(!N[i])return;N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()},
   stats(){const o={};for(const sr of ['60','180','U']){const L=V.filter(v=>v.sr==sr);o[sr]={n:L.length,d:L.filter(v=>M[v.i]).length}}return o},
   exportData(){const ls={};for(const k of MEMO_KEYS){const v=localStorage.getItem(k);if(v!=null)ls[k]=v}return {app:'memorize60',ls}},
-  importData(d){const ls=(d&&d.ls)||{},J=s=>{try{return JSON.parse(s)}catch(e){return null}};
-    const mg=(k,o)=>{const x=J(ls[k]);if(x&&typeof x=='object')Object.assign(o,x)};
-    mg('m61',M);mg('x61',X);mg('h61',H);mg('e61',E);mg('c61',CN);
-    const n=J(ls['n61']);if(n)for(const i in n){const a=N[i]||(N[i]=[]);for(const e of n[i])if(!a.some(z=>z.d==e.d&&z.s==e.s))a.push(e)}
-    const u=J(ls['u61']);if(Array.isArray(u))for(const x of u)if(!U.some(y=>y.r==x.r&&y.x==x.x)){if(U.some(y=>y.i==x.i))x.i=Math.max(999,...U.map(y=>y.i))+1;U.push(x)}
-    const rv=J(ls['rv61']);if(rv&&typeof rv=='object')for(const i in rv)if(!MRV[i]||(rv[i].d||'')>(MRV[i].d||''))MRV[i]=rv[i];syncR();msrv();
-    const w=J(ls['w61']);if(w&&typeof w=='object'){for(const k in w)MW[k]=Object.assign(MW[k]||{},w[k]);try{localStorage.setItem('w61',JSON.stringify(MW))}catch(e){}}
-    if(ls['vs61']!=null&&localStorage.getItem('vs61')==null)localStorage.setItem('vs61',ls['vs61']);
-    if(ls['bg61']!=null&&localStorage.getItem('bg61')==null)localStorage.setItem('bg61',ls['bg61']);
-    save();sx();sh();se();sc0();su();sn();rb2();ab();R()}
+  importData(d,state){
+    const old={M,X,H,E,CN,U,N,MRV,MW};
+    const fields={M:'m61',X:'x61',H:'h61',E:'e61',CN:'c61',U:'u61',N:'n61',MRV:'rv61',MW:'w61'};
+    const next={};
+    for(const [field,key] of Object.entries(fields))
+      next[field]=JSON.parse(localStorage.getItem(key)|| (field==='U'?'[]':'{}'));
+    const read=k=>JSON.parse(d.ls?.[k]||'null');
+    const ids=new Map();
+    let max=next.U.reduce((m,x)=>Math.max(m,+x.i),999);
+    for(const item of read('u61')||[]){
+      let dest=next.U.find(x=>x.r===item.r&&x.x===item.x);
+      if(!dest){
+        dest={...item};
+        if(next.U.some(x=>x.i==item.i))dest.i=++max;
+        max=Math.max(max,+dest.i);next.U.push(dest);
+      }
+      ids.set(String(item.i),dest.i);
+    }
+    const remap=o=>Object.fromEntries(Object.entries(o||{}).map(([i,v])=>[ids.get(i)??i,v]));
+    for(const k of ['M','X','H','E'])Object.assign(next[k],remap(read(fields[k])));
+    Object.assign(next.CN,read('c61')||{});
+    for(const [i,notes] of Object.entries(remap(read('n61')))){
+      const a=next.N[i]||(next.N[i]=[]);
+      for(const e of notes)if(!a.some(z=>z.d===e.d&&z.s===e.s))a.push(e);
+    }
+    for(const [i,v] of Object.entries(remap(read('rv61'))))
+      if(!next.MRV[i]||(v.d||'')>(next.MRV[i].d||''))next.MRV[i]=v;
+    for(const [k,v] of Object.entries(read('w61')||{}))
+      next.MW[k]=Object.assign(next.MW[k]||{},remap(v));
+    for(const k of ['vs61','bg61'])if(d.ls?.[k]!=null&&localStorage.getItem(k)==null)state.write(k,d.ls[k]);
+    state.undo.push(()=>{({M,X,H,E,CN,U,N,MRV,MW}=old);rb2();ab();R()});
+    ({M,X,H,E,CN,U,N,MRV,MW}=next);
+    rb2();
+    let count=0;
+    for(const v of V)if(M[v.i]&&!MRV[v.i])MRV[v.i]={n:0,due:mtd(1+(count++%7))};
+    for(const [field,key] of Object.entries(fields))state.save(key,next[field]);
+    state.afterMemo=()=>{ab();R()};
+  }
 };
 S.pct=100;if(HUB.en)S.lang=1;try{Object.assign(S,JSON.parse(localStorage.getItem('eye61')||'{}'))}catch(e){}
 try{const l=localStorage.getItem('mv-memolang');if(l!=null&&/^[012]$/.test(l))S.lang=+l}catch(e){}

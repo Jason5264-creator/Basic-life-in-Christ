@@ -1,0 +1,19 @@
+# 데이터 호환성 기준 2.3.249
+|위치|보존 기준|
+|---|---|
+|IndexedDB basic-note v2|records의 id, cat, sub, date, f, created, updated와 audios/photos ID 배열을 유지한다. audios 및 photos 저장소의 같은 ID에 실제 Blob이 있다.|
+|IndexedDB malsseum-viewer v1 / kv|memo:와 ink:는 수정 시각 t가 최신인 자료를 유지한다. rec:역본:키와 mv-recs2 색인이 일치해야 한다. 기존 rec:키와 mv-recs 이전 실패 시 원본 보존을 검사한다.|
+|localStorage bn-*|bn-deleted는 ID별 삭제 시각이다. 삭제 시각이 updated 이상이면 삭제가 우선한다. bn-calmemo의 날짜별 t/a/h/u, bn-gp의 list/del, bn-money의 tx/del/예산·목표를 보존한다.|
+|localStorage mv-*|mv-read, mv-bms, mv-vmk, mv-memos, mv-mycmt, mv-plan, mv-pos, mv-cmp, mv-pars 등은 내용과 화면 상태를 구분해 대조한다. MV_KEYS와 importData 양쪽을 확인한다.|
+|암송|u61 사용자 항목의 i와 m61 상태, rv61 일정, n61 노트, w61 본문 등의 연결을 유지한다. x61/h61/e61/c61/bg61/vs61도 백업 대상이다. 같은 ID의 다른 구절을 병합할 때 연결 키를 함께 변환해야 한다.|
+
+## 일반 백업과 자료 백업
+basic-note v3 JSON은 exported, records, audios, photos, deleted, bible, memo, cal, gp, money, profile을 담는다. 첨부는 data URL로, 성경 Blob은 _blob 표시와 함께 직렬화한다. bible은 malsseum-viewer의 ls 및 kv 쌍 목록, memo는 memorize60의 ls 문자열 맵이다.
+
+일반 백업은 tr/hym/dic/wd/orig/mhc/ekbase/cmt 접두 자료를 제외한다. 가져온 역본·찬송가·사전·원전 분해·주석은 basic-life-files.json이 든 별도 자료 ZIP도 보존한다. 일반 JSON에는 개인 기록이 평문으로 들어가므로 실제 파일을 공유하거나 테스트에 사용하지 않는다.
+
+## 검증 원칙
+내보낸 시각을 제외하고 표본 원본과 복원 후 재출력 값을 비교한다. 키의 존재만으로 통과 처리하지 않는다. 부분 실패 시 원래 기록·삭제 이력·첨부 모두 보존되어야 한다. 여러 저장소에 걸친 쓰기에는 별도 복구 설계가 필요하다.
+
+## Phase 2-B
+일반 백업 버전 3과 DB 구조를 유지한다. 암송 u61 병합은 r·x가 같은 항목을 재사용하고 다른 항목의 번호 충돌 시 새 번호에 m61/x61/h61/e61/n61/rv61/w61 연결을 옮긴다. mv-cmp 등 설정은 기존 값이 없을 때만 가져온다. mv-mdhint의 on/off/auto는 JSON이 아닌 원래 문자열을 그대로 읽는다. 구형 rec:키 녹음은 새 본문·목록 저장 후 정리하고 대상이 이미 있으면 원본을 남긴다.
