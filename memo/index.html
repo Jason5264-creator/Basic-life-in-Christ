@@ -208,6 +208,96 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 <div id="memoApp"></div>
 </div>
 <script>
+// BEGIN generated src/shared/common.js
+// 두 앱의 공통 계산 함수. DOM과 사용자 저장소에 접근하지 않는다.
+const BLCommon = (() => {
+  'use strict';
+
+  // ISO UTC로 변환하면 현지 자정 전후에 읽기 날짜가 바뀔 수 있다.
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join('-');
+  const today = () => ymd(new Date());
+
+  function reviewDate(offset) {
+    const day = new Date();
+    day.setDate(day.getDate() + (offset || 0));
+    return ymd(day);
+  }
+
+  function daysFromToday(date) {
+    const midnight = value => new Date(value + 'T00:00');
+    return Math.round((midnight(date) - midnight(reviewDate(0))) / 86400000);
+  }
+
+  // 각 호출부의 기존 따옴표 처리와 null 표시를 그대로 유지한다.
+  const text = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const quoted = value => text(value).replace(/"/g, '&quot;');
+  const bibleText = value => quoted(value ?? '');
+  const noteText = value => bibleText(value).replace(/'/g, '&#39;');
+
+  // 공백으로 나눈 원래 단어의 위치를 보존해 결과 화면에 색을 표시한다.
+  const numbers = {zero:'0', one:'1', two:'2', three:'3', four:'4', five:'5', six:'6',
+    seven:'7', eight:'8', nine:'9', ten:'10', eleven:'11', twelve:'12'};
+
+  function characters(sentence) {
+    const words = sentence.split(/\s+/).filter(Boolean);
+    const chars = [];
+    words.forEach((word, index) => {
+      const lower = word.toLowerCase().replace(/[’']/g, '');
+      const token = numbers[lower.replace(/[^a-z]/g, '')] || lower;
+      for (const ch of token.replace(/[^0-9a-z가-힣ㄱ-ㆎ]/g, '')) chars.push([ch, index]);
+    });
+    return {words, chars: chars.slice(0, 800)};
+  }
+
+  function counts(side, matched) {
+    const totals = side.words.map(() => [0, 0]);
+    side.chars.forEach(([, index], i) => {
+      totals[index][0] += matched[i];
+      totals[index][1]++;
+    });
+    return totals;
+  }
+
+  function compareSpeech(target, heard) {
+    const left = characters(target), right = characters(heard);
+    const a = left.chars, b = right.chars;
+    const n = a.length, m = b.length;
+    // 최장 공통 부분 수열. 동점일 때 원문부터 건너뛰는 기존 규칙을 유지한다.
+    const lengths = Array.from({length:n + 1}, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        lengths[i][j] = a[i][0] === b[j][0]
+          ? lengths[i + 1][j + 1] + 1
+          : Math.max(lengths[i + 1][j], lengths[i][j + 1]);
+      }
+    }
+    const ma = new Uint8Array(n), mb = new Uint8Array(m);
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i][0] === b[j][0]) {
+        ma[i++] = 1;
+        mb[j++] = 1;
+      } else if (lengths[i + 1][j] >= lengths[i][j + 1]) i++;
+      else j++;
+    }
+    const tw = counts(left, ma).map(([good, total], k) =>
+      [left.words[k], !total || good / total >= .8 ? 'ok' : good / total >= .4 ? 'pt' : 'no']);
+    const hw = counts(right, mb).map(([good, total], k) =>
+      [right.words[k], total && good / total < .5 ? 'x' : '']);
+    return {
+      tw, hw,
+      sc: n ? Math.round(100 * lengths[0][0] / n) : 0,
+      nm: tw.filter(([, status]) => status === 'no').length,
+      np: tw.filter(([, status]) => status === 'pt').length
+    };
+  }
+
+  return Object.freeze({pad, ymd, today, reviewDate, daysFromToday,
+    text, quoted, bibleText, noteText, compareSpeech});
+})();
+// END generated src/shared/common.js
+
 // BL recovery start — both offline entry points carry this identical bootstrap.
 window.BLRestore=(()=>{
   const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
@@ -677,7 +767,7 @@ const sn=()=>{try{localStorage.setItem('n61',JSON.stringify(N))}catch(e){}};
 function rb(){V.length=0;B0.concat(B1).forEach(v=>V.push(Object.assign({r0:v.r,t0:v.t},v)));U.forEach(u=>{const c=/^u/.test(u.c)?u.c:'u'+u.c;V.push(Object.assign({r0:u.r,t0:u.t},u,{sr:'U',c,code:cl(c)+'★'}))})}
 function rb2(){rb();V.forEach(v=>{if(H[v.i]){v.r=H[v.i].r||v.r;v.t=H[v.i].t||v.t}})}
 const TA='width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box;';
-const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const he = BLCommon.quoted;
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> ${T('추가 메뉴','More menu')} ${S.mn?'▴':'▾'}</button>`}
@@ -764,8 +854,8 @@ function tg(i){if(M[i]){delete M[i];delete RV[i]}else{M[i]=1;if(!RV[i])RV[i]={n:
 const INT=[1,3,7,14,30,60,120];
 let RV={};try{RV=JSON.parse(localStorage.getItem('rv61')||'{}')||{}}catch(e){}
 const srv=()=>{try{localStorage.setItem('rv61',JSON.stringify(RV))}catch(e){}};
-const td=o=>{const d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const dd=s=>Math.round((new Date(s+'T00:00')-new Date(td(0)+'T00:00'))/864e5);
+const td = BLCommon.reviewDate;
+const dd = BLCommon.daysFromToday;
 const rl=n=>n<=0?T('오늘','today'):n==1?T('내일','tomorrow'):T(n+'일 뒤','in '+n+' days');
 const md=s=>{const[y,m,d]=s.split('-').map(Number);return HUB.en?new Date(y,m-1,d).toLocaleDateString('en',{month:'short',day:'numeric'}):m+'월 '+d+'일'};
 /* 외운 구절과 일정 맞추기: 외운 표시가 없어진 구절은 빼고, 일정이 없는 외운 구절은 다음 7일에 나눠 넣어요 */
@@ -1191,18 +1281,7 @@ function vcFinish(){if(VC.st!='listen'||VC.fin)return;VC.fin=1;clearInterval(VC.
 function vcDone(){if(VC.st!='listen')return;vcStop(1);VC.fin=0;const h=vcHeard();
   VC.res=h?vcCmp(vcTxt(VC.v),h):null;VC.st='result';vcBeep(660,2);vcDraw()}
 /* 글자 맞추기: 띄어쓰기 · 문장부호는 빼고, 영어는 소문자 · 숫자 낱말로 맞춰요 */
-const VNUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12'};
-const vcN=w=>{w=w.toLowerCase().replace(/[’']/g,'');return (VNUM[w.replace(/[^a-z]/g,'')]||w).replace(/[^0-9a-z가-힣ㄱ-ㆎ]/g,'')};
-function vcChars(s){const W=s.split(/\s+/).filter(Boolean),c=[];W.forEach((w,k)=>{for(const ch of vcN(w))c.push([ch,k])});return{W,c}}
-function vcCmp(t,h){const A=vcChars(t),H=vcChars(h),a=A.c.slice(0,800),b=H.c.slice(0,800),n=a.length,m=b.length;
-  const D=[];for(let i=0;i<=n;i++)D.push(new Uint16Array(m+1));
-  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=a[i][0]==b[j][0]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
-  const ma=new Uint8Array(n),mb=new Uint8Array(m);let i=0,j=0;
-  while(i<n&&j<m){if(a[i][0]==b[j][0]){ma[i]=mb[j]=1;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
-  const tw=A.W.map(()=>[0,0]),hw=H.W.map(()=>[0,0]);a.forEach((x,k)=>{tw[x[1]][1]++;tw[x[1]][0]+=ma[k]});b.forEach((x,k)=>{hw[x[1]][1]++;hw[x[1]][0]+=mb[k]});
-  const st=([g,n])=>!n?'ok':g/n>=.8?'ok':g/n>=.4?'pt':'no';
-  return{tw:A.W.map((w,k)=>[w,st(tw[k])]),hw:H.W.map((w,k)=>[w,hw[k][1]&&hw[k][0]/hw[k][1]<.5?'x':'']),
-    sc:n?Math.round(100*ma.reduce((s,x)=>s+x,0)/n):0,nm:A.W.filter((w,k)=>st(tw[k])=='no').length,np:A.W.filter((w,k)=>st(tw[k])=='pt').length}}
+function vcCmp(target,heard){return BLCommon.compareSpeech(target,heard)}
 function vcLive(){const e=document.getElementById('vcLive');if(e)e.textContent=vcHeard()||'…'}
 function vcErr(k){return k=='not-allowed'||k=='service-not-allowed'?T('마이크 사용이 막혀 있어요. 주소창 옆 🔒(또는 ⋮ › 설정 › 사이트 설정 › 마이크)에서 이 사이트의 마이크를 <b>허용</b>한 뒤 다시 해 보세요. 아이폰은 설정 › Safari › 마이크에서 허용해요.','The microphone is blocked. Allow the microphone for this site (🔒 next to the address bar, or ⋮ › Settings › Site settings › Microphone), then try again. On iPhone: Settings › Safari › Microphone.')
   :k=='audio-capture'?T('마이크를 찾지 못했어요. 마이크가 연결돼 있는지, 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요.','No microphone was found. Check that one is connected and not being used by another app.')

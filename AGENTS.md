@@ -5,3 +5,6 @@
 - 실제 개인 백업, 사용자 프로필, 비밀키를 저장소·로그·테스트에 넣지 않는다. 외부 자료는 출처와 이용 조건을 확인한다.
 - 변경에 따라 FEATURE_LIST.md, DATA_SCHEMA.md, TEST_PLAN.md와 해당 기능 문서를 갱신한다. 독립 암송 앱과 본 앱을 함께 검사한다.
 - 운영판 롤백과 사용자 데이터 복구는 별개다. 기존 README의 main 반영 안내는 배포 승인으로 간주하지 않는다.
+
+## Phase 2-C.1
+공통 함수는 src/shared/common.js만 편집하고 node scripts/sync-common.cjs로 두 HTML을 갱신한다. 생성 구역을 직접 수정하지 않는다. node tests/common.cjs와 두 브라우저의 기본·확장 검사를 실행한다.

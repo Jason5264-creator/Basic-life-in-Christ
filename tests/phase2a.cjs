@@ -2,6 +2,7 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
+require('node:child_process').execFileSync(process.execPath,['scripts/sync-common.cjs','--check'],{cwd:root});
 const read=n=>fs.readFileSync(path.join(root,n));
 const prefix='/Basic-life-in-Christ/';
 const findings=[],errors=[];
@@ -12,7 +13,7 @@ function check(label,ok){
 // Only the loopback response exposes the closed-over functions. No production file is edited.
 const html=read('index.html').toString().replace('const FB_KINDS=', 'window.qaZip={fbRestore,fbSave,loadFflate,idbGet,idbDel};const FB_KINDS=').replace('HUB.note = {',
  'window.qa={buildBackup,importJSON,ready:()=>!!DB && Array.isArray(RECS)}; HUB.note = {');
-const served=html.replace("function downloadBlob(b,name){","function downloadBlob(b,name){window.savedQA=b;return;");
+const served=html.replace('Object.assign(window,{vcBtn,','Object.assign(window,{vcCmp,vcBtn,').replace("function downloadBlob(b,name){","function downloadBlob(b,name){window.savedQA=b;return;");
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://localhost').pathname.slice(prefix.length);
  const file=name===''?'index.html':name==='memo/'?'memo/index.html':name;
@@ -206,6 +207,15 @@ async function run(){
  await c.evaluate(async()=>{await caches.open('other-app')});
  await ctx.setOffline(true);
  await c.reload();await ready(c);await m.reload();
+ for(const app of [c,m]){
+   const result=await app.evaluate(()=>({
+     score:vcCmp('하나 one','하나 1').sc,
+     due:typeof mtd==='function'?mdd(mtd(7)):dd(td(7)),
+     text:he('<QA> &')
+   }));
+   assert.deepEqual(result,{score:100,due:7,text:'&lt;QA&gt; &amp;'});
+ }
+ console.log('PASS 오프라인 공통 함수 연결');
  assert.ok(await m.locator('script').count()>0);
  console.log('PASS 메인 및 암송 앱 오프라인 재시작');
  await ctx.setOffline(false);
