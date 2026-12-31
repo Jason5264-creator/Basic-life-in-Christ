@@ -36,15 +36,6 @@ function render(file, modules) {
     if(i<0||j<=i||i!==next.lastIndexOf(start)||j!==next.lastIndexOf(end)||!css||/<\/style/i.test(css))throw Error('Invalid style block');
     next=next.slice(0,i+start.length)+'\n'+css+'\n'+next.slice(j);
   }
-  if(file==='index.html'){
-    for(const id of ['notes','reader','workspace']){
-      const begin='// BEGIN integrated '+id, end='// END integrated '+id;
-      const a=next.indexOf(begin),b=next.indexOf(end);
-      const js=read('preview/'+id+'.js').trimEnd().replace('/* THEME */',()=>JSON.stringify(read('preview/theme.css')));
-      if(a<0||b<=a||next.lastIndexOf(begin)!==a||next.lastIndexOf(end)!==b||js.toLowerCase().includes('</script'))throw Error(id);
-      next=next.slice(0,a+begin.length)+'\n'+js+'\n'+next.slice(b);
-    }
-  }
   const scripts=[...next.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   new Script(scripts.map(s=>s[1]).join('\n;'),{filename:file});
   return {file,html,next};
