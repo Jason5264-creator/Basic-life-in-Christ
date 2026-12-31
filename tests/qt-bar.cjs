@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const date=await p.evaluate(()=>new Date().toLocaleDateString('sv-SE'));
  await p.route('**/*',r=>{
    const u=r.request().url();
-   if(u===url)return r.fulfill({body:require('fs').readFileSync('index.html','utf8').replace('HUB.note = {',`HUB.seedQT=()=>saveRec({...newRec('word','med',today()),f:{qt:1,ref:'기존 구절',verse:'기존 본문'}});HUB.note = {`),contentType:'text/html; charset=utf-8'});
+   if(u===url)return r.fulfill({body:require('fs').readFileSync('index.html','utf8').replace('HUB.bible={','HUB.testRedraw=rerenderKeep; HUB.bible={').replace('HUB.note = {',`HUB.seedQT=()=>saveRec({...newRec('word','med',today()),f:{qt:1,ref:'기존 구절',verse:'기존 본문'}});HUB.note = {`),contentType:'text/html; charset=utf-8'});
    if(u.includes('daily-bible-plan.json'))return r.fulfill({json:{days:{[date]:{book:'요한복음',range:'3:16-18'}}}});
    return r.abort();
  });
@@ -24,13 +24,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const bar=p.locator('#qtReadingBar');
  await bar.waitFor();
  assert.match(await bar.innerText(),/요한복음 3:16-18/);
+ await p.evaluate(()=>HUB.testRedraw());
+ assert.equal(await bar.count(),1,'QT bar after same-chapter redraw');
  for(const width of [360,768,1280]){
    await p.setViewportSize({width,height:760});
    assert(await bar.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
  }
  await bar.getByRole('button',{name:'QT 안내 닫기'}).click();
  assert.equal(await bar.count(),0);
+ await p.evaluate(()=>HUB.testRedraw());
+ assert.equal(await bar.count(),0);
  await open();
+ await open();
+ assert.equal(await bar.count(),1);
  await p.evaluate(()=>HUB.bible.open('요한복음 4:1'));
  assert.equal(await bar.count(),0);
  await open();
