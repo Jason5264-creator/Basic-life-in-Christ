@@ -22,7 +22,7 @@ function aiQPaint(){
 function openAiPick(keys){
   AIK=keys; const en=HUB.en;
   $('#aiPickTitle').textContent=`🤖 ${en?'Ask AI':'AI에게 묻기'} · ${selRef(keys)}`;
-  const row=(id,name,note)=>`<button class="trp" data-ai="${id}"><span class="ck"></span><span>${name}<small>${note}</small></span></button>`;
+  const row=(id,ic,name,note)=>`<button class="trp" data-ai="${id}"><span class="ck aiic" aria-hidden="true">${ic}</span><span>${name}<small>${note}</small></span></button>`;
   // 피클 AI: 폰에서 질문 .txt 파일을 보내기 화면으로 보낼 수 있는지 (피클은 웹페이지가 없어요)
   const pkShare=(()=>{ try{ return !HUB.DESK && !!navigator.share && !!(navigator.canShare && navigator.canShare({files:[new File([''],'q.txt',{type:'text/plain'})]})); }catch(e){ return false; } })();
   $('#aiPickBody').innerHTML=`<p class="note" style="margin:4px 2px 8px">${en?'Opens the AI with a question about the meaning and the original-language words of this passage. The question is also copied, so you can paste it if needed. Pickle AI has no website — it copies the question, or on a phone shares it as a .txt file.':'이 본문의 뜻과 원어(히브리어 · 헬라어)를 묻는 질문이 담긴 채로 AI가 열려요. 질문은 복사도 되어 있어서, 비어 있으면 붙여 넣으면 돼요. 피클 AI는 웹페이지가 없어서 질문을 복사하거나, 폰에서는 .txt 파일로 보내기 화면에 띄워요.'}</p>`
@@ -30,12 +30,12 @@ function openAiPick(keys){
       <div class="aiqb" hidden><p class="note" style="margin:6px 2px">${en?'Write what you want to ask. The passage you picked always goes in front of it. Your question is saved and used for every passage until you go back to the default.':'AI에게 묻고 싶은 것을 적으세요. 고른 본문은 늘 질문 앞에 함께 들어가요. 적은 질문은 저장되어, 기본 질문으로 되돌릴 때까지 모든 구절에 쓰여요.'}</p>
       <textarea id="aiQt" rows="6" placeholder="${en?'e.g. Explain this passage to a 10-year-old.':'예) 이 본문을 초등학생도 알아듣게 설명해 주세요.'}"></textarea>
       <div class="aiqrow"><button class="aiqrs" data-aiq="reset">↺ ${en?'Back to the default question':'기본 질문으로 되돌리기'}</button></div></div></div>`
-    +row('claude','Claude',en?'claude.ai':'claude.ai에서 열기')
-    +row('chatgpt','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')
-    +row('gemini','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')
-    +row('pickle',en?'Pickle AI':'피클 AI',pkShare?(en?'copies the question + shares a .txt file — pick Pickle':'질문을 복사하고 .txt 파일을 보내기 화면에 띄워요 — 피클을 골라요'):HUB.DESK?(en?'copies the question — paste it into the Pickle app (Mac · Windows)':'질문을 복사해요 — 피클 앱(맥 · 윈도우)에 붙여 넣어요'):(en?'copies the question — paste it into the Pickle app':'질문을 복사해요 — 피클 앱에 붙여 넣어요'))
-    +(navigator.share?row('share',en?'📤 Share to another app':'📤 다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):'')
-    +row('copy',en?'📋 Copy the question only':'📋 질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요')
+    +row('claude','✨','Claude',en?'claude.ai':'claude.ai에서 열기')
+    +row('chatgpt','💬','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')
+    +row('gemini','✦','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')
+    +row('pickle','🥒',en?'Pickle AI':'피클 AI',pkShare?(en?'copies the question + shares a .txt file — pick Pickle':'질문을 복사하고 .txt 파일을 보내기 화면에 띄워요 — 피클을 골라요'):HUB.DESK?(en?'copies the question — paste it into the Pickle app (Mac · Windows)':'질문을 복사해요 — 피클 앱(맥 · 윈도우)에 붙여 넣어요'):(en?'copies the question — paste it into the Pickle app':'질문을 복사해요 — 피클 앱에 붙여 넣어요'))
+    +(navigator.share?row('share','📤',en?'Share to another app':'다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):'')
+    +row('copy','📋',en?'Copy the question only':'질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요')
     ;
   $('#aiQt').value=aiMine()||aiAsk(keys); aiQPaint();
   $('#aiPick').classList.remove('hidden'); history.pushState({vai:1},'');

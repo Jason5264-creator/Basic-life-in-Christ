@@ -1657,6 +1657,153 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #appBible #qtReadingBar span{flex:1;min-width:0;overflow-wrap:anywhere}
 #appBible #qtReadingBar button{flex:none;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;font:inherit}
 #appBible #qtReadingBar button:last-child{border:0;background:transparent;font-size:21px;min-width:40px}
+
+/* ===== v2.3.256 UX 개선 · 다크모드 · 홈 맞춤 설정 ===== */
+#appBible main{padding-bottom:calc(225px + var(--badge))}
+#appBible #dock{bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 56px);padding:20px 14px 7px;background:linear-gradient(to top,var(--bg) 52%,color-mix(in srgb,var(--bg) 86%,transparent) 78%,transparent)}
+#appBible #dockHint{background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+#appBible .trp .ck.aiic{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,var(--paper));display:grid;place-items:center;font-size:15px;line-height:1}
+#wheelPop .wps:focus-visible path,#wheelPop .wpc:focus-visible{outline:none;stroke:#2f6db5;stroke-width:6}
+
+/* 홈 화면 맞춤 설정 & 초보자 안내 */
+#appNote .homeob{background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 8%,var(--card)),var(--card));border:1.5px solid color-mix(in srgb,var(--navy) 22%,var(--line));border-radius:18px;padding:14px 15px;margin:0 0 14px}
+#appNote .homeob .hobh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#appNote .homeob .hobt{font-weight:800;font-size:15px;color:var(--navy)}
+#appNote .homeob .hobx{border:0;background:none;color:var(--mut);font-size:16px;padding:2px 6px;cursor:pointer}
+#appNote .homeob .hobg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#appNote .homeob .hobg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+#appNote .homeob .hobg button b{font-size:13px}#appNote .homeob .hobg button small{font-size:11px;color:var(--mut);line-height:1.25}
+#appNote .homeob .hobg button.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--card));color:var(--navy)}
+#appNote .hmfoot{display:flex;gap:8px;margin-top:4px;margin-bottom:8px}
+#appNote .hmfoot button{flex:1;font-size:13.5px;padding:10px 8px}
+#appNote .hmcfg .hmrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:7px}
+#appNote .hmcfg .hmrow.off{opacity:.55}
+#appNote .hmcfg .hminfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#appNote .hmcfg .hminfo b{font-size:14.5px}#appNote .hmcfg .hminfo small{font-size:12px;color:var(--mut)}
+#appNote .hmcfg .hmord{display:flex;gap:4px;flex:none}
+#appNote .hmcfg .hmord button{width:30px;height:30px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;font-weight:700;cursor:pointer;padding:0}
+#appNote .hmcfg .hmord button:disabled{opacity:.3;cursor:default}
+#appNote .hmcfg .hmtog{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:none}
+#appNote .hmcfg .hmtog.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#appNote .stbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--navy) 6%,var(--bg));border:1px solid var(--line);font-size:13px}
+#appNote .strow{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+#appNote .stbar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 8px;display:flex}
+#appNote .stbar i{display:block;height:100%}
+
+/* ===== 통합 다크 모드 (노트 · 성경 · 암송 · 모달) ===== */
+html.light-forced body.app-memo{background:#faf8f4}
+html.light-forced #appMemo{--bg:#faf8f4;--fg:#222;--mut:#7a766c;--card:#fff;--line:#e4dfd5;--ac:#2f6f5e;--acf:#fff}
+html.light-forced.fc #appMemo{--ac:var(--frame)}
+html.dark{color-scheme:dark}
+html.dark body.app-note{background:#12161c}
+html.dark body.app-bible{background:#161513}
+html.dark body.app-memo{background:#15171a}
+html.dark #bgPic{opacity:.14;filter:saturate(.65)}
+html.dark body.app-bible #bgPic::after{background:rgba(20,19,17,.82)}
+html.dark.thm body,html.dark.thm #appNote,html.dark.thm #appBible,html.dark.thm #appMemo{background:transparent!important}
+html.dark.thm body.app-note{background:#12161c!important}
+html.dark.thm body.app-bible{background:#161513!important}
+html.dark.thm body.app-memo,html.dark.thm body.app-memo #appMemo{background:#15171a!important}
+
+/* #appNote 다크 모드 */
+html.dark #appNote{--bg:#12161c;--card:#1b2028;--ink:#e9e7e2;--mut:#9aa1ae;--line:#2d3440;--soft:#232934}
+html.dark #appNote header{background:color-mix(in srgb,var(--navy) 78%,#0a0d12);border-bottom:1px solid rgba(255,255,255,.08)}
+html.dark #appNote nav{background:rgba(22,26,34,.92);border-top:1px solid rgba(255,255,255,.08);border-bottom-color:rgba(255,255,255,.06)}
+html.dark #appNote nav button.on{color:#9dc4f0}
+html.dark #appNote nav button.on>span{background:rgba(157,196,240,.16)}
+html.dark #appNote nav button.apsw{color:#e7bc74}
+html.dark #appNote nav button.apsw>span{background:linear-gradient(135deg,#3b3020,#4e3e26)}
+html.dark #appNote nav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.dark #appNote nav .navsep,html.dark #appBible nav.tabs .navsep,html.dark #appMemo #memoNav .navsep{border-color:rgba(255,255,255,.18)}
+html.dark #appNote .card,html.dark #appNote .item,html.dark #appNote .qtbar,html.dark #appNote .libbar,html.dark #appNote .sharecard,html.dark #appNote .guide details,html.dark #appNote #topdrop .tdbox,html.dark #appNote .calymp{background:var(--card);border-color:var(--line);color:var(--ink)}
+html.dark #appNote .btn,html.dark #appNote .chip,html.dark #appNote .search,html.dark #appNote .caltg,html.dark #appNote .calnav button,html.dark #appNote .calyy button,html.dark #appNote .calmg button,html.dark #appNote .calmb button,html.dark #appNote .mnedit .mnseg button,html.dark #appNote .mnedit .mnsel,html.dark #appNote .mnset input,html.dark #appNote .mnedit input,html.dark #appNote .mntr .mtro button,html.dark #appNote .lib .litem .lb button,html.dark #appNote .mmv .mmrevnav button,html.dark #appNote .mmeye button,html.dark #appNote .mmv .mevbtns button,html.dark #appNote .qtbar .qtb button{background:#232934;border-color:#343c4b;color:var(--ink)}
+html.dark #appNote .btn.primary,html.dark #appNote .chip.on,html.dark #appNote .caltg.on i,html.dark #appNote .calmg button.on,html.dark #appNote .mmeye button.on,html.dark #appNote .lib .litem .lb button.ko{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+html.dark #appNote .qtbar .qtb button.qtmain{background:#2a7365;border-color:#2a7365;color:#fff}
+html.dark #appNote .chip.done{background:#232934;color:color-mix(in srgb,var(--c) 75%,#fff)}
+html.dark #appNote input,html.dark #appNote textarea,html.dark #appNote select{background:#181d25;color:var(--ink);border-color:#343c4b}
+html.dark #appNote .item .s{color:#b7bdc9}
+html.dark #appNote .ebody .f,html.dark #appNote .ebody label.f{color:#c9cfda}
+html.dark #appNote .iconbtn.dark{color:#9dc4f0}
+html.dark #appNote .tgreet .tgnav button,html.dark #appNote #main.tday .weekcard .wknav{background:#232934;color:#d6dce6}
+html.dark #appNote #main.tday .btn:not(.primary),html.dark #appNote #main.tday .mmv .mevbtns button,html.dark #appNote #main.tday .qtbar .qtb button:not(.qtmain){background:#252c38;color:#e6ebf3;border-color:#343e50}
+html.dark #appNote #main.tday .btn.gpnew{background:#1f342f;color:#8ad9c2;border-color:#2f574c}
+html.dark #appNote #main.tday .mmv .mevtabs button.on{background:#2c3545;color:#dbe8fa}
+html.dark #appNote #main.tday .hero .hfire{background:linear-gradient(140deg,#3b2b1d,#52361f)}
+html.dark #appNote .homeob{background:linear-gradient(135deg,#1d2533,#1b2028);border-color:#34435c}
+html.dark #appNote .homeob .hobt{color:#b7d3f6}
+html.dark #appNote .homeob .hobg button{background:#232934;border-color:#343c4b;color:#e9e7e2}
+html.dark #appNote .homeob .hobg button.on{border-color:#7fb0e8;background:#24334a;color:#d7e8ff}
+html.dark #appNote #main.tday .mstat>div{background:color-mix(in srgb,var(--c) 18%,#1b2028)}
+html.dark #appNote #main.tday .mstat span{color:color-mix(in srgb,var(--c) 55%,#d5dbe6)}
+html.dark #appNote #main.tday .dot,html.dark #appNote .dot{background:#2a303c}
+html.dark #appNote .mmv.morning{background:linear-gradient(170deg,#26241f,#2d271e)}
+html.dark #appNote .mmv.evening{background:linear-gradient(170deg,#1c2330,#232c3d)}
+html.dark #appNote .mmhead,html.dark #appNote .mmv .mmtag{color:#9dc4f0}
+html.dark #appNote .mmv .w.h{background:rgba(157,196,240,.24)}
+html.dark #appNote .mev.morning{background:linear-gradient(160deg,#3d3020 0%,#2f2318 55%,#241b12 100%);color:#f3e7d3}
+html.dark #appNote .mev.morning .mevtabs{background:rgba(255,255,255,.12)}
+html.dark #appNote .mev.morning .mevtabs button.on{background:#f3e7d3;color:#3d2b16}
+html.dark #appNote .mev.morning .mevbtns button{background:rgba(255,255,255,.14);color:#f3e7d3}
+html.dark #appNote .bplan{background:#1d2532;border-color:#2f3c50}
+html.dark #appNote .calg .cc{background:#1b2028;border-color:#2c3340;color:var(--ink)}
+html.dark #appNote .calg .cc.today{border-color:#7fb0e8}
+html.dark #appNote .calg .cc.sel{background:#30291a;border-color:#c9962e}
+html.dark #appNote .calg .cc.red b,html.dark #appNote .calg .cw.sun,html.dark #appNote .calday .cdl.hol{color:#f07b73}
+html.dark #appNote .calg .cc.sat b,html.dark #appNote .calg .cw.sat{color:#79b0f2}
+html.dark #appNote .calrec{background:#1c2330;border-color:#2d384b}
+html.dark #appNote .calrec .cri{background:#232934;border-color:#323b4a;color:var(--ink)}
+html.dark #appNote .calmn,html.dark #appNote .mnptot{background:#27231b;border-color:#443b29}
+html.dark #appNote .mngive{background:#272038;color:#cdb9f3}
+html.dark #appNote .mngive small,html.dark #appNote .mngoal small,html.dark #appNote .mngoal .mgy{color:#b6a2de}
+html.dark #appNote .mnsg{background:#1c2533;border-color:#2e3d54}
+html.dark #appNote .mnsg.done{background:#1a2b26;border-color:#2b4a40}
+html.dark #appNote .mnbar{background:#2b313c}
+html.dark #appNote .bkbar{background:#2b2318;border-color:#5a4427}
+html.dark #appNote .bkbar .bkt b{color:#f0bc7c}
+html.dark #appNote .bkbar .bkt span{color:#cbbba4}
+html.dark #appNote .bkbar .bkb button.later{background:#232934;color:#f0bc7c;border-color:#5a4427}
+html.dark #appNote .guide .tip{background:#2c271a;color:#e8dcb8}
+html.dark #appNote .guide .warn{background:#341f20;color:#f2a6a6}
+html.dark #appNote .sharecard .shurl{background:#232934;color:#9dc4f0}
+html.dark #appNote .caltg i{background:#2c3340;color:#b2bac7}
+html.dark #appNote #recPop .rpbox,html.dark #instAsk .ia{background:#1b2028;color:#e9e7e2}
+html.dark #instAsk p{color:#a8b0be}
+html.dark #instAsk .s{background:#272e3a;color:#c9d8ec}
+html.dark #wheelPop .wpbox{background:#1d222b;color:#e9e7e2}
+html.dark #wheelPop .wptit{color:#e8c584}
+html.dark #wheelPop .wpsub,html.dark #wheelPop .wpfoot{color:#9ca4b3}
+html.dark #wheelPop .wps path{fill:color-mix(in srgb,var(--c) 24%,#1d222b);stroke:#1d222b}
+html.dark #wheelPop .wps:hover path,html.dark #wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 38%,#1d222b)}
+html.dark #wheelPop .wps.on path{fill:var(--c)}
+html.dark #wheelPop .wpn{fill:color-mix(in srgb,var(--c) 55%,#fff)}
+html.dark #wheelPop .wpgp{background:#1f302c;border-color:#4fa38b;color:#8ad9c2}
+html.dark #calDraw .cdbox{background:#1d222b;color:#e9e7e2}
+html.dark #calDraw .cdt button:not(.pc),html.dark #calDraw .cdb button{background:#252c38;border-color:#3a4354;color:#e9e7e2}
+html.dark #calDraw .cdt button.on:not(.pc),html.dark #calDraw .cdb .save{background:#2f5fa8;border-color:#2f5fa8;color:#fff}
+
+/* #appBible 다크 모드 */
+html.dark #appBible{--bg:#161513;--paper:#201e1b;--ink:#ece7de;--faint:#bfb6a8;--muted:#9c9284;--accent:#e0a462;--accent2:#a8723a;--line:#332f29;--ok:#6fb069;--red:#e06a58}
+html.dark #appBible header{background:rgba(22,21,19,.95);border-bottom-color:var(--line)}
+html.dark #appBible nav.tabs{background:rgba(28,26,23,.92);border-top-color:rgba(255,255,255,.08)}
+html.dark #appBible nav.tabs button.apsw{color:#9dc4f0}
+html.dark #appBible nav.tabs button.apsw b{background:linear-gradient(135deg,#253449,#1d293b)}
+html.dark #appBible nav.tabs button.apsw em{background:#201e1b;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.dark #appBible .cmpbar{background:rgba(224,164,98,.13)}
+html.dark #appBible #dock button{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+html.dark #appBible #inkLay{mix-blend-mode:screen}
+html.dark #appBible .modal .sheet,html.dark #appBible .card,html.dark #appBible .trp,html.dark #appBible .orw,html.dark #appBible .ordet{background:var(--paper);border-color:var(--line);color:var(--ink)}
+html.dark #appBible input,html.dark #appBible textarea,html.dark #appBible select{background:#181714;color:var(--ink);border-color:var(--line)}
+html.dark #appBible .v.sel,html.dark #appBible .v.hit{background:rgba(224,164,98,.18)}
+
+/* #appMemo 다크 모드 (사용자 수동/자동 설정 연동) */
+html.dark #appMemo{--bg:#15171a;--fg:#ece9e2;--mut:#9a968c;--card:#212326;--line:#363a3e;--ac:#6fc2a8;--acf:#10201b}
+html.dark #appMemo #memoNav{background:rgba(22,26,34,.92);border-top-color:rgba(255,255,255,.08);--line:#2d3440;--mut:#9aa1ae}
+html.dark #appMemo #memoNav button.on{color:#9dc4f0}
+html.dark #appMemo #memoNav button.on>span{background:rgba(157,196,240,.16)}
+html.dark #appMemo #memoNav button.apsw{color:#e7bc74}
+html.dark #appMemo #memoNav button.apsw>span{background:linear-gradient(135deg,#3b3020,#4e3e26)}
+html.dark #appMemo #memoNav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.dark #mVoice .no{color:#ff8a80}html.dark #mVoice .vchd u{color:#ffab70}
 /* END generated src/styles/main.css */
 </style>
 </head>
@@ -1692,11 +1839,20 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 @keyframes spIn{to{opacity:1;transform:none}}
 @keyframes spUp{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash .spbg i,#splash .spl::after{animation:none!important}#splash .spbar{display:none}}
+html.dark #splash{background:#12161e;color:#e8ecf4}
+html.dark #splash .spv{background:rgba(28,34,46,.72);color:#eef1f7;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 30px -12px rgba(0,0,0,.6)}
+html.dark #splash .spl{background:linear-gradient(160deg,rgba(36,44,58,.96),rgba(24,30,42,.82));box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 50px -18px rgba(0,0,0,.65)}
+html.dark #splash .spt{color:#f0f3f8}
+html.dark #splash .sps{background:rgba(255,255,255,.08);color:#aeb8ca}
+html.dark #splash .spsk{color:rgba(232,236,244,.58)}
+html.dark #splash .spbar{background:rgba(255,255,255,.12)}
 </style>
 <div id="splash" data-noi18n hidden><div class="spbg"><i></i><i></i><i></i></div><div class="spin"><p class="spv" id="spV" hidden></p><div class="spl" id="spL"><img src="icons/logo.png" alt=""></div><div class="spt" id="spT"></div><div class="sph"></div><div class="sps" id="spS"></div></div><div class="spsk"><span id="spK"></span><span class="spbar"><i id="spB"></i></span></div></div>
 <script>
-(function(){ var el=document.getElementById('splash'), L=localStorage, pv=null, en=false;
+(function(){ var el=document.getElementById('splash'), L=localStorage, pv=null, en=false, eatUntil=0;
   try{ en=(L.getItem('hub-lang')||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en'))==='en'; pv=JSON.parse(L.getItem('hub-promise')||'null'); }catch(e){}
+  try{ var dm=L.getItem('hub-dark')||'light'; if(dm==='dark'||(dm==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.classList.add('dark'); else if(dm==='light') document.documentElement.classList.add('light-forced'); }catch(e){}
+  document.addEventListener('click',function(e){ if(Date.now()<eatUntil){ e.preventDefault(); e.stopPropagation(); } },true);
   window.HUB_SPLASH=function(force){ var T=document.getElementById('spT'), V=document.getElementById('spV'), n='', lg='';
     try{ n=(L.getItem('hub-name')||'').trim(); pv=JSON.parse(L.getItem('hub-promise')||'null'); }catch(e){}
     var esc=function(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
@@ -1707,9 +1863,9 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
     if(has){ V.textContent=pv.t.trim(); if(pv.r){ var c=document.createElement('cite'); c.textContent=pv.r; V.appendChild(c); } V.hidden=false; } else V.hidden=true;
     // 애니메이션 다시 시작(미리보기)
     el.classList.remove('out'); el.hidden=false; el.querySelectorAll('.spv,.spl,.spt,.sph,.sps,.spsk').forEach(function(x){ x.style.animation='none'; x.offsetHeight; x.style.animation=''; });
-    var done=false, close=function(){ if(done) return; done=true; el.classList.add('out'); setTimeout(function(){ el.hidden=true; },650); };
+    var done=false, close=function(e){ if(e){ e.preventDefault(); e.stopPropagation(); eatUntil=Date.now()+400; } if(done) return; done=true; el.classList.add('out'); setTimeout(function(){ el.hidden=true; },650); };
     var ms=has?3600:1700, B=document.getElementById('spB'); if(B){ B.style.animation='none'; B.offsetHeight; B.style.animation='spBar '+ms+'ms linear forwards'; }
-    el.onclick=close; setTimeout(close, ms); };
+    el.onpointerdown=close; el.onclick=close; setTimeout(function(){ close(); }, ms); };
   var first=true; try{ first=!sessionStorage.getItem('hub-splashed'); sessionStorage.setItem('hub-splashed','1'); }catch(e){}
   var off=false; try{ off=L.getItem('hub-splash')==='0'; }catch(e){}
   if(first&&!off) window.HUB_SPLASH(); })();
@@ -2489,8 +2645,14 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.255',
+  version:'2.3.256',
   cur:null, pos:{},
+  darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
+  isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
+  setDark(m){ m=['light','dark','auto'].includes(m)?m:'light'; try{ localStorage.setItem('hub-dark', m); }catch(e){} HUB.paintDark(); },
+  paintDark(){ const el=document.documentElement, m=HUB.darkMode(), dk=HUB.isDark();
+    el.classList.toggle('dark', dk); el.classList.toggle('light-forced', m==='light');
+    const mt=document.querySelector('meta[name=theme-color]'); if(mt && HUB.cur) mt.content=HUB.tc(HUB.cur); },
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
       if(this.s && this.s.getAudioTracks().some(t=>t.readyState==='live')) return this.s;
@@ -2545,7 +2707,7 @@ window.HUB = {
     el.classList.toggle('fc', fr!=='navy'); el.dataset.frame=fr; el.style.setProperty('--frame', HUB.frameColor());
     el.classList.toggle('uf', uf[0]!=='sys'); el.style.setProperty('--ufont', uf[2]); HUB.loadUFont(uf);
     const m=document.querySelector('meta[name=theme-color]'); if(m && HUB.cur && HUB.cur!=='bible') m.content=HUB.tc(HUB.cur); },
-  tc(n){ return n==='bible' ? '#f6f2ea' : (HUB.frame()!=='navy' ? HUB.frameColor() : (n==='memo' ? '#2f6f5e' : '#1f3a5f')); },
+  tc(n){ if(HUB.isDark()) return n==='bible' ? '#161513' : n==='memo' ? '#15171a' : '#12161c'; return n==='bible' ? '#f6f2ea' : (HUB.frame()!=='navy' ? HUB.frameColor() : (n==='memo' ? '#2f6f5e' : '#1f3a5f')); },
   bg(){ let v='ivory'; try{ v=localStorage.getItem('hub-bg')||'ivory'; }catch(e){} return HUB.BGS.some(b=>b[0]===v)?v:'ivory'; },
   setBg(id){ try{ localStorage.setItem('hub-bg', id); }catch(e){} const b=HUB.BGS.find(x=>x[0]===id)||HUB.BGS[0]; document.documentElement.style.setProperty('--userbg', b[2]); },
   full(){ try{ return localStorage.getItem('hub-full')==='1'; }catch(e){ return false; } },
@@ -2581,7 +2743,8 @@ HUB.applyUpdate = async () => {
   location.reload();
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
-HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg()); HUB.paintTheme(); HUB.paintLook();
+HUB.setZoom(HUB.zoom()); HUB.setBg(HUB.bg()); HUB.paintTheme(); HUB.paintLook(); HUB.paintDark();
+try{ matchMedia('(prefers-color-scheme:dark)').addEventListener('change', ()=>{ if(HUB.darkMode()==='auto') HUB.paintDark(); }); }catch(e){}
 addEventListener('pointerup', ()=>{ if(HUB.full()) HUB.goFull(); }, true);
 HUB.DESK=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints>1 && /Mac/.test(navigator.platform));
 HUB.micErrHTML=function(k){ const TT=(a,b)=>HUB.en?b:a, DESK=HUB.DESK;   // 음성 인식이 안 될 때: 이유와 고치는 법 (컴퓨터 · 폰)
@@ -3608,7 +3771,7 @@ function libHTML(){
   <div class="ebody guide lib">
   ${cur ? `<div class="lsea" style="--sc:${LIB[cur.key].color}"><div class="t">${LIB[cur.key].icon} ${HUB.en?'Now: '+HUB.t(LIB[cur.key].name):`지금은 ${LIB[cur.key].name}이에요`}</div><div class="d">${LIB[cur.key].desc}<br>${mdK(cur.from)} ~ ${mdK(cur.to)}</div></div>` : ''}
   <p class="small mut" style="margin:4px 2px 12px">${HUB.en?'Links to the original texts of great sermons and Christian classics. (Internet needed)':'유명한 설교와 신앙 고전의 영어 원문으로 연결돼요. 한국어로 읽으려면 크롬의 <b>번역</b> 기능을 쓰세요. (인터넷 필요)'}</p>
-  ${sec('📜','스펄전 『아침과 저녁』', fmtDate(d), verseHTML(d,true) + libItem([`『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상`,'Morning and Evening','스펄전 · 매일 아침 · 저녁','날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집', SPG(d)]) + libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
+  ${sec('📜', HUB.en?'Spurgeon · Morning and Evening':'스펄전 『아침과 저녁』', fmtDate(d), verseHTML(d,true) + libItem([`『아침과 저녁』 ${d===today()?'오늘':fmtDate(d)}의 묵상`,'Morning and Evening','스펄전 · 매일 아침 · 저녁','날마다 아침과 저녁에 한 편씩 읽는 스펄전의 대표 묵상집', SPG(d)]) + libItem([`${d===today()?'오늘':fmtDate(d)}의 설교`,'Spurgeon at the Metropolitan Tabernacle: 365 Sermons','스펄전 · 매일 1편','스펄전의 메트로폴리탄 태버너클 설교를 날마다 한 편씩 읽을 수 있어요', SP365(d)]), true)}
   ${order.map(k => sec(LIB[k].icon, LIB[k].name+' 묵상', range(k), LIB[k].items.map(libItem).join(''), cur && cur.key===k, cur && cur.key===k)).join('')}
   ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
   ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
@@ -3621,7 +3784,7 @@ function openLib(){ LIBOPEN=true; openSheet(libHTML(), ()=>{ LIBOPEN=false; }); 
 /* 묵상 서재가 열려 있으면 (아침 · 저녁 탭, 날짜를 바꿀 때) 그 자리에서 다시 그려요 */
 function libRe(){ const sh=$('#sheet'); if(!LIBOPEN || !sh || sh.classList.contains('hidden')) return; const y=sh.scrollTop, op=[...sh.querySelectorAll('details')].map(x=>x.open); sh.innerHTML=libHTML(); sh.querySelectorAll('details').forEach((x,i)=>{ if(op[i]!=null) x.open=op[i]; }); sh.scrollTop=y; }
 /* 스펄전 『아침과 저녁』(1865·1869, 공유 저작물) 날마다의 본문 — 1월 1일부터 12월 31일(2월 29일 포함) 366일 · 아침/저녁 */
-const SPG_REFS = '여호수아 5:12/아가 1:4|골로새서 4:2/이사야 41:1|이사야 49:8/누가복음 3:4|베드로후서 3:18/창세기 42:8|창세기 1:4/창세기 1:4|베드로전서 5:7/에스겔 33:22|빌립보서 1:21/아가 4:12|출애굽기 28:38/아가 1:2|예레미야 31:33/시편 100:2|디모데후서 4:8/욥기 19:26|누가복음 8:13/누가복음 22:32|고린도전서 3:23/욥기 36:2|열왕기상 22:48/열왕기하 6:6|이사야 63:1/마태복음 14:30|사무엘하 7:25/시편 109:4|이사야 41:14/다니엘 9:26|요한계시록 14:1/사무엘하 11:2|히브리서 4:9/누가복음 24:27|아가 3:1/누가복음 24:45|창세기 4:2/시편 119:37|로마서 11:26/사사기 15:18|에스겔 15:2/욥기 1:9|시편 89:19/아가 1:4|시편 91:3/누가복음 10:40|이사야 63:7/로마서 3:31|마태복음 6:26/누가복음 2:18|요한복음 1:16/누가복음 2:19|골로새서 1:28/누가복음 2:20|고린도후서 4:18/창세기 8:11|사무엘하 5:24/에베소서 1:11|예레미야 23:6/사무엘하 18:23|시편 138:5/사무엘하 1:26|히브리서 9:22/역대상 4:22|로마서 8:12/아가 1:7|호세아 3:1/여호수아 20:3|요한일서 4:14/마태복음 11:25|에베소서 6:18/야고보서 5:16|미가 2:10/요한계시록 11:12|마태복음 1:21/마태복음 1:21|사무엘하 5:23/누가복음 11:4|빌립보서 4:12/이사야 44:22|사도행전 4:13/요한계시록 2:4|고린도후서 1:5/요한복음 14:16|요한일서 3:1/로마서 8:1|열왕기하 25:30/누가복음 8:47|베드로후서 3:18/시편 45:8|빌립보서 4:11/느헤미야 9:20|창세기 25:11/에스겔 35:10|욥기 10:2/누가복음 15:18|에스겔 36:37/요한복음 1:41|고린도후서 7:6/마태복음 4:1|히브리서 13:5/사도행전 8:30|창세기 49:24/나훔 1:3|히브리서 13:5/마가복음 10:21|에스겔 34:26/스가랴 1:12|마태복음 3:7/요나 1:3|요나 2:9/레위기 13:13|시편 91:9/미가 5:2|시편 62:5/열왕기상 17:16|예레미야 31:3/고린도전서 2:12|아가 4:16/베드로전서 2:7|사무엘상 13:20/에베소서 3:8|이사야 48:10/마태복음 3:16|고린도후서 12:9/시편 36:8|데살로니가전서 5:6/시편 35:3|요한복음 3:7/잠언 18:12|마가복음 11:22/시편 118:8|사도행전 14:22/창세기 35:18|아가 5:16/요한복음 15:4|시편 30:6/욥기 14:1|로마서 7:13/이사야 62:12|마태복음 5:43/사무엘상 30:13|열왕기하 7:3/창세기 8:9|고린도전서 10:12/시편 39:1|디모데후서 2:1/역대하 31:21|시편 39:12/시편 19:13|갈라디아서 2:10/마태복음 5:9|갈라디아서 3:26/요한복음 15:9|로마서 4:20/룻기 2:14|아가 2:8/에베소서 5:25|요한복음 16:32/욥기 38:31|마태복음 26:39/요한복음 17:24|누가복음 22:44/누가복음 19:40|히브리서 5:7/누가복음 10:21|누가복음 22:48/요한복음 3:13|요한복음 18:8/마가복음 8:38|마태복음 26:56/마태복음 15:27|에베소서 3:19/에스겔 20:41|히브리서 5:8/아가 5:6|이사야 53:12/예레미야애가 3:40|이사야 53:5/사무엘하 21:10|아가 1:2/호세아 10:12|마태복음 27:14/이사야 53:10|요한복음 19:16/이사야 53:6|고린도후서 5:21/이사야 2:3|누가복음 23:26/잠언 15:33|히브리서 13:13/시편 118:12|시편 4:2/시편 51:14|누가복음 23:31/시편 23:4|누가복음 23:27/시편 18:35|누가복음 23:33/사도행전 27:23|시편 22:14/시편 25:18|시편 22:14/느헤미야 3:15|아가 1:13/레위기 1:4|시편 22:7/이사야 3:10|시편 22:1/시편 28:9|베드로전서 1:19/출애굽기 17:12|히브리서 12:24/요한복음 12:21|여호수아 2:21/창세기 32:12|마태복음 27:51/요한계시록 3:14|히브리서 2:14/사무엘상 18:17|욥기 19:25/로마서 8:34|사도행전 5:31/시편 91:5|로마서 8:37/요한계시록 5:6|느헤미야 9:38/아가 2:12|아가 2:10/요한계시록 3:20|고린도전서 11:24/요한계시록 16:15|시편 67:6/시편 10:16|시편 119:49/에스겔 3:7|예레미야 17:17/시편 149:4|민수기 14:2/시편 139:17|아가 5:13/아가 2:1|요한복음 17:15/히브리서 11:13|요한복음 16:33/시편 46:1|예레미야 16:20/베드로전서 1:23|고린도후서 6:16/잠언 16:20|요한일서 4:13/욥기 14:14|마태복음 12:15/요한복음 5:8|요한복음 5:13/욥기 22:21|에베소서 1:3/아가 7:11|고린도전서 15:20/요한복음 1:14|마태복음 28:20/여호수아 1:7|요한복음 14:21/창세기 46:3|시편 30:5/시편 119:57|로마서 8:17/이사야 40:11|사도행전 13:39/히브리서 12:23|디모데전서 6:17/열왕기하 3:16|요한일서 2:6/이사야 41:9|골로새서 2:9/히브리서 12:11|전도서 10:7/열왕기상 19:4|시편 17:7/호세아 11:4|베드로전서 2:3/창세기 42:2|시편 107:7/아가 1:16|시편 138:8/이사야 43:24|시편 66:20/빌립보서 1:27|시편 38:21/누가복음 24:33|시편 55:22/사도행전 14:22|사무엘하 9:13/사무엘하 9:8|로마서 8:30/예레미야애가 3:21|시편 45:7/여호수아 6:26|아가 2:15/로마서 6:6|사무엘하 15:23/시편 103:3|창세기 1:5/이사야 51:3|갈라디아서 5:17/마태복음 19:16|역대상 4:23/빌립보서 2:8|디도서 3:4/디모데전서 3:16|창세기 7:16/요한일서 4:8|욥기 40:4/고린도후서 11:22|시편 97:10/요한계시록 3:19|역대상 5:22/민수기 11:23|시편 126:3/요한복음 5:39|로마서 14:8/요한복음 5:39|요한일서 4:19/시편 76:3|다니엘 5:27/디모데후서 1:9|요한계시록 22:17/잠언 30:8|시편 37:4/다니엘 9:8|창세기 21:6/요한계시록 3:7|요한복음 10:28/시편 27:1|시편 12:1/민수기 21:17|이사야 54:5/아가 5:1|사도행전 2:4/아가 2:16|아모스 9:9/마가복음 1:18|시편 45:2/디모데후서 2:19|스가랴 6:13/히브리서 12:27|호세아 7:8/로마서 8:23|누가복음 11:27/다니엘 3:16|이사야 40:9/창세기 8:9|이사야 14:10/베드로후서 1:4|출애굽기 8:28/고린도전서 7:20|히브리서 12:2/출애굽기 7:12|데살로니가전서 4:14/역대하 32:31|요한복음 17:22/예레미야 32:17|스가랴 14:8/창세기 3:8|시편 33:21/시편 28:1|창세기 41:4/디모데후서 2:12|요한복음 17:17/시편 24:4|로마서 1:7/이사야 26:4|잠언 1:33/욥기 13:23|데살로니가전서 5:25/에스겔 16:6|사사기 16:6/시편 25:5|시편 103:2/창세기 1:4|에베소서 2:19/창세기 1:5|베드로전서 5:10/요엘 1:3|유다서 1:1/디모데후서 4:18|요나 4:9/시편 56:9|출애굽기 20:25/마태복음 28:1|레위기 6:13/마가복음 16:9|출애굽기 16:21/시편 102:13|데살로니가전서 1:4/열왕기상 18:40|민수기 2:31/요엘 2:8|신명기 5:24/마태복음 12:20|에베소서 1:14/예레미야 2:18|이사야 37:22/시편 42:9|예레미야 3:14/요한복음 19:5|오바댜 1:11/요한일서 1:7|출애굽기 14:13/요엘 2:11|창세기 39:12/호세아 5:15|베드로후서 1:5/시편 113:8|베드로후서 1:4/로마서 8:33|시편 73:22/사도행전 10:38|시편 73:23/요한복음 6:37|마가복음 14:72/요한복음 6:37|요한복음 17:23/역대상 9:33|룻기 2:2/시편 65:11|에베소서 1:11/룻기 2:17|요한계시록 21:23/누가복음 8:42|다니엘 11:32/학개 2:17|로마서 8:28/민수기 32:6|이사야 21:11/시편 72:19|아가 1:4/데살로니가전서 2:18|이사야 59:5/마가복음 9:23|요한계시록 21:23/마가복음 16:9|골로새서 3:4/마태복음 9:6|욥기 29:2/데살로니가후서 2:16|시편 97:1/창세기 9:14|시편 104:16/창세기 9:15|시편 92:4/출애굽기 3:7|창세기 24:63/에스겔 36:26|시편 29:2/로마서 8:23|시편 52:8/요한복음 11:4|예레미야 51:51/마가복음 15:23|미가 5:4/시편 31:4|사무엘하 23:1/느헤미야 3:8|잠언 11:25/이사야 45:19|아가 5:8/에베소서 3:8|이사야 65:19/에베소서 3:17|미가 2:13/출애굽기 22:6|아가 2:3/사도행전 8:37|시편 111:9/마가복음 9:15|민수기 14:11/시편 31:5|출애굽기 25:6/이사야 54:1|시편 51:1/민수기 6:4|시편 27:14/예레미야 17:14|이사야 51:5/요한일서 1:7|시편 73:24/시편 62:8|마가복음 1:30/요한복음 4:48|아가 1:7/시편 11:5|마가복음 1:41/레위기 19:36|시편 120:5/욥기 38:16|빌립보서 2:15/갈라디아서 5:18|마가복음 2:4/예레미야 49:23|호세아 14:8/에베소서 1:19|예레미야 33:3/요한계시록 4:4|마가복음 3:13/하박국 1:8|고린도후서 6:17/시편 5:8|나훔 1:2/시편 101:1|시편 84:6/누가복음 15:2|마가복음 4:36/시편 32:5|시편 112:7/시편 148:14|베드로후서 1:4/욥기 7:12|마가복음 9:19/신명기 1:38|갈라디아서 5:25/요한복음 10:27|갈라디아서 5:1/사무엘상 1:27|사사기 7:20/전도서 11:6|예레미야 32:41/시편 26:9|시편 149:2/시편 61:2|에베소서 1:6/마가복음 9:23|에스라 8:22/아가 5:2|로마서 3:26/고린도전서 1:30|스가랴 1:8/스가랴 11:2|신명기 33:29/아가 5:4|시편 33:13/열왕기상 18:43|레위기 13:13/아가 3:4|시편 66:2/전도서 9:4|아가 7:13/시편 84:11|골로새서 1:5/다니엘 10:11|히브리서 1:14/히브리서 2:18|스가랴 14:7/요한일서 2:1|열왕기상 19:8/마가복음 16:16|요한복음 4:14/민수기 12:1|민수기 11:11/이사야 36:5|누가복음 5:4/유다서 1:20|유다서 1:24/마태복음 15:23|유다서 1:24/예레미야 15:21|예레미야애가 3:41/로마서 8:30|시편 119:15/요한복음 14:26|고린도후서 7:10/아가 8:6|빌립보서 3:8/로마서 12:2|말라기 3:2/출애굽기 34:20|요한복음 21:12/시편 36:9|사무엘상 27:1/이사야 40:11|시편 65:11/사무엘상 15:22|고린도전서 3:1/욥기 35:10|에베소서 4:15/이사야 43:6|고린도후서 5:14/누가복음 24:38|호세아 14:4/요한복음 16:15|요한복음 6:67/누가복음 22:46|시편 104:16/요한복음 13:5|요한이서 1:2/룻기 2:3|학개 1:9/전도서 1:7|디모데후서 2:11/이사야 64:6|요한복음 15:19/아가 5:11|마태복음 6:9/누가복음 24:16|시편 9:1/아가 8:13|시편 51:10/호세아 13:5|빌레몬서 1:2/마태복음 24:39|말라기 3:6/시편 119:53|사도행전 9:11/역대하 30:27|고린도후서 12:9/시편 36:9|이사야 54:17/시편 100:4|이사야 44:3/히브리서 9:20|이사야 49:16/사도행전 1:8|골로새서 2:6/마가복음 14:14|골로새서 2:6/이사야 33:16|신명기 33:27/마태복음 10:25|신명기 33:27/시편 47:4|베드로전서 1:7/누가복음 6:12|요한복음 15:4/누가복음 18:1|스바냐 1:5/창세기 29:26|신명기 32:9/시편 68:28|예레미야애가 3:24/이사야 33:17|로마서 11:36/전도서 10:9|아가 4:12/시편 93:2|디도서 3:9/욥기 23:3|예레미야애가 3:58/잠언 30:26|에베소서 4:30/요한복음 12:2|호세아 12:12/빌립보서 3:10|요한일서 1:6/이사야 40:9|이사야 33:21/잠언 24:33|누가복음 4:18/로마서 9:15|전도서 9:10/스가랴 4:10|스가랴 3:1/에베소서 1:7|요한삼서 1:3/에스더 10:3|레위기 19:16/출애굽기 35:8|역대하 25:9/요한계시록 12:7|시편 74:17/시편 107:8|아가 4:7/전도서 1:14|아가 4:7/시편 24:8|사도행전 18:10/로마서 8:23|마태복음 7:7/스가랴 1:20|고린도전서 15:48/요한계시록 1:13|고린도전서 1:28/고린도전서 9:22|요한계시록 3:4/시편 68:10|이사야 30:18/이사야 32:18|데살로니가전서 4:17/사도행전 16:14|데살로니가전서 5:24/골로새서 3:24|하박국 3:6/호세아 5:7|에스라 7:22/이사야 54:12|시편 84:7/갈라디아서 2:20|룻기 1:14/이사야 54:11|마태복음 11:28/이사야 48:8|예레미야 2:2/요한복음 10:9|요엘 2:13/잠언 27:23|잠언 16:33/요한계시록 21:1|예레미야 31:3/마태복음 20:8|사무엘하 23:5/에스겔 16:10|이사야 41:10/신명기 32:5|누가복음 14:10/시편 74:16|고린도후서 8:9/이사야 40:5|이사야 7:14/욥기 1:5|고린도전서 15:45/마태복음 28:20|욥기 8:11/이사야 58:11|갈라디아서 2:20/마태복음 10:34|사무엘상 7:12/마태복음 22:42|전도서 7:8/사무엘하 2:26|요한복음 7:37/예레미야 8:20'.split('|').map(x=>x.split('/'));
+const SPG_REFS = '여호수아 5:12/아가 1:4|골로새서 4:2/이사야 41:1|이사야 49:8/누가복음 3:4|베드로후서 3:18/창세기 42:8|창세기 1:4/창세기 1:4|베드로전서 5:7/에스겔 33:22|빌립보서 1:21/아가 4:12|출애굽기 28:38/아가 1:2|예레미야 31:33/시편 100:2|디모데후서 4:8/욥기 19:26|누가복음 8:13/누가복음 22:32|고린도전서 3:23/욥기 36:2|열왕기상 22:48/열왕기하 6:6|이사야 63:1/마태복음 14:30|사무엘하 7:25/시편 109:4|이사야 41:14/다니엘 9:26|요한계시록 14:1/사무엘하 11:2|히브리서 4:9/누가복음 24:27|아가 3:1/누가복음 24:45|창세기 4:2/시편 119:37|로마서 11:26/사사기 15:18|에스겔 15:2/욥기 1:9|시편 89:19/아가 1:4|시편 91:3/누가복음 10:40|이사야 63:7/로마서 3:31|마태복음 6:26/누가복음 2:18|요한복음 1:16/누가복음 2:19|골로새서 1:28/누가복음 2:20|고린도후서 4:18/창세기 8:11|사무엘하 5:24/에베소서 1:11|예레미야 23:6/사무엘하 18:23|시편 138:5/사무엘하 1:26|히브리서 9:22/역대상 4:22|로마서 8:12/아가 1:7|호세아 3:1/여호수아 20:3|요한일서 4:14/마태복음 11:25|에베소서 6:18/야고보서 5:16|미가 2:10/요한계시록 11:12|마태복음 1:21/마태복음 1:21|사무엘하 5:23/누가복음 11:4|빌립보서 4:12/이사야 44:22|사도행전 4:13/요한계시록 2:4|고린도후서 1:5/요한복음 14:16|요한일서 3:1/로마서 8:1|열왕기하 25:30/누가복음 8:47|베드로후서 3:18/시편 45:8|빌립보서 4:11/느헤미야 9:20|창세기 25:11/에스겔 35:10|욥기 10:2/누가복음 15:18|에스겔 36:37/요한복음 1:41|고린도후서 7:6/마태복음 4:1|히브리서 13:5/사도행전 8:30|창세기 49:24/나훔 1:3|히브리서 13:5/마가복음 10:21|에스겔 34:26/스가랴 1:12|마태복음 3:7/요나 1:3|요나 2:9/레위기 13:13|시편 91:9/미가 5:2|시편 62:5/열왕기상 17:16|예레미야 31:3/고린도전서 2:12|아가 4:16/베드로전서 2:7|사무엘상 13:20/에베소서 3:8|이사야 48:10/마태복음 3:16|고린도후서 12:9/시편 36:8|데살로니가전서 5:6/시편 35:3|요한복음 3:7/잠언 18:12|마가복음 11:22/시편 118:8|사도행전 14:22/창세기 35:18|아가 5:16/요한복음 15:4|시편 30:6/욥기 14:1|로마서 7:13/이사야 62:12|마태복음 5:43/사무엘상 30:13|열왕기하 7:3/창세기 8:9|고린도전서 10:12/시편 39:1|디모데후서 2:1/역대하 31:21|시편 39:12/시편 19:13|갈라디아서 2:10/마태복음 5:9|갈라디아서 3:26/요한복음 15:9|로마서 4:20/룻기 2:14|아가 2:8/에베소서 5:25|요한복음 16:32/욥기 38:31|마태복음 26:39/요한복음 17:24|누가복음 22:44/누가복음 19:40|히브리서 5:7/누가복음 10:21|누가복음 22:48/요한복음 3:13|요한복음 18:8/마가복음 8:38|마태복음 26:56/마태복음 15:27|에베소서 3:19/에스겔 20:41|히브리서 5:8/아가 5:6|이사야 53:12/예레미야애가 3:40|이사야 53:5/사무엘하 21:10|아가 1:2/호세아 10:12|마태복음 27:14/이사야 53:10|요한복음 19:16/이사야 53:6|고린도후서 5:21/이사야 2:3|누가복음 23:26/잠언 15:33|히브리서 13:13/시편 118:12|시편 4:2/시편 51:14|누가복음 23:31/시편 23:4|누가복음 23:27/시편 18:35|누가복음 23:33/사도행전 27:23|시편 22:14/시편 25:18|시편 22:14/느헤미야 3:15|아가 1:13/레위기 1:4|시편 22:7/이사야 3:10|시편 22:1/시편 28:9|베드로전서 1:19/출애굽기 17:12|히브리서 12:24/요한복음 12:21|여호수아 2:21/창세기 32:12|마태복음 27:51/요한계시록 3:14|히브리서 2:14/사무엘상 18:17|욥기 19:25/로마서 8:34|사도행전 5:31/시편 91:5|로마서 8:37/요한계시록 5:6|느헤미야 9:38/아가 2:12|아가 2:10/요한계시록 3:20|고린도전서 11:24/요한계시록 16:15|시편 67:6/시편 10:16|시편 119:49/에스겔 3:7|예레미야 17:17/시편 149:4|민수기 14:2/시편 139:17|아가 5:13/아가 2:1|요한복음 17:15/히브리서 11:13|요한복음 16:33/시편 46:1|예레미야 16:20/베드로전서 1:23|고린도후서 6:16/잠언 16:20|요한일서 4:13/욥기 14:14|마태복음 12:15/요한복음 5:8|요한복음 5:13/욥기 22:21|에베소서 1:3/아가 7:11|고린도전서 15:20/요한복음 1:14|마태복음 28:20/여호수아 1:7|요한복음 14:21/창세기 46:3|시편 30:5/시편 119:57|로마서 8:17/이사야 40:11|사도행전 13:39/히브리서 12:23|디모데전서 6:17/열왕기하 3:16|요한일서 2:6/이사야 41:9|골로새서 2:9/히브리서 12:11|전도서 10:7/열왕기상 19:4|시편 17:7/호세아 11:4|베드로전서 2:3/창세기 42:2|시편 107:7/아가 1:16|시편 138:8/이사야 43:24|시편 66:20/빌립보서 1:27|시편 38:21/누가복음 24:33|시편 55:22/사도행전 14:22|사무엘하 9:13/사무엘하 9:8|로마서 8:30/예레미야애가 3:21|시편 45:7/여호수아 6:26|아가 2:15/로마서 6:6|사무엘하 15:23/시편 103:3|창세기 1:5/이사야 51:3|갈라디아서 5:17/마태복음 19:16|역대상 4:23/빌립보서 2:8|디도서 3:4/디모데전서 3:16|창세기 7:16/요한일서 4:8|욥기 40:4/고린도후서 11:22|시편 97:10/요한계시록 3:19|역대상 5:22/민수기 11:23|시편 126:3/요한복음 5:39|로마서 14:8/요한복음 5:39|요한일서 4:19/시편 76:3|다니엘 5:27/디모데후서 1:9|요한계시록 22:17/잠언 30:8|시편 37:4/다니엘 9:8|창세기 21:6/요한계시록 3:7|요한복음 10:28/시편 27:1|시편 12:1/민수기 21:17|이사야 54:5/아가 5:1|사도행전 2:4/아가 2:16|아모스 9:9/마가복음 1:18|시편 45:2/디모데후서 2:19|스가랴 6:13/히브리서 12:27|호세아 7:8/로마서 8:23|누가복음 11:27/다니엘 3:16|이사야 40:9/창세기 8:9|이사야 14:10/베드로후서 1:4|출애굽기 8:28/고린도전서 7:20|히브리서 12:2/출애굽기 7:12|데살로니가전서 4:14/역대하 32:31|요한복음 17:22/예레미야 32:17|스가랴 14:8/창세기 3:8|시편 33:21/시편 28:1|창세기 41:4/디모데후서 2:12|요한복음 17:17/시편 24:4|로마서 1:7/이사야 26:4|잠언 1:33/욥기 13:23|데살로니가전서 5:25/에스겔 16:6|사사기 16:6/시편 25:5|시편 103:2/창세기 1:4|에베소서 2:19/창세기 1:5|베드로전서 5:10/요엘 1:3|유다서 1:1/디모데후서 4:18|요나 4:9/시편 56:9|출애굽기 20:25/마태복음 28:1|레위기 6:13/마가복음 16:9|출애굽기 16:21/시편 102:13|데살로니가전서 1:4/열왕기상 18:40|민수기 2:31/요엘 2:8|신명기 5:24/마태복음 12:20|에베소서 1:14/예레미야 2:18|이사야 37:22/시편 42:9|예레미야 3:14/요한복음 19:5|오바댜 1:11/요한일서 1:7|출애굽기 14:13/요엘 2:11|창세기 39:12/호세아 5:15|베드로후서 1:5/시편 113:8|베드로후서 1:4/로마서 8:33|시편 73:22/사도행전 10:38|시편 73:23/요한복음 6:37|마가복음 14:72/요한복음 6:37|요한복음 17:23/역대상 9:33|룻기 2:2/시편 65:11|에베소서 1:11/룻기 2:17|요한계시록 21:23/누가복음 8:42|다니엘 11:32/학개 2:17|로마서 8:28/민수기 32:6|이사야 21:11/시편 72:19|아가 1:4/데살로니가전서 2:18|이사야 59:5/마가복음 9:23|요한계시록 21:23/마가복음 16:9|골로새서 3:4/마태복음 9:6|욥기 29:2/데살로니가후서 2:16|시편 97:1/창세기 9:14|시편 104:16/창세기 9:15|시편 92:4/출애굽기 3:7|창세기 24:63/에스겔 36:26|시편 29:2/로마서 8:23|시편 52:8/요한복음 11:4|예레미야 51:51/마가복음 15:23|미가 5:4/시편 31:4|사무엘하 23:1/느헤미야 3:8|잠언 11:25/이사야 45:19|아가 5:8/에베소서 3:8|이사야 65:19/에베소서 3:17|미가 2:13/출애굽기 22:6|아가 2:3/사도행전 8:37|시편 111:9/마가복음 9:15|민수기 14:11/시편 31:5|출애굽기 25:6/이사야 54:1|시편 51:1/민수기 6:4|시편 27:14/예레미야 17:14|이사야 51:5/요한일서 1:7|시편 73:24/시편 62:8|마가복음 1:30/요한복음 4:48|아가 1:7/시편 11:5|마가복음 1:41/레위기 19:36|시편 120:5/욥기 38:16|빌립보서 2:15/갈라디아서 5:18|마가복음 2:4/예레미야 49:23|호세아 14:8/에베소서 1:19|예레미야 33:3/요한계시록 4:4|마가복음 3:13/하박국 1:8|고린도후서 6:17/시편 5:8|나훔 1:2/시편 101:1|시편 84:6/누가복음 15:2|마가복음 4:36/시편 32:5|시편 112:7/시편 148:14|베드로후서 1:4/욥기 7:12|마가복음 9:19/신명기 1:38|갈라디아서 5:25/요한복음 10:27|갈라디아서 5:1/사무엘상 1:27|사사기 7:20/전도서 11:6|예레미야 32:41/시편 26:9|시편 149:2/시편 61:2|에베소서 1:6/마가복음 9:23|에스라 8:22/아가 5:2|로마서 3:26/고린도전서 1:30|스가랴 1:8/스가랴 11:2|신명기 33:29/아가 5:4|시편 33:13/열왕기상 18:43|레위기 13:13/아가 3:4|시편 66:2/전도서 9:4|아가 7:13/시편 84:11|골로새서 1:5/다니엘 10:11|히브리서 1:14/히브리서 2:18|스가랴 14:7/요한일서 2:1|열왕기상 19:8/마가복음 16:16|요한복음 4:14/민수기 12:1|민수기 11:11/이사야 36:5|누가복음 5:4/유다서 1:20|유다서 1:24/마태복음 15:23|유다서 1:24/예레미야 15:21|예레미야애가 3:41/로마서 8:30|시편 119:15/요한복음 14:26|고린도후서 7:10/아가 8:6|빌립보서 3:8/로마서 12:2|말라기 3:2/출애굽기 34:20|요한복음 21:12/시편 36:9|사무엘상 27:1/이사야 40:11|시편 65:11/사무엘상 15:22|고린도전서 3:1/욥기 35:10|에베소서 4:15/이사야 43:6|고린도후서 5:14/누가복음 24:38|호세아 14:4/요한복음 16:15|요한복음 6:67/누가복음 22:46|시편 104:16/요한복음 13:5|요한이서 1:2/룻기 2:3|학개 1:9/전도서 1:7|디모데후서 2:11/이사야 64:6|요한복음 15:19/아가 5:11|마태복음 6:9/누가복음 24:16|시편 9:1/아가 8:13|시편 51:10/호세아 13:5|빌레몬서 1:2/마태복음 24:39|말라기 3:6/시편 119:53|사도행전 9:11/역대하 30:27|고린도후서 12:9/시편 36:9|이사야 54:17/시편 100:4|이사야 44:3/히브리서 9:20|이사야 49:16/사도행전 1:8|골로새서 2:6/마가복음 14:14|골로새서 2:6/이사야 33:16|신명기 33:27/마태복음 10:25|신명기 33:27/시편 47:4|베드로전서 1:7/누가복음 6:12|요한복음 15:4/누가복음 18:1|스바냐 1:5/창세기 29:26|신명기 32:9/시편 68:28|예레미야애가 3:24/이사야 33:17|로마서 11:36/전도서 10:9|아가 4:12/시편 93:2|디도서 3:9/욥기 23:3|예레미야애가 3:58/잠언 30:26|에베소서 4:30/요한복음 12:2|호세아 12:12/빌립보서 3:10|요한일서 1:6/이사야 40:9|이사야 33:21/잠언 24:33|누가복음 4:18/로마서 9:15|전도서 9:10/스가랴 4:10/스가랴 3:1/에베소서 1:7|요한삼서 1:3/에스더 10:3|레위기 19:16/출애굽기 35:8|역대하 25:9/요한계시록 12:7|시편 74:17/시편 107:8|아가 4:7/전도서 1:14|아가 4:7/시편 24:8|사도행전 18:10/로마서 8:23|마태복음 7:7/스가랴 1:20|고린도전서 15:48/요한계시록 1:13|고린도전서 1:28/고린도전서 9:22|요한계시록 3:4/시편 68:10|이사야 30:18/이사야 32:18|데살로니가전서 4:17/사도행전 16:14|데살로니가전서 5:24/골로새서 3:24|하박국 3:6/호세아 5:7|에스라 7:22/이사야 54:12|시편 84:7/갈라디아서 2:20|룻기 1:14/이사야 54:11|마태복음 11:28/이사야 48:8|예레미야 2:2/요한복음 10:9|요엘 2:13/잠언 27:23|잠언 16:33/요한계시록 21:1|예레미야 31:3/마태복음 20:8|사무엘하 23:5/에스겔 16:10|이사야 41:10/신명기 32:5|누가복음 14:10/시편 74:16|고린도후서 8:9/이사야 40:5|이사야 7:14/욥기 1:5|고린도전서 15:45/마태복음 28:20|욥기 8:11/이사야 58:11|갈라디아서 2:20/마태복음 10:34|사무엘상 7:12/마태복음 22:42|전도서 7:8/사무엘하 2:26|요한복음 7:37/예레미야 8:20'.split('|').map(x=>x.split('/'));
 const SPG_DAYS = (()=>{ const a=[]; for(let m=1;m<=12;m++) for(let d=1;d<=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];d++) a.push(m*100+d); return a; })();
 function mevPick(d, w){
   const [, mm, dd]=d.split('-').map(Number), i=SPG_DAYS.indexOf(mm*100+dd);
@@ -3641,15 +3804,17 @@ function greetHTML(d){ const en=HUB.en, h=new Date().getHours(), nm=(HUB.name&&H
     <div class="tghi">${en?e:ko}${nm?`, <span class="tgnw"><b>${esc(nm)}</b>${en?'':'님'} <span class="tgic">${ic}</span></span>`:` <span class="tgic">${ic}</span>`}</div></div>
     <div class="tgnav"><button data-a="day" data-v="-1" aria-label="${en?'Previous day':'이전 날'}">‹</button><button data-a="day" data-v="1" aria-label="${en?'Next day':'다음 날'}">›</button></div></div>`; }
 function verseHTML(d, inLib){
-  const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m', isToday = d===today();
-  const text = res && res.text ? esc(res.text) : `<span class="mevload">${HUB.bible && HUB.bible.ready() ? '본문을 찾지 못했어요' : '말씀을 불러오는 중…'}</span>`;
+  const w = S.mev || mevAuto(), {ref, res} = mevPick(d, w), M = w==='m', isToday = d===today(), en=HUB.en;
+  let raw = res && res.text ? res.text : '';
+  if(raw && (raw.match(/“/g)||[]).length > (raw.match(/”/g)||[]).length) raw += '”';
+  const text = raw ? esc(raw) : `<span class="mevload">${HUB.bible && HUB.bible.ready() ? '본문을 찾지 못했어요' : '말씀을 불러오는 중…'}</span>`;
   return `<div class="card mev ${M?'morning':'evening'}">
     <div class="mevdeco">${M ? '<span class="sun"></span>' : '<span class="moon"></span><i style="left:68%;top:9%"></i><i style="left:74%;top:22%"></i><i style="left:94%;top:8%"></i><i style="left:96%;top:26%"></i><i style="left:84%;top:5%"></i>'}</div>
-    <div class="mevday"><button class="mevnav" data-a="day" data-v="-1" aria-label="이전 날">‹</button>
+    <div class="mevday"><button class="mevnav" data-a="day" data-v="-1" aria-label="${en?'Previous day':'이전 날'}">‹</button>
       ${inLib?`<span class="datebox"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b></span>`:`<button class="datebox" data-a="calpick" data-v="${d}"><b>${isToday?'오늘 · ':''}${fmtDateLong(d)}</b></button>`}
-      <button class="mevnav" data-a="day" data-v="1" aria-label="다음 날">›</button></div>
+      <button class="mevnav" data-a="day" data-v="1" aria-label="${en?'Next day':'다음 날'}">›</button></div>
     <div class="mevtabs"><button data-a="mev" data-v="m" class="${M?'on':''}">☀️ 아침 말씀</button><button data-a="mev" data-v="e" class="${M?'':'on'}">🌙 저녁 말씀</button></div>
-    <div class="mevtext" data-a="spg" title="스펄전 『아침과 저녁』 원문 보기">${text}</div>
+    <div class="mevtext" data-a="spg" title="${en?'Read Spurgeon Morning and Evening original':'스펄전 『아침과 저녁』 원문 보기'}">${text}</div>
     <div class="mevref">— ${esc(res ? res.label : ref)}${res && res.tr ? ` <small>(${esc(res.tr)})</small>` : ''}</div>
     <div class="mevbtns"><button data-a="mevopen" data-v="${esc(ref)}">📖 성경에서 열기</button><button data-a="mevmed" data-v="${w}">✍️ 묵상 기록</button></div>
     ${inLib?'':`<div class="mevspg"><button class="spglib" data-a="lib">📚 신앙고전 · 명설교<b>›</b></button></div>`}
@@ -3901,7 +4066,8 @@ const CAL_RK=['word','prayer','fellow','witness','disciple','diary','reading'];
 function calRecDays(ym){ const o={}; if(!HUB.cal.on('recs')) return o; for(const r of RECS){ if(!r.date||!r.date.startsWith(ym)||!CATS[r.cat]) continue; (o[r.date]=o[r.date]||{})[r.cat]=1; } return o; }
 function calRecsHTML(ds){ if(!HUB.cal.on('recs')) return ''; const en=HUB.en, L=RECS.filter(r=>r.date===ds&&CATS[r.cat]).sort((a,b)=>CAL_RK.indexOf(a.cat)-CAL_RK.indexOf(b.cat)||(a.created||0)-(b.created||0));
   if(!L.length) return '';
-  return `<div class="calrec"><div class="cmh"><b>📒 ${en?'Records':'그날 기록'}</b><span>${L.length}${en?'':'개'}</span></div>${L.map(r=>{ const C=CATS[r.cat]; return `<div class="cri" data-a="calrec1" data-v="${r.id}" style="--c:${C.color}"><span class="cre">${C.icon}</span><span class="crt"><small>${esc(label(r))}</small><b data-noi18n>${esc(titleOf(r))}</b></span><button class="idel" data-a="delitem" data-v="${r.id}" aria-label="${en?'Delete':'삭제'}">🗑</button><i>›</i></div>`; }).join('')}</div>`; }
+  const lb = r => { if(!en) return label(r); const T=x=>HUB.t(x), C=CATS[r.cat]; return T(C.name)+(r.sub?' · '+T(subName(r.cat,r.sub)):''); };
+  return `<div class="calrec"><div class="cmh"><b>📒 ${en?'Records':'그날 기록'}</b><span>${L.length}${en?'':'개'}</span></div>${L.map(r=>{ const C=CATS[r.cat]; return `<div class="cri" data-a="calrec1" data-v="${r.id}" style="--c:${C.color}"><span class="cre">${C.icon}</span><span class="crt"><small>${esc(lb(r))}</small><b data-noi18n>${esc(titleOf(r))}</b></span><button class="idel" data-a="delitem" data-v="${r.id}" aria-label="${en?'Delete':'삭제'}">🗑</button><i>›</i></div>`; }).join('')}</div>`; }
 function calDayHTML(ds){
   const en=HUB.en, I=calInfo(ds), dt=new Date(ds+'T00:00'), W=en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'];
   let h=`<div class="card calday mt"><div class="cdh"><b>${en?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]} ${dt.getDate()} (${W[dt.getDay()]})`:`${dt.getMonth()+1}월 ${dt.getDate()}일 (${W[dt.getDay()]})`}</b>
@@ -3953,11 +4119,15 @@ async function calRec(d){
 // BEGIN generated src/meditation/handwriting.js
 /* 🖊 손글씨: 화면 위에 그리는 칸을 띄워 PNG로 저장 (사진 저장소에 넣어 백업에도 들어가요) */
 function calDraw(d){ const en=HUB.en, o=document.createElement('div'); o.id='calDraw'; o.setAttribute('data-noi18n','');
-  o.innerHTML=`<div class="cdbox"><div class="cdt">${['#1d2433','#1f5fa8','#c8372d','#2e7d32'].map((c,i)=>`<button class="pc${i?'':' on'}" data-c="${c}" style="background:${c}"></button>`).join('')}<button class="pw on" data-w="3">${en?'Fine':'가늘게'}</button><button class="pw" data-w="7">${en?'Bold':'굵게'}</button><button class="pe" data-e>${en?'Eraser':'지우개'}</button><button class="pclr" data-clr>${en?'Clear':'모두 지우기'}</button></div>
+  const cols=[['#1d2433',en?'Black ink':'검정 펜'],['#1f5fa8',en?'Blue ink':'파랑 펜'],['#c8372d',en?'Red ink':'빨강 펜'],['#2e7d32',en?'Green ink':'초록 펜']];
+  o.innerHTML=`<div class="cdbox" role="dialog" aria-label="${en?'Handwriting':'손글씨'}"><div class="cdt">${cols.map(([c,n],i)=>`<button class="pc${i?'':' on'}" data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('')}<button class="pw on" data-w="3">${en?'Fine':'가늘게'}</button><button class="pw" data-w="7">${en?'Bold':'굵게'}</button><button class="pe" data-e>${en?'Eraser':'지우개'}</button><button class="pclr" data-clr>${en?'Clear':'모두 지우기'}</button></div>
     <canvas></canvas><div class="cdb"><button data-cancel>${en?'Cancel':'취소'}</button><button class="save" data-save>${en?'Save':'저장'}</button></div></div>`;
   document.body.appendChild(o); const cv=o.querySelector('canvas'), r=devicePixelRatio||1, W=Math.min(innerWidth-24,640), H=Math.min(Math.round(innerHeight*0.55),520);
   cv.style.width=W+'px'; cv.style.height=H+'px'; cv.width=W*r; cv.height=H*r; const x=cv.getContext('2d'); x.scale(r,r); x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.lineCap=x.lineJoin='round';
   let col='#1d2433', lw=3, er=false, dn=false, last=null, drew=false;
+  const close=()=>{ document.removeEventListener('keydown',onKey); o.remove(); };
+  const onKey=e=>{ if(e.key==='Escape'){ e.preventDefault(); close(); } };
+  document.addEventListener('keydown',onKey);
   const pt=e=>{ const b=cv.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top]; };
   cv.addEventListener('pointerdown',e=>{ dn=true; last=pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
   cv.addEventListener('pointermove',e=>{ if(!dn) return; const p=pt(e); x.strokeStyle=er?'#fff':col; x.lineWidth=er?22:lw*(e.pressure&&e.pointerType==='pen'?0.5+e.pressure:1); x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); last=p; drew=true; e.preventDefault(); });
@@ -3967,9 +4137,9 @@ function calDraw(d){ const en=HUB.en, o=document.createElement('div'); o.id='cal
     else if(b.dataset.w){ lw=+b.dataset.w; o.querySelectorAll('.pw').forEach(z=>z.classList.toggle('on',z===b)); }
     else if(b.hasAttribute('data-e')){ er=!er; b.classList.toggle('on',er); }
     else if(b.hasAttribute('data-clr')){ x.fillStyle='#fff'; x.fillRect(0,0,W,H); drew=false; }
-    else if(b.hasAttribute('data-cancel')) o.remove();
-    else if(b.hasAttribute('data-save')){ if(!drew){ o.remove(); return; } const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
-      const ph={id:uid(),rid:'cal:'+d,blob,mime:'image/png',created:Date.now()}; await put('photos',ph); const m=calMemo(d); m.h.push(ph.id); calPut(d,m); o.remove(); calRender(); toast(en?'Handwriting saved':'손글씨를 저장했어요'); } }); }
+    else if(b.hasAttribute('data-cancel')) close();
+    else if(b.hasAttribute('data-save')){ if(!drew){ close(); return; } const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+      const ph={id:uid(),rid:'cal:'+d,blob,mime:'image/png',created:Date.now()}; await put('photos',ph); const m=calMemo(d); m.h.push(ph.id); calPut(d,m); close(); calRender(); toast(en?'Handwriting saved':'손글씨를 저장했어요'); } }); }
 // END generated src/meditation/handwriting.js
 
 /* 백업 · 가져오기 */
@@ -4024,10 +4194,22 @@ function gpCardHTML(){
 function gpOpen(v){ GPV.pr=false; const G=gpAll(); if(v==='new'||!G.list.length){ const p=gpNew(); G.list.unshift(p); G.cur=p.id; gpSave(G); } GPV.tab=v==='one'?'one':'oat';   // 열 때는 늘 📋 OAT부터 (📄 한 장 보기 버튼은 한 장 보기로)
   GPV.delAsk=false; openSheet(gpHTML()); }
 function gpRender(){ const sh=$('#sheet'), y=sh.scrollTop; sh.innerHTML=gpHTML(); sh.scrollTop=y; }
+function gpShareText(p){
+  const en=HUB.en, O=p.oat||{}, R=O.r||{}, T=p.to||{}, out=[`🎯 ${en?'My Growth Plan (OAT · TO)':'나의 성장 계획 (OAT · TO)'}`];
+  if(T.tr||T.ev) out.push(`${en?'Trainee':'훈련자'}: ${T.tr||'-'}${T.ev?` / ${en?'Evaluator':'평가자'}: ${T.ev}`:''}`);
+  if(T.s||T.e) out.push(`${en?'Period':'기간'}: ${T.s||''} ~ ${T.e||''}`);
+  if(T.area||T.goal) out.push(`[${en?'Training Objective':'훈련 목표'}]\n${T.area?(en?'Area: ':'영역: ')+T.area+'\n':''}${T.goal||''}`.trim());
+  if(T.verse){ const V=gpVerse(T.verse); out.push(`📖 ${en?'Promise verse':'약속의 말씀'}: ${T.verse}${V&&V.text?'\n'+V.text:''}`); }
+  const items=(T.items||[]).filter(x=>x&&((x.g||'')+(x.w||'')+(x.n||'')+(x.v||'')).trim());
+  if(items.length) out.push(`[${en?'Action plan':'구체적 계획'}]\n`+items.map((x,i)=>`${i+1}. ${x.d?'[✓] ':'[ ] '}${[x.g,x.w,x.n].filter(Boolean).join(' · ')}${x.v?' → '+x.v:''}`).join('\n'));
+  const oatLines=GP_AREAS.map(([k,ko,e])=>{ const r=R[k]||{}; const s=[r.o&&`O: ${r.o}`,r.a&&`A: ${r.a}`,r.t&&`T: ${r.t}`].filter(Boolean).join(' / '); return s?`· ${en?e:ko}: ${s}`:''; }).filter(Boolean);
+  if(oatLines.length) out.push(`[OAT]\n`+oatLines.join('\n'));
+  return out.join('\n\n');
+}
 function gpHTML(){
   const G=gpAll(), p=gpCur(G), en=HUB.en; if(!p) return '';
   const fld=(lab,path,val,o={})=>`<label class="f">${lab}</label>${o.ta?`<textarea data-gp="${path}" rows="${o.rows||2}" placeholder="${esc(o.ph||'')}">${esc(val||'')}</textarea>`:`<input data-gp="${path}" type="${o.type||'text'}" value="${esc(val||'')}" placeholder="${esc(o.ph||'')}">`}`;
-  let h=`<div class="ehead" style="background:#2f6f5e" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">🎯 ${en?'My growth plan':'나의 성장 계획'}</div><button class="iconbtn" data-a="gpprint" data-v="pick" aria-label="${en?'Print · PDF':'인쇄 · PDF'}" title="${en?'Print · PDF':'인쇄 · PDF'}">🖨</button></div>
+  let h=`<div class="ehead" style="background:#2f6f5e" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">🎯 ${en?'My growth plan':'나의 성장 계획'}</div><button class="iconbtn" data-a="gpshare" aria-label="${en?'Share plan':'나눔 공유'}" title="${en?'Copy · share':'복사 · 나눔 공유'}">📤</button><button class="iconbtn" data-a="gpprint" data-v="pick" aria-label="${en?'Print · PDF':'인쇄 · PDF'}" title="${en?'Print · PDF':'인쇄 · PDF'}">🖨</button></div>
   ${GPV.pr?`<div class="gpf gppop" data-noi18n><div class="gpprt" id="gpPrt"><div class="row between"><div class="ctitle" style="font-size:15px;margin:0">🖨 ${en?'Print · PDF':'인쇄 · PDF'}</div><button class="gprm" data-a="gpprint" data-v="pick" aria-label="${en?'Close':'닫기'}">✕</button></div>
     <button class="btn primary full" style="--c:#2f6f5e" data-a="gpprint" data-v="both">📋🎯 ${en?'OAT + TO together':'OAT · TO 함께'} <small>${en?'A4 landscape':'A4 가로 한 장'}</small></button>
     <div class="gprow2"><button class="btn" data-a="gpprint" data-v="oat">📋 ${en?'OAT only':'OAT만'} <small>${gpHalf()?(en?'half A4':'A4 절반'):(en?'A4 portrait':'A4 세로')}</small></button><button class="btn" data-a="gpprint" data-v="to">🎯 ${en?'TO only':'TO만'} <small>${gpHalf()?(en?'half A4':'A4 절반'):(en?'A4 portrait':'A4 세로')}</small></button></div>
@@ -4075,8 +4257,8 @@ document.addEventListener('input',e=>{ const el=e.target.closest&&e.target.close
 document.addEventListener('change',e=>{ const s=e.target.closest&&e.target.closest('#sheet [data-gpsel]'); if(!s) return; const G=gpAll(); G.cur=s.value; gpSave(G); GPV.delAsk=false; gpRender(); });
 function gpAct(a,v){ const G=gpAll(), p=gpCur(G), en=HUB.en;
   if(a==='gptab'){ GPV.tab=v; GPV.delAsk=false; gpRender(); $('#sheet').scrollTop=0; return; }
-  if(a==='gphide'){ try{ localStorage.setItem('bn-gp-hide','1'); }catch(e){} toast(en?'Hidden. Show it again in ⚙️ Settings › 🎯 My growth plan':'숨겼어요. ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요'); render(); return; }
-  if(a==='gpshow'){ try{ localStorage.setItem('bn-gp-hide',v==='0'?'1':'0'); }catch(e){} openSettings(true); return; }
+  if(a==='gphide'){ const c=homeCfg(); if(!c.hide.includes('gp')) c.hide.push('gp'); homeSave(c); toast(en?'Hidden. Show it again in ⚙️ Settings › 🎯 My growth plan':'숨겼어요. ⚙️ 설정 › 🎯 나의 성장 계획에서 다시 보이게 할 수 있어요'); render(); return; }
+  if(a==='gpshow'){ const c=homeCfg(); c.hide=c.hide.filter(k=>k!=='gp'); if(v==='0') c.hide.push('gp'); homeSave(c); openSettings(true); return; }
   if(!p) return;
   if(a==='gpdone'){ const it=p.to.items[+v]; if(!it) return; it.d=!it.d; p.u=Date.now(); gpSave(G); if($('#sheet').classList.contains('hidden')){ toast(it.d?(en?'✓ Done':'✓ 완료했어요'):(en?'Marked not done':'완료를 취소했어요')); render(); } else gpRender(); return; }
   if(a==='gpadd'){ p.to.items=p.to.items||[]; p.to.items.push({}); p.u=Date.now(); gpSave(G); gpRender(); const L=$('#sheet').querySelectorAll('.gpit'); const last=L[L.length-1]; if(last){ last.scrollIntoView({block:'center'}); const i=last.querySelector('input'); if(i) i.focus(); } return; }
@@ -4114,23 +4296,124 @@ function lastPrayerHTML(){
         : `<div class="small mut mt">아직 기도 노트가 없어요.</div>`}
     <button class="btn full mt" data-a="new" data-v="prayer|">✍️ 기도 노트 작성</button></div>`;
 }
+/* ========= 🧩 홈 화면 맞춤 설정 (초보자 심플 · 제자훈련 · 올인원 프리셋 + 카드 켜기/끄기 · 순서 변경) ========= */
+const HOME_CARDS=[
+  ['qt','📖','매일성경 QT','Daily Bible QT','오늘의 본문 읽기 · 큐티 기록','Today’s QT passage & journal'],
+  ['lib','☀️','스펄전 · 신앙고전','Spurgeon · Classics','아침·저녁 묵상 · 명설교 서재','Morning & Evening · great sermons'],
+  ['gp','🎯','나의 성장 계획','My growth plan','OAT 표 · 훈련 목표 (TO)','OAT & Training Objective (TO)'],
+  ['memo','🃏','오늘의 암송','Today’s memory verse','60 · 180구절 아침·저녁 암송','Daily 60 · 180 scripture memory'],
+  ['plan','📅','성경 읽기표','Bible reading plan','맥체인 · 통독 읽기표 진도','M’Cheyne & reading plan progress'],
+  ['prayer','🙏','최근 기도노트','Latest prayer','최근 기도 제목 · 바로 기록','Latest prayer & quick write'],
+  ['streak','🔥','연속 일수 · 월간 현황','Streak & monthly stats','말씀·기도 연속일과 분야별 횟수','Word + Prayer streak & monthly counts'],
+  ['week','📆','최근 7일 · 달력','Last 7 days & calendar','한 주간 기록 점 · 달력 바로가기','7-day activity dots & calendar']
+];
+const HOME_DEF_ORD=HOME_CARDS.map(x=>x[0]);
+const HOME_PRESETS=[
+  {id:'simple',ic:'🌱',ko:'심플 (입문)',en:'Simple',dko:'QT · 기도 · 7일만',den:'QT · Prayer · 7-day',hide:['lib','gp','memo','plan','streak']},
+  {id:'disciple',ic:'🧭',ko:'제자훈련',en:'Disciple',dko:'QT · 암송 · 읽기 · 기도',den:'QT · Memory · Plan · Prayer',hide:['lib','gp']},
+  {id:'all',ic:'✨',ko:'올인원 (전체)',en:'All-in-one',dko:'모든 카드 보기',den:'Show all cards',hide:[]}
+];
+function homeCfg(){
+  let c=null; try{ c=JSON.parse(localStorage.getItem('bn-home')||'null'); }catch(e){}
+  const ord=Array.isArray(c&&c.order)?c.order.filter(k=>HOME_DEF_ORD.includes(k)):[];
+  for(const k of HOME_DEF_ORD) if(!ord.includes(k)) ord.push(k);
+  const hide=new Set(Array.isArray(c&&c.hide)?c.hide.filter(k=>HOME_DEF_ORD.includes(k)):[]);
+  if(gpHidden()) hide.add('gp');
+  return {preset:(c&&c.preset)||'all', order:ord, hide:[...hide], seen:!!(c&&c.seen)};
+}
+function homeSave(c){
+  try{ localStorage.setItem('bn-home', JSON.stringify(c)); localStorage.setItem('bn-gp-hide', c.hide.includes('gp')?'1':'0'); }catch(e){}
+}
+function homeApplyPreset(id){
+  const p=HOME_PRESETS.find(x=>x.id===id); if(!p) return;
+  const c=homeCfg(); c.preset=p.id; c.hide=[...p.hide]; c.seen=true; homeSave(c);
+  toast(HUB.en?`Switched Home to ${p.en}`:`홈 화면을 「${p.ko}」 모드로 바꿨어요`);
+  if($('#sheet .hmcfg')) renderHomeConfig(); else if($('#sheet #darkChips')) openSettings(true); else render();
+}
+function homeDismissOb(){ const c=homeCfg(); c.seen=true; homeSave(c); render(); }
+function homeToggleCard(k){
+  const c=homeCfg(), i=c.hide.indexOf(k);
+  if(i>=0) c.hide.splice(i,1); else c.hide.push(k);
+  c.preset='custom'; c.seen=true; homeSave(c);
+  if($('#sheet .hmcfg')) renderHomeConfig(); else render();
+}
+function homeMoveCard(v){
+  const [k,dir]=v.split('|'), d=+dir, c=homeCfg(), i=c.order.indexOf(k), j=i+d;
+  if(i<0||j<0||j>=c.order.length) return;
+  [c.order[i],c.order[j]]=[c.order[j],c.order[i]]; c.preset='custom'; homeSave(c); renderHomeConfig();
+}
+function homeReset(){
+  const c={preset:'all', order:[...HOME_DEF_ORD], hide:[], seen:true}; homeSave(c);
+  toast(HUB.en?'Reset Home screen to default':'홈 화면을 기본 구성으로 되돌렸어요');
+  renderHomeConfig();
+}
+function homeConfigHTML(){
+  const en=HUB.en, c=homeCfg(), map=Object.fromEntries(HOME_CARDS.map(x=>[x[0],x]));
+  return `<div class="ehead" style="background:var(--navy)" data-noi18n><button class="iconbtn" data-a="close">‹</button><div class="etitle">🧩 ${en?'Customize Home':'홈 화면 꾸미기'}</div></div>
+  <div class="ebody hmcfg" data-noi18n>
+    <div class="card mt"><div class="ctitle">${en?'Quick presets':'추천 구성 (한 번에 바꾸기)'}</div>
+      <div class="small mut mt">${en?'Start light with Simple, or turn on every tool with All-in-one.':'처음 쓰신다면 <b>🌱 심플 (입문)</b>으로 꼭 필요한 카드만 두고 시작해 보세요. 언제든 바꿀 수 있어요.'}</div>
+      <div class="chips mt">${HOME_PRESETS.map(p=>`<button class="chip ${c.preset===p.id?'on':''}" data-a="hmpreset" data-v="${p.id}">${p.ic} ${en?p.en:p.ko}</button>`).join('')}</div>
+    </div>
+    <div class="card"><div class="ctitle">${en?'Cards & order':'카드 켜기 · 끄기 · 순서'}</div>
+      <div class="small mut mt">${en?'Hide cards you don’t use yet, or move your favorite cards to the top.':'지금 안 쓰는 카드는 잠시 숨기고, 자주 보는 카드를 위로 올려 보세요.'}</div>
+      ${c.order.map((k,idx)=>{ const x=map[k], on=!c.hide.includes(k);
+        return `<div class="hmrow${on?'':' off'}"><span style="font-size:20px">${x[1]}</span><div class="hminfo"><b>${en?x[3]:x[2]}</b><small>${en?x[5]:x[4]}</small></div>
+          <div class="hmord"><button data-a="hmmv" data-v="${k}|-1" aria-label="${en?'Move up':'위로'}" ${idx===0?'disabled':''}>↑</button><button data-a="hmmv" data-v="${k}|1" aria-label="${en?'Move down':'아래로'}" ${idx===c.order.length-1?'disabled':''}>↓</button></div>
+          <button class="hmtog${on?' on':''}" data-a="hmtog" data-v="${k}">${on?(en?'On':'보임'):(en?'Off':'숨김')}</button></div>`; }).join('')}
+      <button class="btn full mt" data-a="hmrst">↺ ${en?'Reset to default':'기본 구성으로 되돌리기'}</button>
+    </div>
+    <button class="btn primary full mt" data-a="close">${en?'Done':'완료'}</button>
+  </div>`;
+}
+function openHomeConfig(){ openSheet(homeConfigHTML()); }
+function renderHomeConfig(){ const sh=$('#sheet'); if(!sh.querySelector('.hmcfg')) return; const y=sh.scrollTop; sh.innerHTML=homeConfigHTML(); sh.scrollTop=y; }
+function homeObHTML(){
+  const c=homeCfg(), en=HUB.en;
+  if(c.seen || RECS.length>0) return '';
+  return `<div class="homeob" data-noi18n><div class="hobh"><span class="hobt">👋 ${en?'Choose your Home layout':'처음 오셨나요? 홈 화면 구성을 골라 보세요'}</span><button class="hobx" data-a="hmobx" aria-label="${en?'Dismiss':'닫기'}">✕</button></div>
+    <div class="small mut" style="margin-top:3px">${en?'You can change cards and order any time at the bottom of Today or in Settings.':'부담 없이 시작하려면 <b>심플</b>을 추천해요. 언제든 아래 「홈 꾸미기」에서 바꿀 수 있어요.'}</div>
+    <div class="hobg">${HOME_PRESETS.map(p=>`<button class="${c.preset===p.id?'on':''}" data-a="hmpreset" data-v="${p.id}"><span>${p.ic}</span><b>${en?p.en:p.ko}</b><small>${en?p.den:p.dko}</small></button>`).join('')}</div></div>`;
+}
+function dayShareText(d){
+  const en=HUB.en, out=[`[${fmtDateLong(d)} · ${en?'Basic Life Sharing':'베이식 Life 나눔'}]`];
+  const dayRecs=RECS.filter(r=>r.date===d);
+  const q=qtDay(d); if(q) out.push(`📖 ${en?'Daily QT':'오늘의 매일성경'}: ${qtFull(q,en)}`);
+  const P=mmPick(d); if(P&&P.length){ const m=P[0]; out.push(`🃏 ${en?'Memory verse':'오늘의 암송'}: ${m.r}\n${en?(m.en||m.ko):m.ko}`); }
+  for(const r of dayRecs){
+    const txt=recText(r).split('\n\n').slice(1).join('\n');
+    if(txt) out.push(`${CATS[r.cat].icon} ${en?HUB.t(CATS[r.cat].name):CATS[r.cat].name}${r.sub?' · '+(en?HUB.t(subName(r.cat,r.sub)):subName(r.cat,r.sub)):''}\n${txt}`);
+  }
+  if(dayRecs.length===0) out.push(en?'(Write a QT, Word, or Prayer note today to include it automatically!)':'(오늘 큐티·말씀·기도 기록을 남기면 여기에 자동으로 정리돼요!)');
+  return out.join('\n\n');
+}
 function renderToday(){
-  const d=S.date, isToday=d===today(), ym=d.slice(0,7);
+  const d=S.date, isToday=d===today(), ym=d.slice(0,7), en=HUB.en, cfg=homeCfg(), hide=new Set(cfg.hide);
   const ph = planHTML(d);
-  let h = greetHTML(d) + qtBarHTML(d) + libBarHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
-  h += `<div class="card hero"><div class="row between"><div class="row" style="gap:10px"><span class="hfire">🔥</span><div><div class="big">${streak()}일</div>
-    <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div></div>
-    <div class="small mut right" data-noi18n>${HUB.en?`${MON_EN[+ym.slice(5)-1]} ${ym.slice(0,4)}<br>entries`:`${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수`}</div></div>
-    <div class="mstat">${Object.entries(CATS).map(([c,C]) => `<div style="--c:${C.color}"><b>${RECS.filter(r=>r.cat===c&&r.date.startsWith(ym)).length}</b><span>${C.name}</span></div>`).join('')}</div></div>`;
   const end = addDays(d, S.wk*7), days = [...Array(7)].map((_,i) => addDays(end, i-6));
-  const md = x => { const t=new Date(x+'T00:00'); return HUB.en ? `${MON_EN[t.getMonth()]} ${t.getDate()}` : `${t.getMonth()+1}월 ${t.getDate()}일`; };
-  h += `<div class="card weekcard"><div class="row between"><button class="iconbtn dark wknav" data-a="wk" data-v="-1" aria-label="이전 주">‹</button>
-    <div class="ctitle" style="margin:0;text-align:center">${S.wk ? `<span data-noi18n>${md(days[0])} ~ ${md(days[6])}</span>` : '최근 7일'}${S.wk ? `<button class="wkback" data-a="wk" data-v="0">${HUB.en?'Back to latest':'최근으로'}</button>` : ''}</div>
-    <button class="iconbtn dark wknav" data-a="wk" data-v="1" aria-label="다음 주" ${S.wk>=0?'disabled':''}>›</button></div>
-    <div class="small mut" style="text-align:center;margin-top:2px">${HUB.en?'Swipe left or right to change the week':'좌우로 밀면 한 주씩 넘어가요'}</div><div class="week mt"><div></div>
-    ${days.map(x => `<div class="wd ${x===d?'cur':''}" data-a="goto" data-v="${x}">${WD[new Date(x+'T00:00').getDay()]}<br><small>${+x.slice(8)}</small></div>`).join('')}
-    ${Object.entries(CATS).map(([c,C]) => `<div class="wl">${C.name}</div>` + days.map(x => { const n=has(x,c).length; return `<div><div class="dot" style="${n?'background:'+C.color:''}">${n>1?n:''}</div></div>`; }).join('')).join('')}
-    </div><button class="btn full mt" data-a="cal">📅 ${HUB.en?'Calendar · memos':'달력 · 날짜 메모'}</button></div>`;
+  const md = x => { const t=new Date(x+'T00:00'); return en ? `${MON_EN[t.getMonth()]} ${t.getDate()}` : `${t.getMonth()+1}월 ${t.getDate()}일`; };
+  const parts = {
+    qt: () => qtBarHTML(d),
+    lib: () => libBarHTML(d),
+    gp: () => gpCardHTML(),
+    memo: () => memoDayHTML(d),
+    plan: () => ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '',
+    prayer: () => lastPrayerHTML(),
+    streak: () => `<div class="card hero"><div class="row between"><div class="row" style="gap:10px"><span class="hfire">🔥</span><div><div class="big">${streak()}일</div>
+      <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div></div>
+      <div class="small mut right" data-noi18n>${en?`${MON_EN[+ym.slice(5)-1]} ${ym.slice(0,4)}<br>entries`:`${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수`}</div></div>
+      <div class="mstat">${Object.entries(CATS).map(([c,C]) => `<div style="--c:${C.color}"><b>${RECS.filter(r=>r.cat===c&&r.date.startsWith(ym)).length}</b><span>${C.name}</span></div>`).join('')}</div></div>`,
+    week: () => `<div class="card weekcard"><div class="row between"><button class="iconbtn dark wknav" data-a="wk" data-v="-1" aria-label="${en?'Previous week':'이전 주'}">‹</button>
+      <div class="ctitle" style="margin:0;text-align:center">${S.wk ? `<span data-noi18n>${md(days[0])} ~ ${md(days[6])}</span>` : '최근 7일'}${S.wk ? `<button class="wkback" data-a="wk" data-v="0">${en?'Back to latest':'최근으로'}</button>` : ''}</div>
+      <button class="iconbtn dark wknav" data-a="wk" data-v="1" aria-label="${en?'Next week':'다음 주'}" ${S.wk>=0?'disabled':''}>›</button></div>
+      <div class="small mut" style="text-align:center;margin-top:2px">${en?'Swipe left or right to change the week':'좌우로 밀면 한 주씩 넘어가요'}</div><div class="week mt"><div></div>
+      ${days.map(x => `<div class="wd ${x===d?'cur':''}" data-a="goto" data-v="${x}">${WD[new Date(x+'T00:00').getDay()]}<br><small>${+x.slice(8)}</small></div>`).join('')}
+      ${Object.entries(CATS).map(([c,C]) => `<div class="wl">${C.name}</div>` + days.map(x => { const n=has(x,c).length; return `<div><div class="dot" style="${n?'background:'+C.color:''}">${n>1?n:''}</div></div>`; }).join('')).join('')}
+      </div><button class="btn full mt" data-a="cal">📅 ${en?'Calendar · memos':'달력 · 날짜 메모'}</button></div>`
+  };
+  let h = greetHTML(d) + homeObHTML() + backupBannerHTML();
+  for(const k of cfg.order){ if(!hide.has(k) && parts[k]) h += parts[k](); }
+  h += `<div class="hmfoot" data-noi18n><button class="btn" data-a="hmcfg">🧩 ${en?'Customize':'홈 꾸미기'}</button><button class="btn" data-a="dayshare">📤 ${en?'Share day':'오늘 나눔'}</button><button class="btn" data-a="darktog">${HUB.isDark()?(en?'☀️ Light':'☀️ 밝게'):(en?'🌙 Dark':'🌙 다크')}</button></div>`;
   $('#main').innerHTML = h;
 }
 
@@ -4523,12 +4806,17 @@ function wheelPop(){ let o=$('#wheelPop'); if(o){ wheelClose(); return; } const 
   const R=104, pos=WHEEL_TABS.map((k,i)=>{ const a=(-90+72*i)*Math.PI/180; return [k,Math.round(R*Math.cos(a)),Math.round(R*Math.sin(a))]; });
   o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Disciple':'제자삶'}"><button class="wpgp" data-wgp aria-label="${en?'My growth plan (OAT & TO)':'나의 성장 계획 (OAT & TO)'}">🎯<b>OAT&amp;TO</b></button><div class="wptit">${en?'Disciple':'제자삶'}</div><div class="wpsub">${en?'Christ at the center':'그리스도를 중심으로'}</div>
     <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wppie">${WHEEL_TABS.map((k,i)=>{ const C=CATS[k], m=(-90+72*i)*Math.PI/180, on=S.tab===k, tx=(88*Math.cos(m)).toFixed(1), ty=(88*Math.sin(m)).toFixed(1);
-        return `<g class="wps${on?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color}" role="button" aria-label="${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}"><path d="${pieSeg(26,146,-126+72*i,-54+72*i)}"/><text x="${tx}" y="${(+ty-6).toFixed(1)}" class="wpe">${C.icon}</text><text x="${tx}" y="${(+ty+22).toFixed(1)}" class="wpn">${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</text></g>`; }).join('')}
-      <circle r="20" class="wpc" data-wclose/><text y="6" class="wpct" data-wclose>✝</text></svg></div>
+        return `<g class="wps${on?' on':''}" data-a="tab" data-v="${k}" style="--c:${C.color}" role="button" tabindex="0" aria-label="${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}"><path d="${pieSeg(26,146,-126+72*i,-54+72*i)}"/><text x="${tx}" y="${(+ty-6).toFixed(1)}" class="wpe">${C.icon}</text><text x="${tx}" y="${(+ty+22).toFixed(1)}" class="wpn">${en?({word:'Word',prayer:'Prayer',fellow:'Fellowship',witness:'Witness',disciple:'Discipling'})[k]:C.name}</text></g>`; }).join('')}
+      <circle r="20" class="wpc" data-wclose role="button" tabindex="0" aria-label="${en?'Close':'닫기'}"/><text y="6" class="wpct" data-wclose aria-hidden="true">✝</text></svg></div>
     <div class="wpfoot">${en?'Tap the center ✝ or outside to close':'가운데 ✝ 작은 원이나 바깥을 누르면 닫혀요'}</div></div>`;
   document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
   o.addEventListener('click',e=>{ if(e.target.closest('[data-wgp]')){ if(history.state&&history.state.wheel){ window.addEventListener('popstate',()=>setTimeout(()=>gpOpen(),0),{once:true}); history.back(); } else { wheelCloseNow(); gpOpen(); } return; }
     if(e.target.closest('.wps')) { setTimeout(wheelClose,0); return; } if(e.target.closest('[data-wclose]')||!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) wheelClose(); });
+  o.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ e.preventDefault(); wheelClose(); return; }
+    if(e.key==='Enter'||e.key===' '){ const seg=e.target.closest('.wps'); if(seg){ e.preventDefault(); seg.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
+      if(e.target.closest('[data-wclose]')){ e.preventDefault(); wheelClose(); } }
+  });
   try{ history.pushState({wheel:1},''); }catch(e){}
 }
 function wheelCloseNow(){ const o=$('#wheelPop'); if(o) o.remove(); }
@@ -4619,12 +4907,21 @@ function recText(r){
   return out.join('\n\n');
 }
 let RP=null, rpEat=false, rpEatTill=0, rpAt=0;
-function rpShow(id){ const r=RECS.find(x=>x.id===id); if(!r) return; RP=r; const en=HUB.en, p=$('#recPop');
-  p.innerHTML=`<div class="rpbox" data-noi18n><div class="rph"><span>📋 ${en?'Copy · share':'복사 · 공유'}</span><button class="iconbtn" data-a="rpclose" aria-label="${en?'Close':'닫기'}">✕</button></div>
-    <div class="small mut">${en?'Select part of the text to copy just that, or copy it all. You can also trim it here first.':'글을 골라(길게 눌러 끌어) 그 부분만 복사하거나, 그냥 누르면 전체를 복사해요. 여기서 고쳐서 보내도 돼요(기록은 그대로예요).'}</div>
-    <textarea id="rpText">${esc(recText(r))}</textarea>
-    <div class="rpbtns"><button class="btn primary" data-a="rpcopy">📋 ${en?'Copy':'복사'}</button><button class="btn primary" data-a="rpshare">📤 ${en?'Share':'공유'}</button><button class="btn" data-a="rpopen">✏️ ${en?'Open':'열기'}</button></div></div>`;
-  p.classList.remove('hidden'); history.pushState({recpop:1},''); }
+function rpShowText(title, text, r){
+  RP=r||null; const en=HUB.en, p=$('#recPop');
+  p.innerHTML=`<div class="rpbox" data-noi18n><div class="rph"><span>📋 ${esc(title)}</span><button class="iconbtn" data-a="rpclose" aria-label="${en?'Close':'닫기'}">✕</button></div>
+    <div class="small mut">${en?'Select part of the text to copy just that, or copy it all. You can also edit it here before sending.':'글을 골라(길게 눌러 끌어) 그 부분만 복사하거나, 그냥 누르면 전체를 복사해요. 여기서 다듬어서 카톡 · 문자로 바로 보낼 수 있어요.'}</div>
+    <textarea id="rpText">${esc(text)}</textarea>
+    <div class="rpbtns"><button class="btn primary" data-a="rpcopy">📋 ${en?'Copy':'복사'}</button><button class="btn primary" data-a="rpshare">📤 ${en?'Share':'공유'}</button>${RP?`<button class="btn" data-a="rpopen">✏️ ${en?'Open':'열기'}</button>`:''}</div></div>`;
+  p.classList.remove('hidden'); history.pushState({recpop:1},'');
+}
+function rpShow(id){ const r=RECS.find(x=>x.id===id); if(!r) return; rpShowText(HUB.en?'Copy · share':'복사 · 공유', recText(r), r); }
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(!$('#recPop').classList.contains('hidden')){ e.preventDefault(); rpClose(); return; }
+  if(!$('#picView').classList.contains('hidden')){ e.preventDefault(); if(history.state&&history.state.pic) history.back(); else hidePic(); return; }
+  if($('#wheelPop')){ e.preventDefault(); wheelClose(); }
+});
 function rpHide(){ const p=$('#recPop'); p.classList.add('hidden'); p.innerHTML=''; RP=null; }
 function rpClose(){ if(history.state&&history.state.recpop) history.back(); else rpHide(); }
 function rpPart(){ const t=$('#rpText'); if(!t) return ''; const a=t.selectionStart, b=t.selectionEnd; return (b>a ? t.value.slice(a,b) : t.value).trim(); }
@@ -4668,20 +4965,21 @@ function taCls(r,fd){   // 큰 글 칸: 일기 본문은 4배, 기도 · 독서�
   return ''; }
 function growTA(t){ if(!t) return; t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
 function renderEditor(){
-  const r=ED.r, C=CATS[r.cat], sheet=$('#sheet'), top=sheet.scrollTop;
+  const r=ED.r, C=CATS[r.cat], sheet=$('#sheet'), top=sheet.scrollTop, en=HUB.en;
+  const ph = s => en ? HUB.t(s) : s;
   let h = `<div class="ehead" style="background:${C.color}"><button class="iconbtn" data-a="close">‹</button>
     <div class="etitle">${C.icon} ${label(r)}</div><span id="saved" class="small"></span>
-    <button class="iconbtn" data-a="delrec" aria-label="삭제">🗑</button></div><div class="ebody" style="--c:${C.color}">`;
+    <button class="iconbtn" data-a="edshare" aria-label="${en?'Share':'나눔 공유'}" title="${en?'Copy · share':'복사 · 나눔 공유'}">📤</button>${ED.isNew?'':`<button class="iconbtn" data-a="delrec" aria-label="${en?'Delete':'삭제'}">🗑</button>`}</div><div class="ebody" style="--c:${C.color}">`;
   h += `<label class="f">날짜</label><input type="date" data-meta="date" value="${r.date}">`;
   const subChips = lab => `<label class="f">${lab}</label><div class="chips">${C.subs.map(([s,n]) => `<button class="chip ${s===r.sub?'on':''}" data-a="esub" data-v="${s}">${n}</button>`).join('')}</div>`;
   if(C.subs.length && r.cat!=='prayer') h += subChips('종류');
   if(HINT[key(r)]) h += `<div class="hint">💡 ${HINT[key(r)]}</div>`;
   for(const fd of schemaOf(r)){
     const v = r.f[fd.k] ?? '';
-    if(fd.type==='line') h += `<label class="f">${fd.label}</label><input data-k="${fd.k}" value="${esc(v)}" placeholder="${esc(fd.ph)}">` + refBtns(r,fd);
-    else if(fd.type==='link') h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="lkpaste">📋 붙여 넣기</button></div><textarea data-k="${fd.k}" class="lkta" rows="2" placeholder="${esc(fd.ph)}">${esc(v)}</textarea><div class="lkprev" id="lkPrev">${linkPrev(v)}</div>`;
+    if(fd.type==='line') h += `<label class="f">${fd.label}</label><input data-k="${fd.k}" value="${esc(v)}" placeholder="${esc(ph(fd.ph))}">` + refBtns(r,fd);
+    else if(fd.type==='link') h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="lkpaste">📋 붙여 넣기</button></div><textarea data-k="${fd.k}" class="lkta" rows="2" placeholder="${esc(ph(fd.ph))}">${esc(v)}</textarea><div class="lkprev" id="lkPrev">${linkPrev(v)}</div>`;
     else if(fd.type==='select') h += `<label class="f">${fd.label}</label><div class="chips">${fd.ph.map(o => `<button class="chip ${v===o?'on':''}" data-a="sel" data-v="${fd.k}|${o}">${o}</button>`).join('')}</div>`;
-    else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(fd.ph)}"${taCls(r,fd)}>${esc(v)}</textarea>`;
+    else h += `<div class="frow"><label class="f">${fd.label}</label><button class="dict" data-a="dict" data-v="${fd.k}">🗣 말로 입력</button></div><textarea data-k="${fd.k}" placeholder="${esc(ph(fd.ph))}"${taCls(r,fd)}>${esc(v)}</textarea>`;
   }
   if(r.cat==='prayer') h += subChips('태그') + `<div class="small mut" style="margin-top:4px">${HUB.en?'Optional · tap again to remove':'고르지 않아도 돼요 · 다시 누르면 빠져요'}</div>`;   // 기도: 내용을 적은 뒤 종류를 고르고, 언제든 바꿀 수 있어요
   if(isPrayList(r)){
@@ -4888,14 +5186,62 @@ function renderReview(){
 }
 
 /* ========= 설정 · 백업 ========= */
+async function storageBreakdown(){
+  const auds=await all('audios'), phs=(await all('photos')).filter(p=>!Array.isArray(p.id));
+  const bA=auds.reduce((s,a)=>s+((a.blob&&a.blob.size)||0),0);
+  const bP=phs.reduce((s,p)=>s+((p.blob&&p.blob.size)||0),0);
+  return {nA:auds.length, nP:phs.length, bA, bP};
+}
+async function runStorageOptimize(btn){
+  const en=HUB.en;
+  if(btn){ btn.disabled=true; btn.textContent=en?'Checking…':'정리하는 중…'; }
+  try{
+    const usedP=new Set(), usedA=new Set();
+    for(const r of RECS){ (r.photos||[]).forEach(id=>usedP.add(id)); (r.audios||[]).forEach(id=>usedA.add(id)); }
+    for(const m of Object.values(CALM||{})){ (m.h||[]).forEach(id=>usedP.add(id)); (m.a||[]).forEach(id=>usedA.add(id)); }
+    for(const tx of (mnAll().tx||[])){ (tx.ph||[]).forEach(id=>usedP.add(id)); }
+    const phs=(await all('photos')).filter(p=>!Array.isArray(p.id)), auds=await all('audios');
+    let freed=0, rm=0, opt=0;
+    for(const p of phs){
+      if(!usedP.has(p.id)){ freed+=(p.blob&&p.blob.size)||0; await del('photos',p.id); rm++; continue; }
+      if(p.blob && p.blob.size>450*1024 && !/^cal:/.test(String(p.rid||'')) && /^image\/(jpeg|webp|png)/.test(p.mime||p.blob.type||'')){
+        try{
+          const bmp=await createImageBitmap(p.blob), M=1280, k=Math.min(1,M/Math.max(bmp.width,bmp.height));
+          const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+          c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+          const nb=await new Promise(res=>c.toBlob(res,'image/jpeg',0.78));
+          if(nb && nb.size < p.blob.size*0.85){ freed+=p.blob.size-nb.size; await put('photos',{...p,blob:nb,mime:'image/jpeg',w:c.width,h:c.height}); opt++; }
+        }catch(e){}
+      }
+    }
+    for(const a of auds){
+      if(!usedA.has(a.id)){ freed+=(a.blob&&a.blob.size)||0; await del('audios',a.id); rm++; }
+    }
+    if(freed>0){ const mb=(freed/1048576).toFixed(2); toast(en?`Freed ${mb} MB (cleaned ${rm}, optimized ${opt})`:`정리 완료! ${mb}MB를 줄였어요 (미사용 ${rm}개 · 사진 최적화 ${opt}장)`); }
+    else toast(en?'Storage is already clean and optimized':'이미 깔끔하게 정리되어 있어요 ✓');
+  }catch(e){ toast(en?'Could not optimize storage':'정리하는 중 문제가 생겼어요'); }
+  openSettings(true);
+}
 async function openSettings(inPlace){
-  let est='';
-  try { const e=await navigator.storage.estimate(); est=`${(e.usage/1048576).toFixed(1)}MB 사용 중`; } catch(e){}
-  const nA = await req(store('audios').count()), nP = await req(store('photos').count());
+  let est='', estBytes=0;
+  try { const e=await navigator.storage.estimate(); estBytes=e.usage||0; est=`${(estBytes/1048576).toFixed(1)}MB 사용 중`; } catch(e){}
+  const {nA, nP, bA, bP} = await storageBreakdown();
+  const fmtMB = b => b>=1048576 ? (b/1048576).toFixed(1)+'MB' : Math.round(b/1024)+'KB';
+  const bOther = Math.max(0, estBytes - bA - bP), totB = Math.max(1, bA + bP + bOther);
   let persisted=false; try { persisted = await navigator.storage.persisted(); } catch(e){}
+  const dm=HUB.darkMode(), en=HUB.en, hc=homeCfg();
   const html = `<div class="ehead" style="background:var(--navy)"><button class="iconbtn" data-a="close">‹</button><div class="etitle">⚙️ 설정 · 백업</div></div>
   <div class="ebody">
-    <div class="card mt"><div class="ctitle">📱 전체 화면</div>
+    <div class="card mt" data-noi18n><div class="ctitle">🌙 ${en?'Dark mode':'다크 모드 · 화면 밝기'}</div>
+      <div class="small mut mt">${en?'Applies across the whole app (Today · Bible · Memory). Great for early morning prayer or night reading.':'앱 전체(노트 · 성경 · 암송)에 함께 적용돼요. 새벽이나 밤에 눈이 편안하게 읽을 수 있어요.'}</div>
+      <div class="chips mt" id="darkChips">${[['light',en?'☀️ Light':'☀️ 밝게'],['dark',en?'🌙 Dark':'🌙 어둡게'],['auto',en?'✨ System auto':'✨ 시스템 자동']].map(([k,n])=>`<button class="chip ${dm===k?'on':''}" data-a="dark" data-v="${k}">${n}</button>`).join('')}</div>
+    </div>
+    <div class="card" data-noi18n><div class="ctitle">🧩 ${en?'Customize Home screen':'홈 화면 맞춤 설정'}</div>
+      <div class="small mut mt">${en?'Pick a simple preset for getting started, or show, hide and reorder cards on the 🏠 Today screen.':'처음 쓰신다면 <b>심플</b>로 가볍게 시작해 보세요. 🏠 오늘 화면에 보일 카드와 순서를 원하는 대로 바꿀 수 있어요.'}</div>
+      <div class="chips mt">${HOME_PRESETS.map(p=>`<button class="chip sm ${hc.preset===p.id?'on':''}" data-a="hmpreset" data-v="${p.id}">${p.ic} ${en?p.en:p.ko}</button>`).join('')}</div>
+      <button class="btn full mt" data-a="hmcfg">🧩 ${en?'Show / hide & reorder cards':'카드 켜기 · 끄기 · 순서 바꾸기'}</button>
+    </div>
+    <div class="card"><div class="ctitle">📱 전체 화면</div>
       <div class="small mut mt" data-noi18n>${HUB.en?'Hides the phone’s status bar (clock · battery) and the bottom navigation buttons, so the app fills the whole screen. When on, the app goes full screen as soon as you touch it after opening. To leave for a moment, swipe in from the top or bottom edge, or press Back.':'폰 맨 위 상태 표시줄(시계 · 배터리)과 아래 탐색 버튼을 숨겨 앱이 화면 전체를 차지해요. 켜 두면 앱을 연 뒤 화면을 한 번 누르는 순간 전체 화면이 돼요. 잠깐 빠져나오려면 화면 위나 아래 끝에서 쓸어 내리거나 뒤로 가기를 누르세요.'}</div>
       ${HUB.canFull() ? `<div class="chips mt" id="fullChips">${[['1','켜기'],['0','끄기']].map(([k,n])=>`<button class="chip ${(HUB.full()?'1':'0')===k?'on':''}" data-a="full" data-v="${k}">${n}</button>`).join('')}</div>`
         : `<div class="small mt" data-noi18n style="color:#b5651d">${HUB.en?'This phone’s browser doesn’t allow full screen (iPhone). Adding the app to the Home Screen gives the most screen space.':'이 폰의 브라우저(아이폰)는 전체 화면을 허락하지 않아요. 홈 화면에 앱으로 설치해 열면 화면을 가장 넓게 쓸 수 있어요.'}</div>`}
@@ -4908,7 +5254,7 @@ async function openSettings(inPlace){
       <button class="btn primary full mt" data-a="guide">📘 사용 설명서 열기</button></div>
     <div class="card"><div class="ctitle">👤 내 이름 · 로고</div>
       <div class="small mut mt">첫 화면 맨 위에 "성경과 이름의 베이식 Life"로 보여요. 비워 두면 "성경과 베이식 Life"로 보여요.</div>
-      <div class="row mt" style="gap:8px"><input id="nameIn" maxlength="20" placeholder="예) 홍길동" value="${esc(HUB.name())}" data-noi18n style="flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><button class="btn" data-a="setname">저장</button></div>
+      <div class="row mt" style="gap:8px"><input id="nameIn" maxlength="20" placeholder="${en?'e.g. John':'예) 홍길동'}" value="${esc(HUB.name())}" data-noi18n style="flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><button class="btn" data-a="setname">저장</button></div>
       <div class="small mut mt">로고: 내 교회 · 선교회 로고나 원하는 그림을 넣을 수 있어요. 정사각형에 가까운 그림이 잘 보여요.</div>
       <div class="row mt" style="gap:10px;align-items:center"><div class="logoprev" id="logoPrev">${HUB.logo()?`<img src="${HUB.logo()}" alt="">`:(HUB._wheel||'')}</div>
         <label class="btn" for="logoIn" style="flex:1">🖼 로고 고르기</label><input type="file" id="logoIn" accept="image/*" hidden>
@@ -4916,6 +5262,13 @@ async function openSettings(inPlace){
     </div>
     <div class="card"><div class="ctitle">내 기록</div>
       <div class="small mt">기록 ${RECS.length}개 · 녹음 ${nA}개 · 사진 ${nP}장 ${est?' · '+est:''}</div>
+      <div class="stbox" data-noi18n>
+        <div class="stbar"><i style="width:${Math.round(bP/totB*100)}%;background:#2f6db5"></i><i style="width:${Math.round(bA/totB*100)}%;background:#7b52b8"></i><i style="width:${Math.round(bOther/totB*100)}%;background:#2e9a6f"></i></div>
+        <div class="strow"><span>🖼 ${en?'Photos & receipts':'사진 · 영수증 · 손글씨'} (${nP})</span><b>${fmtMB(bP)}</b></div>
+        <div class="strow"><span>🎙 ${en?'Voice recordings':'음성 녹음'} (${nA})</span><b>${fmtMB(bA)}</b></div>
+        ${estBytes?`<div class="strow"><span>📚 ${en?'Bible, fonts & app data':'성경 · 글꼴 · 기록 데이터'}</span><b>${fmtMB(bOther)}</b></div>`:''}
+        <button class="btn full mt" data-a="stopt">🧹 ${en?'Clean unused files & optimize photos':'안 쓰는 첨부 정리 · 큰 사진 용량 줄이기'}</button>
+      </div>
       <div class="small mut mt">모든 기록과 녹음은 이 폰의 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 폰을 바꾸면 사라지니 정기적으로 백업해 주세요.</div>
       ${persisted?'<div class="small mt" style="color:#2e9a6f">✓ 자동 삭제 방지 설정됨</div>':'<button class="btn full mt" data-a="persist">저장 공간 자동 삭제 방지 요청</button>'}
     </div>
@@ -6021,6 +6374,18 @@ document.addEventListener('click', async e => {
       else toast('브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요'); break;
     case 'exporttxt': exportTXT(); break;
     case 'persist': try { const ok=await navigator.storage.persist(); toast(ok?'자동 삭제 방지가 설정됐어요':'브라우저가 요청을 거절했어요. 백업을 꼭 해 주세요'); } catch(e){ toast('지원하지 않는 브라우저예요'); } break;
+    case 'dark': HUB.setDark(v); toast(HUB.en?(v==='dark'?'Dark mode on':v==='auto'?'Following system theme':'Light mode on'):(v==='dark'?'다크 모드를 켰어요':v==='auto'?'시스템 설정에 맞춰요':'밝은 화면으로 바꿨어요')); openSettings(true); break;
+    case 'darktog': { const nxt=HUB.isDark()?'light':'dark'; HUB.setDark(nxt); toast(HUB.en?(nxt==='dark'?'Dark mode on':'Light mode on'):(nxt==='dark'?'다크 모드를 켰어요':'밝은 화면으로 바꿨어요')); render(); break; }
+    case 'hmcfg': openHomeConfig(); break;
+    case 'hmpreset': homeApplyPreset(v); break;
+    case 'hmobx': homeDismissOb(); break;
+    case 'hmtog': homeToggleCard(v); break;
+    case 'hmmv': homeMoveCard(v); break;
+    case 'hmrst': homeReset(); break;
+    case 'edshare': if(ED&&ED.r){ const txt=recText(ED.r).trim(); if(!txt){ toast(HUB.en?'Write something first':'먼저 내용을 적어 주세요'); break; } rpShowText(HUB.en?'Copy · share entry':'기록 복사 · 나눔 공유', txt, null); } break;
+    case 'gpshare': { const p=gpCur(gpAll()); if(!p) break; rpShowText(HUB.en?'Share OAT · TO plan':'OAT · TO 나눔 공유', gpShareText(p), null); break; }
+    case 'dayshare': { const txt=dayShareText(S.date); rpShowText(HUB.en?'Today’s sharing summary':'오늘의 나눔 공유', txt, null); break; }
+    case 'stopt': await runStorageOptimize(t); break;
   }
 });
 document.addEventListener('input', e => {
@@ -8308,6 +8673,7 @@ async function openOrPick(keys,o){
 }
 function orWords(k){ const [b,c,v]=k.split('.').map(Number); return ((OR.books[b]||[])[c-1]||[])[v-1]||[]; }
 const orClean = t => String(t||'').replace(/\//g,'');
+const orGloss = t => orClean(t).replace(/<obj\.>/gi, HUB.en?'(obj.)':'(목적어)').replace(/<([^<>]+)>/g,'($1)');
 function orRender(){
   const en=HUB.en;
   if(ORWD){ const src=LS.get('mv-orsrc','wd'), tg=`<div class="hyseg sm orsrc"><button data-orsrc="wd"${src!=='step'?' class="on"':''}>🔤 ${TT('원전 분해','Word analysis')}</button><button data-orsrc="step"${src==='step'?' class="on"':''}>STEP ${TT('원어 자료','data')}</button></div>`;
@@ -8326,7 +8692,7 @@ function orRender(){
     const [b,c,v]=k.split('.').map(Number), ws=orWords(k), he=b<39;
     h+=`<div class="orv"><h5>${esc(selRef([k]))} · ${he?(en?'Hebrew':'히브리어'):(en?'Greek':'헬라어')}</h5>`;
     if(!ws.length){ h+=`<p class="note">${en?'No original-language data for this verse.':'이 구절은 원어 자료가 없어요.'}</p></div>`; continue; }
-    h+=`<div class="orws${he?' he':''}">${ws.map((w,i)=>`<button class="orw${ORW&&ORW.k===k&&ORW.i===i?' on':''}" data-orw="${k}|${i}"><span class="o">${esc(orClean(w[0]))}</span><span class="t">${esc(orClean(w[1]))}</span><span class="g">${esc(orClean(w[2]))}</span></button>`).join('')}</div>`;
+    h+=`<div class="orws${he?' he':''}">${ws.map((w,i)=>`<button class="orw${ORW&&ORW.k===k&&ORW.i===i?' on':''}" data-orw="${k}|${i}"><span class="o">${esc(orClean(w[0]))}</span><span class="t">${esc(orClean(w[1]))}</span><span class="g">${esc(orGloss(w[2]))}</span></button>`).join('')}</div>`;
     if(ORW&&ORW.k===k) h+=orDetail(ws[ORW.i], he);
     h+=`</div>`;
   }
@@ -9337,7 +9703,7 @@ function aiQPaint(){
 function openAiPick(keys){
   AIK=keys; const en=HUB.en;
   $('#aiPickTitle').textContent=`🤖 ${en?'Ask AI':'AI에게 묻기'} · ${selRef(keys)}`;
-  const row=(id,name,note)=>`<button class="trp" data-ai="${id}"><span class="ck"></span><span>${name}<small>${note}</small></span></button>`;
+  const row=(id,ic,name,note)=>`<button class="trp" data-ai="${id}"><span class="ck aiic" aria-hidden="true">${ic}</span><span>${name}<small>${note}</small></span></button>`;
   // 피클 AI: 폰에서 질문 .txt 파일을 보내기 화면으로 보낼 수 있는지 (피클은 웹페이지가 없어요)
   const pkShare=(()=>{ try{ return !HUB.DESK && !!navigator.share && !!(navigator.canShare && navigator.canShare({files:[new File([''],'q.txt',{type:'text/plain'})]})); }catch(e){ return false; } })();
   $('#aiPickBody').innerHTML=`<p class="note" style="margin:4px 2px 8px">${en?'Opens the AI with a question about the meaning and the original-language words of this passage. The question is also copied, so you can paste it if needed. Pickle AI has no website — it copies the question, or on a phone shares it as a .txt file.':'이 본문의 뜻과 원어(히브리어 · 헬라어)를 묻는 질문이 담긴 채로 AI가 열려요. 질문은 복사도 되어 있어서, 비어 있으면 붙여 넣으면 돼요. 피클 AI는 웹페이지가 없어서 질문을 복사하거나, 폰에서는 .txt 파일로 보내기 화면에 띄워요.'}</p>`
@@ -9345,12 +9711,12 @@ function openAiPick(keys){
       <div class="aiqb" hidden><p class="note" style="margin:6px 2px">${en?'Write what you want to ask. The passage you picked always goes in front of it. Your question is saved and used for every passage until you go back to the default.':'AI에게 묻고 싶은 것을 적으세요. 고른 본문은 늘 질문 앞에 함께 들어가요. 적은 질문은 저장되어, 기본 질문으로 되돌릴 때까지 모든 구절에 쓰여요.'}</p>
       <textarea id="aiQt" rows="6" placeholder="${en?'e.g. Explain this passage to a 10-year-old.':'예) 이 본문을 초등학생도 알아듣게 설명해 주세요.'}"></textarea>
       <div class="aiqrow"><button class="aiqrs" data-aiq="reset">↺ ${en?'Back to the default question':'기본 질문으로 되돌리기'}</button></div></div></div>`
-    +row('claude','Claude',en?'claude.ai':'claude.ai에서 열기')
-    +row('chatgpt','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')
-    +row('gemini','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')
-    +row('pickle',en?'Pickle AI':'피클 AI',pkShare?(en?'copies the question + shares a .txt file — pick Pickle':'질문을 복사하고 .txt 파일을 보내기 화면에 띄워요 — 피클을 골라요'):HUB.DESK?(en?'copies the question — paste it into the Pickle app (Mac · Windows)':'질문을 복사해요 — 피클 앱(맥 · 윈도우)에 붙여 넣어요'):(en?'copies the question — paste it into the Pickle app':'질문을 복사해요 — 피클 앱에 붙여 넣어요'))
-    +(navigator.share?row('share',en?'📤 Share to another app':'📤 다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):'')
-    +row('copy',en?'📋 Copy the question only':'📋 질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요')
+    +row('claude','✨','Claude',en?'claude.ai':'claude.ai에서 열기')
+    +row('chatgpt','💬','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')
+    +row('gemini','✦','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')
+    +row('pickle','🥒',en?'Pickle AI':'피클 AI',pkShare?(en?'copies the question + shares a .txt file — pick Pickle':'질문을 복사하고 .txt 파일을 보내기 화면에 띄워요 — 피클을 골라요'):HUB.DESK?(en?'copies the question — paste it into the Pickle app (Mac · Windows)':'질문을 복사해요 — 피클 앱(맥 · 윈도우)에 붙여 넣어요'):(en?'copies the question — paste it into the Pickle app':'질문을 복사해요 — 피클 앱에 붙여 넣어요'))
+    +(navigator.share?row('share','📤',en?'Share to another app':'다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):'')
+    +row('copy','📋',en?'Copy the question only':'질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요')
     ;
   $('#aiQt').value=aiMine()||aiAsk(keys); aiQPaint();
   $('#aiPick').classList.remove('hidden'); history.pushState({vai:1},'');
@@ -9762,7 +10128,7 @@ const {runSearch,guessVerses,similarWords}=engine;
 const {scopeHTML,render:renderSearchResults}=createSearchResults({BOOKS,WS,HUB,esc,reference});
 function searchIntro(){
   const en=HUB.en;
-  $('#pickBody').innerHTML=scopeHTML()+`<p class="srnone">${en?(SR?'<b>Just speak</b> — the 🎤 is already listening (tap the box to type instead). ':'')+'Say or type a <b>reference</b> (<b>John 3:16</b>, “Psalm twenty three”) to open it, or a <b>word</b> (<b>love</b>) to find every verse containing it.':(SR?'<b>바로 말해 보세요</b> — 🎤가 켜져 듣고 있어요 (적으려면 칸을 누르세요). ':'')+'<b>장절</b>(<b>요3:16</b>, “요한복음 3장 16절”, “시편 23편”)을 말하면 그 구절이 열리고, <b>낱말</b>(<b>사랑</b>)이면 그 낱말이 들어간 구절을 찾아요.'}<br><br>${en?'Choose where to look first if you like: all, Old / New Testament, or one book.':'찾을 범위(전체 · 구약 · 신약 · 책별)를 먼저 골라도 돼요.'}</p><h4>${en?'Or pick a book':'또는 책 고르기'}</h4>`;
+  $('#pickBody').innerHTML=scopeHTML()+`<p class="srnone">${en?'Type a <b>reference</b> (<b>John 3:16</b>, “Psalm 23”) to open it, or a <b>word</b> (<b>love</b>) to find every verse containing it.'+(SR?' Tap 🎤 to search by voice.':'') : '<b>장절</b>(<b>요3:16</b>, “시편 23편”)을 적으면 그 구절이 열리고, <b>낱말</b>(<b>사랑</b>)이면 그 낱말이 들어간 구절을 찾아요.'+(SR?' 말로 찾으려면 🎤를 눌러 주세요.':'')}<br><br>${en?'Choose where to look first if you like: all, Old / New Testament, or one book.':'찾을 범위(전체 · 구약 · 신약 · 책별)를 먼저 골라도 돼요.'}</p><h4>${en?'Or pick a book':'또는 책 고르기'}</h4>`;
   const bx=document.createElement('div'); $('#pickBody').appendChild(bx);
   bx.innerHTML=bookListHTML();
 }
@@ -9772,11 +10138,18 @@ function wordSearch(){
   $('#pickBody').innerHTML=renderSearchResults(engine.find(WS));
   $('#pickBody').scrollTop=0;
 }
-function openSearch(){            // 🔍 장절·성구: 창이 열리면서 바로 듣기 (칸을 누르거나 글자를 치면 마이크는 꺼져요)
+function openSearch(){            // 🔍 장절·성구: 글자 입력으로 바로 시작 (말로 찾으려면 🎤 버튼)
   openPicker(); WS.q=''; searchIntro();
-  if(SR) wsMic(true);
-  if(DESK||!SR) setTimeout(()=>$('#refInput').focus(),50);
+  setTimeout(()=>$('#refInput')&&$('#refInput').focus(),50);
 }
+if(HUB.en){
+  [['#navBack','Back to where you were'],['#navFwd','Forward again'],['#bmBtn','Bookmarks'],['#circleBtn','Circle AI'],['#trBtn','Switch translation'],['#srchBtn','Find passage or verse'],['#refMic','Voice search'],['#dockPrev','Previous chapter'],['#dockNext','Next chapter']].forEach(([s,t])=>{ const el=$(s); if(el){ el.setAttribute('aria-label',t); if(el.title) el.title=t; } });
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||HUB.cur!=='bible') return;
+  const list=[['#trPick',closeTrPick],['#aiPick',closeAi],['#orPick',closeOr],['#mhPick',closeMh],['#ntPick',closeNtPick],['#bmPick',closeBmPick],['#cardView',closeCard],['#vrPop',closeVrNow],['#impView',()=>$('#impView').classList.add('hidden')],['#picker',closeModals],['#voice',closeModals]];
+  for(const [sel,fn] of list){ const el=$(sel); if(el&&!el.classList.contains('hidden')){ e.preventDefault(); fn(); return; } }
+});
 /* 찾기 칸의 🎤: 말로 낱말 · 구절 찾기 */
 const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
 const DESK=HUB.DESK;

@@ -125,6 +125,7 @@ async function openOrPick(keys,o){
 }
 function orWords(k){ const [b,c,v]=k.split('.').map(Number); return ((OR.books[b]||[])[c-1]||[])[v-1]||[]; }
 const orClean = t => String(t||'').replace(/\//g,'');
+const orGloss = t => orClean(t).replace(/<obj\.>/gi, HUB.en?'(obj.)':'(목적어)').replace(/<([^<>]+)>/g,'($1)');
 function orRender(){
   const en=HUB.en;
   if(ORWD){ const src=LS.get('mv-orsrc','wd'), tg=`<div class="hyseg sm orsrc"><button data-orsrc="wd"${src!=='step'?' class="on"':''}>🔤 ${TT('원전 분해','Word analysis')}</button><button data-orsrc="step"${src==='step'?' class="on"':''}>STEP ${TT('원어 자료','data')}</button></div>`;
@@ -143,7 +144,7 @@ function orRender(){
     const [b,c,v]=k.split('.').map(Number), ws=orWords(k), he=b<39;
     h+=`<div class="orv"><h5>${esc(selRef([k]))} · ${he?(en?'Hebrew':'히브리어'):(en?'Greek':'헬라어')}</h5>`;
     if(!ws.length){ h+=`<p class="note">${en?'No original-language data for this verse.':'이 구절은 원어 자료가 없어요.'}</p></div>`; continue; }
-    h+=`<div class="orws${he?' he':''}">${ws.map((w,i)=>`<button class="orw${ORW&&ORW.k===k&&ORW.i===i?' on':''}" data-orw="${k}|${i}"><span class="o">${esc(orClean(w[0]))}</span><span class="t">${esc(orClean(w[1]))}</span><span class="g">${esc(orClean(w[2]))}</span></button>`).join('')}</div>`;
+    h+=`<div class="orws${he?' he':''}">${ws.map((w,i)=>`<button class="orw${ORW&&ORW.k===k&&ORW.i===i?' on':''}" data-orw="${k}|${i}"><span class="o">${esc(orClean(w[0]))}</span><span class="t">${esc(orClean(w[1]))}</span><span class="g">${esc(orGloss(w[2]))}</span></button>`).join('')}</div>`;
     if(ORW&&ORW.k===k) h+=orDetail(ws[ORW.i], he);
     h+=`</div>`;
   }

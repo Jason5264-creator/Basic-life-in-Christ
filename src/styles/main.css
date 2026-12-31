@@ -1641,3 +1641,151 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #appBible #qtReadingBar span{flex:1;min-width:0;overflow-wrap:anywhere}
 #appBible #qtReadingBar button{flex:none;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;font:inherit}
 #appBible #qtReadingBar button:last-child{border:0;background:transparent;font-size:21px;min-width:40px}
+
+/* ===== v2.3.256 UX 개선 · 다크모드 · 홈 맞춤 설정 ===== */
+#appBible main{padding-bottom:calc(225px + var(--badge))}
+#appBible #dock{bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 56px);padding:20px 14px 7px;background:linear-gradient(to top,var(--bg) 52%,color-mix(in srgb,var(--bg) 86%,transparent) 78%,transparent)}
+#appBible #dockHint{background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+#appBible .trp .ck.aiic{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,var(--paper));display:grid;place-items:center;font-size:15px;line-height:1}
+#wheelPop .wps:focus-visible path,#wheelPop .wpc:focus-visible{outline:none;stroke:#2f6db5;stroke-width:6}
+
+/* 홈 화면 맞춤 설정 & 초보자 안내 */
+#appNote .homeob{background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 8%,var(--card)),var(--card));border:1.5px solid color-mix(in srgb,var(--navy) 22%,var(--line));border-radius:18px;padding:14px 15px;margin:0 0 14px}
+#appNote .homeob .hobh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#appNote .homeob .hobt{font-weight:800;font-size:15px;color:var(--navy)}
+#appNote .homeob .hobx{border:0;background:none;color:var(--mut);font-size:16px;padding:2px 6px;cursor:pointer}
+#appNote .homeob .hobg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#appNote .homeob .hobg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+#appNote .homeob .hobg button b{font-size:13px}#appNote .homeob .hobg button small{font-size:11px;color:var(--mut);line-height:1.25}
+#appNote .homeob .hobg button.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--card));color:var(--navy)}
+#appNote .hmfoot{display:flex;gap:8px;margin-top:4px;margin-bottom:8px}
+#appNote .hmfoot button{flex:1;font-size:13.5px;padding:10px 8px}
+#appNote .hmcfg .hmrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:7px}
+#appNote .hmcfg .hmrow.off{opacity:.55}
+#appNote .hmcfg .hminfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#appNote .hmcfg .hminfo b{font-size:14.5px}#appNote .hmcfg .hminfo small{font-size:12px;color:var(--mut)}
+#appNote .hmcfg .hmord{display:flex;gap:4px;flex:none}
+#appNote .hmcfg .hmord button{width:30px;height:30px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;font-weight:700;cursor:pointer;padding:0}
+#appNote .hmcfg .hmord button:disabled{opacity:.3;cursor:default}
+#appNote .hmcfg .hmtog{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:none}
+#appNote .hmcfg .hmtog.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#appNote .stbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--navy) 6%,var(--bg));border:1px solid var(--line);font-size:13px}
+#appNote .strow{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+#appNote .stbar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 8px;display:flex}
+#appNote .stbar i{display:block;height:100%}
+
+/* ===== 통합 다크 모드 (노트 · 성경 · 암송 · 모달) ===== */
+html.light-forced body.app-memo{background:#faf8f4}
+html.light-forced #appMemo{--bg:#faf8f4;--fg:#222;--mut:#7a766c;--card:#fff;--line:#e4dfd5;--ac:#2f6f5e;--acf:#fff}
+html.light-forced.fc #appMemo{--ac:var(--frame)}
+html.dark{color-scheme:dark}
+html.dark body.app-note{background:#12161c}
+html.dark body.app-bible{background:#161513}
+html.dark body.app-memo{background:#15171a}
+html.dark #bgPic{opacity:.14;filter:saturate(.65)}
+html.dark body.app-bible #bgPic::after{background:rgba(20,19,17,.82)}
+html.dark.thm body,html.dark.thm #appNote,html.dark.thm #appBible,html.dark.thm #appMemo{background:transparent!important}
+html.dark.thm body.app-note{background:#12161c!important}
+html.dark.thm body.app-bible{background:#161513!important}
+html.dark.thm body.app-memo,html.dark.thm body.app-memo #appMemo{background:#15171a!important}
+
+/* #appNote 다크 모드 */
+html.dark #appNote{--bg:#12161c;--card:#1b2028;--ink:#e9e7e2;--mut:#9aa1ae;--line:#2d3440;--soft:#232934}
+html.dark #appNote header{background:color-mix(in srgb,var(--navy) 78%,#0a0d12);border-bottom:1px solid rgba(255,255,255,.08)}
+html.dark #appNote nav{background:rgba(22,26,34,.92);border-top:1px solid rgba(255,255,255,.08);border-bottom-color:rgba(255,255,255,.06)}
+html.dark #appNote nav button.on{color:#9dc4f0}
+html.dark #appNote nav button.on>span{background:rgba(157,196,240,.16)}
+html.dark #appNote nav button.apsw{color:#e7bc74}
+html.dark #appNote nav button.apsw>span{background:linear-gradient(135deg,#3b3020,#4e3e26)}
+html.dark #appNote nav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.dark #appNote nav .navsep,html.dark #appBible nav.tabs .navsep,html.dark #appMemo #memoNav .navsep{border-color:rgba(255,255,255,.18)}
+html.dark #appNote .card,html.dark #appNote .item,html.dark #appNote .qtbar,html.dark #appNote .libbar,html.dark #appNote .sharecard,html.dark #appNote .guide details,html.dark #appNote #topdrop .tdbox,html.dark #appNote .calymp{background:var(--card);border-color:var(--line);color:var(--ink)}
+html.dark #appNote .btn,html.dark #appNote .chip,html.dark #appNote .search,html.dark #appNote .caltg,html.dark #appNote .calnav button,html.dark #appNote .calyy button,html.dark #appNote .calmg button,html.dark #appNote .calmb button,html.dark #appNote .mnedit .mnseg button,html.dark #appNote .mnedit .mnsel,html.dark #appNote .mnset input,html.dark #appNote .mnedit input,html.dark #appNote .mntr .mtro button,html.dark #appNote .lib .litem .lb button,html.dark #appNote .mmv .mmrevnav button,html.dark #appNote .mmeye button,html.dark #appNote .mmv .mevbtns button,html.dark #appNote .qtbar .qtb button{background:#232934;border-color:#343c4b;color:var(--ink)}
+html.dark #appNote .btn.primary,html.dark #appNote .chip.on,html.dark #appNote .caltg.on i,html.dark #appNote .calmg button.on,html.dark #appNote .mmeye button.on,html.dark #appNote .lib .litem .lb button.ko{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+html.dark #appNote .qtbar .qtb button.qtmain{background:#2a7365;border-color:#2a7365;color:#fff}
+html.dark #appNote .chip.done{background:#232934;color:color-mix(in srgb,var(--c) 75%,#fff)}
+html.dark #appNote input,html.dark #appNote textarea,html.dark #appNote select{background:#181d25;color:var(--ink);border-color:#343c4b}
+html.dark #appNote .item .s{color:#b7bdc9}
+html.dark #appNote .ebody .f,html.dark #appNote .ebody label.f{color:#c9cfda}
+html.dark #appNote .iconbtn.dark{color:#9dc4f0}
+html.dark #appNote .tgreet .tgnav button,html.dark #appNote #main.tday .weekcard .wknav{background:#232934;color:#d6dce6}
+html.dark #appNote #main.tday .btn:not(.primary),html.dark #appNote #main.tday .mmv .mevbtns button,html.dark #appNote #main.tday .qtbar .qtb button:not(.qtmain){background:#252c38;color:#e6ebf3;border-color:#343e50}
+html.dark #appNote #main.tday .btn.gpnew{background:#1f342f;color:#8ad9c2;border-color:#2f574c}
+html.dark #appNote #main.tday .mmv .mevtabs button.on{background:#2c3545;color:#dbe8fa}
+html.dark #appNote #main.tday .hero .hfire{background:linear-gradient(140deg,#3b2b1d,#52361f)}
+html.dark #appNote .homeob{background:linear-gradient(135deg,#1d2533,#1b2028);border-color:#34435c}
+html.dark #appNote .homeob .hobt{color:#b7d3f6}
+html.dark #appNote .homeob .hobg button{background:#232934;border-color:#343c4b;color:#e9e7e2}
+html.dark #appNote .homeob .hobg button.on{border-color:#7fb0e8;background:#24334a;color:#d7e8ff}
+html.dark #appNote #main.tday .mstat>div{background:color-mix(in srgb,var(--c) 18%,#1b2028)}
+html.dark #appNote #main.tday .mstat span{color:color-mix(in srgb,var(--c) 55%,#d5dbe6)}
+html.dark #appNote #main.tday .dot,html.dark #appNote .dot{background:#2a303c}
+html.dark #appNote .mmv.morning{background:linear-gradient(170deg,#26241f,#2d271e)}
+html.dark #appNote .mmv.evening{background:linear-gradient(170deg,#1c2330,#232c3d)}
+html.dark #appNote .mmhead,html.dark #appNote .mmv .mmtag{color:#9dc4f0}
+html.dark #appNote .mmv .w.h{background:rgba(157,196,240,.24)}
+html.dark #appNote .mev.morning{background:linear-gradient(160deg,#3d3020 0%,#2f2318 55%,#241b12 100%);color:#f3e7d3}
+html.dark #appNote .mev.morning .mevtabs{background:rgba(255,255,255,.12)}
+html.dark #appNote .mev.morning .mevtabs button.on{background:#f3e7d3;color:#3d2b16}
+html.dark #appNote .mev.morning .mevbtns button{background:rgba(255,255,255,.14);color:#f3e7d3}
+html.dark #appNote .bplan{background:#1d2532;border-color:#2f3c50}
+html.dark #appNote .calg .cc{background:#1b2028;border-color:#2c3340;color:var(--ink)}
+html.dark #appNote .calg .cc.today{border-color:#7fb0e8}
+html.dark #appNote .calg .cc.sel{background:#30291a;border-color:#c9962e}
+html.dark #appNote .calg .cc.red b,html.dark #appNote .calg .cw.sun,html.dark #appNote .calday .cdl.hol{color:#f07b73}
+html.dark #appNote .calg .cc.sat b,html.dark #appNote .calg .cw.sat{color:#79b0f2}
+html.dark #appNote .calrec{background:#1c2330;border-color:#2d384b}
+html.dark #appNote .calrec .cri{background:#232934;border-color:#323b4a;color:var(--ink)}
+html.dark #appNote .calmn,html.dark #appNote .mnptot{background:#27231b;border-color:#443b29}
+html.dark #appNote .mngive{background:#272038;color:#cdb9f3}
+html.dark #appNote .mngive small,html.dark #appNote .mngoal small,html.dark #appNote .mngoal .mgy{color:#b6a2de}
+html.dark #appNote .mnsg{background:#1c2533;border-color:#2e3d54}
+html.dark #appNote .mnsg.done{background:#1a2b26;border-color:#2b4a40}
+html.dark #appNote .mnbar{background:#2b313c}
+html.dark #appNote .bkbar{background:#2b2318;border-color:#5a4427}
+html.dark #appNote .bkbar .bkt b{color:#f0bc7c}
+html.dark #appNote .bkbar .bkt span{color:#cbbba4}
+html.dark #appNote .bkbar .bkb button.later{background:#232934;color:#f0bc7c;border-color:#5a4427}
+html.dark #appNote .guide .tip{background:#2c271a;color:#e8dcb8}
+html.dark #appNote .guide .warn{background:#341f20;color:#f2a6a6}
+html.dark #appNote .sharecard .shurl{background:#232934;color:#9dc4f0}
+html.dark #appNote .caltg i{background:#2c3340;color:#b2bac7}
+html.dark #appNote #recPop .rpbox,html.dark #instAsk .ia{background:#1b2028;color:#e9e7e2}
+html.dark #instAsk p{color:#a8b0be}
+html.dark #instAsk .s{background:#272e3a;color:#c9d8ec}
+html.dark #wheelPop .wpbox{background:#1d222b;color:#e9e7e2}
+html.dark #wheelPop .wptit{color:#e8c584}
+html.dark #wheelPop .wpsub,html.dark #wheelPop .wpfoot{color:#9ca4b3}
+html.dark #wheelPop .wps path{fill:color-mix(in srgb,var(--c) 24%,#1d222b);stroke:#1d222b}
+html.dark #wheelPop .wps:hover path,html.dark #wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 38%,#1d222b)}
+html.dark #wheelPop .wps.on path{fill:var(--c)}
+html.dark #wheelPop .wpn{fill:color-mix(in srgb,var(--c) 55%,#fff)}
+html.dark #wheelPop .wpgp{background:#1f302c;border-color:#4fa38b;color:#8ad9c2}
+html.dark #calDraw .cdbox{background:#1d222b;color:#e9e7e2}
+html.dark #calDraw .cdt button:not(.pc),html.dark #calDraw .cdb button{background:#252c38;border-color:#3a4354;color:#e9e7e2}
+html.dark #calDraw .cdt button.on:not(.pc),html.dark #calDraw .cdb .save{background:#2f5fa8;border-color:#2f5fa8;color:#fff}
+
+/* #appBible 다크 모드 */
+html.dark #appBible{--bg:#161513;--paper:#201e1b;--ink:#ece7de;--faint:#bfb6a8;--muted:#9c9284;--accent:#e0a462;--accent2:#a8723a;--line:#332f29;--ok:#6fb069;--red:#e06a58}
+html.dark #appBible header{background:rgba(22,21,19,.95);border-bottom-color:var(--line)}
+html.dark #appBible nav.tabs{background:rgba(28,26,23,.92);border-top-color:rgba(255,255,255,.08)}
+html.dark #appBible nav.tabs button.apsw{color:#9dc4f0}
+html.dark #appBible nav.tabs button.apsw b{background:linear-gradient(135deg,#253449,#1d293b)}
+html.dark #appBible nav.tabs button.apsw em{background:#201e1b;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.dark #appBible .cmpbar{background:rgba(224,164,98,.13)}
+html.dark #appBible #dock button{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+html.dark #appBible #inkLay{mix-blend-mode:screen}
+html.dark #appBible .modal .sheet,html.dark #appBible .card,html.dark #appBible .trp,html.dark #appBible .orw,html.dark #appBible .ordet{background:var(--paper);border-color:var(--line);color:var(--ink)}
+html.dark #appBible input,html.dark #appBible textarea,html.dark #appBible select{background:#181714;color:var(--ink);border-color:var(--line)}
+html.dark #appBible .v.sel,html.dark #appBible .v.hit{background:rgba(224,164,98,.18)}
+
+/* #appMemo 다크 모드 (사용자 수동/자동 설정 연동) */
+html.dark #appMemo{--bg:#15171a;--fg:#ece9e2;--mut:#9a968c;--card:#212326;--line:#363a3e;--ac:#6fc2a8;--acf:#10201b}
+html.dark #appMemo #memoNav{background:rgba(22,26,34,.92);border-top-color:rgba(255,255,255,.08);--line:#2d3440;--mut:#9aa1ae}
+html.dark #appMemo #memoNav button.on{color:#9dc4f0}
+html.dark #appMemo #memoNav button.on>span{background:rgba(157,196,240,.16)}
+html.dark #appMemo #memoNav button.apsw{color:#e7bc74}
+html.dark #appMemo #memoNav button.apsw>span{background:linear-gradient(135deg,#3b3020,#4e3e26)}
+html.dark #appMemo #memoNav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.dark #mVoice .no{color:#ff8a80}html.dark #mVoice .vchd u{color:#ffab70}
+

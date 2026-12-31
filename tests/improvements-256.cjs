@@ -1,0 +1,211 @@
+// v2.3.256 개선 항목(다크모드 · 홈 맞춤 · 나눔 공유 · 용량 최적화 · UX/i18n/접근성 수정) 자동 검증
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const url = 'http://127.0.0.1:36988/Basic-life-in-Christ/';
+
+async function run() {
+  const browser = await chromium.launch({channel: process.env.BL_CHANNEL || 'chrome'});
+  const errors = [];
+  try {
+    // 1. Korean mode + Splash click-through + Home customization + Dark mode + Sharing + Storage + Bible UX
+    const ctx = await browser.newContext({locale: 'ko-KR', serviceWorkers: 'block', viewport: {width: 390, height: 844}});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => { errors.push(e.message); console.error(e.stack); });
+    await p.addInitScript(() => {
+      window.__micStarted = 0;
+      window.SpeechRecognition = class {
+        start() { window.__micStarted++; }
+        abort() {}
+      };
+      Object.defineProperty(navigator, 'mediaDevices', {
+        value: {getUserMedia: async () => ({getTracks: () => []})}
+      });
+    });
+    await p.route('**/*', r => {
+      const u = r.request().url();
+      if (u === url) return r.fulfill({body: html, contentType: 'text/html; charset=utf-8'});
+      if (u.startsWith(url + 'bible/')) {
+        const rel = new URL(u).pathname.replace(/^\/Basic-life-in-Christ\//, '');
+        const fp = path.join(root, rel);
+        if (fs.existsSync(fp)) return r.fulfill({path: fp});
+      }
+      if (u.includes('daily-bible-plan.json')) {
+        return r.fulfill({json: {days: {'2026-12-31': {book: '이사야', range: '66:1 - 66:24'}}}});
+      }
+      return r.abort();
+    });
+
+    await p.goto(url);
+    // Tap splash immediately — must NOT click through to Spurgeon library
+    const sp = p.locator('#splash');
+    if (await sp.isVisible()) {
+      await sp.click({position: {x: 195, y: 350}});
+      await p.waitForTimeout(200);
+      assert.equal(await p.locator('#sheet .lib').count(), 0, 'Splash click leaked into Devotional library');
+    }
+    await p.waitForFunction(() => window.HUB?.bible?.ready() && window.HUB?.note && !document.body.inert);
+
+    // Beginner onboarding banner appears on empty records -> pick Simple preset
+    assert.equal(await p.locator('.homeob').count(), 1, 'Beginner onboarding card should appear');
+    await p.locator('.homeob [data-a="hmpreset"][data-v="simple"]').click();
+    assert.equal(await p.locator('.homeob').count(), 0, 'Onboarding dismissed after choosing preset');
+    assert.equal(await p.locator('.libbar').count(), 0, 'Simple preset hides Spurgeon bar');
+    assert.equal(await p.locator('.qtbar').count(), 1, 'Simple preset keeps QT bar');
+    assert.equal(await p.locator('.weekcard').count(), 1, 'Simple preset keeps 7-day card');
+
+    // Open Home customization sheet, toggle card, move card, reload & verify persistence
+    await p.locator('[data-a="hmcfg"]').click();
+    await p.locator('#sheet .hmcfg').waitFor();
+    await p.locator('#sheet [data-a="hmtog"][data-v="memo"]').click();
+    await p.locator('#sheet [data-a="hmmv"][data-v="prayer|-1"]').click();
+    await p.locator('#sheet [data-a="close"]').first().click();
+    await p.reload();
+    await p.waitForFunction(() => window.HUB?.bible?.ready() && window.HUB?.note);
+    const savedHome = await p.evaluate(() => JSON.parse(localStorage.getItem('bn-home')));
+    assert.ok(!savedHome.hide.includes('memo'), 'Toggled memo card persisted');
+    assert.ok(savedHome.hide.includes('lib'), 'Hidden lib card persisted');
+
+    // Dark mode quick toggle & Settings selector across all 3 sub-apps
+    await p.locator('[data-a="darktog"]').click();
+    assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true, 'Dark mode enabled');
+    await p.evaluate(() => HUB.showApp('bible'));
+    assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true, 'Dark mode active in Bible');
+    await p.evaluate(() => HUB.showApp('memo'));
+    assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true, 'Dark mode active in Memo');
+    await p.evaluate(() => HUB.showApp('note'));
+
+    // Today sharing summary & Escape close
+    await p.locator('[data-a="dayshare"]').click();
+    await p.locator('#recPop:not(.hidden)').waitFor();
+    assert.match(await p.locator('#rpText').inputValue(), /베이식 Life 나눔/);
+    await p.keyboard.press('Escape');
+    await p.locator('#recPop.hidden').waitFor({state: 'attached'});
+
+    // New record editor: NO delete trash button, YES share button
+    await p.locator('[data-a="new"][data-v="prayer|"]').click();
+    await p.locator('#sheet .ehead').waitFor();
+    assert.equal(await p.locator('#sheet [data-a="delrec"]').count(), 0, 'New unsaved editor must hide delete button');
+    assert.equal(await p.locator('#sheet [data-a="edshare"]').count(), 1, 'Editor must show 1-tap share button');
+    await p.locator('#sheet textarea[data-k="text"]').fill('감사 기도 테스트');
+    await p.locator('#sheet [data-a="edshare"]').click();
+    await p.locator('#recPop:not(.hidden)').waitFor();
+    assert.match(await p.locator('#rpText').inputValue(), /감사 기도 테스트/);
+    await p.keyboard.press('Escape');
+    await p.locator('#sheet [data-a="close"]').first().click();
+
+    // Wheel keyboard accessibility + OAT/TO share button
+    await p.locator('#nav [data-a="tab"][data-v="wheel"]').click();
+    await p.locator('#wheelPop').waitFor();
+    assert.equal(await p.locator('#wheelPop .wps[tabindex="0"]').count(), 5, 'All 5 wheel sectors focusable');
+    await p.locator('#wheelPop [data-wgp]').click();
+    await p.locator('#sheet [data-a="gpshare"]').waitFor();
+    await p.locator('#sheet [data-a="gpshare"]').click();
+    await p.locator('#recPop:not(.hidden)').waitFor();
+    assert.match(await p.locator('#rpText').inputValue(), /OAT · TO/);
+    await p.keyboard.press('Escape');
+    await p.locator('#sheet [data-a="close"]').first().click();
+
+    // Calendar handwriting color aria-labels + Escape close
+    await p.locator('header [data-a="cal"]').click();
+    await p.locator('#sheet [data-a="caldraw"]').click();
+    await p.locator('#calDraw').waitFor();
+    const inkLabels = await p.locator('#calDraw .pc').evaluateAll(els => els.map(e => e.getAttribute('aria-label')));
+    assert.ok(inkLabels.every(Boolean) && inkLabels.length === 4, 'Handwriting ink buttons have aria-labels');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('#calDraw').count(), 0, 'Escape closes handwriting dialog');
+    await p.locator('#sheet [data-a="close"]').first().click();
+
+    // Settings: Dark mode chips + Storage breakdown & optimize
+    await p.locator('header [data-a="settings"]').click();
+    await p.locator('#darkChips').waitFor();
+    assert.equal(await p.locator('#sheet .stbox').count(), 1, 'Storage breakdown box rendered');
+    await p.locator('#sheet [data-a="stopt"]').click();
+    await p.waitForTimeout(250);
+    await p.locator('#darkChips [data-v="light"]').click();
+    assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), false, 'Light mode restored');
+    await p.locator('#sheet [data-a="close"]').first().click();
+
+    // Bible reader: openSearch must NOT auto-start mic, Escape closes trPick, AI modal has icons, Original cleans <obj.>
+    await p.evaluate(() => HUB.showApp('bible'));
+    await p.locator('#srchBtn').click();
+    await p.locator('#picker:not(.hidden)').waitFor();
+    await p.waitForTimeout(150);
+    assert.equal(await p.evaluate(() => window.__micStarted), 0, 'openSearch must not auto-start mic');
+    await p.keyboard.press('Escape');
+    await p.locator('#picker.hidden').waitFor({state: 'attached'});
+
+    await p.locator('#trBtn').click();
+    await p.locator('#trPick:not(.hidden)').waitFor();
+    await p.keyboard.press('Escape');
+    await p.locator('#trPick.hidden').waitFor({state: 'attached'});
+
+    // Open Ask AI & Original on Gen 1:1 via verse long-selection
+    await p.locator('#vReader .v[data-k="0.1.1"]').click({button: 'right'});
+    await p.locator('#selbar:not(.hidden)').waitFor();
+    await p.locator('#selbar [data-sel="ai"]').click();
+    await p.locator('#aiPick:not(.hidden)').waitFor();
+    const aiIcons = await p.locator('#aiPick .ck.aiic').evaluateAll(els => els.map(e => e.textContent.trim()));
+    assert.ok(aiIcons.length >= 5 && aiIcons.every(x => x.length > 0), 'AI modal rows have icons: ' + JSON.stringify(aiIcons));
+    await p.keyboard.press('Escape');
+    await p.locator('#aiPick.hidden').waitFor({state: 'attached'});
+
+    await p.locator('#selbar [data-sel="or"]').click();
+    await p.locator('#orPick:not(.hidden)').waitFor();
+    await p.locator('#orPick .orw').first().waitFor({timeout: 5000});
+    const glossText = await p.locator('#orPickBody').innerText();
+    assert.ok(!glossText.includes('<obj.>'), 'Original gloss must not show raw <obj.>');
+    await p.keyboard.press('Escape');
+    await p.locator('#orPick.hidden').waitFor({state: 'attached'});
+    await ctx.close();
+
+    // 2. English mode i18n verification (without touching memory verse card!)
+    const enCtx = await browser.newContext({locale: 'en-US', serviceWorkers: 'block', viewport: {width: 390, height: 844}});
+    const ep = await enCtx.newPage();
+    ep.on('pageerror', e => { errors.push(e.message); console.error(e.stack); });
+    await ep.addInitScript(() => {
+      localStorage.setItem('hub-lang', 'en');
+      localStorage.setItem('hub-splash', '0');
+    });
+    await ep.route('**/*', r => {
+      const u = r.request().url();
+      if (u === url) return r.fulfill({body: html, contentType: 'text/html; charset=utf-8'});
+      if (u.startsWith(url + 'bible/')) {
+        const rel = new URL(u).pathname.replace(/^\/Basic-life-in-Christ\//, '');
+        const fp = path.join(root, rel);
+        if (fs.existsSync(fp)) return r.fulfill({path: fp});
+      }
+      return r.abort();
+    });
+    await ep.goto(url);
+    await ep.waitForFunction(() => window.HUB?.bible?.ready() && window.HUB?.note);
+    assert.equal(await ep.locator('.weekcard .wknav').first().getAttribute('aria-label'), 'Previous week');
+    await ep.locator('.libbar').click();
+    await ep.locator('#sheet .lib').waitFor();
+    const libHead = await ep.locator('#sheet .lib details summary').first().innerText();
+    assert.match(libHead, /Spurgeon · Morning and Evening/);
+    await ep.locator('#sheet [data-a="close"]').first().click();
+
+    await ep.locator('header [data-a="settings"]').click();
+    await ep.locator('#nameIn').waitFor();
+    assert.equal(await ep.locator('#nameIn').getAttribute('placeholder'), 'e.g. John');
+    await ep.locator('#sheet [data-a="close"]').first().click();
+
+    // Verify Bible header English aria-labels
+    await ep.evaluate(() => HUB.showApp('bible'));
+    assert.equal(await ep.locator('#navBack').getAttribute('aria-label'), 'Back to where you were');
+    assert.equal(await ep.locator('#srchBtn').getAttribute('aria-label'), 'Find passage or verse');
+    await enCtx.close();
+
+    assert.deepEqual(errors, []);
+    console.log('PASS all v2.3.256 improvements & regression checks');
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(e => { console.error(e); process.exitCode = 1; });
