@@ -55,3 +55,6 @@ scripts/sync-common.cjs가 preview/의 기록·본문 연결부와 다섯 메뉴
 
 ## QT 본문 안내줄
 qtOpen에서 qtReadingBar를 표시하며 기존 qtmed와 qtEditor를 공유한다.
+
+## QT 새로고침 복원
+pagehide에서 열려 있는 성경 안내줄을 확인하고 다시 열 때 진도표와 장절을 대조한다.

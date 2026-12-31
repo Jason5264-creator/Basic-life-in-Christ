@@ -68,3 +68,6 @@ tests/preview.cjs는 통합 index.html의 시작 화면, 오늘 화면 진입, W
 
 ## QT 본문 안내줄
 node tests/qt-bar.cjs로 Chrome 및 Edge에서 범위, 닫기, 이동, 새 기록 자동 채움, 기존 기록 보존 확인.
+
+## QT 새로고침 복원
+tests/qt-bar.cjs에서 실제 새로고침 전후 표시 및 닫기 확인.
