@@ -1806,6 +1806,47 @@ html.dark #appMemo #memoNav button.apsw{color:#e7bc74}
 html.dark #appMemo #memoNav button.apsw>span{background:linear-gradient(135deg,#3b3020,#4e3e26)}
 html.dark #appMemo #memoNav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 html.dark #mVoice .no{color:#ff8a80}html.dark #mVoice .vchd u{color:#ffab70}
+
+/* ===== v2.3.259 말씀 기록 묵상 도우미 (AI 공유 모달) ===== */
+#appNote .dict.medai{background:color-mix(in srgb,var(--navy) 11%,#eef1f5);color:var(--navy)}
+#appNote #medAiPop{position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.46);display:flex;align-items:flex-end;justify-content:center}
+#appNote #medAiPop.hidden{display:none}
+#appNote #medAiPop .maibox{background:var(--bg,#fff);color:var(--ink);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.22);max-height:88vh;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#appNote #medAiPop .maih{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:16.5px}
+#appNote #medAiPop .maih span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appNote #medAiPop .maibody{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+#appNote #medAiPop .maibody>*{flex:none}
+#appNote #medAiPop .maipass{padding:8px 11px;border-radius:11px;background:color-mix(in srgb,var(--navy) 7%,var(--card));border:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--ink)}
+#appNote #medAiPop .maipass b{color:var(--navy)}
+#appNote #medAiPop .mainote{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;cursor:pointer}
+#appNote #medAiPop .mainote input{width:17px;height:17px;margin:0;accent-color:var(--navy);flex:none}
+#appNote #medAiPop .maiq{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+#appNote #medAiPop .maiqh{display:flex;align-items:center;gap:5px;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:11px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+#appNote #medAiPop .maiqh i{margin-left:auto;font-style:normal;font-size:12px;opacity:.6;transition:transform .2s}
+#appNote #medAiPop .maiq.open .maiqh i{transform:rotate(180deg)}
+#appNote #medAiPop .maiqst{font-weight:500;font-size:13px;color:var(--mut)}
+#appNote #medAiPop .maiqb{padding:0 12px 12px;border-top:1px solid var(--line)}
+#appNote #medAiPop .maiqb[hidden]{display:none}
+#appNote #medAiPop .maipre{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#appNote #medAiPop .maipre button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+#appNote #medAiPop .maipre button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#appNote #medAiPop .maiqb textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.55;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:150px}
+#appNote #medAiPop .maiqrow{display:flex;justify-content:flex-end;margin-top:8px}
+#appNote #medAiPop .maiqrs{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#appNote #medAiPop .maiqrs[hidden]{display:none}
+#appNote #medAiPop .mair{display:flex;align-items:center;gap:11px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer}
+#appNote #medAiPop .mair:active{opacity:.78}
+#appNote #medAiPop .mair .aiic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--navy) 11%,var(--bg));display:grid;place-items:center;font-size:15px;line-height:1;flex:none}
+#appNote #medAiPop .mair b{display:block;font-size:15px;font-weight:700}
+#appNote #medAiPop .mair small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+html.dark #appNote .dict.medai{background:color-mix(in srgb,var(--dkac) 22%,#1b2028);color:var(--dkac)}
+html.dark #appNote #medAiPop .maibox{background:#1b2028;color:#e9e7e2}
+html.dark #appNote #medAiPop .maipass{background:#232934;border-color:#323b4a}
+html.dark #appNote #medAiPop .maipass b{color:var(--dkac)}
+html.dark #appNote #medAiPop .mainote,html.dark #appNote #medAiPop .maiq,html.dark #appNote #medAiPop .mair{background:#232934;border-color:#323b4a;color:#e9e7e2}
+html.dark #appNote #medAiPop .maiqb textarea,html.dark #appNote #medAiPop .maiqrs,html.dark #appNote #medAiPop .maipre button{background:#181d25;border-color:#343c4b;color:#e9e7e2}
+html.dark #appNote #medAiPop .maipre button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+html.dark #appNote #medAiPop .mair .aiic{background:color-mix(in srgb,var(--dkac) 18%,#1b2028)}
 /* END generated src/styles/main.css */
 </style>
 </head>
@@ -2647,7 +2688,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.258',
+  version:'2.3.259',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -3326,6 +3367,7 @@ HUB.t = (s, kind) => {
 <div id="sheet" class="sheet hidden"></div>
 <div id="picView" class="hidden" data-a="closepic"></div>
 <div id="recPop" class="hidden" data-a="rpclose"></div>
+<div id="medAiPop" class="hidden" data-a="medaiclose"></div>
 <div id="toast"></div>
 </div>
 <div id="appBible" class="app-off">
@@ -4896,7 +4938,7 @@ document.addEventListener('click', e => { const sm=e.target.closest('#sheet summ
 document.addEventListener('toggle', e => { const el=e.target; if(el!==dsUser || !el.closest('#sheet')) return; dsUser=null;
   if(el.open){ DS.push(el); history.pushState({sheet:1,det:1},''); }
   else { const i=DS.lastIndexOf(el); if(i>=0){ DS.splice(i,1); dsIgnore++; history.back(); } } }, true);
-window.addEventListener('popstate', () => { if(dsIgnore){ dsIgnore--; return; } if(!$('#picView').classList.contains('hidden')){ hidePic(); return; } if(!$('#recPop').classList.contains('hidden')){ rpHide(); return; }
+window.addEventListener('popstate', () => { if(dsIgnore){ dsIgnore--; return; } if(!$('#medAiPop').classList.contains('hidden')){ medAiHide(); return; } if(!$('#picView').classList.contains('hidden')){ hidePic(); return; } if(!$('#recPop').classList.contains('hidden')){ rpHide(); return; }
   if(DS.length && !$('#sheet').classList.contains('hidden')){ const el=DS.pop(); el.open=false; return; } if(!$('#sheet').classList.contains('hidden')) finishClose(); });
 function hidePic(){ $('#picView').classList.add('hidden'); $('#picView').innerHTML=''; }
 /* 📋 저장한 기록을 꾹 누르면: 복사(고른 부분 또는 전체) · 공유 · 열기 — 카톡 · 메모 앱 등에 붙여 넣기 */
@@ -4922,6 +4964,7 @@ function rpShowText(title, text, r){
 function rpShow(id){ const r=RECS.find(x=>x.id===id); if(!r) return; rpShowText(HUB.en?'Copy · share':'복사 · 공유', recText(r), r); }
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
+  if(!$('#medAiPop').classList.contains('hidden')){ e.preventDefault(); medAiClose(); return; }
   if(!$('#recPop').classList.contains('hidden')){ e.preventDefault(); rpClose(); return; }
   if(!$('#picView').classList.contains('hidden')){ e.preventDefault(); if(history.state&&history.state.pic) history.back(); else hidePic(); return; }
   if($('#wheelPop')){ e.preventDefault(); wheelClose(); }
@@ -4931,6 +4974,127 @@ function rpClose(){ if(history.state&&history.state.recpop) history.back(); else
 function rpPart(){ const t=$('#rpText'); if(!t) return ''; const a=t.selectionStart, b=t.selectionEnd; return (b>a ? t.value.slice(a,b) : t.value).trim(); }
 async function rpCopy(txt){ try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
   const t=document.createElement('textarea'); t.value=txt; t.style.cssText='position:fixed;opacity:0;top:0'; document.body.appendChild(t); t.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} t.remove(); return ok; }
+
+/* ✨ 말씀 기록 묵상 도우미 (성경 구절 + QT 기본 질문 · 직접 수정 · AI 공유) */
+let MEDAI = null;
+function medAiDef(mode, orig){
+  const en=HUB.en, lg=orig||(en?'Hebrew/Greek':'히브리어 · 헬라어');
+  if(mode==='study'){
+    return en
+      ? `1. Context and background\n2. Key words in the original ${lg}: the original word, transliteration and meaning\n3. What the passage means, explained simply\n4. How I can apply it today`
+      : `1. 문맥과 배경\n2. 핵심 단어의 ${lg} 원어 (원어 · 음역 · 뜻)\n3. 본문의 뜻을 쉽게 풀이\n4. 오늘 내 삶에 적용할 점\n\n한국어로 답해 주세요.`;
+  }
+  return en
+    ? `1. Placement and historical/literary background\n- Where this passage sits in the book and Scripture, and its historical and literary setting.\n\n2. God’s message to the original audience\n- Within that setting, what God was saying to the first hearers.\n\n3. God’s message to us today\n- What God is saying through this passage to us as readers today.\n\n4. Who God is, and who I am\n- What this passage reveals about who God is, and who I am before Him.\n\n5. The story God wants to write through me today\n- What story God wants to write through someone like me in my time and place today, with concrete reflection questions I can ask and answer myself.`
+    : `1. 본문의 위치와 역사적·문학적 배경\n- 이 본문이 성경 전체와 해당 책·장 안에서 어떤 위치와 흐름에 있는지, 역사적·문학적 배경을 알려 주세요.\n\n2. 그 시대 청중에게 하신 하나님의 말씀\n- 그 배경 속에서 하나님은 당시 청중에게 무엇이라고 말씀하셨는지 풀어 주세요.\n\n3. 오늘 우리에게 하시는 하나님의 말씀\n- 그러면 오늘 이 말씀을 읽고 있는 독자인 우리에게는 무엇이라고 말씀하시는지 연결해 주세요.\n\n4. 하나님은 누구시며, 나는 누구인가\n- 이 본문이 보여 주는 하나님은 어떤 분이시며, 그 하나님 앞에서 나는 누구인지 묵상할 수 있게 도와 주세요.\n\n5. 오늘 나의 시간과 자리에서 써 내려가실 이야기\n- 하나님은 그러한 나를 통해 오늘 나의 시간과 자리에서 무슨 이야기를 써 내려가시고자 하는지, 스스로 질문하고 답해 볼 수 있도록 구체적인 묵상 질문과 적용을 이끌어 주세요.\n\n한국어로 따뜻하고 깊이 있게 답해 주세요.`;
+}
+function medAiMine(){ try{ return String(localStorage.getItem('bn-med-aiq')||'').trim(); }catch(e){ return ''; } }
+function medAiSetMine(v){ try{ if(v) localStorage.setItem('bn-med-aiq', v); else localStorage.removeItem('bn-med-aiq'); }catch(e){} }
+function medAiDraft(r){
+  if(!r||!r.f) return '';
+  const keys=['text','observe','insight','apply','pray'], parts=[];
+  for(const k of keys){ const v=String(r.f[k]||'').trim(); if(v) parts.push(v); }
+  return parts.join('\n\n').slice(0,2500);
+}
+function medAiPrompt(){
+  if(!MEDAI) return '';
+  const en=HUB.en, mine=medAiMine(), qtDef=medAiDef('qt', MEDAI.orig), stDef=medAiDef('study', MEDAI.orig);
+  const ask=mine||qtDef;
+  const intro = !mine ? (en?'Please help me meditate deeply (QT) on this Bible passage.\n\n':'다음 성경 본문으로 깊이 있는 묵상(QT)을 할 수 있도록 도와주세요.\n\n')
+    : mine===stDef.trim() ? (en?'Please help me understand this Bible passage.\n\n':'다음 성경 본문을 이해하도록 도와주세요.\n\n') : '';
+  const head = MEDAI.ref ? `${MEDAI.ref}${MEDAI.tr?' ('+MEDAI.tr+')':''}` : '';
+  const body = (MEDAI.verse||'').slice(0,5000);
+  const pass = [head, body].filter(Boolean).join('\n');
+  const draft = MEDAI.incDraft && MEDAI.draft ? `\n\n[${en?'My meditation notes so far':'지금까지 적은 내 묵상 메모'}]\n${MEDAI.draft}` : '';
+  return `${intro}${pass}${draft}\n\n${ask}`.trim();
+}
+function medAiPaintQ(){
+  const en=HUB.en, box=$('#medAiQ'); if(!box||!MEDAI) return;
+  const mine=medAiMine(), stDef=medAiDef('study', MEDAI.orig).trim();
+  const mode = !mine ? 'qt' : mine===stDef ? 'study' : 'custom';
+  box.querySelector('.maiqst').textContent = mode==='qt' ? (en?'QT default':'QT 기본 질문') : mode==='study' ? (en?'Passage & original':'본문 · 원어 풀이') : (en?'my question in use':'내 질문 쓰는 중');
+  box.querySelector('[data-a="medaiq"][data-v="reset"]').hidden = !mine;
+  box.querySelectorAll('[data-a="medaipre"]').forEach(b=>b.classList.toggle('on', b.dataset.v===mode));
+}
+function openMedAi(fieldKey){
+  if(!ED||!ED.r) return;
+  const en=HUB.en, r=ED.r;
+  let ref=String(r.f[fieldKey]||'').trim(), verse=String(r.f.verse||'').trim(), tr='';
+  if(!ref && !verse){ toast(en?'Enter a Bible reference first (e.g. John 3:16)':'먼저 구절 주소를 적어 주세요. 예) 요한복음 3:16'); return; }
+  const parsed = ref && HUB.bible && HUB.bible.parse ? HUB.bible.parse(ref) : null;
+  if(ref && HUB.bible && HUB.bible.refText){
+    const res = HUB.bible.refText(ref, true, true);
+    if(res){ if(!verse && res.text) verse=res.text; tr=res.tr||''; if(res.label && !en) ref=res.label; }
+  }
+  const orig = parsed ? (parsed.b<39 ? (en?'Hebrew (or Aramaic)':'히브리어(또는 아람어)') : (en?'Greek':'헬라어')) : (en?'Hebrew/Greek':'히브리어 · 헬라어');
+  const draft = medAiDraft(r);
+  MEDAI = {ref, verse, tr, draft, incDraft:false, orig};
+  const pkShare=(()=>{ try{ return !HUB.DESK && !!navigator.share && !!(navigator.canShare && navigator.canShare({files:[new File([''],'q.txt',{type:'text/plain'})]})); }catch(e){ return false; } })();
+  const row=(id,ic,name,note)=>`<button class="mair" data-a="medaigo" data-v="${id}"><span class="aiic" aria-hidden="true">${ic}</span><span><b>${name}</b><small>${note}</small></span></button>`;
+  const p=$('#medAiPop');
+  p.innerHTML=`<div class="maibox" data-noi18n>
+    <div class="maih"><span>✨ ${en?'Meditation AI':'묵상 도우미'}${ref?' · '+esc(ref):''}</span><button class="iconbtn" data-a="medaiclose" aria-label="${en?'Close':'닫기'}">✕</button></div>
+    <div class="maibody">
+      <div class="maipass"><b>${esc(ref||(en?'Selected passage':'선택한 말씀'))}${tr?' ('+esc(tr)+')':''}</b>${verse?`<div class="small mut" style="margin-top:2px">${esc(verse.replace(/\s+/g,' ').slice(0,110))}${verse.length>110?'…':''}</div>`:''}</div>
+      <div class="small mut">${en?'Opens your chosen AI with the passage and QT reflection questions (also copied so you can paste if needed). Edit the questions below any time.':'본문과 QT 묵상 질문이 담긴 채로 AI가 열려요. 질문은 복사도 되어 있어서, 비어 있으면 바로 붙여 넣으면 돼요. 아래에서 기본 질문을 내 방식대로 바꿀 수 있어요.'}</div>
+      ${draft?`<label class="mainote"><input type="checkbox" id="medAiInc"><span>📝 ${en?'Also include my meditation notes':'내가 적은 묵상 메모도 함께 보내기'}</span></label>`:''}
+      <div id="medAiQ" class="maiq">
+        <button class="maiqh" data-a="medaiq" data-v="toggle">✏️ ${en?'Edit question':'질문 직접 쓰기'} · <span class="maiqst"></span> <i>▼</i></button>
+        <div class="maiqb" hidden>
+          <div class="small mut" style="margin-top:8px">${en?'Edit freely. The passage always goes first, and your question is saved until you reset it.':'질문을 자유롭게 고쳐 보세요. 성경 본문은 늘 앞에 함께 들어가고, 고친 질문은 기본으로 되돌릴 때까지 저장돼요.'}</div>
+          <div class="maipre">
+            <button data-a="medaipre" data-v="qt">✨ ${en?'QT default':'QT · 묵상 기본'}</button>
+            <button data-a="medaipre" data-v="study">📖 ${en?'Passage & original':'본문 · 원어 풀이'}</button>
+          </div>
+          <textarea id="medAiQt" rows="8"></textarea>
+          <div class="maiqrow"><button class="maiqrs" data-a="medaiq" data-v="reset">↺ ${en?'Back to default':'기본 질문으로 되돌리기'}</button></div>
+        </div>
+      </div>
+      ${row('claude','✨','Claude',en?'claude.ai':'claude.ai에서 열기')}
+      ${row('chatgpt','💬','ChatGPT',en?'chatgpt.com':'chatgpt.com에서 열기')}
+      ${row('gemini','✦','Gemini',en?'gemini.google.com — paste the copied question':'gemini.google.com — 복사된 질문을 붙여 넣어요')}
+      ${row('pickle','🥒',en?'Pickle AI':'피클 AI',pkShare?(en?'copies the question + shares a .txt file — pick Pickle':'질문을 복사하고 .txt 파일을 보내기 화면에 띄워요 — 피클을 골라요'):HUB.DESK?(en?'copies the question — paste it into the Pickle app (Mac · Windows)':'질문을 복사해요 — 피클 앱(맥 · 윈도우)에 붙여 넣어요'):(en?'copies the question — paste it into the Pickle app':'질문을 복사해요 — 피클 앱에 붙여 넣어요'))}
+      ${navigator.share?row('share','📤',en?'Share to another app':'다른 앱으로 보내기',en?'e.g. the ChatGPT or Gemini app on your phone':'예: 폰의 ChatGPT · Gemini 앱'):''}
+      ${row('copy','📋',en?'Copy the question only':'질문만 복사하기',en?'paste it into any AI':'어느 AI에든 붙여 넣어요')}
+    </div></div>`;
+  $('#medAiQt').value = medAiMine() || medAiDef('qt', orig);
+  medAiPaintQ();
+  p.classList.remove('hidden'); history.pushState({medai:1},'');
+}
+function medAiHide(){ const p=$('#medAiPop'); p.classList.add('hidden'); p.innerHTML=''; MEDAI=null; }
+function medAiClose(){ if(history.state&&history.state.medai) history.back(); else medAiHide(); }
+async function medAiSend(id){
+  if(!MEDAI) return;
+  const q=medAiPrompt(), en=HUB.en;
+  if(id==='pickle'){
+    const copied=rpCopy(q);
+    if(!HUB.DESK && navigator.share){
+      try{
+        const file=new File([q],'basic-life-meditation-question.txt',{type:'text/plain'});
+        if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:en?'Basic Life · Meditation AI':'베이식 Life · 묵상 도우미'}); return; }
+      }catch(err){ if(err&&err.name==='AbortError') return; }
+    }
+    const ok=await copied;
+    toast(ok ? (HUB.DESK ? (en?'Question copied. Paste it into the Pickle app (Mac · Windows)':'질문을 복사했어요. 피클 앱(맥 · 윈도우)이나 폰 앱에 붙여 넣어 주세요') : (en?'Question copied. Paste it into the Pickle app':'질문을 복사했어요. 피클 앱에 붙여 넣어 주세요')) : (en?'Couldn’t copy':'복사하지 못했어요'));
+    return;
+  }
+  if(id==='share'){ try{ await navigator.share({text:q}); }catch(err){ if(err&&err.name!=='AbortError') toast((en?'Could not share: ':'보내지 못했어요: ')+err.message); } return; }
+  const URLS={claude:'https://claude.ai/new?q='+encodeURIComponent(q), chatgpt:'https://chatgpt.com/?q='+encodeURIComponent(q), gemini:'https://gemini.google.com/app'};
+  if(URLS[id]) window.open(URLS[id],'_blank','noopener');
+  const ok=await rpCopy(q);
+  toast(id==='copy' ? (ok?(en?'Question copied. Paste it into any AI':'질문을 복사했어요. AI 입력창에 붙여 넣어 주세요'):(en?'Couldn’t copy':'복사하지 못했어요'))
+    : id==='gemini' ? (en?'Gemini opens — paste the copied question and send':'Gemini가 열려요. 복사된 질문을 붙여 넣어 보내 주세요')
+    : (en?'AI opens. Paste the question if empty (it’s copied)':'AI가 열려요. 질문이 비어 있으면 붙여 넣어 주세요 (복사해 두었어요)'));
+}
+$('#medAiPop').addEventListener('input', e=>{
+  if(e.target.id!=='medAiQt'||!MEDAI) return;
+  const v=e.target.value.trim(), def=medAiDef('qt', MEDAI.orig).trim();
+  medAiSetMine(v && v!==def ? e.target.value : '');
+  medAiPaintQ();
+});
+$('#medAiPop').addEventListener('change', e=>{
+  if(e.target.id==='medAiInc' && MEDAI) MEDAI.incDraft = e.target.checked;
+});
 (()=>{ let it=null, tm=0, x0=0, y0=0;
   const go=(el,sup)=>{ rpAt=Date.now(); if(sup) rpEat=true; try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} rpShow(el.dataset.v); };
   const stop=()=>{ clearTimeout(tm); it=null; };
@@ -6353,6 +6517,21 @@ document.addEventListener('click', async e => {
       ED.r.f.verse=res.text; queueSave(); renderEditor(); toast(`${res.label} (${res.tr}) 본문을 넣었어요`); break; }
     case 'bopen': { const ref=ED.r.f[v]||''; if(!HUB.bible.parse(ref)){ toast('구절 주소를 알아보지 못했어요. 예) 요한복음 3:16'); break; }
       closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.open(ref); }, 150); break; }
+    case 'bmedai': openMedAi(v); break;
+    case 'medaiclose': if(e.target.closest('.maibox')&&!e.target.closest('.maibox [data-a="medaiclose"]')) break; medAiClose(); break;
+    case 'medaiq': {
+      const bx=$('#medAiQ .maiqb'); if(!bx||!MEDAI) break;
+      if(v==='toggle'){ bx.hidden=!bx.hidden; $('#medAiQ').classList.toggle('open',!bx.hidden); if(!bx.hidden) $('#medAiQt').focus(); }
+      else { medAiSetMine(''); $('#medAiQt').value=medAiDef('qt', MEDAI.orig); medAiPaintQ(); toast(HUB.en?'Back to the default question':'기본 질문으로 되돌렸어요'); }
+      break;
+    }
+    case 'medaipre': {
+      if(!MEDAI) break;
+      const txt=medAiDef(v, MEDAI.orig);
+      medAiSetMine(v==='qt' ? '' : txt);
+      $('#medAiQt').value=txt; medAiPaintQ(); break;
+    }
+    case 'medaigo': await medAiSend(v); break;
     case 'export': exportJSON(); break;
     case 'readcont': { const src=RECS.find(x=>x.id===v); if(!src) break; const r=newRec('reading','',today()); r.f.book=src.f.book; r.f.author=src.f.author||''; openEditor(r, true); break; }
     case 'rpclose': if(e.target.closest('.rpbox')&&!e.target.closest('.rpbox [data-a="rpclose"]')) break; rpClose(); break;
@@ -6432,7 +6611,7 @@ function memoCard(){
 function refBtns(r,fd){
   if(!((r.cat==='word'&&fd.k==='ref')||(r.cat==='fellow'&&fd.k==='word'))) return '';
   const hasVerse = schemaOf(r).some(x=>x.k==='verse');
-  return `<div class="brow">${r.cat==='word'&&r.sub==='read'?`<button class="dict" data-a="bplanfill" data-v="${fd.k}">📅 읽기표 본문 넣기</button>`:''}${hasVerse?`<button class="dict" data-a="bfill" data-v="${fd.k}">✍️ 구절 본문 채우기</button>`:''}<button class="dict" data-a="bopen" data-v="${fd.k}">📖 성경에서 열기</button></div>`;
+  return `<div class="brow">${r.cat==='word'&&r.sub==='read'?`<button class="dict" data-a="bplanfill" data-v="${fd.k}">📅 읽기표 본문 넣기</button>`:''}${hasVerse?`<button class="dict" data-a="bfill" data-v="${fd.k}">✍️ 구절 본문 채우기</button>`:''}<button class="dict" data-a="bopen" data-v="${fd.k}">📖 성경에서 열기</button><button class="dict medai" data-a="bmedai" data-v="${fd.k}" data-noi18n>✨ ${HUB.en?'Meditation AI':'묵상 도우미'}</button></div>`;
 }
 HUB.paintHead();
 { const h1=document.querySelector('#appNote header h1'); let w0=-1; if(h1&&window.ResizeObserver) new ResizeObserver(()=>{ const w=h1.clientWidth; if(w!==w0){ w0=w; HUB.fitHead(); } }).observe(h1); }   // 화면 너비가 바뀌거나 첫 화면이 보일 때 제목 크기 맞추기

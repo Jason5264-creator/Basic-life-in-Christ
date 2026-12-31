@@ -18,12 +18,16 @@ async function run() {
     p.on('pageerror', e => { errors.push(e.message); console.error(e.stack); });
     await p.addInitScript(() => {
       window.__micStarted = 0;
+      window.__copied = '';
       window.SpeechRecognition = class {
         start() { window.__micStarted++; }
         abort() {}
       };
       Object.defineProperty(navigator, 'mediaDevices', {
         value: {getUserMedia: async () => ({getTracks: () => []})}
+      });
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {writeText: async t => { window.__copied = String(t); }}
       });
     });
     await p.route('**/*', r => {
@@ -104,6 +108,43 @@ async function run() {
     await p.locator('#recPop:not(.hidden)').waitFor();
     assert.match(await p.locator('#rpText').inputValue(), /감사 기도 테스트/);
     await p.keyboard.press('Escape');
+    await p.locator('#sheet [data-a="close"]').first().click();
+
+    // Word record editor: Meditation AI button right of 'Open in Bible', 5-part QT prompt, editable question persistence, draft include, Escape close
+    await p.evaluate(() => HUB.note.newFrom({cat: 'word', sub: 'med', ref: '요한복음 3:16', verse: ''}));
+    await p.locator('#sheet .brow [data-a="bmedai"]').waitFor();
+    const browBtns = await p.locator('#sheet .brow button').evaluateAll(els => els.map(e => e.dataset.a));
+    assert.equal(browBtns.indexOf('bmedai'), browBtns.indexOf('bopen') + 1, 'Meditation AI button must sit directly to the right of Open in Bible');
+    await p.locator('#sheet textarea[data-k="text"]').fill('하나님의 사랑을 묵상합니다');
+    await p.locator('#sheet .brow [data-a="bmedai"]').click();
+    await p.locator('#medAiPop:not(.hidden)').waitFor();
+    await p.locator('#medAiPop [data-a="medaigo"][data-v="copy"]').click();
+    const qtPrompt = await p.evaluate(() => window.__copied);
+    assert.match(qtPrompt, /요한복음 3:16/, 'Prompt includes Bible reference');
+    assert.match(qtPrompt, /하나님이 세상을 이처럼 사랑하사/, 'Prompt auto-fills passage text even when verse field is empty');
+    assert.match(qtPrompt, /역사적·문학적 배경/, 'Default QT prompt includes historical/literary background');
+    assert.match(qtPrompt, /당시 청중/, 'Default QT prompt asks what God said to original audience');
+    assert.match(qtPrompt, /오늘 이 말씀을 읽고 있는 독자인 우리/, 'Default QT prompt asks what God says to us today');
+    assert.match(qtPrompt, /하나님은 누구시며, 나는 누구인가/, 'Default QT prompt asks who God is and who I am');
+    assert.match(qtPrompt, /오늘 나의 시간과 자리에서 무슨 이야기/, 'Default QT prompt asks what story God wants to write through me today');
+    assert.ok(!qtPrompt.includes('하나님의 사랑을 묵상합니다'), 'Draft notes excluded unless checked');
+
+    // Include draft + customize question + verify persistence + reset
+    await p.locator('#medAiInc').check();
+    await p.locator('#medAiQ [data-a="medaiq"][data-v="toggle"]').click();
+    await p.locator('#medAiQt').fill('내 맞춤 묵상 질문 테스트');
+    assert.equal(await p.evaluate(() => localStorage.getItem('bn-med-aiq')), '내 맞춤 묵상 질문 테스트', 'Custom meditation question saved');
+    assert.equal(await p.locator('#medAiQ .maiqst').textContent(), '내 질문 쓰는 중');
+    await p.locator('#medAiPop [data-a="medaigo"][data-v="copy"]').click();
+    const customPrompt = await p.evaluate(() => window.__copied);
+    assert.match(customPrompt, /하나님의 사랑을 묵상합니다/, 'Checked draft notes included in prompt');
+    assert.match(customPrompt, /내 맞춤 묵상 질문 테스트/, 'Custom question used in prompt');
+    await p.locator('#medAiQ [data-a="medaiq"][data-v="reset"]').click();
+    assert.equal(await p.evaluate(() => localStorage.getItem('bn-med-aiq')), null, 'Reset clears saved custom question');
+    assert.equal(await p.locator('#medAiQ .maiqst').textContent(), 'QT 기본 질문');
+    await p.keyboard.press('Escape');
+    await p.locator('#medAiPop.hidden').waitFor({state: 'attached'});
+    assert.equal(await p.locator('#sheet:not(.hidden)').count(), 1, 'Escape closes Meditation AI without closing editor');
     await p.locator('#sheet [data-a="close"]').first().click();
 
     // Wheel keyboard accessibility + OAT/TO share button

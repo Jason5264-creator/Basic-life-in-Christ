@@ -1791,3 +1791,45 @@ html.dark #appMemo #memoNav button.apsw>span{background:linear-gradient(135deg,#
 html.dark #appMemo #memoNav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 html.dark #mVoice .no{color:#ff8a80}html.dark #mVoice .vchd u{color:#ffab70}
 
+/* ===== v2.3.259 말씀 기록 묵상 도우미 (AI 공유 모달) ===== */
+#appNote .dict.medai{background:color-mix(in srgb,var(--navy) 11%,#eef1f5);color:var(--navy)}
+#appNote #medAiPop{position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.46);display:flex;align-items:flex-end;justify-content:center}
+#appNote #medAiPop.hidden{display:none}
+#appNote #medAiPop .maibox{background:var(--bg,#fff);color:var(--ink);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.22);max-height:88vh;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#appNote #medAiPop .maih{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:16.5px}
+#appNote #medAiPop .maih span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appNote #medAiPop .maibody{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+#appNote #medAiPop .maibody>*{flex:none}
+#appNote #medAiPop .maipass{padding:8px 11px;border-radius:11px;background:color-mix(in srgb,var(--navy) 7%,var(--card));border:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--ink)}
+#appNote #medAiPop .maipass b{color:var(--navy)}
+#appNote #medAiPop .mainote{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;cursor:pointer}
+#appNote #medAiPop .mainote input{width:17px;height:17px;margin:0;accent-color:var(--navy);flex:none}
+#appNote #medAiPop .maiq{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+#appNote #medAiPop .maiqh{display:flex;align-items:center;gap:5px;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:11px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+#appNote #medAiPop .maiqh i{margin-left:auto;font-style:normal;font-size:12px;opacity:.6;transition:transform .2s}
+#appNote #medAiPop .maiq.open .maiqh i{transform:rotate(180deg)}
+#appNote #medAiPop .maiqst{font-weight:500;font-size:13px;color:var(--mut)}
+#appNote #medAiPop .maiqb{padding:0 12px 12px;border-top:1px solid var(--line)}
+#appNote #medAiPop .maiqb[hidden]{display:none}
+#appNote #medAiPop .maipre{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#appNote #medAiPop .maipre button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+#appNote #medAiPop .maipre button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#appNote #medAiPop .maiqb textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.55;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:150px}
+#appNote #medAiPop .maiqrow{display:flex;justify-content:flex-end;margin-top:8px}
+#appNote #medAiPop .maiqrs{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#appNote #medAiPop .maiqrs[hidden]{display:none}
+#appNote #medAiPop .mair{display:flex;align-items:center;gap:11px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer}
+#appNote #medAiPop .mair:active{opacity:.78}
+#appNote #medAiPop .mair .aiic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--navy) 11%,var(--bg));display:grid;place-items:center;font-size:15px;line-height:1;flex:none}
+#appNote #medAiPop .mair b{display:block;font-size:15px;font-weight:700}
+#appNote #medAiPop .mair small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+html.dark #appNote .dict.medai{background:color-mix(in srgb,var(--dkac) 22%,#1b2028);color:var(--dkac)}
+html.dark #appNote #medAiPop .maibox{background:#1b2028;color:#e9e7e2}
+html.dark #appNote #medAiPop .maipass{background:#232934;border-color:#323b4a}
+html.dark #appNote #medAiPop .maipass b{color:var(--dkac)}
+html.dark #appNote #medAiPop .mainote,html.dark #appNote #medAiPop .maiq,html.dark #appNote #medAiPop .mair{background:#232934;border-color:#323b4a;color:#e9e7e2}
+html.dark #appNote #medAiPop .maiqb textarea,html.dark #appNote #medAiPop .maiqrs,html.dark #appNote #medAiPop .maipre button{background:#181d25;border-color:#343c4b;color:#e9e7e2}
+html.dark #appNote #medAiPop .maipre button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+html.dark #appNote #medAiPop .mair .aiic{background:color-mix(in srgb,var(--dkac) 18%,#1b2028)}
+
+

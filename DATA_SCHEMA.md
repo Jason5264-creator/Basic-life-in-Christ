@@ -57,5 +57,5 @@ sessionStorage bl-qt-reload에는 사용 날짜와 QT 날짜만 임시 저장한
 저장 형식 변경 없음.
 
 ## v2.3.256 설정 키
-localStorage `hub-dark` (`light` | `dark` | `auto`)에 통합 다크 모드 설정을, `bn-home` (`{preset, order, hide, seen}`)에 오늘 화면 카드 표시·순서 설정을 저장한다. `bn-gp-hide`와 양방향 동기화하며 기존 기록·백업 v3 형식과 호환성을 그대로 유지한다.
+localStorage `hub-dark` (`light` | `dark` | `auto`)에 통합 다크 모드 설정을, `bn-home` (`{preset, order, hide, seen}`)에 오늘 화면 카드 표시·순서 설정을, `bn-med-aiq`에 말씀 기록 묵상 도우미의 사용자 지정 AI 질문을 저장한다. `bn-gp-hide`와 양방향 동기화하며 기존 기록·백업 v3 형식과 호환성을 그대로 유지한다.
 
