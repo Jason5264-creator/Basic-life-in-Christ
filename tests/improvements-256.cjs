@@ -58,8 +58,22 @@ async function run() {
     assert.equal(await p.locator('.qtbar').count(), 1, 'Simple preset keeps QT bar');
     assert.equal(await p.locator('.weekcard').count(), 1, 'Simple preset keeps 7-day card');
 
-    // Open Home customization sheet, toggle card, move card, reload & verify persistence
-    await p.locator('[data-a="hmcfg"]').click();
+    // Today screen has no extra quick bar, and header is left-aligned with dark mode icon next to calendar
+    assert.equal(await p.locator('#appNote .hmtop, #appNote .hmfoot').count(), 0, 'Today screen should not render extra quick bar');
+    const hdrGeo = await p.evaluate(() => {
+      const hdr = document.querySelector('#appNote header').getBoundingClientRect();
+      const lg = document.querySelector('#hlogo').getBoundingClientRect();
+      const dk = document.querySelector('#hDark').getBoundingClientRect();
+      const cal = document.querySelector('#appNote header .hcal').getBoundingClientRect();
+      return {hdrLeft: hdr.left, lgLeft: lg.left, dkRight: dk.right, calLeft: cal.left, hdrRight: hdr.right, calRight: cal.right};
+    });
+    assert.ok(hdrGeo.lgLeft - hdrGeo.hdrLeft <= 20, 'Logo must be left-aligned: ' + JSON.stringify(hdrGeo));
+    assert.ok(hdrGeo.dkRight <= hdrGeo.calLeft + 2, 'Dark mode icon must sit beside calendar icon: ' + JSON.stringify(hdrGeo));
+    assert.equal(await p.locator('#appNote header #hDark[data-a="darktog"]').count(), 1, 'Header must contain dark mode toggle button');
+
+    // Open Home customization sheet via Settings, toggle card, move card, reload & verify persistence
+    await p.locator('header [data-a="settings"]').click();
+    await p.locator('#sheet [data-a="hmcfg"]').click();
     await p.locator('#sheet .hmcfg').waitFor();
     await p.locator('#sheet [data-a="hmtog"][data-v="memo"]').click();
     await p.locator('#sheet [data-a="hmmv"][data-v="prayer|-1"]').click();
@@ -70,21 +84,15 @@ async function run() {
     assert.ok(!savedHome.hide.includes('memo'), 'Toggled memo card persisted');
     assert.ok(savedHome.hide.includes('lib'), 'Hidden lib card persisted');
 
-    // Dark mode quick toggle & Settings selector across all 3 sub-apps
-    await p.locator('[data-a="darktog"]').click();
+    // Header Dark mode toggle & persistence across all 3 sub-apps
+    await p.locator('#appNote header #hDark').click();
     assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true, 'Dark mode enabled');
+    assert.equal(await p.locator('#hDark').getAttribute('aria-pressed'), 'true', 'Header dark button reflects pressed state');
     await p.evaluate(() => HUB.showApp('bible'));
     assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true, 'Dark mode active in Bible');
     await p.evaluate(() => HUB.showApp('memo'));
     assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true, 'Dark mode active in Memo');
     await p.evaluate(() => HUB.showApp('note'));
-
-    // Today sharing summary & Escape close
-    await p.locator('[data-a="dayshare"]').click();
-    await p.locator('#recPop:not(.hidden)').waitFor();
-    assert.match(await p.locator('#rpText').inputValue(), /베이식 Life 나눔/);
-    await p.keyboard.press('Escape');
-    await p.locator('#recPop.hidden').waitFor({state: 'attached'});
 
     // New record editor: NO delete trash button, YES share button
     await p.locator('[data-a="new"][data-v="prayer|"]').click();
@@ -110,8 +118,13 @@ async function run() {
     await p.keyboard.press('Escape');
     await p.locator('#sheet [data-a="close"]').first().click();
 
-    // Calendar handwriting color aria-labels + Escape close
+    // Calendar: daily share summary + handwriting color aria-labels + Escape close
     await p.locator('header [data-a="cal"]').click();
+    await p.locator('#sheet [data-a="dayshare"]').click();
+    await p.locator('#recPop:not(.hidden)').waitFor();
+    assert.match(await p.locator('#rpText').inputValue(), /베이식 Life 나눔/);
+    await p.keyboard.press('Escape');
+    await p.locator('#recPop.hidden').waitFor({state: 'attached'});
     await p.locator('#sheet [data-a="caldraw"]').click();
     await p.locator('#calDraw').waitFor();
     const inkLabels = await p.locator('#calDraw .pc').evaluateAll(els => els.map(e => e.getAttribute('aria-label')));

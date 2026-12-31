@@ -20,8 +20,8 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote{--navy:#1f3a5f;--bg:var(--userbg,#f5f3ee);--card:#fff;--ink:#22252b;--mut:#7a7f88;--line:#e6e2d9;--red:#d64545;--badge:0px}
 #appNote *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #appNote{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.45}
-#appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
-#appNote header h1{font-size:21px;margin:0 0 0 34px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;min-width:0;flex:1;white-space:nowrap}
+#appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 10px 12px 12px;display:flex;align-items:center;justify-content:space-between;gap:2px}
+#appNote header h1{font-size:20px;margin:0;padding-right:4px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:flex-start;min-width:0;flex:1;white-space:nowrap}
 #appNote header h1 #hname{overflow:hidden;text-overflow:ellipsis;min-width:0}
 #appNote header h1 small{overflow:hidden;text-overflow:ellipsis;min-width:0}
 #appNote header h1:not(.named) #hname{flex-shrink:1}
@@ -30,11 +30,13 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote .logoprev{width:52px;height:52px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
 #appNote .logoprev img,#appNote .logoprev svg{width:40px;height:40px;object-fit:contain;color:#fff}
 #appNote .logoprev img{background:#fff;border-radius:7px;padding:2px}
-#appNote header h1 .wlogo{width:38px;height:38px;object-fit:contain;flex:none;margin:-4px 8px -4px -2px;color:#fff}
+#appNote header h1 .wlogo{width:36px;height:36px;object-fit:contain;flex:none;margin:-4px 8px -4px 0;color:#fff}
 @media (max-width:440px){#appNote header h1.named small{display:none}}
 #appNote header small{opacity:.75;font-weight:400;font-size:13.5px;margin-left:8px}
 #appNote .iconbtn{background:none;border:0;color:inherit;font-size:22px;padding:4px 8px;cursor:pointer;line-height:1}
-#appNote .iconbtn.hmenu{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:12px;opacity:.92}#appNote .iconbtn.hmenu:active{background:rgba(255,255,255,.14)}#appNote .iconbtn.hmenu svg{pointer-events:none}
+#appNote .iconbtn.hmenu{display:flex;align-items:center;justify-content:center;width:36px;height:38px;padding:0;border-radius:11px;opacity:.92;flex:none}#appNote .iconbtn.hmenu:active{background:rgba(255,255,255,.14)}#appNote .iconbtn.hmenu svg{pointer-events:none}
+#appNote #hDark .sun{display:none}html.dark #appNote #hDark .moon{display:none}html.dark #appNote #hDark .sun{display:block}
+@media (max-width:400px){#appNote header{padding:11px 8px 11px 10px}#appNote .iconbtn.hmenu{width:34px;height:36px}}
 #appNote .iconbtn.dark{color:var(--navy);font-size:28px}
 #appNote main{padding:14px 14px calc(100px + var(--badge));max-width:720px;margin:0 auto}
 #appNote nav{position:fixed;bottom:calc(var(--badge) + env(safe-area-inset-bottom));left:0;right:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;z-index:5}
@@ -1658,9 +1660,6 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #appNote .homeob .hobg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 #appNote .homeob .hobg button b{font-size:13px}#appNote .homeob .hobg button small{font-size:11px;color:var(--mut);line-height:1.25}
 #appNote .homeob .hobg button.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--card));color:var(--navy)}
-#appNote .hmtop{display:flex;gap:6px;margin:2px 0 12px}
-#appNote .hmtop button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;text-align:center}
-#appNote .hmtop button:active{opacity:.75}
 #appNote .hmcfg .hmrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:7px}
 #appNote .hmcfg .hmrow.off{opacity:.55}
 #appNote .hmcfg .hminfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -1695,7 +1694,6 @@ html.dark #appNote{--bg:#12161c;--card:#1b2028;--ink:#e9e7e2;--mut:#9aa1ae;--lin
 html.dark #appNote header{background:color-mix(in srgb,var(--navy) 78%,#0a0d12);border-bottom:1px solid rgba(255,255,255,.08)}
 html.dark #appNote .tghi b,html.dark #appNote .tgback,html.dark #appNote .wkback,html.dark #appNote .rvref,html.dark #appNote .guide details[open] summary,html.dark #appNote .guide .gb h4,html.dark #appNote .lib details.now summary{color:var(--dkac)}
 html.dark #appNote .tgback,html.dark #appNote .dict{background:color-mix(in srgb,var(--dkac) 16%,#1b2028);color:var(--dkac)}
-html.dark #appNote .hmtop button{background:#1e242e;border-color:#303847;color:#e6ebf3}
 html.dark #appNote nav{background:rgba(22,26,34,.92);border-top:1px solid rgba(255,255,255,.08);border-bottom-color:rgba(255,255,255,.06)}
 html.dark #appNote nav button.on{color:var(--dkac)}
 html.dark #appNote nav button.on>span{background:color-mix(in srgb,var(--dkac) 18%,transparent)}
