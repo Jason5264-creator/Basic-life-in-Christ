@@ -71,3 +71,6 @@ node tests/qt-bar.cjs로 Chrome 및 Edge에서 범위, 닫기, 이동, 새 기�
 
 ## QT 새로고침 복원
 tests/qt-bar.cjs에서 실제 새로고침 전후 표시 및 닫기 확인.
+
+## QT 세로 이어 읽기
+BL_SCROLL=1 또는 0, BL_CHANNEL=chrome 또는 msedge로 node tests/qt-bar.cjs 실행. 세로 모드는 1절 위치, 새로고침, 같은 장 스크롤, 이전 장 이동까지 확인한다.

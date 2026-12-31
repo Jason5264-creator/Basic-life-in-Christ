@@ -58,3 +58,6 @@ qtOpen에서 qtReadingBar를 표시하며 기존 qtmed와 qtEditor를 공유한�
 
 ## QT 새로고침 복원
 pagehide에서 열려 있는 성경 안내줄을 확인하고 다시 열 때 진도표와 장절을 대조한다.
+
+## QT 세로 이어 읽기
+chReadingTop으로 세로 모드의 현재 장 판정과 본문 이동 위치를 맞춘다.
