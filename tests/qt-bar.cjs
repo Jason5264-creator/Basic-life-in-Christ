@@ -24,6 +24,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const bar=p.locator('#qtReadingBar');
  await bar.waitFor();
  assert.match(await bar.innerText(),/요한복음 3:16-18/);
+ async function reloadReader(){
+   await p.reload();
+   await p.locator('#vReader .v[data-k="42.3.16"]').waitFor();
+ }
+ await reloadReader();
+ await bar.waitFor({timeout:3000});
+ assert.match(await bar.innerText(),/요한복음 3:16-18/);
  await p.evaluate(()=>HUB.testRedraw());
  assert.equal(await bar.count(),1,'QT bar after same-chapter redraw');
  for(const width of [360,768,1280]){
@@ -32,6 +39,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  }
  await bar.getByRole('button',{name:'QT 안내 닫기'}).click();
  assert.equal(await bar.count(),0);
+ await reloadReader();
  await p.evaluate(()=>HUB.testRedraw());
  assert.equal(await bar.count(),0);
  await open();

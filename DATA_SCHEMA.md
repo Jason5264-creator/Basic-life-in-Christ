@@ -49,3 +49,6 @@ DB와 가져오기 형식 변경 없음.
 
 ## QT 본문 안내줄
 기존 word/med 및 f.qt 유지. 안내 상태는 저장하지 않는다.
+
+## QT 새로고침 복원
+sessionStorage bl-qt-reload에는 사용 날짜와 QT 날짜만 임시 저장한다.

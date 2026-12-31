@@ -2489,7 +2489,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.253',
+  version:'2.3.254',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3691,10 +3691,33 @@ async function qtEditor(date, passage){
                               :(HUB.en?'Couldn’t load the Daily Bible passage range — type the reference yourself':'매일성경 본문 범위를 불러오지 못했어요 — 묵상 구절을 직접 적어 주세요'));
 }
 
+// 새로고침 직전에 보이던 QT만 복원한다. 본문과 사용자 기록은 저장하지 않는다.
+const qtSessionKey='bl-qt-reload';
+window.addEventListener('pagehide',()=>{
+  const bar=document.getElementById('qtReadingBar');
+  try{
+    if(HUB.cur==='bible' && bar?.getClientRects().length)
+      sessionStorage.setItem(qtSessionKey,JSON.stringify([today(),bar.dataset.date]));
+    else sessionStorage.removeItem(qtSessionKey);
+  }catch{}
+});
+async function restoreQtBar(){
+  let saved;
+  try{
+    saved=JSON.parse(sessionStorage.getItem(qtSessionKey));
+    sessionStorage.removeItem(qtSessionKey);
+  }catch{return}
+  if(!Array.isArray(saved)||saved[0]!==today()||!/^\d{4}-\d\d-\d\d$/.test(saved[1]))return;
+  const first=document.querySelector('#vReader .sec');
+  await qtLoad();
+  const q=qtDay(saved[1]);
+  if(q && first?.isConnected && !document.getElementById('qtReadingBar')
+    && first.querySelector('.v[data-k="'+q.b+'.'+q.c+'.'+q.v+'"]'))qtReadingBar(q,saved[1]);
+}
 function qtReadingBar(q,date){
   document.getElementById('qtReadingBar')?.remove();
   const en=HUB.en, bar=document.createElement('div');
-  bar.id='qtReadingBar';
+  bar.id='qtReadingBar';bar.dataset.date=date;
   bar.dataset.book=q.b;bar.dataset.chapter=q.c;
   bar.setAttribute('data-noi18n','');
   const label=document.createElement('span'),edit=document.createElement('button'),close=document.createElement('button');
@@ -6039,6 +6062,7 @@ HUB.paintHead();
 document.getElementById('memoNav')?.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; e.stopPropagation(); const v=b.dataset.v;
   if(v==='bible'){ HUB.showApp('bible'); return; } HUB.showApp('note'); if(v==='wheel'){ wheelPop(); return; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); });
 HUB.note = {
+  restoreQtBar,
   refresh(){ if(DB && $('#sheet').classList.contains('hidden')) render(); },
   openSettings(){ openSettings(); },
   home(){ S.tab='today'; S.q=''; if(DB && $('#sheet').classList.contains('hidden')) render(); window.scrollTo(0,0); },
@@ -7076,6 +7100,7 @@ function openChapter(b,c,v){
   const qtBar=document.getElementById('qtReadingBar');
   $('#vReader').innerHTML = cmpBarHTML()+`<div id="hintBox">${hintHTML()}</div><div class="chtop"></div>` + sectionHTML(st.sections[0],0,st.ctx,false);
   if(qtBar && +qtBar.dataset.book===b && +qtBar.dataset.chapter===c) $('#vReader').prepend(qtBar);
+  else HUB.note?.restoreQtBar();
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
   setPlayUI(); selSync(); paintHint();
   if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
