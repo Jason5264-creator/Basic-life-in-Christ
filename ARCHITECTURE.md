@@ -52,3 +52,6 @@ preview/reader.js와 notes.js가 기존 기능을 연결한다. scripts/preview.
 
 ## Phase 5-B 통합
 scripts/sync-common.cjs가 preview/의 기록·본문 연결부와 다섯 메뉴 화면을 index.html에 삽입한다. scripts/preview.cjs는 단독 실행용 영어 번역본 두 개를 내장한다.
+
+## QT 본문 안내줄
+qtOpen에서 qtReadingBar를 표시하며 기존 qtmed와 qtEditor를 공유한다.

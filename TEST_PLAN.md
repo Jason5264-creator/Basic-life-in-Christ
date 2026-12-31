@@ -65,3 +65,6 @@ tests/preview.cjs로 1초 WAV 재생과 결과 변경 시 재생 요소 제거, 
 
 ## Phase 5-B 통합
 tests/preview.cjs는 통합 index.html의 시작 화면, 오늘 화면 진입, WEB 대조와 닫기 및 별도 파일을 검사한다. 테스트 데이터는 별도 브라우저에 한정한다.
+
+## QT 본문 안내줄
+node tests/qt-bar.cjs로 Chrome 및 Edge에서 범위, 닫기, 이동, 새 기록 자동 채움, 기존 기록 보존 확인.

@@ -1652,6 +1652,11 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #memoBar span{font-weight:700;opacity:.85;font-size:15px}
 #memoBar .mpo{margin-left:auto;font-size:13px;font-weight:700;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9}#memoBar .mpo+a{margin-left:0}
 #memoBar a{margin-left:auto;color:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
+
+#appBible #qtReadingBar{position:sticky;top:calc(69px + max(0px,env(safe-area-inset-top) - 10px));z-index:11;display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:3px solid #b68d49;border-radius:10px;font-size:14px;line-height:1.45}
+#appBible #qtReadingBar span{flex:1;min-width:0;overflow-wrap:anywhere}
+#appBible #qtReadingBar button{flex:none;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;font:inherit}
+#appBible #qtReadingBar button:last-child{border:0;background:transparent;font-size:21px;min-width:40px}
 /* END generated src/styles/main.css */
 </style>
 </head>
@@ -2484,7 +2489,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.251',
+  version:'2.3.252',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3675,15 +3680,44 @@ function qtDay(d){
   return { b, c:+m[1], v:+m[2], book:e.book, range:String(e.range).trim(), ref:String(e.ref||'').trim() || `${e.book} ${e.range}` };
 }
 const qtFull = (q,en) => en ? `${qtEn(q)} ${q.range}` : q.ref;
+async function qtEditor(date, passage){
+  const ex=RECS.filter(r=>r.cat==='word'&&r.sub==='med'&&r.date===date&&r.f&&r.f.qt).pop(); if(ex){ openEditor(ex); return; }   // 그날 이미 적은 기록은 그대로 열어요 (덮어쓰지 않아요)
+      let q=passage||qtDay(date); if(!q){ await qtLoad(); q=qtDay(date); }   // 진도표를 아직 못 불러왔으면 기다렸다가
+      const r=newRec('word','med',date); r.f.qt=1; r.f.ref=q?qtFull(q,HUB.en):(HUB.en?'Daily Bible QT · ':'매일성경 · ');
+      const res=q&&HUB.bible&&HUB.bible.ready()?HUB.bible.refText(r.f.ref, true, true):null;   // 묵상 구절 · 구절 본문을 저절로 (장이 넘어도 펼쳐서)
+      if(res&&res.text) r.f.verse=res.text;
+      openEditor(r, true);
+      if(!(res&&res.text)) toast(q?(HUB.en?'The Bible text isn’t ready yet — tap ✍️ Fill in verse text in a moment':'성경 본문을 아직 불러오지 못했어요 — 잠시 뒤 ✍️ 구절 본문 채우기를 눌러 주세요')
+                              :(HUB.en?'Couldn’t load the Daily Bible passage range — type the reference yourself':'매일성경 본문 범위를 불러오지 못했어요 — 묵상 구절을 직접 적어 주세요'));
+}
+
+function qtReadingBar(q,date){
+  const en=HUB.en, bar=document.createElement('div');
+  bar.id='qtReadingBar';
+  bar.dataset.book=q.b;bar.dataset.chapter=q.c;
+  bar.setAttribute('data-noi18n','');
+  const label=document.createElement('span'),edit=document.createElement('button'),close=document.createElement('button');
+  label.textContent=(date===today()?(en?'Today’s QT':'오늘의 QT'):date+' QT')+' · '+qtFull(q,en);
+  edit.textContent=en?'Reflect':'묵상 기록';
+  edit.onclick=()=>{
+    if(!DB)return;
+    HUB.showApp('note');
+    qtEditor(date,q);
+  };
+  close.textContent='×';
+  close.setAttribute('aria-label',en?'Dismiss QT':'QT 안내 닫기');
+  close.onclick=()=>bar.remove();
+  bar.append(label,edit,close);
+  document.querySelector('#vReader').prepend(bar);
+}
 function qtOpen(q, d){
-  const en=HUB.en, full=qtFull(q,en), ref=`${q.book} ${q.c}:${q.v}`;
-  const who = d && d!==today() ? (en?`${fmtDateLong(d)} · Daily Bible: `:`${fmtDateLong(d)} 매일성경: `) : (en?'Today’s Daily Bible: ':'오늘 매일성경: ');
+  const ref=q.book+" "+q.c+":"+q.v;
   HUB.showApp('bible');
   let n=0;
   const go=()=>{                      // 성경 본문이 아직 열리는 중이면 열릴 때까지 잠깐 기다렸다가 열어요
     if(!HUB.bible) return;
     HUB.bible.open(ref);
-    if(document.querySelector('#vReader .sec')){ HUB.bible.toast(who + full, 3200); return; }   // 본문 장이 그려졌으면 알림을 띄워요
+    if(document.querySelector('#vReader .sec')){ qtReadingBar(q,d); return; }
     if(++n<25) setTimeout(go, 200);
   };
   go();
@@ -5851,15 +5885,7 @@ document.addEventListener('click', async e => {
       if(!q){ toast(HUB.en?'The Daily Bible reading plan isn’t available yet':'오늘 매일성경 진도표를 아직 불러오지 못했어요'); break; }
       qtOpen(q, S.date); break; }
     case 'qtgo': openSite(QT_URL); break;
-    case 'qtmed': { const ex=RECS.filter(r=>r.cat==='word'&&r.sub==='med'&&r.date===S.date&&r.f&&r.f.qt).pop(); if(ex){ openEditor(ex); break; }   // 그날 이미 적은 기록은 그대로 열어요 (덮어쓰지 않아요)
-      let q=qtDay(S.date); if(!q){ await qtLoad(); q=qtDay(S.date); }   // 진도표를 아직 못 불러왔으면 기다렸다가
-      const r=newRec('word','med',S.date); r.f.qt=1; r.f.ref=q?qtFull(q,HUB.en):(HUB.en?'Daily Bible QT · ':'매일성경 · ');
-      const res=q&&HUB.bible&&HUB.bible.ready()?HUB.bible.refText(r.f.ref, true, true):null;   // 묵상 구절 · 구절 본문을 저절로 (장이 넘어도 펼쳐서)
-      if(res&&res.text) r.f.verse=res.text;
-      openEditor(r, true);
-      if(!(res&&res.text)) toast(q?(HUB.en?'The Bible text isn’t ready yet — tap ✍️ Fill in verse text in a moment':'성경 본문을 아직 불러오지 못했어요 — 잠시 뒤 ✍️ 구절 본문 채우기를 눌러 주세요')
-                              :(HUB.en?'Couldn’t load the Daily Bible passage range — type the reference yourself':'매일성경 본문 범위를 불러오지 못했어요 — 묵상 구절을 직접 적어 주세요'));
-      break; }
+    case 'qtmed': await qtEditor(S.date); break;
     case 'libgo': openSite(v); break;
     case 'mevmed': { const {ref,res}=mevPick(S.date, v); const r=newRec('word','med',S.date); r.f.ref=res?res.label:ref; r.f.verse=res?res.text:''; if(LIBOPEN){ closeSheet(); setTimeout(()=>openEditor(r, true),350); } else openEditor(r, true); break; }
     case 'gosub': { const [c,s]=v.split('|'); if(s){ S.sub[c]=s; localStorage.setItem('bn-sub', JSON.stringify(S.sub)); } S.tab=c; S.q=''; window.scrollTo(0,0); render(); break; }
@@ -6912,6 +6938,8 @@ function trShort(id){
   return trName(id);
 }
 function updateTitle(){
+  const qtBar=document.getElementById('qtReadingBar');
+  if(qtBar&&(st.mode!=='free'||+qtBar.dataset.book!==st.b||+qtBar.dataset.chapter!==st.c))qtBar.remove();
   const t=$('#titleBtn'), tb=$('#trBtn'), cb=$('#chapBtn'), tw=$('#tWrap'), split=(st.tab==='vReader'&&st.mode==='free');
   t.style.fontSize='';
   if(tw) tw.classList.toggle('split',split);

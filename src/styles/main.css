@@ -1636,3 +1636,8 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #memoBar span{font-weight:700;opacity:.85;font-size:15px}
 #memoBar .mpo{margin-left:auto;font-size:13px;font-weight:700;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9}#memoBar .mpo+a{margin-left:0}
 #memoBar a{margin-left:auto;color:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
+
+#appBible #qtReadingBar{position:sticky;top:calc(69px + max(0px,env(safe-area-inset-top) - 10px));z-index:11;display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:3px solid #b68d49;border-radius:10px;font-size:14px;line-height:1.45}
+#appBible #qtReadingBar span{flex:1;min-width:0;overflow-wrap:anywhere}
+#appBible #qtReadingBar button{flex:none;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;font:inherit}
+#appBible #qtReadingBar button:last-child{border:0;background:transparent;font-size:21px;min-width:40px}
