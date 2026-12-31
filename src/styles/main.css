@@ -1658,8 +1658,9 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #appNote .homeob .hobg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 #appNote .homeob .hobg button b{font-size:13px}#appNote .homeob .hobg button small{font-size:11px;color:var(--mut);line-height:1.25}
 #appNote .homeob .hobg button.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--card));color:var(--navy)}
-#appNote .hmfoot{display:flex;gap:8px;margin-top:4px;margin-bottom:8px}
-#appNote .hmfoot button{flex:1;font-size:13.5px;padding:10px 8px}
+#appNote .hmtop{display:flex;gap:6px;margin:2px 0 12px}
+#appNote .hmtop button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;text-align:center}
+#appNote .hmtop button:active{opacity:.75}
 #appNote .hmcfg .hmrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:7px}
 #appNote .hmcfg .hmrow.off{opacity:.55}
 #appNote .hmcfg .hminfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -1690,11 +1691,14 @@ html.dark.thm body.app-bible{background:#161513!important}
 html.dark.thm body.app-memo,html.dark.thm body.app-memo #appMemo{background:#15171a!important}
 
 /* #appNote 다크 모드 */
-html.dark #appNote{--bg:#12161c;--card:#1b2028;--ink:#e9e7e2;--mut:#9aa1ae;--line:#2d3440;--soft:#232934}
+html.dark #appNote{--bg:#12161c;--card:#1b2028;--ink:#e9e7e2;--mut:#9aa1ae;--line:#2d3440;--soft:#232934;--dkac:color-mix(in srgb,var(--navy) 38%,#ffffff)}
 html.dark #appNote header{background:color-mix(in srgb,var(--navy) 78%,#0a0d12);border-bottom:1px solid rgba(255,255,255,.08)}
+html.dark #appNote .tghi b,html.dark #appNote .tgback,html.dark #appNote .wkback,html.dark #appNote .rvref,html.dark #appNote .guide details[open] summary,html.dark #appNote .guide .gb h4,html.dark #appNote .lib details.now summary{color:var(--dkac)}
+html.dark #appNote .tgback,html.dark #appNote .dict{background:color-mix(in srgb,var(--dkac) 16%,#1b2028);color:var(--dkac)}
+html.dark #appNote .hmtop button{background:#1e242e;border-color:#303847;color:#e6ebf3}
 html.dark #appNote nav{background:rgba(22,26,34,.92);border-top:1px solid rgba(255,255,255,.08);border-bottom-color:rgba(255,255,255,.06)}
-html.dark #appNote nav button.on{color:#9dc4f0}
-html.dark #appNote nav button.on>span{background:rgba(157,196,240,.16)}
+html.dark #appNote nav button.on{color:var(--dkac)}
+html.dark #appNote nav button.on>span{background:color-mix(in srgb,var(--dkac) 18%,transparent)}
 html.dark #appNote nav button.apsw{color:#e7bc74}
 html.dark #appNote nav button.apsw>span{background:linear-gradient(135deg,#3b3020,#4e3e26)}
 html.dark #appNote nav button.apsw em{background:#1b2028;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
@@ -1707,22 +1711,22 @@ html.dark #appNote .chip.done{background:#232934;color:color-mix(in srgb,var(--c
 html.dark #appNote input,html.dark #appNote textarea,html.dark #appNote select{background:#181d25;color:var(--ink);border-color:#343c4b}
 html.dark #appNote .item .s{color:#b7bdc9}
 html.dark #appNote .ebody .f,html.dark #appNote .ebody label.f{color:#c9cfda}
-html.dark #appNote .iconbtn.dark{color:#9dc4f0}
+html.dark #appNote .iconbtn.dark{color:var(--dkac)}
 html.dark #appNote .tgreet .tgnav button,html.dark #appNote #main.tday .weekcard .wknav{background:#232934;color:#d6dce6}
 html.dark #appNote #main.tday .btn:not(.primary),html.dark #appNote #main.tday .mmv .mevbtns button,html.dark #appNote #main.tday .qtbar .qtb button:not(.qtmain){background:#252c38;color:#e6ebf3;border-color:#343e50}
 html.dark #appNote #main.tday .btn.gpnew{background:#1f342f;color:#8ad9c2;border-color:#2f574c}
 html.dark #appNote #main.tday .mmv .mevtabs button.on{background:#2c3545;color:#dbe8fa}
 html.dark #appNote #main.tday .hero .hfire{background:linear-gradient(140deg,#3b2b1d,#52361f)}
 html.dark #appNote .homeob{background:linear-gradient(135deg,#1d2533,#1b2028);border-color:#34435c}
-html.dark #appNote .homeob .hobt{color:#b7d3f6}
+html.dark #appNote .homeob .hobt{color:var(--dkac)}
 html.dark #appNote .homeob .hobg button{background:#232934;border-color:#343c4b;color:#e9e7e2}
-html.dark #appNote .homeob .hobg button.on{border-color:#7fb0e8;background:#24334a;color:#d7e8ff}
+html.dark #appNote .homeob .hobg button.on{border-color:var(--dkac);background:#24334a;color:#d7e8ff}
 html.dark #appNote #main.tday .mstat>div{background:color-mix(in srgb,var(--c) 18%,#1b2028)}
 html.dark #appNote #main.tday .mstat span{color:color-mix(in srgb,var(--c) 55%,#d5dbe6)}
 html.dark #appNote #main.tday .dot,html.dark #appNote .dot{background:#2a303c}
 html.dark #appNote .mmv.morning{background:linear-gradient(170deg,#26241f,#2d271e)}
 html.dark #appNote .mmv.evening{background:linear-gradient(170deg,#1c2330,#232c3d)}
-html.dark #appNote .mmhead,html.dark #appNote .mmv .mmtag{color:#9dc4f0}
+html.dark #appNote .mmhead,html.dark #appNote .mmv .mmtag{color:var(--dkac)}
 html.dark #appNote .mmv .w.h{background:rgba(157,196,240,.24)}
 html.dark #appNote .mev.morning{background:linear-gradient(160deg,#3d3020 0%,#2f2318 55%,#241b12 100%);color:#f3e7d3}
 html.dark #appNote .mev.morning .mevtabs{background:rgba(255,255,255,.12)}
