@@ -2489,7 +2489,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.252',
+  version:'2.3.253',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -3692,6 +3692,7 @@ async function qtEditor(date, passage){
 }
 
 function qtReadingBar(q,date){
+  document.getElementById('qtReadingBar')?.remove();
   const en=HUB.en, bar=document.createElement('div');
   bar.id='qtReadingBar';
   bar.dataset.book=q.b;bar.dataset.chapter=q.c;
@@ -7072,7 +7073,9 @@ function openChapter(b,c,v){
   navRec({b,c,v});
   st.mode='free'; st.b=b; st.c=c; st.ctx=today(); LS.set('mv-pos',{b,c});
   st.sections=[{b,c1:c,c2:c}];
+  const qtBar=document.getElementById('qtReadingBar');
   $('#vReader').innerHTML = cmpBarHTML()+`<div id="hintBox">${hintHTML()}</div><div class="chtop"></div>` + sectionHTML(st.sections[0],0,st.ctx,false);
+  if(qtBar && +qtBar.dataset.book===b && +qtBar.dataset.chapter===c) $('#vReader').prepend(qtBar);
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
   setPlayUI(); selSync(); paintHint();
   if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
