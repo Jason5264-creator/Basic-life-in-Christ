@@ -3712,7 +3712,16 @@ async function restoreQtBar(){
   await qtLoad();
   const q=qtDay(saved[1]);
   if(q && first?.isConnected && !document.getElementById('qtReadingBar')
-    && first.querySelector('.v[data-k="'+q.b+'.'+q.c+'.'+q.v+'"]'))qtReadingBar(q,saved[1]);
+    && first.querySelector('.v[data-k="'+q.b+'.'+q.c+'.'+q.v+'"]')){
+    qtReadingBar(q,saved[1]);
+    requestAnimationFrame(()=>{
+      const bar=document.getElementById('qtReadingBar');
+      const verse=first.querySelector('.v[data-k="'+q.b+'.'+q.c+'.'+q.v+'"]');
+      if(!bar||!first.isConnected||!verse)return;
+      const gap=verse.getBoundingClientRect().top-bar.getBoundingClientRect().bottom;
+      if(gap<0&&gap>=-bar.offsetHeight)window.scrollBy(0,gap-8);
+    });
+  }
 }
 function qtReadingBar(q,date){
   document.getElementById('qtReadingBar')?.remove();
@@ -7103,7 +7112,12 @@ function openChapter(b,c,v){
   else HUB.note?.restoreQtBar();
   if(st.tab!=='vReader') showTab('vReader'); else updateTitle();
   setPlayUI(); selSync(); paintHint();
-  if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
+  if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{
+    if(!el.isConnected)return;
+    if(chScroll()&&document.getElementById('qtReadingBar')){
+      window.scrollBy(0,el.getBoundingClientRect().top-chReadingTop()-8);
+    }else el.scrollIntoView({block:'center',behavior:'smooth'});
+    el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
   else window.scrollTo(0,0);
   if(chScroll()){ st.chOpen=Date.now(); requestAnimationFrame(chFill); }
 }
@@ -9448,11 +9462,17 @@ function chPrepend(){ if(!chScroll()||st.mode!=='free'||!BIBLE||!st.sections.len
   first.insertAdjacentHTML('beforebegin',sectionHTML(st.sections[0],0,st.ctx,false)+`<div class="chdiv" data-noi18n>${lab(f)}</div>`);
   vRestore(a); return true; }
 
+// 이어 읽기에서 현재 장과 이동 위치를 같은 기준으로 계산한다.
+function chReadingTop(){
+  const header=document.querySelector('#appBible header');
+  const bar=document.getElementById('qtReadingBar');
+  return Math.max(header?.getBoundingClientRect().bottom||0,bar?.getBoundingClientRect().bottom||0);
+}
 function chFill(){ if(!vr.offsetParent||!vr.offsetHeight){ st.chPend=1; return; } st.chPend=0; const B=st.b, C=st.c; for(let n=0;n<3&&document.documentElement.scrollHeight<innerHeight*2.2;n++) if(!chAppend()) break;
-  if(chPrepend()){ const i=st.sections.findIndex(x=>x.b===B&&x.c1===C), sec=document.getElementById('sec'+i), d=sec&&sec.previousElementSibling, hb=document.querySelector('#appBible header');   // 연 장의 제목 띠가 맨 위에 오게
-    if(d&&d.classList.contains('chdiv')) window.scrollBy(0,d.getBoundingClientRect().top-((hb?hb.getBoundingClientRect().bottom:0)+6)); }
+  if(chPrepend()){ const i=st.sections.findIndex(x=>x.b===B&&x.c1===C), sec=document.getElementById('sec'+i), d=sec&&sec.previousElementSibling;   // 연 장의 제목 띠가 맨 위에 오게
+    if(d&&d.classList.contains('chdiv')) window.scrollBy(0,d.getBoundingClientRect().top-(chReadingTop()+6)); }
   st.chOpen=0; chTrack(); }
-function chCurIdx(){ const hb=document.querySelector('#appBible header'), top=(hb?hb.getBoundingClientRect().bottom:0)+40; let idx=0;
+function chCurIdx(){ const top=chReadingTop()+40; let idx=0;
   for(let i=0;i<st.sections.length;i++){ let e=document.getElementById('sec'+i); if(!e) continue; const p=e.previousElementSibling; if(p&&p.classList.contains('chdiv')) e=p; if(e.getBoundingClientRect().top<=top) idx=i; else break; } return idx; }
 function chTrack(){ if(st.mode!=='free'||!st.sections.length) return; const s=st.sections[chCurIdx()]; if(!s) return;
   if(s.b!==st.b||s.c1!==st.c){ st.b=s.b; st.c=s.c1; LS.set('mv-pos',{b:st.b,c:st.c}); updateTitle(); } }

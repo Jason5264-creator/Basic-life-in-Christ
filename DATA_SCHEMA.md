@@ -52,3 +52,6 @@ DB와 가져오기 형식 변경 없음.
 
 ## QT 새로고침 복원
 sessionStorage bl-qt-reload에는 사용 날짜와 QT 날짜만 임시 저장한다.
+
+## QT 세로 이어 읽기
+저장 형식 변경 없음.
