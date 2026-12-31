@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <title>베이식 Life</title>
 <style>
+/* BEGIN generated src/styles/main.css */
 html,body{margin:0}
 body.app-note{background:#f5f3ee}
 body.app-bible{background:#f6f2ea}
@@ -1651,7 +1652,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #memoBar span{font-weight:700;opacity:.85;font-size:15px}
 #memoBar .mpo{margin-left:auto;font-size:13px;font-weight:700;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9}#memoBar .mpo+a{margin-left:0}
 #memoBar a{margin-left:auto;color:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
-
+/* END generated src/styles/main.css */
 </style>
 </head>
 <body class="app-note">
@@ -1709,8 +1710,781 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
   if(first&&!off) window.HUB_SPLASH(); })();
 </script>
 <script>
+
+// BEGIN generated src/shared/common.js
+// 두 앱의 공통 계산 함수. DOM과 사용자 저장소에 접근하지 않는다.
+const BLCommon = (() => {
+  'use strict';
+
+  // ISO UTC로 변환하면 현지 자정 전후에 읽기 날짜가 바뀔 수 있다.
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join('-');
+  const today = () => ymd(new Date());
+
+  function reviewDate(offset) {
+    const day = new Date();
+    day.setDate(day.getDate() + (offset || 0));
+    return ymd(day);
+  }
+
+  function daysFromToday(date) {
+    const midnight = value => new Date(value + 'T00:00');
+    return Math.round((midnight(date) - midnight(reviewDate(0))) / 86400000);
+  }
+
+  // 각 호출부의 기존 따옴표 처리와 null 표시를 그대로 유지한다.
+  const text = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const quoted = value => text(value).replace(/"/g, '&quot;');
+  const bibleText = value => quoted(value ?? '');
+  const noteText = value => bibleText(value).replace(/'/g, '&#39;');
+
+  // 공백으로 나눈 원래 단어의 위치를 보존해 결과 화면에 색을 표시한다.
+  const numbers = {zero:'0', one:'1', two:'2', three:'3', four:'4', five:'5', six:'6',
+    seven:'7', eight:'8', nine:'9', ten:'10', eleven:'11', twelve:'12'};
+
+  function characters(sentence) {
+    const words = sentence.split(/\s+/).filter(Boolean);
+    const chars = [];
+    words.forEach((word, index) => {
+      const lower = word.toLowerCase().replace(/[’']/g, '');
+      const token = numbers[lower.replace(/[^a-z]/g, '')] || lower;
+      for (const ch of token.replace(/[^0-9a-z가-힣ㄱ-ㆎ]/g, '')) chars.push([ch, index]);
+    });
+    return {words, chars: chars.slice(0, 800)};
+  }
+
+  function counts(side, matched) {
+    const totals = side.words.map(() => [0, 0]);
+    side.chars.forEach(([, index], i) => {
+      totals[index][0] += matched[i];
+      totals[index][1]++;
+    });
+    return totals;
+  }
+
+  function compareSpeech(target, heard) {
+    const left = characters(target), right = characters(heard);
+    const a = left.chars, b = right.chars;
+    const n = a.length, m = b.length;
+    // 최장 공통 부분 수열. 동점일 때 원문부터 건너뛰는 기존 규칙을 유지한다.
+    const lengths = Array.from({length:n + 1}, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        lengths[i][j] = a[i][0] === b[j][0]
+          ? lengths[i + 1][j + 1] + 1
+          : Math.max(lengths[i + 1][j], lengths[i][j + 1]);
+      }
+    }
+    const ma = new Uint8Array(n), mb = new Uint8Array(m);
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i][0] === b[j][0]) {
+        ma[i++] = 1;
+        mb[j++] = 1;
+      } else if (lengths[i + 1][j] >= lengths[i][j + 1]) i++;
+      else j++;
+    }
+    const tw = counts(left, ma).map(([good, total], k) =>
+      [left.words[k], !total || good / total >= .8 ? 'ok' : good / total >= .4 ? 'pt' : 'no']);
+    const hw = counts(right, mb).map(([good, total], k) =>
+      [right.words[k], total && good / total < .5 ? 'x' : '']);
+    return {
+      tw, hw,
+      sc: n ? Math.round(100 * lengths[0][0] / n) : 0,
+      nm: tw.filter(([, status]) => status === 'no').length,
+      np: tw.filter(([, status]) => status === 'pt').length
+    };
+  }
+
+  return Object.freeze({pad, ymd, today, reviewDate, daysFromToday,
+    text, quoted, bibleText, noteText, compareSpeech});
+})();
+// END generated src/shared/common.js
+
+// BEGIN generated src/storage/database.js
+// 두 앱이 사용하는 IndexedDB 연결과 단일 트랜잭션 쓰기.
+const BLDatabase = (() => {
+  const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  function open(name,version){
+    const r=indexedDB.open(name,version);
+    r.onupgradeneeded=()=>{
+      if(name==='basic-note'){
+        for(const k of ['records','audios','photos'])if(!r.result.objectStoreNames.contains(k))r.result.createObjectStore(k,{keyPath:'id'});
+      }else r.result.createObjectStore('kv');
+    };
+    return request(r);
+  }
+  function batch(db,stores,rows,insert=false){
+    if(!rows.length)return Promise.resolve();
+    return new Promise((ok,no)=>{
+      const tx=db.transaction(stores,'readwrite',{durability:'strict'});
+      tx.oncomplete=()=>ok();
+      tx.onabort=()=>no(tx.error||Error('저장 취소'));
+      try{
+        for(const [name,id,value] of rows){
+          const store=tx.objectStore(name);
+          if(value===undefined)store.delete(id);
+          else if(insert)store.add(value);
+          else if(store.keyPath===null)store.put(value,id);
+          else store.put(value);
+        }
+      }catch(e){try{tx.abort()}catch(_){}no(e)}
+    });
+  }
+  return Object.freeze({request,open,batch});
+})();
+// END generated src/storage/database.js
+// BEGIN generated src/storage/recovery.js
+// BL recovery start — both offline entry points carry this identical bootstrap.
+window.BLRestore=(()=>{
+  const key=['basic-life','restore-v1']; // 일반 사진의 문자열·숫자 ID와 겹치지 않는다.
+  const lock=fn=>navigator.locks?navigator.locks.request('basic-life-restore',fn):fn();
+  const {request,open,batch}=BLDatabase;
+  const read=db=>request(db.transaction('photos').objectStore('photos').get(key));
+  const done=['photos',key,undefined];
+  async function recover(db){
+    const log=await read(db);
+    if(!log)return false;
+    if(log.version!==1)throw Error('복구 기록 형식 확인 필요');
+    // 재시도 시 이미 원복된 항목은 그대로 두고, 다른 탭의 새 값은 덮어쓰지 않는다.
+    const pending=[];
+    for(const [k,before,after] of log.settings){
+      const now=localStorage.getItem(k);
+      if(now===before)continue;
+      if(now!==after&&now!==null)throw Error('다른 창의 설정 변경');
+      pending.push([k,before]);
+    }
+    if(log.previous.length){
+      const bible=await open('malsseum-viewer',1);
+      try{await batch(bible,['kv'],log.previous)}finally{bible.close()}
+    }
+    for(const [k] of pending)localStorage.removeItem(k);
+    for(const [k,before] of pending)if(before!==null)localStorage.setItem(k,before);
+    await batch(db,['photos'],[done]);
+    return true;
+  }
+  function halt(){
+    document.body.inert=true;
+    const box=document.createElement('div');
+    box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#123;padding:12vh 8vw;font:18px/1.6 sans-serif';
+    box.textContent='복원을 안전하게 마칠 수 없어 편집을 중지했어요. 다른 앱 창을 닫고 저장 공간을 확인한 뒤 다시 열어 주세요. 사이트 데이터는 지우지 마세요.';
+    document.body.appendChild(box);
+  }
+  async function apply(db,settings,state,rows,write=batch){
+    if(api.blocked)throw Error('복구 확인 필요');
+    const changes=[];
+    for(const [k,v] of settings){
+      const old=localStorage.getItem(k);
+      if(old!==v)changes.push([k,old,v]);
+    }
+    const log={id:key,version:1,previous:state.previous,settings:changes};
+    // add rejects if an earlier recovery is still pending.
+    await batch(db,['photos'],[['photos',key,log]],true);
+    try{
+      if(state.kv.length)await write(state.db,['kv'],state.kv);
+      for(const [k,,v] of changes)localStorage.setItem(k,v);
+      // 이 트랜잭션 완료가 확정 지점이다.
+      await write(db,['records','audios','photos'],[...rows,done]);
+    }catch(e){
+      try{await recover(db)}catch(_){api.blocked=true;halt()}
+      throw e;
+    }
+  }
+  // 구형 암송 백업에 일정이 없으면 기존 일정과 새 진도를 쓰기 전에 조정한다.
+  function schedule(value,changes,deck,tomorrow){
+    const ids=deck.filter(v=>!v.u).map(v=>v.i).concat(value.U.map(x=>x.i));
+    const rv=value.RV||JSON.parse(localStorage.getItem('rv61')||'{}');
+    for(const i of Object.keys(rv))if(!value.M[i])delete rv[i];
+    let n=0;
+    for(const i of ids)if(value.M[i]&&!rv[i])rv[i]={n:0,due:tomorrow(1+(n++%7))};
+    value.RV=rv;
+    changes.set('rv61',JSON.stringify(rv));
+  }
+  const api={lock,batch,apply,schedule,blocked:false};
+  document.body.inert=true;
+  api.ready=lock(async()=>{
+    const db=await open('basic-note',2);
+    db.onversionchange=()=>db.close();
+    if(await recover(db)){
+      db.close();
+      try{sessionStorage.setItem('bl-recovered','1')}catch(_){}
+      location.reload();
+      return new Promise(()=>{});
+    }
+    document.body.inert=false;
+    return db;
+  }).catch(()=>{api.blocked=true;halt();return new Promise(()=>{})});
+  return api;
+})();
+// BL recovery end
+// END generated src/storage/recovery.js
+// BEGIN generated src/storage/storage.js
+// 저장소별 접근 방법을 분리한다. 이름·키·직렬화 형식은 기존 앱과 동일하다.
+const BLStorage = (() => {
+  const {request:req,open} = BLDatabase;
+
+  function notes(database, hub, onError) {
+    const store = (name,mode='readonly') => database().transaction(name,mode).objectStore(name);
+    const get = (name,id) => req(store(name).get(id));
+    const all = name => req(store(name).getAll());
+    const del = (name,id) => req(store(name,'readwrite').delete(id));
+    const put = (name,value) => hub.writeBatch(database(),[name],[[name,value.id,value]])
+      .catch(error=>{onError(error);throw error;});
+    return {store,req,get,all,del,put};
+  }
+
+  function bible(onError) {
+    let connection;
+    async function db(){
+      if(!connection)connection=await open('malsseum-viewer',1);
+      return connection;
+    }
+    async function idbGet(key){
+      const d=await db();
+      return req(d.transaction('kv').objectStore('kv').get(key));
+    }
+    async function change(operation){
+      const d=await db();
+      return new Promise((resolve,reject)=>{
+        const tx=d.transaction('kv','readwrite');
+        tx.oncomplete=()=>resolve();
+        tx.onabort=()=>reject(tx.error||Error('저장 취소'));
+        operation(tx.objectStore('kv'));
+      });
+    }
+    const idbSet=(key,value)=>change(s=>s.put(value,key));
+    const idbDel=key=>change(s=>s.delete(key));
+    const LS={
+      get(key,fallback){
+        try{
+          const raw=localStorage.getItem(key);
+          return raw==null?fallback:JSON.parse(raw);
+        }catch(_){return fallback;}
+      },
+      set(key,value){
+        try{localStorage.setItem(key,JSON.stringify(value));return true;}
+        catch(error){onError(error);return false;}
+      }
+    };
+    return {db,idbGet,idbSet,idbDel,LS};
+  }
+  return Object.freeze({notes,bible});
+})();
+// END generated src/storage/storage.js
+// BEGIN generated src/storage/backup.js
+// 일반 백업 v3. 화면과 파일 공유는 호출부가 담당한다.
+const BLBackup = (() => {
+  const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
+  function create({HUB,all,records,getTombs,calExport,gpAll,mnAll}) {
+    return async function buildBackup(){
+      const auds = await all('audios'), phs = (await all('photos')).filter(p=>!Array.isArray(p.id)), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:records(), audios:[], photos:[], deleted:getTombs()};
+      for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
+      for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
+      if(HUB.bible) out.bible = await HUB.bible.exportData();
+      if(HUB.memo) out.memo = HUB.memo.exportData();
+      out.cal = await calExport();
+      out.gp = gpAll();
+      out.money = mnAll();
+      out.profile = {name: HUB.name(), logo: HUB.logo()};
+      return JSON.stringify(out);
+    };
+  }
+  return Object.freeze({create,blobToDataURL});
+})();
+// END generated src/storage/backup.js
+// BEGIN generated src/storage/validation.js
+// 저장 장치에 쓰기 전에 백업 전체와 첨부 참조를 검사한다.
+const BLValidation = (() => {
+  function validateRestore(d){
+    const obj=x=>x && typeof x==='object' && !Array.isArray(x);
+    const id=x=>(typeof x==='string' && x.length>0 && !Object.hasOwn(Object.prototype,x)) || Number.isSafeInteger(x);
+    function requireValid(ok){ if(!ok) throw Error('백업 형식 또는 첨부파일을 확인해 주세요'); }
+    const binary=s=>typeof s==='string' && /^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(s) && (s.length-s.indexOf(',')-1)%4===0;
+    requireValid(d?.app==='basic-note' && Array.isArray(d.records) &&
+      (d.version===undefined || [1,2,3].includes(d.version)));
+    for(const k of ['deleted','cal','money','gp','profile','bible','memo'])
+      if(d[k]!=null) requireValid(obj(d[k]));
+    for(const t of Object.values(d.deleted||{})) requireValid(Number.isFinite(t)&&t>=0);
+    for(const list of [d.records,d.audios??[],d.photos??[]]){
+      requireValid(Array.isArray(list));
+      const seen=new Set();
+      for(const x of list){
+        requireValid(obj(x)&&id(x.id)&&!seen.has(x.id));seen.add(x.id);
+        if(list===d.records) requireValid(obj(x.f)&&typeof x.cat==='string'&&typeof x.date==='string'&&
+          (x.updated==null||Number.isFinite(x.updated)));
+        else requireValid(binary(x.data));
+      }
+    }
+    const refs=(list,items)=>{
+      if(list==null)return;
+      requireValid(Array.isArray(list)&&list.every(k=>items.has(k)));
+    };
+    const audio=new Set((d.audios||[]).map(x=>x.id)),photo=new Set((d.photos||[]).map(x=>x.id));
+    for(const r of d.records){refs(r.audios,audio);refs(r.photos,photo)}
+    for(const c of Object.values(d.cal||{})){requireValid(obj(c));if(!c.del){refs(c.a,audio);refs(c.h,photo)}}
+    if(d.gp) requireValid(Array.isArray(d.gp.list)&&d.gp.list.every(x=>obj(x)&&id(x.id)));
+    if(d.money){
+      requireValid(Array.isArray(d.money.tx));
+      for(const x of d.money.tx){requireValid(obj(x)&&id(x.id));refs(x.ph,photo)}
+    }
+    for(const [part,app] of [[d.bible,'malsseum-viewer'],[d.memo,'memorize60']]){
+      if(!part)continue;
+      requireValid(!part.app||part.app===app);
+      requireValid(obj(part.ls||{}));
+      for(const [key,v] of Object.entries(part.ls||{})){
+        requireValid(typeof v==='string');
+        if(key==='mv-mdhint'&&['on','off','auto'].includes(v))continue;
+        const parsed=JSON.parse(v,(k,value)=>{
+          requireValid(!['__proto__','prototype','constructor'].includes(k));return value;
+        });
+        if(['mv-bms','mv-trs','mv-cmts','mv-mycmt','u61'].includes(key))requireValid(Array.isArray(parsed));
+        if(['mv-read','mv-vmk','mv-chx','mv-recs2','m61','x61','h61','e61','n61','w61','rv61','c61'].includes(key))requireValid(obj(parsed));
+      }
+    }
+    const kv=d.bible?.kv??[],keys=new Set();
+    requireValid(Array.isArray(kv));
+    for(const pair of kv){
+      requireValid(Array.isArray(pair)&&pair.length===2);
+      const [k,v]=pair;
+      requireValid(typeof k==='string'&&k.length&&!keys.has(k));keys.add(k);
+      if(v?._blob)requireValid(binary(v.blob));
+    }
+    for(const [k,v] of kv)if(k.startsWith('memo:')){
+      requireValid(obj(v)&&typeof v.text==='string'&&Array.isArray(v.clips||[]));
+      for(const clip of v.clips||[])requireValid(keys.has('clip:'+clip.id));
+    }
+    if(d.memo?.ls?.u61){
+      const u=JSON.parse(d.memo.ls.u61);
+      requireValid(Array.isArray(u)&&u.every(x=>obj(x)&&id(x.i)&&Number.isSafeInteger(+x.i)&&+x.i>=1000&&typeof x.c==='string'&&typeof x.r==='string'&&typeof x.x==='string')&&new Set(u.map(x=>String(x.i))).size===u.length);
+    }
+  }
+  async function read(file){
+    const data=JSON.parse(await file.text(),(k,v)=>{
+      if(k==='__proto__'||k==='prototype'||k==='constructor')throw Error();
+      return v;
+    });
+    validateRestore(data);
+    return data;
+  }
+  return Object.freeze({read,validateRestore});
+})();
+// END generated src/storage/validation.js
+// BEGIN generated src/storage/restore.js
+function createNoteRestore(app){
+  const {HUB,toast,all,get,calM,calImport,gpImport,mnImport,closeSheet}=app;
+  // 일반 백업 복원 전용. 변경할 키만 준비하고 노트와 첨부는 마지막에 함께 확정한다.
+  let restoring=false;
+  async function importJSON(file){
+    if(restoring){ toast('복원이 진행 중이에요');return false; }
+    restoring=true;
+    const run=()=>restoreFile(file);
+    try{return await (BLRestore.lock(run));}
+    finally{restoring=false;}
+  }
+  async function restoreFile(file){
+    let data;
+    try {
+      data=await BLValidation.read(file);
+      if(!app.database()||!HUB.bible||!HUB.memo)throw Error();
+    } catch(e){toast('백업 형식이나 첨부파일을 확인해 주세요. 복원을 시작하지 않았어요.');return false;}
+    const rows=[],pending=new Map(),undo=[];
+    const write=(k,v)=>pending.set(k,v),save=(k,v)=>write(k,JSON.stringify(v));
+    const put=(s,v)=>rows.push([s,v.id,v]);
+    const state={write,save,undo,kv:[],previous:[]};
+    const oldInert=document.body.inert;
+    document.body.inert=true;
+    let added=0,updated=0,kept=0,removed=0;
+    try {
+      toast('가져오는 중…');
+      await app.invalidateBackup();
+      // 기존에 손상된 저장값을 빈 목록으로 덮어쓰지 않는다.
+      for(const key of ['bn-deleted','bn-gp','bn-calmemo','bn-money']){
+        const raw=localStorage.getItem(key);
+        if(raw==null)continue;
+        const value=JSON.parse(raw);
+        if(!value||typeof value!=='object'||Array.isArray(value)||
+           (key==='bn-money'&&!Array.isArray(value.tx))||
+           (key==='bn-gp'&&!Array.isArray(value.list)))throw Error('기존 저장 형식 오류');
+      }
+      const existing=await all('records'), records=new Map(existing.map(r=>[r.id,r]));
+      const tombs=JSON.parse(localStorage.getItem('bn-deleted')||'{}');
+      for(const [id,t] of Object.entries(data.deleted||{}))if(!tombs[id]||tombs[id]<t)tombs[id]=t;
+      save('bn-deleted',tombs);
+      const AUD=new Map((data.audios||[]).map(a=>[a.id,a])),PH=new Map((data.photos||[]).map(p=>[p.id,p]));
+      for(const r of existing)if(tombs[r.id]&&tombs[r.id]>=(r.updated||0)){
+        records.delete(r.id);rows.push(['records',r.id,undefined]);removed++;
+      }
+      for(const r of data.records){
+        if(tombs[r.id]&&tombs[r.id]>=(r.updated||0))continue;
+        const loc=records.get(r.id);
+        if(loc&&(loc.updated||0)>=(r.updated||0)){kept++;continue;}
+        for(const [s,map] of [['audios',AUD],['photos',PH]])for(const id of r[s]||[]){
+          if(!(await get(s,id))){
+            const {data:url,...rest}=map.get(id);
+            put(s,{...rest,blob:await (await fetch(url)).blob()});
+          }
+        }
+        put('records',r);records.set(r.id,r);loc?updated++:added++;
+      }
+      if(data.bible)await HUB.bible.importData(data.bible,state);
+      if(data.memo)HUB.memo.importData(data.memo,state);
+      if(data.cal){
+        undo.push(app.prepareCalendar());
+        await calImport(data.cal,AUD,PH,put,save);
+      }
+      if(data.gp)gpImport(data.gp,save);
+      if(data.money)await mnImport(data.money,PH,put,save);
+      const pf=data.profile||{};
+      if(typeof pf.name==='string'&&pf.name)write('hub-name',pf.name.trim().slice(0,20));
+      if(typeof pf.logo==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo))write('hub-logo',pf.logo);
+
+      // 공유 중인 달력·거래·다른 기록 첨부는 삭제하지 않는다.
+      const live={audios:new Set(),photos:new Set()};
+      const keep=(a,p)=>{for(const i of a||[])live.audios.add(i);for(const i of p||[])live.photos.add(i)};
+      for(const r of records.values())keep(r.audios,r.photos);
+      for(const m of Object.values(calM()))if(!m.del)keep(m.a,m.h);
+      for(const t of JSON.parse(pending.get('bn-money')||localStorage.getItem('bn-money')||'{}').tx||[])keep([],t.ph);
+      for(const r of existing)for(const s of ['audios','photos'])for(const i of r[s]||[])if(!live[s].has(i))rows.push([s,i,undefined]);
+
+      await BLRestore.apply(app.database(),pending,state,rows,HUB.writeBatch);
+      app.setRecords(Array.from(records.values()));
+    }catch(e){
+      let failed=BLRestore.blocked;
+      for(const revert of undo.reverse())try{await revert()}catch(_){failed=true}
+      toast(failed?'복구가 완전하지 않아요. 작업을 멈추고 백업을 보관해 주세요.':'복원 실패 · 이전 상태를 유지했어요. 파일과 저장 공간을 확인해 주세요.');
+      return false;
+    }finally{document.body.inert=BLRestore.blocked||oldInert;}
+    state.afterMemo?.(); HUB.paintHead();
+    {
+      const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
+      if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
+      if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
+      toast(parts.join(' · '));
+      closeSheet();
+      if(data.bible) setTimeout(()=>location.reload(), 2600);
+      return true;
+    }
+  }
+  return importJSON;
+}
+// END generated src/storage/restore.js
+// BEGIN generated src/search/normalize.js
+// 검색 전처리. 장절·본문·유사 검색은 각각 기존의 다른 정규화 규칙을 사용한다.
+const BLSearchText = (() => {
+  const norm = s => String(s).replace(/[\s.·_\-]/g,'').toLowerCase();
+  const cleanQ=t=>String(t||'').replace(/(을|를)?\s*(찾아\s*줘|찾아\s*주세요|찾아|검색\s*해\s*줘|검색|찾기)\s*$/,'').replace(/^(search( for)?|find)\s+/i,'').trim();
+  const PARTICLE=/(으로써|으로서|에게서|에서|에게|께서|으로|부터|까지|처럼|보다|이라|하셨으니|하셨다|하시니|합니다|했습니다|하시고|하시는|하신|하사|하는|하여|하고|하다|해요|이시니|이니|이요|을|를|이|가|은|는|에|의|도|과|와|로|만|요)$/;
+  const stemW=w=>{ if(!/[가-힣]$/.test(w)) return w.replace(/(ing|ed|es|s)$/i,m=>w.length-m.length>=3?'':m); const x=w.replace(PARTICLE,''); return x.length>=2?x:w; };
+  const flat=t=>String(t).toLowerCase().replace(/[\s.,;:!?'"“”‘’()\[\]·\-]/g,'');
+  const SINO = /[영공일이삼사오육륙칠팔구십백]+/g;
+  function sino(s){
+    const d={영:0,공:0,일:1,이:2,삼:3,사:4,오:5,육:6,륙:6,칠:7,팔:8,구:9};
+    let tot=0,cur=0;
+    for(const ch of s){ if(ch in d) cur=d[ch]; else if(ch==='십'){tot+=(cur||1)*10;cur=0;} else if(ch==='백'){tot+=(cur||1)*100;cur=0;} }
+    return tot+cur;
+  }
+  /* 소리가 비슷한 말도 알아듣기: 한글을 자모로 나눠 비교해요 (ㅂ/ㅍ, ㅐ/ㅔ, 받침 흐림은 조금만 다르게 봐요) */
+  function jamo(t){ let o=''; for(const ch of t){ const c=ch.charCodeAt(0)-0xAC00;
+    if(c>=0&&c<11172){ o+=String.fromCharCode(0x1100+Math.floor(c/588),0x1161+Math.floor(c%588/28)); const j=c%28; if(j) o+=String.fromCharCode(0x11A7+j); } else o+=ch; } return o; }
+  const JG=(()=>{ const g={}; let n=1;
+    [[0,1,15],[3,4,16],[7,8,17],[9,10],[12,13,14],[11,18],[2,5]].forEach(x=>{x.forEach(k=>g[0x1100+k]=n);n++;});
+    [[1,3,5,7,10,11,15],[4,8],[6,12],[13,18],[19,20],[0,2]].forEach(x=>{x.forEach(k=>g[0x1161+k]=n);n++;});
+    return g; })();
+  const jFin=c=>c>=0x11A8&&c<=0x11C2, jSoft=c=>jFin(c)||c===0x110B;
+  function jdist(a,b){            // 자모 편집 거리 (비슷한 소리는 싸게)
+    const A=[...a].map(x=>x.charCodeAt(0)), B=[...b].map(x=>x.charCodeAt(0)), m=A.length, n=B.length;
+    let prev=new Array(n+1), cur=new Array(n+1); prev[0]=0;
+    for(let j=1;j<=n;j++) prev[j]=prev[j-1]+(jSoft(B[j-1])?0.5:1);
+    for(let i=1;i<=m;i++){ const x=A[i-1], dx=jSoft(x)?0.5:1; cur[0]=prev[0]+dx;
+      for(let j=1;j<=n;j++){ const y=B[j-1];
+        const sub= x===y?0 : (JG[x]&&JG[x]===JG[y])?0.4 : (jFin(x)&&jFin(y))||(jSoft(x)&&jSoft(y))?0.5 : 1;
+        cur[j]=Math.min(prev[j-1]+sub, prev[j]+dx, cur[j-1]+(jSoft(y)?0.5:1)); }
+      [prev,cur]=[cur,prev]; }
+    return prev[n]; }
+  // 영어 숫자 말: "three sixteen" → 3 16, "one hundred nineteen" → 119, "first John" → 1 John
+  const EN_NUM=(()=>{ const m={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,first:1,second:2,third:3};
+    ['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'].forEach((w,i)=>m[w]=(i+2)*10); return m; })();
+  function enNums(t){
+    if(!/[a-z]/i.test(t)) return t;
+    t=String(t).replace(/\bverses?\b/gi,':').replace(/\b(chapter|psalms? number)\b/gi,' ');
+    const out=[]; let cur=null; const flush=()=>{ if(cur!==null){ out.push(String(cur)); cur=null; } };
+    for(const w of t.split(/\s+/)){ const k=w.toLowerCase().replace(/[^a-z]/g,'');
+      if(k==='hundred'){ cur=(cur||1)*100; continue; }
+      if(k==='and'&&cur!==null&&cur>=100&&cur%100===0) continue;
+      if(k in EN_NUM && w.length){ const v=EN_NUM[k];
+        if(cur!==null && ((cur>=20&&cur%10===0&&cur%100!==0&&v<10) || (cur>=100&&cur%100===0&&v<100))) cur+=v; else { flush(); cur=v; } continue; }
+      flush(); out.push(w); }
+    flush(); return out.join(' ');
+  }
+  function prepRef(raw){
+    let t=enNums(String(raw)).replace(/(\d)\s*[,.]?\s+(\d)/g,'$1:$2');      // "3 16" → 3:16
+    return norm(t).replace(/구절|성경|말씀|열어줘|보여줘|찾아줘|읽어줘|열어|보여|찾아|부터|까지|이요$|요$/g,'')
+      .replace(/^(그|저|음|어)+(?=[가-힣])/,'').replace(/([123])서/g,(m,d)=>['','일','이','삼'][d]+'서');
+  }
+  return Object.freeze({norm,cleanQ,stemW,flat,jamo,jFin,jdist,enNums,prepRef,sino,SINO});
+})();
+// END generated src/search/normalize.js
+// BEGIN generated src/search/reference.js
+// 책 별칭의 등록 순서와 길이 우선 정렬은 같은 길이 후보의 우선순위에 영향을 준다.
+function createReferenceSearch(BOOKS,englishNames,currentBible){
+  const {norm,jamo,jdist,enNums,prepRef,sino,SINO}=BLSearchText;
+  const VOICE_ALIASES = [];
+  BOOKS.forEach((b,i)=>[b.kr||b.ko,b.ab,...b.al].forEach(a=>{ if(/[가-힣]/.test(a)) VOICE_ALIASES.push([norm(a),i]); }));
+  // 영어로 적은 주소도 알아듣기 (John 3:16, 1 Cor 13, Psalm 23 …)
+  BOOKS.forEach((b,i)=>[b.en,b.eng,englishNames&&englishNames[i]].forEach(a=>{ if(a && norm(a).length>1) VOICE_ALIASES.push([norm(a),i]); }));
+  [['psalm',18],['songofsongs',21],['song',21],['jn',42],['jhn',42],['mt',39],['matt',39],['mk',40],['lk',41],['rom',44],['rev',65],['phil',49]].forEach(x=>VOICE_ALIASES.push(x));
+  VOICE_ALIASES.sort((a,b)=>b[0].length-a[0].length);
+  const FUZZ_AL=VOICE_ALIASES.filter(([a])=>a.length>=2&&(/[가-힣]/.test(a)?true:a.length>=4)).map(([a,i])=>[a,i,/[가-힣]/.test(a)?jamo(a):a]);
+  const NUMAT=/^(\d|[영공일이삼사오육륙칠팔구십백]+(장|편|절|:|$))/;
+  function fuzzyBook(s){            // 책 이름이 조금 틀려도 가장 가까운 책으로
+    let best=null;
+    for(let p=s.length;p>=1;p--){
+      if(p<s.length && !NUMAT.test(s.slice(p))) continue;
+      for(let st=0;st<=Math.min(2,p-2);st++){
+        const seg=s.slice(st,p), sj=/[가-힣]/.test(seg)?jamo(seg):seg;
+        for(const [a,i,aj] of FUZZ_AL){
+          if(Math.abs(aj.length-sj.length)>3) continue;
+          const d=jdist(sj,aj), sc=d/aj.length+st*0.05;
+          if(d<=(aj.length<=6?(a===aj?1:0.5):Math.max(1.6,aj.length*0.3)) && sc<=0.3 && (!best||sc<best.sc||(sc===best.sc&&a.length>best.a.length))) best={i,sc,p,a};
+        } }
+    }
+    return best;
+  }
+  function vCount(b,c){
+    const BIBLE=currentBible();
+    const ch=BIBLE&&BIBLE[b]&&BIBLE[b][c-1];
+    return ch&&ch.length?ch[ch.length-1][0]:0;
+  }
+  function fixCV(b,c,v){          // 장 · 절이 없는 번호면 "316" → 3:16 처럼 나눠 보기
+    const n=BOOKS[b].n;
+    if(c>n && v==null){ const d=String(c);
+      for(let k=1;k<d.length;k++){ const c2=+d.slice(0,k), v2=+d.slice(k); if(c2>=1&&c2<=n&&v2>=1&&(!currentBible()||v2<=vCount(b,c2))&&d[k]!=='0') return {c:c2,v:v2,ok:true}; } }
+    const ok=c>=1&&c<=n&&(!v||!currentBible()||v<=vCount(b,c));
+    return {c,v,ok};
+  }
+  function parseRef(raw){
+    let s = prepRef(raw);
+    let found=null, at=-1, fz=false;
+    for(const [a,i] of VOICE_ALIASES){
+      if(s.startsWith(a)){
+        if(a.length===1 && !/^[\d]/.test(s.slice(1)) && !/^[일이삼사오육칠팔구십백]+(장|편|:)/.test(s.slice(1))) continue;
+        found=[a,i]; at=0; break;
+      }
+    }
+    if(!found){
+      for(const [a,i] of VOICE_ALIASES){
+        if(a.length<2) continue;
+        const p=s.indexOf(a);
+        if(p>=0 && (at<0||p<at)){ found=[a,i]; at=p; }
+      }
+    }
+    let rest;
+    if(found) rest=s.slice(at+found[0].length);
+    else { const g=fuzzyBook(s); if(!g) return null; found=[g.a,g.i]; rest=s.slice(g.p); fz=true; }
+    rest=rest.replace(SINO,m=>String(sino(m)));
+    let c=null,v=null,m;
+    if((m=rest.match(/^(\d+)(?:장|편)(?:(\d+)(?:절|$))?/))){ c=+m[1]; v=m[2]?+m[2]:null; }
+    else if((m=rest.match(/^(\d+)[:.,](\d+)/))){ c=+m[1]; v=+m[2]; }
+    else if((m=rest.match(/\d+/g))){ c=+m[0]; v=m[1]?+m[1]:null; }
+    const f=fixCV(found[1], c||1, v);
+    if(fz && !f.ok) return null;          // 추측한 책에 그 장이 없으면 책이 아니에요
+    return {b:found[1], c:f.c, v:f.v, ok:f.ok, fz};
+  }
+  /* 음성 인식이 준 여러 후보 중 가장 그럴듯한 구절 주소 */
+  function pickRef(alts){
+    let best=null, br=9;
+    for(const t of alts){ if(!t||!refLike(t)) continue; const r=parseRef(t); if(!r) continue;
+      const rk=(r.ok?0:2)+(r.fz?1:0); if(rk<br){ br=rk; best=Object.assign(r,{t}); } }
+    return best;
+  }
+  function refLike(q){ q=enNums(q); const n=norm(q); return /\d|[일이삼사오육칠팔구십백]\s*(장|편|절)|\d\s*(장|편|절)/.test(q) || VOICE_ALIASES.some(([a])=>a===n); }
+  return {parseRef,refLike,pickRef,VOICE_ALIASES};
+}
+// END generated src/search/reference.js
+// BEGIN generated src/search/similarity.js
+// 현재 번역본에서 유사 문장과 낱말 후보를 계산한다. 정렬과 후보 수는 이전 규칙을 따른다.
+function createSimilaritySearch(currentBible){
+  const {flat,stemW,jamo,jFin,jdist}=BLSearchText;
+  let FLAT=null, FLATB=null, VOCAB=null;
+  function flatBible(){ const BIBLE=currentBible(); if(FLATB===BIBLE) return FLAT; FLAT=[]; VOCAB=null; FLATB=BIBLE;
+    BIBLE.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(([v,t])=>FLAT.push([b,ci+1,v,t,flat(t)])))); return FLAT; }
+  function guessVerses(q,R){         // 말한 문장과 가장 비슷한 구절 (두 글자 조각이 얼마나 겹치는지)
+    const f=flat(q); if(f.length<4) return [];
+    const G=[...new Set(Array.from({length:f.length-1},(_,i)=>f.slice(i,i+2)))];
+    const res=[];
+    for(const [b,c,v,t,ft] of flatBible()){ if(b<R[0]||b>R[1]) continue; let hit=0; for(const g of G) if(ft.includes(g)) hit++;
+      const sc=hit/G.length; if(sc>=0.6&&hit>=3) res.push([b,c,v,t,sc]); }
+    return res.sort((a,b)=>b[4]-a[4]).slice(0,30);
+  }
+  function similarWords(words){      // 소리 · 글자가 비슷한 낱말 (예: 사량 → 사랑)
+    if(!VOCAB){ flatBible(); const m=new Map(); for(const x of FLAT) for(const w of String(x[3]).toLowerCase().split(/[\s.,;:!?'"“”‘’()\[\]·]+/)) if(w.length>=2) m.set(w,(m.get(w)||0)+1);
+      VOCAB=[...m].map(([w,n])=>[w,n,/[가-힣]/.test(w)?jamo(w):w]); }
+    const out=[];
+    for(const q of words){ const sq=stemW(q), qj=/[가-힣]/.test(sq)?jamo(sq):sq; if(qj.length<2) continue; const c=[];
+      for(const [w,n,wj] of VOCAB){ const pj=wj.slice(0,qj.length+1);
+        if(Math.abs(pj.length-qj.length)>2||w===q) continue; const d=jdist(qj,pj.length>qj.length&&!jFin(pj.charCodeAt(pj.length-1))?pj.slice(0,qj.length):pj);
+        if(d>0&&d<=Math.max(1,qj.length*0.34)) c.push([stemW(w),d,n]); }
+      const seen=new Set(); c.sort((a,b)=>a[1]-b[1]||b[2]-a[2]).forEach(([w])=>{ if(!seen.has(w)&&w!==sq&&seen.size<6){ seen.add(w); out.push(w); } }); }
+    return [...new Set(out)].slice(0,8);
+  }
+  return {guessVerses,similarWords};
+}
+// END generated src/search/similarity.js
+// BEGIN generated src/search/search.js
+// 구절 주소는 [책(0부터), 장, 절, 본문] 순서다. 전체 건수와 책별 건수는 표시 한도와 무관하다.
+function createBibleSearch(currentBible){
+  const {stemW}=BLSearchText;
+  const {guessVerses,similarWords}=createSimilaritySearch(currentBible);
+  function runSearch(words,R){
+    const BIBLE=currentBible(),out=[],per={};
+    let total=0;
+    for(let b=R[0];b<=R[1];b++){
+      (BIBLE[b]||[]).forEach((chapter,index)=>{
+        for(const [verse,text] of chapter||[]){
+          const lower=String(text).toLowerCase();
+          if(!words.every(word=>lower.includes(word)))continue;
+          total++;
+          per[b]=(per[b]||0)+1;
+          if(out.length<300)out.push([b,index+1,verse,text]);
+        }
+      });
+    }
+    return {out,per,total};
+  }
+  function find(WS){
+    let words=WS.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const R={all:[0,65],ot:[0,38],nt:[39,65],book:[WS.book,WS.book]}[WS.scope]||[0,65];
+    let result=runSearch(words,R),replaced=false,guesses=[],sims=[];
+    if(!result.total){
+      const stems=words.map(stemW);
+      if(stems.join(' ')!==words.join(' ')){
+        const retry=runSearch(stems,R);
+        if(retry.total){result=retry;words=stems;replaced=true;}
+      }
+      if(!result.total){
+        guesses=guessVerses(WS.q,R);
+        if(!guesses.length||words.length<=2){
+          sims=similarWords(words.filter(w=>!runSearch([stemW(w)],[0,65]).total));
+        }
+      }
+    }
+    return {...result,words,replaced,guesses,sims};
+  }
+  return {runSearch,guessVerses,similarWords,find};
+}
+// END generated src/search/search.js
+// BEGIN generated src/search/search-results.js
+// 결과 HTML만 구성한다. 화면 열기·닫기와 클릭 처리는 앱이 담당한다.
+function createSearchResults({BOOKS,WS,HUB,esc,reference}){
+  const {parseRef,refLike,VOICE_ALIASES}=reference;
+  const {norm}=BLSearchText;
+  function scopeHTML(){
+    const en=HUB.en, chip=(k,n)=>`<button data-scope="${k}" class="${WS.scope===k?'on':''}">${n}</button>`;
+    const opt=(b,i)=>`<option value="${i}" ${WS.scope==='book'&&WS.book===i?'selected':''}>${esc(b.ko)}</option>`;
+    return `<div class="srchips">${chip('all',en?'All':'전체')}${chip('ot',en?'Old Testament':'구약')}${chip('nt',en?'New Testament':'신약')}
+    <select id="srBook" class="${WS.scope==='book'?'on':''}"><option value="-1">${en?'📚 By book ▾':'📚 책별 ▾'}</option><optgroup label="${en?'Old Testament':'구약'}">${BOOKS.slice(0,39).map(opt).join('')}</optgroup><optgroup label="${en?'New Testament':'신약'}">${BOOKS.slice(39).map((b,i)=>opt(b,i+39)).join('')}</optgroup></select></div>`;
+  }
+  function render({out,per,total,words,replaced,guesses,sims}){
+    const en=HUB.en;
+    const guessNote=replaced?(en?`🤖 Showing results for “${words.join(' ')}”`:`🤖 “${words.join(' ')}”(으)로 찾았어요`):'';
+    const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+    const hl=t=>esc(String(t)).replace(re,'<mark>$1</mark>');
+    const ref=refLike(WS.q)?null:parseRef(WS.q);
+    const where={all:en?'whole Bible':'성경 전체',ot:en?'Old Testament':'구약',nt:en?'New Testament':'신약',book:BOOKS[WS.book].ko}[WS.scope];
+    let h=scopeHTML();
+    if(ref && norm(WS.q).length>1 && VOICE_ALIASES.some(([a,i])=>i===ref.b&&norm(WS.q).includes(a)&&a.length>1)) h+=`<button class="srref" data-sref>📖 ${esc(BOOKS[ref.b].ko)} ${en?'open':'열기'} ›</button>`;
+    h+=`<h4>“${esc(WS.q)}” · ${esc(where)} · ${en?`${total.toLocaleString()} verse${total===1?'':'s'}`:`${total.toLocaleString()}절`}${total>300?(en?' (showing first 300)':' (처음 300절만 보여요)'):''}</h4>`;
+    const bk=Object.keys(per).map(Number);
+    if(WS.scope!=='book' && bk.length>1) h+=`<div class="srper">${bk.map(b=>`<button data-sbook="${b}">${esc(BOOKS[b].ko)} <i>${per[b]}</i></button>`).join('')}</div>`;
+    if(guessNote) h+=`<p class="srguess">${esc(guessNote)}</p>`;
+    if(!total && guesses.length){
+      h+=`<h4>🤖 ${en?'Closest verses (best guess)':'비슷한 구절 (추측)'} · ${guesses.length}</h4><div class="srlist" data-noi18n>${guesses.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${esc(String(t))}</div>`).join('')}</div>`; }
+    if(!total && sims.length) h+=`<p class="srguess">🤖 ${en?'Did you mean':'혹시 이 낱말인가요?'} ${sims.map(w=>`<button class="srsim" data-sq="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>`;
+    if(!total && !guesses.length && !sims.length) h+=`<p class="srnone">${en?'No verses found. Try another word, fewer words, or a wider range.':'찾은 구절이 없어요. 다른 낱말이나 더 짧게, 또는 범위를 넓혀 보세요.'}</p>`;
+    h+=`<div class="srlist" data-noi18n>${out.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${hl(t)}</div>`).join('')}</div>`;
+    return h;
+  }
+  return {scopeHTML,render};
+}
+// END generated src/search/search-results.js
+// BEGIN generated src/search/voice-search.js
+// 두 음성 입력 경로의 인식 후보 선택, 종료, 오류 처리. 마이크 권한 및 입력 언어 정책은 기존과 같다.
+function createVoiceSearch(deps){
+  const {HUB,BOOKS,WS,$,SR,DESK,toast,refModeUpd,findGo,runSearch,pickRef,
+    stopDictation,stopPlayback,recStop,TT,esc,unitOf,closeModals,openChapter,openPicker,wordSearch}=deps;
+  const {cleanQ}=BLSearchText;
+  const micErrHTML=HUB.micErrHTML;
+  let wsRec=null;
+  function wsMicStop(){ if(wsRec){ try{wsRec.abort();}catch(e){} wsRec=null; } $('#refMic').classList.remove('on'); const i=$('#refInput'); if(i&&i.dataset.ph){ i.placeholder=i.dataset.ph; } }
+  const micBox=k=>{ const h=micErrHTML(k); if(h) $('#pickBody').innerHTML=`<p class="srnone micerr">${h}</p>`; return !!h; };
+  async function wsMic(auto){
+    if(wsRec){ wsMicStop(); return; }
+    if(!SR){ if(auto) return; toast(HUB.en?'This browser does not support voice input — type it instead':'이 브라우저는 음성 인식을 지원하지 않아요. 글로 적어 주세요'); return; }
+    HUB.mic.off(); stopListen();
+    if(DESK){ try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
+      catch(err){ micBox(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; } }
+    if(auto && $('#picker').classList.contains('hidden')) return;
+    const inp=$('#refInput'); if(!inp.dataset.ph) inp.dataset.ph=inp.placeholder; const ph=inp.dataset.ph; inp.value=''; inp.placeholder=HUB.en?'Listening… speak now':'듣는 중… 말해 주세요';
+    wsRec=new SR(); wsRec.lang=HUB.en?'en-US':'ko-KR'; wsRec.interimResults=true; wsRec.maxAlternatives=5;
+    let last=null;   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나도, 마지막으로 들은 말로 찾아요
+    const fin=alts=>{ const t=bestAlt(alts); wsMicStop(); inp.placeholder=ph; inp.value=t; findGo(t); };
+    wsRec.onresult=e=>{ const r=e.results[e.results.length-1]; if(!r||!r[0]) return; inp.value=r[0].transcript; refModeUpd(); last=[...r].map(x=>x.transcript); if(r.isFinal) fin(last); };
+    wsRec.onerror=e=>{ wsMicStop(); inp.placeholder=ph; const k=e.error==='service-not-allowed'?'not-allowed':e.error;
+      if(k==='aborted') return; if((k==='no-speech'&&DESK)||['not-allowed','network','audio-capture'].includes(k)){ micBox(k); return; }
+      if(k==='no-speech'&&auto) return;     // 저절로 켠 마이크: 말이 없으면 조용히 꺼져요 (글로 적어도 돼요)
+      toast(k==='no-speech'?(HUB.en?'I didn’t hear anything — tap 🎤 and try again':'아무 말도 들리지 않았어요. 🎤를 다시 눌러 주세요'):(HUB.en?'Voice input error':'음성 인식 오류')); };
+    wsRec.onend=()=>{ if(!wsRec) return; if(last&&last[0]&&last[0].trim()) fin(last); else { wsMicStop(); inp.placeholder=ph; } };
+    try{ wsRec.start(); $('#refMic').classList.add('on'); }catch(err){ wsMicStop(); inp.placeholder=ph; }
+  }
+  function bestAlt(alts){           // 들은 후보 중: 구절 주소 → 본문에 실제로 있는 낱말 → 첫 후보
+    const r=pickRef(alts); if(r&&r.ok) return r.t;
+    if(deps.currentBible()){ let best=null, bn=0; for(const t of alts){ const q=cleanQ(t); if(!q) continue; const n=runSearch(q.toLowerCase().split(/\s+/).filter(Boolean),[0,65]).total; if(n>bn){ bn=n; best=t; } } if(best) return best; }
+    return r?r.t:alts[0];
+  }
+  let srec=null;
+  function stopListen(){ if(srec){try{srec.abort();}catch(e){} srec=null;} $('#pulse').classList.remove('on'); }
+  async function listen(){
+    if(deps.recording()) await recStop();
+    stopDictation(); stopPlayback();
+    $('#voice').classList.remove('hidden');
+    const vt=$('#vText');
+    if(!SR){ vt.innerHTML='이 브라우저는 음성 인식을 지원하지 않아요<small>제목을 눌러 직접 입력해 주세요</small>'; return; }
+    if(!deps.currentBible()){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
+    stopListen();
+    vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
+    HUB.mic.off();
+    if(DESK){   // 컴퓨터: 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요
+      try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
+      catch(err){ vt.innerHTML=micErrHTML(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; }
+      if(!$('#voice').classList.contains('hidden')) vt.innerHTML=TT('찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>','Say the passage to find<small>e.g. "John 3:16", "Psalm 23"</small>'); else return;
+    }
+    srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
+    let done=false, last=null; const t0=Date.now();
+    const fin=alts=>{
+        done=true;
+        const r=pickRef(alts);
+        { if(r){ vt.innerHTML=`${esc(BOOKS[r.b].ko)} ${r.c}${unitOf(r.b)}${r.v?' '+r.v+'절':''}<small>여는 중…</small>`; setTimeout(()=>{closeModals();openChapter(r.b,r.c,r.v);},350); return; } }
+        const said=cleanQ(bestAlt(alts)); if(said){ $('#voice').classList.add('hidden'); stopListen(); openPicker(); $('#refInput').value=said; refModeUpd(); WS.q=said; WS.scope='all'; wordSearch(); return; }
+        vt.innerHTML=`"${esc(alts[0])}"<small>성경 구절로 알아듣지 못했어요. 다시 말해 주세요.</small>`;
+    };
+    srec.onresult=e=>{
+      const res=e.results[e.results.length-1]; if(!res||!res[0]) return;
+      vt.innerHTML=esc(res[0].transcript)+'<small>듣는 중…</small>'; last=[...res].map(x=>x.transcript);
+      if(res.isFinal) fin(last);   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나면 아래 onend에서 마지막으로 들은 말로 찾아요
+    };
+    srec.onerror=e=>{ done=true; $('#pulse').classList.remove('on');
+      vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network' ? micErrHTML(e.error)
+        : e.error==='no-speech' ? (DESK ? micErrHTML('no-speech') : '아무 말도 들리지 않았어요<small>"다시 말하기"를 눌러 주세요</small>')
+        : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
+    srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done&&last&&last[0]&&last[0].trim()){ fin(last); return; } if(!done) vt.innerHTML = DESK&&Date.now()-t0<1500 ? micErrHTML('audio-capture') : '잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
+    try{ srec.start(); $('#pulse').classList.add('on'); }catch(err){ vt.innerHTML='음성 인식을 시작하지 못했어요<small>'+esc(err.message)+'</small>'; }
+  }
+  return {wsMic,wsMicStop,stopListen,listen,bestAlt,active:()=>!!wsRec};
+}
+// END generated src/search/voice-search.js
 window.HUB = {
-  version:'2.3.249',
+  writeBatch:BLRestore.batch,
+  version:'2.3.250',
   cur:null, pos:{},
   mic:{ s:null, t:null, busy:false,
     async get(){ clearTimeout(this.t); this.busy=true;
@@ -1798,7 +2572,7 @@ HUB.verNewer = (a,b) => { const x=String(a).split('.').map(Number), y=String(b).
 HUB.checkUpdate = async () => { const r = await fetch('version.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(r.status); const v = await r.json(); HUB.latest = v; return v; };
 HUB.applyUpdate = async () => {
   try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); } catch(e){}
-  try { for(const k of await caches.keys()) if(k!=='basic-life-fonts') await caches.delete(k); } catch(e){}
+  try { for(const k of await caches.keys()) if(/^basic-life-v\d+$/.test(k) && k!=='basic-life-v3') await caches.delete(k); } catch(e){}
   location.reload();
 };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
@@ -2405,6 +3179,7 @@ HUB.t = (s, kind) => {
   </section>
   <section id="vHym" class="hidden" data-noi18n></section>
   <section id="vSet" class="hidden">
+    <button type="button" class="big ghost" data-workspace data-noi18n>새 화면</button>
     <div class="card">
       <h3>번역본</h3>
       <div id="trList"></div>
@@ -2591,11 +3366,9 @@ const MENU = [['word','말씀'],['prayer','기도'],['fellow','교제'],['witnes
 
 /* ========= 유틸 ========= */
 const $ = (s,el=document) => el.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = BLCommon.noteText;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const pad = n => String(n).padStart(2,'0');
-const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const today = () => ymd(new Date());
+const {pad, ymd, today} = BLCommon;
 const addDays = (s,n) => { const d = new Date(s+'T00:00'); d.setDate(d.getDate()+n); return ymd(d); };
 const WD = HUB.en ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : '일월화수목금토';
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2609,19 +3382,13 @@ const label = r => CATS[r.cat].name + (r.sub ? ' · '+subName(r.cat,r.sub) : '')
 const isPrayList = r => r.cat==='prayer' && !['praise','confess','thanks'].includes(r.sub);
 function toast(m){ const t=$('#toast'); t.textContent=m; t.style.opacity=1; clearTimeout(t._h); t._h=setTimeout(()=>t.style.opacity=0, 2200); }
 function download(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); }
-const blobToDataURL = b => new Promise(r => { const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
+
 
 /* ========= 저장소 (IndexedDB) ========= */
 let DB;
-function openDB(){ return new Promise((res,rej)=>{ const q=indexedDB.open('basic-note',2);
-  q.onupgradeneeded=()=>{ const d=q.result; for(const n of ['records','audios','photos']) if(!d.objectStoreNames.contains(n)) d.createObjectStore(n,{keyPath:'id'}); };
-  q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
-const store = (n,m='readonly') => DB.transaction(n,m).objectStore(n);
-const req = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
-const put = (s,v) => req(store(s,'readwrite').put(v));
-const get = (s,id) => req(store(s).get(id));
-const del = (s,id) => req(store(s,'readwrite').delete(id));
-const all = s => req(store(s).getAll());
+const {store,req,put,get,del,all} = BLStorage.notes(
+  () => DB, HUB, () => toast('저장하지 못했어요. 저장 공간을 확인해 주세요.')
+);
 
 let RECS = [];
 async function saveRec(r){ r.updated=Date.now(); await put('records', r); const i=RECS.findIndex(x=>x.id===r.id); if(i<0) RECS.push(r); else RECS[i]=r; }
@@ -3117,6 +3884,7 @@ async function calRec(d){
     if(blob.size){ const a={id:uid(),rid:'cal:'+d,blob,mime:blob.type,dur:Math.round((Date.now()-t0)/1000),created:Date.now(),label:''}; await put('audios',a); const m=calMemo(d); m.a.push(a.id); calPut(d,m); }
     calRender(); };
   mr.start(1000); CREC={mr,d,t0,timer:setInterval(()=>{ const b=$('#calRecBtn'); if(b) b.textContent=`■ ${HUB.en?'Stop':'정지'} ${fmtDur(Math.floor((Date.now()-t0)/1000))}`; },500)}; calRender(); }
+// BEGIN generated src/meditation/handwriting.js
 /* 🖊 손글씨: 화면 위에 그리는 칸을 띄워 PNG로 저장 (사진 저장소에 넣어 백업에도 들어가요) */
 function calDraw(d){ const en=HUB.en, o=document.createElement('div'); o.id='calDraw'; o.setAttribute('data-noi18n','');
   o.innerHTML=`<div class="cdbox"><div class="cdt">${['#1d2433','#1f5fa8','#c8372d','#2e7d32'].map((c,i)=>`<button class="pc${i?'':' on'}" data-c="${c}" style="background:${c}"></button>`).join('')}<button class="pw on" data-w="3">${en?'Fine':'가늘게'}</button><button class="pw" data-w="7">${en?'Bold':'굵게'}</button><button class="pe" data-e>${en?'Eraser':'지우개'}</button><button class="pclr" data-clr>${en?'Clear':'모두 지우기'}</button></div>
@@ -3136,14 +3904,16 @@ function calDraw(d){ const en=HUB.en, o=document.createElement('div'); o.id='cal
     else if(b.hasAttribute('data-cancel')) o.remove();
     else if(b.hasAttribute('data-save')){ if(!drew){ o.remove(); return; } const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
       const ph={id:uid(),rid:'cal:'+d,blob,mime:'image/png',created:Date.now()}; await put('photos',ph); const m=calMemo(d); m.h.push(ph.id); calPut(d,m); o.remove(); calRender(); toast(en?'Handwriting saved':'손글씨를 저장했어요'); } }); }
+// END generated src/meditation/handwriting.js
+
 /* 백업 · 가져오기 */
 async function calExport(){ return calM(); }
-async function calImport(data, AUD, PH){ const L=calM(); let n=0;
+async function calImport(data, AUD, PH, put, save){ const L=calM(); let n=0;
   for(const [d,m] of Object.entries(data||{})){ const loc=L[d]; if(loc&&(loc.u||0)>=(m.u||0)) continue;
     if(!m.del){ for(const id of m.a||[]) if(AUD.has(id)&&!(await get('audios',id))){ const {data:x,...rest}=AUD.get(id); await put('audios',{...rest,blob:await (await fetch(x)).blob()}); }
       for(const id of m.h||[]) if(PH.has(id)&&!(await get('photos',id))){ const {data:x,...rest}=PH.get(id); await put('photos',{...rest,blob:await (await fetch(x)).blob()}); } }
     L[d]=m; n++; }
-  if(n) calSave(); return n; }
+  if(n) save('bn-calmemo',L); return n; }
 /* 🕊 나의 약속의 말씀 — 시작 화면(로고 위)에 보여요 */
 function prm(){ try{ return JSON.parse(localStorage.getItem('hub-promise')||'null')||{}; }catch(e){ return {}; } }
 function spOn(){ try{ return localStorage.getItem('hub-splash')!=='0'; }catch(e){ return true; } }
@@ -3249,11 +4019,11 @@ function gpAct(a,v){ const G=gpAll(), p=gpCur(G), en=HUB.en;
   if(a==='gphalf'){ try{ localStorage.setItem('bn-gp-half',v); }catch(e){} gpRender(); return; }
   if(a==='gpprint'){ if(v==='pick'){ GPV.pr=!GPV.pr; gpRender(); return; } GPV.pr=false; gpRender(); gpPrint(p,v||'both'); return; }
 }
-function gpImport(d){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); let n=0;
+function gpImport(d,save){ if(!d||!Array.isArray(d.list)) return 0; const G=gpAll(); let n=0;
   for(const [id,t] of Object.entries(d.del||{})) if(!(G.del[id]>=t)) G.del[id]=t;
   for(const q of d.list){ if(!q||!q.id) continue; const i=G.list.findIndex(x=>x.id===q.id); if(i>=0&&(G.list[i].u||0)>=(q.u||0)) continue; if(i>=0) G.list[i]=q; else G.list.push(q); n++; }
   G.list=G.list.filter(x=>!(G.del[x.id]>=(x.u||0))); if(!gpCur(G)&&G.list[0]) G.cur=G.list[0].id; if(!G.list.some(x=>x.id===G.cur)) G.cur=G.list[0]?G.list[0].id:null;
-  gpSave(G); return n; }
+  save('bn-gp',G); return n; }
 /* 🖨 A4 가로 한 장: 왼쪽 OAT · 오른쪽 Training Objective (종이 양식과 같은 모양) */
 function gpForms(p,pad){ const en=HUB.en, O=p.oat||{}, R=O.r||{}, T=p.to||{}, V=gpVerse(T.verse);
   const br=s=>esc(s||'').replace(/\n/g,'<br>');
@@ -3281,7 +4051,7 @@ function lastPrayerHTML(){
 function renderToday(){
   const d=S.date, isToday=d===today(), ym=d.slice(0,7);
   const ph = planHTML(d);
-  let h = greetHTML(d) + qtBarHTML(d) + libBarHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
+  let h = greetHTML(d) + '<button type="button" class="big ghost" data-workspace data-noi18n>새 화면</button>' + qtBarHTML(d) + libBarHTML(d) + gpCardHTML() + memoDayHTML(d) + (ph ? `<div style="--c:${CATS.word.color};margin:0 0 14px">${ph}</div>` : '') + lastPrayerHTML() + backupBannerHTML();
   h += `<div class="card hero"><div class="row between"><div class="row" style="gap:10px"><span class="hfire">🔥</span><div><div class="big">${streak()}일</div>
     <div class="small mut">말씀과 기도를 함께 지킨 연속 일수</div></div></div>
     <div class="small mut right" data-noi18n>${HUB.en?`${MON_EN[+ym.slice(5)-1]} ${ym.slice(0,4)}<br>entries`:`${+ym.slice(0,4)}년 ${+ym.slice(5)}월<br>기록 수`}</div></div>
@@ -3407,7 +4177,7 @@ function mnGoalEdit(id){ const M=mnAll(), en=HUB.en, g=id?mnGoalList(M).find(x=>
   setTimeout(()=>{ const n=$('#sgN'); if(n&&!g) n.focus(); },80); }
 /* 🔁 고정 지출 · 수입 자동 기록: 매달 정한 날(1–31일 · 말일)이 오면 그 기록을 저절로 적어요 (월세 · 통신비 · 보험 · 급여 · 십일조 등)
    M.rec=[{id,t,a,c,p,m,day,s(시작일),on,g,u}] · 만든 기록 id = r_<고정id>_<YYYY-MM> — 지운 기록은 다시 만들지 않아요(M.del) */
-const p2=n=>String(n).padStart(2,'0');
+const p2 = BLCommon.pad;
 const mnRecList=M=>(M.rec||[]).filter(r=>!M.del[r.id]);
 function mnRecDue(r,y,m){ const dim=new Date(y,m,0).getDate(); return `${y}-${p2(m)}-${p2(Math.min(r.day==='L'?dim:(+r.day||1),dim))}`; }
 function mnRecNext(r){ const t=today(), M=mnAll(); let [y,m]=(r.s>t?r.s:t).slice(0,7).split('-').map(Number);
@@ -3417,7 +4187,7 @@ function mnRecRun(){ const M=mnAll(), t=today(), have=new Set(M.tx.map(x=>x.id))
     for(let k=0;k<60&&(y<ty||(y===ty&&m<=tm));k++){ const d=mnRecDue(r,y,m), id=`r_${r.id}_${y}-${p2(m)}`;
       if(d>=r.s&&d<=t&&!have.has(id)&&!M.del[id]){ const x={id,t:r.t,d,a:+r.a,c:r.c,p:r.p||'',m:r.m||'',r:r.id,u:Date.now()}; if(r.g&&r.t==='out'&&r.c===MN_SAVE) x.g=r.g; M.tx.push(x); have.add(id); n++; }
       m++; if(m>12){m=1;y++;} } }
-  if(n) mnSave(M); return n; }
+  if(n) save('bn-money',M); return n; }
 setTimeout(()=>{ try{ const n=mnRecRun(); if(n){ toast(HUB.en?`🔁 Recorded ${n} recurring entr${n>1?'ies':'y'} in 💰 Finances`:`🔁 고정 지출 · 수입 ${n}건을 💰 재정에 자동으로 적었어요`,3000); if(S.tab==='money') renderMoney(); } }catch(e){} },1500);   // 앱을 열면(재정 화면이 아니어도) 지난 고정 기록을 채워요 — 달력에도 보이게
 const mnDayLab=(d,en)=>d==='L'?(en?'last day':'말일'):(en?`day ${d}`:`${d}일`);
 function mnRecHTML(M){ const en=HUB.en, L=mnRecList(M).sort((a,b)=>(a.t===b.t?0:a.t==='in'?-1:1)||((a.day==='L'?32:+a.day)-(b.day==='L'?32:+b.day)));
@@ -3604,7 +4374,7 @@ function mnCsv(all){ const M=mnAll(), en=HUB.en, ym=mnYM(), L=M.tx.filter(x=>all
   const head=en?['Date','Type','Category','Amount','Paid with','Note']:['날짜','구분','분류','금액','결제','메모'];
   const rows=L.map(x=>{ const c=mnCatOf(M,x.t,x.c), p=MN_PAY.find(z=>z[0]===x.p); return [x.d,x.t==='in'?(en?'Income':'수입'):(en?'Spending':'지출'),mnCatName(c),(x.t==='in'?1:-1)*(+x.a||0),p?(en?p[2]:p[1]):'',x.m||''].map(q).join(','); });
   download(`${en?'finances':'재정'}-${all?'all':ym}.csv`,new Blob(['\ufeff'+[head.join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'})); }
-async function mnImport(d,PH){ if(!d||!Array.isArray(d.tx)) return 0; const M=mnAll(); let n=0;
+async function mnImport(d,PH,put,save){ if(!d||!Array.isArray(d.tx)) return 0; const M=mnAll(); let n=0;
   if(PH) for(const x of d.tx) for(const id of (x&&x.ph)||[]) if(PH.has(id)&&!(await get('photos',id).catch(()=>null))){ const {data:q,...rest}=PH.get(id); await put('photos',{...rest,blob:await (await fetch(q)).blob()}); } Object.assign(M.del,d.del||{});
   for(const x of d.tx){ if(!x||!x.id||M.del[x.id]) continue; const i=M.tx.findIndex(z=>z.id===x.id); if(i<0){ M.tx.push(x); n++; } else if((x.u||0)>(M.tx[i].u||0)){ M.tx[i]=x; n++; } }
   M.tx=M.tx.filter(x=>!M.del[x.id]); if(!M.budget&&d.budget) M.budget=d.budget; if(M.cur==null&&d.cur!=null) M.cur=d.cur;
@@ -3909,6 +4679,7 @@ async function renderClips(){
   if(box.isConnected) box.innerHTML = rows.join('');
 }
 
+// BEGIN generated src/meditation/audio.js
 /* ========= 녹음 ========= */
 let REC = null;
 function pickMime(){ for(const m of ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']) if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ''; }
@@ -3940,6 +4711,7 @@ function updRecBtn(){
   else { b.textContent='● 녹음'; b.classList.remove('on'); }
 }
 async function stopRec(){ if(!REC) return; const R=REC; clearInterval(R.timer); R.mr.stop(); await R.done; REC=null; updRecBtn(); }
+// END generated src/meditation/audio.js
 
 /* ========= 말로 입력 (음성 받아쓰기) ========= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -4928,18 +5700,9 @@ function showUpdBar(){
   bar.innerHTML=`<div class="ub"><span>🎉 새 버전 <b>${esc(L.version)}</b>이 나왔어요</span><button data-a="doupdate">업데이트</button><button class="x" data-a="updhide" aria-label="닫기">✕</button></div>`;
   bar.classList.remove('hidden');
 }
-async function buildBackup(){
-  const auds = await all('audios'), phs = await all('photos'), out = {app:'basic-note', version:3, exported:new Date().toISOString(), records:RECS, audios:[], photos:[], deleted:getTombs()};
-  for(const a of auds){ const {blob, ...rest}=a; out.audios.push({...rest, data: await blobToDataURL(blob)}); }
-  for(const ph of phs){ const {blob, ...rest}=ph; out.photos.push({...rest, data: await blobToDataURL(blob)}); }
-  if(HUB.bible) out.bible = await HUB.bible.exportData();
-  if(HUB.memo) out.memo = HUB.memo.exportData();
-  out.cal = await calExport();
-  out.gp = gpAll();
-  out.money = mnAll();
-  out.profile = {name: HUB.name(), logo: HUB.logo()};
-  return JSON.stringify(out);
-}
+const buildBackup = BLBackup.create({
+  HUB, all, records: () => RECS, getTombs, calExport, gpAll, mnAll
+});
 async function exportJSON(){
   toast('백업 파일을 만드는 중…');
   const data = BK_READY && Date.now()-BK_AT < 180000 ? await BK_READY.text() : await buildBackup();
@@ -5005,57 +5768,20 @@ async function shareBackup(){
 /* 지운 기록 표시: 다른 기기 백업을 가져올 때 지운 기록이 되살아나지 않도록 */
 function getTombs(){ try { return JSON.parse(localStorage.getItem('bn-deleted')||'{}'); } catch(e){ return {}; } }
 function addTomb(id){ const t=getTombs(); t[id]=Date.now(); localStorage.setItem('bn-deleted', JSON.stringify(t)); }
-async function dropRecord(r){
-  for(const id of r.audios||[]) await del('audios', id);
-  for(const id of r.photos||[]) await del('photos', id);
-  await del('records', r.id);
-}
-async function importJSON(file){
-  let data;
-  try { data = JSON.parse(await file.text()); if(data.app!=='basic-note' || !Array.isArray(data.records)) throw 0; }
-  catch(e){ toast('베이식 Life 백업 파일이 아니에요'); return; }
-  try {
-    toast('가져오는 중…');
-    // 1) 지운 기록 표시 합치기 (더 늦게 지운 시각을 남김)
-    const tombs = getTombs();
-    for(const [id,t] of Object.entries(data.deleted||{})) if(!tombs[id] || tombs[id] < t) tombs[id] = t;
-    localStorage.setItem('bn-deleted', JSON.stringify(tombs));
-    // 2) 이 기기에 있지만 다른 기기에서 그 뒤에 지운 기록은 지우기
-    let removed = 0;
-    for(const r of [...RECS]) if(tombs[r.id] && tombs[r.id] >= (r.updated||0)){ await dropRecord(r); removed++; }
-    RECS = await all('records');
-    // 3) 기록마다 더 최근에 고친 쪽을 남기기
-    const AUD = new Map((data.audios||[]).map(a => [a.id, a])), PH = new Map((data.photos||[]).map(p => [p.id, p]));
-    let added = 0, updated = 0, kept = 0;
-    for(const r of data.records){
-      if(tombs[r.id] && tombs[r.id] >= (r.updated||0)) continue;
-      const loc = RECS.find(x => x.id===r.id);
-      if(loc && (loc.updated||0) >= (r.updated||0)){ kept++; continue; }
-      for(const id of r.audios||[]) if(AUD.has(id) && !(await get('audios', id))){ const {data:d, ...rest}=AUD.get(id); await put('audios', {...rest, blob: await (await fetch(d)).blob()}); }
-      for(const id of r.photos||[]) if(PH.has(id) && !(await get('photos', id))){ const {data:d, ...rest}=PH.get(id); await put('photos', {...rest, blob: await (await fetch(d)).blob()}); }
-      if(loc){ // 더 새 기록에서 빠진 녹음 · 사진 정리
-        for(const id of loc.audios||[]) if(!(r.audios||[]).includes(id)) await del('audios', id);
-        for(const id of loc.photos||[]) if(!(r.photos||[]).includes(id)) await del('photos', id);
-      }
-      await put('records', r); loc ? updated++ : added++;
-    }
-    RECS = await all('records');
-    if(data.bible && HUB.bible){ try { await HUB.bible.importData(data.bible); } catch(e){ toast('성경 기록을 가져오지 못했어요: '+e.message); return; } }
-    if(data.memo && HUB.memo) HUB.memo.importData(data.memo);
-    if(data.cal) await calImport(data.cal, AUD, PH);
-    if(data.gp) gpImport(data.gp);
-    if(data.money) await mnImport(data.money, PH);
-    const pf = data.profile || {};
-    if(pf.name && typeof pf.name==='string') HUB.setName(pf.name);
-    if(pf.logo && typeof pf.logo==='string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(pf.logo)) HUB.setLogo(pf.logo);
-    const parts = [`새 기록 ${added}개`, `더 최신으로 바뀐 기록 ${updated}개`];
-    if(kept) parts.push(`이 기기가 더 최신이라 그대로 둔 기록 ${kept}개`);
-    if(removed) parts.push(`다른 기기에서 지운 기록 ${removed}개 정리`);
-    toast(parts.join(' · '));
-    closeSheet();
-    if(data.bible) setTimeout(()=>location.reload(), 2600);
-  } catch(e){ toast('가져오는 중 문제가 생겼어요: '+e.message); }
-}
+const importJSON = createNoteRestore({
+  HUB,toast,all,get,calM,calImport,gpImport,mnImport,closeSheet,
+  database: () => DB,
+  setRecords(records){ RECS = records; },
+  async invalidateBackup(){
+    if(BK_BUSY)await BK_BUSY;
+    BK_READY=null;
+  },
+  prepareCalendar(){
+    const old=CALM;
+    CALM=JSON.parse(localStorage.getItem('bn-calmemo')||'{}');
+    return ()=>{ CALM=old; };
+  }
+});
 function exportTXT(){
   const L=[...RECS].sort((a,b) => b.date.localeCompare(a.date) || a.cat.localeCompare(b.cat));
   let out='베이식 Life 기록\n', cur='';
@@ -5286,6 +6012,12 @@ HUB.paintHead();
 /* 🃏 암송 화면 아랫줄을 누르면: 📜 성경 앱으로, 또는 제자삶 쪽 그 화면으로 */
 document.getElementById('memoNav')?.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; e.stopPropagation(); const v=b.dataset.v;
   if(v==='bible'){ HUB.showApp('bible'); return; } HUB.showApp('note'); if(v==='wheel'){ wheelPop(); return; } S.tab=v; S.q=''; window.scrollTo(0,0); render(); });
+// BEGIN integrated notes
+HUB.previewAudio=async id=>(await get('audios',id)).blob;
+HUB.previewNotes=()=>RECS.filter(r=>['word','prayer'].includes(r.cat)).map(r=>({
+  label:r.date+' · '+(r.cat==='word'?'말씀':'기도'),text:Object.values(r.f||{}).join(' '),ids:r.audios,audio:r.audios?.length||0
+}));
+// END integrated notes
 HUB.note = {
   refresh(){ if(DB && $('#sheet').classList.contains('hidden')) render(); },
   openSettings(){ openSettings(); },
@@ -5312,7 +6044,12 @@ HUB.note = {
 
 /* ========= 시작 ========= */
 (async () => {
-  try { DB = await openDB(); RECS = await all('records'); }
+  try {
+    const db=await BLRestore.ready;
+    RECS=await req(db.transaction('records').objectStore('records').getAll());
+    DB=db;
+    try{if(sessionStorage.getItem('bl-recovered')){sessionStorage.removeItem('bl-recovered');toast('중단된 복원을 취소하고 이전 자료를 복구했어요.')}}catch(_){}
+  }
   catch(e){ $('#main').innerHTML='<p style="padding:20px">저장소를 열 수 없어요. 시크릿 모드가 아닌 일반 창에서 열어 주세요.</p>'; return; }
   render();
   if(navigator.onLine && location.protocol!=='file:') setTimeout(() => HUB.checkUpdate().then(showUpdBar).catch(()=>{}), 2500);
@@ -5353,12 +6090,13 @@ const BOOK_TABLE = [
 ["요한삼서","요삼","3 Jn","3John",1,"요한3서"],["유다서","유","Jude","Jude",1,"유다"],["요한계시록","계","Rev","Revelation",22,"계시록"]
 ];
 const BOOKS = BOOK_TABLE.map(([ko,ab,en,eng,n,al])=>({ko,ab,en,eng,n,al:al?al.split(' '):[]}));
-const norm = s => String(s).replace(/[\s.·_\-]/g,'').toLowerCase();
+const {norm,cleanQ}=BLSearchText;
 const BASE_ALIAS = new Map();
 BOOKS.forEach((b,i)=>[b.ko,b.ab,b.en,b.eng,...b.al].forEach(a=>{const k=norm(a);if(k&&!BASE_ALIAS.has(k))BASE_ALIAS.set(k,i);}));
 const EN2IDX = {}; BOOKS.forEach((b,i)=>EN2IDX[b.en]=i);
 const unitOf = b => HUB.en ? '' : (b===18 ? '편' : '장');
 
+// BEGIN generated src/reader/import.js
 /* ───────── txt 파일 해석 ───────── */
 function decodeBuffer(buf){
   const u8 = new Uint8Array(buf);
@@ -5575,121 +6313,15 @@ function parseTabbed(text){                 // 책 [탭] 장 [탭] 절 [탭] 본
     B.put(b,+c[1],+vm[1],t,h,vm[2]?+vm[2]:0); ok++; }
   return ok>1000?B.done('txt',''):null;
 }
+// END generated src/reader/import.js
 
 /* ───────── 말한 구절 해석 ───────── */
-const VOICE_ALIASES = [];
-BOOKS.forEach((b,i)=>[b.kr||b.ko,b.ab,...b.al].forEach(a=>{ if(/[가-힣]/.test(a)) VOICE_ALIASES.push([norm(a),i]); }));
-// 영어로 적은 주소도 알아듣기 (John 3:16, 1 Cor 13, Psalm 23 …)
-BOOKS.forEach((b,i)=>[b.en,b.eng,HUB.BOOK_EN&&HUB.BOOK_EN[i]].forEach(a=>{ if(a && norm(a).length>1) VOICE_ALIASES.push([norm(a),i]); }));
-[['psalm',18],['songofsongs',21],['song',21],['jn',42],['jhn',42],['mt',39],['matt',39],['mk',40],['lk',41],['rom',44],['rev',65],['phil',49]].forEach(x=>VOICE_ALIASES.push(x));
+const currentBible=()=>BIBLE;
+const reference=createReferenceSearch(BOOKS,HUB.BOOK_EN,currentBible);
+const {parseRef,refLike,pickRef}=reference;
 // 영어 모드: 화면에 보이는 책 이름을 영어로 (찾기용 한글 이름은 그대로 둠)
 if(HUB.en){ BOOKS.forEach((b,i)=>{ b.kr=b.ko; b.ko=HUB.BOOK_EN[i]; });
   document.querySelectorAll('.rdprev').forEach(e=>e.innerHTML='<p><sup>1</sup>Yahweh is my shepherd: I shall lack nothing.</p><p><sup>2</sup>He makes me lie down in green pastures. He leads me beside still waters.</p><p><sup>3</sup>He restores my soul. He guides me in the paths of righteousness for his name’s sake.</p>'); }
-VOICE_ALIASES.sort((a,b)=>b[0].length-a[0].length);
-const SINO = /[영공일이삼사오육륙칠팔구십백]+/g;
-function sino(s){
-  const d={영:0,공:0,일:1,이:2,삼:3,사:4,오:5,육:6,륙:6,칠:7,팔:8,구:9};
-  let tot=0,cur=0;
-  for(const ch of s){ if(ch in d) cur=d[ch]; else if(ch==='십'){tot+=(cur||1)*10;cur=0;} else if(ch==='백'){tot+=(cur||1)*100;cur=0;} }
-  return tot+cur;
-}
-/* 소리가 비슷한 말도 알아듣기: 한글을 자모로 나눠 비교해요 (ㅂ/ㅍ, ㅐ/ㅔ, 받침 흐림은 조금만 다르게 봐요) */
-function jamo(t){ let o=''; for(const ch of t){ const c=ch.charCodeAt(0)-0xAC00;
-  if(c>=0&&c<11172){ o+=String.fromCharCode(0x1100+Math.floor(c/588),0x1161+Math.floor(c%588/28)); const j=c%28; if(j) o+=String.fromCharCode(0x11A7+j); } else o+=ch; } return o; }
-const JG=(()=>{ const g={}; let n=1;
-  [[0,1,15],[3,4,16],[7,8,17],[9,10],[12,13,14],[11,18],[2,5]].forEach(x=>{x.forEach(k=>g[0x1100+k]=n);n++;});
-  [[1,3,5,7,10,11,15],[4,8],[6,12],[13,18],[19,20],[0,2]].forEach(x=>{x.forEach(k=>g[0x1161+k]=n);n++;});
-  return g; })();
-const jFin=c=>c>=0x11A8&&c<=0x11C2, jSoft=c=>jFin(c)||c===0x110B;
-function jdist(a,b){            // 자모 편집 거리 (비슷한 소리는 싸게)
-  const A=[...a].map(x=>x.charCodeAt(0)), B=[...b].map(x=>x.charCodeAt(0)), m=A.length, n=B.length;
-  let prev=new Array(n+1), cur=new Array(n+1); prev[0]=0;
-  for(let j=1;j<=n;j++) prev[j]=prev[j-1]+(jSoft(B[j-1])?0.5:1);
-  for(let i=1;i<=m;i++){ const x=A[i-1], dx=jSoft(x)?0.5:1; cur[0]=prev[0]+dx;
-    for(let j=1;j<=n;j++){ const y=B[j-1];
-      const sub= x===y?0 : (JG[x]&&JG[x]===JG[y])?0.4 : (jFin(x)&&jFin(y))||(jSoft(x)&&jSoft(y))?0.5 : 1;
-      cur[j]=Math.min(prev[j-1]+sub, prev[j]+dx, cur[j-1]+(jSoft(y)?0.5:1)); }
-    [prev,cur]=[cur,prev]; }
-  return prev[n]; }
-// 영어 숫자 말: "three sixteen" → 3 16, "one hundred nineteen" → 119, "first John" → 1 John
-const EN_NUM=(()=>{ const m={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,first:1,second:2,third:3};
-  ['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'].forEach((w,i)=>m[w]=(i+2)*10); return m; })();
-function enNums(t){
-  if(!/[a-z]/i.test(t)) return t;
-  t=String(t).replace(/\bverses?\b/gi,':').replace(/\b(chapter|psalms? number)\b/gi,' ');
-  const out=[]; let cur=null; const flush=()=>{ if(cur!==null){ out.push(String(cur)); cur=null; } };
-  for(const w of t.split(/\s+/)){ const k=w.toLowerCase().replace(/[^a-z]/g,'');
-    if(k==='hundred'){ cur=(cur||1)*100; continue; }
-    if(k==='and'&&cur!==null&&cur>=100&&cur%100===0) continue;
-    if(k in EN_NUM && w.length){ const v=EN_NUM[k];
-      if(cur!==null && ((cur>=20&&cur%10===0&&cur%100!==0&&v<10) || (cur>=100&&cur%100===0&&v<100))) cur+=v; else { flush(); cur=v; } continue; }
-    flush(); out.push(w); }
-  flush(); return out.join(' ');
-}
-function prepRef(raw){
-  let t=enNums(String(raw)).replace(/(\d)\s*[,.]?\s+(\d)/g,'$1:$2');      // "3 16" → 3:16
-  return norm(t).replace(/구절|성경|말씀|열어줘|보여줘|찾아줘|읽어줘|열어|보여|찾아|부터|까지|이요$|요$/g,'')
-    .replace(/^(그|저|음|어)+(?=[가-힣])/,'').replace(/([123])서/g,(m,d)=>['','일','이','삼'][d]+'서');
-}
-const FUZZ_AL=VOICE_ALIASES.filter(([a])=>a.length>=2&&(/[가-힣]/.test(a)?true:a.length>=4)).map(([a,i])=>[a,i,/[가-힣]/.test(a)?jamo(a):a]);
-const NUMAT=/^(\d|[영공일이삼사오육륙칠팔구십백]+(장|편|절|:|$))/;
-function fuzzyBook(s){            // 책 이름이 조금 틀려도 가장 가까운 책으로
-  let best=null;
-  for(let p=s.length;p>=1;p--){
-    if(p<s.length && !NUMAT.test(s.slice(p))) continue;
-    for(let st=0;st<=Math.min(2,p-2);st++){
-      const seg=s.slice(st,p), sj=/[가-힣]/.test(seg)?jamo(seg):seg;
-      for(const [a,i,aj] of FUZZ_AL){
-        if(Math.abs(aj.length-sj.length)>3) continue;
-        const d=jdist(sj,aj), sc=d/aj.length+st*0.05;
-        if(d<=(aj.length<=6?(a===aj?1:0.5):Math.max(1.6,aj.length*0.3)) && sc<=0.3 && (!best||sc<best.sc||(sc===best.sc&&a.length>best.a.length))) best={i,sc,p,a};
-      } }
-  }
-  return best;
-}
-const vCount=(b,c)=>{ const ch=BIBLE&&BIBLE[b]&&BIBLE[b][c-1]; return ch&&ch.length?ch[ch.length-1][0]:0; };
-function fixCV(b,c,v){          // 장 · 절이 없는 번호면 "316" → 3:16 처럼 나눠 보기
-  const n=BOOKS[b].n;
-  if(c>n && v==null){ const d=String(c);
-    for(let k=1;k<d.length;k++){ const c2=+d.slice(0,k), v2=+d.slice(k); if(c2>=1&&c2<=n&&v2>=1&&(!BIBLE||v2<=vCount(b,c2))&&d[k]!=='0') return {c:c2,v:v2,ok:true}; } }
-  const ok=c>=1&&c<=n&&(!v||!BIBLE||v<=vCount(b,c));
-  return {c,v,ok};
-}
-function parseRef(raw){
-  let s = prepRef(raw);
-  let found=null, at=-1, fz=false;
-  for(const [a,i] of VOICE_ALIASES){
-    if(s.startsWith(a)){
-      if(a.length===1 && !/^[\d]/.test(s.slice(1)) && !/^[일이삼사오육칠팔구십백]+(장|편|:)/.test(s.slice(1))) continue;
-      found=[a,i]; at=0; break;
-    }
-  }
-  if(!found){
-    for(const [a,i] of VOICE_ALIASES){
-      if(a.length<2) continue;
-      const p=s.indexOf(a);
-      if(p>=0 && (at<0||p<at)){ found=[a,i]; at=p; }
-    }
-  }
-  let rest;
-  if(found) rest=s.slice(at+found[0].length);
-  else { const g=fuzzyBook(s); if(!g) return null; found=[g.a,g.i]; rest=s.slice(g.p); fz=true; }
-  rest=rest.replace(SINO,m=>String(sino(m)));
-  let c=null,v=null,m;
-  if((m=rest.match(/^(\d+)(?:장|편)(?:(\d+)(?:절|$))?/))){ c=+m[1]; v=m[2]?+m[2]:null; }
-  else if((m=rest.match(/^(\d+)[:.,](\d+)/))){ c=+m[1]; v=+m[2]; }
-  else if((m=rest.match(/\d+/g))){ c=+m[0]; v=m[1]?+m[1]:null; }
-  const f=fixCV(found[1], c||1, v);
-  if(fz && !f.ok) return null;          // 추측한 책에 그 장이 없으면 책이 아니에요
-  return {b:found[1], c:f.c, v:f.v, ok:f.ok, fz};
-}
-/* 음성 인식이 준 여러 후보 중 가장 그럴듯한 구절 주소 */
-function pickRef(alts){
-  let best=null, br=9;
-  for(const t of alts){ if(!t||!refLike(t)) continue; const r=parseRef(t); if(!r) continue;
-    const rk=(r.ok?0:2)+(r.fz?1:0); if(rk<br){ br=rk; best=Object.assign(r,{t}); } }
-  return best;
-}
 
 /* ───────── 맥체인 성경읽기표 (1월 1일 ~ 12월 31일) ───────── */
 const MCHEYNE_RAW = `
@@ -6077,12 +6709,9 @@ function segLabel(s){
 //#CORE-END
 
 /* ───────── 저장소 ───────── */
-function idbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('malsseum-viewer',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
-let _db=null; const db=async()=>_db||(_db=await idbOpen());
-async function idbGet(k){const d=await db();return new Promise((res,rej)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
-async function idbSet(k,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
-async function idbDel(k){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const {db,idbGet,idbSet,idbDel,LS} = BLStorage.bible(() =>
+  toast(HUB.en?'Save failed. Check storage.':'저장하지 못했어요. 저장 공간을 확인해 주세요.',5000)
+);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 
 let BASE=null, BIBLE=null;
@@ -6116,9 +6745,7 @@ function chAdd(b,c,d){ const k=b+'.'+c, cur=chCount(b,c); if(d<0&&cur<=0) return
 function setRead(ctx,k,on){ const o=READ[ctx]||(READ[ctx]={}); if(on)o[k]=1; else delete o[k]; if(!Object.keys(o).length) delete READ[ctx]; saveRead(); }
 
 /* ───────── 날짜 ───────── */
-const pad=n=>String(n).padStart(2,'0');
-const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const today=()=>ymd(new Date());
+const {pad, ymd, today} = BLCommon;
 const DOW=HUB.en?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:'일월화수목금토';
 function dateParts(s){const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()};}
 function dayDiff(a,b){const A=dateParts(a),B=dateParts(b);return Math.round((Date.UTC(B.y,B.m-1,B.d)-Date.UTC(A.y,A.m-1,A.d))/864e5);}
@@ -6171,6 +6798,7 @@ function planInfo(date){
 }
 const planFor=date=>planInfo(date).segs;
 
+// BEGIN generated src/reader/verses.js
 /* ───────── 구절 ───────── */
 function segVerses(s){
   const out=[]; if(!BIBLE) return out;
@@ -6240,10 +6868,11 @@ async function fetchBuiltin(id){
   const books=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
   await idbSet('tr:'+id,books); return books;
 }
+// END generated src/reader/verses.js
 
 /* ───────── 화면 ───────── */
 const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = BLCommon.bibleText;
 const pos=LS.get('mv-pos',{b:0,c:1});
 const st={tab:'vReader',mode:'free',b:pos.b,c:pos.c,ctx:today(),date:today(),sections:[],calY:new Date().getFullYear(),calM:new Date().getMonth()+1};
 ROOT.style.setProperty('--fs',LS.get('mv-fs',19)+'px');
@@ -6464,6 +7093,7 @@ function refreshVerse(k){
   refreshSection(+el.dataset.s);
 }
 
+// BEGIN generated src/reader/audio.js
 /* ───────── 녹음 (구절 낭독 · 음성 메모 공용) ───────── */
 let REC=null, recTick=null;
 const MIME=(()=>{ if(!window.MediaRecorder) return ''; for(const m of ['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus']) if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)) return m; return ''; })();
@@ -6559,11 +7189,13 @@ async function playNext(){
   player.onended=()=>playNext();
   try{ await player.play(); }catch(e){ toast('재생하지 못했어요'); stopPlayback(); }
 }
+// END generated src/reader/audio.js
 
+// BEGIN generated src/meditation/verse-notes.js
 /* ───────── 묵상 메모 ───────── */
 async function loadMemo(k){ return (await idbGet('memo:'+k))||{text:'',clips:[],t:Date.now()}; }
 async function saveMemo(k,m){
-  m.t=Date.now(); await idbSet('memo:'+k,m);
+  m.t=Date.now(); try{await idbSet('memo:'+k,m)}catch(e){toast(TT('묵상을 저장하지 못했어요. 저장 공간을 확인해 주세요.','Memo save failed. Check storage.'),5000);throw e}
   const has=m.text.trim()||m.clips.length;
   if(has) MEMOS[k]={p:m.text.trim().replace(/\s+/g,' ').slice(0,80),n:m.clips.length}; else delete MEMOS[k];
   LS.set('mv-memos',MEMOS);
@@ -6653,6 +7285,7 @@ async function deleteMemo(k){
   await idbDel('memo:'+k); delete MEMOS[k]; LS.set('mv-memos',MEMOS); delete OPEN_MEMOS[k];
   document.querySelector(`.memo[data-mk="${k}"]`)?.remove(); refreshVerse(k); toast('메모를 지웠어요');
 }
+// END generated src/meditation/verse-notes.js
 
 /* ───────── 본문 누르기: 한 번=녹음, 두 번=메모 ───────── */
 let tapT=null, tapK=null;
@@ -7115,6 +7748,7 @@ async function prtMakePdf(btn){
 $('#prtOpenBtn')&&($('#prtOpenBtn').onclick=()=>openPrint());
 
 
+// BEGIN generated src/study/commentary.js
 /* 📥 주석 파일 가져오기: e-Sword(.cmtx) · MySword(.cmt.mybible) · MyBible(.commentaries.SQLite3) · theWord(.cmt.twm)
    가져온 주석은 이 폰에만 저장하고, 📚 주석 창 맨 위 메뉴에서 골라 봐요. */
 const cmtList=()=>LS.get('mv-cmts',[]);
@@ -7481,7 +8115,9 @@ $('#mhPick').addEventListener('click',async e=>{
   const sb=e.target.closest('[data-mhsrc]'); if(sb){ mhMenuClose(); MHS.src=sb.dataset.mhsrc; LS.set('mv-cmtsel',MHS.src); await mhShow(true); return; }
   const n=e.target.closest('[data-mhc]'); if(n&&!n.disabled){ MHS.c=+n.dataset.mhc; MHS.v=0; await mhShow(false); return; }
 });
+// END generated src/study/commentary.js
 
+// BEGIN generated src/study/original.js
 /* 🔤 원어: 히브리어(구약) · 헬라어(신약) 단어마다 음역 · 뜻 · 스트롱 번호 · 문법 분석 (STEPBible TAHOT · TAGNT, CC BY 4.0) */
 const OR={books:{},lex:{},morph:null};
 const ORKO={Function:{Adjective:'형용사',Adverb:'부사','Adverb or adverb and particle combined':'부사',Conjunction:'접속사','Correlative or Interrogative pronoun':'상관 · 의문 대명사','Correlative pronoun':'상관 대명사','Definite article':'정관사','Demonstrative pronoun':'지시 대명사','Indefinite pronoun':'부정 대명사',Interjection:'감탄사','Interrogative Particle':'의문 불변사','Interrogative pronoun':'의문 대명사','Negative Particle':'부정 불변사',Noun:'명사',Particle:'불변사','Particle or Disjunctive':'불변사','Personal pronoun':'인칭 대명사','Possessive pronoun':'소유 대명사',Preposition:'전치사',Pronoun:'대명사','Reciprocal pronoun':'상호 대명사','Reflexive pronoun':'재귀 대명사','Relative pronoun':'관계 대명사',Suffix:'접미사',Verb:'동사'},
@@ -7659,7 +8295,9 @@ $('#orPick').addEventListener('click',e=>{
   const top=$('#orPickBody').scrollTop; orRender(); $('#orPickBody').scrollTop=top;
   const d=$('#orPickBody .ordet'); if(d) d.scrollIntoView({block:'nearest'});
 });
+// END generated src/study/original.js
 
+// BEGIN generated src/study/dictionary.js
 /* 📖 사전 모드: 켜 두면 단어를 누를 때(컴퓨터는 마우스를 올려 둘 때) 내 사전 · 원어 · 인터넷 사전에서 뜻을 보여 줘요 */
 const DIC={on:!!LS.get('mv-dic',false), idx:null, idxP:null, cur:null, hist:false, ht:null, ws:null, sel:-1};
 const dicList=()=>LS.get('mv-dics',[]);
@@ -7974,6 +8612,9 @@ function cmtTop(){ if(SEL&&SEL.size){ openMhPick([...SEL]); return; }
     if(!v) v=L.find(e=>e.getBoundingClientRect().bottom>60)||L[0];
     openMhPick([v.dataset.k]); }
 $('#dockDic').onclick=()=>{ dicSetOn(!DIC.on); toast(DIC.on?TT('📖 사전 켬: 단어를 누르면 뜻이 나와요','📖 Lookup on: tap a word to see its meaning'):TT('📖 사전을 껐어요','📖 Lookup off'),2600); };
+// END generated src/study/dictionary.js
+
+// BEGIN generated src/reader/ink.js
 /* ✏️ 펜 · 형광펜: 성경 위에 줄 긋고 칠하기.
    📌 남기기를 끄면 연습장(다음 화면으로 넘기면 지워져요), 켜면 저장해요:
    형광펜은 칠한 '글자'를, 펜은 그린 '절'과 그 안의 위치(글자 크기 단위)를 기억해서 글자 크기 · 화면이 바뀌어도 따라가요.
@@ -8061,7 +8702,7 @@ function inkLive(pred){   // 긋는 중인 줄: 이것만 다시 그려서 펜�
   inkPath(inkLx,C.c,C.w,C.t,pts,C.o); }
 /* 저장 · 불러오기 */
 const inkSaveT={};
-function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>{}); },300); }
+function inkStore(ck){ clearTimeout(inkSaveT[ck]); inkSaveT[ck]=setTimeout(()=>{ const items=INKS.get(ck)||[]; (items.length?idbSet('ink:'+ck,{t:Date.now(),items}):idbDel('ink:'+ck)).catch(()=>toast(TT('필기를 저장하지 못했어요','Failed to save handwriting'),5000)); },300); }
 async function inkLoadView(){
   const cks=new Set([...vr.querySelectorAll('.v[data-k]')].map(v=>inkCk(v.dataset.k)));
   for(const ck of [...INKS.keys()]) if(!cks.has(ck)) INKS.delete(ck);
@@ -8125,6 +8766,8 @@ function inkSetOn(on){
   inkPaint(); paintHint();
 }
 $('#dockInk').onclick=()=>{ inkSetOn(!INK.on); if(INK.on) toast(INK.save?TT('✏️ 펜 · 📌 남기기: 그린 것이 저장돼요 · 두 손가락으로 넘겨요','✏️ Pen · 📌 Keep: what you draw is saved · scroll with two fingers'):TT('✏️ 펜: 한 손가락으로 긋고 칠해요 · 두 손가락으로 넘겨요 · 다음 화면으로 넘기면 지워져요 (📌 남기기를 켜면 저장)','✏️ Pen: draw with one finger · scroll with two · clears on the next screen (turn on 📌 Keep to save)'),3800); };
+// END generated src/reader/ink.js
+
 /* ── 🌙 묵상모드 (성경): 화면을 어둡게 하고 말씀 한 구절과 장절만 — 암송의 🌙 묵상모드와 같은 모양 · 같은 설정
    (mv-mdbg 바탕색 · mv-mdfs 글자 크기 · mv-mdfull 시계 줄 숨기기: ⚙︎ 설정 › 🌙 묵상모드, 암송 화면과 함께 써요)
    화면 맨 위에 보이는 구절(골라 둔 구절이 있으면 그 구절)부터. 옆으로 밀면 앞 · 다음 구절(장 · 책을 넘어가요, 읽기표는 그날 읽을 곳만), 톡 치면 다음 구절, 톡톡 두 번 치면 닫혀요. */
@@ -8523,26 +9166,90 @@ async function fbRestore(file){
   if(!file||file.size<22) return false;
   const h=new Uint8Array(await file.slice(0,4).arrayBuffer()); if(!(h[0]===0x50&&h[1]===0x4B)) return false;
   try{ if(!(await zipDir(file)).some(x=>x.name==='basic-life-files.json')) return false; }catch(e){ return false; }   // 끝부분 목록만 먼저 봐요
-  const F=await loadFflate(); if(!F) return false;
-  let u=new Uint8Array(await file.arrayBuffer()), man;
-  try{ const z=F.unzipSync(u,{filter:f=>f.name==='basic-life-files.json'}); if(!z['basic-life-files.json']) return false; man=JSON.parse(F.strFromU8(z['basic-life-files.json'])); }catch(e){ return false; }
-  if(!man||man.app!=='basic-life-files'||!FB_KINDS[man.kind]) return false;
-  const K=FB_KINDS[man.kind]; toast(TT(`${K.ko} 백업을 되살리는 중…`,`Restoring ${K.en}…`),8000);
-  const z=F.unzipSync(u); u=null;
-  if(man.kind==='wd') for(let b=0;b<66;b++) await idbDel('wd:b'+b).catch(()=>{});      // 원전 분해는 하나만: 바꿔 넣어요
-  for(const it of man.items||[]){ if(!z[it.j]) continue; let v=JSON.parse(F.strFromU8(z[it.j])); if(it.bin&&z[it.bin]){ v=v||{}; v.blob=new Blob([z[it.bin]],{type:it.type||''}); } await idbSet(it.k,v); }
-  const J=s=>{ try{ return JSON.parse(s); }catch(e){ return null; } }, ls=man.ls||{};
-  const merge=(key,arr)=>{ if(!Array.isArray(arr)) return; const L=LS.get(key,[]); for(const x of arr) if(x&&x.id&&!L.some(y=>y.id===x.id)) L.push(x); LS.set(key,L); };
-  if(man.kind==='cmt') merge('mv-cmts',J(ls['mv-cmts']));
-  if(man.kind==='tr'){ merge('mv-trs',J(ls['mv-trs'])); TRS=LS.get('mv-trs',[]); if(typeof renderSettings==='function'&&st.tab==='vSet') renderSettings(); else renderTrSave(); }
-  if(man.kind==='dic'){ merge('mv-dics',J(ls['mv-dics'])); DIC.idx=null; DIC.idxP=null; }
-  if(man.kind==='wd'){ const m=J(ls['mv-wd']); if(m){ LS.set('mv-wd',m); WD.meta=m; } WD.books={}; }
-  if(man.kind==='hym'){ HY.data=null; HY.sc=undefined; HY.open=null; }
-  cmtCard(); dicCard(); wdCard(); hymCard();
-  toast(TT(`✅ ${K.ko} 백업을 되살렸어요`,`✅ ${K.en} restored`),5000);
+  const F=await loadFflate();
+  try{
+    if(!F)throw Error();
+    const dir=await zipDir(file);
+    if(dir.some(x=>x.enc)||new Set(dir.map(x=>x.name)).size!==dir.length)throw Error();
+    const z=F.unzipSync(new Uint8Array(await file.arrayBuffer()));
+    // ZIP의 저장 크기와 CRC-32를 검사해 손상된 항목을 쓰기 전에 거부한다.
+    const table=Uint32Array.from({length:256},(_,n)=>{
+      for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;
+      return n;
+    });
+    for(const entry of dir){
+      const bytes=z[entry.name];
+      if(!bytes||bytes.length!==entry.us)throw Error();
+      let crc=0xffffffff;
+      for(const b of bytes)crc=table[(crc^b)&255]^(crc>>>8);
+      if(((crc^0xffffffff)>>>0)!==entry.crc)throw Error();
+    }
+    const decode=bytes=>JSON.parse(F.strFromU8(bytes),(k,v)=>{
+      if(['__proto__','constructor','prototype'].includes(k))throw Error();
+      return v;
+    });
+    const man=decode(z['basic-life-files.json']);
+    if(man.app!=='basic-life-files'||man.v!==1||!Object.hasOwn(FB_KINDS,man.kind)||
+       !Array.isArray(man.items)||!man.items.length)throw Error();
+    const K=FB_KINDS[man.kind],pending=new Map(),entries=new Map();
+    const pre=man.kind==='tr'?'tr:':K.pre[0];
+    for(const it of man.items){
+      if(typeof it.k!=='string'||!it.k.startsWith(pre)||entries.has(it.k)||
+         !/^f\d+\.json$/.test(it.j)||!z[it.j])throw Error();
+      const v=decode(z[it.j]);
+      if(!v||typeof v!=='object')throw Error();
+      if(it.bin){
+        if(!/^f\d+\.bin$/.test(it.bin)||!z[it.bin])throw Error();
+        v.blob=new Blob([z[it.bin]],{type:it.type||''});
+      }
+      entries.set(it.k,v);
+    }
+    const dbNote=await BLRestore.ready;
+    await BLRestore.lock(async()=>{
+      const state={db:await db(),kv:[],previous:[]};
+      for(const key of K.ls){
+        const incoming=decode(F.strToU8(man.ls[key]));
+        if(man.kind==='wd'){
+          if(!incoming||typeof incoming!=='object')throw Error();
+          pending.set(key,JSON.stringify(incoming));continue;
+        }
+        if(!Array.isArray(incoming)||!incoming.length)throw Error();
+        const expected=new Set(incoming.map(x=>String(x.id)));
+        if(expected.size!==incoming.length)throw Error();
+        for(const key of entries.keys()){
+          const suffix=key.slice(pre.length);
+          const id=man.kind==='cmt'?suffix.slice(0,suffix.lastIndexOf(':')):suffix;
+          if(!expected.has(id))throw Error();
+        }
+        const list=JSON.parse(localStorage.getItem(key)||'[]');
+        for(const x of incoming){
+          if(!x?.id)throw Error();
+          if(man.kind==='cmt'){
+            if(typeof x.books!=='string'||!Number.isFinite(x.count))throw Error();
+            for(const [i,b] of [...x.books].entries())if(b==='1'&&!entries.has('cmt:'+x.id+':'+i))throw Error();
+          }else if(!entries.has(pre+x.id)||man.kind==='dic'&&!Number.isFinite(x.n))throw Error();
+          if(!list.some(y=>y.id===x.id))list.push(x);
+        }
+        pending.set(key,JSON.stringify(list));
+      }
+      if(man.kind==='wd')for(let b=0;b<66;b++)if(!entries.has('wd:b'+b))entries.set('wd:b'+b,undefined);
+      for(const [k,v] of entries){
+        state.previous.push(['kv',k,await idbGet(k)]);
+        state.kv.push(['kv',k,v]);
+      }
+      await BLRestore.apply(dbNote,pending,state,[],HUB.writeBatch);
+    });
+    if(man.kind==='tr'){TRS=LS.get('mv-trs',[]);if(st.tab==='vSet')renderSettings();else renderTrSave()}
+    if(man.kind==='dic'){DIC.idx=null;DIC.idxP=null}
+    if(man.kind==='wd'){WD.meta=LS.get('mv-wd',null);WD.books={}}
+    if(man.kind==='hym'){HY.data=null;HY.sc=undefined;HY.open=null}
+    cmtCard();dicCard();wdCard();hymCard();
+    toast(TT(K.ko+' 백업을 되살렸어요',K.en+' restored'),5000);
+  }catch(e){toast(TT('자료 백업과 저장 공간을 확인해 주세요.','Check the backup file and storage.'),7000)}
   return true;
 }
 
+// BEGIN generated src/study/ai.js
 /* 🤖 AI에게 묻기: 고른 구절의 뜻 · 원어를 Claude · ChatGPT · Gemini에서 풀어 보기 */
 let AIK=null;
 function aiAsk(keys){   // 기본 질문 (본문 아래에 붙는 부분)
@@ -8619,6 +9326,7 @@ $('#aiPick').addEventListener('click',async e=>{
     : id==='gemini' ? TT('Gemini가 열려요. 입력창에 붙여 넣어(Ctrl+V · 길게 눌러 붙여넣기) 보내 주세요','Gemini opens — paste the question (Ctrl+V or long-press › Paste) and send')
     : TT('AI가 열려요. 질문이 비어 있으면 붙여 넣어 주세요 (복사해 두었어요)','The AI opens. If the question is empty, paste it (it’s copied)'),5000);
 });
+// END generated src/study/ai.js
 
 /* 좌우로 밀어 앞뒤 장 */
 let SW=null;
@@ -8975,81 +9683,25 @@ $('#picker').addEventListener('click',e=>{
 });
 /* ───────── 낱말로 구절 찾기 ───────── */
 const WS={q:'',scope:'all',book:0};
-const cleanQ=t=>String(t||'').replace(/(을|를)?\s*(찾아\s*줘|찾아\s*주세요|찾아|검색\s*해\s*줘|검색|찾기)\s*$/,'').replace(/^(search( for)?|find)\s+/i,'').trim();
-function refLike(q){ q=enNums(q); const n=norm(q); return /\d|[일이삼사오육칠팔구십백]\s*(장|편|절)|\d\s*(장|편|절)/.test(q) || VOICE_ALIASES.some(([a])=>a===n); }
 function findGo(text){
   const q=cleanQ(text); if(!q) return;
   if(refLike(q) && parseRef(q)){ goRef(q); return; }        // 구절 주소 · 책 이름
   WS.q=q; $('#refInput').value=q; refModeUpd(); wordSearch();
 }
-function scopeHTML(){
-  const en=HUB.en, chip=(k,n)=>`<button data-scope="${k}" class="${WS.scope===k?'on':''}">${n}</button>`;
-  const opt=(b,i)=>`<option value="${i}" ${WS.scope==='book'&&WS.book===i?'selected':''}>${esc(b.ko)}</option>`;
-  return `<div class="srchips">${chip('all',en?'All':'전체')}${chip('ot',en?'Old Testament':'구약')}${chip('nt',en?'New Testament':'신약')}
-    <select id="srBook" class="${WS.scope==='book'?'on':''}"><option value="-1">${en?'📚 By book ▾':'📚 책별 ▾'}</option><optgroup label="${en?'Old Testament':'구약'}">${BOOKS.slice(0,39).map(opt).join('')}</optgroup><optgroup label="${en?'New Testament':'신약'}">${BOOKS.slice(39).map((b,i)=>opt(b,i+39)).join('')}</optgroup></select></div>`;
-}
+const engine=createBibleSearch(currentBible);
+const {runSearch,guessVerses,similarWords}=engine;
+const {scopeHTML,render:renderSearchResults}=createSearchResults({BOOKS,WS,HUB,esc,reference});
 function searchIntro(){
   const en=HUB.en;
   $('#pickBody').innerHTML=scopeHTML()+`<p class="srnone">${en?(SR?'<b>Just speak</b> — the 🎤 is already listening (tap the box to type instead). ':'')+'Say or type a <b>reference</b> (<b>John 3:16</b>, “Psalm twenty three”) to open it, or a <b>word</b> (<b>love</b>) to find every verse containing it.':(SR?'<b>바로 말해 보세요</b> — 🎤가 켜져 듣고 있어요 (적으려면 칸을 누르세요). ':'')+'<b>장절</b>(<b>요3:16</b>, “요한복음 3장 16절”, “시편 23편”)을 말하면 그 구절이 열리고, <b>낱말</b>(<b>사랑</b>)이면 그 낱말이 들어간 구절을 찾아요.'}<br><br>${en?'Choose where to look first if you like: all, Old / New Testament, or one book.':'찾을 범위(전체 · 구약 · 신약 · 책별)를 먼저 골라도 돼요.'}</p><h4>${en?'Or pick a book':'또는 책 고르기'}</h4>`;
   const bx=document.createElement('div'); $('#pickBody').appendChild(bx);
   bx.innerHTML=bookListHTML();
 }
-/* 낱말 찾기가 비었을 때: AI처럼 추측해서 찾아 줘요 */
-const PARTICLE=/(으로써|으로서|에게서|에서|에게|께서|으로|부터|까지|처럼|보다|이라|하셨으니|하셨다|하시니|합니다|했습니다|하시고|하시는|하신|하사|하는|하여|하고|하다|해요|이시니|이니|이요|을|를|이|가|은|는|에|의|도|과|와|로|만|요)$/;
-const stemW=w=>{ if(!/[가-힣]$/.test(w)) return w.replace(/(ing|ed|es|s)$/i,m=>w.length-m.length>=3?'':m); const x=w.replace(PARTICLE,''); return x.length>=2?x:w; };
-const flat=t=>String(t).toLowerCase().replace(/[\s.,;:!?'"“”‘’()\[\]·\-]/g,'');
-let FLAT=null, FLATB=null, VOCAB=null;
-function flatBible(){ if(FLATB===BIBLE) return FLAT; FLAT=[]; VOCAB=null; FLATB=BIBLE;
-  BIBLE.forEach((bk,b)=>(bk||[]).forEach((ch,ci)=>(ch||[]).forEach(([v,t])=>FLAT.push([b,ci+1,v,t,flat(t)])))); return FLAT; }
-function runSearch(words,R){
-  const out=[], per={}; let total=0;
-  for(let b=R[0];b<=R[1];b++) (BIBLE[b]||[]).forEach((ch,ci)=>{ for(const [v,t] of (ch||[])){ const lt=String(t).toLowerCase(); if(words.every(w=>lt.includes(w))){ total++; per[b]=(per[b]||0)+1; if(out.length<300) out.push([b,ci+1,v,t]); } } });
-  return {out,per,total};
-}
-function guessVerses(q,R){         // 말한 문장과 가장 비슷한 구절 (두 글자 조각이 얼마나 겹치는지)
-  const f=flat(q); if(f.length<4) return [];
-  const G=[...new Set(Array.from({length:f.length-1},(_,i)=>f.slice(i,i+2)))];
-  const res=[];
-  for(const [b,c,v,t,ft] of flatBible()){ if(b<R[0]||b>R[1]) continue; let hit=0; for(const g of G) if(ft.includes(g)) hit++;
-    const sc=hit/G.length; if(sc>=0.6&&hit>=3) res.push([b,c,v,t,sc]); }
-  return res.sort((a,b)=>b[4]-a[4]).slice(0,30);
-}
-function similarWords(words){      // 소리 · 글자가 비슷한 낱말 (예: 사량 → 사랑)
-  if(!VOCAB){ flatBible(); const m=new Map(); for(const x of FLAT) for(const w of String(x[3]).toLowerCase().split(/[\s.,;:!?'"“”‘’()\[\]·]+/)) if(w.length>=2) m.set(w,(m.get(w)||0)+1);
-    VOCAB=[...m].map(([w,n])=>[w,n,/[가-힣]/.test(w)?jamo(w):w]); }
-  const out=[];
-  for(const q of words){ const sq=stemW(q), qj=/[가-힣]/.test(sq)?jamo(sq):sq; if(qj.length<2) continue; const c=[];
-    for(const [w,n,wj] of VOCAB){ const pj=wj.slice(0,qj.length+1);
-      if(Math.abs(pj.length-qj.length)>2||w===q) continue; const d=jdist(qj,pj.length>qj.length&&!jFin(pj.charCodeAt(pj.length-1))?pj.slice(0,qj.length):pj);
-      if(d>0&&d<=Math.max(1,qj.length*0.34)) c.push([stemW(w),d,n]); }
-    const seen=new Set(); c.sort((a,b)=>a[1]-b[1]||b[2]-a[2]).forEach(([w])=>{ if(!seen.has(w)&&w!==sq&&seen.size<6){ seen.add(w); out.push(w); } }); }
-  return [...new Set(out)].slice(0,8);
-}
 function wordSearch(){
   if(!BIBLE){needBible();return;}
   if(!WS.q){ searchIntro(); return; }
-  const en=HUB.en; let words=WS.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const R={all:[0,65],ot:[0,38],nt:[39,65],book:[WS.book,WS.book]}[WS.scope]||[0,65];
-  let {out,per,total}=runSearch(words,R), guessNote='', guesses=[], sims=[];
-  if(!total){ const w2=words.map(stemW);
-    if(w2.join(' ')!==words.join(' ')){ const r2=runSearch(w2,R); if(r2.total){ ({out,per,total}=r2); words=w2; guessNote=en?`🤖 Showing results for “${w2.join(' ')}”`:`🤖 “${w2.join(' ')}”(으)로 찾았어요`; } }
-    if(!total){ guesses=guessVerses(WS.q,R); if(!guesses.length||words.length<=2) sims=similarWords(words.filter(w=>!runSearch([stemW(w)],[0,65]).total)); } }
-  const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
-  const hl=t=>esc(String(t)).replace(re,'<mark>$1</mark>');
-  const ref=refLike(WS.q)?null:parseRef(WS.q);
-  const where={all:en?'whole Bible':'성경 전체',ot:en?'Old Testament':'구약',nt:en?'New Testament':'신약',book:BOOKS[WS.book].ko}[WS.scope];
-  let h=scopeHTML();
-  if(ref && norm(WS.q).length>1 && VOICE_ALIASES.some(([a,i])=>i===ref.b&&norm(WS.q).includes(a)&&a.length>1)) h+=`<button class="srref" data-sref>📖 ${esc(BOOKS[ref.b].ko)} ${en?'open':'열기'} ›</button>`;
-  h+=`<h4>“${esc(WS.q)}” · ${esc(where)} · ${en?`${total.toLocaleString()} verse${total===1?'':'s'}`:`${total.toLocaleString()}절`}${total>300?(en?' (showing first 300)':' (처음 300절만 보여요)'):''}</h4>`;
-  const bk=Object.keys(per).map(Number);
-  if(WS.scope!=='book' && bk.length>1) h+=`<div class="srper">${bk.map(b=>`<button data-sbook="${b}">${esc(BOOKS[b].ko)} <i>${per[b]}</i></button>`).join('')}</div>`;
-  if(guessNote) h+=`<p class="srguess">${esc(guessNote)}</p>`;
-  if(!total && guesses.length){
-    h+=`<h4>🤖 ${en?'Closest verses (best guess)':'비슷한 구절 (추측)'} · ${guesses.length}</h4><div class="srlist" data-noi18n>${guesses.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${esc(String(t))}</div>`).join('')}</div>`; }
-  if(!total && sims.length) h+=`<p class="srguess">🤖 ${en?'Did you mean':'혹시 이 낱말인가요?'} ${sims.map(w=>`<button class="srsim" data-sq="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>`;
-  if(!total && !guesses.length && !sims.length) h+=`<p class="srnone">${en?'No verses found. Try another word, fewer words, or a wider range.':'찾은 구절이 없어요. 다른 낱말이나 더 짧게, 또는 범위를 넓혀 보세요.'}</p>`;
-  h+=`<div class="srlist" data-noi18n>${out.map(([b,c,v,t])=>`<div class="sres" data-sr="${b},${c},${v}"><b>${esc(BOOKS[b].ko)} ${c}:${v}</b>${hl(t)}</div>`).join('')}</div>`;
-  $('#pickBody').innerHTML=h; $('#pickBody').scrollTop=0;
+  $('#pickBody').innerHTML=renderSearchResults(engine.find(WS));
+  $('#pickBody').scrollTop=0;
 }
 function openSearch(){            // 🔍 장절·성구: 창이 열리면서 바로 듣기 (칸을 누르거나 글자를 치면 마이크는 꺼져요)
   openPicker(); WS.q=''; searchIntro();
@@ -9057,33 +9709,14 @@ function openSearch(){            // 🔍 장절·성구: 창이 열리면서 �
   if(DESK||!SR) setTimeout(()=>$('#refInput').focus(),50);
 }
 /* 찾기 칸의 🎤: 말로 낱말 · 구절 찾기 */
-let wsRec=null;
-function wsMicStop(){ if(wsRec){ try{wsRec.abort();}catch(e){} wsRec=null; } $('#refMic').classList.remove('on'); const i=$('#refInput'); if(i&&i.dataset.ph){ i.placeholder=i.dataset.ph; } }
-const micBox=k=>{ const h=micErrHTML(k); if(h) $('#pickBody').innerHTML=`<p class="srnone micerr">${h}</p>`; return !!h; };
-async function wsMic(auto){
-  if(wsRec){ wsMicStop(); return; }
-  if(!SR){ if(auto) return; toast(HUB.en?'This browser does not support voice input — type it instead':'이 브라우저는 음성 인식을 지원하지 않아요. 글로 적어 주세요'); return; }
-  HUB.mic.off(); stopListen();
-  if(DESK){ try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
-    catch(err){ micBox(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; } }
-  if(auto && $('#picker').classList.contains('hidden')) return;
-  const inp=$('#refInput'); if(!inp.dataset.ph) inp.dataset.ph=inp.placeholder; const ph=inp.dataset.ph; inp.value=''; inp.placeholder=HUB.en?'Listening… speak now':'듣는 중… 말해 주세요';
-  wsRec=new SR(); wsRec.lang=HUB.en?'en-US':'ko-KR'; wsRec.interimResults=true; wsRec.maxAlternatives=5;
-  let last=null;   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나도, 마지막으로 들은 말로 찾아요
-  const fin=alts=>{ const t=bestAlt(alts); wsMicStop(); inp.placeholder=ph; inp.value=t; findGo(t); };
-  wsRec.onresult=e=>{ const r=e.results[e.results.length-1]; if(!r||!r[0]) return; inp.value=r[0].transcript; refModeUpd(); last=[...r].map(x=>x.transcript); if(r.isFinal) fin(last); };
-  wsRec.onerror=e=>{ wsMicStop(); inp.placeholder=ph; const k=e.error==='service-not-allowed'?'not-allowed':e.error;
-    if(k==='aborted') return; if((k==='no-speech'&&DESK)||['not-allowed','network','audio-capture'].includes(k)){ micBox(k); return; }
-    if(k==='no-speech'&&auto) return;     // 저절로 켠 마이크: 말이 없으면 조용히 꺼져요 (글로 적어도 돼요)
-    toast(k==='no-speech'?(HUB.en?'I didn’t hear anything — tap 🎤 and try again':'아무 말도 들리지 않았어요. 🎤를 다시 눌러 주세요'):(HUB.en?'Voice input error':'음성 인식 오류')); };
-  wsRec.onend=()=>{ if(!wsRec) return; if(last&&last[0]&&last[0].trim()) fin(last); else { wsMicStop(); inp.placeholder=ph; } };
-  try{ wsRec.start(); $('#refMic').classList.add('on'); }catch(err){ wsMicStop(); inp.placeholder=ph; }
-}
-function bestAlt(alts){           // 들은 후보 중: 구절 주소 → 본문에 실제로 있는 낱말 → 첫 후보
-  const r=pickRef(alts); if(r&&r.ok) return r.t;
-  if(BIBLE){ let best=null, bn=0; for(const t of alts){ const q=cleanQ(t); if(!q) continue; const n=runSearch(q.toLowerCase().split(/\s+/).filter(Boolean),[0,65]).total; if(n>bn){ bn=n; best=t; } } if(best) return best; }
-  return r?r.t:alts[0];
-}
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+const DESK=HUB.DESK;
+const voiceSearch=createVoiceSearch({
+  HUB,BOOKS,WS,$,SR,DESK,toast,refModeUpd,findGo,runSearch,pickRef,currentBible,
+  stopDictation,stopPlayback,recStop,TT,esc,unitOf,closeModals,openChapter,openPicker,wordSearch,
+  recording:()=>REC
+});
+const {wsMic,wsMicStop,stopListen,listen,bestAlt}=voiceSearch;
 function goRef(text){ const r=parseRef(text); if(!r){toast('구절을 알아듣지 못했어요. 예: 요한복음 3장 16절');return false;} closeModals(); openChapter(r.b,r.c,r.v); return true; }
 $('#refGo').onclick=()=>findGo($('#refInput').value);
 $('#refInput').addEventListener('keydown',e=>{if(e.key==='Enter')findGo(e.target.value);});
@@ -9096,59 +9729,19 @@ function refModeUpd(){
   else if(q){ go.textContent=en?'Find':'찾기'; m.className='refmode find'; m.innerHTML=`🔍 ${en?'Verse search':'성구 찾기'} → ${en?`verses containing <b>${esc(q)}</b>`:`“<b>${esc(q)}</b>” 들어간 구절`}`; }
   else { go.textContent=en?'Find':'찾기'; m.className='refmode'; m.innerHTML=en?'📖 <b>John 3:16</b> → go to the verse · 🔍 <b>love</b> → find verses':'📖 <b>요3:16</b> → 장절 바로가기 · 🔍 <b>사랑</b> → 성구 찾기'; }
 }
-$('#refInput').addEventListener('input',e=>{ if(wsRec&&e.isTrusted) wsMicStop(); refModeUpd(); });
-$('#refInput').addEventListener('pointerdown',()=>{ if(wsRec) wsMicStop(); });   // 칸을 누르면 글로 적기
+$('#refInput').addEventListener('input',e=>{ if(voiceSearch.active()&&e.isTrusted) wsMicStop(); refModeUpd(); });
+$('#refInput').addEventListener('pointerdown',()=>{ if(voiceSearch.active()) wsMicStop(); });   // 칸을 누르면 글로 적기
 $('#picker').addEventListener('change',e=>{ if(e.target.id==='srBook'){ const v=+e.target.value; if(v<0) return; WS.scope='book'; WS.book=v; wordSearch(); } });
 $('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker('books'); else if(st.tab==='vPlan') showTab('vReader'); else if(st.tab==='vSet'){ const b=st.prevTab&&st.prevTab!=='vSet'?st.prevTab:'vReader'; if(b==='vReader') openChapter(st.b,st.c); else showTab(b); } };
 $('#chapBtn').onclick=()=>{ if(st.tab==='vReader'&&st.mode==='free') openPicker('chapters'); };
 
 /* ───────── 말로 구절 찾기 ───────── */
-const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
-let srec=null;
-const DESK=HUB.DESK;
-const micErrHTML=HUB.micErrHTML;
-function stopListen(){ if(srec){try{srec.abort();}catch(e){} srec=null;} $('#pulse').classList.remove('on'); }
-async function listen(){
-  if(REC) await recStop();
-  stopDictation(); stopPlayback();
-  $('#voice').classList.remove('hidden');
-  const vt=$('#vText');
-  if(!SR){ vt.innerHTML='이 브라우저는 음성 인식을 지원하지 않아요<small>제목을 눌러 직접 입력해 주세요</small>'; return; }
-  if(!BIBLE){ vt.innerHTML='성경 본문을 여는 중이에요<small>잠시 후 다시 눌러 주세요</small>'; return; }
-  stopListen();
-  vt.innerHTML='찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>';
-  HUB.mic.off();
-  if(DESK){   // 컴퓨터: 마이크를 먼저 확인해서, 안 될 때 이유를 바로 알려 줘요
-    try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); ms.getTracks().forEach(t=>t.stop()); }
-    catch(err){ vt.innerHTML=micErrHTML(err.name==='NotAllowedError'||err.name==='SecurityError'?'not-allowed':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'no-mic':'audio-capture'); return; }
-    if(!$('#voice').classList.contains('hidden')) vt.innerHTML=TT('찾을 구절을 말해 주세요<small>예: "요한복음 3장 16절", "시편 23편"</small>','Say the passage to find<small>e.g. "John 3:16", "Psalm 23"</small>'); else return;
-  }
-  srec=new SR(); srec.lang=HUB.en?'en-US':'ko-KR'; srec.interimResults=true; srec.maxAlternatives=5;
-  let done=false, last=null; const t0=Date.now();
-  const fin=alts=>{
-      done=true;
-      const r=pickRef(alts);
-      { if(r){ vt.innerHTML=`${esc(BOOKS[r.b].ko)} ${r.c}${unitOf(r.b)}${r.v?' '+r.v+'절':''}<small>여는 중…</small>`; setTimeout(()=>{closeModals();openChapter(r.b,r.c,r.v);},350); return; } }
-      const said=cleanQ(bestAlt(alts)); if(said){ $('#voice').classList.add('hidden'); stopListen(); openPicker(); $('#refInput').value=said; refModeUpd(); WS.q=said; WS.scope='all'; wordSearch(); return; }
-      vt.innerHTML=`"${esc(alts[0])}"<small>성경 구절로 알아듣지 못했어요. 다시 말해 주세요.</small>`;
-  };
-  srec.onresult=e=>{
-    const res=e.results[e.results.length-1]; if(!res||!res[0]) return;
-    vt.innerHTML=esc(res[0].transcript)+'<small>듣는 중…</small>'; last=[...res].map(x=>x.transcript);
-    if(res.isFinal) fin(last);   // 컴퓨터 크롬 등에서 ‘다 들었다(isFinal)’ 신호 없이 끝나면 아래 onend에서 마지막으로 들은 말로 찾아요
-  };
-  srec.onerror=e=>{ done=true; $('#pulse').classList.remove('on');
-    vt.innerHTML = e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='network' ? micErrHTML(e.error)
-      : e.error==='no-speech' ? (DESK ? micErrHTML('no-speech') : '아무 말도 들리지 않았어요<small>"다시 말하기"를 눌러 주세요</small>')
-      : '음성 인식 오류<small>'+esc(e.error)+'</small>'; };
-  srec.onend=()=>{ $('#pulse').classList.remove('on'); if(!done&&last&&last[0]&&last[0].trim()){ fin(last); return; } if(!done) vt.innerHTML = DESK&&Date.now()-t0<1500 ? micErrHTML('audio-capture') : '잘 듣지 못했어요<small>"다시 말하기"를 눌러 주세요</small>'; };
-  try{ srec.start(); $('#pulse').classList.add('on'); }catch(err){ vt.innerHTML='음성 인식을 시작하지 못했어요<small>'+esc(err.message)+'</small>'; }
-}
 $('#vType').onclick=()=>{ stopListen(); closeModals(); openPicker(); setTimeout(()=>$('#refInput')&&$('#refInput').focus(),120); };
 $('#vAgain').onclick=listen;
 $('#vClose').onclick=closeModals;
 $('#voice').addEventListener('click',e=>{if(e.target===$('#voice'))closeModals();});
 
+// BEGIN generated src/reader/translations.js
 /* ───────── 번역본 ───────── */
 /* 방글라어: 폰에 벵골 글꼴이 없어도 바르게 보이도록 웹 글꼴을 불러와요 */
 function bnFont(){ const on=isBn(TRID); document.documentElement.classList.toggle('tr-bn',on);
@@ -9205,6 +9798,7 @@ function renderSettings(){
   BFONTS.forEach(loadBFont); rdLabels();
   $('#storeStat').textContent=`${esc(trName(TRID))} 녹음 ${Object.keys((RECS_ALL&&RECS_ALL[TRID])||{}).length}절 · 묵상 메모 ${Object.keys(MEMOS).length}개 (이 폰에 저장)`;
 }
+// END generated src/reader/translations.js
 
 /* 🎵 찬송가: 내 폰에 가진 찬송가 파일(.hdb: 새찬송가 1–645장 · 교독문)을 가져와 이 폰에서만 봐요 (백업 · 앱 파일에는 넣지 않아요) */
 var HY={k:'h', q:'', open:null, data:null, loading:null, sc:undefined, urls:[], view:LS.get('mv-hym-view','t'), zoom:false, msg:{sc:['',''],hy:['','']}};
@@ -9222,7 +9816,7 @@ async function zipDir(blob){
     let cs=v.getUint32(p+20,true), us=v.getUint32(p+24,true), lo=v.getUint32(p+42,true);
     const nb=cd.subarray(p+46,p+46+nl); let name; if(fl&0x800) name=new TextDecoder().decode(nb); else { try{ name=u8.decode(nb); }catch(_){ name=kr.decode(nb); } }
     if(cs===0xFFFFFFFF||us===0xFFFFFFFF||lo===0xFFFFFFFF){ let q=p+46+nl; const qe=q+xl; while(q+4<=qe){ const id=v.getUint16(q,true), ln=v.getUint16(q+2,true); if(id===1){ let r=q+4; if(us===0xFFFFFFFF){ us=Number(v.getBigUint64(r,true)); r+=8; } if(cs===0xFFFFFFFF){ cs=Number(v.getBigUint64(r,true)); r+=8; } if(lo===0xFFFFFFFF){ lo=Number(v.getBigUint64(r,true)); } } q+=4+ln; } }
-    out.push({name:name.replace(/\\/g,'/'), m, cs, lo, enc:fl&1}); p+=46+nl+xl+cl; }
+    out.push({name:name.replace(/\\/g,'/'), m, cs, us, crc:v.getUint32(p+16,true), lo, enc:fl&1}); p+=46+nl+xl+cl; }
   return out; }
 async function zipGet(blob,lo,m,cs,mime){
   const h=new DataView(await blob.slice(lo,lo+30).arrayBuffer()); if(h.getUint32(0,true)!==0x04034b50) throw new Error(TT('악보 파일이 손상됐어요','The score file is damaged'));
@@ -9577,11 +10171,23 @@ async function loadEmbedded(){
 }
 (async()=>{
   needBible(); updateTitle();
+  await BLRestore.ready;
   try{ BASE=await loadEmbedded(); }catch(e){ toast('성경 본문을 열지 못했어요: '+e.message,6000); return; }
-  if(!RECS_ALL){ // 예전 버전 녹음 → 기본 한글 성경 녹음으로 옮기기
-    RECS_ALL={}; const old=LS.get('mv-recs',{});
-    for(const k of Object.keys(old)){ try{ const r=await idbGet('rec:'+k); if(r){ await idbSet(recKey(k,'krv'),r); await idbDel('rec:'+k); (RECS_ALL.krv||(RECS_ALL.krv={}))[k]=1; } }catch(e){} }
-    LS.set('mv-recs2',RECS_ALL);
+  // 이전 녹음은 새 본문과 색인 저장이 끝난 뒤에만 정리한다.
+  RECS_ALL=RECS_ALL||{};
+  const legacy=LS.get('mv-recs',{});
+  for(const k of Object.keys(legacy)){
+    try{
+      const key=recKey(k,'krv'),src='rec:'+k;
+      const old=await idbGet(src);
+      if(!old)continue;
+      const current=await idbGet(key);
+      if(!current)await idbSet(key,old);
+      (RECS_ALL.krv||(RECS_ALL.krv={}))[k]=1;
+      if(!LS.set('mv-recs2',RECS_ALL))break;
+      // 같은 키에 이미 다른 녹음이 있을 수 있으므로 덮어쓰거나 삭제하지 않는다.
+      if(!current)await idbDel(src);
+    }catch(e){toast(TT('이전 녹음을 보존했어요. 다음 실행 때 다시 확인해요.','Original recording retained. Will retry.'),5000);}
   }
   if(!TRS.some(t=>t.id==='ben')){   // 방글라 IRV는 앱 기본에서 뺐어요 — 따로 설치해 써요
     if(TRID==='ben'){ TRID='krv'; LS.set('mv-tr','krv'); } if(PARS.includes('ben')){ PARS=PARS.filter(x=>x!=='ben'); LS.set('mv-pars',PARS); } idbDel('tr:ben').catch(()=>{}); }
@@ -9625,10 +10231,68 @@ async function sendToNote(k){
   }catch(e){ toast('저장하지 못했어요: '+e.message,4000); }
 }
 const MV_KEYS=['mv-mdhint','mv-mycmt','mv-bmdvoice','mv-mdread','mv-vmk','mv-vmka','mv-vmkuc','mv-cmts','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-chx','mv-planview','mv-bms','mv-pars','mv-cmp','mv-read','mv-recs2','mv-memos','mv-trs','mv-tr','mv-plan','mv-pos','mv-fs','mv-lh','mv-vg','mv-font'];
-const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
+const b2d = BLBackup.blobToDataURL;
 const TRC={}, trcBusy={};   // 🧠 암송 버전으로 고른 성경: 처음 쓸 때 한 번 읽어 두어요
 async function trcLoad(id){ if(TRC[id]||trcBusy[id]) return; trcBusy[id]=1;
   try{ let B=await idbGet('tr:'+id); if(!B&&BUILTIN_TR[id]) B=await fetchBuiltin(id); if(B){ fixTags(B); TRC[id]=B; if(HUB.memoRefresh) HUB.memoRefresh(); if(HUB.note) HUB.note.refresh(); } }catch(e){} trcBusy[id]=0; }
+// BEGIN integrated reader
+const reviewBooks=null;
+HUB.previewReader={
+  standalone:!!reviewBooks,
+  ready:()=>!!BIBLE,
+  initial:()=>[st.b,st.c],
+  title:(b,c)=>BOOKS[b].ko+' '+c+'장',
+  chapters:b=>BIBLE[b]?.length||0,
+  chapter:(b,c)=>(BIBLE[b]?.[c-1]||[]).map(([v,t])=>[v,plainText(t)]),
+  open(k){HUB.showApp('bible');openChapter(...k.split('.').map(Number))},
+  translations:()=>[...new Set(['krv',...Object.keys(BUILTIN_TR),...TRS.map(t=>t.id)])].map(id=>[id,trName(id)]),
+  version:()=>TRID,
+  async compare(id,k){
+    const [b,c,v]=k.split('.').map(Number);
+    let books=id==='krv'?BASE:await idbGet('tr:'+id);
+    if(!books&&BUILTIN_TR[id]){
+      const r=!reviewBooks?await fetch(BUILTIN_TR[id].file):new Response(Uint8Array.from(atob(reviewBooks[id]),c=>c.charCodeAt(0)));
+      if(!r.ok)throw Error();
+      books=JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
+    }
+    return versesIn(b,c,v,v,books).map(x=>plainText(x[1])).join(' ');
+  },
+  search(q){
+    const text=cleanQ(q),r=refLike(text)&&parseRef(text);
+    if(r)return {ref:r};
+    return engine.find({q:text,scope:'all',book:0});
+  },
+  async memos(active){
+    const result=[];
+    const keys=Object.keys(MEMOS);
+    for(let i=0;i<keys.length;i+=16){
+      if(!active())return [];
+      const batch=await Promise.all(keys.slice(i,i+16).map(async k=>{
+      if(!/^\d+\.\d+\.\d+$/.test(k)||!BOOKS[+k.split('.')[0]])return;
+      const m=await loadMemo(k);
+      return {label:refLabel(k),text:m.text||'',audio:m.clips?.length||0,key:k};
+      }));
+      result.push(...batch.filter(Boolean));
+    }
+    return result;
+  },
+  stats(){
+    return Array.from({length:7},(_,i)=>{
+      const date=new Date();date.setDate(date.getDate()-i);
+      const day=ymd(date);
+      return [day,Object.keys(READ[day]||{}).length];
+    });
+  },
+  lookup:async q=>dicFind(await dicIndex(),q)?.a||[],
+  prompt:k=>refLabel(k)+' ('+trName(TRID)+')\n'+plainText(verseEntry(k)?.[1])+'\n\n'+aiAsk([k])+'\n역사적 배경은 근거와 함께 제시하고, 해석이 갈리는 부분과 불확실한 내용은 구분해 주세요.',
+  launch(k,action){
+    this.open(k);
+    return {original:openOrPick,comment:openMhPick,card:openCard,memo:()=>openMemo(k)}[action]([k]);
+  },
+  fullSearch(q){HUB.showApp('bible');openPicker();findGo(q)},
+  ref:refLabel
+};
+// END integrated reader
 HUB.bible={
   ready:()=>!!BASE,
   /* 암송 버전으로 고를 수 있는 성경: 앱에 든 것 + 내가 가져온 것 (설치한 개역개정은 기본 한국어 자리에서 쓰므로 빼요) */
@@ -9688,22 +10352,27 @@ HUB.bible={
     for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase|cmt):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
-  async importData(B){
+  async importData(B,state){
+    const old={READ,VMK,CHX,RECS_ALL,BMS,TRS,MEMOS};
+    const next=JSON.parse(JSON.stringify(old));
+    state.undo.push(()=>{({READ,VMK,CHX,RECS_ALL,BMS,TRS,MEMOS}=old)});
+    ({READ,VMK,CHX,RECS_ALL,BMS,TRS,MEMOS}=next);
+    state.db=await db();
     const J=s=>{try{return JSON.parse(s);}catch(e){return null;}}, ls=B.ls||{};
-    const rd=J(ls['mv-read']); if(rd) for(const c in rd) READ[c]=Object.assign(READ[c]||{},rd[c]); LS.set('mv-read',READ);
-    const mk=J(ls['mv-vmk']); if(mk&&typeof mk==='object'){ for(const k in mk) if(!VMK[k]||(mk[k].t||0)>(VMK[k].t||0)) VMK[k]=mk[k]; LS.set('mv-vmk',VMK); }
-    const cx=J(ls['mv-chx']); if(cx&&typeof cx==='object'){ for(const k in cx) if(!(k in CHX)) CHX[k]=cx[k]; LS.set('mv-chx',CHX); }
-    const rc=J(ls['mv-recs2']); RECS_ALL=RECS_ALL||{}; if(rc) for(const t in rc) RECS_ALL[t]=Object.assign(RECS_ALL[t]||{},rc[t]); LS.set('mv-recs2',RECS_ALL);
+    const rd=J(ls['mv-read']); if(rd) for(const c in rd) READ[c]=Object.assign(READ[c]||{},rd[c]); state.save('mv-read',READ);
+    const mk=J(ls['mv-vmk']); if(mk&&typeof mk==='object'){ for(const k in mk) if(!VMK[k]||(mk[k].t||0)>(VMK[k].t||0)) VMK[k]=mk[k]; state.save('mv-vmk',VMK); }
+    const cx=J(ls['mv-chx']); if(cx&&typeof cx==='object'){ for(const k in cx) if(!(k in CHX)) CHX[k]=cx[k]; state.save('mv-chx',CHX); }
+    const rc=J(ls['mv-recs2']); RECS_ALL=RECS_ALL||{}; if(rc) for(const t in rc) RECS_ALL[t]=Object.assign(RECS_ALL[t]||{},rc[t]); state.save('mv-recs2',RECS_ALL);
 
-    const bm=J(ls['mv-bms']); if(Array.isArray(bm)){ for(const m of bm) if(m&&BOOKS[m.b]&&!BMS.some(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0))) BMS.push(m); bmSave(); }
-    const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); LS.set('mv-trs',TRS);
+    const bm=J(ls['mv-bms']); if(Array.isArray(bm)){ for(const m of bm) if(m&&BOOKS[m.b]&&!BMS.some(x=>x.b===m.b&&x.c===m.c&&(x.v||0)===(m.v||0))) BMS.push(m); state.save('mv-bms',BMS); }
+    const ts=J(ls['mv-trs']); if(ts) for(const t of ts) if(!TRS.some(x=>x.id===t.id)) TRS.push(t); state.save('mv-trs',TRS);
     { const cl=cmtList(), add=J(ls['mv-cmts'])||[];          // 주석: 목록도 함께 (예전 백업은 목록이 없어 이름 없이 되살려요)
       for(const c of add) if(c&&c.id&&!cl.some(x=>x.id===c.id)) cl.push(c);
       const ck=(B.kv||[]).map(([k])=>String(k)).filter(k=>k.startsWith('cmt:')), ids=new Set(ck.map(k=>k.split(':')[1]));
       for(const id of ids) if(!cl.some(x=>x.id===id)){ const bs=new Set(ck.filter(k=>k.split(':')[1]===id).map(k=>+k.split(':')[2])); cl.push({id,name:TT('되살린 주석','Restored commentary'),fmt:'',count:0,books:BOOKS.map((_,i)=>bs.has(i)?1:0).join('')}); }
-      LS.set('mv-cmts',cl); }
-    { const my=J(ls['mv-mycmt']); if(Array.isArray(my)){ const L=myCmt(); for(const x of my){ if(!x||!x.id) continue; const i=L.findIndex(y=>y.id===x.id); if(i<0) L.push(x); else if((x.u||0)>(L[i].u||0)) L[i]=x; } mySave(L); } }
-    for(const k of ['mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) localStorage.setItem(k,ls[k]);
+      state.save('mv-cmts',cl); }
+    { const my=J(ls['mv-mycmt']); if(Array.isArray(my)){ const L=myCmt(); for(const x of my){ if(!x||!x.id) continue; const i=L.findIndex(y=>y.id===x.id); if(i<0) L.push(x); else if((x.u||0)>(L[i].u||0)) L[i]=x; } state.save('mv-mycmt',L); } }
+    for(const k of ['mv-cmp','mv-pars','mv-planview','mv-mdhint','mv-mdread','mv-vmka','mv-vmkuc','mv-plan','mv-pos','mv-fs','mv-cmtfs','mv-aiq','mv-ink','mv-inksave','mv-inkb','mv-inkread','mv-tr','mv-lh','mv-vg','mv-font']) if(ls[k]!=null && localStorage.getItem(k)==null) state.write(k,ls[k]);
     for(const [k,v0] of (B.kv||[])){
       let v=v0;
       if(k.startsWith('memo:')){ // 묵상 메모는 더 최근에 고친 쪽을 남김
@@ -9713,9 +10382,9 @@ HUB.bible={
       }
       if(k.startsWith('ink:')){ const cur=await idbGet(k); if(cur && (cur.t||0) >= (v.t||0)) continue; }   // 펜 · 형광펜: 더 최근 쪽을 남김
       if(v&&v._blob){ const blob=await (await fetch(v.blob)).blob(); v={...v,blob}; delete v._blob; }
-      await idbSet(k,v);
+      state.previous.push(['kv',k,await idbGet(k)]);state.kv.push(['kv',k,v]);
     }
-    LS.set('mv-memos',MEMOS);
+    state.save('mv-memos',MEMOS);
     return (B.kv||[]).length;
   }
 };
@@ -9932,6 +10601,7 @@ var CIR={on:false, active:null, moved:false, penDown:false, penHoverT:0, eatClic
 <script>
 /* ===================== 성경암송 60·180 ===================== */
 
+// BEGIN generated src/memorize/catalog.js
 const RAW=`A1|중심되신 그리스도|고후5:17|그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새것이 되었도다|Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!
 A1|중심되신 그리스도|갈2:20|내가 그리스도와 함께 십자가에 못 박혔나니 그런즉 이제는 내가 산 것이 아니요 오직 내 안에 그리스도께서 사신 것이라 이제 내가 육체 가운데 사는 것은 나를 사랑하사 나를 위하여 자기 몸을 버리신 하나님의 아들을 믿는 믿음 안에서 사는 것이라|I have been crucified with Christ and I no longer live, but Christ lives in me. The life I now live in the body, I live by faith in the Son of God, who loved me and gave himself for me.
 A2|그리스도께 순종|롬12:1|그러므로 형제들아 내가 하나님의 모든 자비하심으로 너희를 권하노니 너희 몸을 하나님이 기뻐하시는 거룩한 산 제사로 드리라 이는 너희의 드릴 영적 예배니라|Therefore, I urge you, brothers and sisters, in view of God’s mercy, to offer your bodies as a living sacrifice, holy and pleasing to God—this is your true and proper worship.
@@ -10172,29 +10842,206 @@ const RAW2=`1A1|예수님의 신성|요1:1,14|태초에 말씀이 계시니라 �
 5C10|의롭다 하심|롬3:24|그리스도 예수 안에 있는 구속으로 말미암아 하나님의 은혜로 값 없이 의롭다 하심을 얻은 자 되었느니라|and all are justified freely by his grace through the redemption that came by Christ Jesus.
 5C11|천국 시민이 됨|빌3:20|오직 우리의 시민권은 하늘에 있는지라 거기로서 구원하는 자 곧 주 예수 그리스도를 기다리노니|But our citizenship is in heaven. And we eagerly await a Savior from there, the Lord Jesus Christ,
 5C12|온전하게 됨|골2:9,10|그 안에는 신성의 모든 충만이 육체로 거하시고 너희도 그 안에서 충만하여졌으니 그는 모든 정사와 권세의 머리시라|For in Christ all the fullness of the Deity lives in bodily form, and in Christ you have been brought to fullness. He is the head over every power and authority.`;
+// END generated src/memorize/catalog.js
+// BEGIN generated src/memorize/verses.js
+// i는 복습·묵상·번역 본문이 공유하는 영구 번호다.
+const BLVerses = (() => {
+  function parse(raw, series) {
+    const extended = series === '180';
+    return raw.split('\n').map((line, index) => {
+      const [key,t,r,x,en] = line.split('|');
+      const code = extended ? key.slice(0,2)+'-'+key.slice(2) : key[0]+'-'+key[1];
+      return {i:(extended ? 100 : 0)+index,c:key[0],code,t,r,x,e:extended ? en||'' : en,sr:series};
+    });
+  }
+
+  function rebuild(list, first, second, user, edits) {
+    // 다른 화면이 보관한 배열 참조를 유지한다.
+    list.length = 0;
+    for (const v of first.concat(second)) list.push({r0:v.r,t0:v.t,...v});
+    for (const u of user) {
+      const c = /^u/.test(u.c) ? u.c : 'u'+u.c;
+      list.push({r0:u.r,t0:u.t,...u,sr:'U',c,code:c.slice(1)+'★'});
+    }
+    if (edits) for (const v of list) {
+      const change = edits[v.i];
+      if (change) {
+        v.r = change.r || v.r;
+        v.t = change.t || v.t;
+      }
+    }
+  }
+
+  function add(user,c,t,r,x,e) {
+    const i = user.reduce((max,v)=>Math.max(max,v.i),999)+1;
+    const item = {i,c,t,r,x,e,u:1,code:c+'★'};
+    user.push(item);
+    return item;
+  }
+  return Object.freeze({parse,rebuild,add});
+})();
+// END generated src/memorize/verses.js
+// BEGIN generated src/memorize/deck.js
+const BLDeck = (() => {
+  const rank = n => (n*2654435761)%4093;
+  const selected = (v,state) => v.sr==state.sr && (state.cat=='*'||v.c==state.cat);
+
+  function cards(list,state,marked,due,plan) {
+    if (state.due) return due();
+    if (state.pl) return plan();
+    const result = list.filter(v=>selected(v,state) && (!state.only||!marked[v.i]));
+    if (state.shuf) result.sort((a,b)=>rank(a.i+state.seed)-rank(b.i+state.seed));
+    return result;
+  }
+
+  function move(state,count,offset) {
+    state.ed=false;
+    state.pos=(state.pos+offset+count)%count;
+    state.rev=false;
+  }
+  return Object.freeze({rank,selected,cards,move});
+})();
+// END generated src/memorize/deck.js
+// BEGIN generated src/memorize/review.js
+const BLReview = (() => {
+  const intervals = Object.freeze([1,3,7,14,30,60,120]);
+  function sync(list,marked,schedule,date) {
+    let newlyScheduled=0, changed=false;
+    for (const id in schedule) if (!marked[id]) {
+      delete schedule[id];
+      changed=true;
+    }
+    for (const {i} of list) if (marked[i] && !schedule[i]) {
+      schedule[i]={n:0,due:date(1+(newlyScheduled++%7))};
+      changed=true;
+    }
+    return changed;
+  }
+  const due = (v,marked,rv,date) => marked[v.i] && rv[v.i] && rv[v.i].due<=date(0);
+  function queue(list,marked,rv,date) {
+    return list.filter(v=>due(v,marked,rv,date)).sort((a,b)=>{
+      const x=rv[a.i].due, y=rv[b.i].due;
+      return x<y ? -1 : x>y ? 1 : a.i-b.i;
+    });
+  }
+  function next(list,marked,rv,date) {
+    const days=list.filter(v=>marked[v.i] && rv[v.i] && rv[v.i].due>date(0))
+      .map(v=>rv[v.i].due).sort();
+    return days.length ? {d:days[0],n:days.filter(d=>d==days[0]).length} : null;
+  }
+  function grade(previous,ok,date) {
+    const n=ok ? Math.min(((previous||{}).n||0)+1,intervals.length-1) : 0;
+    return {n,d:date(0),due:date(ok ? intervals[n] : 1)};
+  }
+  // 같은 날짜에는 같은 순서를 유지하고 오늘 계획에 포함된 구절은 제외한다.
+  function daily(list,marked,today,plan,count,mode) {
+    const day=Math.round(Date.parse(today+'T00:00Z')/864e5);
+    const excluded=new Set(plan ? plan.vs.map(x=>x.i) : []);
+    const choices=list.filter(v=>marked[v.i] && !excluded.has(v.i));
+    const n=Math.min(count,choices.length);
+    if (!n) return [];
+    if (mode=='seq') {
+      const len=choices.length, offset=((day*n)%len+len)%len;
+      return Array.from({length:n},(_,k)=>choices[(offset+k)%len]);
+    }
+    function rank(x) {
+      let a=(day*2654435761+x*40503)>>>0;
+      a^=a>>>15;
+      a=Math.imul(a,2246822519)>>>0;
+      a^=a>>>13;
+      return a;
+    }
+    return choices.sort((a,b)=>rank(a.i)-rank(b.i)).slice(0,n);
+  }
+  return Object.freeze({intervals,sync,due,queue,next,grade,daily});
+})();
+// END generated src/memorize/review.js
+// BEGIN generated src/memorize/progress.js
+const BLProgress = (() => {
+  function series(list,marked,sr) {
+    const cards=list.filter(v=>v.sr==sr);
+    return {cards,done:cards.filter(v=>marked[v.i]).length};
+  }
+  function stats(list,marked) {
+    const result={};
+    for (const sr of ['60','180','U']) {
+      const {cards,done}=series(list,marked,sr);
+      result[sr]={n:cards.length,d:done};
+    }
+    return result;
+  }
+  const reviewed = (list,rv,date) => list.filter(v=>rv[v.i] && rv[v.i].d==date(0)).length;
+  return Object.freeze({series,stats,reviewed});
+})();
+// END generated src/memorize/progress.js
+// BEGIN generated src/memorize/hints.js
+const BLHints = (() => {
+  const levels=[100,80,60,40,20];
+  function hide(state,seed) {
+    if (!state.show) state.pct=levels[(levels.indexOf(state.pct)+1)%levels.length];
+    state.show=false;
+    state.rev=false;
+    state.seed=seed;
+  }
+  function mask(words,id,offset,state) {
+    const count=Math.round(words.length*state.pct/100);
+    const rank=k=>BLDeck.rank(id*31+k+offset+state.seed);
+    return new Set(words.map((_,k)=>k).sort((a,b)=>rank(a)-rank(b)).slice(0,count));
+  }
+  return Object.freeze({hide,mask});
+})();
+// END generated src/memorize/hints.js
+// BEGIN generated src/memorize/notes.js
+// 입력 확인과 저장 성공 안내는 앱별 화면에서 담당한다.
+const BLNotes = (() => {
+  function append(notes,id,text,english) {
+    const s=text.trim();
+    if (!s) return false;
+    const d=new Date().toLocaleDateString(english?'en-US':'ko-KR');
+    (notes[id]||(notes[id]=[])).push({d,s});
+    return true;
+  }
+  function remove(notes,id,index) {
+    if (!notes[id]) return;
+    notes[id].splice(index,1);
+    if (!notes[id].length) delete notes[id];
+  }
+  const filter=(list,state,notes)=>list.filter(v=>BLDeck.selected(v,state)&&(notes[v.i]||[]).length);
+  return Object.freeze({append,remove,filter});
+})();
+// END generated src/memorize/notes.js
 /* 180구절: 한국어는 개역한글(설치한 개역개정 파일이 있으면 그 본문), 영어는 NIV(2011) */
-const B1=RAW2.split('\n').map((l,i)=>{const[k,t,r,x,e]=l.split('|');return{i:100+i,c:k[0],code:k.slice(0,2)+'-'+k.slice(2),t,r,x,e:e||'',sr:'180'}});
-const B0=RAW.split('\n').map((l,i)=>{const[c,t,r,x,e]=l.split('|');return{i,c:c[0],code:c[0]+'-'+c[1],t,r,x,e,sr:'60'}});
+const B1=BLVerses.parse(RAW2,'180');
+const B0=BLVerses.parse(RAW,'60');
 let U=[];try{U=JSON.parse(localStorage.getItem('u61')||'[]')}catch(e){}
-const su=()=>{try{localStorage.setItem('u61',JSON.stringify(U));return true}catch(e){return false}};   // 저장 공간이 가득 차면 false
+let memoWarned=false;
+function warnMemoStorage(){
+  if(memoWarned)return;
+  memoWarned=true;
+  setTimeout(()=>{alert(HUB.en?'Memorization data could not be saved. Check device storage.':'암송 기록을 저장하지 못했어요. 저장 공간을 확인해 주세요.');memoWarned=false},0);
+}
+const su=()=>{try{localStorage.setItem('u61',JSON.stringify(U));return true}catch(e){warnMemoStorage();return false}};   // 저장 공간이 가득 차면 false
 const V=[];
 const CAT={A:'새로운 삶',B:'그리스도를 전파함',C:'하나님을 의뢰함',D:'그리스도 제자의 자격',E:'그리스도를 닮아감',uM:'내 구절',1:'하나님을 알아감',2:'사랑 안에서 자라감',3:'믿음 안에서 자라감',4:'승리 안에서 행함',5:'그리스도를 증거함'};
 let CN={};try{CN=JSON.parse(localStorage.getItem('c61')||'{}')}catch(e){}
-const sc0=()=>{try{localStorage.setItem('c61',JSON.stringify(CN))}catch(e){}};
+const sc0=()=>{try{localStorage.setItem('c61',JSON.stringify(CN))}catch(e){warnMemoStorage()}};
 const cl=c=>c[0]=='u'?c.slice(1):c;const cn=c=>cl(c)+' '+(CN[c]||CAT[c]||'');
 const cats=()=>[...new Set(V.filter(v=>v.sr==S.sr).map(v=>v.c))];
 const SEC={'1A':'예수 그리스도','1B':'성령','1C':'하나님','2A':'사랑으로 말함','2B':'사랑으로 대함','2C':'사랑으로 행함','3A':'약속','3B':'말씀','3C':'믿음','4A':'승리','4B':'순결','4C':'기도','5A':'전도','5B':'변명','5C':'그리스도 안에 있는 신자의 위치'};
 const sec=v=>SEC[v.code.slice(0,2)]||'';
 const hr=v=>`<div class="ref"><span class="w h" onclick="this.classList.toggle('h')">${v.r}</span></div>`;
 let M={};try{M=JSON.parse(localStorage.getItem('m61')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('m61',JSON.stringify(M))}catch(e){}};
+const save=()=>{try{localStorage.setItem('m61',JSON.stringify(M))}catch(e){warnMemoStorage()}};
 let S={show:false,hr:false,mode:'card',cat:'*',only:false,shuf:false,dir:0,pct:40,seed:1,pos:0,rev:false,rs:false,lang:2};
-const hs=n=>(n*2654435761)%4093;
-function deck(){if(S.due)return dueL();if(S.pl){const P=HUB.mmPlan&&HUB.mmPlan(ptd());return P?P.vs.map(x=>V.find(v=>v.i==x.i)).filter(Boolean):[]}let d=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(!S.only||!M[v.i]));if(S.shuf)d.sort((a,b)=>hs(a.i+S.seed)-hs(b.i+S.seed));return d}
+function plannedCards(){
+  const plan=HUB.mmPlan&&HUB.mmPlan(ptd());
+  return plan ? plan.vs.map(x=>V.find(v=>v.i==x.i)).filter(Boolean) : [];
+}
+function deck(){return BLDeck.cards(V,S,M,dueL,plannedCards)}
 const B=(t,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${t}</button>`;
 function R(){
 const d=deck(),n=d.length;S.pos=n?S.pos%n:0;
-const SV=V.filter(v=>v.sr==S.sr),done=SV.filter(v=>M[v.i]).length;
+const {cards:SV,done}=BLProgress.series(V,M,S.sr);
 let h=`<div class="row srrow">`+[['60','60구절'],['180','180구절'],['U','내 구절']].map(m=>B(m[1]+' ▾',`S.pk='${m[0]}';R()`,S.sr==m[0]&&!S.pl&&!S.due)).join('')+`</div>`+plRow()+(S.plp?plp():'')+dueBar()+vrow();
 if(S.mode=='notes'){h+=nv()}
 else if(S.due&&!n){h+=dueDone()}
@@ -10222,27 +11069,27 @@ document.getElementById('memoApp').innerHTML=h;
 if(S.pk){const pk=document.querySelector('#appMemo .pks'),row=document.querySelector('#appMemo .srrow');if(pk&&row){const t=Math.max(10,Math.round(row.getBoundingClientRect().bottom+6));pk.style.marginTop=t+'px';pk.style.maxHeight=`calc(100dvh - ${t+14}px)`}}   // 60 · 180 · 내 구절 단추 바로 아래로 펼쳐요
 if(n&&d[S.pos])try{localStorage.setItem('last61',JSON.stringify({sr:S.sr,i:d[S.pos].i}))}catch(e){}}
 let X={};try{X=JSON.parse(localStorage.getItem('x61')||'{}')}catch(e){}
-const sx=()=>{try{localStorage.setItem('x61',JSON.stringify(X))}catch(e){}};
+const sx=()=>{try{localStorage.setItem('x61',JSON.stringify(X))}catch(e){warnMemoStorage()}};
 let H={};try{H=JSON.parse(localStorage.getItem('h61')||'{}')}catch(e){}
-const sh=()=>{try{localStorage.setItem('h61',JSON.stringify(H))}catch(e){}};
+const sh=()=>{try{localStorage.setItem('h61',JSON.stringify(H))}catch(e){warnMemoStorage()}};
 let E={};try{E=JSON.parse(localStorage.getItem('e61')||'{}')}catch(e){}
-const se=()=>{try{localStorage.setItem('e61',JSON.stringify(E))}catch(e){}};
+const se=()=>{try{localStorage.setItem('e61',JSON.stringify(E))}catch(e){warnMemoStorage()}};
 let N={};try{N=JSON.parse(localStorage.getItem('n61')||'{}')}catch(e){}
-const sn=()=>{try{localStorage.setItem('n61',JSON.stringify(N))}catch(e){}};
-function rb(){V.length=0;B0.concat(B1).forEach(v=>V.push(Object.assign({r0:v.r,t0:v.t},v)));U.forEach(u=>{const c=/^u/.test(u.c)?u.c:'u'+u.c;V.push(Object.assign({r0:u.r,t0:u.t},u,{sr:'U',c,code:cl(c)+'★'}))})}
-function rb2(){rb();V.forEach(v=>{if(H[v.i]){v.r=H[v.i].r||v.r;v.t=H[v.i].t||v.t}})}
+const sn=()=>{try{localStorage.setItem('n61',JSON.stringify(N))}catch(e){warnMemoStorage()}};
+function rb(){BLVerses.rebuild(V,B0,B1,U)}
+function rb2(){BLVerses.rebuild(V,B0,B1,U,H)}
 const TA='width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box;';
-const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const he = BLCommon.text;
 const esc=s=>he(s).replace(/\n/g,'<br>');
 const en=v=>E[v.i]||v.e||'';
 function mmBtn(){return `<button class="mmb${S.mn?' on':''}" onclick="S.mn=!S.mn;S.rs=false;R()"><b>⋮</b> 추가 메뉴 ${S.mn?'▴':'▾'}</button>`}
 function mmList(NP,n){return S.mn?`<div class="mml">`+(NP?B('✍️ 묵상 기록'+' ('+(N[NP.i]||[]).length+')','S.nt=!S.nt;S.mn=false;R()',S.nt):'')+B('➕ 구절 추가',`S.ad=!S.ad;S.mn=false;S.msg='';R()`,S.ad)+B('💾 백업·복원',`S.bk=!S.bk;S.mn=false;S.msg='';R()`,S.bk)+B('🖼 배경 설정','S.bg=!S.bg;S.mn=false;R()',S.bg)+B(PT('🌙 묵상 모드 설정','🌙 Meditation mode'),'S.md=!S.md;S.mn=false;R()',S.md)+B('🏷 분류 이름 수정','S.ce=!S.ce;S.mn=false;R()',S.ce)+(NP?B('✏️ 제목·본문 수정','S.ed=true;S.mn=false;R()'):'')+B(S.rs?'⚠️ 정말 초기화할까요?':'↺ 진도 초기화',`if(S.rs){M={};save();S.rs=false;S.mn=false}else S.rs=true;R()`,S.rs)+`</div>`:''}
 function np(v,n){const a=N[v.i]||[];let h=`<div class="row mmrow">${mmBtn()}${B('📖 성경에서 열기','ob('+v.i+')')}</div>`+mmList(v,n);if(S.nt)h+=`<div class="card" style="min-height:0"><textarea id="nt" placeholder="${HUB.en?'Write your meditation on this verse':'이 말씀으로 묵상한 내용을 적어 보세요'}" style="${TA}height:110px"></textarea><div class="big">${B('기록 저장','an('+v.i+')','on')}</div>`+a.map((e,k)=>`<div class="li" style="align-items:flex-start"><div><small>${e.d}</small><br>${esc(e.s)}</div>${B('삭제','dn('+v.i+','+k+')')}</div>`).join('')+`</div>`;return h}
-function an(i){const t=document.getElementById('nt').value.trim();if(!t)return;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R()}
-function dn(i,k){if(!N[i]||!confirm(HUB.en?'Delete this meditation?':'이 묵상 기록을 지울까요?'))return;N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()}
+function an(i){if(BLNotes.append(N,i,document.getElementById('nt').value,HUB.en)){sn();R()}}
+function dn(i,k){if(!N[i]||!confirm(HUB.en?'Delete this meditation?':'이 묵상 기록을 지울까요?'))return;BLNotes.remove(N,i,k);sn();R()}
 function gt(i){if(S.due)dueEnd();S.pl=false;S.mode='card';S.cat='*';S.sr=V.find(v=>v.i==i).sr;S.only=false;S.shuf=false;S.pos=Math.max(0,deck().findIndex(v=>v.i==i));S.rev=false;S.nt=true;R()}
-function nv(){const L=V.filter(v=>v.sr==S.sr&&(S.cat=='*'||v.c==S.cat)&&(N[v.i]||[]).length);if(!L.length)return `<div class="card"><p class="q">아직 적은 묵상 기록이 없어요. 카드 아래 ⋮ 추가 메뉴 › 묵상 기록이나 첫 화면 암송 카드의 ✍️ 묵상 기록에서 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
-function ad1(c,t,r,x,e){U.push({i:Math.max(999,...U.map(u=>u.i))+1,c,t,r,x,e,u:1,code:c+'★'})}
+function nv(){const L=BLNotes.filter(V,S,N);if(!L.length)return `<div class="card"><p class="q">아직 적은 묵상 기록이 없어요. 카드 아래 ⋮ 추가 메뉴 › 묵상 기록이나 첫 화면 암송 카드의 ✍️ 묵상 기록에서 적어 보세요.</p></div>`;return L.map(v=>`<div class="card" style="min-height:0;margin-bottom:10px"><div class="ref" style="font-size:18px">${v.r}</div>`+N[v.i].map(e=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><small>${e.d}</small><br>${esc(e.s)}</div>`).join('')+`<div class="row">${B('이 구절 보기',`gt(${v.i})`)}</div></div>`).join('')}
+function ad1(c,t,r,x,e){BLVerses.add(U,c,t,r,x,e)}
 function ap(){const o=[...new Set(['uM',...V.filter(v=>v.sr=='U').map(v=>v.c)])].map(c=>`<option value="${c}">${he(cn(c))}</option>`).join('');return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">구절 추가</div><select id="ac" style="${TA}margin-bottom:6px">${o}</select><input id="ar" placeholder="출처 (예: 요3:16)" style="${TA}margin-bottom:6px"><button onclick="fillAr()" style="margin-bottom:6px">✍️ 출처로 본문 채우기</button> <small id="arMsg"></small><input id="at" placeholder="주제 제목 (선택)" style="${TA}margin-bottom:6px"><textarea id="ax" placeholder="한글 본문" style="${TA}height:90px;margin-bottom:6px"></textarea><textarea id="ae" placeholder="NIV 본문 (선택)" style="${TA}height:70px"></textarea><div class="big">${B('구절 추가','av()','on')}</div><div class="tag" style="margin-top:14px">여러 구절 한꺼번에 붙여넣기</div><small>분류 줄(F. 이름), 주제 줄(1. 이름), 「출처 한글본문」 줄, 이어지는 영어 줄 형식을 인식해요.</small><textarea id="abk" style="${TA}height:120px;margin-top:6px"></textarea><div class="big">${B('붙여넣은 구절 추가','ab2()','on')}${B('닫기',`S.ad=false;S.msg='';R()`)}</div><small>${S.msg||''}</small></div>`}
 function av(){const g=k=>document.getElementById(k).value.trim(),r=g('ar'),x=g('ax');if(!r||!x){S.msg='출처와 한글 본문을 입력해 주세요';R();return}ad1(g('ac'),g('at')||'내가 추가한 구절',r,x,g('ae'));su();rb2();S.msg='추가했어요. 계속 추가하거나 닫아 주세요';R()}
 function ab2(){const L=document.getElementById('abk').value.split('\n').map(s=>s.trim()).filter(Boolean);let c='uM',t='',n=0,last=null;const RF=/^([가-힣]{1,6}\s?\d+[:：]\d+(?:[-,~]\d+)*)\s+(.+)$/;
@@ -10251,8 +11098,37 @@ else if(m=s.match(RF)){if(U.some(u=>u.r==m[1])){last=null;continue}ad1(c,t||'내
 else if(m=s.match(/^\d+\.\s*(.+)$/)){t=m[1];last=null}
 else if(last&&/^[A-Za-z"'“‘(]/.test(s)){last.e=(last.e?last.e+' ':'')+s.replace(/^["“]|["”]$/g,'')}}
 sc0();su();rb2();S.msg=n?n+'구절을 추가했어요':'새로 인식된 구절이 없어요';R()}
-function kp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">백업 · 복원</div><small>내 구절, 수정 내용, 노트, 진도가 담겨 있어요. 복사해서 메모 앱 등에 보관해 두세요.</small><textarea id="kb" style="${TA}height:120px;margin-top:6px" onfocus="this.select()">${he(JSON.stringify({M,X,H,E,CN,U,N}))}</textarea><div class="big">${B('이 내용으로 복원','rk()','on')}${B('닫기','S.bk=false;R()')}</div><small>${S.msg||''}</small></div>`}
-function rk(){try{const o=JSON.parse(document.getElementById('kb').value);M=o.M||{};X=o.X||{};H=o.H||{};E=o.E||{};CN=o.CN||{};U=o.U||[];N=o.N||{};save();sx();sh();se();sc0();su();sn();rb2();S.msg='복원했어요';S.bk=false}catch(e){S.msg='복원할 수 없는 내용이에요'}R()}
+function kp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">백업 · 복원</div><small>내 구절, 수정 내용, 노트, 진도가 담겨 있어요. 복사해서 메모 앱 등에 보관해 두세요.</small><textarea id="kb" style="${TA}height:120px;margin-top:6px" onfocus="this.select()">${he(JSON.stringify({M,X,H,E,CN,U,N,W:MW,RV:MRV}))}</textarea><div class="big">${B('이 내용으로 복원','rk()','on')}${B('닫기','S.bk=false;R()')}</div><small>${S.msg||''}</small></div>`}
+async function rk(){
+  const field=document.getElementById('kb');
+  const text=field.value;
+  const oldInert=document.body.inert;
+  document.body.inert=true;
+  try{
+    const db=await BLRestore.ready;
+    const value=JSON.parse(text,(k,v)=>{
+      if(['__proto__','prototype','constructor'].includes(k))throw Error();
+      return v;
+    });
+    const keys={M:'m61',X:'x61',H:'h61',E:'e61',CN:'c61',U:'u61',N:'n61',W:'w61',RV:'rv61'};
+    if(!Array.isArray(value.U)||!value.M||!value.U.every(v=>v&&Number.isSafeInteger(+v.i)&&+v.i>=1000&&typeof v.c==='string'&&typeof v.r==='string'&&typeof v.x==='string')||
+       new Set(value.U.map(v=>String(v.i))).size!==value.U.length)throw Error();
+    const changes=new Map();
+    for(const [name,k] of Object.entries(keys)){
+      if(!(name in value))continue;
+      const v=value[name];
+      if(!v||typeof v!=='object'||(name!=='U'&&Array.isArray(v)))throw Error();
+      if(name==='N'&&!Object.values(v).every(Array.isArray))throw Error();
+      changes.set(k,JSON.stringify(v));
+    }
+    BLRestore.schedule(value,changes,V,typeof mtd==='function'?mtd:td);
+    await BLRestore.lock(()=>BLRestore.apply(db,changes,{kv:[],previous:[]},[]));
+    ({M,X=X,H=H,E=E,CN=CN,U,N=N,W:MW=MW,RV:MRV=MRV}=value);
+    rb2();S.due=false;S.msg=(HUB.en?'Restored':'복원했어요');S.bk=false;
+  }catch(e){S.msg=(HUB.en?'Restore failed. Check backup and storage.':'복원하지 못했어요. 백업 내용과 저장 공간을 확인해 주세요.')}
+  finally{document.body.inert=BLRestore.blocked||oldInert}
+  R();
+}
 function dv(){const v=deck()[S.pos];if(!v||!v.u)return;if(!confirm(HUB.en?'Delete this verse from My verses?':'내 구절에서 이 구절을 지울까요?'))return;U=U.filter(u=>u.i!=v.i);[M,X,H,E,N,MRV].forEach(o=>delete o[v.i]);su();save();msrv();sx();sh();se();sn();rb2();S.ed=false;R()}
 function tv(v){return X[v.i]||(v.sr!='U'&&HUB.bible&&HUB.bible.nkText&&HUB.bible.nkText(String(v.r).replace(/(\d+),(\d+)$/,(m,a,b)=>+b===+a+1?a+'-'+b:m)))||v.x}
 const PR=['linear-gradient(160deg,#cfe8df,#f6efe0)','linear-gradient(160deg,#1f2d3d,#3b2f4f)','linear-gradient(160deg,#f6d5c8,#f3e8c9)','linear-gradient(160deg,#c9d8f0,#e8dcf2)'];
@@ -10261,13 +11137,13 @@ function sbg(){try{localStorage.setItem('bg61',JSON.stringify(BG));return 1}catc
 function ab(){const b=document.getElementById('appMemo');b.classList.toggle('hasbg',!!BG.v);b.style.background=BG.v?BG.v+' center/cover fixed':'';b.style.setProperty('--dim',BG.dim+'%')}
 function bgp(){return `<div class="card" style="min-height:0;margin-top:16px"><div class="tag">배경 설정</div><input type="file" accept="image/*" onchange="pk(this)" style="width:100%;font:inherit"><div class="row">${PR.map((g,k)=>`<button style="width:44px;height:32px;background:${g}" onclick="BG.v=PR[${k}];sbg();ab()"></button>`).join('')}</div><small>오른쪽으로 갈수록 글자 영역이 또렷해져요</small><input type="range" min="30" max="95" value="${BG.dim}" style="width:100%" oninput="BG.dim=+this.value;ab();sbg()"><div class="big">${B('배경 없애기',"BG.v='';sbg();ab();R()")}${B('닫기','S.bg=false;R()','on')}</div><small>${S.msg||''}</small></div>`}
 function pk(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);BG.v='url("'+c.toDataURL('image/jpeg',.72)+'")';S.msg=sbg()?'':'저장 공간이 부족해 이번에만 적용돼요';ab();R()};im.onerror=()=>{S.msg='이 사진은 불러올 수 없어요';R()};im.src=r.result};r.readAsDataURL(f)}
-function bw(s,v,z){const W=s.split(' '),n=Math.round(W.length*S.pct/100),hid=new Set(W.map((w,k)=>k).sort((a,b)=>hs(v.i*31+a+z+S.seed)-hs(v.i*31+b+z+S.seed)).slice(0,n));return W.map((w,k)=>`<span class="w${hid.has(k)?' h':''}" onclick="this.classList.toggle('h')">${w}</span>`).join(' ')}
+function bw(s,v,z){const W=s.split(' '),hid=BLHints.mask(W,v.i,z,S);return W.map((w,k)=>`<span class="w${hid.has(k)?' h':''}" onclick="this.classList.toggle('h')">${w}</span>`).join(' ')}
 /* 📖 본문 고르기: 0 한국어 · 1 영어(NIV) · 2 함께 */
 /* ◀ 외웠어요 ▶ */
 function nav3(v){const d=!!M[v.i];return `<div class="nav3"><button class="nv" onclick="go(-1)" aria-label="이전">‹</button><button class="mem${d?' on':''}" onclick="tg(${v.i})">${d?'✨ 외웠어요 ✓':'🌱 외웠어요'}</button><button class="nv" onclick="go(1)" aria-label="다음">›</button></div>`}
 /* 📋 암송 계획표 · 📊 암송 진도 — 첫 화면 🃏 오늘의 암송 카드가 이 표대로 구절을 보여 줘요 (설정 mv-mm…, 계산은 HUB.mmPlan) */
 const PT=(k,e)=>HUB.en?e:k,PTT=x=>HUB.en&&HUB.I18N&&HUB.I18N[x]||x;
-const ptd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ptd = BLCommon.today;
 const pAdd=(d,n)=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const PLS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},PL0=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const plSrc=()=>PL0('mv-mmsrc')||'all',plGs=()=>{try{const a=JSON.parse(PL0('mv-mmg')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
@@ -10283,23 +11159,25 @@ function plRow(){const P=HUB.mmPlan&&HUB.mmPlan(ptd()),st=HUB.memo.stats(),dn=st
    +`<button class="pgear${S.plp?' sel':''}" onclick="S.plp=!S.plp;S.plw=4;R()" title="${PT('암송 계획표','Memory plan')}" aria-label="${PT('암송 계획표','Memory plan')}"><b>⚙️</b><small>${PT('계획','Plan')}</small></button></div>`}
 /* ── 📅 복습 일정 — 암송 복습 앱과 같은 기록(rv61 = {구절 번호:{n:단계, d:마지막 복습일, due:다음 복습일}})을 함께 써요
    '외웠어요'를 누른 구절만 일정에 들어가요. 🙂 기억해요 → 간격이 1·3·7·14·30·60·120일로 늘고, 😕 다시 → 내일 다시. */
-const MINT=[1,3,7,14,30,60,120];
+const MINT=BLReview.intervals;
 let MRV={};const mrvLoad=()=>{try{MRV=JSON.parse(localStorage.getItem('rv61')||'{}')||{}}catch(e){MRV={}}};mrvLoad();
-const msrv=()=>{try{localStorage.setItem('rv61',JSON.stringify(MRV))}catch(e){}};
-const mtd=o=>{const d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const mdd=x=>Math.round((new Date(x+'T00:00')-new Date(mtd(0)+'T00:00'))/864e5);
+const msrv=()=>{try{localStorage.setItem('rv61',JSON.stringify(MRV))}catch(e){warnMemoStorage()}};
+const mtd = BLCommon.reviewDate;
+const mdd = BLCommon.daysFromToday;
 const mrl=n=>n<=0?PT('오늘','today'):n==1?PT('내일','tomorrow'):PT(n+'일 뒤','in '+n+' days');
 const mmd=x=>{const[y,m,d]=x.split('-').map(Number);return HUB.en?new Date(y,m-1,d).toLocaleDateString('en',{month:'short',day:'numeric'}):m+'월 '+d+'일'};
-function syncR(){let k=0,ch=0;for(const i in MRV)if(!M[i]){delete MRV[i];ch=1}
-  V.forEach(v=>{if(M[v.i]&&!MRV[v.i]){MRV[v.i]={n:0,due:mtd(1+(k++%7))};ch=1}});if(ch)msrv()}
-const isDue=v=>M[v.i]&&MRV[v.i]&&MRV[v.i].due<=mtd(0);
-function dueL(){return V.filter(isDue).sort((a,b)=>MRV[a.i].due<MRV[b.i].due?-1:MRV[a.i].due>MRV[b.i].due?1:a.i-b.i)}
-function nextDue(){const L=V.filter(v=>M[v.i]&&MRV[v.i]&&MRV[v.i].due>mtd(0)).map(v=>MRV[v.i].due).sort();if(!L.length)return null;return{d:L[0],n:L.filter(x=>x==L[0]).length}}
-const doneToday=()=>V.filter(v=>MRV[v.i]&&MRV[v.i].d==mtd(0)).length;
+function syncR(){if(BLReview.sync(V,M,MRV,mtd))msrv()}
+const isDue=v=>BLReview.due(v,M,MRV,mtd);
+function dueL(){return BLReview.queue(V,M,MRV,mtd)}
+function nextDue(){return BLReview.next(V,M,MRV,mtd)}
+const doneToday=()=>BLProgress.reviewed(V,MRV,mtd);
 function dueStart(){mrvLoad();S.pl=false;S.plp=false;S.due=true;S.mode='card';S.dp=S.pos;S.pp=[S.show,S.pct];S.show=false;S.pct=100;S.pos=0;S.rev=false;S.ed=false;S.pk=null;S.nt=false;R();window.scrollTo(0,0)}
 function dueEnd(){if(!S.due)return;S.due=false;if(S.pp){[S.show,S.pct]=S.pp;S.pp=null}S.pos=S.dp||0;S.rev=false;R()}
-function dgr(ok){const v=deck()[S.pos];if(!v)return;const n=ok?Math.min(((MRV[v.i]||{}).n||0)+1,MINT.length-1):0;
-  MRV[v.i]={n,d:mtd(0),due:mtd(ok?MINT[n]:1)};msrv();S.rev=false;S.seed=Date.now()%1000;R()}
+function dgr(ok){
+  const v=deck()[S.pos];if(!v)return;
+  MRV[v.i]=BLReview.grade(MRV[v.i],ok,mtd);
+  msrv();S.rev=false;S.seed=Date.now()%1000;R()
+}
 function dueBar(){return '';const L=dueL(),k=doneToday();
   if(S.due)return '';
   if(0)return `<div class="dueb"><span>📅 <b>${PT('오늘 복습','Today’s review')}</b> · ${PT('남은 구절 '+L.length,L.length+' left')}${k?' · '+PT('한 것 '+k,k+' done'):''}</span>${B(PT('끝내기','Finish'),'dueEnd()')}</div>`;
@@ -10362,11 +11240,7 @@ function mdp(){const bg=mdBgV(),fs=mdFsV(),v=deck()[S.pos];
 /* 📅 복습: 외운 구절 가운데 날마다 몇 구절(mv-rvn, ⚙️ 계획에서 정해요)을 날짜마다 섞어 골라요 — 오늘 구절은 빼요.
    누를 때마다 아래 카드가 복습 구절로 차례로 바뀌어요. 같은 날엔 같은 구절이에요. */
 const rvN=()=>{const n=+(localStorage.getItem('mv-rvn')||3);return n>=1&&n<=20?n:3};
-function rvList(){const d=ptd(),dn=Math.round(Date.parse(d+'T00:00Z')/864e5),P=HUB.mmPlan&&HUB.mmPlan(ptd()),ex=new Set(P?P.vs.map(x=>x.i):[]);
-  const h=x=>{let a=(dn*2654435761+x*40503)>>>0;a^=a>>>15;a=Math.imul(a,2246822519)>>>0;a^=a>>>13;return a};
-  const L=V.filter(v=>M[v.i]&&!ex.has(v.i)),n=Math.min(rvN(),L.length);
-  if(rvM()=='seq'){const o=((dn*n)%(L.length||1)+(L.length||1))%(L.length||1);return Array.from({length:n},(_,k)=>L[(o+k)%L.length])}   // 순서대로: 날마다 다음 구절들로
-  return L.sort((a,b)=>h(a.i)-h(b.i)).slice(0,n)}
+function rvList(){return BLReview.daily(V,M,ptd(),HUB.mmPlan&&HUB.mmPlan(ptd()),rvN(),rvM())}
 const rvM=()=>localStorage.getItem('mv-rvm')=='seq'?'seq':'rand';
 function rvMSet(m){try{localStorage.setItem('mv-rvm',m)}catch(e){}R()}
 function rvNext(){const L=rvList();if(!L.length)return;if(S.due)dueEnd();
@@ -10469,7 +11343,7 @@ function sc(){cats().forEach(c=>{const t=document.getElementById('c'+c).value.tr
 function rc(){CN={};sc0();S.ce=false;R()}
 function sv(){const v=deck()[S.pos],g=k=>document.getElementById(k).value.trim(),t=g('ed'),r=g('er'),h=g('et');if(t){X[v.i]=t;sx()}const ee=g('ee');if(ee){E[v.i]=ee;se()}if(r)v.r=r;if(h)v.t=h;H[v.i]={r:v.r,t:v.t};sh();S.ed=false;R()}
 function rv(){const v=deck()[S.pos];delete X[v.i];delete E[v.i];delete H[v.i];v.r=v.r0;v.t=v.t0;sx();sh();S.ed=false;R()}
-function go(k){const n=deck().length;S.ed=false;S.pos=(S.pos+k+n)%n;S.rev=false;R()}
+function go(k){BLDeck.move(S,deck().length,k);R()}
 function tg(i){if(M[i]){delete M[i];delete MRV[i]}else{M[i]=1;if(!MRV[i])MRV[i]={n:0,due:mtd(1)}}save();msrv();R()}
 function mk(){const v=deck()[S.pos];M[v.i]=1;save();S.rev=false;if(!S.only)S.pos++;R()}
 /* ── 제목 목록 팝업 ── */
@@ -10517,24 +11391,52 @@ HUB.memo={
   notes(i){return (N[i]||[]).slice()},   // ✍️ 묵상 기록: 첫 화면 암송 카드와 암송 복습이 같은 기록(n61)을 씀
   addNote(i,t){t=String(t||'').trim();if(!t)return false;(N[i]=N[i]||[]).push({d:new Date().toLocaleDateString(HUB.en?'en-US':'ko-KR'),s:t});sn();R();return true},
   delNote(i,k){if(!N[i])return;N[i].splice(k,1);if(!N[i].length)delete N[i];sn();R()},
-  stats(){const o={};for(const sr of ['60','180','U']){const L=V.filter(v=>v.sr==sr);o[sr]={n:L.length,d:L.filter(v=>M[v.i]).length}}return o},
+  stats(){return BLProgress.stats(V,M)},
   exportData(){const ls={};for(const k of MEMO_KEYS){const v=localStorage.getItem(k);if(v!=null)ls[k]=v}return {app:'memorize60',ls}},
-  importData(d){const ls=(d&&d.ls)||{},J=s=>{try{return JSON.parse(s)}catch(e){return null}};
-    const mg=(k,o)=>{const x=J(ls[k]);if(x&&typeof x=='object')Object.assign(o,x)};
-    mg('m61',M);mg('x61',X);mg('h61',H);mg('e61',E);mg('c61',CN);
-    const n=J(ls['n61']);if(n)for(const i in n){const a=N[i]||(N[i]=[]);for(const e of n[i])if(!a.some(z=>z.d==e.d&&z.s==e.s))a.push(e)}
-    const u=J(ls['u61']);if(Array.isArray(u))for(const x of u)if(!U.some(y=>y.r==x.r&&y.x==x.x)){if(U.some(y=>y.i==x.i))x.i=Math.max(999,...U.map(y=>y.i))+1;U.push(x)}
-    const rv=J(ls['rv61']);if(rv&&typeof rv=='object')for(const i in rv)if(!MRV[i]||(rv[i].d||'')>(MRV[i].d||''))MRV[i]=rv[i];syncR();msrv();
-    const w=J(ls['w61']);if(w&&typeof w=='object'){for(const k in w)MW[k]=Object.assign(MW[k]||{},w[k]);try{localStorage.setItem('w61',JSON.stringify(MW))}catch(e){}}
-    if(ls['vs61']!=null&&localStorage.getItem('vs61')==null)localStorage.setItem('vs61',ls['vs61']);
-    if(ls['bg61']!=null&&localStorage.getItem('bg61')==null)localStorage.setItem('bg61',ls['bg61']);
-    save();sx();sh();se();sc0();su();sn();rb2();ab();R()}
+  importData(d,state){
+    const old={M,X,H,E,CN,U,N,MRV,MW};
+    const fields={M:'m61',X:'x61',H:'h61',E:'e61',CN:'c61',U:'u61',N:'n61',MRV:'rv61',MW:'w61'};
+    const next={};
+    for(const [field,key] of Object.entries(fields))
+      next[field]=JSON.parse(localStorage.getItem(key)|| (field==='U'?'[]':'{}'));
+    const read=k=>JSON.parse(d.ls?.[k]||'null');
+    const ids=new Map();
+    let max=next.U.reduce((m,x)=>Math.max(m,+x.i),999);
+    for(const item of read('u61')||[]){
+      let dest=next.U.find(x=>x.r===item.r&&x.x===item.x);
+      if(!dest){
+        dest={...item};
+        if(next.U.some(x=>x.i==item.i))dest.i=++max;
+        max=Math.max(max,+dest.i);next.U.push(dest);
+      }
+      ids.set(String(item.i),dest.i);
+    }
+    const remap=o=>Object.fromEntries(Object.entries(o||{}).map(([i,v])=>[ids.get(i)??i,v]));
+    for(const k of ['M','X','H','E'])Object.assign(next[k],remap(read(fields[k])));
+    Object.assign(next.CN,read('c61')||{});
+    for(const [i,notes] of Object.entries(remap(read('n61')))){
+      const a=next.N[i]||(next.N[i]=[]);
+      for(const e of notes)if(!a.some(z=>z.d===e.d&&z.s===e.s))a.push(e);
+    }
+    for(const [i,v] of Object.entries(remap(read('rv61'))))
+      if(!next.MRV[i]||(v.d||'')>(next.MRV[i].d||''))next.MRV[i]=v;
+    for(const [k,v] of Object.entries(read('w61')||{}))
+      next.MW[k]=Object.assign(next.MW[k]||{},remap(v));
+    for(const k of ['vs61','bg61'])if(d.ls?.[k]!=null&&localStorage.getItem(k)==null)state.write(k,d.ls[k]);
+    state.undo.push(()=>{({M,X,H,E,CN,U,N,MRV,MW}=old);rb2();ab();R()});
+    ({M,X,H,E,CN,U,N,MRV,MW}=next);
+    rb2();
+    let count=0;
+    for(const v of V)if(M[v.i]&&!MRV[v.i])MRV[v.i]={n:0,due:mtd(1+(count++%7))};
+    for(const [field,key] of Object.entries(fields))state.save(key,next[field]);
+    state.afterMemo=()=>{ab();R()};
+  }
 };
 S.pct=100;if(HUB.en)S.lang=1;try{Object.assign(S,JSON.parse(localStorage.getItem('eye61')||'{}'))}catch(e){}
 try{const l=localStorage.getItem('mv-memolang');if(l!=null&&/^[012]$/.test(l))S.lang=+l}catch(e){}
 function se2(){try{localStorage.setItem('eye61',JSON.stringify({show:S.show,pct:S.pct}));localStorage.setItem('mv-memolang',String(S.lang))}catch(e){}}   // 본문 고르기는 따로 저장 (따로 쓰는 앱도 eye61을 씀)
 function bd0(v){const p=S.pct;S.pct=0;const r=bd(v,1);S.pct=p;return r}
-function hide(){if(!S.show){const P=[100,80,60,40,20];S.pct=P[(P.indexOf(S.pct)+1)%P.length]}S.show=false;S.rev=false;S.seed=Date.now()%1000;se2();R()}
+function hide(){BLHints.hide(S,Date.now()%1000);se2();R()}
 S.sr='60';S.mode='card';S.cat='*';S.only=false;S.shuf=false;S.dir=0;
 /* 🎙 눈 감고 소리 내어 암송 · 확인 */
 (()=>{
@@ -10583,18 +11485,7 @@ function vcFinish(){if(VC.st!='listen'||VC.fin)return;VC.fin=1;clearInterval(VC.
 function vcDone(){if(VC.st!='listen')return;vcStop(1);VC.fin=0;const h=vcHeard();
   VC.res=h?vcCmp(vcTxt(VC.v),h):null;VC.st='result';vcBeep(660,2);vcDraw()}
 /* 글자 맞추기: 띄어쓰기 · 문장부호는 빼고, 영어는 소문자 · 숫자 낱말로 맞춰요 */
-const VNUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12'};
-const vcN=w=>{w=w.toLowerCase().replace(/[’']/g,'');return (VNUM[w.replace(/[^a-z]/g,'')]||w).replace(/[^0-9a-z가-힣ㄱ-ㆎ]/g,'')};
-function vcChars(s){const W=s.split(/\s+/).filter(Boolean),c=[];W.forEach((w,k)=>{for(const ch of vcN(w))c.push([ch,k])});return{W,c}}
-function vcCmp(t,h){const A=vcChars(t),H=vcChars(h),a=A.c.slice(0,800),b=H.c.slice(0,800),n=a.length,m=b.length;
-  const D=[];for(let i=0;i<=n;i++)D.push(new Uint16Array(m+1));
-  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=a[i][0]==b[j][0]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
-  const ma=new Uint8Array(n),mb=new Uint8Array(m);let i=0,j=0;
-  while(i<n&&j<m){if(a[i][0]==b[j][0]){ma[i]=mb[j]=1;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
-  const tw=A.W.map(()=>[0,0]),hw=H.W.map(()=>[0,0]);a.forEach((x,k)=>{tw[x[1]][1]++;tw[x[1]][0]+=ma[k]});b.forEach((x,k)=>{hw[x[1]][1]++;hw[x[1]][0]+=mb[k]});
-  const st=([g,n])=>!n?'ok':g/n>=.8?'ok':g/n>=.4?'pt':'no';
-  return{tw:A.W.map((w,k)=>[w,st(tw[k])]),hw:H.W.map((w,k)=>[w,hw[k][1]&&hw[k][0]/hw[k][1]<.5?'x':'']),
-    sc:n?Math.round(100*ma.reduce((s,x)=>s+x,0)/n):0,nm:A.W.filter((w,k)=>st(tw[k])=='no').length,np:A.W.filter((w,k)=>st(tw[k])=='pt').length}}
+function vcCmp(target,heard){return BLCommon.compareSpeech(target,heard)}
 function vcLive(){const e=document.getElementById('vcLive');if(e)e.textContent=vcHeard()||'…'}
 function vcErr(k){return k=='not-allowed'||k=='service-not-allowed'?T('마이크 사용이 막혀 있어요. 주소창 옆 🔒(또는 ⋮ › 설정 › 사이트 설정 › 마이크)에서 이 사이트의 마이크를 <b>허용</b>한 뒤 다시 해 보세요. 아이폰은 설정 › Safari › 마이크에서 허용해요.','The microphone is blocked. Allow the microphone for this site (🔒 next to the address bar, or ⋮ › Settings › Site settings › Microphone), then try again. On iPhone: Settings › Safari › Microphone.')
   :k=='audio-capture'?T('마이크를 찾지 못했어요. 마이크가 연결돼 있는지, 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요.','No microphone was found. Check that one is connected and not being used by another app.')
@@ -10750,7 +11641,7 @@ box.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[
   const k=dx<0?1:-1;go(k);const c=box.querySelector('.card');
   if(c&&c.animate)c.animate([{transform:`translateX(${k*40}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:180,easing:'ease-out'})},{passive:true});
 })();
-rb2();syncR();
+rb2();BLRestore.ready.then(()=>{syncR();R()});
 /* 마지막으로 보던 구절에서 다시 열기 */
 try{const P0=HUB.mmPlan&&HUB.mmPlan(ptd()),f=P0&&P0.vs[0]&&V.find(v=>v.i==P0.vs[0].i);   // 처음 열면 오늘 구절의 첫 구절부터
   if(f){S.sr=f.sr;S.pos=Math.max(0,deck().findIndex(v=>v.i==f.i))}
@@ -10819,6 +11710,231 @@ if(HUB.note)HUB.note.refresh();
   window.addEventListener('appinstalled', () => { later(-1); close(); });
   setTimeout(() => { if(!document.getElementById('instAsk')) document.body.appendChild(box); }, 1200);
 })();
+</script>
+<script>
+// BEGIN integrated workspace
+(()=>{
+  const host=document.createElement('div');
+  document.body.append(host);
+  const root=host.attachShadow({mode:'open'});
+  const style=document.createElement('style');
+  style.textContent=":host{--paper:#fcfaf4;--ink:#253d36;--line:#d9ded5;--accent:#205e50;--wash:#e5efe6}\ndialog{color:var(--ink);background:var(--paper);width:100%;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:0;font:16px/1.6 system-ui;overflow:hidden}\ndialog.dark{--paper:#192421;--ink:#f2eddf;--line:#40524b;--accent:#9ddac5;--wash:#2c433b;color-scheme:dark}\naudio{max-width:100%}summary{cursor:pointer}aside button{margin:3px}aside select{max-width:95%}main:has(nav button:nth-child(4)[aria-pressed=true]) article [aria-pressed=true]{color:transparent;background:var(--line)}\n*{box-sizing:border-box;overflow-wrap:anywhere}\nheader,nav,.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\nheader{justify-content:space-between;padding:8px 3%;border-bottom:1px solid var(--line)}\nbutton,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:transparent;min-height:44px;padding:7px 11px;max-width:100%}\nbutton{cursor:pointer}button:hover,[aria-pressed=true]{background:var(--wash);color:var(--accent)}\nbutton:focus-visible,input:focus-visible{outline:2px solid var(--accent)}\ndialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}\nmain{display:grid;grid-template-columns:132px minmax(0,1.7fr) minmax(320px,1fr);min-height:0}\nnav{align-content:start;padding:24px 10px}nav button{width:100%;border:0}\narticle,aside{overflow:auto;padding:clamp(14px,3vw,44px);border-left:1px solid var(--line)}\narticle div:not(.row)>button,section button{display:block;text-align:left;width:100%;border:0}\narticle div:not(.row)>button{font:var(--size,20px)/var(--leading,1.9) var(--face,serif)}\nsmall,b{color:var(--accent)}h2{font:600 24px serif;margin:16px 0}\nblockquote{margin:16px 0;padding:12px;border-left:3px solid var(--accent);background:var(--wash)}\npre{white-space:pre-wrap;font:inherit;user-select:text}\nsection{margin:14px 0;border-top:1px solid var(--line);padding-top:10px}\nform{display:flex;gap:4px;margin:12px 0}input{min-width:0;flex:1}form button{flex:none}\n@media(max-width:840px){\nmain{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}\nnav{grid-row:2;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 0 max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}\nnav button{padding:4px 0;font-size:14px}\nmain:not(.reading) article,.reading aside{display:none}\nheader{font-size:14px}article,aside{border:none}\n}\n";
+  root.append(style);
+  function add(parent,tag,text=''){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    parent.append(el);
+    return el;
+  }
+  function btn(parent,label,click){
+    const el=add(parent,'button',label);
+    el.onclick=click;
+    return el;
+  }
+  const d=add(root,'dialog');
+  d.setAttribute('aria-label','Basic Life');
+  d.classList.toggle('dark',matchMedia('(prefers-color-scheme: dark)').matches);
+  const header=add(d,'header');
+  add(header,'b','Basic Life');
+  const tools=add(header,'div');tools.className='row';
+  btn(tools,'명암',()=>d.classList.toggle('dark'));
+  const standalone=!!window.HUB?.previewReader?.standalone;
+  const back=btn(host,'새 화면',()=>{if(!d.open&&rows){show(tab);d.showModal()}});
+  back.hidden=true;
+  back.style.cssText='position:fixed;right:8px;bottom:76px;z-index:99999;background:#205e50;color:white;padding:12px;border-radius:16px';
+  add(root,'slot');
+  btn(tools,'기존 앱',()=>d.close());
+  const main=add(d,'main'),nav=add(main,'nav'),article=add(main,'article'),aside=add(main,'aside');
+  const tabs=['말씀','묵상','연구','훈련','나의 공간'];
+  let tab=0,b,c,v,api,rows;
+  const key=()=>[b,c,v].join('.');
+  const verse=()=>rows.find(x=>x[0]===v)?.[1]||'';
+  const go=action=>{d.close();action()};
+  function searchBox(parent,hint,submit){
+    const form=add(parent,'form'),input=add(form,'input');
+    input.placeholder=hint;input.setAttribute('aria-label',hint);
+    add(form,'button','검색');
+    const result=add(parent,'div');
+    let token=0;
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      const box=document.createElement('section'),id=++token;
+      if(parent===aside)release();
+      result.textContent='찾는 중…';
+      try{await submit(input.value.trim(),box,()=>token===id&&form.isConnected&&d.open)}
+      catch{box.textContent='자료를 열 수 없습니다. 저장 상태를 확인해 주세요.'}
+      if(token===id&&form.isConnected&&d.open)result.replaceChildren(box);
+    };
+  }
+  function searchBible(q,box){
+    if(!q){box.textContent='장절이나 낱말을 입력하세요.';return}
+    const {ref,out,total,replaced}=api.search(q);
+    if(ref){
+      if(ref.ok)btn(box,api.title(ref.b,ref.c)+(ref.v?' '+ref.v+'절':''),()=>read(ref.b,ref.c,ref.v));
+      else box.textContent='장절을 확인해 주세요.';
+      return;
+    }
+    add(box,'b',(replaced?'어미 조정 · ':'')+total+'절 중 '+out.length+'절');
+    for(const [i,j,n,t] of out)btn(box,api.ref([i,j,n].join('.'))+' · '+t,()=>read(i,j,n));
+    btn(box,'기존 검색 열기',()=>go(()=>api.fullSearch(q)));
+  }
+  function notes(){
+    for(const [cat,label] of [['word','새 묵상'],['prayer','새 기도']]){
+      btn(aside,label,()=>go(()=>HUB.note.newFrom({cat,sub:cat==='word'?'med':'',ref:api.ref(key()),verse:verse()})));
+    }
+    btn(aside,'구절 메모와 녹음',()=>go(()=>api.launch(key(),'memo')));
+    add(aside,'p','빈칸으로 검색하면 모든 말씀·기도 기록과 구절 메모가 보입니다.');
+    searchBox(aside,'날짜·내용·구절',async(q,box,active)=>{
+      const words=q.toLowerCase().split(/\s+/);
+      const found=[...HUB.previewNotes(),...await api.memos(active)].filter(r=>words.every(w=>(r.label+' '+r.text).toLowerCase().includes(w)));
+      add(box,'b',found.length+'건');
+      let offset=0;
+      function nextPage(){
+        for(const r of found.slice(offset,offset+40))renderRecord(r);
+        offset+=40;
+        if(offset<found.length)btn(box,'더 보기',e=>{
+          e.currentTarget.remove();
+          nextPage();
+        });
+      }
+      nextPage();
+      function renderRecord(r){
+        const card=add(box,'section');
+        add(card,'small',r.label+(r.audio?' · 녹음 '+r.audio+'개':''));
+        add(card,'p',r.text);
+        if(r.key)btn(card,'메모 열기',()=>go(()=>api.launch(r.key,'memo')));
+        for(const [i,id] of (r.ids||[]).entries()){
+          btn(card,'녹음 '+(i+1)+' 듣기',async e=>{
+            const button=e.currentTarget;
+            button.disabled=true;
+            try{
+              const blob=await HUB.previewAudio(id);
+              if(!card.isConnected||!d.open)return;
+              const audio=add(card,'audio');audio.controls=true;
+              audio.src=URL.createObjectURL(blob);
+              button.remove();
+            }catch{button.textContent='녹음 파일 없음'}
+          });
+        }
+      }
+    });
+  }
+  function study(){
+    const sel=add(aside,'select');
+    sel.setAttribute('aria-label','대조 번역본');
+    for(const [id,name] of api.translations())if(id!==api.version())add(sel,'option',name).value=id;
+    const compare=btn(aside,'번역본 비교',async()=>{
+      compare.disabled=sel.disabled=true;
+      try{target.textContent=await api.compare(sel.value,key())||'이 절이 없습니다.'}
+      catch{target.textContent='번역본을 열지 못했습니다.'}
+      compare.disabled=sel.disabled=false;
+    });
+    const target=add(aside,'p');
+    sel.onchange=()=>{target.textContent=''};
+    add(aside,'small','원어·주석은 처음 열 때 인터넷이 필요할 수 있습니다.');
+    const row=add(aside,'div');row.className='row';
+    for(const [id,label] of [['original','원어'],['comment','주석'],['card','말씀 카드']])
+      btn(row,label,()=>go(()=>api.launch(key(),id)));
+    searchBox(aside,'설치한 사전에서 찾기',async(q,box)=>{
+      const items=q?await api.lookup(q):[];
+      if(!items.length)box.textContent='설치한 사전에서 찾지 못했습니다.';
+      for(const item of items)add(box,'p',item.d+' · '+item.h+' '+item.t);
+    });
+    const details=add(aside,'details');
+    add(details,'summary','AI 해설 질문 미리보기');
+    const text=add(details,'pre',api.prompt(key()));
+    btn(details,'질문 복사',async e=>{
+      const el=e.currentTarget;
+      try{await navigator.clipboard.writeText(text.textContent);el.textContent='복사 완료'}
+      catch{el.textContent='위 내용을 직접 선택해 복사하세요'}
+    });
+  }
+  function train(){
+    const quote=aside.querySelector('blockquote');
+    quote.textContent='본문을 떠올려 보세요.';
+    btn(aside,'첫 글자 힌트',()=>quote.textContent=verse().split(/\s+/).map(w=>w[0]+'·'.repeat(w.length-1)).join(' '));
+    btn(aside,'정답 보기',()=>quote.textContent=verse());
+    btn(aside,'암송 복습',()=>go(()=>HUB.showApp('memo')));
+    add(aside,'h3','최근 7일 · 읽음 표시');
+    for(const [day,count] of api.stats())add(aside,'div',day+'　'+count+'절');
+  }
+  function prefs(){
+    for(const [label,prop,values] of [['글자 크기','--size',['20px','18px','24px','28px']],['줄 간격','--leading',['1.9','1.5','2.2']],['글꼴','--face',['serif','sans-serif']]]){
+      const line=add(aside,'p',label+'　'),sel=add(line,'select');
+      sel.setAttribute('aria-label',label);
+      for(const value of values)add(sel,'option',({'serif':'명조','sans-serif':'고딕'})[value]||value).value=value;
+      sel.value=article.style.getPropertyValue(prop)||values[0];
+      sel.onchange=()=>article.style.setProperty(prop,sel.value);
+    }
+    add(aside,'p','보기 설정은 화면을 새로고침하면 초기화됩니다.');
+  }
+  function release(){for(const a of aside.querySelectorAll('audio')){a.pause();URL.revokeObjectURL(a.src)}}
+  d.addEventListener('close',()=>{if(!d.open){release();aside.replaceChildren()}});
+  function show(i){
+    release();
+    tab=i;
+    main.classList.toggle('reading',i===0);
+    [...nav.children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+    aside.replaceChildren();
+    add(aside,'small',api.ref(key()));
+    add(aside,'blockquote',verse());
+    add(aside,'h2',tabs[i]);
+    if(!i){
+      btn(aside,'본문에서 열기',()=>go(()=>api.open(key())));
+      for(let j=1;j<tabs.length;j++)btn(aside,tabs[j],()=>show(j));
+    }
+    if(i===1)notes();
+    if(i===2)study();
+    if(i===3)train();
+    if(i===4)prefs();
+    if(i===4)btn(aside,'설정과 백업',()=>go(()=>{HUB.showApp('note');HUB.note.openSettings()}));
+    aside.scrollTop=0;
+  }
+  function read(book,chapter,verseNo){
+    const next=api.chapter(book,chapter);
+    if(!next.length)return;
+    b=book;c=chapter;rows=next;
+    v=rows.some(x=>x[0]===verseNo)?verseNo:rows[0][0];
+    article.replaceChildren();
+    const bar=add(article,'div');bar.className='row';
+    btn(bar,'이전',()=>c>1?read(b,c-1):read(b-1,api.chapters(b-1))).disabled=!b&&c===1;
+    add(bar,'h2',api.title(b,c));
+    btn(bar,'다음',()=>c<api.chapters(b)?read(b,c+1):read(b+1,1)).disabled=b===65&&c===api.chapters(b);
+    btn(bar,'기존 본문',()=>go(()=>api.open(key())));
+    searchBox(article,'요 3:16 또는 낱말',searchBible);
+    const list=add(article,'div');
+    for(const [n,t] of rows){
+      const line=btn(list,n+'  '+t,()=>{
+        v=n;
+        for(const child of list.children)child.setAttribute('aria-pressed',child===line);
+        show(tab||2);
+      });
+      line.setAttribute('aria-pressed',n===v);
+    }
+    article.scrollTop=0;
+    show(tab);
+    if(verseNo)list.querySelector('[aria-pressed=true]').scrollIntoView({block:'center'});
+  }
+  tabs.forEach((name,i)=>btn(nav,name,()=>show(i)));
+  function start(){
+    api=window.HUB?.previewReader;
+    if(!api?.ready()||!HUB.bible||!HUB.memo||document.body.inert)return false;
+    read(...api.initial());
+    if(!rows)read(0,1);
+    back.hidden=!standalone;
+    if(!d.open)d.showModal();
+    return true;
+  }
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-workspace]')||d.open)return;
+    tab=0;
+    if(!start())alert('성경을 준비하고 있습니다. 잠시 후 다시 열어 주세요.');
+  });
+  if(!standalone)return;
+  let tries=0;
+  const timer=setInterval(()=>{if(start()||++tries>=200)clearInterval(timer)},100);
+})();
+// END integrated workspace
 </script>
 </body>
 </html>

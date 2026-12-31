@@ -1,0 +1,1638 @@
+html,body{margin:0}
+body.app-note{background:#f5f3ee}
+body.app-bible{background:#f6f2ea}
+body.app-memo{background:#faf8f4}
+@media(prefers-color-scheme:dark){body.app-memo{background:#17181a}}
+.app-off{display:none!important}
+html.fc #appNote{--navy:var(--frame)}
+html.fc #appBible{--accent:var(--frame)}
+@media(prefers-color-scheme:light){html.fc #appMemo{--ac:var(--frame)}}
+html.uf #appNote,html.uf #appBible,html.uf #appMemo,html.uf #instAsk{font-family:var(--ufont)!important}
+.fcsw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:5px;vertical-align:-3px;box-shadow:0 0 0 1.5px #fff}
+#bgPic{position:fixed;inset:0;z-index:-1;pointer-events:none;background-attachment:scroll}
+#bgPic::after{content:'';position:absolute;inset:0}
+body.app-bible #bgPic::after{background:rgba(255,253,248,.62)}
+html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:transparent!important}
+@media(prefers-color-scheme:dark){html.thm body.app-memo,html.thm body.app-memo #appMemo{background:#17181a!important}}
+.thsw{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:5px;vertical-align:-4px;border:1px solid #0002;background-size:60px!important}
+/* ===== 베이식 Life ===== */
+
+#appNote{--navy:#1f3a5f;--bg:var(--userbg,#f5f3ee);--card:#fff;--ink:#22252b;--mut:#7a7f88;--line:#e6e2d9;--red:#d64545;--badge:0px}
+#appNote *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#appNote{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.45}
+#appNote header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+#appNote header h1{font-size:21px;margin:0 0 0 34px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;min-width:0;flex:1;white-space:nowrap}
+#appNote header h1 #hname{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#appNote header h1 small{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#appNote header h1:not(.named) #hname{flex-shrink:1}
+#appNote header h1 #hlogo{display:flex;flex:none}
+#appNote header h1 .ulogo{object-fit:contain;border-radius:7px;background:#fff;padding:2px}
+#appNote .logoprev{width:52px;height:52px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
+#appNote .logoprev img,#appNote .logoprev svg{width:40px;height:40px;object-fit:contain;color:#fff}
+#appNote .logoprev img{background:#fff;border-radius:7px;padding:2px}
+#appNote header h1 .wlogo{width:38px;height:38px;object-fit:contain;flex:none;margin:-4px 8px -4px -2px;color:#fff}
+@media (max-width:440px){#appNote header h1.named small{display:none}}
+#appNote header small{opacity:.75;font-weight:400;font-size:13.5px;margin-left:8px}
+#appNote .iconbtn{background:none;border:0;color:inherit;font-size:22px;padding:4px 8px;cursor:pointer;line-height:1}
+#appNote .iconbtn.hmenu{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:12px;opacity:.92}#appNote .iconbtn.hmenu:active{background:rgba(255,255,255,.14)}#appNote .iconbtn.hmenu svg{pointer-events:none}
+#appNote .iconbtn.dark{color:var(--navy);font-size:28px}
+#appNote main{padding:14px 14px calc(100px + var(--badge));max-width:720px;margin:0 auto}
+#appNote nav{position:fixed;bottom:calc(var(--badge) + env(safe-area-inset-bottom));left:0;right:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;z-index:5}
+#appNote::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--badge) + env(safe-area-inset-bottom));background:var(--bg);z-index:4}
+#appNote nav button{flex:1;background:none;border:0;padding:7px 0 9px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit}
+#appNote nav button{position:relative}
+#appNote nav button.wtab span svg{display:block}
+#appNote nav button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px #fff}
+#wheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
+#wheelPop.on{background:rgba(20,20,30,.38)}
+#wheelPop.on .wpbox{transform:none;opacity:1}
+#wheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s}
+#wheelPop.on .wpbox{transform:none;opacity:1}
+#wheelPop .wpbox{position:relative}
+#wheelPop .wpgp{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 8px 4px;border-radius:12px;border:1.5px solid #2f6f5e;background:#eef6f2;color:#2f6f5e;font:inherit;font-size:18px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wpgp b{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.2px}
+#wheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
+#wheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
+#wheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
+#wheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#wheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wps path{fill:color-mix(in srgb,var(--c) 14%,#fff);stroke:#fffdf8;stroke-width:4;transition:fill .15s}
+#wheelPop .wps:hover path,#wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 26%,#fff)}
+#wheelPop .wps.on path{fill:var(--c)}
+#wheelPop .wps text{text-anchor:middle;pointer-events:none}
+#wheelPop .wpe{font-size:30px}
+#wheelPop .wpn{font-size:16px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#wheelPop .wps.on .wpn{fill:#fff}
+#wheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:3;cursor:pointer}
+#wheelPop .wpct{text-anchor:middle;font-size:18px;font-weight:800;fill:#fff;cursor:pointer}
+#wheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
+#appNote .mncard .mnmon{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 6px}
+#appNote .mncard .mnmon b{font-size:17px;min-width:120px;text-align:center}
+#appNote .mnsum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+#appNote .mnsum>div{background:var(--bg,#f7f4ee);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+#appNote .mnsum span{font-size:12px;color:var(--mut)}
+#appNote .mnsum b{font-size:15px;overflow-wrap:anywhere}
+#appNote .pin{color:#2e9a6f}
+#appNote .pout{color:#c0392b}
+#appNote .mnbud{margin-top:10px}
+#appNote .mnbar{display:block;height:8px;border-radius:99px;background:#eee6d8;overflow:hidden;flex:1;min-width:40px}
+#appNote .mnbar i{display:block;height:100%;border-radius:99px}
+#appNote .mnbud .mnbar{margin-top:5px}
+#appNote .mngive{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:12px;background:#f3eefa;color:#5c3d8f}
+#appNote .mngive b{font-size:15.5px}
+#appNote .mngive small{color:#7a68a0;font-size:12px}
+#appNote .mnrow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px}
+#appNote .mnrow .mnl{width:108px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appNote .mnrow b{flex:none;font-size:13px}
+#appNote .mnrow small{width:32px;flex:none;text-align:right;color:var(--mut)}
+#appNote .mntr .mtleg{display:flex;gap:12px;font-size:12.5px;color:var(--mut);margin:8px 0 2px}
+#appNote .mntr .mtleg i,#appNote .mntr .mtro i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#appNote .mntr .mtsvg{width:100%;height:auto;display:block;touch-action:manipulation}
+#appNote .mntr .mtband{fill:transparent}#appNote .mntr .mtband.on{fill:#f6efe0}
+#appNote .mntr .mtax{font-size:10px;fill:#8a8478;font-family:inherit}
+#appNote .mntr .mtax.on{fill:#222;font-weight:800}
+#appNote .mntr .mtro{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;min-height:40px;padding:6px 2px 0;color:var(--ink,#222)}
+#appNote .mntr .mtro b{width:100%;font-size:13.5px}
+#appNote .mntr .mtro button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;font-family:inherit;cursor:pointer}
+#appNote .mntr .mttab summary{font-size:12.5px;color:var(--mut);cursor:pointer;margin-top:6px}
+#appNote .mntr .mttab table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+#appNote .mntr .mttab th,#appNote .mntr .mttab td{padding:4px 3px;text-align:right;border-bottom:1px solid var(--line)}
+#appNote .mntr .mttab td:first-child{text-align:left;color:var(--mut)}
+#appNote .mngoal{width:100%;margin-top:6px}
+#appNote .mngoal .mnbar{margin-top:4px;background:#e4dbf3}
+#appNote .mngoal small{font-size:12px;color:#5c3d8f}
+#appNote .mngoal .mgy{display:block;margin-top:4px;color:#7a68a0}
+#appNote .mnpsum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut);margin:8px 0 4px}
+#appNote .mnpsum b{color:var(--ink,#222);font-size:13.5px}
+#appNote .mnplan .mnrow .mnl{width:112px}
+#appNote .mnpl{display:flex;flex-direction:column;gap:6px}
+#appNote .mnpl label{display:flex;align-items:center;gap:8px;font-size:14px}
+#appNote .mnpl label span{flex:1;min-width:0}
+#appNote .mnpl input{width:46%!important;text-align:right}
+#appNote .mnedit .mnpin{text-align:right}
+#appNote .mnptot{position:sticky;bottom:0;background:#fbf6ea;border:1px solid #efe3c8;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:13.5px}
+#appNote .mnsg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#eef4fc;border:1px solid #d6e4f6}
+#appNote .mnsg.done{background:#eaf7f2;border-color:#cbe9dc}
+#appNote .mnsg .mnbar{margin:6px 0 4px;background:#dbe6f4}
+#appNote .mnsg .sgic{font-size:15px;width:32px;height:32px}
+#appNote .mnsg .sgadd{padding:8px;font-size:14px}
+#appNote .mnrec .mnit.off{opacity:.5}
+#appNote .mnedit .mnsel{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;font-family:inherit;background:#fff}
+#appNote .mnedit .mnphb{position:relative;cursor:pointer;text-align:center}
+#appNote .mnit .mnrc{font-size:12px;font-weight:400}
+#appNote .mnday{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 4px;font-size:12.5px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:3px}
+#appNote .mnday i{font-style:normal}
+#appNote .mnit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:8px 2px;text-align:left;font-family:inherit;color:var(--ink,#222);cursor:pointer;border-radius:10px}
+#appNote .mnit:active{background:#f5efe3}
+#appNote .mnit .mne{font-size:22px;width:30px;text-align:center;flex:none}
+#appNote .mnit .mnt{flex:1;min-width:0;display:flex;flex-direction:column}
+#appNote .mnit .mnt b{font-size:14.5px}
+#appNote .mnit .mnt small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appNote .mnit .mna{font-weight:800;font-size:15px;text-align:right;display:flex;flex-direction:column;flex:none}
+#appNote .mnit .mna small{font-weight:500;font-size:11.5px;color:var(--mut)}
+#appNote .mnitr{display:flex;align-items:center;gap:2px}
+#appNote .mnitr .mnit{flex:1;min-width:0}
+#appNote .mnitr .idel{margin:0 0 0 2px}
+#appNote .idel{flex:none;background:none;border:0;padding:3px 5px;margin:-3px -3px -3px 0;font-size:13.5px;line-height:1.2;color:var(--mut);opacity:.55;cursor:pointer;border-radius:8px}
+#appNote .idel:active{background:#f1ede4;opacity:1}
+#appNote .mnset summary{font-weight:800;cursor:pointer}
+#appNote .mnset input,#appNote .mnedit input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;font-family:inherit;background:#fff}
+#appNote .mncat{display:inline-flex;align-items:center;gap:4px}
+#appNote .mncat button{border:0;background:none;color:var(--mut);font-size:12px;padding:0 0 0 2px;cursor:pointer}
+#appNote .mnedit .mnseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 4px}
+#appNote .mnedit .mnseg button{padding:11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+#appNote .mnedit .mnseg button.on{background:var(--c);border-color:var(--c);color:#fff}
+#appNote .mnedit .mnamt{font-size:24px!important;font-weight:800;text-align:right}
+#appNote .mnedit .chip.mng{border-color:#c9b3ea}
+#appNote nav button span{font-size:21px;filter:grayscale(1);opacity:.55}
+#appNote nav button.on{color:var(--navy);font-weight:800}
+#appNote nav button.on span,#appNote nav button[data-v="bible"] span{filter:none;opacity:1}
+/* 아랫줄 앱 바꾸기 단추 ‖ 메뉴 */
+#appNote nav .navsep,#appBible nav.tabs .navsep{flex:none;align-self:center;width:5px;height:30px;border-left:1.5px solid rgba(0,0,0,.18);border-right:1.5px solid rgba(0,0,0,.18);margin:0 3px}
+#appNote nav button.apsw,#appBible nav.tabs button.apsw{flex:1.05;position:relative;font-weight:800}
+#appNote nav button.apsw{color:#8a5a12}
+#appNote nav button.apsw>span{background:linear-gradient(135deg,#f6ead0,#ecd9ae)}
+#appBible nav.tabs button.apsw{color:#1f3a5f}
+#appBible nav.tabs button.apsw b{background:#dfe6f0;border-radius:99px;width:46px;height:24px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+#appNote nav button.apsw em,#appBible nav.tabs button.apsw em{position:absolute;top:1px;right:calc(50% - 30px);font-style:normal;font-size:10px;font-weight:800;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);color:inherit;display:flex;align-items:center;justify-content:center}
+#appNote nav button.apsw em svg,#appBible nav.tabs button.apsw em svg{width:10px;height:10px}   /* 📜 성경은 늘 컬러로 */
+#appNote .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+#appNote .row{display:flex;align-items:center;gap:8px}
+#appNote .between{justify-content:space-between}
+#appNote .grow{flex:1}
+#appNote .mt{margin-top:10px}#appNote .mb{margin-bottom:10px}
+#appNote .small{font-size:13px}#appNote .mut{color:var(--mut)}#appNote .center{text-align:center}#appNote .right{text-align:right}
+#appNote .ctitle{font-weight:800;font-size:16px;color:var(--c,var(--ink))}
+#appNote .chips{display:flex;flex-wrap:wrap;gap:6px}
+#appNote .bgsw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin-right:6px}
+#appNote .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+#appNote .chip.sm{padding:5px 11px;font-size:13px}
+#appNote .chip.on{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff;font-weight:700}
+#appNote .chip.done{border-color:var(--c);color:var(--c);font-weight:800;background:#fff}
+#appNote .btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit;text-align:center;display:inline-block}
+#appNote .btn.primary{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+#appNote .btn.full{width:100%}
+#appNote .btn.rec{background:var(--red);border-color:var(--red);color:#fff;padding:9px 14px}
+#appNote .btn.rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+#appNote .item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:11px 12px;margin-top:8px;cursor:pointer}
+#appNote .item .meta{font-size:12px;color:var(--mut)}
+#appNote .item .t{font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appNote .item .s{font-size:14px;color:#555;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#appNote .ihead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#appNote .ans{color:#2e9a6f;font-weight:700}
+#appNote .empty{text-align:center;color:var(--mut);padding:36px 0;font-size:14px}
+#appNote .cnt{margin:4px 2px -2px}
+#appNote .search{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;margin-bottom:2px}
+#appNote .datebox{position:relative;flex:1;text-align:center;cursor:pointer}
+#appNote button.datebox{background:none;border:0;padding:0;font:inherit;color:inherit}
+#appNote .calpickhint{font-size:13px;color:var(--mut,#777);text-align:center;margin:-2px 0 6px}
+#appNote .hero .big{font-size:28px;font-weight:800}
+#appNote .mstat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
+#appNote .mstat b{display:block;font-size:20px}
+#appNote .mstat span{font-size:12px;color:var(--mut)}
+#appNote .weekcard .wknav{font-size:26px;width:36px;height:36px;padding:0}
+#appNote .weekcard .wknav:disabled{opacity:.2}
+#appNote .wkback{display:block;margin:3px auto 0;border:1px solid var(--line);background:none;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;color:var(--navy);cursor:pointer}
+#appNote .sharecard{background:#fff;border:1.5px solid var(--navy);border-radius:14px;padding:14px;margin-bottom:12px}
+#appNote .sharecard .shurl{margin:10px 0;padding:10px 12px;background:#f1f4f8;border-radius:10px;font-size:14px;font-weight:700;color:var(--navy);word-break:break-all;user-select:all}
+#appNote .homebtn{margin:18px 0 8px;padding:14px;font-size:16px;font-weight:800;background:var(--navy);color:#fff;border:0}
+#appNote .week{display:grid;grid-template-columns:44px repeat(7,1fr);gap:6px 2px;font-size:12px;text-align:center;align-items:center}
+#appNote .wd{cursor:pointer;color:var(--mut);border-radius:8px;padding:2px 0}
+#appNote .wd.cur{background:var(--navy);color:#fff}
+#appNote .wl{text-align:left;color:var(--mut)}
+#appNote .dot{width:18px;height:18px;border-radius:50%;margin:auto;background:#ebe7de;color:#fff;font-size:10px;line-height:18px;font-weight:700}
+#appNote .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto}
+#appNote .hidden{display:none}
+#appNote #updBar{max-width:720px;margin:12px auto -2px;padding:0 14px}
+#appNote #updBar .ub{display:flex;align-items:center;gap:8px;background:#2e9a6f;color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 4px 12px rgba(46,154,111,.3)}
+#appNote #updBar .ub span{flex:1}
+#appNote #updBar .ub button{border:0;border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;color:#2e9a6f}
+#appNote #updBar .ub button.x{background:none;color:#fff;padding:4px 6px;font-size:16px}
+#appNote .guide details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+#appNote .guide summary{padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#appNote .guide summary::-webkit-details-marker{display:none}
+#appNote .guide summary::after{content:'＋';color:var(--mut);font-weight:400}
+#appNote .guide details[open] summary{border-bottom:1px solid var(--line);color:var(--navy)}
+#appNote .guide details[open] summary::after{content:'－'}
+#appNote .guide .gb{padding:10px 16px 16px;font-size:14.5px;line-height:1.75;word-break:keep-all}
+#appNote .guide .gb h4{margin:12px 0 2px;font-size:14.5px;color:var(--navy)}
+#appNote .guide .gb ol,#appNote .guide .gb ul{padding-left:20px;margin:4px 0}
+#appNote .guide .gb li{margin:2px 0}
+#appNote .guide .tip{background:#fff7e0;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px}
+#appNote .guide .warn{background:#fdecec;color:#8a2b2b;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px}
+#appNote .bkbar{background:#fff4e5;border:1px solid #f3cf9b;border-radius:16px;padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+#appNote .bkbar .bkt{display:flex;flex-direction:column;gap:2px;font-size:14px}
+#appNote .bkbar .bkt b{font-size:15px;color:#8a4b12}
+#appNote .bkbar .bkt span{color:#7a6a55;font-size:13px}
+#appNote .bkbar .bkb{display:flex;gap:8px}
+#appNote .bkbar .bkb button{flex:1;border:0;border-radius:10px;padding:9px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#d0682e;color:#fff}
+#appNote .bkbar .bkb button.later{flex:0 0 auto;padding:9px 14px;background:#fff;color:#8a4b12;border:1px solid #f3cf9b}
+#appNote .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#appNote .pic{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+#appNote .pic img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+#appNote .pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;cursor:pointer}
+#appNote #picView{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
+#appNote #picView.hidden{display:none}
+#appNote #recPop{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#appNote #recPop.hidden{display:none}
+#appNote #recPop .rpbox{background:var(--bg,#fff);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.2);max-height:86vh;display:flex;flex-direction:column;gap:10px}
+#appNote #recPop .rph{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:16px}
+#appNote #recPop textarea{flex:1;min-height:160px;max-height:46vh;width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;resize:none;-webkit-user-select:text;user-select:text}
+#appNote #recPop .rpbtns{display:flex;gap:8px}
+#appNote #recPop .rpbtns .btn{flex:1;padding:11px 6px}
+#appNote .item[data-a="open"],#appNote .pnitem[data-a],#appNote .mmedi[data-a]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#appNote #picView .pvback{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;background:rgba(255,255,255,.92);color:#222;border:0;border-radius:20px;padding:9px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#appNote #picView img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#appNote .vnotes{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
+/* 상단 펼침 메뉴 */
+#appNote header{flex-wrap:wrap}
+#appNote .qlk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#appNote .qlk .btn{font-size:14px;padding:10px 8px;white-space:normal;line-height:1.3}
+#appNote .qlk .btn:only-child{grid-column:1/-1}
+#appNote #topmenu{flex-basis:100%;display:flex;gap:4px;margin:10px -4px -2px;overflow-x:auto;scrollbar-width:none}
+#appNote #topmenu::-webkit-scrollbar{display:none}
+#appNote #topmenu button{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.1);border:0;color:#fff;font-family:inherit;font-size:15.5px;font-weight:700;padding:8px 5px;border-radius:999px;cursor:pointer;white-space:nowrap}
+html[lang=en] #appNote #topmenu button{flex:0 0 auto;font-size:14px;padding:8px 10px}
+@media (max-width:370px){html[lang=ko] #appNote #topmenu button{font-size:14.5px;padding:8px 3px}}
+#appNote #topmenu button i{font-style:normal;font-size:8px;opacity:.7;margin-left:2px;vertical-align:1px;display:inline-block;transition:transform .2s}
+#appNote #topmenu button.cur{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+#appNote #topmenu button.open{background:#fff;color:var(--navy)}
+#appNote #topmenu button.open i{transform:rotate(180deg)}
+#appNote #topdrop{position:absolute;left:0;right:0;top:100%;z-index:6;padding:0 10px}
+#appNote #topdrop .tdbox{max-width:700px;margin:6px auto 0;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 12px 30px rgba(15,31,56,.28);border-top:4px solid var(--c);padding:12px 14px 14px;animation:tdIn .18s ease-out}
+@keyframes tdIn{from{opacity:0;transform:translateY(-8px)}}
+#appNote #topdrop .tdh{font-weight:800;color:var(--c);font-size:16px}
+#appNote #topdrop .tdd{font-size:13px;color:var(--mut);margin:2px 0 10px}
+#appNote #topdrop .tdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+#appNote #topdrop .tdl button{text-align:left;background:#f7f5f0;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
+#appNote #topdrop .tdl button:active{background:#eee9df}
+#appNote #topdrop .tdl button.add{color:var(--c);font-weight:800}
+/* 아침 · 저녁 말씀 */
+#appNote .mev{position:relative;overflow:hidden;border:0;padding:8px 18px 16px;border-radius:20px;box-shadow:0 6px 18px rgba(31,58,95,.12)}
+#appNote .mev.morning{background:linear-gradient(160deg,#fff8e6 0%,#ffe6bf 55%,#ffd3a1 100%);color:#4a2c0e}
+#appNote .mev.evening{background:linear-gradient(160deg,#2a4a75 0%,#1a2f52 55%,#0f1d36 100%);color:#f3ecdc}
+#appNote .mevdeco{position:absolute;inset:0;pointer-events:none}
+#appNote .mevdeco .sun{position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffd36e 45%,rgba(255,190,90,0) 70%)}
+#appNote .mevdeco .moon{position:absolute;right:14px;top:62px;width:40px;height:40px;border-radius:50%;box-shadow:-10px 6px 0 0 #f6e7b4;transform:rotate(-20deg)}
+#appNote .mevdeco i{position:absolute;width:2.5px;height:2.5px;border-radius:50%;background:#fff;opacity:.55}
+#appNote .mevday{position:relative;display:flex;align-items:center;gap:4px;margin:0 -10px 12px;padding-bottom:8px;border-bottom:1px solid rgba(138,75,18,.18)}
+#appNote .evening .mevday{border-bottom-color:rgba(255,255,255,.16)}
+#appNote .mevday .datebox b{font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+#appNote .mevnav{border:0;background:none;color:inherit;font-size:30px;line-height:1;width:40px;height:40px;border-radius:50%;cursor:pointer;opacity:.75;font-family:inherit}
+#appNote .mevnav:active{background:rgba(255,255,255,.35)}
+#appNote .mevtabs{position:relative;display:flex;width:max-content;margin:0 auto;background:rgba(255,255,255,.45);border-radius:999px;padding:3px;gap:2px}
+#appNote .evening .mevtabs{background:rgba(255,255,255,.12)}
+#appNote .mevtabs button{border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;color:inherit;opacity:.7;cursor:pointer}
+#appNote .mevtabs button.on{opacity:1;background:#fff;color:#8a4b12;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#appNote .evening .mevtabs button.on{background:#f3ecdc;color:#1a2f52}
+#appNote .mevdate{position:relative;font-size:12.5px;opacity:.75;margin-top:12px}
+#appNote .mevtext{cursor:pointer;position:relative;margin:22px 4px 0!important;padding:4px 0;font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-size:21px;line-height:1.75;font-weight:700;word-break:keep-all;text-align:center;letter-spacing:-.2px}
+#appNote .mevtext::before{content:'“';position:absolute;left:-8px;top:-30px;font-size:64px;line-height:1;opacity:.18;font-family:Georgia,serif}
+#appNote .mevref{text-align:center!important;margin-top:14px!important}
+html[data-frame=walnut] #appNote .mev.morning{background:linear-gradient(160deg,#fbf1e4 0%,#f3dcc0 55%,#e7c39c 100%);color:#4a2c14}
+html[data-frame=walnut] #appNote .mev.morning .mevtabs button.on{color:#7a4a22}
+html[data-frame=walnut] #appNote .mev.evening{background:linear-gradient(160deg,#6a4529 0%,#4a2e1a 55%,#2e1b0e 100%)}
+html[data-frame=walnut] #appNote .evening .mevtabs button.on{color:#4a2e1a}
+html[data-frame=wine] #appNote .mev.morning{background:linear-gradient(160deg,#fdf0f2 0%,#f7d6dd 55%,#efbcc8 100%);color:#5a1a2a}
+html[data-frame=wine] #appNote .mev.morning .mevtabs button.on{color:#8a2a42}
+html[data-frame=wine] #appNote .mev.evening{background:linear-gradient(160deg,#7a2c40 0%,#57192b 55%,#3a0f1c 100%)}
+html[data-frame=wine] #appNote .evening .mevtabs button.on{color:#57192b}
+html[data-frame=forest] #appNote .mev.morning{background:linear-gradient(160deg,#f2f8ec 0%,#dcedcf 55%,#c4e0b1 100%);color:#22401f}
+html[data-frame=forest] #appNote .mev.morning .mevtabs button.on{color:#2f5d3a}
+html[data-frame=forest] #appNote .mev.evening{background:linear-gradient(160deg,#3a6b46 0%,#24452c 55%,#14291a 100%)}
+html[data-frame=forest] #appNote .evening .mevtabs button.on{color:#24452c}
+html[data-frame=purple] #appNote .mev.morning{background:linear-gradient(160deg,#f5f0fb 0%,#e5daf4 55%,#d3c3ec 100%);color:#36265a}
+html[data-frame=purple] #appNote .mev.morning .mevtabs button.on{color:#4b3a72}
+html[data-frame=purple] #appNote .mev.evening{background:linear-gradient(160deg,#574484 0%,#392b5e 55%,#22193b 100%)}
+html[data-frame=purple] #appNote .evening .mevtabs button.on{color:#392b5e}
+html[data-frame=teal] #appNote .mev.morning{background:linear-gradient(160deg,#eef8f8 0%,#d3ecec 55%,#b8dfe0 100%);color:#143f44}
+html[data-frame=teal] #appNote .mev.morning .mevtabs button.on{color:#1f5f66}
+html[data-frame=teal] #appNote .mev.evening{background:linear-gradient(160deg,#26717a 0%,#184a50 55%,#0d2d31 100%)}
+html[data-frame=teal] #appNote .evening .mevtabs button.on{color:#184a50}
+html[data-frame=blue] #appNote .mev.morning{background:linear-gradient(160deg,#eef5fd 0%,#d6e6f8 55%,#bcd5f2 100%);color:#1c3c66}
+html[data-frame=blue] #appNote .mev.morning .mevtabs button.on{color:#2d5f9a}
+html[data-frame=blue] #appNote .mev.evening{background:linear-gradient(160deg,#3568a6 0%,#22477a 55%,#132b4d 100%)}
+html[data-frame=blue] #appNote .evening .mevtabs button.on{color:#22477a}
+html[data-frame=ink] #appNote .mev.morning{background:linear-gradient(160deg,#f6f5f2 0%,#e6e4df 55%,#d3d0c9 100%);color:#2b2d31}
+html[data-frame=ink] #appNote .mev.morning .mevtabs button.on{color:#2b2d31}
+html[data-frame=ink] #appNote .mev.evening{background:linear-gradient(160deg,#4a4d54 0%,#2f3136 55%,#18191c 100%)}
+html[data-frame=ink] #appNote .evening .mevtabs button.on{color:#2f3136}
+html.tr-bn #appNote .mevtext,html.tr-bn #appBible .v,html.tr-bn #appBible .rdprev p{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",var(--bfont,serif);word-break:normal}
+#appNote .calnav{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+#appNote .calnav b{flex:1;text-align:center;font-size:18px}
+#appNote .calnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;color:var(--navy);cursor:pointer}
+#appNote .calnav .calym{cursor:pointer;padding:6px 4px;border-radius:10px}
+#appNote .calnav .calym i{font-style:normal;font-size:12px;color:var(--muted)}
+#appNote .calnav .calym.on{background:rgba(31,58,95,.08)}
+#appNote .calymp{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin:0 0 12px}
+#appNote .calyy{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+#appNote .calyy input{width:96px;text-align:center;font-size:20px;font-weight:700;padding:6px;border:1.5px solid var(--line);border-radius:10px}
+#appNote .calyy span{font-size:17px;font-weight:700}
+#appNote .calyy button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--navy)}
+#appNote .calmg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+#appNote .calmg button{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600}
+#appNote .calmg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#appNote .calnav .tod{width:auto;padding:0 12px;font-size:13.5px;font-weight:700;border-radius:999px}
+#appNote .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#appNote .calg .cw{text-align:center;font-size:12px;color:var(--mut);padding:2px 0}
+#appNote .calg .cw.sun{color:#c8372d}#appNote .calg .cw.sat{color:#2d62b0}
+#appNote .calg .cc{position:relative;min-height:62px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px 2px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-family:inherit;cursor:pointer;overflow:hidden;color:var(--ink);text-align:left}
+#appNote .calg .cc.blank{visibility:hidden}
+#appNote .calg .cc b{font-size:14.5px;padding-left:3px}
+#appNote .calg .cc.red b{color:#c8372d}#appNote .calg .cc.sat b{color:#2d62b0}
+#appNote .calg .cc.today{border:2px solid var(--navy)}
+#appNote .calg .cc.sel{background:#fff6e3;border-color:#d9a441}
+#appNote .calg .cc .lu{position:absolute;top:4px;right:3px;font-style:normal;font-size:9.5px;color:#8a8f99}
+#appNote .calg .cc em{font-style:normal;font-size:9.5px;line-height:1.15;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px}
+#appNote .calg .cc .hl{color:#c8372d;font-weight:700}
+#appNote .calg .cc .chl{color:#6b3fa0;font-weight:700}
+#appNote .calg .cc em.mnc{color:#c0392b;font-weight:700;font-size:9.5px}
+#appNote .calg .cc .crd{display:flex;gap:2px;flex-wrap:wrap;padding:1px 2px 0;max-width:100%}#appNote .calg .cc .crd i{width:6px;height:6px;border-radius:50%;flex:none}
+#appNote .calrec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f5f7fb;border:1px solid #dde4ef}
+#appNote .calrec .cmh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:4px}#appNote .calrec .cmh span{font-size:12.5px;color:var(--mut)}
+#appNote .calrec .cri{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;margin-top:6px;font-family:inherit;font-size:14px;cursor:pointer;color:inherit}
+#appNote .calrec .cre{font-size:19px;flex:none}#appNote .calrec .crt{display:flex;flex-direction:column;min-width:0;flex:1}#appNote .calrec .crt small{font-size:11.5px;color:var(--c);font-weight:700}#appNote .calrec .crt b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#appNote .calrec .cri>i{font-style:normal;color:var(--mut);flex:none}
+#appNote .calmn{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf6ea;border:1px solid #efe3c8}
+#appNote .calmn .cmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
+#appNote .calmn .cmh i{font-style:normal;font-weight:700;font-size:13px}
+#appNote .calmn .cmi{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-top:5px}
+#appNote .calmn .cmi small{color:var(--mut)}
+#appNote .calmn .pin{color:#2e9a6f}#appNote .calmn .pout{color:#c0392b}
+#appNote .calg .cc s{text-decoration:none;font-size:10px;line-height:1}
+#appNote .calg .cc u{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:.85}
+#appNote .calday .cdh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#appNote .calday .cdh b{font-size:17px}#appNote .calday .cdh small{color:var(--mut)}
+#appNote .calday .cdl{margin-top:6px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#appNote .calday .cdl.hol{color:#c8372d;font-weight:700}
+#appNote .calday .cdot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+#appNote .calday textarea{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;resize:vertical}
+#appNote .calmb{display:flex;gap:8px;margin-top:8px}
+#appNote .calmb button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--navy)}
+#appNote .calmb button.on{background:#c8372d;color:#fff;border-color:#c8372d}
+#appNote .calh{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#appNote .calhi{position:relative;width:calc(50% - 4px)}
+#appNote .calhi img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+#appNote .calhi button,#appNote .calai button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+#appNote .calai{position:relative;display:flex;align-items:center;gap:6px;margin-top:6px;padding-right:34px}
+#appNote .calai audio{flex:1;min-width:0;height:36px}
+#appNote .calai button{top:4px}
+#appNote .calday .calmdel{display:block;margin:8px 0 0 auto;border:0;background:none;padding:4px 0;font:inherit;font-size:13px;color:var(--mut);cursor:pointer}
+#appNote .calset summary{font-weight:700;cursor:pointer;padding:6px 0}
+#appNote .calopts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#appNote .caltg{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14.5px;cursor:pointer;color:var(--ink);text-align:left}
+#appNote .caltg i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--mut);border-radius:999px;padding:3px 10px;background:#eef0f4}
+#appNote .caltg.on i{background:var(--navy);color:#fff}
+#calDraw{position:fixed;inset:0;z-index:200;background:rgba(10,20,40,.6);display:flex;align-items:center;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#calDraw .cdbox{background:#fff;border-radius:16px;padding:10px;max-width:100%}
+#calDraw .cdt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#calDraw .cdt .pc{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+#calDraw .cdt .pc.on{box-shadow:0 0 0 2px #1d2433}
+#calDraw .cdt button:not(.pc){border:1px solid #d5d9e0;background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer}
+#calDraw .cdt button.on:not(.pc){background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#calDraw canvas{display:block;border:1px solid #d5d9e0;border-radius:10px;touch-action:none;background:#fff}
+#calDraw .cdb{display:flex;gap:8px;margin-top:8px}
+#calDraw .cdb button{flex:1;border:1px solid #d5d9e0;background:#fff;border-radius:12px;padding:11px;font-size:15px;font-weight:700;cursor:pointer}
+#calDraw .cdb .save{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#appNote .mmv{padding:14px 16px 16px;border-radius:20px}
+#appNote .mmhead{border:0;background:none;padding:0;font-family:inherit;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;text-align:left}
+#appNote .mmhead small{font-size:12.5px;font-weight:600;color:var(--mut)}
+#appNote .mmv .mmrev{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(31,58,95,.07);border-radius:12px;padding:7px 10px;font-size:14px}
+#appNote .mmv .mmrevnav{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#appNote .mmv .mmrevnav button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:32px;font-size:18px;font-weight:800;cursor:pointer;color:var(--navy)}
+#appNote .mmv.morning{background:linear-gradient(170deg,#fffdf7,#fff3dc)}
+#appNote .mmv.evening{background:linear-gradient(170deg,#f4f6fb,#e3e9f4)}
+#appNote .mmv .mmtabs{margin-top:10px;background:rgba(31,58,95,.07)}
+#appNote .mmv .mmtag{text-align:center;font-weight:800;font-size:14px;margin-top:12px;color:var(--navy)}
+#appNote .mmv .mmtag small{font-weight:600;color:var(--mut)}
+#appNote .mmeye{display:flex;justify-content:center;gap:6px;margin-top:10px}
+#appNote .mmeye button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--navy)}
+#appNote .mmeye button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#appNote .mmtext{margin:14px 2px 0;font-family:'Nanum Myeongjo','Noto Serif KR','AppleMyungjo','Batang',serif;font-size:19px;line-height:1.85;font-weight:700;word-break:keep-all;text-align:center}
+#appNote .mmv .w{cursor:pointer;border-radius:4px;transition:background .15s}
+#appNote .mmv .w.h{color:transparent;background:rgba(31,58,95,.16);user-select:none}
+#appNote .mmv .mmhint{text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+#appNote .mmv .mevbtns button{background:#fff;border:1px solid var(--line);color:var(--navy)}
+#appNote .mevload{font-size:15px;opacity:.7;font-weight:400}
+#appNote .mevref{position:relative;text-align:right;font-weight:800;font-size:14.5px;margin-top:10px}
+#appNote .mevref small{font-weight:400;opacity:.7}
+#appNote .mevbtns{position:relative;display:flex;gap:8px;margin-top:14px}
+#appNote .mevbtns button{flex:1;border:0;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.6);color:inherit}
+#appNote .evening .mevbtns button{background:rgba(255,255,255,.14)}
+#appNote .mevbtns button.mmmed{position:relative}
+#appNote .mevbtns .nbadge{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:20px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#appNote .mmed .mmedv{background:var(--soft,#f4f6fa);border-radius:12px;padding:12px 14px;margin-bottom:12px;line-height:1.6}
+#appNote .mmed .mmedv b{display:block;margin-bottom:4px}
+#appNote .mmed .mmedi{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+#appNote .mmed .mmedi[data-a]{cursor:pointer}
+#appNote .mmed .mmedi p{margin:4px 0 0;white-space:pre-wrap;line-height:1.6}
+#appNote .mevtext[data-a]{cursor:pointer}
+#appNote .mevspg{position:relative;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(138,75,18,.3)}
+#appNote .evening .mevspg{border-top-color:rgba(255,255,255,.22)}
+#appNote .mevspg .spgt{font-size:13px;font-weight:700;opacity:.85}
+#appNote .mevspg .spgb{display:flex;gap:8px;margin-top:8px}
+#appNote .mevspg .spgb button{flex:1;border:1px solid rgba(138,75,18,.35);border-radius:12px;padding:9px 6px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:transparent;color:inherit}
+#appNote .evening .mevspg .spgb button{border-color:rgba(255,255,255,.3)}
+#appNote .mevspg .spglib{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:rgba(138,75,18,.12);color:inherit;text-align:left}
+#appNote .evening .mevspg .spglib{background:rgba(255,255,255,.12)}
+#appNote .mevspg .spglib b{float:right;opacity:.7}
+#appNote .libbar{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;font-family:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+#appNote .libbar .lbi{font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(201,162,39,.14);flex:none}
+#appNote .libbar .lbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#appNote .libbar .lbt b{font-size:15px}#appNote .libbar .lbt small{font-size:12.5px;opacity:.65}
+#appNote .libbar i{font-style:normal;font-size:20px;opacity:.45}
+#appNote .lib .mev{margin:0 0 10px}
+#appNote .qtbar{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+#appNote .qtbar .qth{display:flex;align-items:center;gap:12px}
+#appNote .qtbar .lbi{font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(46,125,110,.13);flex:none}
+#appNote .qtbar .lbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#appNote .qtbar .lbt b{font-size:15px}#appNote .qtbar .lbt small{font-size:12.5px;opacity:.65}
+#appNote .qtbar .qtb{display:flex;gap:8px;margin-top:10px}
+#appNote .qtbar .qtb button{flex:1;border:1px solid var(--line);border-radius:12px;padding:9px 6px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:#f7f7f4;color:inherit}
+#appNote .qtbar .qtb button.qtmain{background:#2e7d6e;border-color:#2e7d6e;color:#fff;font-size:14.5px;padding:11px 8px;line-height:1.35}
+#appNote .lib .lsea{border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,var(--sc),#2b2140)}
+#appNote .lib .lsea .t{font-weight:800;font-size:17px}
+#appNote .lib .lsea .d{font-size:13px;opacity:.85;margin-top:3px;line-height:1.5}
+#appNote .lib .litem{padding:12px 0;border-top:1px solid var(--line)}
+#appNote .lib .litem:first-child{border-top:0;padding-top:2px}
+#appNote .lib .litem .lt{font-weight:800;font-size:15px;line-height:1.4}
+#appNote .lib .litem .lm{font-size:12.5px;color:var(--mut);margin-top:2px}
+#appNote .lib .litem .ld{font-size:13.5px;margin-top:4px;line-height:1.55}
+#appNote .lib .litem .lb{display:flex;gap:8px;margin-top:8px}
+#appNote .lib .litem .lb button{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--navy)}
+#appNote .lib .litem .lb button.ko{background:var(--navy);color:#fff;border-color:var(--navy)}
+#appNote .lib .litem .lb button.pa,#appNote .mevspg .spgb button.pa{flex:.7}
+#appNote .lib .litem .lb button.pa{background:#03c75a;color:#fff;border-color:#03c75a}
+#appNote .lib summary small{font-weight:600;color:var(--mut);font-size:12px;margin-left:6px}
+#appNote .lib details.now summary{color:var(--navy)}
+#appNote .gpc{--c:#2f6f5e;border-left:4px solid #2f6f5e}
+#appNote .gpc .gpgoal{margin-top:8px;font-size:16px;font-weight:700;line-height:1.5;white-space:pre-line;cursor:pointer}
+#appNote .gpc .gphl{display:flex;gap:14px;align-items:center;flex:none}
+#appNote .gpc .gpmeta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--mut)}
+#appNote .gpc .gpmeta b{color:#2f6f5e}
+#appNote .gpc .gpbar{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}#appNote .gpc .gpbar i{display:block;height:100%;background:#2f6f5e;border-radius:3px}
+#appNote .gpc .gpv{margin-top:10px;padding:8px 10px;border-radius:10px;background:#eef5f2;font-size:14px;line-height:1.55}
+#appNote .gpc .gpv b{font-size:12.5px;color:#2f6f5e;white-space:nowrap}
+#appNote .gptodo{list-style:none;margin:4px 0 0;padding:0}
+#appNote .gptodo li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.45}
+#appNote .gptodo li:last-child{border-bottom:none}
+#appNote .gptodo small{color:var(--mut);margin-left:4px}
+#appNote .gpck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #2f6f5e;background:#fff;padding:0;cursor:pointer;margin-top:1px}
+#appNote .gpck.on{background:#2f6f5e;box-shadow:inset 0 0 0 3px #fff}
+#appNote .gpf .gpstat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 2px 10px;font-size:13.5px;color:var(--mut)}
+#appNote .gpf .gpstat b{color:#2f6f5e}
+#appNote .gpf .gpstat .gpbar{flex:1 0 100%;height:6px;border-radius:3px;background:var(--line);overflow:hidden}#appNote .gpf .gpstat .gpbar i{display:block;height:100%;background:#2f6f5e;border-radius:3px}
+#appNote .gpsheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:14px 12px 16px;display:flex;flex-direction:column;gap:22px}
+#appNote .gpsheet section{min-width:0}
+#appNote .gpsheet section+section{border-top:1px dashed #aaa;padding-top:18px}
+#appNote .gpsheet h1{text-align:center;font-size:18px;font-weight:600;margin:0 0 10px;letter-spacing:.5px;color:#111}
+#appNote .gpsheet .pm{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:0 2px 8px}
+#appNote .gpsheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.45}
+#appNote .gpsheet th,#appNote .gpsheet td{border:1px solid #666;padding:5px 5px;vertical-align:top;word-break:break-word;text-align:left}
+#appNote .gpsheet thead th{background:#e4ece8;font-weight:600;text-align:center;font-size:11.5px}
+#appNote .gpsheet .oat tbody tr{height:50px}#appNote .gpsheet .oat th.ar .vr{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;white-space:nowrap;font-size:11px}
+#appNote .gpsheet thead th{word-break:keep-all;font-size:10.5px;padding:5px 2px}
+#appNote .gpsheet .oat col:nth-child(1){width:10%!important}#appNote .gpsheet .oat col:nth-child(2){width:29%!important}#appNote .gpsheet .oat col:nth-child(3){width:38%!important}#appNote .gpsheet .oat col:nth-child(4){width:23%!important}
+#appNote .gpsheet .to col:nth-child(1){width:18%!important}#appNote .gpsheet .to col:nth-child(2){width:44%!important}#appNote .gpsheet .to col:nth-child(3){width:16%!important}#appNote .gpsheet .to col:nth-child(4){width:22%!important}#appNote .gpsheet .oat th.ar{font-weight:600;text-align:center;vertical-align:middle;font-size:12px;line-height:1.25;background:#f6f8f7}
+#appNote .gpsheet .tol{margin:0 0 10px 18px;padding:0;font-size:13.5px;line-height:1.6}#appNote .gpsheet .tol .ev{float:right}#appNote .gpsheet .tol .vt{display:block;color:#2f6f5e;font-size:13px}
+#appNote .gpsheet .to tbody tr{height:38px}
+@media (min-width:760px),(orientation:landscape) and (min-width:600px){ #appNote .gpsheet{flex-direction:row;gap:18px} #appNote .gpsheet section+section{border-top:0;padding-top:0;border-left:1px dashed #aaa;padding-left:18px} #appNote .gpsheet section{flex:1} }
+#appNote .gpf .gppick{display:flex;gap:8px;margin-top:10px}
+#appNote .gpf .gppick select{flex:1;min-width:0;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;color:var(--ink)}
+#appNote .gpf .gppick .btn{flex:none;padding:9px 12px;font-size:14px}
+#appNote .gpf .gptabs{margin-top:12px}
+#appNote .gpf .gprow2{display:flex;gap:10px}#appNote .gpf .gprow2>*{flex:1;min-width:0}
+#appNote .gpf .gpdates{align-items:center}#appNote .gpf .gpdates span{flex:none;color:var(--mut)}
+#appNote .gpf textarea{min-height:0!important}
+#appNote .gpf .gparea{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px;padding:0 12px}
+#appNote .gpf .gparea[open]{padding-bottom:12px}
+#appNote .gpf .gparea summary{display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;font-size:16px;list-style:none}
+#appNote .gpf .gparea summary::-webkit-details-marker{display:none}
+#appNote .gpf .gparea summary::after{content:'▾';margin-left:auto;color:var(--mut)}#appNote .gpf .gparea[open] summary::after{content:'▴'}
+#appNote .gpf .gparea summary small{color:var(--mut);font-size:12.5px;font-weight:400}
+#appNote .gpf .gparea label.f{margin-top:8px}
+#appNote .gpdot{width:8px;height:8px;border-radius:50%;background:#2f6f5e}
+#appNote .gpf .gpvp{font-size:14px;line-height:1.55;color:#2f6f5e;margin-top:6px}#appNote .gpf .gpvp:empty{display:none}
+#appNote .gpf .gpit{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+#appNote .gpf .gpit.done{opacity:.6}
+#appNote .gpf .gpith{display:flex;align-items:center;gap:8px}#appNote .gpf .gpith b{flex:none;width:22px;text-align:center;color:#2f6f5e}
+#appNote .gpf .gpith input{flex:1;min-width:0}
+#appNote .gpf .gprm{flex:none;border:none;background:none;font-size:16px;color:var(--mut);padding:4px 6px;cursor:pointer}
+#appNote .gpf .gpdel{color:#b3261e}
+#appNote .gppop{position:fixed;top:calc(58px + env(safe-area-inset-top));right:10px;z-index:30;width:min(360px,calc(100% - 20px));box-shadow:0 12px 34px rgba(0,0,0,.25);border-radius:16px}
+#appNote .gpf .gpprt{margin-top:22px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:8px}#appNote .gpf .gpsz{display:flex;flex-direction:column;gap:6px;margin-top:2px}#appNote .gpf .gpsz>span{font-size:13px;color:var(--mut);font-weight:700}
+#appNote .gpf .gpprt small{font-weight:400;opacity:.8;font-size:12.5px;margin-left:2px}
+#appNote .gppop .gpprt{margin:0}
+#appNote .gpf .gpprt.flash{animation:gpfl 1.2s}@keyframes gpfl{0%,60%{box-shadow:0 0 0 3px #2f6f5e}100%{box-shadow:none}}
+#gpPrint{display:none}
+#mnPrint{display:none}
+.mnrep{color:#1d1d1f;font-size:13.5px}
+.mnrep .rph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #3a4a6b;padding-bottom:6px;margin:4px 0 10px}
+.mnrep .rpt{font-size:19px;font-weight:800;color:#3a4a6b}
+.mnrep .rps{font-size:12px;color:#777;margin-top:2px}
+.mnrep .rpe{color:#777}
+.mnrep .rptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mnrep .rptiles>div{background:#f6f4ef;border-radius:10px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:1px;min-width:0}
+.mnrep .rptiles span{font-size:11.5px;color:#777}
+.mnrep .rptiles b{font-size:14px;overflow-wrap:anywhere}
+.mnrep .rptiles small{font-size:10.5px;color:#888}
+.mnrep h4{margin:16px 0 6px;font-size:14.5px;color:#3a4a6b;border-left:4px solid #3a4a6b;padding-left:7px}
+.mnrep .rptb{width:100%;border-collapse:collapse;font-size:12.5px}
+.mnrep .rptb th,.mnrep .rptb td{padding:4px 4px;text-align:right;border-bottom:1px solid #e6e1d6;white-space:nowrap}
+.mnrep .rptb th{color:#777;font-weight:600}
+.mnrep .rptb td:first-child,.mnrep .rptb th:first-child{text-align:left}
+.mnrep .rptb tr.mx td{background:#fdf0e8}
+.mnrep .rptb tr.z td{color:#bbb}
+.mnrep .rptb tr.tot td{font-weight:800;border-top:2px solid #3a4a6b}
+.mnrep h4 .rpu{font-size:11px;color:#999;font-weight:400}
+.mnrep .rpsc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mnrep .rpmon{font-size:11.5px}.mnrep .rpmon th,.mnrep .rpmon td{padding:4px 3px}
+@media print{.mnrep .rpmon{font-size:12.5px}}
+.mnrep .rpn{font-size:11.5px;color:#888;margin-top:4px}
+.mnrep .rpr{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px}
+.mnrep .rpr span{width:104px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnrep .rpr i{flex:1;height:8px;background:#eee8dc;border-radius:99px;overflow:hidden;min-width:30px}
+.mnrep .rpr u{display:block;height:100%;border-radius:99px}
+.mnrep .rpr b{flex:none;font-size:12px}
+.mnrep .rpr small{width:40px;flex:none;text-align:right;color:#888}
+.mnrep .rppay{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}
+.mnrep .rpgoal{margin-top:12px;padding:8px 10px;border-radius:10px;background:#f3eefa;color:#5c3d8f;font-size:12.5px}
+.mnrep .rpv{margin:16px 0 4px;padding:10px 12px;border-radius:10px;background:#fbf6ea;font-size:12.5px;line-height:1.6;color:#5b4a2a}
+.mnrep .rpv small{display:block;text-align:right;color:#8a7a5a}
+.mnrep .pin{color:#2e9a6f}.mnrep .pout{color:#c0392b}
+@media print{
+  html.mnprinting body>*:not(#mnPrint){display:none!important}
+  html.mnprinting #mnPrint{display:block!important;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.mnprinting,html.mnprinting body{background:#fff!important}
+  #mnPrint h4,#mnPrint .rpr,#mnPrint .rptb tr{break-inside:avoid}
+  html.gpprinting body>*:not(#gpPrint){display:none!important}
+  html.gpprinting #gpPrint{display:block!important;color:#111;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  html.gpprinting,html.gpprinting body{background:#fff!important}
+  #gpPrint .pg{display:flex;gap:9mm}
+  #gpPrint section{flex:1;min-width:0}
+  #gpPrint section+section{border-left:1px dashed #999;padding-left:9mm}
+  #gpPrint h1{text-align:center;font-size:17pt;font-weight:500;margin:2mm 0 6mm;letter-spacing:.5px}
+  #gpPrint .pm{display:flex;justify-content:space-between;font-size:10pt;margin:0 1mm 3mm}
+  #gpPrint table{width:calc(100% - 3px);margin-left:1px;border-collapse:collapse;table-layout:fixed;font-size:9pt;line-height:1.4}
+  #gpPrint th,#gpPrint td{border:.6pt solid #555;padding:1.5mm 2mm;vertical-align:top;word-break:break-word}
+  #gpPrint thead th{background:#ddd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:500;text-align:center;vertical-align:middle}
+  #gpPrint .oat tbody tr{height:26mm}#gpPrint .oat th.ar{font-weight:500;text-align:center;vertical-align:middle;font-size:8.5pt;line-height:1.5}
+  #gpPrint .tol{margin:0 0 3mm 5mm;padding:0;font-size:10pt;line-height:1.55}#gpPrint .tol .ev{float:right;margin-right:6mm}#gpPrint .tol .vt{display:block;font-size:8.5pt;color:#444}
+  #gpPrint .to tbody tr{height:18mm}
+  #gpPrint .pg.half section{flex:0 0 calc(50% - 4.5mm);border-right:1px dashed #999;padding-right:9mm;position:relative}#gpPrint .pg.half section::after{content:'✂';position:absolute;right:-2.2mm;top:-1mm;font-size:9pt;color:#999;background:#fff}
+  #gpPrint .pg.one h1{font-size:20pt;margin:4mm 0 9mm}#gpPrint .pg.one .pm,#gpPrint .pg.one .tol{font-size:11.5pt}#gpPrint .pg.one table{font-size:10.5pt}
+  #gpPrint .pg.one .oat tbody tr{height:37mm}#gpPrint .pg.one .oat th.ar{font-size:10pt}#gpPrint .pg.one .to tbody tr{height:22mm}
+}
+#appNote .ehead{position:sticky;top:0;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px}
+#appNote .etitle{flex:1;font-weight:800;font-size:17px}
+#appNote .ebody{padding:6px 16px calc(40px + var(--badge));max-width:720px;margin:0 auto}
+#appNote label.f{display:block;font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:700}
+#appNote .frow{display:flex;align-items:flex-end;justify-content:space-between}
+#appNote .frow label.f{margin-bottom:6px}
+#appNote .dict{border:0;background:#eef1f5;color:var(--navy);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;margin-bottom:5px;cursor:pointer;font-family:inherit}
+#appNote .dict.on{background:var(--red);color:#fff;animation:pulse 1s infinite}
+#appNote .ebody input:not([type=checkbox]),#appNote .ebody textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink)}
+#appNote .ebody textarea{min-height:96px;resize:vertical;line-height:1.6}
+#appNote .ebody textarea.tall{min-height:192px}
+#appNote .ebody textarea.xtall{min-height:384px}
+#appNote .ebody textarea[data-k]{overflow:hidden}
+#appNote .hint{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:#555;margin-top:14px}
+#appNote .audio,#appNote .ansbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:18px}
+#appNote .ansbox input[type=checkbox]{width:20px;height:20px}
+#appNote .pnday{margin:18px 2px 6px;font-weight:800;color:var(--c);font-size:14px}
+#appNote .pnitem{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+#appNote .pnk{font-size:12.5px;color:var(--mut,#888);margin-bottom:4px}
+#appNote .pnkh{display:flex;align-items:center;gap:8px;min-height:0}
+#appNote .pnkh .idel{margin-left:auto}
+#appNote .pnt{font-weight:700;font-size:16px;margin-bottom:4px}
+#appNote .pnx{line-height:1.65;white-space:normal}
+#appNote .lkta{min-height:0;font-size:14.5px}
+#appNote .lkprev{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#appNote .lkprev:empty{display:none}
+#appNote .lkyt{display:block;position:relative;border-radius:12px;overflow:hidden;background:#000;text-decoration:none;max-width:420px}
+#appNote .lkyt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.92}
+#appNote .lkyt span{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:16px;background:#e62117;color:#fff;font-weight:700;font-size:14px}
+#appNote .lk{display:inline-block;align-self:flex-start;padding:8px 13px;border-radius:16px;border:1.5px solid var(--c,#2f6db5);color:var(--c,#2f6db5);font-weight:700;font-size:14px;text-decoration:none;word-break:break-all}
+#appNote .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
+#appNote .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
+#appNote .rnl{font-size:12.5px;color:var(--c);font-weight:700}
+#appNote .ptag{display:inline-block;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700}
+#appNote .plast .pnitem{margin-bottom:0}
+#appNote .plast .pnx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#appNote .mmlinks{display:flex;gap:14px;align-items:center}#appNote .mmlinks .plink{white-space:nowrap}#appNote .plink{border:0;background:none;color:var(--c);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0}
+#appNote .pna{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);line-height:1.6;font-size:15px}
+#appNote .clip{border-top:1px solid var(--line);padding:8px 0}
+#appNote .clip:first-child{border-top:0}
+#appNote .clip input{border:0!important;padding:4px 0!important;font-size:14px!important;flex:1}
+#appNote .clip audio{width:100%;height:40px;margin-top:4px}
+#appNote .rvcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 18px;text-align:center;min-height:240px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#appNote .rvref{font-size:22px;font-weight:800;color:var(--navy)}
+#appNote .rvref.sm{font-size:15px}
+#appNote .rvverse{font-size:18px;line-height:1.75;white-space:pre-wrap}
+#appNote .rvcard hr{border:0;border-top:1px dashed var(--line);width:100%;margin:10px 0}
+#appNote .tap{color:var(--mut);font-size:14px;margin-top:16px}
+#appNote .setsec{margin-top:8px}
+#appNote .setsec .btn{width:100%;margin-top:8px}
+#appNote #toast{position:fixed;bottom:calc(96px + var(--badge));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
+
+#appNote .brow{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+#appNote .brow .dict{margin:0}
+#appNote .bplan.memo60{display:flex;align-items:center;gap:12px;padding:12px 13px;background:linear-gradient(135deg,#eef4fc,#f7fafe);border-color:#d3e1f3}
+#appNote .bplan.memo60 .mmic{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,#2f6db5,#5a93d8);box-shadow:0 3px 8px rgba(47,109,181,.3);display:grid;place-items:center}
+#appNote .bplan.memo60 .mmic svg{width:34px;height:34px}
+#appNote .bplan.memo60 .mmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#appNote .bplan.memo60 b{font-size:17.5px;color:#1f3f66}
+#appNote .bplan.memo60 small{font-size:12.5px;color:#6b7c90}
+#appNote .bplan.memo60 .mmgo{font-size:24px;color:#8aa3c0;line-height:1}
+/* ✨ 오늘 화면 — 차분한 홈: 테두리·그림자 없는 흰 카드(20px), 넉넉한 여백, 초록 주 단추는 오늘 QT 하나 */
+#appNote #main.tday{padding-top:6px}
+#appNote .tgreet{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 4px 14px}
+#appNote .tgsub{border:0;background:none;padding:0;font:inherit;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.2px}
+#appNote .tgnav{display:flex;align-items:center;gap:6px;flex:none}
+#appNote .tgnav button:not(.tgback){width:36px;height:36px;border-radius:12px;border:0;background:#fff;box-shadow:0 1px 2px rgba(20,30,50,.08),0 4px 12px -4px rgba(20,30,50,.12);font-size:22px;line-height:1;color:var(--ink);cursor:pointer;font-family:inherit}
+#appNote #main.tday .mev .mevday{display:none}
+#appNote #main.tday .mev .mevtabs{margin-top:14px}
+#appNote .tgl{min-width:0}
+#appNote .tgnw{white-space:nowrap}
+#appNote .tghi{word-break:keep-all;font-size:23px;font-weight:800;letter-spacing:-.6px;color:var(--ink);margin-top:2px;line-height:1.25}
+#appNote .tghi b{color:var(--navy)}
+#appNote .tgic{display:inline-block;font-size:20px;vertical-align:1px}
+#appNote .tgback{padding:2px 9px!important;font-size:12px!important;vertical-align:1px;border:0;background:color-mix(in srgb,var(--navy) 10%,transparent);color:var(--navy);font:inherit;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;cursor:pointer;margin-left:2px}
+#appNote #main.tday .card{border:0;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:none;background:var(--card)}
+#appNote #main.tday .card.mev{padding:8px 18px 18px;border-radius:26px;box-shadow:0 2px 4px rgba(20,30,50,.05),0 16px 36px -10px rgba(120,70,20,.28)}
+#appNote #main.tday .card.mev.evening{box-shadow:0 2px 4px rgba(20,30,50,.08),0 16px 36px -10px rgba(10,25,55,.45)}
+#appNote #main.tday .mevday{border-bottom:0;margin-bottom:6px}
+#appNote #main.tday .mevday .datebox b{font-size:14.5px;opacity:.8}
+#appNote #main.tday .mevbtns button{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#appNote #main.tday .mevspg{border-top:0;padding-top:4px}
+#appNote #main.tday .qtbar{margin:0 0 14px;padding:18px;border:0;border-radius:20px;background:var(--card);box-shadow:none}
+#appNote #main.tday .libbar{margin:0 0 14px;padding:16px 18px;border:0;border-radius:20px;background:var(--card);box-shadow:none}
+#appNote #main.tday .qtbar .qtb button{border:0;border-radius:14px;padding:11px 8px;background:color-mix(in srgb,var(--navy) 6%,var(--card));color:var(--ink)}
+#appNote #main.tday .qtbar .qtb button.qtmain{background:#2e7d6e;color:#fff;font-size:15px;font-weight:800;padding:13px 10px}
+#appNote #main.tday .qtbar .qtb button.qtmain:active{background:#26685c}
+#appNote #main.tday .gpc{border-left:0;background:var(--card)}
+#appNote #main.tday .gpc .gpv{background:color-mix(in srgb,#2f6f5e 8%,var(--card))}
+#appNote #main.tday .card.mmv{background:var(--card)}
+#appNote #main.tday .mmv .mevtabs button.on{background:var(--card);color:var(--navy)}
+#appNote #main.tday .mmv .mevbtns button{border:0;border-radius:14px;background:color-mix(in srgb,var(--navy) 6%,var(--card));color:var(--navy);box-shadow:none}
+#appNote #main.tday .ctitle{letter-spacing:-.3px;font-size:16.5px}
+#appNote #main.tday .btn{border-radius:14px}
+#appNote #main.tday .btn:not(.primary){border-color:transparent;background:color-mix(in srgb,var(--navy) 6%,var(--card));color:var(--navy)}
+#appNote #main.tday .btn.gpnew{background:color-mix(in srgb,#2f6f5e 10%,var(--card));color:#2f6f5e}
+#appNote #main.tday .bplan{margin-top:0;padding:16px 18px;border:0;border-radius:20px;background:var(--card);box-shadow:none}
+#appNote #main.tday .plast .pnitem{border:0;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,var(--card));padding:12px 14px}
+#appNote #main.tday .hero .hfire{font-size:30px;width:50px;height:50px;border-radius:16px;background:linear-gradient(140deg,#fff1e0,#ffd9b0);display:flex;align-items:center;justify-content:center}
+#appNote #main.tday .hero .right{white-space:nowrap;flex:none;margin-left:8px}
+#appNote #main.tday .hero>.row>.row{min-width:0;flex:1}
+#appNote #main.tday .hero .hfire{flex:none}
+#appNote #main.tday .hero .big{font-size:26px;letter-spacing:-.5px;line-height:1.1}
+#appNote #main.tday .mstat{gap:6px;margin-top:14px}
+#appNote #main.tday .mstat>div{background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:14px;padding:8px 0 6px}
+#appNote #main.tday .mstat b{color:var(--c);font-size:19px;line-height:1.2}
+#appNote #main.tday .mstat span{font-size:11px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#555)}
+#appNote #main.tday .wd{border-radius:12px;padding:4px 0;font-weight:600}
+#appNote #main.tday .dot{width:16px;height:16px;border-radius:6px;background:#efece6;line-height:16px}
+#appNote #main.tday .weekcard .wknav{border-radius:12px;background:#f3f1ec;font-size:22px}
+#appNote nav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(0,0,0,.06)}
+#appNote nav button{padding:6px 0 8px}
+#appNote nav button>span{display:flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:99px;transition:background .15s}
+#appNote nav button.on>span{background:color-mix(in srgb,var(--navy) 12%,transparent)}
+
+/* 🃏 암송 화면 아랫줄: 제자삶 쪽과 같은 줄 (위 #appNote nav 규칙을 그대로 옮겼어요) */
+#appMemo #memoNav{--navy:#1f3a5f;--line:#e6e2d9;--mut:#7a7f88;--badge:0px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.45;z-index:30}
+html.fc #appMemo #memoNav{--navy:var(--frame)}
+#appMemo #memoNav{position:fixed;bottom:calc(var(--badge) + env(safe-area-inset-bottom));left:0;right:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;z-index:5}
+#appMemo #memoNav button{flex:1;background:none;border:0;padding:7px 0 9px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit}
+#appMemo #memoNav button{position:relative}
+#appMemo #memoNav button.wtab span svg{display:block}
+#appMemo #memoNav button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px #fff}
+#appMemo #memoNav button span{font-size:21px;filter:grayscale(1);opacity:.55}
+#appMemo #memoNav button.on{color:var(--navy);font-weight:800}
+#appMemo #memoNav button.on span,#appMemo #memoNav button[data-v="bible"] span{filter:none;opacity:1}
+#appMemo #memoNav .navsep,#appBible nav.tabs .navsep{flex:none;align-self:center;width:5px;height:30px;border-left:1.5px solid rgba(0,0,0,.18);border-right:1.5px solid rgba(0,0,0,.18);margin:0 3px}
+#appMemo #memoNav button.apsw,#appBible nav.tabs button.apsw{flex:1.05;position:relative;font-weight:800}
+#appMemo #memoNav button.apsw{color:#8a5a12}
+#appMemo #memoNav button.apsw>span{background:linear-gradient(135deg,#f6ead0,#ecd9ae)}
+#appMemo #memoNav button.apsw em,#appBible nav.tabs button.apsw em{position:absolute;top:1px;right:calc(50% - 30px);font-style:normal;font-size:10px;font-weight:800;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);color:inherit;display:flex;align-items:center;justify-content:center}
+#appMemo #memoNav button.apsw em svg,#appBible nav.tabs button.apsw em svg{width:10px;height:10px}   /* 📜 성경은 늘 컬러로 */
+#appMemo #memoNav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(0,0,0,.06)}
+#appMemo #memoNav button{padding:6px 0 8px}
+#appMemo #memoNav button>span{display:flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:99px;transition:background .15s}
+#appMemo #memoNav button.on>span{background:color-mix(in srgb,var(--navy) 12%,transparent)}
+#appMemo #memoApp{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
+#appNote .bplan{margin-top:10px;background:#f4f7fb;border:1px solid #dde6f1;border-radius:12px;padding:9px 11px;cursor:pointer}
+
+/* ===== 말씀 보기 ===== */
+
+#appBible{--lh:1.85;--vgap:.5em;--bfont:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;--badge:0px;--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--faint:#5b5249;--muted:#857b6e;--accent:#8a4f24;--accent2:#c98a4b;--line:#e5ddd0;--ok:#4f7a4a;--red:#b8412e;--fs:19px}
+#appBible *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#appBible{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
+#appBible button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#appBible .hidden{display:none!important}
+#appBible header,#appBible nav.tabs,#appBible #dock,#appBible #vReader .chips{transition:transform .28s ease,opacity .28s ease}
+#appBible.imm #vReader .chips{transform:translateY(calc(-100% - 80px));opacity:0;pointer-events:none}
+#appBible.imm header{transform:translateY(-105%);opacity:0;pointer-events:none}
+#appBible.imm nav.tabs{transform:translateY(calc(100% + 2px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+#appBible.imm #dock{transform:translateY(calc(100% + 80px + env(safe-area-inset-bottom)));opacity:0}
+#appBible.imm #dock *{pointer-events:none!important}
+#appBible header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 12px 17px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(246,242,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#appBible #trBtn small{display:block;font-size:11px;line-height:1.15;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#appBible .navarr{display:flex;flex:none;margin:0 -4px}
+#appBible .navarr button{width:27px;height:40px;display:grid;place-items:center;color:var(--accent);border-radius:10px;padding:0}
+#appBible .navarr button svg{width:21px;height:21px}
+#appBible .navarr button:disabled{opacity:.22}
+#appBible .navarr button:not(:disabled):active{background:rgba(138,79,36,.12)}
+#appBible .v2{display:block;margin:.25em 0 .1em;padding:.15em 0 .15em .7em;border-left:3px solid var(--accent2);font-size:.86em;line-height:1.6;color:var(--muted)}
+#appBible .v2 b{font-family:"Noto Sans KR",sans-serif;font-size:.68em;color:var(--accent);margin-right:4px;letter-spacing:.2px}
+#appBible .v2.bn{font-family:"Noto Serif Bengali","Kohinoor Bangla","Noto Sans Bengali",serif}
+@media (max-width:420px){ #appBible header{gap:7px} #appBible #trBtn{max-width:82px;padding:7px 8px} #appBible #chapBtn{font-size:13.5px;padding:3px 7px} }
+#appBible #tWrap{flex:1;min-width:0;display:flex;align-items:center;gap:2px}
+#appBible #titleBtn{flex:1;min-width:0;text-align:left;font-size:19px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible #tWrap.split #titleBtn{flex:0 1 auto}
+#appBible #chapBtn{flex:none;display:inline-flex;align-items:center;gap:1px;padding:3px 8px;border-radius:12px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:15px;font-weight:800;line-height:1.5;white-space:nowrap}
+#appBible #chapBtn small{font-size:10px;color:var(--accent2);font-weight:700;margin-left:1px}
+#appBible #chapBtn:active{background:rgba(138,79,36,.12)}
+#appBible #trBtn{flex:none;max-width:96px;padding:7px 10px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-4px}
+#appBible .trp .ck.pk{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
+#appBible .trp:not(.on) .ck.pk{background:none;border:1.5px solid var(--line)}
+#appBible .cmpbar{display:flex;align-items:center;gap:8px;margin:4px 0 10px;padding:8px 10px 8px 12px;border-radius:12px;background:rgba(138,79,36,.08);font-size:14px;color:var(--muted)}
+#appBible .cmpbar span{flex:1;min-width:0}
+#appBible .cmpbar b{color:var(--accent)}
+#appBible .cmpbar button{flex:none;padding:6px 11px;border-radius:14px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:13px}
+#appBible .trph{margin:18px 2px 4px;font-size:14px;color:var(--accent)}
+#appBible #selbar.four{flex-wrap:wrap;row-gap:6px}
+#appBible #selbar.four #selInfo{flex:1 0 calc(100% - 44px);order:-2}
+#appBible #selbar.four [data-sel="x"]{order:-1}
+#appBible #selbar.four{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;padding:8px 8px 8px 10px}
+#appBible #selbar.four button{grid-column:span 4;white-space:nowrap;min-width:0;overflow:hidden}
+#appBible #prt{position:fixed;inset:0;z-index:60;background:var(--bg,#f6f2ea);display:flex;flex-direction:column}
+#appBible #prt.hidden{display:none}
+#appBible .prthead{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line)}
+#appBible .prthead b{font-size:17px}
+#appBible .prtx{font-size:26px;line-height:1;padding:4px 10px}
+#appBible .prtmain{flex:1;min-height:0;display:flex;flex-direction:column}
+#appBible .prtpv{flex:0 0 auto;background:#d9d6cf;border-bottom:1px solid var(--line)}
+#appBible #prtPrev{height:36vh;overflow:auto;display:flex;padding:12px;cursor:zoom-in}
+#appBible #prtPrev .prtzs{margin:auto;flex:0 0 auto}
+#appBible #prtPrev .prtz{display:inline-flex;gap:14px;align-items:flex-start;transform-origin:0 0}
+#appBible #prtPrev .prtpg{box-shadow:0 2px 10px rgba(0,0,0,.25);flex:0 0 auto}
+#appBible #prtPrev.pvl{height:auto;max-height:none;cursor:zoom-out}
+#appBible #prt.pvbig .prtpv{flex:1;min-height:0;overflow:auto}
+#appBible #prt.pvbig #prtForm{display:none}
+#appBible #prtPrev.pvl .prtz{flex-direction:column;align-items:center}
+#appBible #prtPrev.pvl{display:block}
+#appBible #prtPrev.pvl .prtzs{margin:0 auto}
+#appBible .prtinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 12px 8px;font-size:13px;color:#555}
+#appBible .prtinfo button{font-size:13px;padding:4px 10px;border:1px solid #aaa;border-radius:14px;background:#fff}
+#appBible #prtForm{flex:1;min-height:0;overflow:auto;padding:6px 12px 16px}
+#appBible .pgrp{background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin-top:10px}
+#appBible .pgrp.preset{display:block;width:100%;text-align:center;font-size:14px;color:var(--muted,#777)}
+#appBible .pgt{font-weight:700;font-size:15px;margin-bottom:6px}
+#appBible .plab{font-size:13px;color:var(--muted,#777);margin:10px 0 4px}
+#appBible .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#appBible .pchip{padding:7px 12px;border:1.5px solid var(--line);border-radius:18px;font-size:14px;background:transparent}
+#appBible .pchip.on{background:var(--accent,#7a4a1e);border-color:var(--accent,#7a4a1e);color:#fff}
+#appBible .prow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+#appBible .prow select{font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+#appBible .pnum{width:76px;font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+#appBible .prow label{display:flex;align-items:center;gap:6px;font-size:14px}
+#appBible .pnote{font-size:13px;color:var(--muted,#777);margin-top:8px}
+#appBible .psl{display:flex;align-items:center;gap:10px}
+#appBible .psl input{flex:1}
+#appBible .psl b{min-width:52px;text-align:right;font-size:14px}
+#appBible .prtact{display:flex;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid var(--line);background:var(--paper,#fff)}
+#appBible .prtact button,#appBible .prtpdf button{flex:1;padding:11px 6px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-weight:600;background:#fff;white-space:nowrap}
+#appBible .prtact button.pri,#appBible .prtpdf button.pri{background:var(--accent,#7a4a1e);border-color:var(--accent,#7a4a1e);color:#fff}
+#appBible .prtact button:disabled{opacity:.6}
+#appBible .prtpdf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 12px calc(env(safe-area-inset-bottom) + 10px);background:var(--paper,#fff)}
+#appBible .prtpdf span{flex:1 0 100%;font-size:13px;color:#555}
+@media (min-width:900px){
+  #appBible .prtmain{flex-direction:row-reverse}
+  #appBible .prtpv{flex:1;border-bottom:0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+  #appBible #prtPrev{flex:1;height:auto}
+  #appBible #prtForm{flex:0 0 400px}
+  #appBible #prt.pvbig #prtForm{display:block}
+}
+body.prtopen{overflow:hidden}
+#prtHost{position:fixed;left:-40000px;top:0;visibility:hidden;pointer-events:none}
+#prtPrint{display:none}
+.prtpg{background:#fff;color:#111;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;text-align:left;font-kerning:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.prtpg .ph{display:flex;justify-content:space-between;gap:10px;font-size:8pt;line-height:1.4;letter-spacing:0;color:#888;border-bottom:.5pt solid #c8c8c8;padding-bottom:1.5mm;margin-bottom:4mm;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.prtpg .pf{font-size:8pt;line-height:1;letter-spacing:0;color:#888;text-align:center;padding-top:3mm;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.prtpg .pb{flex:1;min-height:0;overflow:hidden}
+.prtpg .pbk{font-size:2em;font-weight:700;text-align:center;line-height:1.3;margin:0 0 .5em}
+.prtpg .pch{font-size:1.45em;font-weight:700;line-height:1.3;margin:.7em 0 .35em;break-inside:avoid}
+.prtpg .pch.sm{font-size:1.08em;margin:.6em 0 .2em}
+.prtpg .pb>.pch:first-child,.prtpg .pb>.pbk:first-child{margin-top:0}
+.prtpg .phd{font-size:.92em;font-weight:700;color:#555;line-height:1.4;margin:.55em 0 .2em}
+.prtpg p{margin:0}
+.prtpg .nw{white-space:nowrap}
+.prtpg .pvb{margin:0 0 .25em;break-inside:avoid}
+.prtpg .pp{margin:0 0 .4em}
+.prtpg .pn{font-size:.6em;font-weight:700;color:#666;vertical-align:super;line-height:0;margin-right:.18em;letter-spacing:0}
+.prtpg.vplain .pn{font-size:.82em;vertical-align:baseline;margin-right:.4em}
+.prtpg .ruled{background:linear-gradient(to bottom,transparent calc(100% - 1px),#9ba4ae 0) 0 0/100% var(--rl) repeat-y}
+.prtpg .pvb>.ruled{margin-top:.15em}
+.prtpg .pvs{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:0 0 .5em;break-inside:avoid}
+.prtpg .pvs>.ruled{min-height:var(--rl)}
+.prtpg.trace .pv,.prtpg.trace .pp{color:#b9b9b9}
+.prtpg.trace .pn{color:#999}
+@media print{
+  body.prting>*:not(#prtPrint){display:none!important}
+  body.prting #prtPrint{display:block}
+  body.prting{background:#fff!important;margin:0}
+  #prtPrint .prtpg{break-after:page;box-shadow:none}
+  #prtPrint .prtpg:last-child{break-after:auto}
+}
+
+#appBible #selbar.four [data-sel="nt"],#appBible #selbar.four [data-sel="mem"],#appBible #selbar.four [data-sel="mk"],#appBible #selbar.four [data-sel="bm"]{grid-column:span 5;white-space:nowrap}   /* 윗줄 5개 · 아랫줄 4개(노트 · 암송 · 표시 · 책갈피)가 꽉 차게 */
+#appBible #selbar.four #selInfo{grid-column:1/-1;padding-right:34px;min-height:22px}
+#appBible #selbar.four [data-sel="x"]{position:absolute;top:4px;right:6px}
+#appBible #selbar.four button:not([data-sel="x"]){padding:9px 1px;font-size:13px;letter-spacing:-.4px}
+#appBible .v.mk{--mkx:color-mix(in srgb,var(--mkc) var(--mkp,100%),transparent);border-radius:8px;box-shadow:0 0 0 3px var(--mkx);background:var(--mkx)}
+#appBible .v.mk.sel{box-shadow:0 0 0 3px var(--mkx),0 0 0 5px var(--accent2)}
+#appBible .vmke{font-size:.62em;margin:0 4px 0 -2px;position:relative;top:-.35em}   /* 절 번호만 한 크기 */
+#appBible #vmkPop{position:fixed;left:8px;right:8px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:61;max-width:480px;margin:0 auto;background:var(--paper);border:1.5px solid var(--accent2);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:10px 12px 12px}
+#appBible #vmkPop .mkh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+#appBible #vmkPop .mkh span{flex:1;font-size:15px}
+#appBible #vmkPop .mkh button{font-size:18px;padding:2px 8px}
+#appBible #vmkPop .mkr{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+#appBible #vmkPop .mkr:last-child{margin-bottom:0}
+#appBible #vmkPop .mkc{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--mkc)}
+#appBible #vmkPop .mkc.on,#appBible #vmkPop .mke.on{outline:3px solid var(--accent);outline-offset:1px}
+#appBible #vmkPop .mke{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px;padding:0}
+#appBible #vmkPop .mkn{font-size:13px;color:var(--muted)}
+#appBible #vmkPop .mka{display:flex;align-items:center;gap:10px;margin:-2px 0 10px}
+#appBible #vmkPop .mka input{flex:1;accent-color:var(--accent)}
+#appBible #vmkPop .mka b{min-width:40px;text-align:right;font-size:13px;color:var(--faint)}
+#appBible #vmkPop .mkc{background:color-mix(in srgb,var(--mkc) var(--mkp,100%),var(--paper))}
+#appBible .v.ul{text-decoration:underline var(--ulc) 2px;text-underline-offset:.28em;text-decoration-skip-ink:none}
+#appBible .v.ul.uw{text-decoration-style:wavy;text-decoration-thickness:1.5px}
+#appBible .v.ul.ud{text-decoration-style:dotted;text-decoration-thickness:2.5px}
+#appBible .v.ul.u2{text-decoration-style:double;text-decoration-thickness:1.5px}
+#appBible .v.ul .n,#appBible .v.ul .vmke{display:inline-block}          /* 절 번호 · 이모티콘 · 대조 역본 · 소제목에는 줄이 가지 않게 */
+#appBible .v.ul .v2{display:inline-block;width:100%;box-sizing:border-box}
+#appBible .v.ul .cont .hd{float:left;width:100%}
+#appBible #vmkPop .mku{min-width:44px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px;color:var(--ink)}
+#appBible #vmkPop .mku span{text-decoration:underline var(--ulc,var(--ink)) 2px;text-underline-offset:4px;text-decoration-skip-ink:none}
+#appBible #vmkPop .mku.on,#appBible #vmkPop .mkuc.on{outline:3px solid var(--accent);outline-offset:1px}
+#appBible #vmkPop .mkuc{width:30px;height:30px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);background:var(--ulc)}
+#appBible .dicterr{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1e7;border:1px solid #f0c9a8;color:#8a4a12;font-size:14px;font-weight:700;line-height:1.5}
+#appBible .dicterr small{display:block;font-weight:400;color:#6b4a2e;margin-top:4px;font-size:13px}
+#appBible #mhPickTitle{display:flex;align-items:center;gap:6px;min-width:0}
+#appBible #mhSrcBtn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left}
+#appBible #mhSrcBtn span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#appBible #mhPick .sheet{position:relative}
+#appBible #mhPickBody{touch-action:pan-x pan-y}
+#appBible .mhmenu{position:absolute;left:10px;right:10px;top:58px;z-index:5;background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);max-height:62%;overflow:auto;padding:8px 8px 6px}
+#appBible .mhmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 10px;border-radius:10px;font-size:15.5px;color:var(--ink);border-bottom:1px solid var(--line)}
+#appBible .mhmenu button:last-child{border-bottom:0}
+#appBible .mhmenu button.on{font-weight:800}
+#appBible .mhmenu .ck{width:18px;color:var(--accent);font-weight:800;flex:none}
+#appBible .mhmenu button span:nth-child(2){flex:1;min-width:0}
+#appBible .mhmenu b{color:var(--muted);font-weight:400;font-size:18px}
+#appBible .mhtabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+#appBible .mhtabs button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBible .mhtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible a.vref{color:#1f5fa8;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:600}
+#appBible #vrBody .vv{margin:6px 0;font-size:16.5px;line-height:1.75}
+#appBible #vrBody .vv sup{color:#a0703c;font-size:11px;font-weight:700;margin-right:4px}
+#appBible .mhs .ct{white-space:pre-line;font-size:var(--cfs,15px);line-height:1.7;color:var(--ink);margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+#appBible .cmtrow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+#appBible .cmtrow span{flex:1;min-width:0}
+#appBible .cmtrow small{display:block;color:var(--muted);font-size:12.5px}
+#appBible .cmtrow button{padding:6px 10px;border-radius:10px;background:var(--bg);font-size:13px;color:var(--ink)}
+#appBible .mhnav{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+#appBible .mhnav button{padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+#appBible .mhnav button:disabled{opacity:.35}
+#appBible .mhnav b{flex:1;text-align:center}
+#appBible .mhol{margin:4px 0 10px;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.6}
+#appBible .mhs{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+#appBible .mhs.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#appBible .mhs h5{margin:0 0 6px;font-size:calc(var(--cfs,15px) - .5px);color:var(--accent)}
+#appBible .mhs p,#appBible .mhin p{margin:0 0 8px;font-size:var(--cfs,15px);line-height:1.7;color:var(--ink)}
+#appBible .mywr{display:flex;justify-content:flex-end;margin:-2px 0 6px}
+#appBible .mywr button{padding:7px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+#appBible .myact{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}
+#appBible .myact small{margin-right:auto;color:var(--muted,#888);font-size:12px}
+#appBible .myact button{padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+#appBible .myact button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+#appBible .myform{display:flex;align-items:center;gap:8px;margin:4px 0 8px;font-size:14.5px;color:var(--ink)}
+#appBible .myform input{width:84px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+#appBible .myvs{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--ink);max-height:9em;overflow:auto}
+#appBible .myvs sup{color:var(--accent);margin:0 2px}
+#appBible #myT{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:var(--cfs,15px);line-height:1.7;resize:vertical;font-family:inherit}
+#appBible .mhs button{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+#appBible .mhin{margin:4px 0 8px}
+#appBible .mhin summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14.5px;padding:4px 0}
+#appBible .orv{margin:10px 0 4px}
+#appBible .orv h5{margin:0 0 6px;font-size:14px;color:var(--accent)}
+#appBible .orws{display:flex;flex-wrap:wrap;gap:6px}
+#appBible .orws.he{direction:rtl}
+#appBible .orw{direction:ltr;display:flex;flex-direction:column;align-items:center;min-width:54px;padding:6px 8px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:center;color:var(--ink)}
+#appBible .orw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#appBible .orw .o{font-size:22px;line-height:1.5}
+#appBible .orws.he .orw .o{font-family:"Noto Serif Hebrew","SBL Hebrew","Ezra SIL","Times New Roman",serif;font-size:25px;direction:rtl}
+#appBible .orw .t{font-size:11.5px;color:var(--muted);font-style:italic}
+#appBible .orw .g{font-size:12.5px;margin-top:1px;max-width:110px}
+#appBible .ordet{margin:8px 0 4px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;line-height:1.6}
+#appBible .ordet .seg+.seg{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+#appBible .ordet .lm{font-size:22px}
+#appBible .ordet .he{font-family:"Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif;direction:rtl;unicode-bidi:isolate}
+#appBible .ordet .mp{color:var(--accent);font-weight:700}
+#appBible .ordet .df{white-space:pre-line;font-size:13.5px;color:var(--muted);margin-top:4px}
+#appBible #trpList .trp span:nth-child(2){flex:1;min-width:0}
+#appBible #trpList .dh{color:var(--muted);font-weight:400;font-size:18px;flex:none}
+#appBible #bmBtn{flex:none;width:34px;height:40px;display:grid;place-items:center;color:var(--accent);border-radius:10px;padding:0;margin:0 -4px 0 -6px}
+#appBible #bmBtn svg{width:22px;height:22px}
+#appBible #bmBtn.on svg{fill:var(--accent)}
+#appBible #bmBtn:active{background:rgba(138,79,36,.12)}
+#appBible .bmadd{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;margin:4px 0 12px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700}
+#appBible .bmadd small{display:block;font-weight:500;font-size:13px;opacity:.9;margin-top:2px}
+#appBible .bmr{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#appBible .bmgo{flex:1;min-width:0;text-align:left;padding:12px 4px 12px 10px;font-size:16px}
+#appBible .bmgo b{color:var(--accent)}
+#appBible .bmgo small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#appBible .bmr .dt{flex:none;font-size:12px;color:var(--muted)}
+#appBible .bmr .bmed{flex:none;padding:10px 4px;font-size:15px;opacity:.75}
+#appBible .bmr.ed{padding:8px 8px 8px 10px;gap:8px;background:rgba(138,79,36,.07);border:1.5px solid var(--accent2)}
+#appBible .bmedw{flex:1;min-width:0}
+#appBible .bmin{width:100%;box-sizing:border-box;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:var(--paper);color:var(--ink,inherit)}
+#appBible .bmedw small{display:block;font-size:12px;color:var(--muted);margin:5px 2px 0}
+#appBible .bmok{flex:none;padding:10px 13px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px}
+#appBible .bmr .bmx{flex:none;padding:10px 10px;color:var(--muted);font-size:16px}
+#appBible .bmr .dh{color:var(--muted);font-size:18px;flex:none;padding-right:6px}
+#appBible .dsort .bmr.dragging{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#appBible .ntref{margin:2px 0 6px;padding:10px 12px;border-radius:12px;background:rgba(138,79,36,.07);font-size:14.5px;line-height:1.6;max-height:7.5em;overflow:hidden}
+#appBible .ntref b{color:var(--accent)}
+#appBible .ntg{margin:16px 2px 8px;font-size:15px;font-weight:800}
+#appBible .ntchips{display:flex;flex-wrap:wrap;gap:8px}
+#appBible .ntchips button{padding:10px 16px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font-size:15.5px;font-weight:700}
+#appBible .ntchips.w button{color:#2f6db5;border-color:#a9c3e6}
+#appBible .ntchips.p button{color:#7b52b8;border-color:#cbb7e6}
+#appBible .ntchips button:active{transform:scale(.96)}
+#appBible .hyseg{display:flex;gap:6px;margin:6px 0 10px}
+#appBible .hyseg button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px;color:var(--muted)}
+#appBible .hyseg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible .hyq{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:16px;margin-bottom:8px}
+#appBible .hyl{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);font-size:16px}
+#appBible .hyl b{flex:none;min-width:44px;color:var(--accent);font-variant-numeric:tabular-nums}
+#appBible .hyl small{display:block;color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible .hyl span{flex:1;min-width:0}
+#appBible .hynav{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
+#appBible .hynav button{white-space:nowrap;padding:8px 11px;border-radius:14px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px}
+#appBible .hynav .sp{flex:1}
+#appBible .hyt{font-size:calc(var(--fs) + 3px);font-weight:800;margin:10px 0 14px;line-height:1.4}
+#appBible .hyt small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+#appBible .hytx{font-size:var(--fs);line-height:1.85;font-family:var(--bfont,serif)}
+#appBible .hytx b{color:var(--accent)}
+#appBible .hytx .hyr{color:#2b4f86;font-weight:700}
+#appBible .hytx small{color:var(--muted);font-size:.78em}
+#appBible .hyv{margin:0 0 1.1em}
+#appBible .hyscbar{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#appBible .hyseg.sm{margin:0;flex:1}
+#appBible .hyseg.sm button{padding:8px;font-size:14px}
+#appBible .hyzoom{flex:none;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:14px;color:var(--muted)}
+#appBible .hysc{overflow-x:auto;margin:0 -12px;padding:0 12px;-webkit-overflow-scrolling:touch}
+#appBible .hysc img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:0 0 10px}
+#appBible .hysc.big img{width:190%;max-width:none}
+#appBible .hysc img{cursor:zoom-in}
+#appBible #scFull{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-out;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#appBible #scFull img{display:block;width:100%;height:auto;margin:0 auto}
+@media (orientation:portrait){ #appBible #scFull img:only-child{max-height:100vh;width:auto;max-width:100%;margin:auto;position:relative;top:50%;transform:translateY(-50%)} }
+#appBible .dshint{margin:2px 2px 8px;font-size:12.5px;color:var(--muted)}
+#appBible #trpList .trp,#appBible .mhmenu button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#appBible .dsort .dragging{background:var(--paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;border-radius:12px;outline:2px solid var(--accent)}
+#appBible .aiq{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}#appBible .aiqh{display:flex;align-items:center;gap:4px;width:100%;text-align:left;padding:12px;font-size:15px;font-weight:600}#appBible .aiqh i{margin-left:auto;font-style:normal;font-size:12px;opacity:.6;transition:transform .2s}#appBible .aiq.open .aiqh i{transform:rotate(180deg)}#appBible .aiqst{font-weight:400;opacity:.7}#appBible .aiqb{padding:0 12px 12px}#appBible .aiqb textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;resize:vertical}#appBible .aiqrow{margin-top:8px;display:flex;justify-content:flex-end}#appBible .aiqrs{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}#appBible .aiqrs[hidden]{display:none}
+#appBible .trp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 12px;border-radius:12px;font-size:16px;border-bottom:1px solid var(--line)}
+#appBible .trp small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+#appBible .trp .ck{flex:none;width:22px;color:var(--accent);font-weight:800}
+#appBible .trp.on{background:var(--bg);font-weight:700}
+#appBible .trpmore{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);color:var(--accent);font-weight:700;font-size:15px}
+#appBible #titleBtn small{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}
+#appBible #titleBtn .tbk{display:inline-block;vertical-align:-5px;margin:0 4px 0 -4px;color:var(--accent)}
+#appBible .micBtn{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(138,79,36,.3);flex:none;margin:0 6px}
+#appBible .micBtn svg{width:17px;height:17px}
+#appBible .micBtn::before{content:'';position:absolute;inset:-8px}
+#appBible .srchBtn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--accent);border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+#appBible .srchBtn svg{width:20px;height:20px}
+#appBible .srchBtn,#appBible .micBtn{position:relative}
+#appBible .srchBtn small,#appBible .micBtn small{letter-spacing:-.2px;position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1}
+#appBible .refmode{padding:8px 16px 2px;font-size:13px;color:var(--muted);line-height:1.4}
+#appBible .refmode.go{color:#2e7d4f}
+#appBible .refmode.find{color:var(--accent)}
+#appBible .srchips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#appBible .srchips button{padding:7px 13px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:600}
+#appBible .srchips button.on,#appBible .srchips select.on{background:var(--accent);color:#fff}
+#appBible .srchips select{padding:7px 10px;border-radius:999px;background:var(--bg);font:inherit;font-size:14px;font-weight:600;border:0;color:inherit;max-width:150px}
+#appBible .sheethead .rmic{width:44px;flex:none;border-radius:10px;background:var(--bg);color:var(--accent);display:grid;place-items:center;border:1px solid var(--line)}
+#appBible .sheethead .rmic svg{width:22px;height:22px}
+#appBible .sheethead .rmic.on{background:#d9452b;color:#fff;border-color:#d9452b;animation:rmicp 1s infinite}
+@keyframes rmicp{50%{opacity:.6}}
+#appBible .srper{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-top:-2px}
+#appBible .srper button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;white-space:nowrap}
+#appBible .srper i{font-style:normal;color:var(--accent);font-weight:700;margin-left:2px}
+#appBible .srref{display:block;width:100%;text-align:left;margin-top:10px;padding:11px 12px;border-radius:10px;background:#fff3e2;color:var(--accent);font-weight:700;font-size:15px}
+#appBible .micerr{color:var(--ink,#333);font-weight:700}
+#appBible .micerr small{display:block;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.6}
+#appBible .srnone{color:var(--muted);margin:18px 2px}
+#appBible .srguess{margin:10px 2px 4px;font-size:14px;color:var(--muted);line-height:1.9}
+#appBible .srsim{border:1px solid var(--line,#ddd);background:none;border-radius:14px;padding:3px 10px;margin:0 2px;font:inherit;font-size:14px;color:inherit;cursor:pointer}
+#appBible .sres{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6;cursor:pointer}
+#appBible .sres b{display:block;font-size:13.5px;color:var(--accent);margin-bottom:2px}
+#appBible .sres mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+#appBible main{padding:6px 18px calc(200px + var(--badge));max-width:720px;margin:0 auto}
+#appBible nav.tabs{position:fixed;left:0;right:0;bottom:calc(var(--badge) + env(safe-area-inset-bottom));z-index:20;display:flex;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#appBible::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(var(--badge) + env(safe-area-inset-bottom));background:var(--bg);z-index:19}
+#appBible nav.tabs button{flex:1;padding:10px 0 12px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+#appBible nav.tabs button b{font-size:20px;font-weight:400;line-height:1}
+#appBible nav.tabs button.on{color:var(--accent);font-weight:700}@media (max-width:380px){#appBible nav.tabs button{font-size:12px;letter-spacing:-.3px}}
+/* 성경 앱 아랫줄도 제자삶 쪽과 같은 모양: 반투명 바탕 · 회색 아이콘 · 고른 탭은 둥근 칸 · 맨 왼쪽 앱 바꾸기 단추 ‖ */
+#appBible nav.tabs{background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(0,0,0,.06)}
+#appBible nav.tabs button{padding:6px 0 8px;font-size:11px;gap:1px;min-width:0;white-space:nowrap;letter-spacing:-.3px}
+#appBible nav.tabs button b{display:flex;align-items:center;justify-content:center;width:36px;height:28px;border-radius:99px;font-size:21px;filter:grayscale(1);opacity:.55;transition:background .15s}
+#appBible nav.tabs button.on{color:var(--accent);font-weight:800}
+#appBible nav.tabs button.on b{filter:none;opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#appBible nav.tabs button.apsw{flex:none;width:54px;color:#1f3a5f;font-weight:800}
+#appBible nav.tabs button.apsw b{width:40px;height:28px;font-size:21px;filter:none;opacity:1;background:linear-gradient(135deg,#e3eaf4,#c9d6e8)}
+#appBible nav.tabs button.apsw em{right:2px;top:0}
+#appBible nav.tabs .navsep{margin:0 1px}
+html[lang=en] #appBible nav.tabs button:not(.apsw){font-size:10px;letter-spacing:-.4px}
+@media (max-width:380px){#appBible nav.tabs button{font-size:10.5px}#appBible nav.tabs button b{width:32px;font-size:19px}}
+/* 맨 왼쪽 📜 성경 ⇄ / 🏠 오늘 ⇄ 단추: 세 앱(제자삶 · 성경 · 암송)에서 크기 · 글자 · 위치를 똑같이 — 바뀔 때 크기가 달라지지 않게 */
+#appNote nav button.apsw,#appMemo #memoNav button.apsw,#appBible nav.tabs button.apsw{flex:none!important;width:58px!important;height:58px;box-sizing:border-box;padding:6px 0 8px!important;gap:1px!important;font-size:11px!important;line-height:14px;letter-spacing:-.3px;font-weight:800;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;justify-content:flex-start}
+#appNote nav button.apsw>span,#appMemo #memoNav button.apsw>span,#appBible nav.tabs button.apsw>b{width:44px!important;height:28px!important;font-size:21px!important;line-height:28px;border-radius:99px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;flex:none}
+#appNote nav button.apsw em,#appMemo #memoNav button.apsw em,#appBible nav.tabs button.apsw em{top:0!important;right:1px!important}
+#appNote nav .navsep,#appMemo #memoNav .navsep,#appBible nav.tabs .navsep{margin:0 3px!important;width:5px!important;flex:none!important;box-sizing:border-box}
+
+/* 본문 */
+#appBible .chapnav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+#appBible .chapnav button{width:44px;height:44px;border-radius:50%;font-size:26px;color:var(--accent);background:var(--paper);border:1px solid var(--line)}
+#appBible .chapnav .ct{font-size:15px;color:var(--muted);text-align:center}
+#appBible .chapnav .ct small{display:block;font-size:12px}
+#appBible .sec{margin:8px 0 26px}
+#appBible .sech{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--line);padding:16px 0 6px;margin-bottom:12px;scroll-margin-top:120px}
+#appBible .sech h2{margin:0;font-size:20px}
+#appBible .sech .pg{font-size:13px;color:var(--muted);white-space:nowrap}
+#appBible .sech .pg.done{color:var(--ok);font-weight:700}
+#appBible .sech .pg{margin-left:auto}
+#appBible .sech .tobody{align-self:center;padding:5px 10px;border-radius:14px;border:1px solid var(--accent2);color:var(--accent);background:var(--paper);font-weight:700;font-size:13px;white-space:nowrap}
+#appBible .chsub{font-size:14px;color:var(--accent);font-weight:700;margin:18px 0 8px}
+#appBible .rdlab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:14px 0 4px}
+#appBible .rdlab:first-of-type{margin-top:4px}
+#appBible .rdlab b{color:var(--accent);font-weight:700}
+#appBible .rdrange{width:100%;accent-color:var(--accent)}
+#appBible .fontchips{display:flex;flex-wrap:wrap;gap:6px}
+#appBible .fontchips button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink);cursor:pointer}
+#appBible .fontchips button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+#appBible .rdprev{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}
+#appBible .rdprev p{margin:0 0 var(--vgap);font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);word-break:keep-all;color:var(--ink)}
+#appBible .rdprev p sup{font-size:.6em;color:var(--muted);margin-right:3px;font-family:inherit}
+#appBible .hd{font-size:calc(var(--fs)*.74);color:var(--muted);font-weight:700;margin:1.1em 0 .35em;letter-spacing:-.2px}
+#appBible #vReader{touch-action:pan-x pan-y}
+#appBible .v{margin:0 0 var(--vgap);padding:2px 4px;border-radius:6px;font-family:var(--bfont);font-size:var(--fs);line-height:var(--lh);color:var(--faint);transition:color .45s,background .6s;cursor:pointer;word-break:keep-all;scroll-margin-top:140px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#appBible .v.read{color:var(--ink)}
+#appBible .v .n{font-family:"Noto Sans KR",sans-serif;font-size:.62em;font-weight:700;color:#aaa196;margin-right:5px;position:relative;top:-.35em}
+#appBible .v.read .n{color:#d9731f}
+#appBible .v .cont{display:block;margin-top:.5em}
+#appBible .v .cont .hd{display:block;margin-top:.2em}
+#appBible .v.flash{background:#ffe9b8}
+#appBible .v.rec{background:#fbe3dd;box-shadow:inset 3px 0 0 var(--red)}
+#appBible .v .ic{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+#appBible .v .ic button{font-family:"Noto Sans KR",sans-serif;font-size:13px;line-height:1;padding:5px 8px;border-radius:14px;background:#efe6d8;color:var(--accent)}
+#appBible .v .ic button.playing{background:var(--accent);color:#fff}
+#appBible .mprev{margin:-.2em 0 .8em 22px;padding:7px 10px;border-left:3px solid var(--accent2);background:#fbf5ea;border-radius:0 8px 8px 0;font-size:14px;color:#5e5446;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible .memo{margin:4px 0 16px;padding:12px;border:1.5px solid var(--accent2);border-radius:14px;background:var(--paper)}
+#appBible .memo .mh{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+#appBible .memo .mh button{font-size:14px;color:var(--muted);padding:4px 8px}
+#appBible .memo textarea{width:100%;min-height:96px;font:inherit;font-size:16px;line-height:1.6;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffefb;resize:vertical}
+#appBible .mbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#appBible .mbtns button{flex:1;min-width:30%;padding:10px 6px;border-radius:10px;background:var(--bg);font-size:14px;font-weight:700}
+#appBible .mbtns button.on{background:var(--red);color:#fff}
+#appBible .clips{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#appBible .clip{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--bg);border-radius:10px;font-size:14px}
+#appBible .clip span{flex:1;color:var(--muted)}
+#appBible .clip button{padding:6px 10px;border-radius:8px;background:#efe6d8;color:var(--accent)}
+#appBible .clip button.playing{background:var(--accent);color:#fff}
+#appBible .mstat{font-size:12px;color:var(--muted);margin-top:6px;min-height:1em}
+#appBible .secfoot{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#appBible #vReader{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#appBible #vReader textarea,#appBible #vReader input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#appBible .allbtn{display:block;width:100%;padding:13px;border-radius:12px;border:1.5px dashed var(--accent2);color:var(--accent);font-weight:700;font-size:15px}
+#appBible .allrow{display:flex;gap:6px;align-items:stretch}
+#appBible .allrow .allbtn{flex:1;min-width:0;padding:12px 8px}
+#appBible .allrow .allbtn small{font-weight:400;opacity:.85}
+#appBible .chst{flex:0 0 52px;border-radius:12px;border:1.5px solid var(--ok);color:var(--ok);background:var(--paper);font-weight:800;font-size:16px}
+#appBible .chst:disabled{opacity:.35}
+#appBible .allbtn.done{border-style:solid;border-color:var(--ok);color:var(--ok);background:#eef4ec}
+#appBible .playall{display:block;width:100%;padding:12px;border-radius:12px;background:#efe6d8;color:var(--accent);font-weight:700;font-size:15px}
+#appBible .chips{position:sticky;top:69px;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--bg);scrollbar-width:none}
+#appBible .chips::-webkit-scrollbar{display:none}
+#appBible .chip{flex:none;padding:7px 12px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+#appBible .chip.tob{color:var(--accent);border-color:var(--accent2);font-weight:700}
+#appBible .chip.back{background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible .chip.done{border-color:var(--ok);color:var(--ok);font-weight:700}
+#appBible .hint{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0;line-height:1.6}
+
+/* 녹음 막대 */
+#appBible #recbar{position:fixed;left:12px;right:12px;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 134px);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#2a1f18;color:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:696px;margin:0 auto}
+#appBible #recbar .dot{width:12px;height:12px;border-radius:50%;background:#ff5a45;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+#appBible #recLabel{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible #recTime{font-variant-numeric:tabular-nums;font-size:15px}
+#appBible #recStop{padding:9px 14px;border-radius:10px;background:#ff5a45;color:#fff;font-weight:700}
+
+/* 녹음·듣기 버튼 */
+#appBible #dock{position:fixed;left:0;right:0;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 64px);z-index:25;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 14px;pointer-events:none}
+#appBible #dock .drow{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;max-width:440px}
+#appBible #dock .darr{flex:none!important;width:42px;height:38px;padding:0!important;line-height:1;border:none!important;background:none!important;box-shadow:none!important;border-radius:12px!important;color:var(--accent);opacity:.85;filter:drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 4px var(--paper)) drop-shadow(0 1px 3px rgba(60,40,20,.25));transition:opacity .15s,transform .15s}
+#appBible #dock .darr svg{display:block;margin:auto}
+#appBible #vReader .chdiv{margin:30px 0 14px;padding:10px 0 0;border-top:1px solid var(--line);text-align:center;font-size:15px;font-weight:800;color:var(--accent);letter-spacing:.5px}#appBible #dock .darr:active{opacity:1;transform:scale(.88)}
+#appBible.planmode #dock .darr{display:none!important}
+#appBible #dockHint{font-size:11px;letter-spacing:-.2px;line-height:1.35;color:var(--muted);text-align:center;background:rgba(246,242,234,.94);border-radius:10px;padding:2px 9px;max-width:100%}
+#appBible #dockHint b{color:var(--ink);font-weight:700}
+#appBible #dockHint:empty{display:none}
+#appBible #hintBox{display:none}
+#appBible #vReader.swl{animation:swl .22s ease-out}#appBible #vReader.swr{animation:swr .22s ease-out}
+@keyframes swl{from{transform:translateX(36px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-36px);opacity:.35}to{transform:none;opacity:1}}
+#appBible #dock button{pointer-events:auto;flex:1;max-width:130px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:24px;font-size:14px;font-weight:700;background:var(--paper);color:var(--accent);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(60,40,20,.18)}
+#appBible #inkLay{position:fixed;inset:0;z-index:15;pointer-events:none;transition:opacity .35s}
+#appBible #inkLay.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+#appBible #inkLay.fading{opacity:0}
+#appBible #inkLay.on.mk{pointer-events:none;cursor:auto}
+#appBible #inkLay.off{display:none}
+#appBible .inkrd{gap:8px;font-size:14px;margin:4px 0 10px;cursor:pointer}
+#appBible .inkrd input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+#appBible #inkLay canvas{position:absolute;left:0;top:0}
+#appBible #inkLay{mix-blend-mode:multiply}   /* 형광펜이 글자를 덮지 않고 글자 밑에 칠한 것처럼 보여요(층 전체를 책 위에 곱하기로 섞어요) */
+/* ⭕ 동그라미 AI: 상단 토글 단추 + 투명 오버레이 캔버스 */
+#appBible #circleBtn{flex:none;display:inline-flex;align-items:center;gap:3px;padding:5px 8px;border-radius:15px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
+#appBible #circleBtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible #circleBtn:active{background:rgba(138,79,36,.12)}
+#appBible #circleBtn.on:active{background:var(--accent)}
+#appBible #circleLay{position:fixed;inset:0;z-index:16;pointer-events:none;touch-action:none}
+#appBible #circleLay.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+#appBible #circleLay.drawing{pointer-events:auto}
+#appBible #circleLay.off{display:none}
+#appBible #circleLay canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#appBible #vReader.pen-ready{touch-action:none}
+/* 좁은 폰: 상단 🔍 장절·성구처럼 ⭕ 아이콘 + 아래 작은 이름으로 자리를 아껴요 */
+@media (max-width:480px){
+  #appBible #circleBtn{position:relative;width:34px;height:40px;padding:0;justify-content:center;border:0;background:none;font-size:19px;border-radius:10px}
+  #appBible #circleBtn:active{background:rgba(138,79,36,.12)}
+  #appBible #circleBtn span{position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1;letter-spacing:-.2px}
+  #appBible #circleBtn.on{background:var(--accent);color:#fff}
+  #appBible #circleBtn.on span{color:var(--accent)}
+}
+/* 420px 이하 아주 좁은 폰: 헤더 간격을 조금 줄여 ⭕ 단추 자리를 내고도 책 이름이 잘리지 않게 */
+@media (max-width:420px){
+  #appBible header{gap:4px;padding-left:8px;padding-right:8px}
+  #appBible .navarr{margin:0 -2px}
+  #appBible .navarr button{width:24px}
+  #appBible #bmBtn{width:30px;margin:0 -2px 0 -4px}
+  #appBible #circleBtn{width:30px;height:40px;font-size:18px}
+  #appBible .micBtn{margin:0 2px}
+  #appBible #titleBtn{padding:6px 2px}
+  #appBible #chapBtn{padding:3px 5px}
+}
+
+#appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
+#appBible #inkBar.hidden{display:none}
+#appBible #dock #inkBar button{flex:none;max-width:none;width:32px;height:34px;padding:0;gap:0;border-radius:50%;border:2px solid transparent;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
+#appBible #dock #inkBar button.on{border-color:var(--accent);background:rgba(0,0,0,.05)}
+#appBible #dock #inkBar button:disabled{opacity:.35}
+#appBible #dock #inkBar .ikb{width:37px;height:38px;border-radius:12px;flex-direction:column;gap:3px;position:relative}
+#appBible #inkBar .ikb i{width:24px;height:var(--w);border-radius:9px;background:var(--c);opacity:var(--o)}
+#appBible #inkBar .ikx-hl i{border-radius:2px}
+#appBible #inkBar .ikx-bp i{border-radius:1px}
+#appBible #inkBar .ikx-cp i{background-image:repeating-linear-gradient(115deg,transparent 0 2px,rgba(255,255,255,.6) 2px 3px),repeating-linear-gradient(25deg,transparent 0 3px,rgba(255,255,255,.4) 3px 4px)}
+#appBible #inkBar .ikb small{font-size:9.5px;line-height:1;color:var(--ink,#333);white-space:nowrap}
+#appBible #dock #inkBar .ikb.on::after{content:'';position:absolute;right:2px;top:2px;border:4px solid transparent;border-bottom-color:var(--accent);border-top:0}
+#appBible #dock #inkBar .ikb.open::after{transform:rotate(180deg)}
+#appBible #inkPanel{pointer-events:auto;width:min(370px,100%);background:var(--paper);border:1.5px solid var(--accent2);border-radius:16px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:9px}
+#appBible #inkPanel.hidden{display:none}
+#appBible #inkPanel .ikph{display:flex;align-items:center;gap:10px}
+#appBible #inkPanel .ikph b{font-size:14px;white-space:nowrap}
+#appBible #inkPanel #inkPrev{flex:1;height:34px;min-width:0;background:#fff;border-radius:8px;border:1px solid var(--line)}
+#appBible #dock #inkPanel button{max-width:none;box-shadow:none}
+#appBible #dock #inkPanel .ikpx{flex:none;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;border:0;font-size:16px;color:var(--ink,#333)}
+#appBible #inkPanel .ikpal{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;justify-items:center}
+#appBible #dock #inkPanel .ikpal button,#appBible #inkPanel .ikcus{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:1.5px solid rgba(0,0,0,.18)}
+#appBible #dock #inkPanel .ikpal button.on,#appBible #inkPanel .ikcus.on{outline:2.5px solid var(--accent);outline-offset:2px}
+#appBible #inkPanel .ikcus{position:relative;display:flex;align-items:center;justify-content:center;font-size:15px;overflow:hidden;cursor:pointer;background:conic-gradient(#f44,#fd4,#4d4,#4df,#44f,#f4f,#f44)}
+#appBible #inkPanel .ikcus.on{background:var(--c)}
+#appBible #inkPanel .ikcus input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#appBible #inkPanel .ikrg{display:flex;align-items:center;gap:10px;font-size:13px}
+#appBible #inkPanel .ikrg span{width:46px;flex:none}
+#appBible #inkPanel .ikseg{flex:1;display:flex;gap:6px}
+#appBible #dock #inkPanel .ikseg button{flex:1;padding:6px 4px;border-radius:15px;background:transparent;border:1.5px solid var(--line);font-size:12.5px;color:var(--ink,#333)}
+#appBible #dock #inkPanel .ikseg button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+#appBible #inkPanel .iknote{margin:-4px 0 0 56px;font-size:11.5px;color:var(--muted,#777);line-height:1.4}
+#appBible #dock #inkPanel .ikin .ikseg button{padding:6px 2px;font-size:12px}
+#appBible #inkBar .ikb .ikln{position:absolute;left:0;top:-2px;font-size:10px;line-height:1}
+#appBible #inkPanel .ikrg input{flex:1;accent-color:var(--accent)}
+#appBible #inkPanel .ikrg em{font-style:normal;width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted,#777)}
+#appBible #dock #inkPanel .ikrs{align-self:flex-start;padding:5px 12px;border-radius:15px;background:transparent;border:1px solid var(--line);font-size:12.5px;color:var(--ink,#333)}
+#appBible #dock #inkBar .ika{font-size:19px;color:var(--ink,#333)}
+#appBible #dock #inkBar .ike{font-size:17px}
+#appBible #dock #inkBar .ikmk{font-size:17px;display:flex;flex-direction:column;align-items:center;line-height:1.05}#appBible #dock #inkBar .ikmk small{font-size:10px;font-weight:700}
+#appBible #dock #inkBar .ikpin{width:auto;padding:0 10px;border-radius:17px;font-size:13px;white-space:nowrap;border-color:var(--line)}
+#appBible #dock #inkBar.tight{gap:1px;padding:5px 4px}#appBible #dock #inkBar.tight .ikpin{padding:0 6px}
+#appBible #dock #inkBar.tight .ikpin span{display:none}
+#appBible #dock #inkBar .ikpo{width:36px;height:38px;border-radius:12px;font-size:15px;flex-direction:column;gap:2px;line-height:1;border-color:var(--line)}#appBible #dock #inkBar .ikpo small{font-size:9.5px;font-weight:700;white-space:nowrap}#appBible #dock #inkBar .ikpo.on{background:var(--accent);border-color:var(--accent);color:#fff}#appBible #dock #inkBar .ikpo.on small{color:#fff}#appBible #dock #inkBar.tight2 .ikb,#appBible #dock #inkBar.tight2 .ikpo{width:32px}#appBible #dock #inkBar.tight2 .ike,#appBible #dock #inkBar.tight2 .ikmk,#appBible #dock #inkBar.tight2 [data-inkact=undo],#appBible #dock #inkBar.tight2 [data-inkact=clear]{width:28px}#appBible #dock #inkBar.tight2 .ikb i{width:21px}#appBible #dock #inkBar .ikpin.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible #dock .drow.tight #dockInk .dl{display:none}#appBible #dock .drow.tight.tight3 button:not(.darr){padding:8px 3px;font-size:12px;letter-spacing:-.3px}
+#appBible #dock .drow.tight{gap:2px}
+#appBible #dock .drow.tight button:not(.darr){padding:8px 4px;gap:3px;font-size:13px}
+#appBible #dock .drow.tight .darr{width:30px!important}
+#appBible #dock .drow.tight #dockInk{flex:0 0 38px}
+#appBible #dock #dockInk.on{background:var(--accent);color:#fff}
+#appBible #dock .rdot{width:11px;height:11px;border-radius:50%;background:var(--red);flex:none}
+#appBible #dockRec.on{background:var(--red);color:#fff;border-color:var(--red)}
+#appBible #dockRec.on .rdot{background:#fff;animation:blink 1s infinite}
+#appBible #dockPlay.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible #dock button{white-space:nowrap}
+@media (max-width:420px){ #appBible #dock .drow{gap:5px} #appBible #dock button:not(.darr){padding:8px 7px;gap:4px;font-size:13.5px} #appBible #dock .darr{width:38px!important} }
+#appBible #dock #dockMd{flex:0 0 auto;gap:3px;padding:6px 10px 6px 8px}#appBible #dock #dockMd .mdi{font-size:15px}#appBible #dock #dockMd .mdl{font-size:10px;line-height:1.15;text-align:left;letter-spacing:-.2px}#appBible #dock .drow.tight #dockMd{padding:6px 5px}#appBible #dock .drow.tight3 #dockMd{padding:6px 2px;gap:1px}#appBible #dock .drow.tight3 #dockMd .mdi{font-size:13px}#appBible #dock .drow.tight3 #dockMd .mdl{font-size:9px;letter-spacing:-.4px}
+#bmdMode .mdt{max-height:72vh;overflow-y:auto}#bmdMode .bmdmic{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(235,232,225,.85);display:flex;align-items:center;justify-content:center;line-height:1;opacity:.5;cursor:pointer;padding:0}#bmdMode .bmdmic svg{pointer-events:none}#bmdMode .bmdmic.on{opacity:1;background:rgba(214,69,69,.28);border-color:rgba(214,69,69,.75);animation:bmvp 1.8s ease-in-out infinite}@keyframes bmvp{50%{box-shadow:0 0 0 8px rgba(214,69,69,.12)}}#bmdMode .bmdvb{position:absolute;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + 46px);height:3px;border-radius:2px;background:rgba(255,255,255,.08);display:none;pointer-events:none}#bmdMode.vo .bmdvb{display:block}#bmdMode .bmdvb i{display:block;height:100%;width:0;border-radius:2px;background:rgba(235,232,225,.45);transition:width .25s}:is(#mdMode,#bmdMode) .bmdnv{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:96px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:rgba(235,232,225,.75);font-size:44px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,background .2s;font-family:system-ui,sans-serif}:is(#mdMode,#bmdMode) .bmdnv.l{left:14px}:is(#mdMode,#bmdMode) .bmdnv.r{right:14px}:is(#mdMode,#bmdMode) .bmdnv:hover{background:rgba(255,255,255,.16)}@media (hover:hover) and (pointer:fine){:is(#mdMode,#bmdMode).nl .bmdnv.l,:is(#mdMode,#bmdMode).nr .bmdnv.r{opacity:1;pointer-events:auto}}
+#appBible .bmdpv{border-radius:14px;padding:22px 18px;text-align:center;margin-top:10px}#appBible .bmdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.85;font-family:"Noto Serif KR","Nanum Myeongjo",serif;word-break:keep-all}#appBible .bmdpv cite{display:block;margin-top:.9em;color:rgba(235,232,225,.45);font-style:normal}#appBible .fontchips button i.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+#appBible #dockDic.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible #vReader.dicon .v{cursor:help}
+#appBible ::highlight(dicw){background-color:rgba(214,150,40,.38)}
+#appBible #dicPop{position:fixed;z-index:45;display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--accent2);border-radius:16px;box-shadow:0 10px 32px rgba(40,25,10,.28);overflow:hidden;font-size:14.5px;line-height:1.55;color:var(--ink)}
+#appBible #dicPop.hidden{display:none}
+#appBible #dicPop .dph{display:flex;align-items:center;gap:8px;padding:9px 8px 8px 14px;border-bottom:1px solid var(--line);flex:none}
+#appBible #dicPop .dpw{font-size:18px}
+#appBible #dicPop .dpk{flex:1;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible #dicPop [data-dpx]{flex:none;width:34px;height:34px;border-radius:50%;font-size:16px;color:var(--muted)}
+#appBible #dicPop [data-dped]{flex:none;width:34px;height:34px;border-radius:50%;font-size:15px;opacity:.75}
+#appBible #dicPop .dped{flex:1;display:flex;gap:6px;min-width:0}#appBible #dicPop .dped input{flex:1;min-width:0;font:inherit;font-size:17px;padding:4px 10px;border:1.5px solid var(--accent2);border-radius:10px;background:var(--bg);color:var(--ink)}#appBible #dicPop .dped button{flex:none;padding:4px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+#appBible #dicPop .dpfx{margin:8px 0 2px;padding:6px 10px;border-radius:10px;background:#fdf0d8;font-size:13px}#appBible #dicPop .dpfx button{margin-left:6px;font-size:12.5px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+#appBible #dicPop .dpb{overflow:auto;padding:4px 12px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#appBible #dicPop h5{margin:12px 0 6px;font-size:13px;color:var(--accent)}
+#appBible #dicPop h5 small{color:var(--muted);font-weight:400;margin-left:4px}
+#appBible #dicPop .note{margin:2px 0;font-size:13px}
+#appBible #orPick .dpe{padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
+#appBible #orPick .dpt{white-space:pre-line;font-size:14px}
+#appBible #orPick .dpsub{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--accent)}
+#appBible #orPick .orw.hit,#appBible #dicPop .orw.hit{background:#fdf0d8;border-color:var(--accent2)}
+#appBible .orsrc{margin:2px 0 8px}
+#appBible .orsrc button{padding:7px;font-size:13.5px}
+#appBible #dicPop .dpe{padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
+#appBible #dicPop .dpd small{color:var(--muted)}
+#appBible #dicPop .dpt{white-space:pre-line;font-size:14px}
+#appBible #dicPop .dpmore{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;height:58px;padding-bottom:9px;background:linear-gradient(rgba(255,253,247,0),var(--paper) 62%);pointer-events:none;border-radius:0 0 16px 16px}
+#appBible #dicPop .dpmore.hidden{display:none}
+#appBible #dicPop .dpmore button{pointer-events:auto;padding:6px 14px;border-radius:16px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(60,40,20,.25);animation:dpb 1.6s ease-in-out infinite}
+@keyframes dpb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+#appBible #dicPop .dpsub{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--accent)}
+#appBible #dicPop .orw{min-width:46px;padding:4px 6px}
+#appBible #dicPop .orw .o{font-size:19px}
+#appBible #dicPop .orws.he .orw .o{font-size:21px}
+#appBible #dicPop .orw.hit{background:#fdf0d8;border-color:var(--accent2)}
+#appBible .fbsave{display:block;width:100%;margin-top:10px}
+#appBible .fbnote{margin-top:4px;font-size:12.5px}
+#appBible #dicPop .dpall{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px;text-align:center}
+#appBible #dicPop .dplks{display:flex;flex-wrap:wrap;gap:6px}
+#appBible #dicPop .bn{font-family:'Noto Serif Bengali',serif}
+#appBible #dicPop button.dplk{cursor:pointer;font-weight:400}
+#appBible #dicPop button.dplk.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible #dicPop .dplks.bnc{margin-bottom:6px}
+#appBible #ekPop{position:fixed;z-index:62;display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--accent);border-radius:16px;box-shadow:0 12px 34px rgba(40,25,10,.32);overflow:hidden;font-size:14.5px;line-height:1.55;color:var(--ink)}
+#appBible #ekPop.hidden{display:none}
+#appBible #ekPop .ekh{display:flex;align-items:center;gap:6px;padding:7px 6px 7px 6px;border-bottom:1px solid var(--line);flex:none}
+#appBible #ekPop .ekh b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBible #ekPop .ekh small{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:6px}
+#appBible #ekPop [data-ekb]{flex:none;padding:5px 10px;border-radius:14px;border:1px solid var(--accent2);color:var(--accent);font-size:13px;font-weight:700;background:var(--bg)}
+#appBible #ekPop [data-ekx]{flex:none;width:34px;height:34px;border-radius:50%;font-size:16px;color:var(--muted)}
+#appBible #ekPop [data-eked]{flex:none;width:34px;height:34px;border-radius:50%;font-size:15px;opacity:.75}
+#appBible #ekPop .dped{flex:1;display:flex;gap:6px;min-width:0}#appBible #ekPop .dped input{flex:1;min-width:0;font:inherit;font-size:16px;padding:4px 10px;border:1.5px solid var(--accent2);border-radius:10px;background:var(--bg);color:var(--ink)}#appBible #ekPop .dped button{flex:none;padding:4px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+#appBible #ekPop .dpfx{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#fdf0d8;font-size:13px}#appBible #ekPop .dpfx button{margin-left:6px;font-size:12.5px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+#appBible #ekPop .ekb{overflow:auto;padding:8px 12px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#appBible #ekPop .dpe{padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
+#appBible #ekPop .dpd small{color:var(--muted)}
+#appBible #ekPop .dpt{white-space:pre-line;font-size:14px}
+#appBible #ekPop .note{margin:2px 0 8px;font-size:13px}
+#appBible #ekPop h5.ekbh,#appBible #dicPop h5.ekbh{margin:10px 0 6px;font-size:13px;color:var(--accent)}
+#appBible #ekPop h5.ekbh:first-child{margin-top:2px}
+#appBible h5.ekbh small{color:var(--muted);font-weight:400;font-size:11.5px;margin-left:4px}
+#appBible #ekPop .dplks{display:flex;flex-wrap:wrap;gap:6px}
+#appBible #ekPop .dplk{padding:6px 11px;border-radius:16px;border:1px solid var(--accent2);color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--bg)}
+#appBible ::highlight(ekw){background-color:rgba(60,120,200,.30)}
+#appBible #dicPop .dplk{padding:6px 11px;border-radius:16px;border:1px solid var(--accent2);color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--bg)}
+#appBible .v.playing{background:#e4efe0;box-shadow:inset 3px 0 0 var(--ok);color:var(--ink)}
+#appBible.recmode .v{outline:1px dashed #e4b9ae;outline-offset:2px}
+/* 통독표 */
+#appBible .plansel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#appBible .plandesc{margin:-4px 0 10px;font-size:13px}
+#appBible .plansel button{flex:1 1 30%;padding:10px 4px;border-radius:10px;background:var(--bg);font-size:14px;font-weight:700;color:var(--muted)}
+#appBible .plansel button.on{background:var(--accent);color:#fff}
+#appBible .startrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:-4px 0 12px}
+#appBible .startrow input{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#appBible .pvsw{display:flex;gap:6px;margin:4px 0 12px}
+#appBible .pvsw button{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:14.5px;color:var(--faint)}
+#appBible .pvsw button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible .ck{position:relative;height:30px;min-width:0;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+#appBible .ck.lv{background:color-mix(in srgb,var(--c) var(--p),var(--paper));border-color:color-mix(in srgb,var(--c) calc(var(--p) + 15%),var(--paper));color:var(--ink)}
+#appBible .ck.lv.dk{color:#fff;font-weight:700}
+#appBible .ck sup{position:absolute;top:-1px;right:2px;font-size:8.5px;font-weight:700;line-height:1}
+#appBible .ckg{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:3px}
+#appBible .ckb{margin:0 0 12px}
+#appBible .ckh{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 4px;font-size:14px}
+#appBible .ckh small{color:var(--muted);font-size:12px}
+#appBible .ckb.full .ckh small{color:var(--ok);font-weight:700}
+#appBible .ckt{margin:18px 2px 8px;font-size:17px}
+#appBible .ckt small{color:var(--muted);font-size:13px;font-weight:400}
+#appBible .cksum .ckbig b{font-size:30px;color:var(--ok)}
+#appBible .cksum .ckbig span{margin-left:6px;color:var(--faint)}
+#appBible .ckbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
+#appBible .ckbar i{display:block;height:100%;background:var(--ok)}
+#appBible .ckrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--faint)}
+#appBible .cklg{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 4px;font-size:12.5px;color:var(--muted)}
+#appBible .cklg span{display:flex;align-items:center;gap:4px}
+#appBible .cklg i.ck{display:inline-block;width:16px;height:16px}
+#appBible #ckPop{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;max-width:480px;margin:0 auto;background:var(--paper);border:1.5px solid var(--accent2);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:12px}
+#appBible .ckph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#appBible .ckph b{font-size:17px}
+#appBible .ckph span{flex:1;color:var(--ok);font-weight:700}
+#appBible .ckph button{font-size:18px;padding:2px 8px}
+#appBible .ckpb{display:flex;gap:8px}
+#appBible .ckpb button{padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
+#appBible .ckpb button.big{flex:1;margin:0;background:var(--accent);color:#fff;border-color:var(--accent)}
+#appBible .ckpb button:disabled{opacity:.4}
+#appBible .chcnt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--paper));font-size:14px;color:var(--faint)}
+#appBible .chcnt b{color:var(--ok)}
+#appBible .chcnt button{padding:6px 11px;border-radius:14px;border:1px solid var(--ok);color:var(--ok);font-weight:700;font-size:13px;background:var(--paper);white-space:nowrap}
+#appBible .calhead{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
+#appBible .calhead button{width:42px;height:42px;font-size:24px;color:var(--accent);border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+#appBible #calTitle{font-size:19px;font-weight:700}
+#appBible .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#appBible .dow{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+#appBible .dow:first-child{color:#b5472f}
+#appBible .day{min-width:0;aspect-ratio:1/1.05;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px}
+#appBible .day.sun span{color:#b5472f}
+#appBible .day.today{border:2px solid var(--accent);font-weight:800}
+#appBible .day i{width:7px;height:7px;border-radius:50%;background:transparent;font-style:normal}
+#appBible .day i.part{background:var(--accent2)}
+#appBible .day.full{background:#e6efe3;border-color:#b7cfb1}
+#appBible .day i.full{width:auto;height:auto;border-radius:0;font-size:11px;color:var(--ok);background:none}
+#appBible .day.off{opacity:.35}
+#appBible .day.blank{visibility:hidden}
+#appBible .cmtstat{margin-top:8px;font-weight:700;word-break:break-all}
+#appBible .cmtstat.err{color:#b5472f}
+#appBible .cmtstat.ok{color:var(--ok,#3f8f4e)}
+#appBible .day.hol span{color:#b5472f}
+#appBible .day em{display:block;min-width:0;font-style:normal;font-size:9px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
+#appBible .day em.hl{color:#b5472f}
+#appBible .day em.chl{color:#7b4fa8}
+#appBible .day em.lu{color:var(--mut,#888)}
+#appBible .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+#appBible .card h3{margin:0 0 10px;font-size:16px}
+#appBible .rlist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+#appBible .rlist button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 12px;border-radius:10px;background:var(--bg);font-size:16px}
+#appBible .rlist button em{font-style:normal;font-size:13px;color:var(--muted)}
+#appBible .rlist button em.done{color:var(--ok);font-weight:700}
+#appBible .chdone-row{display:flex;justify-content:flex-end;margin:4px 0 14px}#appBible .chdone{padding:6px 14px;border-radius:16px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:14px}#appBible .chdone.on{background:var(--ok);border-color:var(--ok);color:#fff}
+#appBible .rlist .rrow{display:flex;gap:6px;align-items:stretch}#appBible .rlist .rrow>button[data-today]{flex:1;min-width:0}
+#appBible .rlist button.rdone{flex:none;justify-content:center;padding:0 14px;font-size:14px;font-weight:700;color:var(--accent);background:var(--paper);border:1.5px solid var(--accent2);white-space:nowrap}#appBible .rlist button.rdone.on{background:var(--ok);border-color:var(--ok);color:#fff}
+#appBible .big{display:block;width:100%;padding:14px;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;text-align:center}
+#appBible .big.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+#appBible .note{font-size:13px;color:var(--muted);line-height:1.6}
+#appBible .row{display:flex;align-items:center;gap:12px}
+#appBible input[type=range]{flex:1;accent-color:var(--accent)}
+#appBible .trrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:16px}
+#appBible .trrow:last-child{border-bottom:0}
+#appBible .trrow input{accent-color:var(--accent);width:18px;height:18px}
+#appBible .trrow span{flex:1}
+#appBible .trrow small{color:var(--muted);font-size:12px}
+#appBible .trrow button{font-size:13px;color:var(--red);padding:4px 8px}
+#appBible .trrow .trsv{font-size:17px;padding:4px 6px;color:inherit;border-radius:8px}
+#appBible .trrow .trsv:active{background:rgba(138,79,36,.12)}
+#appBible .txtin{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:10px 0 8px}
+
+/* 모달 */
+#appBible .impst{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+#appBible .impst span{color:var(--muted);flex:none}
+#appBible .impst b{text-align:right}
+#appBible .impv{padding:8px 2px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.55}
+#appBible .impv b{color:var(--accent);margin-right:4px}
+#appBible #impBody h4{margin:16px 0 6px;font-size:14px;color:var(--muted)}
+#appBible .v.sel{background:rgba(201,138,62,.22);box-shadow:inset 3px 0 0 var(--accent);color:var(--ink)}
+#appBible #selbar{position:fixed;left:10px;right:10px;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 70px);z-index:31;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:700px;margin:0 auto}
+#appBible #selbar #selInfo{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+#appBible #selbar button{flex:none;padding:10px 11px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:700;color:var(--ink)}
+#appBible #selbar button.pri{background:var(--accent);color:#fff}
+#appBible #selbar button:disabled{opacity:.4}
+#appBible #selbar [data-sel="x"]{background:none;color:var(--muted);font-size:18px;padding:8px 6px}
+#appBible .cprev{display:flex;justify-content:center;margin:4px 0 6px}
+#appBible .cprev canvas{max-width:100%;max-height:42vh;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#appBible .clbl{margin:14px 0 7px;font-size:14px;font-weight:700;color:var(--muted)}
+#appBible .clbl span{color:var(--accent);margin-left:4px}
+#appBible .cbgs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#appBible .cbgs button,#appBible .cphoto{padding:13px 4px;border-radius:12px;font-size:14px;font-weight:700;border:2px solid transparent;text-align:center;cursor:pointer}
+#appBible .cbgs .on{border-color:var(--accent);box-shadow:0 0 0 2px var(--paper) inset}
+#appBible .cphoto{background:var(--bg);color:var(--ink)}
+#appBible .cphrow{display:flex;gap:7px;margin-top:7px}
+#appBible .cphrow .cphoto{flex:1}
+#appBible .cphoto.on{border-color:var(--accent)}
+#appBible .cchk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}
+#appBible .cchk input{width:20px;height:20px;accent-color:var(--accent)}
+#appBible .cbtns{display:flex;gap:8px;margin-top:16px}
+#appBible .cbtns .big{flex:1;margin:0}
+#appBible .cfoot{display:block;margin:12px auto 0;padding:8px 12px;color:var(--muted);font-size:14px;font-weight:700;background:none}
+#appBible .modal{position:fixed;inset:0;z-index:50;background:rgba(30,25,20,.45);display:flex;align-items:flex-end;justify-content:center}
+#appBible .sheet{background:var(--paper);width:100%;max-width:720px;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + var(--badge))}
+#appBible .sheethead{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
+#appBible .sheethead input{flex:1;min-width:0;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+#appBible .sheethead .go{padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+#appBible .sheethead .x{padding:0 8px;font-size:20px;color:var(--muted)}
+#appBible #pickBody{overflow:auto;padding:6px 14px 20px}
+#appBible #pickBody h4{margin:16px 0 8px;font-size:14px;color:var(--muted)}
+#appBible .bksplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#appBible .bkcol{min-width:0}
+#appBible .bkcol.ot{padding-right:12px}
+#appBible .bkcol.nt{border-left:1px solid var(--line);padding-left:12px}
+#appBible #pickBody .bkcol h4{margin:14px 0 8px;font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.2px}
+#appBible #pickBody .bkcol.nt h4{color:var(--ok)}
+#appBible .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#appBible .bgrid button{min-height:42px;padding:6px 2px;border-radius:10px;background:var(--bg);font-size:13.5px;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;text-align:center}
+#appBible .bgrid button.cur{background:var(--accent);color:#fff;font-weight:700}
+#appBible .cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#appBible .cgrid button{min-height:44px;padding:10px 0;border-radius:10px;background:var(--bg);font-size:15px}
+#appBible .cgrid button.cur{background:var(--accent);color:#fff;font-weight:700}
+#appBible .pickhead{display:flex;align-items:center;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+#appBible #pickBody .pickhead h4{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+#appBible #pickBody .pickhead h4 small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px}
+#appBible .pickback{display:inline-block;flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-weight:700;font-size:13.5px}
+@media (max-width:380px){
+  #appBible #pickBody{padding:6px 10px 20px}
+  #appBible .bkcol.ot{padding-right:8px}
+  #appBible .bkcol.nt{padding-left:8px}
+  #appBible .bgrid{gap:4px}
+  #appBible .bgrid button{font-size:12.5px;padding:5px 1px}
+}
+#appBible #voice{align-items:center}
+#appBible .vbox{background:var(--paper);border-radius:22px;padding:28px 22px 18px;width:min(88vw,380px);text-align:center}
+#appBible .pulse{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+#appBible .pulse svg{width:38px;height:38px}
+#appBible .pulse.on{animation:pu 1.3s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(138,79,36,.55)}70%{box-shadow:0 0 0 22px rgba(138,79,36,0)}100%{box-shadow:0 0 0 0 rgba(138,79,36,0)}}
+#appBible #vText{font-size:20px;font-weight:700;min-height:56px;word-break:keep-all}
+#appBible #vText small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
+#appBible .vbtns{display:flex;gap:8px;margin-top:18px}
+#appBible .vbtns button{flex:1 1 auto;padding:12px 8px;border-radius:12px;background:var(--bg);font-weight:700;white-space:nowrap;font-size:14.5px}
+#appBible #btoast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 84px);transform:translateX(-50%);z-index:90;width:max-content;background:rgba(28,26,23,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:88vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#appBible #btoast.show{opacity:1}
+#appBible .empty{text-align:center;padding:50px 10px}
+#appBible .empty p{color:var(--muted);line-height:1.7}
+
+/* ===== 성경암송 ===== */
+
+#appMemo .srrow{margin-top:2px}#appMemo .srrow button{flex:1;padding:10px 6px;font-size:15px;font-weight:700}
+#appMemo .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}#appMemo .ctop .tag{margin:0}
+#appMemo .ctop{flex-wrap:wrap}#appMemo .ctop .tag{flex:1 1 150px}#appMemo .eye{display:flex;gap:4px;flex:none;margin-left:auto}#appMemo .eye button.vcb{border-style:dashed}#appMemo .eye{gap:3px}#appMemo .eye button{padding:2px 7px;font-size:11px;line-height:1.5;border-radius:14px}
+#appMemo .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 2px;font-size:13px;color:var(--mut)}
+#appMemo .vrow select{font:inherit;font-size:13px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:44vw}
+#appMemo .vl{display:block;font-size:11px;color:var(--mut);margin-top:10px}#appMemo .vl+.tx.en{margin-top:2px}
+#appMemo .fsb{display:inline-flex;gap:4px;margin-left:auto}#appMemo .fsb button{padding:3px 10px;font-size:13px;font-weight:700;min-width:40px}
+#appMemo .lrow{display:flex;align-items:center;gap:6px;margin:10px 0 2px;font-size:13px;color:var(--mut);flex-wrap:wrap}#appMemo .lrow button{padding:5px 11px;font-size:13px}
+/* 🎙 소리 내어 암송 확인 */
+#mVoice{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 10px 20px;overflow-y:auto;box-sizing:border-box}
+#mVoice .vcp{background:var(--card);color:var(--fg);width:100%;max-width:560px;border-radius:16px;padding:18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);box-sizing:border-box;margin:auto 0}
+#mVoice .vcr{font-weight:800;font-size:18px;color:var(--ac);margin-bottom:8px}#mVoice .vcr small{font-weight:600;color:var(--mut)}
+#mVoice .vcs{font-size:13px;color:var(--mut)}
+#mVoice .vcl{text-align:center;min-height:60vh;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+#mVoice .vcm{font-size:64px;margin:14px auto;width:110px;height:110px;line-height:110px;border-radius:50%;background:rgba(214,64,64,.12);animation:vcp 1.4s ease-in-out infinite}
+@keyframes vcp{0%,100%{box-shadow:0 0 0 0 rgba(214,64,64,.35)}50%{box-shadow:0 0 0 18px rgba(214,64,64,0)}}
+#mVoice .vch{font-size:14px;color:var(--mut);opacity:.75;max-height:30vh;overflow:auto}
+#mVoice .vcsc{display:flex;align-items:baseline;gap:10px;margin:6px 0}#mVoice .vcsc b{font-size:34px;color:var(--ac)}
+#mVoice .tx{font-size:calc(var(--mfs,18px) + 1px);line-height:1.8;margin:0}#mVoice .tx.en{font-size:calc(var(--mfs,18px) - 1px);color:inherit}
+#mVoice .vct span,#mVoice .vk{border-radius:4px;padding:0 2px}
+#mVoice .ok{background:rgba(47,160,110,.16)}#mVoice .pt{background:rgba(240,150,30,.32);font-weight:700}#mVoice .no{background:rgba(220,60,60,.22);color:#c0392b;font-weight:700;text-decoration:line-through dotted}
+#mVoice .vchd{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}#mVoice .vchd p{margin:4px 0;font-size:15px}#mVoice .vchd u{text-decoration-color:#d35400;text-decoration-thickness:2px;color:#d35400}
+@media(prefers-color-scheme:dark){#mVoice .no{color:#ff8a80}#mVoice .vchd u{color:#ffab70}}
+#appMemo .vcb button{background:transparent;border-style:dashed}
+
+#appMemo .nav3{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+#appMemo .nav3 .nv{width:42px;height:42px;padding:0;border-radius:50%;font-size:26px;line-height:1;color:var(--ac);display:flex;align-items:center;justify-content:center;padding-bottom:3px}
+#appMemo .nav3 .mem{padding:8px 20px;font-size:15px;font-weight:700;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));color:var(--ac);transition:transform .15s,background .2s}
+#appMemo .nav3 .mem:active{transform:scale(.94)}
+#appMemo .nav3 .mem.on{background:var(--ac);color:var(--acf);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
+#appMemo .mmrow{margin-top:12px;justify-content:space-between}#appMemo .mmore{margin-top:22px}#appMemo .mml{margin-bottom:6px}#appMemo .mmb{font-size:14px;padding:7px 14px}#appMemo .mmb b{font-size:19px;line-height:1;font-weight:900;vertical-align:-1px;margin-right:2px}
+#appMemo .mml{display:flex;flex-direction:column;gap:2px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;max-width:300px}
+#appMemo .mml button{border:0;border-radius:10px;text-align:left;padding:10px 12px;font-size:15px;background:transparent}#appMemo .mml button.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--fg)}
+#memoZ{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:8px 16px;border-radius:12px;font-size:15px;font-weight:700;z-index:50;pointer-events:none;opacity:0;transition:opacity .25s}#memoZ.on{opacity:1}
+#appMemo hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
+#appMemo .pk{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:0 10px}
+#appMemo .pks{background:var(--card);width:100%;max-width:560px;max-height:84vh;margin-top:calc(env(safe-area-inset-top) + 120px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+#appMemo .pkh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}#appMemo .pkh b{font-size:18px}#appMemo .pkh small{flex:1}
+#appMemo .pkh button{border:0;font-size:18px;padding:4px 10px}
+#appMemo .pkb{overflow:auto;padding:0 12px 14px;-webkit-overflow-scrolling:touch}
+#appMemo .pkg{position:sticky;top:0;background:var(--card);font-size:13px;font-weight:800;color:var(--ac);padding:12px 4px 6px;border-bottom:2px solid var(--line)}
+#appMemo .pki{display:flex;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+#appMemo .pki.cur{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}
+#appMemo .pkc{min-width:46px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+#appMemo .pki div{flex:1;min-width:0}#appMemo .pki b{font-weight:600;display:block}#appMemo .pki small{display:block;font-size:13px}
+#appMemo .pkm{color:var(--ac);font-weight:800}
+
+#appMemo{--bg:#faf8f4;--fg:#222;--mut:#7a766c;--card:#fff;--line:#e4dfd5;--ac:#2f6f5e;--acf:#fff;--dim:70%;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100vh}
+@media(prefers-color-scheme:dark){#appMemo{--bg:#17181a;--fg:#ece9e2;--mut:#9a968c;--card:#212326;--line:#363a3e;--ac:#6fc2a8;--acf:#10201b}}
+#memoApp{max-width:560px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+#appMemo h1{font-size:20px;margin:4px 0}#appMemo small,#appMemo .q{color:var(--mut)}
+#appMemo .plrow3{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;margin:12px 0 4px}
+#appMemo .plrow3>button{min-width:0;border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+#appMemo .plrow3 b{font-size:15px;white-space:nowrap}#appMemo .plrow3 small{font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appMemo .plrow3 .pgear{align-items:center;padding:9px 12px}#appMemo .plrow3 .pgear b{font-size:18px;line-height:1.1}
+#appMemo .plrow3 .sel{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+#appMemo .plrow3 button:disabled{opacity:.5}#appMemo .plrow3 .on small{color:var(--acf);opacity:.85}
+#appMemo .plrow3 .pt.hot{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+#appMemo .plrow3 .nb{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#d9534f;color:#fff;font-style:normal;font-size:11.5px;line-height:18px;text-align:center;vertical-align:2px}
+#appMemo .dueb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card));font-size:14px}
+#appMemo .dueb button{flex:none;padding:6px 12px;font-size:13px}#appMemo .dueb.q0{background:var(--card);color:var(--mut);font-size:13px}
+#appMemo .big.due button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}#appMemo .big.due small{font-size:11px;color:inherit;opacity:.8}
+#appMemo .q.dui{margin-top:10px;font-size:12px}
+#appMemo .srrow button{padding:6px 4px!important;font-size:14px!important}
+#appMemo .plrow3{gap:6px;margin:8px 0 2px}#appMemo .plrow3>button{padding:6px 9px;border-radius:12px;gap:0}#appMemo .plrow3 b{font-size:14px}#appMemo .plrow3 small{font-size:11.5px}#appMemo .plrow3 .pgear{padding:6px 10px}#appMemo .plrow3 .pgear b{font-size:16px}#appMemo .plrow3 .pmap b{line-height:0;height:21px;display:flex;align-items:center;color:var(--ac)}#appMemo .plrow3 .pmap{padding:6px 8px}#mMap .mpbar .mpi{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px;color:var(--ac);margin-right:2px}
+#appMemo .plrow3 .pt.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+#appMemo .vrow{flex-wrap:nowrap!important;gap:6px!important;margin:8px 0 2px!important;font-size:12.5px!important;white-space:nowrap}
+#appMemo .vrow label{display:flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0}#appMemo .vrow select{min-width:0}#appMemo .vrow .ve{font-style:normal}
+#appMemo .vrow select{max-width:none!important;font-size:12.5px!important;padding:3px 16px 3px 7px!important;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-position:calc(100% - 9px) 52%,calc(100% - 5px) 52%!important;background-size:4px 4px,4px 4px!important;background-repeat:no-repeat!important}
+@media(max-width:400px){#appMemo .vrow .ve{display:none}}@media(max-width:380px){#appMemo .vrow{gap:4px!important;font-size:11.5px!important}#appMemo .vrow label{gap:3px}#appMemo .vrow select{font-size:12px!important;padding:3px 13px 3px 5px!important;background-position:calc(100% - 8px) 52%,calc(100% - 4px) 52%!important}#appMemo .vrow .fsb{gap:3px}#appMemo .vrow .fsb button{padding:3px 4px!important;font-size:12px!important}}
+#appMemo .vrow .fsb{flex:none}#appMemo .vrow .fsb button{padding:3px 7px!important;min-width:0!important;font-size:12.5px!important}
+#appMemo .plrvn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:13.5px}#appMemo .plrvn button{padding:3px 8px;font-size:13px;min-width:30px}#appMemo .plrvm{display:flex;gap:5px;flex-basis:100%}#appMemo .plrvn small{flex-basis:100%;color:var(--mut);font-size:11.5px}
+:is(#mdMode,#bmdMode),:is(#mdMode,#bmdMode) *{-webkit-tap-highlight-color:transparent;outline:none}
+:is(#mdMode,#bmdMode){touch-action:none;position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none}
+:is(#mdMode,#bmdMode) .mdin{max-width:34em;text-align:center}:is(#mdMode,#bmdMode) .mdt{margin:0;color:rgba(235,232,225,.78);line-height:1.85;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}
+:is(#mdMode,#bmdMode) cite{display:block;margin-top:1.1em;color:rgba(235,232,225,.45);font-style:normal;letter-spacing:.3px}
+:is(#mdMode,#bmdMode) .mdh{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:12px;transition:opacity 1s}:is(#mdMode,#bmdMode).hh .mdh{opacity:0}
+#appMemo .eye button.mdb,#appMemo .eye button.mpb{border-style:dashed}#appMemo .eye{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;flex:0 1 auto;min-width:0}
+#appMemo .mdset .row button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #888}
+#appMemo .mdpv{border-radius:12px;padding:22px 16px;text-align:center;margin-top:8px}#appMemo .mdpv p{margin:0;color:rgba(235,232,225,.78);line-height:1.8;word-break:keep-all;font-family:"Noto Serif KR","Nanum Myeongjo",serif}#appMemo .mdpv cite{display:block;margin-top:10px;color:rgba(235,232,225,.45);font-style:normal}
+/* 🧭 마인드맵 */
+html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
+#mMap{position:fixed;inset:0;z-index:112;background:var(--bg);color:var(--fg)}
+#mMap .mpbar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+#mMap .mpbar>b{font-size:16px;margin-right:auto;white-space:nowrap}#mMap .mpbar>b small{font-weight:500;color:var(--mut);font-size:12px;margin-left:6px}
+@media(max-width:520px){#mMap .mpbar>b{flex-basis:100%}}
+#mMap .mpbar button{font-size:13px;padding:5px 11px}
+#mMap .mpm{position:absolute;inset:0;touch-action:none;cursor:grab}#mMap svg{width:100%;height:100%;display:block}
+#mMap .lk{fill:none;opacity:.55}#mMap .nd{cursor:pointer}#mMap .nd text{dominant-baseline:central;fill:var(--fg)}
+#mMap .nd .bx{stroke-width:1.5}#mMap .nd.root .bx{fill:var(--ac);stroke:var(--ac)}#mMap .nd.root text{fill:var(--acf);font-weight:800}
+#mMap .nd .cnt,#mMap .nd .sub{font-size:11px;fill:var(--mut)}#mMap .nd.done .bx{stroke-width:2.5}
+#mMap .tg circle{stroke-width:1.5;fill:var(--card)}#mMap .tg text{font-size:12px;font-weight:800;text-anchor:middle}
+#mMap .mpz{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:2;display:flex;flex-direction:column;gap:6px}
+#mMap .mpz button{width:40px;height:40px;padding:0;font-size:18px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#mMap .mphint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);text-align:center;font-size:12px;color:var(--mut);pointer-events:none;transition:opacity .4s;padding:0 56px}
+#mMap .mpsh{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:14px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:62vh;overflow-y:auto;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;max-width:640px;margin:0 auto;box-sizing:border-box}
+#mMap .mpsh.show{transform:none;visibility:visible;transition:transform .25s}
+#mMap .mpsh .sr{font-size:calc(22px*var(--fs,1));font-weight:800;color:var(--ac)}#mMap .mpsh .sr small{font-size:14px}
+#mMap .mpsh .st{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:2px}#mMap .mpsh .sr{cursor:pointer;margin-bottom:4px}
+#mMap .mpsh p{margin:6px 0;font-size:calc(17px*var(--fs,1));line-height:1.75;word-break:keep-all}#mMap .mpsh p.en{font-size:calc(15px*var(--fs,1));color:var(--mut);word-break:normal}
+#mMap .mpsh .vl{display:block;font-size:11px;color:var(--mut);margin-top:8px}
+#mMap .mpsh .hid{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}#mMap .mpsh .w{transition:filter .2s}#mMap .mpsh .hid .w{filter:blur(6px)}#mMap .mpsh .hid .w.rv{filter:none}
+#mMap .mpsh .row{display:flex;gap:6px;margin-top:10px}#mMap .mpsh .row button{flex:1;padding:9px 4px;font-size:13px}
+#appMemo .dueq{text-align:center;font-size:13px;color:var(--mut);margin:12px 0 -4px}
+#appMemo .plrow{display:flex;align-items:center;gap:8px;margin:12px 0 4px}#appMemo .plrow.on{justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+#appMemo .plrow .plh{flex:1;min-width:0;text-align:left;border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:1px}#appMemo .plrow .plh b{font-size:15.5px}#appMemo .plrow .plh small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appMemo .plrow .plh.on{background:var(--card);color:var(--fg);border-color:var(--ac)}#appMemo .plrow>button:last-child:not(.plh){flex:none}
+#appMemo .plp{min-height:0;margin:8px 0 12px;padding:16px}#appMemo .plp h3{font-size:15px;margin:16px 0 8px}#appMemo .plp h3:first-child{margin-top:0}#appMemo .plp h3 small{color:var(--mut);font-weight:500}#appMemo .plp .plnote{text-align:left!important;font-size:12.5px;margin:6px 0 0!important;padding:0!important}
+#appMemo .plsr{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14px}#appMemo .plsr>span:first-child{flex:0 0 42%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#appMemo .plsr small{flex:none;min-width:58px;text-align:right}
+#appMemo .plst{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}#appMemo .plst i{display:block;height:100%;background:var(--ac);border-radius:4px}
+#appMemo .plgd{margin-top:6px}#appMemo .plgd summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}
+#appMemo .plgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}#appMemo .plgrid.one{grid-template-columns:1fr}
+#appMemo .plgrid button{text-align:left;border-radius:12px;padding:9px 11px}#appMemo .plgrid button b{display:block;font-size:14px}#appMemo .plgrid button small{display:block;font-size:12px;opacity:.75;line-height:1.4;margin-top:2px}
+#appMemo .plchips{display:flex;flex-wrap:wrap;gap:6px}#appMemo .plchips button{font-size:13px;padding:5px 10px}#appMemo .plchips small{opacity:.7}#appMemo .plp button.on small{color:var(--acf)!important;opacity:.85}
+#appMemo .plw{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:8px}#appMemo .plwh{font-weight:700;font-size:14px;color:var(--ac);padding:4px 0}#appMemo .plwh small{color:var(--mut);font-weight:500}
+#appMemo .pld{display:flex;gap:10px;padding:6px 2px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}#appMemo .pld>em{font-style:normal;font-weight:700;min-width:54px;color:var(--mut);white-space:nowrap}
+#appMemo .pld.sun>em{color:#c0392b}#appMemo .pld.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}#appMemo .pld>div{flex:1;min-width:0}
+#appMemo .plv{display:block;cursor:pointer}#appMemo .plv small{color:var(--mut)}#appMemo .pld summary{cursor:pointer;font-weight:600}
+#appMemo .plli{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}#appMemo .plli .no{min-width:26px;text-align:right;color:var(--mut);font-size:12px}#appMemo .plli.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:8px}
+#appMemo .plstart{display:flex;align-items:stretch;gap:6px}#appMemo .plstart>button{flex:none;width:42px;border-radius:12px;font-size:20px;font-weight:800;padding:0}
+#appMemo .plsel{flex:1;min-width:0;position:relative;border:1.5px solid var(--ac);border-radius:12px;background:var(--card);padding:7px 10px;display:block;cursor:pointer}
+#appMemo .plsel span{display:flex;flex-direction:column}#appMemo .plsel b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#appMemo .plsel small{font-size:12px}
+#appMemo .plsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#appMemo .plord{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#appMemo .plor{display:flex;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid var(--line);background:var(--card);font-size:14px}#appMemo .plor:first-child{border-top:0}
+#appMemo .plor .no{min-width:20px;text-align:right;color:var(--mut);font-size:12px}#appMemo .plor .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appMemo .plor button{flex:none;width:32px;height:30px;padding:0;border-radius:9px;font-size:14px}#appMemo .plor button:disabled{opacity:.3}
+#appMemo .plgrip{flex:none;width:34px;height:30px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#appMemo .plor.drag{background:color-mix(in srgb,var(--ac) 14%,var(--card));box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative;z-index:2}
+#appMemo .pllink{border:0;background:none;padding:0 2px;color:var(--ac);font-weight:700;font-size:12.5px;text-decoration:underline}
+#appMemo .pg{height:6px;background:var(--line);border-radius:3px;margin:6px 0 2px}#appMemo .pg i{display:block;height:100%;background:var(--ac);border-radius:3px}
+#appMemo .row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#appMemo button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:18px}
+#appMemo button.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+#appMemo .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:220px}
+#appMemo .tag{font-size:13px;color:var(--mut);margin-bottom:10px}#appMemo .ref{font-size:calc(var(--mfs,18px) + 4px);font-weight:700;color:var(--ac);margin-bottom:8px}
+#appMemo .tx{font-size:var(--mfs,18px);line-height:1.8;margin:0;word-break:keep-all}#appMemo .tx.en{font-size:calc(var(--mfs,18px) - 2px);color:var(--mut);margin-top:12px;word-break:normal}#appMemo .q{margin-top:40px;text-align:center}
+#appMemo .w{cursor:pointer}#appMemo .w.h{color:transparent;background:var(--line);border-radius:4px;user-select:none}
+#appMemo .big{display:flex;gap:8px;margin-top:12px}#appMemo .big button{flex:1;padding:12px;font-size:16px}
+#appMemo .li{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}#appMemo .li div{flex:1}
+#appMemo.hasbg #memoApp{background:color-mix(in srgb,var(--bg) var(--dim),transparent);min-height:100vh;backdrop-filter:blur(3px)}
+#memoBar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--ac);color:var(--acf)}
+#memoBar button{background:none;border:0;color:inherit;font-size:16px;font-weight:700;padding:6px 8px;border-radius:10px}
+#memoBar button,#memoBar a{white-space:nowrap;flex:none}#memoBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#memoBar button .bk{font-size:32px;font-weight:900;line-height:0;vertical-align:-3px;margin-right:4px;display:inline-block;transform:scaleX(1.15)}
+#memoBar span{font-weight:700;opacity:.85;font-size:15px}
+#memoBar .mpo{margin-left:auto;font-size:13px;font-weight:700;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9}#memoBar .mpo+a{margin-left:0}
+#memoBar a{margin-left:auto;color:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
