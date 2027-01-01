@@ -1170,36 +1170,6 @@ html[lang=en] #appBible nav.tabs button:not(.apsw){font-size:10px;letter-spacing
 #appBible .inkrd input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 #appBible #inkLay canvas{position:absolute;left:0;top:0}
 #appBible #inkLay{mix-blend-mode:multiply}   /* 형광펜이 글자를 덮지 않고 글자 밑에 칠한 것처럼 보여요(층 전체를 책 위에 곱하기로 섞어요) */
-/* ⭕ 동그라미 AI: 상단 토글 단추 + 투명 오버레이 캔버스 */
-#appBible #circleBtn{flex:none;display:inline-flex;align-items:center;gap:3px;padding:5px 8px;border-radius:15px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
-#appBible #circleBtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#appBible #circleBtn:active{background:rgba(138,79,36,.12)}
-#appBible #circleBtn.on:active{background:var(--accent)}
-#appBible #circleLay{position:fixed;inset:0;z-index:16;pointer-events:none;touch-action:none}
-#appBible #circleLay.on{pointer-events:auto;touch-action:none;cursor:crosshair}
-#appBible #circleLay.drawing{pointer-events:auto}
-#appBible #circleLay.off{display:none}
-#appBible #circleLay canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#appBible #vReader.pen-ready{touch-action:none}
-/* 좁은 폰: 상단 🔍 장절·성구처럼 ⭕ 아이콘 + 아래 작은 이름으로 자리를 아껴요 */
-@media (max-width:480px){
-  #appBible #circleBtn{position:relative;width:34px;height:40px;padding:0;justify-content:center;border:0;background:none;font-size:19px;border-radius:10px}
-  #appBible #circleBtn:active{background:rgba(138,79,36,.12)}
-  #appBible #circleBtn span{position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1;letter-spacing:-.2px}
-  #appBible #circleBtn.on{background:var(--accent);color:#fff}
-  #appBible #circleBtn.on span{color:var(--accent)}
-}
-/* 420px 이하 아주 좁은 폰: 헤더 간격을 조금 줄여 ⭕ 단추 자리를 내고도 책 이름이 잘리지 않게 */
-@media (max-width:420px){
-  #appBible header{gap:4px;padding-left:8px;padding-right:8px}
-  #appBible .navarr{margin:0 -2px}
-  #appBible .navarr button{width:24px}
-  #appBible #bmBtn{width:30px;margin:0 -2px 0 -4px}
-  #appBible #circleBtn{width:30px;height:40px;font-size:18px}
-  #appBible .micBtn{margin:0 2px}
-  #appBible #titleBtn{padding:6px 2px}
-  #appBible #chapBtn{padding:3px 5px}
-}
 
 #appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
 #appBible #inkBar.hidden{display:none}

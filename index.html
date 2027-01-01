@@ -1186,36 +1186,6 @@ html[lang=en] #appBible nav.tabs button:not(.apsw){font-size:10px;letter-spacing
 #appBible .inkrd input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 #appBible #inkLay canvas{position:absolute;left:0;top:0}
 #appBible #inkLay{mix-blend-mode:multiply}   /* 형광펜이 글자를 덮지 않고 글자 밑에 칠한 것처럼 보여요(층 전체를 책 위에 곱하기로 섞어요) */
-/* ⭕ 동그라미 AI: 상단 토글 단추 + 투명 오버레이 캔버스 */
-#appBible #circleBtn{flex:none;display:inline-flex;align-items:center;gap:3px;padding:5px 8px;border-radius:15px;border:1.5px solid var(--accent2);background:var(--paper);color:var(--accent);font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
-#appBible #circleBtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#appBible #circleBtn:active{background:rgba(138,79,36,.12)}
-#appBible #circleBtn.on:active{background:var(--accent)}
-#appBible #circleLay{position:fixed;inset:0;z-index:16;pointer-events:none;touch-action:none}
-#appBible #circleLay.on{pointer-events:auto;touch-action:none;cursor:crosshair}
-#appBible #circleLay.drawing{pointer-events:auto}
-#appBible #circleLay.off{display:none}
-#appBible #circleLay canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#appBible #vReader.pen-ready{touch-action:none}
-/* 좁은 폰: 상단 🔍 장절·성구처럼 ⭕ 아이콘 + 아래 작은 이름으로 자리를 아껴요 */
-@media (max-width:480px){
-  #appBible #circleBtn{position:relative;width:34px;height:40px;padding:0;justify-content:center;border:0;background:none;font-size:19px;border-radius:10px}
-  #appBible #circleBtn:active{background:rgba(138,79,36,.12)}
-  #appBible #circleBtn span{position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1;letter-spacing:-.2px}
-  #appBible #circleBtn.on{background:var(--accent);color:#fff}
-  #appBible #circleBtn.on span{color:var(--accent)}
-}
-/* 420px 이하 아주 좁은 폰: 헤더 간격을 조금 줄여 ⭕ 단추 자리를 내고도 책 이름이 잘리지 않게 */
-@media (max-width:420px){
-  #appBible header{gap:4px;padding-left:8px;padding-right:8px}
-  #appBible .navarr{margin:0 -2px}
-  #appBible .navarr button{width:24px}
-  #appBible #bmBtn{width:30px;margin:0 -2px 0 -4px}
-  #appBible #circleBtn{width:30px;height:40px;font-size:18px}
-  #appBible .micBtn{margin:0 2px}
-  #appBible #titleBtn{padding:6px 2px}
-  #appBible #chapBtn{padding:3px 5px}
-}
 
 #appBible #inkBar{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:24px;background:var(--paper);border:1.5px solid var(--accent2);box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:100%;overflow-x:auto}
 #appBible #inkBar.hidden{display:none}
@@ -2738,7 +2708,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.261',
+  version:'2.3.262',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -3287,8 +3257,8 @@ Object.assign(D, {
 });
 /* 굵은 글씨가 섞인 문단 */
 Object.assign(H, {
-'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 ⚙︎ 설정 › 장 넘기기 → ↔ 좌우로 밀기 · ↕ 위아래 이어 읽기 고르기 (이어 읽기는 내리면 다음 장, 올리면 앞 장이 이어서 나와요) 읽어 내려가기 → 위아래 메뉴가 숨고 말씀만 보여요, 조금 올리면 다시 나와요 (⚙︎ 설정 › 말씀만 보기에서 끄기) 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · 맨 앞 ✍️ 펜만을 켜면 펜으로만 긋기(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장 · 🖍 구절을 고르면 구절을 눌러 색 · 이모티콘 · 줄 표시) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻, 방글라어는 Biswas 방글라-영어 사전에서 어근까지 찾아서 (못 찾으면 ✏️로 말을 고쳐서 다시 찾기, 고친 말은 기억 · 주석 창 영한사전 팝업도 같아요), 팝업 · 📚 주석 · 🔤 원어 창의 영어 단어를 누르면 영한사전 뜻(영한사전이 없으면 기본 영한 단어장) (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 맨 아래 📚 주석 누르기 → 화면 맨 위에 보이는 구절의 주석 열기 (구절을 골라 두었으면 그 구절) ⭕ 동그라미 AI: 성경 화면 위 ⭕ 동그라미를 켜고 손가락(컴퓨터는 마우스)으로 구절을 동그라미 치면 그 안의 구절이 하이라이트되고 🤖 AI 메뉴가 바로 열려요. 펜(스타일러스)은 켜지 않아도 그으면 바로 인식하고, 연속 2~3절을 한꺼번에 동그라미 쳐도 함께 묶여요. 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini · 피클 AI에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 📝 노트(말씀 · 기도 노트에 적기) · 🧠 암송(내 암송 구절에 모으기) · 🖍 표시(색 · 줄 · 이모티콘) · 🔖 책갈피 ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
- '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>⚙︎ Settings › Turning chapters</b> → choose ↔ Swipe sideways or ↕ Scroll continuously (scroll down for the next chapter, up for the previous one)<br><b>Read on down</b> → the menus above and below slide away so only the text shows; scroll up a little to bring them back (turn off in <b>⚙︎ Settings › Reading focus</b>)<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines; turn on ✍️ Stylus at the front of the bar to draw with the stylus only (palm ignored); verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it · pick <b>🖍 Verse</b> and tap verses for a color · emoji · underline)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries, and, for Bengali, the Biswas Bengali-English Dictionary with root lookup (not found? fix the word with ✏️ and search again — the fix is remembered; same in the Notes window’s English–Korean pop-up); tap an English word in the pop-up · 📚 Notes · 🔤 Original windows for its meaning in your English–Korean dictionary or the built-in basic word list (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Tap 📚 Notes in the bottom tab bar</b> → open the commentary for the verse at the top of the screen (or the verses you selected)<br><b>⭕ Circle AI</b>: turn on <b>⭕ Circle AI</b> at the top of the Bible and draw a circle around verses with your finger or mouse — the verses inside are highlighted and the <b>🤖 AI menu</b> opens right away. A <b>stylus</b> works without turning it on, and circling 2–3 verses in a row picks them all together.<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini · Pickle AI) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 📝 Write (in a Word or Prayer note) · 🧠 Learn (add to my memory verses) · 🖍 Color (color · line · emoji) · 🔖 Mark (bookmark)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
+'아래 ● 녹음 버튼을 켠 뒤 구절 누르기 → 녹음 시작, 다시 누르면 정지 (다음 구절을 누르면 이어서 그 구절 녹음). 녹음은 번역본마다 따로 저장돼요. ▶ 듣기 → 녹음한 구절을 차례로 들려주며 읽는 구절을 초록색으로 따라가요 녹음 모드가 꺼져 있을 때 구절 누르기 → 읽음 표시(절 번호가 회색 → 주황색) 구절 두 번 빠르게 누르기 → 묵상 메모장 열기 (타이핑 · 음성 메모 · 받아쓰기) 두 손가락으로 벌리기 · 오므리기 → 글자 크게 · 작게 ⚙︎ 설정 › 장 넘기기 → ↔ 좌우로 밀기 · ↕ 위아래 이어 읽기 고르기 (이어 읽기는 내리면 다음 장, 올리면 앞 장이 이어서 나와요) 읽어 내려가기 → 위아래 메뉴가 숨고 말씀만 보여요, 조금 올리면 다시 나와요 (⚙︎ 설정 › 말씀만 보기에서 끄기) 아래 ✏️ 펜을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · 맨 앞 ✍️ 펜만을 켜면 펜으로만 긋기(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장 · 🖍 구절을 고르면 구절을 눌러 색 · 이모티콘 · 줄 표시) 아래 📖 사전을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻, 방글라어는 Biswas 방글라-영어 사전에서 어근까지 찾아서 (못 찾으면 ✏️로 말을 고쳐서 다시 찾기, 고친 말은 기억 · 주석 창 영한사전 팝업도 같아요), 팝업 · 📚 주석 · 🔤 원어 창의 영어 단어를 누르면 영한사전 뜻(영한사전이 없으면 기본 영한 단어장) (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요) 맨 아래 📚 주석 누르기 → 화면 맨 위에 보이는 구절의 주석 열기 (구절을 골라 두었으면 그 구절) 구절 길게 누르기 (컴퓨터는 오른쪽 클릭) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini · 피클 AI에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 📝 노트(말씀 · 기도 노트에 적기) · 🧠 암송(내 암송 구절에 모으기) · 🖍 표시(색 · 줄 · 이모티콘) · 🔖 책갈피 ▶ 내 녹음 듣기 · 📝 메모 보기 녹음한 구절은 진한 글자(읽음)로 바뀌어요. 맨 위 갈색 🔍 장절·성구를 누르면 🎤가 바로 켜져요. "요한복음 3장 16절"처럼 말하거나 칸을 눌러 "요3:16"처럼 적으면 그 구절이 열리고, 낱말이면 그 낱말이 들어간 구절을 찾아요. 묵상 메모장의 🧭 노트에 저장 → 베이식 Life › 말씀 › 묵상 기록으로 저장':
+ '<b>Turn on ● Record below</b>, then tap a verse → recording starts; tap again to stop (tap the next verse to record it next). Recordings are kept per translation.<br><b>▶ Play</b> → plays your recorded verses in order, highlighting each verse in green<br><b>Tap a verse when recording mode is off</b> → mark as read (the verse number turns orange)<br><b>Double-tap a verse</b> → open the meditation note (typing · voice memo · dictation)<br><b>Spread · pinch two fingers</b> → bigger · smaller text<br><b>⚙︎ Settings › Turning chapters</b> → choose ↔ Swipe sideways or ↕ Scroll continuously (scroll down for the next chapter, up for the previous one)<br><b>Read on down</b> → the menus above and below slide away so only the text shows; scroll up a little to bring them back (turn off in <b>⚙︎ Settings › Reading focus</b>)<br><b>Turn on ✏️ Pen below</b>, then draw with one finger → underline with a ballpoint · felt-tip · colored pencil, or color with a highlighter (tap the chosen pen again for color · size · opacity · 📏 straight lines; turn on ✍️ Stylus at the front of the bar to draw with the stylus only (palm ignored); verses you draw on are marked read; scroll with two fingers; the ink clears on the next screen — turn on 📌 Keep to save it · pick <b>🖍 Verse</b> and tap verses for a color · emoji · underline)<br><b>Turn on 📖 Lookup below</b>, then tap a word (on a computer, rest the mouse on it) → meaning from your dictionaries · the original words · online dictionaries, and, for Bengali, the Biswas Bengali-English Dictionary with root lookup (not found? fix the word with ✏️ and search again — the fix is remembered; same in the Notes window’s English–Korean pop-up); tap an English word in the pop-up · 📚 Notes · 🔤 Original windows for its meaning in your English–Korean dictionary or the built-in basic word list (add dictionary files in ⚙︎ Settings › 📖 My dictionaries)<br><b>Tap 📚 Notes in the bottom tab bar</b> → open the commentary for the verse at the top of the screen (or the verses you selected)<br><b>Long-press a verse</b> (right-click on a computer) → select it (tap more verses to add them) → 📋 Copy · 🖼 Card (decorate with a background or your photo and share) · 🤖 AI (meaning and original words in Claude · ChatGPT · Gemini · Pickle AI) · 🔤 Original (Hebrew · Greek word by word) · 📚 Notes (Matthew Henry · imported commentaries) · 📝 Write (in a Word or Prayer note) · 🧠 Learn (add to my memory verses) · 🖍 Color (color · line · emoji) · 🔖 Mark (bookmark)<br><b>▶</b> play my recording · <b>📝</b> view note<br>Recorded verses turn dark (read).<br>Tap the brown 🔍 Find at the top — the 🎤 starts listening right away. Say “John 3:16” (or tap the box and type it) to open that verse — or a word to find verses containing it.<br><b>🧭 Save to Notes</b> in the meditation note → saved to Basic Life › Word › Meditation',
 '묵상 메모장에서 🧭 노트에 저장을 누르면 베이식 Life의 말씀 › 묵상 기록으로 들어가요. 같은 구절을 다시 저장하면 그 기록이 새 내용으로 바뀌어요.백업은 노트의 ⚙️ 설정에서 한 파일로 함께 돼요. 성경 녹음·묵상 메모·읽음 표시·읽기 설정까지 모두 들어가요 (성경 번역본 파일은 빼요).':
  'Tap <b>🧭 Save to Notes</b> in a meditation note to save it to Basic Life › Word › Meditation. Saving the same verse again updates that entry.<br>Backup is done together in one file from ⚙️ Settings in Notes — including Bible recordings, meditation notes, read marks and reading settings (Bible translation files are left out).',
 '구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 묵상 메모 · 길게 누르면 복사 · 말씀 카드아래 ● 녹음을 켜고 구절을 누르면 내 목소리로 녹음돼요':
@@ -3425,7 +3395,6 @@ HUB.t = (s, kind) => {
   <div id="tWrap"><button id="titleBtn">말씀 보기</button><button id="chapBtn" class="hidden"></button></div>
   <span id="navArr" class="navarr hidden"><button id="navBack" aria-label="이전 보던 곳" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="navFwd" aria-label="다시 앞으로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
   <button id="bmBtn" class="hidden" data-noi18n aria-label="책갈피"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg></button>
-  <button id="circleBtn" class="hidden" data-noi18n aria-pressed="false" aria-label="동그라미 AI" title="동그라미 AI">⭕ <span>동그라미</span></button>
   <button id="trBtn" class="hidden" data-noi18n aria-label="역본 바꾸기"></button>
   <button class="micBtn" id="srchBtn" aria-label="장절 · 성구 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><small>장절·성구</small></button>
 </header>
@@ -3500,7 +3469,6 @@ HUB.t = (s, kind) => {
       <b>아래 ✏️ 펜</b>을 켠 뒤 한 손가락으로 긋기 → 볼펜 · 싸인펜 · 색연필로 줄 긋기 · 형광펜 칠하기 (고른 펜을 한 번 더 누르면 색 · 굵기 · 진하기 · 📏 일직선 · 맨 앞 ✍️ 펜만을 켜면 펜으로만 긋기(손바닥 무시), 그은 절은 읽음 표시, 두 손가락으로 넘겨요, 다음 화면으로 넘기면 지워져요 · 📌 남기기를 켜면 저장 · <b>🖍 구절</b>을 고르면 구절을 눌러 색 · 이모티콘 · 줄 표시)<br>
       <b>아래 📖 사전</b>을 켠 뒤 단어 누르기 (컴퓨터는 마우스 올려 두기) → 내 사전 · 원어 · 인터넷 사전에서 뜻, 방글라어는 Biswas 방글라-영어 사전에서 어근까지 찾아서 (못 찾으면 ✏️로 말을 고쳐서 다시 찾기, 고친 말은 기억 · 주석 창 영한사전 팝업도 같아요), 팝업 · 📚 주석 · 🔤 원어 창의 영어 단어를 누르면 영한사전 뜻(영한사전이 없으면 기본 영한 단어장) (사전 파일은 ⚙︎ 설정 › 📖 내 사전에서 넣어요)<br>
       <b>맨 아래 📚 주석</b> 누르기 → 화면 맨 위에 보이는 구절의 주석 열기 (구절을 골라 두었으면 그 구절)<br>
-      <b>⭕ 동그라미 AI</b>: 성경 화면 위 <b>⭕ 동그라미</b>를 켜고 손가락(컴퓨터는 마우스)으로 구절을 동그라미 치면 그 안의 구절이 하이라이트되고 <b>🤖 AI 메뉴</b>가 바로 열려요. <b>펜(스타일러스)</b>은 켜지 않아도 그으면 바로 인식하고, 연속 2~3절을 한꺼번에 동그라미 쳐도 함께 묶여요.<br>
       <b>구절 길게 누르기</b> (컴퓨터는 <b>오른쪽 클릭</b>) → 구절 고르기 (다른 구절을 누르면 더 골라져요) → 📋 복사 · 🖼 카드(배경 · 내 사진으로 꾸며 보내기) · 🤖 AI(Claude · ChatGPT · Gemini · 피클 AI에서 뜻 · 원어 풀이) · 🔤 원어(히브리어 · 헬라어 단어 분해) · 📚 주석(매튜 헨리 · 가져온 주석) · 📝 노트(말씀 · 기도 노트에 적기) · 🧠 암송(내 암송 구절에 모으기) · 🖍 표시(색 · 줄 · 이모티콘) · 🔖 책갈피<br>
       <b>▶</b> 내 녹음 듣기 · <b>📝</b> 메모 보기<br>
       녹음한 구절은 진한 글자(읽음)로 바뀌어요.<br>
@@ -3523,7 +3491,6 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas><canvas id="inkL"></canvas></div>
-<div id="circleLay" data-noi18n><canvas id="circleCv"></canvas></div>
 <div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockMd" data-noi18n><span class="mdi">🌙</span><span class="mdl">묵상<br>모드</span></button><button id="dockNext" class="darr" aria-label="다음 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="dockHint" data-noi18n></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
 <div id="ekPop" class="hidden" data-noi18n></div>
@@ -5778,7 +5745,6 @@ function guideHTML_EN(back){
       <li><b>📝 Write</b> puts the selected verses straight into a Basic Life note. In the window, tap a <b>Word</b> tag (Reading · Listening · Study · Memory · Meditation) or a <b>Prayer</b> tag (Praise · Confession · Thanksgiving · Intercession · Petition · No tag): a <b>new entry</b> with that tag opens with the reference and text already filled in, so you can go on writing what you learned or your prayer. If you close it without writing more, it is still saved with the verse (delete it with 🗑 if you don’t need it).</li>
       <li><b>🤖 AI</b> asks an AI about the selected verses: choose <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> and it opens with a ready-made question (context, key words in the original Hebrew/Greek, meaning, application). The question is also copied — if the box is empty, just paste it. <b>Pickle AI</b> has no website. On a phone, the question is copied and also shared as a <b>.txt file</b> through the share sheet — pick the Pickle app (if the file can’t be shared, paste the copied question into the Pickle app). On a computer, the question is copied — paste it into the Pickle desktop app (Mac · Windows) or the phone app. <b>📤 Share to another app</b> and <b>📋 Copy the question only</b> are there too.</li>
       <li><b>✏️ Write my own question</b> (top of the AI window): change the default question to your own words, e.g. "Explain this passage to a 10-year-old." The verses you picked always go in front of it. Your question is saved and used every time until you tap <b>↺ Back to the default question</b>.</li>
-      <li><b>⭕ Circle AI</b>: to circle verses with a finger (or the mouse on a computer), tap <b>⭕ Circle AI</b> at the top of the Bible to turn it on. A <b>stylus</b> works right away without turning it on. When your stroke is read as a circle (at least 32px across and the ends meet or it winds around enough), the verses inside are highlighted and the <b>🤖 AI menu</b> opens. Circling 2–3 verses in a row bundles them together. Short taps and scrolling work as usual when it’s off.</li>
       <li><b>🔤 Original</b> shows the selected verses in the original language: <b>Hebrew</b> for the Old Testament, <b>Greek</b> for the New, word by word with <b>transliteration</b> and an <b>English gloss</b>. <b>Tap a word</b> for its dictionary form, Strong’s number, grammar (e.g. Verb · Qal · Perfect · Third · Masculine · Singular) and a lexicon entry. Hebrew prefixes (prepositions, conjunctions, the article) are shown separately.
         <ul><li>The data for a book is downloaded once the first time (internet needed) and kept on your phone, so it works offline after that.</li>
           <li>The New Testament follows the <b>Textus Receptus</b> (like the KJV). Data: STEPBible.org TAHOT · TAGNT (Tyndale House, Cambridge), CC BY 4.0.</li></ul></li>
@@ -6156,7 +6122,6 @@ function guideHTML(){
       <li><b>📝 노트</b>: 고른 구절을 베이식 Life 노트에 바로 적어요. 창에서 <b>말씀</b>(읽기 · 듣기 · 공부 · 암송 · 묵상)이나 <b>기도</b>(찬양 · 자백 · 감사 · 중보 · 간구 · 태그 없이) 중 하나를 누르면, 그 태그로 <b>새 기록</b>이 열리고 장절과 본문이 미리 들어가 있어요. 이어서 깨달은 점이나 기도를 적으면 돼요. 아무것도 적지 않고 닫아도 구절이 든 기록으로 저장돼요(필요 없으면 🗑로 지워요).</li>
       <li><b>🤖 AI</b>: 고른 구절을 AI에게 물어봐요. <b>Claude</b> · <b>ChatGPT</b> · <b>Gemini</b> 중 고르면 문맥 · 핵심 단어의 원어(구약은 히브리어, 신약은 헬라어) · 뜻 풀이 · 적용을 묻는 질문이 담긴 채로 열려요. 질문은 복사도 되어 있어서, 입력창이 비어 있으면 붙여 넣으면 돼요. <b>피클 AI</b>는 웹페이지가 없어요. 폰에서는 질문을 복사하고 질문이 담긴 <b>.txt 파일</b>을 보내기 화면에 띄워요 — 피클 앱을 골라요(파일을 보낼 수 없는 기기면 복사된 질문을 피클 앱에 붙여 넣어요). 컴퓨터에서는 질문을 복사해요 — 피클 데스크톱 앱(맥 · 윈도우)이나 폰 앱에 붙여 넣어요. <b>📤 다른 앱으로 보내기</b> · <b>📋 질문만 복사하기</b>도 있어요.</li>
       <li><b>✏️ 질문 직접 쓰기</b>(AI 창 맨 위): 기본 질문 대신 내가 쓴 질문으로 물을 수 있어요. 예) "이 본문을 초등학생도 알아듣게 설명해 주세요." 고른 구절은 늘 질문 앞에 함께 들어가요. 쓴 질문은 저장되어 다음에도 그대로 쓰이고, <b>↺ 기본 질문으로 되돌리기</b>를 누르면 다시 기본 질문이 돼요.</li>
-      <li><b>⭕ 동그라미 AI</b>: 손가락(컴퓨터는 마우스)으로 구절을 동그라미 치려면 성경 화면 위 <b>⭕ 동그라미</b>를 켜세요. <b>펜(스타일러스)</b>은 켜지 않아도 그으면 바로 인식해요. 궤적이 동그라미(가로 · 세로 32px 이상, 시작점과 끝점이 가깝거나 한 바퀴 충분히 감김)로 인식되면 그 안의 구절이 하이라이트되고 <b>🤖 AI 메뉴</b>가 바로 열려요. 연속된 2~3절을 한꺼번에 동그라미 쳐도 함께 묶여요. 꺼져 있을 때는 짧게 톡 치거나 스크롤하는 평소 동작 그대로예요.</li>
       <li><b>🔤 원어</b>: 고른 구절을 원어로 풀어 봐요. 구약은 <b>히브리어</b>, 신약은 <b>헬라어</b> 단어가 차례로 나오고, 단어마다 <b>음역</b>(읽는 소리)과 <b>영어 뜻</b>이 붙어 있어요. <b>단어를 누르면</b> 사전형 · 스트롱 번호 · 문법 분석(예: 동사 · 칼(기본) · 완료 · 3인칭 · 남성 · 단수)과 사전 뜻풀이가 나와요. 히브리어에 붙은 전치사 · 접속사 · 관사도 따로 나눠 보여 줘요.
         <ul><li>원어 자료는 처음 볼 때 그 책만 한 번 받아 폰에 저장해요(인터넷 필요). 그다음부터는 인터넷 없이도 볼 수 있어요.</li>
           <li>신약은 개역 · KJV와 같은 <b>공인본문(TR)</b> 기준이에요. 자료: STEPBible.org TAHOT · TAGNT (영국 케임브리지 틴데일 하우스), CC BY 4.0.</li></ul></li>
@@ -7683,7 +7648,6 @@ function paintHint(){ const d=document.getElementById('dockHint'); if(!d) return
   d.innerHTML = typeof INK!=='undefined'&&INK.on&&INK.tool==='mk' ? (en?'<b>🖍 Verse</b> · tap verses to <b>mark</b> them · <b>1 finger</b> scrolls':'<b>🖍 구절</b> · 구절을 누르면 <b>표시</b> · <b>한 손가락</b>으로 넘기기')
    : typeof INK!=='undefined'&&INK.on&&inkPenOnly() ? (en?'<b>✍️ Stylus</b> draws · <b>fingers</b> scroll · palm ignored'+(INK.save?' · <b>📌 saved</b>':''):'<b>✍️ 펜</b>으로 긋기 · <b>손가락</b>은 넘기기 · 손바닥 무시'+(INK.save?' · <b>📌 저장</b>':''))
    : typeof INK!=='undefined'&&INK.on ? (INK.save?(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · <b>📌 saved</b>':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · <b>📌 저장돼요</b>'):(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · clears on next screen':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · 넘기면 지워져요'))
-    : typeof CIR!=='undefined'&&CIR.on ? (en?'<b>⭕ Circle AI</b> · draw a circle around verses · tap <b>⭕</b> again to scroll':'<b>⭕ 동그라미 AI</b> · 구절을 동그라미 치세요 · 다시 <b>⭕</b>를 누르면 넘겨요')
     : RECMODE ? (en?'<b style="color:var(--red)">● Record mode</b> · tap a verse to record, tap again to stop':'<b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지')
     : LS.get('mv-dic',false) ? (en?'<b>📖 Lookup</b> · tap a <b>word</b> for its meaning · hold <b>copy·card</b>':'<b>📖 사전</b> · <b>단어</b>를 누르면 뜻 · 길게 <b>복사·카드</b>')
     : (en?'Tap <b>read</b> · 2× <b>note</b> · hold <b>copy·card</b>'+(st.mode==='free'?(chScroll()?' · scroll for <b>more chapters</b>':' · swipe <b>chapters</b>'):''):'누르면 <b>읽음</b> · 두 번 <b>메모</b> · 길게 <b>복사·카드</b>'+(st.mode==='free'?(chScroll()?' · 올리고 내리면 <b>앞뒤 장</b>':' · 밀면 <b>앞뒤 장</b>'):'')); }
@@ -10988,7 +10952,7 @@ function openSearch(){            // 🔍 장절·성구: 글자 입력으로 �
   setTimeout(()=>$('#refInput')&&$('#refInput').focus(),50);
 }
 if(HUB.en){
-  [['#navBack','Back to where you were'],['#navFwd','Forward again'],['#bmBtn','Bookmarks'],['#circleBtn','Circle AI'],['#trBtn','Switch translation'],['#srchBtn','Find passage or verse'],['#refMic','Voice search'],['#dockPrev','Previous chapter'],['#dockNext','Next chapter']].forEach(([s,t])=>{ const el=$(s); if(el){ el.setAttribute('aria-label',t); if(el.title) el.title=t; } });
+  [['#navBack','Back to where you were'],['#navFwd','Forward again'],['#bmBtn','Bookmarks'],['#trBtn','Switch translation'],['#srchBtn','Find passage or verse'],['#refMic','Voice search'],['#dockPrev','Previous chapter'],['#dockNext','Next chapter']].forEach(([s,t])=>{ const el=$(s); if(el){ el.setAttribute('aria-label',t); if(el.title) el.title=t; } });
 }
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||HUB.cur!=='bible') return;
@@ -11622,212 +11586,6 @@ HUB.bible={
     return (B.kv||[]).length;
   }
 };
-
-/* ⭕ 동그라미 AI (Circle-to-AI): 성경 구절 둘레에 동그라미를 그리면 그 안의 구절을 골라 🤖 AI 메뉴로 이어요.
-   - 펜(스타일러스)은 토글 없이도 그리자마자 인식해요 (짧은 탭은 기존 동작 그대로 통과).
-   - 손가락 · 마우스는 상단 ⭕ 동그라미 토글을 켰을 때만 그리기 모드 (꺼져 있으면 평소처럼 스크롤 · 탭).
-   - 궤적이 원/동그라미로 인식되면 겹치는 구절(연속 2~3절 포함)을 하이라이트하고 openAiPick()을 호출해요. */
-/* ⭕ 동그라미 AI: 궤적 판정 · 구절 매칭 순수 로직 (DOM 없음) — 시작 */
-function circleGeometry(pts){
-  var n=pts&&pts.length||0, minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity, i;
-  if(!n) return {n:0,minX:0,minY:0,maxX:0,maxY:0,w:0,h:0,len:0,close:0,sweep:0,rmean:0,rstd:0,rmin:0};
-  for(i=0;i<n;i++){ var p=pts[i]; if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0]; if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1]; }
-  var w=maxX-minX, h=maxY-minY, len=0;
-  for(i=1;i<n;i++) len+=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
-  var s=pts[0], e=pts[n-1], close=Math.hypot(e[0]-s[0], e[1]-s[1]);
-  var cx=(minX+maxX)/2, cy=(minY+maxY)/2, rx=Math.max(w/2,1e-9), ry=Math.max(h/2,1e-9);
-  var sweep=0, prev=null, sr=0, sr2=0, rmin=Infinity;   // 상자 가운데 기준 각도 변화 · 정규화 반지름(타원체) 통계
-  for(i=0;i<n;i++){ var nx=(pts[i][0]-cx)/rx, ny=(pts[i][1]-cy)/ry, a=Math.atan2(ny,nx), r=Math.hypot(nx,ny);
-    sr+=r; sr2+=r*r; if(r<rmin) rmin=r;
-    if(prev!=null){ var d=a-prev; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI; sweep+=d; } prev=a; }
-  var rmean=sr/n, rstd=Math.sqrt(Math.max(0,sr2/n-rmean*rmean));
-  return {n:n,minX:minX,minY:minY,maxX:maxX,maxY:maxY,w:w,h:h,len:len,close:close,sweep:sweep,rmean:rmean,rstd:rstd,rmin:rmin};
-}
-function circleIsCircle(pts, opt){
-  var o=opt||{}, g=circleGeometry(pts), minSize=o.minSize!=null?o.minSize:32;
-  if(g.n<6 || g.w<minSize || g.h<minSize) return false;
-  var D=Math.max(g.w,g.h), perim=2*(g.w+g.h);
-  if(g.len < perim*(o.minLenRatio!=null?o.minLenRatio:0.5)) return false;   // 둘레에 가까운 길이 (직선 · 작은 낙서 걸러내기)
-  if(g.rstd>(o.maxRstd!=null?o.maxRstd:0.27) || g.rmin<(o.minR!=null?o.minR:0.35) || g.rmean<(o.minRmean!=null?o.minRmean:0.7)) return false;   // 상자 둘레를 따라 고르게 도는 궤적 (S자 · 지그재그 걸러내기)
-  var absSweep=Math.abs(g.sweep);
-  if(absSweep < (o.minSweep!=null?o.minSweep:Math.PI*1.35)) return false;    // 중심 둘레를 243° 넘게 돎
-  var closed = g.close <= Math.max(o.closeAbs!=null?o.closeAbs:28, D*(o.closeRatio!=null?o.closeRatio:0.5));
-  var wound = absSweep >= (o.woundSweep!=null?o.woundSweep:Math.PI*1.6);     // 288° 넘게 감김
-  return closed || wound;
-}
-function circleMatchVerses(box, rects, opt){
-  var o=opt||{}, minPad=o.minOverlap!=null?o.minOverlap:8, out=[];
-  if(!box||!rects||!rects.length) return [];
-  for(var i=0;i<rects.length;i++){
-    var r=rects[i];
-    var ox=Math.min(box.right,r.right)-Math.max(box.left,r.left);
-    var oy=Math.min(box.bottom,r.bottom)-Math.max(box.top,r.top);
-    if(ox<minPad || oy<minPad) continue;
-    var bw=box.right-box.left, bh=box.bottom-box.top, rw=r.right-r.left, rh=r.bottom-r.top;
-    if(bw>0 && ox < bw*(o.minXRate!=null?o.minXRate:0.25)) continue;   // 동그라미 가로폭의 25% 넘게 겹쳐야
-    if(bh>0 && oy < Math.min(bh,rh)*(o.minYRate!=null?o.minYRate:0.35)) continue;   // 절 높이의 35% 넘게 겹쳐야
-    out.push({k:r.k, index:r.index!=null?r.index:i, top:r.top, left:r.left});
-  }
-  out.sort(function(a,b){ return a.index!=null&&b.index!=null ? a.index-b.index : (a.top-b.top || a.left-b.left); });
-  var keys=[]; for(var j=0;j<out.length;j++) if(keys.indexOf(out[j].k)<0) keys.push(out[j].k);
-  return keys;
-}
-/* ⭕ 동그라미 AI: 순수 로직 — 끝 */
-window.__circleAI={geometry:circleGeometry, isCircle:circleIsCircle, matchVerses:circleMatchVerses};
-var CIR={on:false, active:null, moved:false, penDown:false, penHoverT:0, eatClickUntil:0, fadeT:0, openT:0};
-(() => {
-  const T=(k,e)=>HUB.en?e:k;
-  const cLay=document.getElementById('circleLay'), cCv=document.getElementById('circleCv'), cBtn=document.getElementById('circleBtn');
-  const vrEl=document.getElementById('vReader'), appEl=document.getElementById('appBible');
-  if(!cLay||!cCv) return;
-  const cCx=cCv.getContext('2d');
-  const inField=t=>!!(t&&t.closest&&t.closest('button,a,input,textarea,select,label,#appBible header,#dock,nav.tabs,.modal,#dicPop,#ekPop,#selbar,#vmkPop'));
-
-  function circleSize(){
-    const d=window.devicePixelRatio||1, W=window.innerWidth, H=window.innerHeight;
-    if(cCv.width!==Math.round(W*d)||cCv.height!==Math.round(H*d)){ cCv.width=Math.round(W*d); cCv.height=Math.round(H*d); cCv.style.width=W+'px'; cCv.style.height=H+'px'; }
-    cCx.setTransform(d,0,0,d,0,0);
-  }
-  function circlePaint(){
-    circleSize();
-    cCx.clearRect(0,0,innerWidth,innerHeight);
-    const a=CIR.active, pts=a&&a.pts; if(!pts||!pts.length) return;
-    const ready=pts.length>5 && circleIsCircle(pts);
-    const line=(w,col)=>{ cCx.lineWidth=w; cCx.strokeStyle=col; cCx.lineCap='round'; cCx.lineJoin='round'; cCx.beginPath(); cCx.moveTo(pts[0][0],pts[0][1]);
-      for(let i=1;i<pts.length-1;i++){ const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2; cCx.quadraticCurveTo(pts[i][0],pts[i][1],mx,my); }
-      const l=pts[pts.length-1]; cCx.lineTo(l[0],l[1]); cCx.stroke(); };
-    line(6.5,'rgba(255,253,248,.82)');
-    line(3.2, ready?'#2e7a4a':'#8a4f24');
-  }
-  function circleClear(){ cCx.clearRect(0,0,innerWidth,innerHeight); }
-  function circleResetFade(){ clearTimeout(CIR.fadeT); CIR.fadeT=0; cCv.style.transition=''; cCv.style.opacity='1'; }
-  function circleFade(ms){
-    ms=ms||340; cCv.style.transition='opacity '+ms+'ms ease'; cCv.style.opacity='0';
-    clearTimeout(CIR.fadeT); CIR.fadeT=setTimeout(()=>{ CIR.fadeT=0; circleClear(); cCv.style.transition=''; cCv.style.opacity='1'; }, ms+30);
-  }
-  function circleCancel(){ CIR.active=null; CIR.moved=false; CIR.penDown=false; cLay.classList.remove('drawing'); circleResetFade(); circleClear(); }
-
-  function circleBegin(e){
-    if(CIR.active) return false;
-    if(e.button!=null && e.button>0) return false;
-    if(inField(e.target)) return false;
-    circleResetFade();
-    CIR.active={id:e.pointerId, type:e.pointerType||'mouse', pts:[[e.clientX,e.clientY]]};
-    CIR.moved=false;
-    cLay.classList.add('drawing');
-    circlePaint();
-    return true;
-  }
-  function circleMove(e){
-    const a=CIR.active; if(!a||a.id!==e.pointerId) return;
-    if(!CIR.moved){
-      if(Math.hypot(e.clientX-a.pts[0][0],e.clientY-a.pts[0][1])<8) return;   // 짧은 탭 · 길게 누르기: 기존 동작에 맡겨요
-      CIR.moved=true;
-      try{ lpCancel(); }catch(err){}
-      if(a.type==='pen') CIR.eatClickUntil=performance.now()+480;   // 그린 뒤 생기는 클릭 한 번 무시
-    }
-    if(e.cancelable) e.preventDefault();
-    let evs=[]; try{ evs=e.getCoalescedEvents?e.getCoalescedEvents():[]; }catch(err){}
-    if(evs&&evs.length){ for(const q of evs){ const l=a.pts[a.pts.length-1]; if(Math.hypot(q.clientX-l[0],q.clientY-l[1])>=1.5) a.pts.push([q.clientX,q.clientY]); } }
-    else { const l=a.pts[a.pts.length-1]; if(Math.hypot(e.clientX-l[0],e.clientY-l[1])>=1.5) a.pts.push([e.clientX,e.clientY]); }
-    circlePaint();
-  }
-  function circleEnd(e){
-    const a=CIR.active; if(!a||a.id!==e.pointerId) return;
-    const moved=CIR.moved; CIR.active=null; CIR.moved=false; CIR.penDown=false;
-    cLay.classList.remove('drawing');
-    if(a.type==='pen'){ clearTimeout(CIR.penHoverT); CIR.penHoverT=setTimeout(()=>vrEl.classList.remove('pen-ready'), 700); }
-    if(!moved){ circleResetFade(); circleClear(); return; }   // 짧은 탭: 기존 누르기 동작에 아무것도 빼앗지 않아요
-    if(a.type==='pen') CIR.eatClickUntil=performance.now()+500;   // 그린 뒤 손을 뗀 뒤에 따라오는 클릭 한 번을 무시
-    a.pts.push([e.clientX,e.clientY]);
-    if(!circleIsCircle(a.pts)){ circleFade(240); return; }
-    circleSelect(a.pts);
-  }
-  function circleSelect(pts){
-    const g=circleGeometry(pts), box={left:g.minX, top:g.minY, right:g.maxX, bottom:g.maxY};
-    const els=[...document.querySelectorAll('#vReader .v[data-k]')];
-    const rects=els.map((el,i)=>{ const r=el.getBoundingClientRect(); return {k:el.dataset.k, index:i, left:r.left, top:r.top, right:r.right, bottom:r.bottom}; });
-    const keys=circleMatchVerses(box, rects);
-    if(!keys.length){ circleFade(260); toast(T('동그라미 안에 구절이 없어요','No verse inside the circle'),1700); return; }
-    circleFade(380);
-    if(tapT){ clearTimeout(tapT); tapT=null; tapK=null; }
-    if(!SEL){ SEL=new Set(); history.pushState({vsel:1},''); } else SEL.clear();
-    for(const k of keys) SEL.add(k);
-    selPaint(); selBar();
-    try{ navigator.vibrate&&navigator.vibrate(12); }catch(err){}
-    clearTimeout(CIR.openT);
-    CIR.openT=setTimeout(()=>{ CIR.openT=0; openAiPick(keys); }, 250);   // 하이라이트가 부드럽게 번진 뒤 AI 메뉴를 열어요
-  }
-
-  /* ── 손가락 · 마우스: ⭕ 토글을 켰을 때만 오버레이가 입력을 받아요 ── */
-  cLay.addEventListener('pointerdown', e=>{
-    if(!CIR.on) return;
-    if(e.pointerType==='pen' && typeof INK!=='undefined' && INK.on) return;
-    if(circleBegin(e)){ try{ cLay.setPointerCapture(e.pointerId); }catch(err){} if(e.cancelable) e.preventDefault(); }
-  });
-  /* ── 펜: 토글 없이도 켜져 있으면 바로 인식 (INK 펜 모드일 때는 펜이 원래 기능을 해요) ── */
-  window.addEventListener('pointerdown', e=>{
-    if(e.pointerType!=='pen') return;
-    if(CIR.on) return;   // 토글이 켜져 있으면 오버레이(cLay)가 받아요
-    if(typeof INK!=='undefined' && INK.on) return;
-    if(typeof st==='undefined' || st.tab!=='vReader') return;
-    if(!e.target||!e.target.closest||!e.target.closest('#vReader')) return;
-    if(inField(e.target)) return;
-    penHoverMark();
-    CIR.penDown=true;
-    circleBegin(e);
-  }, true);
-  function penHoverMark(){ if(CIR.on||!vrEl) return; vrEl.classList.add('pen-ready'); clearTimeout(CIR.penHoverT); CIR.penHoverT=setTimeout(()=>vrEl.classList.remove('pen-ready'), 1200); }
-  window.addEventListener('pointermove', e=>{
-    if(e.pointerType==='pen'){ if(!e.buttons) penHoverMark(); }
-    if(CIR.active && CIR.active.id===e.pointerId) circleMove(e);
-  }, true);
-  window.addEventListener('pointerup', e=>{
-    if(e.pointerType==='pen') CIR.penDown=false;
-    if(CIR.active && CIR.active.id===e.pointerId) circleEnd(e);
-  }, true);
-  window.addEventListener('pointercancel', e=>{
-    if(e.pointerType==='pen') CIR.penDown=false;
-    if(CIR.active && CIR.active.id===e.pointerId) circleCancel();
-  }, true);
-  window.addEventListener('touchmove', e=>{ if(CIR.penDown||CIR.active) e.preventDefault(); }, {passive:false});   // 펜으로 그리는 동안 화면이 따라 내려가지 않게
-  window.addEventListener('scroll', ()=>{ if(CIR.active) circleCancel(); }, {passive:true});
-  window.addEventListener('resize', ()=>{ if(CIR.active) circleCancel(); circleSize(); circleClear(); });
-  appEl.addEventListener('click', e=>{
-    if(performance.now()<CIR.eatClickUntil && e.target.closest && e.target.closest('#vReader')){ e.stopImmediatePropagation(); e.preventDefault(); }
-  }, true);
-
-  /* ── ⭕ 토글 단추 ── */
-  function circleVisible(){ return st.tab==='vReader'; }
-  function circleUI(){
-    if(!cBtn) return; const e=HUB.en;
-    cBtn.innerHTML='⭕ <span>'+(e?'Circle AI':'동그라미')+'</span>';
-    cBtn.title=e?'Circle AI — circle verses with your finger or mouse (stylus works without turning this on)':'동그라미 AI — 손가락 · 마우스로 구절을 동그라미 치면 AI가 열려요 (펜은 켜지 않아도 돼요)';
-    cBtn.setAttribute('aria-label', e?'Circle AI':'동그라미 AI');
-    cBtn.setAttribute('aria-pressed', CIR.on?'true':'false');
-    cBtn.classList.toggle('on', CIR.on);
-    cBtn.classList.toggle('hidden', !circleVisible());
-  }
-  function circleSetOn(on){
-    on=!!on; if(CIR.on===on) return;
-    CIR.on=on;
-    if(on){
-      if(typeof INK!=='undefined' && INK.on && typeof inkSetOn==='function') inkSetOn(false);
-      appEl.classList.remove('imm');
-      circleResetFade(); circleSize(); circleClear();
-      toast(T('⭕ 동그라미 AI 켬 — 손가락으로 구절을 동그라미 치세요. 다시 ⭕를 누르면 평소처럼 넘겨요','⭕ Circle AI on — circle verses with your finger. Tap ⭕ again to scroll as usual'),3200);
-    } else circleCancel();
-    cLay.classList.toggle('on', CIR.on);
-    circleUI();
-    try{ paintHint(); }catch(err){}
-  }
-  if(cBtn) cBtn.addEventListener('click', ()=>circleSetOn(!CIR.on));
-  const dockInk=document.getElementById('dockInk');
-  if(dockInk) dockInk.addEventListener('click', ()=>{ if(CIR.on) circleSetOn(false); });
-  if(vrEl) new MutationObserver(()=>{ if(st.tab!=='vReader' && CIR.on) circleSetOn(false); circleUI(); }).observe(vrEl, {attributes:true, attributeFilter:['class']});
-  circleUI();
-  try{ paintHint(); }catch(err){}
-})();
 
 })();
 
