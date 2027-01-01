@@ -109,7 +109,7 @@ function inkPaint(){ const bar=$('#inkBar'); if(!bar) return; const en=HUB.en, n
    +`<button class="ika" data-inkact="undo" ${INK.undo.length?'':'disabled'} title="${en?'Undo':'되돌리기'}">↶</button><button class="ika" data-inkact="clear" ${INK.strokes.length||nv?'':'disabled'} title="${en?'Erase this chapter':'이 장 지우기'}">🗑</button>`;
   inkLay.classList.toggle('mk',INK.on&&INK.tool==='mk'); if(SEL&&!(INK.on&&INK.tool==='mk')&&SEL.mk) selClose();
   inkPanelPaint(); bar.classList.remove('tight','tight2'); for(const c of ['tight','tight2']){ if(!bar.offsetParent||bar.scrollWidth<=bar.clientWidth+1) break; bar.classList.add(c); }   // 좁으면 📌만 → 단추를 조금씩 좁게
-  const b=$('#dockInk'); if(b){ b.classList.toggle('on',INK.on); b.setAttribute('aria-pressed',INK.on); b.innerHTML=`✏️<span class="dl"> ${TT('펜','Pen')}</span>`; b.title=TT('펜 · 형광펜','Pen · highlighter'); inkTight(); }
+  const b=$('#dockInk'); if(b){ b.classList.toggle('on',INK.on); b.setAttribute('aria-pressed',INK.on); b.innerHTML=`<span class="dic">✏️</span><span class="dlbl">${TT('펜','Pen')}</span>`; b.title=TT('펜 · 형광펜','Pen · highlighter'); }
 }
 function inkSw(t){ const P=inkCfg(t); return `--c:${P.c};--o:${Math.max(.25,P.o)};--w:${t==='hl'?Math.round(4+6*Math.min(1.3,P.m)):Math.max(1.5,Math.min(9,INK_B[t].w*19*P.m*.75)).toFixed(1)}px`; }
 /* 펜 설정 창: 색 · 굵기 · 진하기 */
@@ -141,8 +141,7 @@ $('#inkPanel').addEventListener('click',e=>{
 $('#inkPanel').addEventListener('input',e=>{ const x=e.target;
   if(x.matches('[data-ikm]')) inkSetCfg({m:+x.value}); else if(x.matches('[data-iko]')) inkSetCfg({o:+x.value});
   else if(x.matches('[data-ikcus]')){ inkSetCfg({c:x.value}); const l=x.closest('.ikcus'); l.style.setProperty('--c',x.value); l.classList.add('on'); $('#inkPanel').querySelectorAll('[data-ikc].on').forEach(b=>b.classList.remove('on')); } });
-function inkTight(){ const r=$('#dock .drow'); if(!r||!r.offsetParent) return; r.classList.remove('tight','tight2','tight3'); for(const c of ['tight','tight2','tight3']){ if(r.scrollWidth<=r.clientWidth+1) break; r.classList.add(c); } }   // 좁으면 ✏️만 → 📚만 → 글자 작게   // 좁으면 ✏️만
-new ResizeObserver(inkTight).observe($('#dock .drow'));
+function inkTight(){}
 function inkSetOn(on){
   INK.on=on; if(on) $('#appBible').classList.remove('imm'); inkLay.classList.toggle('on',on); $('#inkBar').classList.toggle('hidden',!on); $('#dock').classList.toggle('inking',on);
   if(on){ inkSize(); inkRedraw(); if(DIC.on) dicClose(); } else { INK.cur=null; INK.ptr.clear(); INK.pan=null; INK.panel=false; }

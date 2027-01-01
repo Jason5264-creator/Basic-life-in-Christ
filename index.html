@@ -1886,6 +1886,47 @@ html.dark #appBible .twsug{background:rgba(224,164,98,.11);border-color:rgba(224
 html.dark #appBible .sheethead .moddic{background:#23211d;border-color:var(--line);color:var(--muted)}
 html.dark #appBible .sheethead .moddic.on{background:rgba(224,164,98,.18);border-color:var(--accent);color:var(--accent)}
 html.dark #appBible #ekPop .dpfx{background:#342a1c;color:var(--ink)}
+
+/* ===== v2.3.264 성경 하단 통합 기능 바(#dock) & 구절 선택 4×2 카드(#selbar) ===== */
+#appBible #dock{bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 56px);padding:14px 10px 7px;gap:6px;background:linear-gradient(to top,var(--bg) 56%,color-mix(in srgb,var(--bg) 82%,transparent) 80%,transparent)}
+#appBible #dock .drow{gap:4px;max-width:420px}
+#appBible #dock .darr{width:30px!important;height:42px;opacity:.72;filter:none}
+#appBible #dock .dbar{pointer-events:auto;flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:3px;border-radius:18px;background:color-mix(in srgb,var(--paper) 95%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 4px 14px rgba(45,30,15,.10)}
+#appBible #dock .dbar button{flex:none;max-width:none;min-width:0;width:100%;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px!important;border:0;border-radius:14px;background:transparent;box-shadow:none;color:var(--ink);font-size:11px;font-weight:700;transition:background .15s,color .15s}
+#appBible #dock .dbar button:active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#appBible #dock .dbar .dic{height:19px;display:flex;align-items:center;justify-content:center;font-size:15.5px;line-height:1;color:var(--accent)}
+#appBible #dock .dbar .dlbl{font-size:10.5px;font-weight:700;line-height:1.1;color:var(--muted);letter-spacing:-.2px;white-space:nowrap}
+#appBible #dock .dbar .rdot{width:10px;height:10px}
+#appBible #dock .dbar #dockMd{flex:none;gap:2px}
+#appBible #dock .dbar #dockMd .mdi{font-size:15.5px}
+#appBible #dock .dbar #dockMd .mdl{font-size:10.5px;line-height:1.1;text-align:center}
+#appBible #dock .dbar #dockRec.on{background:var(--red);color:#fff}
+#appBible #dock .dbar #dockPlay.on,#appBible #dock .dbar #dockDic.on,#appBible #dock .dbar #dockInk.on{background:var(--accent);color:#fff}
+#appBible #dock .dbar button.on .dic,#appBible #dock .dbar button.on .dlbl{color:#fff}
+#appBible #dockHint.hidden{display:none}
+#appBible #dockHint{pointer-events:auto;padding:3px 11px;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--paper) 96%,transparent);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 2px 8px rgba(40,25,10,.08)}
+html.dark #appBible #dock .dbar{background:rgba(34,31,27,.94);border-color:rgba(255,255,255,.10);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+html.dark #appBible #dock .dbar button{box-shadow:none}
+html.dark #appBible #dock .dbar #dockPlay.on,html.dark #appBible #dock .dbar #dockDic.on,html.dark #appBible #dock .dbar #dockInk.on{background:var(--accent);color:#191612}
+html.dark #appBible #dock .dbar #dockPlay.on .dic,html.dark #appBible #dock .dbar #dockPlay.on .dlbl,html.dark #appBible #dock .dbar #dockDic.on .dic,html.dark #appBible #dock .dbar #dockDic.on .dlbl,html.dark #appBible #dock .dbar #dockInk.on .dic,html.dark #appBible #dock .dbar #dockInk.on .dlbl{color:#191612}
+html.dark #appBible #dock .dbar #dockRec.on{background:#c94736;color:#fff}
+
+#appBible #selbar{position:fixed;left:10px;right:10px;bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 64px);z-index:31;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 10px 11px;border-radius:20px;background:color-mix(in srgb,var(--paper) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));box-shadow:0 10px 28px rgba(40,25,10,.20);max-width:440px;margin:0 auto}
+#appBible #selbar.hidden{display:none}
+#appBible #selbar .selhead{display:flex;align-items:center;gap:6px;padding:0 2px 7px;border-bottom:1px solid var(--line)}
+#appBible #selbar #selInfo{flex:1;min-width:0;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding-right:0}
+#appBible #selbar .selcp{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;line-height:1.1}
+#appBible #selbar .selcp:active{opacity:.85}
+#appBible #selbar .selx{position:static;flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:var(--bg);color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:center}
+#appBible #selbar .selgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#appBible #selbar .selgrid button{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 4px 8px;border-radius:13px;background:var(--bg);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);color:var(--ink);font-size:12px;font-weight:700;line-height:1.1;transition:background .12s,transform .1s}
+#appBible #selbar .selgrid button:active{transform:scale(.96);background:color-mix(in srgb,var(--accent) 13%,var(--bg))}
+#appBible #selbar .selgrid .si{font-size:19px;line-height:1.15}
+#appBible #selbar .selgrid .sl{font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;white-space:nowrap}
+html.dark #appBible #selbar{background:rgba(32,30,27,.97);border-color:rgba(255,255,255,.12);box-shadow:0 12px 32px rgba(0,0,0,.55)}
+html.dark #appBible #selbar .selcp{background:var(--accent);color:#191612}
+html.dark #appBible #selbar .selx{background:#2b2824;color:var(--muted)}
+html.dark #appBible #selbar .selgrid button{background:#292622;border-color:rgba(255,255,255,.07);color:var(--ink)}
 /* END generated src/styles/main.css */
 </style>
 </head>
@@ -2727,7 +2768,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.263',
+  version:'2.3.264',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -3510,10 +3551,10 @@ HUB.t = (s, kind) => {
 </main>
 
 <div id="inkLay" data-noi18n><canvas id="inkH"></canvas><canvas id="inkP"></canvas><canvas id="inkL"></canvas></div>
-<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dockRec"><span class="rdot"></span><span id="dockRecTxt">녹음</span></button><button id="dockPlay"><span id="dockPlayTxt">▶ 듣기</span></button><button id="dockDic" aria-pressed="false">📖 사전</button><button id="dockInk" aria-pressed="false" data-noi18n>✏️ 펜</button><button id="dockMd" data-noi18n><span class="mdi">🌙</span><span class="mdl">묵상<br>모드</span></button><button id="dockNext" class="darr" aria-label="다음 장"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="dockHint" data-noi18n></div></div>
+<div id="dock"><div id="inkPanel" class="hidden" data-noi18n></div><div id="inkBar" class="hidden" data-noi18n></div><div id="dockHint" class="hidden" data-noi18n></div><div class="drow"><button id="dockPrev" class="darr" aria-label="이전 장"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dbar"><button id="dockRec"><span class="dic"><span class="rdot"></span></span><span id="dockRecTxt" class="dlbl">녹음</span></button><button id="dockPlay"><span class="dic" id="dockPlayIc">▶</span><span id="dockPlayTxt" class="dlbl">듣기</span></button><button id="dockDic" aria-pressed="false"><span class="dic">📖</span><span class="dlbl">사전</span></button><button id="dockInk" aria-pressed="false" data-noi18n><span class="dic">✏️</span><span class="dlbl">펜</span></button><button id="dockMd" data-noi18n><span class="dic mdi">🌙</span><span class="dlbl mdl">묵상</span></button></div><button id="dockNext" class="darr" aria-label="다음 장"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 <div id="dicPop" class="hidden" data-noi18n></div>
 <div id="ekPop" class="hidden" data-noi18n></div>
-<div id="selbar" class="hidden four" data-noi18n><span id="selInfo"></span><button data-sel="copy">📋 <span class="sl"></span></button><button data-sel="card" class="pri">🖼 <span class="sl"></span></button><button data-sel="ai">🤖 <span class="sl"></span></button><button data-sel="or">🔤 <span class="sl"></span></button><button data-sel="mh">📚 <span class="sl"></span></button><button data-sel="nt">📝 <span class="sl"></span></button><button data-sel="mem">🧠 <span class="sl"></span></button><button data-sel="mk">🖍 <span class="sl"></span></button><button data-sel="bm">🔖 <span class="sl"></span></button><button data-sel="x" aria-label="close">✕</button></div><div id="vmkPop" class="hidden" data-noi18n></div>
+<div id="selbar" class="hidden" data-noi18n><div class="selhead"><span id="selInfo"></span><button data-sel="copy" class="selcp">📋 <span class="sl">복사</span></button><button data-sel="x" class="selx" aria-label="close">✕</button></div><div class="selgrid"><button data-sel="mk"><span class="si">🖍️</span><span class="sl">표시</span></button><button data-sel="nt"><span class="si">📝</span><span class="sl">노트</span></button><button data-sel="bm"><span class="si">🔖</span><span class="sl">책갈피</span></button><button data-sel="mem"><span class="si">🧠</span><span class="sl">암송</span></button><button data-sel="mh"><span class="si">📚</span><span class="sl">주석</span></button><button data-sel="or"><span class="si">🔤</span><span class="sl">원어</span></button><button data-sel="ai"><span class="si">🤖</span><span class="sl">AI</span></button><button data-sel="card"><span class="si">🖼️</span><span class="sl">카드</span></button></div></div><div id="vmkPop" class="hidden" data-noi18n></div>
 <div id="mhPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mhPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="moddic on" data-moddic aria-pressed="true">📖 사전</button><button class="x" data-mhx>✕</button></div><div id="mhPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="vrPop" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="vrTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-vrx>✕</button></div><div id="vrBody" style="overflow:auto;padding:4px 16px 18px"></div></div></div>
 <div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
@@ -7664,12 +7705,13 @@ function sectionHTML(s,i,ctx,showHead){
   return html+'</div>';
 }
 function paintHint(){ const d=document.getElementById('dockHint'); if(!d) return; const en=HUB.en;
-  d.innerHTML = typeof INK!=='undefined'&&INK.on&&INK.tool==='mk' ? (en?'<b>🖍 Verse</b> · tap verses to <b>mark</b> them · <b>1 finger</b> scrolls':'<b>🖍 구절</b> · 구절을 누르면 <b>표시</b> · <b>한 손가락</b>으로 넘기기')
-   : typeof INK!=='undefined'&&INK.on&&inkPenOnly() ? (en?'<b>✍️ Stylus</b> draws · <b>fingers</b> scroll · palm ignored'+(INK.save?' · <b>📌 saved</b>':''):'<b>✍️ 펜</b>으로 긋기 · <b>손가락</b>은 넘기기 · 손바닥 무시'+(INK.save?' · <b>📌 저장</b>':''))
-   : typeof INK!=='undefined'&&INK.on ? (INK.save?(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · <b>📌 saved</b>':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · <b>📌 저장돼요</b>'):(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · clears on next screen':'<b>✏️ 펜</b> · <b>한 손가락</b> 긋기 · <b>두 손가락</b> 넘기기 · 넘기면 지워져요'))
-    : RECMODE ? (en?'<b style="color:var(--red)">● Record mode</b> · tap a verse to record, tap again to stop':'<b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지')
-    : LS.get('mv-dic',false) ? (en?'<b>📖 Lookup</b> · tap a <b>word</b> for its meaning · hold <b>copy·card</b>':'<b>📖 사전</b> · <b>단어</b>를 누르면 뜻 · 길게 <b>복사·카드</b>')
-    : (en?'Tap <b>read</b> · 2× <b>note</b> · hold <b>copy·card</b>'+(st.mode==='free'?(chScroll()?' · scroll for <b>more chapters</b>':' · swipe <b>chapters</b>'):''):'누르면 <b>읽음</b> · 두 번 <b>메모</b> · 길게 <b>복사·카드</b>'+(st.mode==='free'?(chScroll()?' · 올리고 내리면 <b>앞뒤 장</b>':' · 밀면 <b>앞뒤 장</b>'):'')); }
+  const h = typeof INK!=='undefined'&&INK.on&&INK.tool==='mk' ? (en?'<b>🖍 Verse</b> · tap verses to <b>mark</b> · <b>1 finger</b> scrolls':'<b>🖍 구절</b> · 누르면 <b>표시</b> · <b>한 손가락</b> 넘기기')
+   : typeof INK!=='undefined'&&INK.on&&inkPenOnly() ? (en?'<b>✍️ Stylus</b> draws · <b>fingers</b> scroll'+(INK.save?' · <b>📌 saved</b>':''):'<b>✍️ 펜</b> 긋기 · <b>손가락</b> 넘기기'+(INK.save?' · <b>📌 저장</b>':''))
+   : typeof INK!=='undefined'&&INK.on ? (INK.save?(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll · <b>📌 saved</b>':'<b>✏️ 펜</b> · <b>1손가락</b> 긋기 · <b>2손가락</b> 넘기기 · <b>📌 저장</b>'):(en?'<b>✏️ Pen</b> · <b>1 finger</b> draws · <b>2</b> scroll':'<b>✏️ 펜</b> · <b>1손가락</b> 긋기 · <b>2손가락</b> 넘기기'))
+   : RECMODE ? (en?'<b style="color:var(--red)">● Record mode</b> · tap a verse to record':'<b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지')
+   : LS.get('mv-dic',false) ? (en?'<b>📖 Lookup</b> · tap a word for its meaning':'<b>📖 사전</b> · 단어를 누르면 뜻이 나와요')
+   : '';
+  d.innerHTML=h; d.classList.toggle('hidden',!h); }
 const hintHTML=()=>RECMODE?`<p class="hint"><b style="color:var(--red)">● 녹음 모드</b> · 구절을 누르면 녹음, 다시 누르면 정지 (${esc(trName(TRID))})</p>`:`<p class="hint">구절을 누르면 읽음 표시 · 두 번 빠르게 누르면 <b>묵상 메모</b> · 길게 누르면 <b>복사 · 말씀 카드</b><br>아래 <b>● 녹음</b>을 켜고 구절을 누르면 내 목소리로 녹음돼요</p>`;
 function findVerseEl(b,c,v){
   let el=document.getElementById(`v${b}_${c}_${v}`); if(el) return el;
@@ -7801,7 +7843,7 @@ function recStop(){
 $('#recStop').onclick=()=>recStop();
 function setRecMode(on){
   RECMODE=on; ROOT.classList.toggle('recmode',on);
-  $('#dockRec').classList.toggle('on',on); $('#dockRecTxt').textContent=on?'녹음 끄기':'녹음';
+  $('#dockRec').classList.toggle('on',on); $('#dockRecTxt').textContent=on?TT('끄기','Stop'):TT('녹음','Rec');
   const hb=document.getElementById('hintBox'); if(hb) hb.innerHTML=hintHTML(); paintHint();
   if(!on&&REC&&REC.kind==='verse') recStop();
   if(on){ stopPlayback(); toast('녹음 모드: 읽을 구절을 누르면 녹음, 다시 누르면 정지해요',3000); }
@@ -7833,7 +7875,7 @@ function setPlayUI(){
   document.querySelectorAll('[data-clipplay]').forEach(b=>{const on=PLAYING&&PLAYING.id===b.dataset.clipplay;b.classList.toggle('playing',on);b.textContent=on?'■ 정지':'▶ 듣기';});
   const on=!!(PLAYING&&PLAYING.view);
   ROOT.classList.toggle('planmode',st.mode==='plan');
-  $('#dockPlay').classList.toggle('on',on); $('#dockPlayTxt').textContent=on?'■ 멈추기':'▶ 듣기';
+  $('#dockPlay').classList.toggle('on',on); const pi=$('#dockPlayIc'); if(pi) pi.textContent=on?'■':'▶'; $('#dockPlayTxt').textContent=on?TT('멈추기','Stop'):TT('듣기','Play');
 }
 function stopPlayback(){
   playQ=[]; player.pause(); player.onended=null;
@@ -9270,7 +9312,7 @@ function dicCloseNow(){ ekClose(); const p=$('#dicPop'); if(!p||p.classList.cont
 function dicClose(){ if(DIC.hist&&history.state&&history.state.vdic){ DIC.hist=false; history.back(); } else { DIC.hist=false; dicCloseNow(); } }
 window.addEventListener('popstate',()=>{ if(DIC.hist||!$('#dicPop').classList.contains('hidden')){ DIC.hist=false; dicCloseNow(); } });
 function dicSetOn(on){ DIC.on=on; LS.set('mv-dic',on); dicBtn(); vr.classList.toggle('dicon',on); paintHint(); if(!on) dicClose(); }
-function dicBtn(){ const b=$('#dockDic'); if(!b) return; b.classList.toggle('on',DIC.on); b.innerHTML=`📖 ${TT('사전','Lookup')}`; b.setAttribute('aria-pressed',DIC.on); }
+function dicBtn(){ const b=$('#dockDic'); if(!b) return; b.classList.toggle('on',DIC.on); b.innerHTML=`<span class="dic">📖</span><span class="dlbl">${TT('사전','Dict')}</span>`; b.setAttribute('aria-pressed',DIC.on); }
 /* 📚 주석 (맨 아래 탭 줄): 고른 구절이 있으면 그 구절, 없으면 화면 맨 위에 보이는 구절의 주석을 열어요 */
 function cmtTop(){ if(SEL&&SEL.size){ openMhPick([...SEL]); return; }
     const L=[...document.querySelectorAll('#vReader .v[data-k]')]; if(!L.length){ toast(TT('먼저 성경 본문을 열어 주세요','Open a Bible passage first')); return; }
@@ -9394,7 +9436,7 @@ function inkPaint(){ const bar=$('#inkBar'); if(!bar) return; const en=HUB.en, n
    +`<button class="ika" data-inkact="undo" ${INK.undo.length?'':'disabled'} title="${en?'Undo':'되돌리기'}">↶</button><button class="ika" data-inkact="clear" ${INK.strokes.length||nv?'':'disabled'} title="${en?'Erase this chapter':'이 장 지우기'}">🗑</button>`;
   inkLay.classList.toggle('mk',INK.on&&INK.tool==='mk'); if(SEL&&!(INK.on&&INK.tool==='mk')&&SEL.mk) selClose();
   inkPanelPaint(); bar.classList.remove('tight','tight2'); for(const c of ['tight','tight2']){ if(!bar.offsetParent||bar.scrollWidth<=bar.clientWidth+1) break; bar.classList.add(c); }   // 좁으면 📌만 → 단추를 조금씩 좁게
-  const b=$('#dockInk'); if(b){ b.classList.toggle('on',INK.on); b.setAttribute('aria-pressed',INK.on); b.innerHTML=`✏️<span class="dl"> ${TT('펜','Pen')}</span>`; b.title=TT('펜 · 형광펜','Pen · highlighter'); inkTight(); }
+  const b=$('#dockInk'); if(b){ b.classList.toggle('on',INK.on); b.setAttribute('aria-pressed',INK.on); b.innerHTML=`<span class="dic">✏️</span><span class="dlbl">${TT('펜','Pen')}</span>`; b.title=TT('펜 · 형광펜','Pen · highlighter'); }
 }
 function inkSw(t){ const P=inkCfg(t); return `--c:${P.c};--o:${Math.max(.25,P.o)};--w:${t==='hl'?Math.round(4+6*Math.min(1.3,P.m)):Math.max(1.5,Math.min(9,INK_B[t].w*19*P.m*.75)).toFixed(1)}px`; }
 /* 펜 설정 창: 색 · 굵기 · 진하기 */
@@ -9426,8 +9468,7 @@ $('#inkPanel').addEventListener('click',e=>{
 $('#inkPanel').addEventListener('input',e=>{ const x=e.target;
   if(x.matches('[data-ikm]')) inkSetCfg({m:+x.value}); else if(x.matches('[data-iko]')) inkSetCfg({o:+x.value});
   else if(x.matches('[data-ikcus]')){ inkSetCfg({c:x.value}); const l=x.closest('.ikcus'); l.style.setProperty('--c',x.value); l.classList.add('on'); $('#inkPanel').querySelectorAll('[data-ikc].on').forEach(b=>b.classList.remove('on')); } });
-function inkTight(){ const r=$('#dock .drow'); if(!r||!r.offsetParent) return; r.classList.remove('tight','tight2','tight3'); for(const c of ['tight','tight2','tight3']){ if(r.scrollWidth<=r.clientWidth+1) break; r.classList.add(c); } }   // 좁으면 ✏️만 → 📚만 → 글자 작게   // 좁으면 ✏️만
-new ResizeObserver(inkTight).observe($('#dock .drow'));
+function inkTight(){}
 function inkSetOn(on){
   INK.on=on; if(on) $('#appBible').classList.remove('imm'); inkLay.classList.toggle('on',on); $('#inkBar').classList.toggle('hidden',!on); $('#dock').classList.toggle('inking',on);
   if(on){ inkSize(); inkRedraw(); if(DIC.on) dicClose(); } else { INK.cur=null; INK.ptr.clear(); INK.pan=null; INK.panel=false; }
@@ -9553,7 +9594,7 @@ function bmdCloseNow(){ const o=$('#bmdMode'); if(!o) return; bmvOff(true); o.re
 function bmdClose(){ if($('#bmdMode')&&history.state&&history.state.bmd){ history.back(); return; } bmdCloseNow(); }
 window.addEventListener('popstate',()=>{ if($('#bmdMode')&&!(history.state&&history.state.bmd)) bmdCloseNow(); });
 ['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{ if(!bmdFsEl()&&$('#bmdMode')&&bmdFull()) bmdClose(); }));
-function bmdBtn(){ const b=$('#dockMd'); if(!b) return; b.innerHTML=`<span class="mdi">🌙</span><span class="mdl">${HUB.en?'Medit.<br>mode':'묵상<br>모드'}</span>`; b.title=TT('🌙 묵상모드: 화면을 어둡게 하고 말씀만','🌙 Meditation mode: dark screen, just the verse'); b.setAttribute('aria-label',TT('묵상모드','Meditation mode')); }
+function bmdBtn(){ const b=$('#dockMd'); if(!b) return; b.innerHTML=`<span class="dic mdi">🌙</span><span class="dlbl mdl">${HUB.en?'Medit.':'묵상'}</span>`; b.title=TT('🌙 묵상모드: 화면을 어둡게 하고 말씀만','🌙 Meditation mode: dark screen, just the verse'); b.setAttribute('aria-label',TT('묵상모드','Meditation mode')); }
 bmdBtn(); $('#dockMd').onclick=bmdOpen;
 /* ⚙︎ 설정 › 🌙 묵상모드 (암송 화면의 ⋮ 추가 메뉴 › 묵상 모드 설정과 같은 값) */
 function bmdCard(){ const el=$('#bmdCard'); if(!el) return; const bg=bmdBg(), fs=bmdFs(), fu=bmdFull();

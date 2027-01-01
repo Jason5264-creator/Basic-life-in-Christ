@@ -302,7 +302,7 @@ function dicCloseNow(){ ekClose(); const p=$('#dicPop'); if(!p||p.classList.cont
 function dicClose(){ if(DIC.hist&&history.state&&history.state.vdic){ DIC.hist=false; history.back(); } else { DIC.hist=false; dicCloseNow(); } }
 window.addEventListener('popstate',()=>{ if(DIC.hist||!$('#dicPop').classList.contains('hidden')){ DIC.hist=false; dicCloseNow(); } });
 function dicSetOn(on){ DIC.on=on; LS.set('mv-dic',on); dicBtn(); vr.classList.toggle('dicon',on); paintHint(); if(!on) dicClose(); }
-function dicBtn(){ const b=$('#dockDic'); if(!b) return; b.classList.toggle('on',DIC.on); b.innerHTML=`📖 ${TT('사전','Lookup')}`; b.setAttribute('aria-pressed',DIC.on); }
+function dicBtn(){ const b=$('#dockDic'); if(!b) return; b.classList.toggle('on',DIC.on); b.innerHTML=`<span class="dic">📖</span><span class="dlbl">${TT('사전','Dict')}</span>`; b.setAttribute('aria-pressed',DIC.on); }
 /* 📚 주석 (맨 아래 탭 줄): 고른 구절이 있으면 그 구절, 없으면 화면 맨 위에 보이는 구절의 주석을 열어요 */
 function cmtTop(){ if(SEL&&SEL.size){ openMhPick([...SEL]); return; }
     const L=[...document.querySelectorAll('#vReader .v[data-k]')]; if(!L.length){ toast(TT('먼저 성경 본문을 열어 주세요','Open a Bible passage first')); return; }

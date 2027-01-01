@@ -39,7 +39,7 @@ function recStop(){
 $('#recStop').onclick=()=>recStop();
 function setRecMode(on){
   RECMODE=on; ROOT.classList.toggle('recmode',on);
-  $('#dockRec').classList.toggle('on',on); $('#dockRecTxt').textContent=on?'녹음 끄기':'녹음';
+  $('#dockRec').classList.toggle('on',on); $('#dockRecTxt').textContent=on?TT('끄기','Stop'):TT('녹음','Rec');
   const hb=document.getElementById('hintBox'); if(hb) hb.innerHTML=hintHTML(); paintHint();
   if(!on&&REC&&REC.kind==='verse') recStop();
   if(on){ stopPlayback(); toast('녹음 모드: 읽을 구절을 누르면 녹음, 다시 누르면 정지해요',3000); }
@@ -71,7 +71,7 @@ function setPlayUI(){
   document.querySelectorAll('[data-clipplay]').forEach(b=>{const on=PLAYING&&PLAYING.id===b.dataset.clipplay;b.classList.toggle('playing',on);b.textContent=on?'■ 정지':'▶ 듣기';});
   const on=!!(PLAYING&&PLAYING.view);
   ROOT.classList.toggle('planmode',st.mode==='plan');
-  $('#dockPlay').classList.toggle('on',on); $('#dockPlayTxt').textContent=on?'■ 멈추기':'▶ 듣기';
+  $('#dockPlay').classList.toggle('on',on); const pi=$('#dockPlayIc'); if(pi) pi.textContent=on?'■':'▶'; $('#dockPlayTxt').textContent=on?TT('멈추기','Stop'):TT('듣기','Play');
 }
 function stopPlayback(){
   playQ=[]; player.pause(); player.onended=null;
