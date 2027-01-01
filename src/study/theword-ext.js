@@ -206,7 +206,7 @@ function twMapCard(){
 /* 🗺️ 지도 뷰어 모달 */
 const TWM={open:false, mid:null, toc:[], q:'', tid:null, url:null, zoom:1, seq:[]};
 function twMapRevoke(){ if(TWM.url){ URL.revokeObjectURL(TWM.url); TWM.url=null; } }
-function twMapCloseNow(){ twMapRevoke(); TWM.open=false; const m=$('#mapView'); if(m) m.classList.add('hidden'); }
+function twMapCloseNow(){ twMapRevoke(); TWM.open=false; const m=$('#mapView'); if(m) m.classList.add('hidden'); if(typeof ekClose==='function') ekClose(); }
 function twMapClose(){ if(history.state&&history.state.vmap) history.back(); else twMapCloseNow(); }
 async function twOpenMaps(mid){
   const L=twMapList();
@@ -367,7 +367,7 @@ function twBookCard(){
 
 /* 📚 도서 리더 모달 */
 const TWG={open:false, bid:null, toc:[], q:'', tid:null, seq:[], cache:{}};
-function twBookCloseNow(){ TWG.open=false; const m=$('#gbkView'); if(m) m.classList.add('hidden'); }
+function twBookCloseNow(){ TWG.open=false; const m=$('#gbkView'); if(m) m.classList.add('hidden'); if(typeof ekClose==='function') ekClose(); }
 function twBookClose(){ if(history.state&&history.state.vgbk) history.back(); else twBookCloseNow(); }
 async function twOpenBooks(bid){
   const L=twBookList();
@@ -393,6 +393,7 @@ async function twBookText(bid, item){
 function twBookRender(){
   const L=twBookList(), en=HUB.en, cur=L.find(x=>x.id===TWG.bid)||L[0];
   $('#gbkViewTitle').textContent=`📚 ${cur?cur.name:(en?'theWord Books':'theWord 도서')}`;
+  if(typeof modDicSync==='function') modDicSync();
   const body=$('#gbkViewBody');
   const pills=L.length>1?`<div class="twpills">${L.map(x=>`<button class="${x.id===TWG.bid?'on':''}" data-twgmod="${x.id}">${esc(x.name)}</button>`).join('')}</div>`:'';
   if(TWG.tid!=null){
@@ -437,8 +438,70 @@ async function twBookShowItem(bid, item){
   $('#gbkViewBody').scrollTop=0;
 }
 
-function twCloseAll(){ twMapCloseNow(); twBookCloseNow(); }
+function twCloseAll(){ twMapCloseNow(); twBookCloseNow(); if(typeof ekClose==='function') ekClose(); }
 function twStats(){ return {maps:twMapList().map(x=>({id:x.id,name:x.name,imgs:x.imgs})), books:twBookList().map(x=>({id:x.id,name:x.name,n:x.n}))}; }
+
+/* 🧭 성경 화면 아래 '더보기' 원형 팝업: 읽기표 · 찬송가 · 지도 · 도서 (제자삶 바퀴와 같은 모양) */
+const BW_PIE=(r0,r1,a0,a1)=>{ const P=(r,a)=>`${(r*Math.cos(a*Math.PI/180)).toFixed(2)} ${(r*Math.sin(a*Math.PI/180)).toFixed(2)}`; return `M${P(r0,a0)}L${P(r1,a0)}A${r1} ${r1} 0 0 1 ${P(r1,a1)}L${P(r0,a1)}A${r0} ${r0} 0 0 0 ${P(r0,a0)}Z`; };
+function bWheelCloseNow(){ const o=$('#bWheelPop'); if(o) o.remove(); }
+function bWheelClose(){ if($('#bWheelPop')&&history.state&&history.state.bwheel){ history.back(); return; } bWheelCloseNow(); }
+function bWheelRun(fn){
+  if(history.state&&history.state.bwheel){
+    window.addEventListener('popstate',()=>setTimeout(fn,0),{once:true});
+    history.back();
+  } else { bWheelCloseNow(); fn(); }
+}
+function bWheelPop(){
+  let o=$('#bWheelPop'); if(o){ bWheelClose(); return; }
+  const en=HUB.en, mn=twMapList().length, bn=twBookList().length;
+  const items=[
+    {k:'vPlan', ic:'📅', name:en?'Plan':'읽기표', sub:'', color:'#2e7d5b', on:st.tab==='vPlan'},
+    {k:'vHym',  ic:'🎵', name:en?'Hymns':'찬송가', sub:'', color:'#8b5a9e', on:st.tab==='vHym'},
+    {k:'books', ic:'📚', name:en?'Books':'도서', sub:bn?(en?`${bn}`:`${bn}권`):(en?'Add':'추가'), color:'#c97a28', on:false},
+    {k:'maps',  ic:'🗺️', name:en?'Maps':'지도', sub:mn?(en?`${mn}`:`${mn}권`):(en?'Add':'추가'), color:'#2f6db5', on:false}
+  ];
+  o=document.createElement('div'); o.id='bWheelPop'; o.setAttribute('data-noi18n','');
+  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Bible Tools':'성경 더보기'}"><button class="wpgp" data-bw="manage" aria-label="${en?'Manage maps & books':'지도 · 도서 관리'}">📥<b>${en?'Manage':'관리'}</b></button><div class="wptit">${en?'Bible Tools':'성경 더보기'}</div><div class="wpsub">${en?'Plan · Hymns · Maps · Books':'읽기표 · 찬송가 · 지도 · 도서'}</div>
+    <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wppie">${items.map((it,i)=>{
+      const a0=-135+90*i, a1=a0+90, m=(a0+45)*Math.PI/180, tx=(88*Math.cos(m)).toFixed(1), ty=(88*Math.sin(m)).toFixed(1);
+      const ey=(+ty-(it.sub?11:5)).toFixed(1), ny=(+ty+(it.sub?14:20)).toFixed(1), sy=(+ty+31).toFixed(1);
+      return `<g class="wps${it.on?' on':''}" data-bw="${it.k}" style="--c:${it.color}" role="button" tabindex="0" aria-label="${esc(it.name)}"><path d="${BW_PIE(26,146,a0,a1)}"/><text x="${tx}" y="${ey}" class="wpe">${it.ic}</text><text x="${tx}" y="${ny}" class="wpn">${esc(it.name)}</text>${it.sub?`<text x="${tx}" y="${sy}" class="wpcnt">${esc(it.sub)}</text>`:''}</g>`;
+    }).join('')}
+      <circle r="20" class="wpc" data-bwclose role="button" tabindex="0" aria-label="${en?'Close':'닫기'}"/><text y="6" class="wpct" data-bwclose aria-hidden="true">✕</text></svg></div>
+    <div class="wpfoot">${en?'Tap center ✕ or outside to close':'가운데 ✕ 작은 원이나 바깥을 누르면 닫혀요'}</div></div>`;
+  document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
+  const go=k=>{
+    if(k==='vPlan'){ bWheelRun(()=>showTab('vPlan')); return; }
+    if(k==='vHym'){ bWheelRun(()=>showTab('vHym')); return; }
+    if(k==='maps'){
+      bWheelRun(()=>{
+        if(twMapList().length) twOpenMaps();
+        else { showTab('vSet'); setTimeout(()=>{ const c=$('#mapCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },80); toast(TT('먼저 지도 파일(.map.twm)을 넣어 주세요','Add a map file (.map.twm) first')); }
+      }); return;
+    }
+    if(k==='books'){
+      bWheelRun(()=>{
+        if(twBookList().length) twOpenBooks();
+        else { showTab('vSet'); setTimeout(()=>{ const c=$('#gbkCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },80); toast(TT('먼저 도서 파일(.gbk.twm)을 넣어 주세요','Add a book file (.gbk.twm) first')); }
+      }); return;
+    }
+    if(k==='manage'){
+      bWheelRun(()=>{ showTab('vSet'); setTimeout(()=>{ const c=$('#mapCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },80); });
+    }
+  };
+  o.addEventListener('click',e=>{
+    const hit=e.target.closest('[data-bw]'); if(hit){ go(hit.dataset.bw); return; }
+    if(e.target.closest('[data-bwclose]')||!e.target.closest('.wpbox')||e.target.closest('.wpfoot')) bWheelClose();
+  });
+  o.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ e.preventDefault(); bWheelClose(); return; }
+    if(e.key==='Enter'||e.key===' '){
+      const hit=e.target.closest('[data-bw]'); if(hit){ e.preventDefault(); go(hit.dataset.bw); return; }
+      if(e.target.closest('[data-bwclose]')){ e.preventDefault(); bWheelClose(); }
+    }
+  });
+  try{ history.pushState({bwheel:1},''); }catch(e){}
+}
 
 /* 이벤트 바인딩 (설정 카드 · 지도 뷰어 · 도서 뷰어 · ESC · 뒤로가기) */
 document.addEventListener('click', async e=>{
@@ -491,11 +554,13 @@ $('#gbkView').addEventListener('input', e=>{
   if(e.target.id==='twGbkQ'){ TWG.q=e.target.value; twBookRender(); const inp=$('#twGbkQ'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } }
 });
 window.addEventListener('popstate', ()=>{
+  if($('#bWheelPop')&&!(history.state&&history.state.bwheel)) bWheelCloseNow();
   if(!$('#mapView').classList.contains('hidden')&&!(history.state&&(history.state.vmap||history.state.vrp))) twMapCloseNow();
   if(!$('#gbkView').classList.contains('hidden')&&!(history.state&&(history.state.vgbk||history.state.vrp))) twBookCloseNow();
 });
 document.addEventListener('keydown', e=>{
   if(e.key!=='Escape') return;
+  if($('#bWheelPop')){ e.preventDefault(); bWheelClose(); return; }
   if(!$('#vrPop').classList.contains('hidden')) return;
   if(!$('#mapView').classList.contains('hidden')){ e.preventDefault(); twMapClose(); return; }
   if(!$('#gbkView').classList.contains('hidden')){ e.preventDefault(); twBookClose(); }

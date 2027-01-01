@@ -266,6 +266,7 @@ function cmtTabs(){ return ''; }
 function cmtAll(){ const en=HUB.en, A=[{id:'mh',name:en?'Matthew Henry':'매튜 헨리'},{id:'my',name:en?'✍️ My notes':'✍️ 내 주석'},...cmtList()], O=LS.get('mv-cmtord',null);
   if(!Array.isArray(O)) return A; const ix=id=>{ const k=O.indexOf(id); return k<0?1e6:k; }; return A.slice().sort((a,b)=>ix(a.id)-ix(b.id)||A.indexOf(a)-A.indexOf(b)); }
 function mhTitle(){ const L=cmtList(), en=HUB.en, el=$('#mhPickTitle'); if(!el) return; mhMenuClose();
+  if(typeof modDicSync==='function') modDicSync();
   const cur=cmtAll().find(x=>MHS&&x.id===MHS.src)||cmtAll()[0];
   el.innerHTML=`📚 <button id="mhSrcBtn" data-mhmenu aria-haspopup="listbox"><span>${esc(cur.name)}</span><i>▾</i></button>`; }
 function mhMenuEl(){ let m=$('#mhMenu'); if(!m){ m=document.createElement('div'); m.id='mhMenu'; m.className='mhmenu'; m.hidden=true; $('#mhPick .sheet').appendChild(m);
@@ -347,7 +348,7 @@ async function mhShow(jump){
   if(MHS.src==='my'){ myRender(jump); return; }
   if(MHS.src==='mh'){ try{ await mhGet(MHS.b); }catch(e){ $('#mhPickBody').innerHTML=cmtTabs()+`<p class="note">${HUB.en?'Couldn’t load the commentary. Check the internet and try again.':'주석을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}</p>`; return; } mhRender(jump); }
   else await cmtRender(jump); }
-function closeMhNow(){ $('#mhPick').classList.add('hidden'); }
+function closeMhNow(){ $('#mhPick').classList.add('hidden'); if(typeof ekClose==='function') ekClose(); }
 function closeMh(){ if(history.state&&history.state.vmh) history.back(); else closeMhNow(); }
 window.addEventListener('popstate',()=>{ if(!$('#mhPick').classList.contains('hidden')&&!(history.state&&(history.state.vmh||history.state.vrp))) closeMhNow(); });
 $('#mhPick').addEventListener('click',async e=>{

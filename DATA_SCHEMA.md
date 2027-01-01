@@ -62,3 +62,7 @@ localStorage `hub-dark` (`light` | `dark` | `auto`)에 통합 다크 모드 설�
 ## v2.3.260 theWord 지도 · 도서 로컬 저장
 가져온 theWord 지도(`.map.twm`)와 도서(`.gbk.twm`) 목록은 localStorage `mv-maps` · `mv-books`에, 목차·이미지 Blob·본문 청크는 IndexedDB `kv`의 `twmap:*` · `twgbk:*` 키에 저장한다. 대용량 자료이므로 JSON 백업에서는 제외하며 기존 백업 v3 호환성을 유지한다.
 
+## v2.3.261 주석 · 도서 영문 사전 설정
+주석 및 theWord 도서 모달 상단의 `📖 사전` 켜기/끄기 상태는 localStorage `mv-moddic` (기본값 `true`)에 저장한다.
+
+

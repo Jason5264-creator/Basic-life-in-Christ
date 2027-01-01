@@ -45,29 +45,28 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote nav button{position:relative}
 #appNote nav button.wtab span svg{display:block}
 #appNote nav button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px #fff}
-#wheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
-#wheelPop.on{background:rgba(20,20,30,.38)}
-#wheelPop.on .wpbox{transform:none;opacity:1}
-#wheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s}
-#wheelPop.on .wpbox{transform:none;opacity:1}
-#wheelPop .wpbox{position:relative}
-#wheelPop .wpgp{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 8px 4px;border-radius:12px;border:1.5px solid #2f6f5e;background:#eef6f2;color:#2f6f5e;font:inherit;font-size:18px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#wheelPop .wpgp b{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.2px}
-#wheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
-#wheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
-#wheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
-#wheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#wheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
-#wheelPop .wps path{fill:color-mix(in srgb,var(--c) 14%,#fff);stroke:#fffdf8;stroke-width:4;transition:fill .15s}
-#wheelPop .wps:hover path,#wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 26%,#fff)}
-#wheelPop .wps.on path{fill:var(--c)}
-#wheelPop .wps text{text-anchor:middle;pointer-events:none}
-#wheelPop .wpe{font-size:30px}
-#wheelPop .wpn{font-size:16px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-#wheelPop .wps.on .wpn{fill:#fff}
-#wheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:3;cursor:pointer}
-#wheelPop .wpct{text-anchor:middle;font-size:18px;font-weight:800;fill:#fff;cursor:pointer}
-#wheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
+#wheelPop,#bWheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
+#wheelPop.on,#bWheelPop.on{background:rgba(20,20,30,.38)}
+#wheelPop.on .wpbox,#bWheelPop.on .wpbox{transform:none;opacity:1}
+#wheelPop .wpbox,#bWheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s;position:relative}
+#wheelPop .wpgp,#bWheelPop .wpgp{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 8px 4px;border-radius:12px;border:1.5px solid #2f6f5e;background:#eef6f2;color:#2f6f5e;font:inherit;font-size:18px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wpgp b,#bWheelPop .wpgp b{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.2px}
+#wheelPop .wptit,#bWheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
+#wheelPop .wpsub,#bWheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
+#wheelPop .wpwheel,#bWheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
+#wheelPop .wppie,#bWheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#wheelPop .wps,#bWheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wps path,#bWheelPop .wps path{fill:color-mix(in srgb,var(--c) 14%,#fff);stroke:#fffdf8;stroke-width:4;transition:fill .15s}
+#wheelPop .wps:hover path,#wheelPop .wps:active path,#bWheelPop .wps:hover path,#bWheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 26%,#fff)}
+#wheelPop .wps.on path,#bWheelPop .wps.on path{fill:var(--c)}
+#wheelPop .wps text,#bWheelPop .wps text{text-anchor:middle;pointer-events:none}
+#wheelPop .wpe,#bWheelPop .wpe{font-size:30px}
+#wheelPop .wpn,#bWheelPop .wpn{font-size:16px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#bWheelPop .wpcnt{font-size:11.5px;font-weight:700;fill:#7a6f62;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#wheelPop .wps.on .wpn,#bWheelPop .wps.on .wpn,#bWheelPop .wps.on .wpcnt{fill:#fff}
+#wheelPop .wpc,#bWheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:3;cursor:pointer}
+#wheelPop .wpct,#bWheelPop .wpct{text-anchor:middle;font-size:18px;font-weight:800;fill:#fff;cursor:pointer}
+#wheelPop .wpfoot,#bWheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
 #appNote .mncard .mnmon{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 6px}
 #appNote .mncard .mnmon b{font-size:17px;min-width:120px;text-align:center}
 #appNote .mnsum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
@@ -1052,8 +1051,11 @@ body.prtopen{overflow:hidden}
 #appBible nav.tabs button.on{color:var(--accent);font-weight:700}@media (max-width:380px){#appBible nav.tabs button{font-size:12px;letter-spacing:-.3px}}
 /* 성경 앱 아랫줄도 제자삶 쪽과 같은 모양: 반투명 바탕 · 회색 아이콘 · 고른 탭은 둥근 칸 · 맨 왼쪽 앱 바꾸기 단추 ‖ */
 #appBible nav.tabs{background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(0,0,0,.06)}
-#appBible nav.tabs button{padding:6px 0 8px;font-size:11px;gap:1px;min-width:0;white-space:nowrap;letter-spacing:-.3px}
+#appBible nav.tabs button{position:relative;padding:6px 0 8px;font-size:11px;gap:1px;min-width:0;white-space:nowrap;letter-spacing:-.3px}
 #appBible nav.tabs button b{display:flex;align-items:center;justify-content:center;width:36px;height:28px;border-radius:99px;font-size:21px;filter:grayscale(1);opacity:.55;transition:background .15s}
+#appBible nav.tabs button.bwtab b{filter:none;opacity:.85}
+#appBible nav.tabs button.bwtab b svg{display:block}
+#appBible nav.tabs button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px var(--paper)}
 #appBible nav.tabs button.on{color:var(--accent);font-weight:800}
 #appBible nav.tabs button.on b{filter:none;opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent)}
 #appBible nav.tabs button.apsw{flex:none;width:54px;color:#1f3a5f;font-weight:800}
@@ -1649,7 +1651,7 @@ html.mpon,html.mpon body{overflow:hidden;overscroll-behavior:none}
 #appBible #dock{bottom:calc(var(--badge) + env(safe-area-inset-bottom) + 56px);padding:20px 14px 7px;background:linear-gradient(to top,var(--bg) 52%,color-mix(in srgb,var(--bg) 86%,transparent) 78%,transparent)}
 #appBible #dockHint{background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 #appBible .trp .ck.aiic{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,var(--paper));display:grid;place-items:center;font-size:15px;line-height:1}
-#wheelPop .wps:focus-visible path,#wheelPop .wpc:focus-visible{outline:none;stroke:#2f6db5;stroke-width:6}
+#wheelPop .wps:focus-visible path,#wheelPop .wpc:focus-visible,#bWheelPop .wps:focus-visible path,#bWheelPop .wpc:focus-visible{outline:none;stroke:#2f6db5;stroke-width:6}
 
 /* 홈 화면 맞춤 설정 & 초보자 안내 */
 #appNote .homeob{background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 8%,var(--card)),var(--card));border:1.5px solid color-mix(in srgb,var(--navy) 22%,var(--line));border-radius:18px;padding:14px 15px;margin:0 0 14px}
@@ -1755,14 +1757,16 @@ html.dark #appNote .caltg i{background:#2c3340;color:#b2bac7}
 html.dark #appNote #recPop .rpbox,html.dark #instAsk .ia{background:#1b2028;color:#e9e7e2}
 html.dark #instAsk p{color:#a8b0be}
 html.dark #instAsk .s{background:#272e3a;color:#c9d8ec}
-html.dark #wheelPop .wpbox{background:#1d222b;color:#e9e7e2}
-html.dark #wheelPop .wptit{color:#e8c584}
-html.dark #wheelPop .wpsub,html.dark #wheelPop .wpfoot{color:#9ca4b3}
-html.dark #wheelPop .wps path{fill:color-mix(in srgb,var(--c) 24%,#1d222b);stroke:#1d222b}
-html.dark #wheelPop .wps:hover path,html.dark #wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 38%,#1d222b)}
-html.dark #wheelPop .wps.on path{fill:var(--c)}
-html.dark #wheelPop .wpn{fill:color-mix(in srgb,var(--c) 55%,#fff)}
-html.dark #wheelPop .wpgp{background:#1f302c;border-color:#4fa38b;color:#8ad9c2}
+html.dark #wheelPop .wpbox,html.dark #bWheelPop .wpbox{background:#1d222b;color:#e9e7e2}
+html.dark #wheelPop .wptit,html.dark #bWheelPop .wptit{color:#e8c584}
+html.dark #wheelPop .wpsub,html.dark #wheelPop .wpfoot,html.dark #bWheelPop .wpsub,html.dark #bWheelPop .wpfoot{color:#9ca4b3}
+html.dark #wheelPop .wps path,html.dark #bWheelPop .wps path{fill:color-mix(in srgb,var(--c) 24%,#1d222b);stroke:#1d222b}
+html.dark #wheelPop .wps:hover path,html.dark #wheelPop .wps:active path,html.dark #bWheelPop .wps:hover path,html.dark #bWheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 38%,#1d222b)}
+html.dark #wheelPop .wps.on path,html.dark #bWheelPop .wps.on path{fill:var(--c)}
+html.dark #wheelPop .wpn,html.dark #bWheelPop .wpn{fill:color-mix(in srgb,var(--c) 55%,#fff)}
+html.dark #bWheelPop .wpcnt{fill:#b2bac7}
+html.dark #wheelPop .wps.on .wpn,html.dark #bWheelPop .wps.on .wpn,html.dark #bWheelPop .wps.on .wpcnt{fill:#fff}
+html.dark #wheelPop .wpgp,html.dark #bWheelPop .wpgp{background:#1f302c;border-color:#4fa38b;color:#8ad9c2}
 html.dark #calDraw .cdbox{background:#1d222b;color:#e9e7e2}
 html.dark #calDraw .cdt button:not(.pc),html.dark #calDraw .cdb button{background:#252c38;border-color:#3a4354;color:#e9e7e2}
 html.dark #calDraw .cdt button.on:not(.pc),html.dark #calDraw .cdb .save{background:#2f5fa8;border-color:#2f5fa8;color:#fff}
@@ -1871,6 +1875,12 @@ html.dark #appNote #medAiPop .mair .aiic{background:color-mix(in srgb,var(--dkac
 html.dark #appBible .twpills button,html.dark #appBible .twq,html.dark #appBible .twfol,html.dark #appBible .twlist>button,html.dark #appBible .twback,html.dark #appBible .twnav button,html.dark #appBible .twzrow button,html.dark #appBible .twchips button{background:#23211d;border-color:var(--line);color:var(--ink)}
 html.dark #appBible .twpills button.on{background:var(--accent);border-color:var(--accent);color:#181511}
 html.dark #appBible .twsug{background:rgba(224,164,98,.11);border-color:rgba(224,164,98,.32)}
+/* ===== v2.3.261 주석 · 도서 영문 사전 토글 ===== */
+#appBible .sheethead .moddic{flex:none;align-self:center;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#appBible .sheethead .moddic.on{background:color-mix(in srgb,var(--accent) 15%,var(--paper));border-color:var(--accent);color:var(--accent)}
+html.dark #appBible .sheethead .moddic{background:#23211d;border-color:var(--line);color:var(--muted)}
+html.dark #appBible .sheethead .moddic.on{background:rgba(224,164,98,.18);border-color:var(--accent);color:var(--accent)}
+html.dark #appBible #ekPop .dpfx{background:#342a1c;color:var(--ink)}
 
 
 
