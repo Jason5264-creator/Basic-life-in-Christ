@@ -61,28 +61,45 @@ html.thm body,html.thm #appNote,html.thm #appBible,html.thm #appMemo{background:
 #appNote nav button{position:relative}
 #appNote nav button.wtab span svg{display:block}
 #appNote nav button .wcur{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:16px;width:16px;height:16px;border-radius:50%;text-align:center;box-shadow:0 0 0 1.5px #fff}
-#wheelPop,#bWheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
-#wheelPop.on,#bWheelPop.on{background:rgba(20,20,30,.38)}
-#wheelPop.on .wpbox,#bWheelPop.on .wpbox{transform:none;opacity:1}
-#wheelPop .wpbox,#bWheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s;position:relative}
-#wheelPop .wpgp,#bWheelPop .wpgp{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 8px 4px;border-radius:12px;border:1.5px solid #2f6f5e;background:#eef6f2;color:#2f6f5e;font:inherit;font-size:18px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#wheelPop .wpgp b,#bWheelPop .wpgp b{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.2px}
-#wheelPop .wptit,#bWheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
-#wheelPop .wpsub,#bWheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
-#wheelPop .wpwheel,#bWheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
-#wheelPop .wppie,#bWheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#wheelPop .wps,#bWheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
-#wheelPop .wps path,#bWheelPop .wps path{fill:color-mix(in srgb,var(--c) 14%,#fff);stroke:#fffdf8;stroke-width:4;transition:fill .15s}
-#wheelPop .wps:hover path,#wheelPop .wps:active path,#bWheelPop .wps:hover path,#bWheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 26%,#fff)}
-#wheelPop .wps.on path,#bWheelPop .wps.on path{fill:var(--c)}
-#wheelPop .wps text,#bWheelPop .wps text{text-anchor:middle;pointer-events:none}
-#wheelPop .wpe,#bWheelPop .wpe{font-size:30px}
-#wheelPop .wpn,#bWheelPop .wpn{font-size:16px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-#bWheelPop .wpcnt{font-size:11.5px;font-weight:700;fill:#7a6f62;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-#wheelPop .wps.on .wpn,#bWheelPop .wps.on .wpn,#bWheelPop .wps.on .wpcnt{fill:#fff}
-#wheelPop .wpc,#bWheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:3;cursor:pointer}
-#wheelPop .wpct,#bWheelPop .wpct{text-anchor:middle;font-size:18px;font-weight:800;fill:#fff;cursor:pointer}
-#wheelPop .wpfoot,#bWheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
+#wheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(74px + env(safe-area-inset-bottom));transition:background .18s}
+#wheelPop.on{background:rgba(20,20,30,.38)}
+#wheelPop.on .wpbox{transform:none;opacity:1}
+#wheelPop .wpbox{width:100%;max-width:380px;background:#fffdf8;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 10px 10px;text-align:center;transform:translateY(14px);opacity:0;transition:transform .18s,opacity .18s;position:relative}
+#wheelPop .wpgp{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 8px 4px;border-radius:12px;border:1.5px solid #2f6f5e;background:#eef6f2;color:#2f6f5e;font:inherit;font-size:18px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wpgp b{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.2px}
+#wheelPop .wptit{font-weight:800;font-size:17px;color:#5b3a17}
+#wheelPop .wpsub{font-size:12.5px;color:#8a7a66;margin-top:1px}
+#wheelPop .wpwheel{position:relative;width:300px;height:300px;margin:0 auto;max-width:100%}
+#wheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#wheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheelPop .wps path{fill:color-mix(in srgb,var(--c) 14%,#fff);stroke:#fffdf8;stroke-width:4;transition:fill .15s}
+#wheelPop .wps:hover path,#wheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 26%,#fff)}
+#wheelPop .wps.on path{fill:var(--c)}
+#wheelPop .wps text{text-anchor:middle;pointer-events:none}
+#wheelPop .wpe{font-size:30px}
+#wheelPop .wpn{font-size:16px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#wheelPop .wps.on .wpn{fill:#fff}
+#wheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:3;cursor:pointer}
+#wheelPop .wpct{text-anchor:middle;font-size:18px;font-weight:800;fill:#fff;cursor:pointer}
+#wheelPop .wpfoot{font-size:12px;color:#9a8c7a;padding:2px 0 4px;cursor:pointer}
+/* 🧭 성경 더보기 미니 원형 팝업: 오른쪽 아래 코너에 콤팩트(~1/6 크기)하게 표시 */
+#bWheelPop{position:fixed;inset:0;z-index:300;background:rgba(20,20,30,.0);display:flex;align-items:flex-end;justify-content:flex-end;padding:0 12px calc(68px + var(--badge,0px) + env(safe-area-inset-bottom)) 12px;transition:background .16s}
+#bWheelPop.on{background:rgba(20,20,30,.18)}
+#bWheelPop .wpbox{width:176px;height:176px;border-radius:50%;background:#fffdf8;box-shadow:0 8px 26px rgba(0,0,0,.24),0 0 0 1.5px rgba(138,79,36,.16);padding:4px;box-sizing:border-box;transform:scale(.82) translateY(10px);transform-origin:bottom right;opacity:0;transition:transform .16s,opacity .16s;position:relative}
+#bWheelPop.on .wpbox{transform:none;opacity:1}
+#bWheelPop .wpwheel{position:relative;width:100%;height:100%}
+#bWheelPop .wppie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#bWheelPop .wps{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bWheelPop .wps path{fill:color-mix(in srgb,var(--c) 15%,#fff);stroke:#fffdf8;stroke-width:3;transition:fill .15s}
+#bWheelPop .wps:hover path,#bWheelPop .wps:active path{fill:color-mix(in srgb,var(--c) 28%,#fff)}
+#bWheelPop .wps.on path{fill:var(--c)}
+#bWheelPop .wps text{text-anchor:middle;pointer-events:none}
+#bWheelPop .wpe{font-size:22px}
+#bWheelPop .wpn{font-size:13px;font-weight:800;fill:var(--c);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#bWheelPop .wpcnt{font-size:9.5px;font-weight:700;fill:#7a6f62;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+#bWheelPop .wps.on .wpn,#bWheelPop .wps.on .wpcnt{fill:#fff}
+#bWheelPop .wpc{fill:#c9962e;stroke:#fffdf8;stroke-width:2.5;cursor:pointer}
+#bWheelPop .wpct{text-anchor:middle;font-size:13.5px;font-weight:800;fill:#fff;cursor:pointer}
 #appNote .mncard .mnmon{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 6px}
 #appNote .mncard .mnmon b{font-size:17px;min-width:120px;text-align:center}
 #appNote .mnsum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
@@ -1744,6 +1761,8 @@ html.dark #appNote #recPop .rpbox,html.dark #instAsk .ia{background:#1b2028;colo
 html.dark #instAsk p{color:#a8b0be}
 html.dark #instAsk .s{background:#272e3a;color:#c9d8ec}
 html.dark #wheelPop .wpbox,html.dark #bWheelPop .wpbox{background:#1d222b;color:#e9e7e2}
+html.dark #bWheelPop .wpbox{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 1.5px rgba(255,255,255,.14)}
+html.dark #bWheelPop .wpc{stroke:#1d222b}
 html.dark #wheelPop .wptit,html.dark #bWheelPop .wptit{color:#e8c584}
 html.dark #wheelPop .wpsub,html.dark #wheelPop .wpfoot,html.dark #bWheelPop .wpsub,html.dark #bWheelPop .wpfoot{color:#9ca4b3}
 html.dark #wheelPop .wps path,html.dark #bWheelPop .wps path{fill:color-mix(in srgb,var(--c) 24%,#1d222b);stroke:#1d222b}
@@ -2708,7 +2727,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.262',
+  version:'2.3.263',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -10458,14 +10477,12 @@ function bWheelPop(){
     {k:'maps',  ic:'🗺️', name:en?'Maps':'지도', sub:mn?(en?`${mn}`:`${mn}권`):(en?'Add':'추가'), color:'#2f6db5', on:false}
   ];
   o=document.createElement('div'); o.id='bWheelPop'; o.setAttribute('data-noi18n','');
-  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Bible Tools':'성경 더보기'}"><button class="wpgp" data-bw="manage" aria-label="${en?'Manage maps & books':'지도 · 도서 관리'}">📥<b>${en?'Manage':'관리'}</b></button><div class="wptit">${en?'Bible Tools':'성경 더보기'}</div><div class="wpsub">${en?'Plan · Hymns · Maps · Books':'읽기표 · 찬송가 · 지도 · 도서'}</div>
-    <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wppie">${items.map((it,i)=>{
-      const a0=-135+90*i, a1=a0+90, m=(a0+45)*Math.PI/180, tx=(88*Math.cos(m)).toFixed(1), ty=(88*Math.sin(m)).toFixed(1);
-      const ey=(+ty-(it.sub?11:5)).toFixed(1), ny=(+ty+(it.sub?14:20)).toFixed(1), sy=(+ty+31).toFixed(1);
-      return `<g class="wps${it.on?' on':''}" data-bw="${it.k}" style="--c:${it.color}" role="button" tabindex="0" aria-label="${esc(it.name)}"><path d="${BW_PIE(26,146,a0,a1)}"/><text x="${tx}" y="${ey}" class="wpe">${it.ic}</text><text x="${tx}" y="${ny}" class="wpn">${esc(it.name)}</text>${it.sub?`<text x="${tx}" y="${sy}" class="wpcnt">${esc(it.sub)}</text>`:''}</g>`;
+  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Bible Tools':'성경 더보기'}"><div class="wpwheel"><svg viewBox="-100 -100 200 200" class="wppie">${items.map((it,i)=>{
+      const a0=-135+90*i, a1=a0+90, m=(a0+45)*Math.PI/180, tx=(60*Math.cos(m)).toFixed(1), ty=(60*Math.sin(m)).toFixed(1);
+      const ey=(+ty-(it.sub?6:2)).toFixed(1), ny=(+ty+(it.sub?11:15)).toFixed(1), sy=(+ty+23).toFixed(1);
+      return `<g class="wps${it.on?' on':''}" data-bw="${it.k}" style="--c:${it.color}" role="button" tabindex="0" aria-label="${esc(it.name)}"><path d="${BW_PIE(20,96,a0,a1)}"/><text x="${tx}" y="${ey}" class="wpe">${it.ic}</text><text x="${tx}" y="${ny}" class="wpn">${esc(it.name)}</text>${it.sub?`<text x="${tx}" y="${sy}" class="wpcnt">${esc(it.sub)}</text>`:''}</g>`;
     }).join('')}
-      <circle r="20" class="wpc" data-bwclose role="button" tabindex="0" aria-label="${en?'Close':'닫기'}"/><text y="6" class="wpct" data-bwclose aria-hidden="true">✕</text></svg></div>
-    <div class="wpfoot">${en?'Tap center ✕ or outside to close':'가운데 ✕ 작은 원이나 바깥을 누르면 닫혀요'}</div></div>`;
+      <circle r="16" class="wpc" data-bwclose role="button" tabindex="0" aria-label="${en?'Close':'닫기'}"/><text y="5" class="wpct" data-bwclose aria-hidden="true">✕</text></svg></div></div>`;
   document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
   const go=k=>{
     if(k==='vPlan'){ bWheelRun(()=>showTab('vPlan')); return; }

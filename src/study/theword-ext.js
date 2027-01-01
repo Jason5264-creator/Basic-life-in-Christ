@@ -461,14 +461,12 @@ function bWheelPop(){
     {k:'maps',  ic:'🗺️', name:en?'Maps':'지도', sub:mn?(en?`${mn}`:`${mn}권`):(en?'Add':'추가'), color:'#2f6db5', on:false}
   ];
   o=document.createElement('div'); o.id='bWheelPop'; o.setAttribute('data-noi18n','');
-  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Bible Tools':'성경 더보기'}"><button class="wpgp" data-bw="manage" aria-label="${en?'Manage maps & books':'지도 · 도서 관리'}">📥<b>${en?'Manage':'관리'}</b></button><div class="wptit">${en?'Bible Tools':'성경 더보기'}</div><div class="wpsub">${en?'Plan · Hymns · Maps · Books':'읽기표 · 찬송가 · 지도 · 도서'}</div>
-    <div class="wpwheel"><svg viewBox="-150 -150 300 300" class="wppie">${items.map((it,i)=>{
-      const a0=-135+90*i, a1=a0+90, m=(a0+45)*Math.PI/180, tx=(88*Math.cos(m)).toFixed(1), ty=(88*Math.sin(m)).toFixed(1);
-      const ey=(+ty-(it.sub?11:5)).toFixed(1), ny=(+ty+(it.sub?14:20)).toFixed(1), sy=(+ty+31).toFixed(1);
-      return `<g class="wps${it.on?' on':''}" data-bw="${it.k}" style="--c:${it.color}" role="button" tabindex="0" aria-label="${esc(it.name)}"><path d="${BW_PIE(26,146,a0,a1)}"/><text x="${tx}" y="${ey}" class="wpe">${it.ic}</text><text x="${tx}" y="${ny}" class="wpn">${esc(it.name)}</text>${it.sub?`<text x="${tx}" y="${sy}" class="wpcnt">${esc(it.sub)}</text>`:''}</g>`;
+  o.innerHTML=`<div class="wpbox" role="dialog" aria-label="${en?'Bible Tools':'성경 더보기'}"><div class="wpwheel"><svg viewBox="-100 -100 200 200" class="wppie">${items.map((it,i)=>{
+      const a0=-135+90*i, a1=a0+90, m=(a0+45)*Math.PI/180, tx=(60*Math.cos(m)).toFixed(1), ty=(60*Math.sin(m)).toFixed(1);
+      const ey=(+ty-(it.sub?6:2)).toFixed(1), ny=(+ty+(it.sub?11:15)).toFixed(1), sy=(+ty+23).toFixed(1);
+      return `<g class="wps${it.on?' on':''}" data-bw="${it.k}" style="--c:${it.color}" role="button" tabindex="0" aria-label="${esc(it.name)}"><path d="${BW_PIE(20,96,a0,a1)}"/><text x="${tx}" y="${ey}" class="wpe">${it.ic}</text><text x="${tx}" y="${ny}" class="wpn">${esc(it.name)}</text>${it.sub?`<text x="${tx}" y="${sy}" class="wpcnt">${esc(it.sub)}</text>`:''}</g>`;
     }).join('')}
-      <circle r="20" class="wpc" data-bwclose role="button" tabindex="0" aria-label="${en?'Close':'닫기'}"/><text y="6" class="wpct" data-bwclose aria-hidden="true">✕</text></svg></div>
-    <div class="wpfoot">${en?'Tap center ✕ or outside to close':'가운데 ✕ 작은 원이나 바깥을 누르면 닫혀요'}</div></div>`;
+      <circle r="16" class="wpc" data-bwclose role="button" tabindex="0" aria-label="${en?'Close':'닫기'}"/><text y="5" class="wpct" data-bwclose aria-hidden="true">✕</text></svg></div></div>`;
   document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
   const go=k=>{
     if(k==='vPlan'){ bWheelRun(()=>showTab('vPlan')); return; }
