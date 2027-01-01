@@ -14,7 +14,7 @@ function htmlToText(t){ t=String(t||'');
   t=t.replace(/<a\s[^>]*href\s*=\s*["']?(?:B:(\d+)\s+(\d+):(\d+)(?:-(\d+))?|#b(\d+)\.(\d+)\.(\d+)(?:-(\d+))?)[^>]*>([\s\S]*?)<\/a>/gi,(m,mb,mc,mv,mz,sb,sc,sv,sz,lab)=>{
     const L=lab.replace(/<[^>]*>/g,''); if(mb!=null){ const b=MYB_IDX.get(+mb); return b===undefined?L:VRM(b,+mc,+mv,+mz||0,L); } return VRM(+sb-1,+sc,+sv,+sz||0,L); });
   t=t.replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/tr)\s*\/?>/gi,'\n').replace(/<\s*li[^>]*>/gi,'• ').replace(/<[^>]*>/g,'');
-  return deEnt(t).replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+  return deEnt(t).replace(/\r\n?/g,'\n').replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
 function rtfGroupEnd(t,i){ let d=0; for(;i<t.length;i++){ const ch=t[i]; if(ch==='\\'){ i++; continue; } if(ch==='{') d++; else if(ch==='}'){ d--; if(!d) return i; } } return t.length-1; }
 /* 옛 방식(ANSI) 글자: 한국어(CP949) 바이트이면 한국어로, 아니면 원래 코드페이지로 */
 function ansiText(b,dec,kor,latin){ if(!b.length) return '';
@@ -257,9 +257,9 @@ function closeVrNow(){ $('#vrPop').classList.add('hidden'); }
 window.addEventListener('popstate',()=>{ if(!$('#vrPop').classList.contains('hidden')&&!(history.state&&history.state.vrp)) closeVrNow(); });
 $('#vrPop').addEventListener('click',e=>{
   if(e.target===$('#vrPop')||e.target.closest('[data-vrx]')){ if(history.state&&history.state.vrp) history.back(); else closeVrNow(); return; }
-  if(e.target.closest('[data-vrgo]')&&VR){ const {b,c,v}=VR, mh=!$('#mhPick').classList.contains('hidden'); let n=0;
-    if(history.state&&history.state.vrp) n++; if(mh) n++; if(SEL) n++;
-    closeVrNow(); closeMhNow(); if(n) history.go(-n); setTimeout(()=>{ if(SEL) selEnd(); openChapter(b,c,v||undefined); },n?200:0); }
+  if(e.target.closest('[data-vrgo]')&&VR){ const {b,c,v}=VR, mh=!$('#mhPick').classList.contains('hidden'), tw=(!$('#mapView')?.classList.contains('hidden'))||(!$('#gbkView')?.classList.contains('hidden')); let n=0;
+    if(history.state&&history.state.vrp) n++; if(mh) n++; if(tw) n++; if(SEL) n++;
+    closeVrNow(); closeMhNow(); if(typeof twCloseAll==='function') twCloseAll(); if(n) history.go(-n); setTimeout(()=>{ if(SEL) selEnd(); openChapter(b,c,v||undefined); },n?200:0); }
 });
 /* 팝업 맨 위(고정 줄)에서 주석 책을 바로 골라요 */
 function cmtTabs(){ return ''; }

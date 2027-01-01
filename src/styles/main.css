@@ -1832,4 +1832,45 @@ html.dark #appNote #medAiPop .maiqb textarea,html.dark #appNote #medAiPop .maiqr
 html.dark #appNote #medAiPop .maipre button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 html.dark #appNote #medAiPop .mair .aiic{background:color-mix(in srgb,var(--dkac) 18%,#1b2028)}
 
+/* ===== v2.3.260 theWord 성경 지도 · 도해 & 도서 뷰어 ===== */
+#appBible .twpills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#appBible .twpills button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
+#appBible .twpills button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible .twq{width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit;font-size:14.5px;margin:0 0 10px}
+#appBible .twsug{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));margin:0 0 10px}
+#appBible .twsugt{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:6px}
+#appBible .twchips{display:flex;flex-wrap:wrap;gap:6px}
+#appBible .twchips button{border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}
+#appBible .twfol{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:8px;overflow:hidden}
+#appBible .twfol summary{padding:11px 12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+#appBible .twfol summary small{font-weight:500;color:var(--muted)}
+#appBible .twfol>.twlist{border-top:1px solid var(--line);padding:4px 6px 6px}
+#appBible .twlist{display:flex;flex-direction:column;gap:4px}
+#appBible .twlist>button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:14.5px}
+#appBible .twlist>button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBible .twlist>button i{font-style:normal;color:var(--muted);font-size:17px}
+#appBible .twlist>button:active{opacity:.75}
+#appBible .twbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#appBible .twbar b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBible .twback{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;flex:none}
+#appBible .twnav{display:flex;gap:4px;flex:none}
+#appBible .twnav button{width:32px;height:32px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;font-size:18px;line-height:1}
+#appBible .twnav button:disabled{opacity:.35}
+#appBible .twzrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+#appBible .twzrow button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:5px 11px;font-size:13.5px;font-weight:700}
+#appBible .twzrow span{font-size:13px;font-weight:700;min-width:48px;text-align:center;color:var(--muted)}
+#appBible .twimgwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#111;max-height:62vh;text-align:center;-webkit-overflow-scrolling:touch}
+#appBible .twimgwrap img{display:block;margin:0 auto;height:auto;max-width:none;cursor:zoom-in}
+#appBible .twcap{margin-top:10px}
+#appBible .twart{font-size:15.5px;line-height:1.75;color:var(--ink);padding:2px 2px 16px}
+#appBible .twart p{margin:0 0 12px}
+#appBible #vrPop{z-index:55}
+#appBible #mapViewTitle,#appBible #gbkViewTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appNote .twlibrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#appNote .twlibrow button{flex:1;min-width:130px}
+html.dark #appBible .twpills button,html.dark #appBible .twq,html.dark #appBible .twfol,html.dark #appBible .twlist>button,html.dark #appBible .twback,html.dark #appBible .twnav button,html.dark #appBible .twzrow button,html.dark #appBible .twchips button{background:#23211d;border-color:var(--line);color:var(--ink)}
+html.dark #appBible .twpills button.on{background:var(--accent);border-color:var(--accent);color:#181511}
+html.dark #appBible .twsug{background:rgba(224,164,98,.11);border-color:rgba(224,164,98,.32)}
+
+
 

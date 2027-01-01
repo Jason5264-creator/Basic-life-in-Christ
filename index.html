@@ -1847,6 +1847,46 @@ html.dark #appNote #medAiPop .mainote,html.dark #appNote #medAiPop .maiq,html.da
 html.dark #appNote #medAiPop .maiqb textarea,html.dark #appNote #medAiPop .maiqrs,html.dark #appNote #medAiPop .maipre button{background:#181d25;border-color:#343c4b;color:#e9e7e2}
 html.dark #appNote #medAiPop .maipre button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 html.dark #appNote #medAiPop .mair .aiic{background:color-mix(in srgb,var(--dkac) 18%,#1b2028)}
+
+/* ===== v2.3.260 theWord 성경 지도 · 도해 & 도서 뷰어 ===== */
+#appBible .twpills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#appBible .twpills button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
+#appBible .twpills button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible .twq{width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit;font-size:14.5px;margin:0 0 10px}
+#appBible .twsug{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));margin:0 0 10px}
+#appBible .twsugt{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:6px}
+#appBible .twchips{display:flex;flex-wrap:wrap;gap:6px}
+#appBible .twchips button{border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}
+#appBible .twfol{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:8px;overflow:hidden}
+#appBible .twfol summary{padding:11px 12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+#appBible .twfol summary small{font-weight:500;color:var(--muted)}
+#appBible .twfol>.twlist{border-top:1px solid var(--line);padding:4px 6px 6px}
+#appBible .twlist{display:flex;flex-direction:column;gap:4px}
+#appBible .twlist>button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:14.5px}
+#appBible .twlist>button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBible .twlist>button i{font-style:normal;color:var(--muted);font-size:17px}
+#appBible .twlist>button:active{opacity:.75}
+#appBible .twbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#appBible .twbar b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBible .twback{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;flex:none}
+#appBible .twnav{display:flex;gap:4px;flex:none}
+#appBible .twnav button{width:32px;height:32px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;font-size:18px;line-height:1}
+#appBible .twnav button:disabled{opacity:.35}
+#appBible .twzrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+#appBible .twzrow button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:5px 11px;font-size:13.5px;font-weight:700}
+#appBible .twzrow span{font-size:13px;font-weight:700;min-width:48px;text-align:center;color:var(--muted)}
+#appBible .twimgwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#111;max-height:62vh;text-align:center;-webkit-overflow-scrolling:touch}
+#appBible .twimgwrap img{display:block;margin:0 auto;height:auto;max-width:none;cursor:zoom-in}
+#appBible .twcap{margin-top:10px}
+#appBible .twart{font-size:15.5px;line-height:1.75;color:var(--ink);padding:2px 2px 16px}
+#appBible .twart p{margin:0 0 12px}
+#appBible #vrPop{z-index:55}
+#appBible #mapViewTitle,#appBible #gbkViewTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appNote .twlibrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#appNote .twlibrow button{flex:1;min-width:130px}
+html.dark #appBible .twpills button,html.dark #appBible .twq,html.dark #appBible .twfol,html.dark #appBible .twlist>button,html.dark #appBible .twback,html.dark #appBible .twnav button,html.dark #appBible .twzrow button,html.dark #appBible .twchips button{background:#23211d;border-color:var(--line);color:var(--ink)}
+html.dark #appBible .twpills button.on{background:var(--accent);border-color:var(--accent);color:#181511}
+html.dark #appBible .twsug{background:rgba(224,164,98,.11);border-color:rgba(224,164,98,.32)}
 /* END generated src/styles/main.css */
 </style>
 </head>
@@ -2688,7 +2728,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.259',
+  version:'2.3.260',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -3403,6 +3443,8 @@ HUB.t = (s, kind) => {
     </div>
     <div class="card" id="cmtCard" data-noi18n></div>
     <div class="card" id="dicCard" data-noi18n></div>
+    <div class="card" id="mapCard" data-noi18n></div>
+    <div class="card" id="gbkCard" data-noi18n></div>
     <div class="card" id="wdCard" data-noi18n></div>
     <div class="card" id="hymCard" data-noi18n></div>
     <div class="card">
@@ -3480,6 +3522,8 @@ HUB.t = (s, kind) => {
 <div id="vrPop" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="vrTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-vrx>✕</button></div><div id="vrBody" style="overflow:auto;padding:4px 16px 18px"></div></div></div>
 <div id="orPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="orPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-orx>✕</button></div><div id="orPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="aiPick" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="aiPickTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-aix>✕</button></div><div id="aiPickBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
+<div id="mapView" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="mapViewTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-twmx>✕</button></div><div id="mapViewBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
+<div id="gbkView" class="modal hidden" data-noi18n><div class="sheet"><div class="sheethead"><b id="gbkViewTitle" style="flex:1;font-size:17px;align-self:center"></b><button class="x" data-twgx>✕</button></div><div id="gbkViewBody" style="overflow:auto;padding:6px 14px 18px"></div></div></div>
 <div id="prt" class="hidden" data-noi18n></div>
 <div id="recbar" class="hidden"><span class="dot"></span><span id="recLabel"></span><span id="recTime">0:00</span><button id="recStop">정지</button></div>
 
@@ -3822,6 +3866,10 @@ function libHTML(){
   ${order.map(k => sec(LIB[k].icon, LIB[k].name+' 묵상', range(k), LIB[k].items.map(libItem).join(''), cur && cur.key===k, cur && cur.key===k)).join('')}
   ${sec('🎙️','교회사의 명설교','',LIB_SERMONS.map(libItem).join(''))}
   ${sec('📖','신앙 고전','',LIB_BOOKS.map(libItem).join(''))}
+  ${(()=>{ const tw=HUB.bible&&HUB.bible.twStats?HUB.bible.twStats():{maps:[],books:[]}; const en=HUB.en;
+    return `<div class="card mt" data-noi18n><div class="small" style="font-weight:800">🗺️ ${en?'My theWord maps · books':'내 성경 지도 · theWord 도서'}</div>
+      <div class="small mut" style="margin-top:2px">${tw.maps.length||tw.books.length?(en?`Maps ${tw.maps.length} · Books ${tw.books.length} (offline on this phone)`:`지도 ${tw.maps.length}개 · 도서 ${tw.books.length}개 (이 폰에 오프라인 저장)`):(en?'Import .map.twm (maps/tabernacle) or .gbk.twm (books) in Bible › Settings.':'성경 › ⚙︎ 설정에서 theWord 지도(.map.twm) · 도서(.gbk.twm)를 넣으면 여기서 바로 열 수 있어요.')}</div>
+      <div class="twlibrow">${tw.maps.length?`<button class="btn" data-a="twmaps">🗺️ ${en?'Open maps':'성경 지도 열기'}</button>`:''}${tw.books.length?`<button class="btn" data-a="twbooks">📚 ${en?'Open books':'내 도서 열기'}</button>`:''}<button class="btn" data-a="twset">📥 ${en?'Add / manage':'파일 넣기 · 관리'}</button></div></div>`; })()}
   ${HUB.en?'':'<p class="small mut" style="margin:14px 2px">원문 사이트가 열리면 크롬 ⋮ 메뉴 › <b>번역</b>을 누르면 한국어로 볼 수 있어요.</p>'}
   <button class="btn full mt homebtn" data-a="gohome">🏠 첫 화면으로</button>
   </div>`;
@@ -6569,6 +6617,9 @@ document.addEventListener('click', async e => {
     case 'gpshare': { const p=gpCur(gpAll()); if(!p) break; rpShowText(HUB.en?'Share OAT · TO plan':'OAT · TO 나눔 공유', gpShareText(p), null); break; }
     case 'dayshare': { const dd=v||S.date, txt=dayShareText(dd); rpShowText(HUB.en?'Daily sharing summary':'이날 나눔 공유', txt, null); break; }
     case 'stopt': await runStorageOptimize(t); break;
+    case 'twmaps': closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.openMaps(); }, 150); break;
+    case 'twbooks': closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.openBooks(); }, 150); break;
+    case 'twset': closeSheet(); setTimeout(()=>{ HUB.showApp('bible'); HUB.bible.openTwSettings(); }, 150); break;
   }
 });
 document.addEventListener('input', e => {
@@ -8376,7 +8427,7 @@ function htmlToText(t){ t=String(t||'');
   t=t.replace(/<a\s[^>]*href\s*=\s*["']?(?:B:(\d+)\s+(\d+):(\d+)(?:-(\d+))?|#b(\d+)\.(\d+)\.(\d+)(?:-(\d+))?)[^>]*>([\s\S]*?)<\/a>/gi,(m,mb,mc,mv,mz,sb,sc,sv,sz,lab)=>{
     const L=lab.replace(/<[^>]*>/g,''); if(mb!=null){ const b=MYB_IDX.get(+mb); return b===undefined?L:VRM(b,+mc,+mv,+mz||0,L); } return VRM(+sb-1,+sc,+sv,+sz||0,L); });
   t=t.replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/tr)\s*\/?>/gi,'\n').replace(/<\s*li[^>]*>/gi,'• ').replace(/<[^>]*>/g,'');
-  return deEnt(t).replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+  return deEnt(t).replace(/\r\n?/g,'\n').replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
 function rtfGroupEnd(t,i){ let d=0; for(;i<t.length;i++){ const ch=t[i]; if(ch==='\\'){ i++; continue; } if(ch==='{') d++; else if(ch==='}'){ d--; if(!d) return i; } } return t.length-1; }
 /* 옛 방식(ANSI) 글자: 한국어(CP949) 바이트이면 한국어로, 아니면 원래 코드페이지로 */
 function ansiText(b,dec,kor,latin){ if(!b.length) return '';
@@ -8619,9 +8670,9 @@ function closeVrNow(){ $('#vrPop').classList.add('hidden'); }
 window.addEventListener('popstate',()=>{ if(!$('#vrPop').classList.contains('hidden')&&!(history.state&&history.state.vrp)) closeVrNow(); });
 $('#vrPop').addEventListener('click',e=>{
   if(e.target===$('#vrPop')||e.target.closest('[data-vrx]')){ if(history.state&&history.state.vrp) history.back(); else closeVrNow(); return; }
-  if(e.target.closest('[data-vrgo]')&&VR){ const {b,c,v}=VR, mh=!$('#mhPick').classList.contains('hidden'); let n=0;
-    if(history.state&&history.state.vrp) n++; if(mh) n++; if(SEL) n++;
-    closeVrNow(); closeMhNow(); if(n) history.go(-n); setTimeout(()=>{ if(SEL) selEnd(); openChapter(b,c,v||undefined); },n?200:0); }
+  if(e.target.closest('[data-vrgo]')&&VR){ const {b,c,v}=VR, mh=!$('#mhPick').classList.contains('hidden'), tw=(!$('#mapView')?.classList.contains('hidden'))||(!$('#gbkView')?.classList.contains('hidden')); let n=0;
+    if(history.state&&history.state.vrp) n++; if(mh) n++; if(tw) n++; if(SEL) n++;
+    closeVrNow(); closeMhNow(); if(typeof twCloseAll==='function') twCloseAll(); if(n) history.go(-n); setTimeout(()=>{ if(SEL) selEnd(); openChapter(b,c,v||undefined); },n?200:0); }
 });
 /* 팝업 맨 위(고정 줄)에서 주석 책을 바로 골라요 */
 function cmtTabs(){ return ''; }
@@ -9939,6 +9990,512 @@ $('#aiPick').addEventListener('click',async e=>{
     : TT('AI가 열려요. 질문이 비어 있으면 붙여 넣어 주세요 (복사해 두었어요)','The AI opens. If the question is empty, paste it (it’s copied)'),5000);
 });
 // END generated src/study/ai.js
+// BEGIN generated src/study/theword-ext.js
+/* 🗺️ theWord 성경 지도 · 성막 도해 (.map.twm) & 📚 도서 · 설교 · 문답 (.gbk.twm)
+   가져온 모듈은 이 폰(IndexedDB)에만 저장되며 백업에는 들어가지 않아요. */
+const twMapList=()=>LS.get('mv-maps',[]);
+const twBookList=()=>LS.get('mv-books',[]);
+const TW_BIG_MB=80;
+const TW_CH=500;   // 도서 본문 청크 크기 (항목 500개 단위 저장)
+
+/* 현재 읽는 성경 책과 관련된 지도 키워드 (한국어 · 영어) */
+const TW_BOOK_KW={
+  0:'에덴|노아|아브라함|이삭|야곱|요셉|가나안|고대 근동|메소포타미아|eden|abraham|patriarch|canaan|genesis',
+  1:'출애굽|시내|광야|성막|번제단|물두멍|지성소|등대|떡상|향단|휘장|기둥|덮개|exodus|sinai|tabernacle|egypt',
+  2:'성막|번제단|물두멍|지성소|등대|떡상|향단|휘장|레위|tabernacle|leviticus',
+  3:'출애굽|광야|가데스|가나안|성막|wilderness|wanderings|numbers',
+  4:'가나안|광야|요단|모압|deuteronomy|canaan|jordan',
+  5:'여리고|여호수아|가나안|12 지파|정복|레위인|joshua|conquest|tribes|jericho',
+  6:'사사|기드온|삼손|에벤에셀|가나안|judges|gideon|samson',
+  7:'베들레헴|모압|유다|ruth|moab|bethlehem',
+  8:'사울|다윗|언약궤|에벤에셀|블레셋|saul|david|philist',
+  9:'다윗|예루살렘|왕국|david|jerusalem|kingdom',
+  10:'솔로몬|성전|분열|북이스라엘|남유다|엘리야|solomon|temple|divided|elijah',
+  11:'분열|북이스라엘|남유다|앗수르|바벨론|포로|엘리사|assyria|babylon|exile',
+  12:'다윗|성전|왕국|david|kingdom',
+  13:'솔로몬|성전|유다|바벨론|solomon|judah|babylon',
+  14:'바벨론|포로|귀환|페르시아|예루살렘|exile|return|persia|jerusalem',
+  15:'예루살렘|성벽|귀환|페르시아|jerusalem|nehemiah|persia',
+  16:'페르시아|바사|수산|persia|esther',
+  22:'유다|앗수르|바벨론|예루살렘|isaiah|assyria|babylon',
+  23:'유다|바벨론|예루살렘|애굽|jeremiah|babylon',
+  25:'바벨론|성전|포로|ezekiel|babylon',
+  26:'바벨론|페르시아|헬라|로마|제국|daniel|babylon|empire',
+  31:'니느웨|앗수르|욥바|다시스로|jonah|nineveh',
+  39:'갈릴리|예수|예루살렘|유대|베들레헴|나사렛|가버나움|팔레스타인|galilee|jesus|jerusalem|palestine',
+  40:'갈릴리|예수|예루살렘|데가볼리|가버나움|galilee|jesus|jerusalem',
+  41:'갈릴리|예수|예루살렘|유대|사마리아|베들레헴|galilee|jesus|jerusalem|samaria',
+  42:'갈릴리|예수|예루살렘|유대|사마리아|가나|베다니|galilee|jesus|jerusalem|cana',
+  43:'전도|바울|예루살렘|안디옥|소아시아|그리스|마게도냐|로마|여행|paul|mission|journey|acts|roman',
+  44:'로마|전도|바울|고린도|rome|paul|roman',
+  45:'고린도|그리스|바울|전도|corinth|greece|paul',
+  46:'고린도|그리스|바울|전도|corinth|greece|paul',
+  47:'갈라디아|소아시아|바울|전도|galatia|asia|paul',
+  48:'에베소|소아시아|바울|전도|ephesus|asia|paul',
+  49:'빌립보|마게도냐|바울|전도|philippi|macedonia|paul',
+  50:'골로새|소아시아|바울|colossae|asia',
+  51:'데살로니가|마게도냐|바울|thessalonica|macedonia',
+  52:'데살로니가|마게도냐|바울|thessalonica|macedonia',
+  53:'에베소|바울|ephesus',
+  54:'로마|바울|rome',
+  55:'그레데|바울|crete',
+  65:'소아시아|일곱 교회|밧모|에베소|서머나|버가모|두아디라|사데|빌라델비아|라오디게아|seven churches|patmos|revelation'
+};
+
+/* 바이트 배열 안의 부분 패턴 검색 */
+function twFindSeq(u, seq, from){
+  const n=seq.length, lim=u.length-n;
+  outer: for(let i=from||0;i<=lim;i++){
+    if(u[i]!==seq[0]) continue;
+    for(let j=1;j<n;j++) if(u[i+j]!==seq[j]) continue outer;
+    return i;
+  }
+  return -1;
+}
+function twFindLastSeq(u, seq, from){
+  const n=seq.length;
+  outer: for(let i=u.length-n;i>=(from||0);i--){
+    if(u[i]!==seq[0]) continue;
+    for(let j=1;j<n;j++) if(u[i+j]!==seq[j]) continue outer;
+    return i;
+  }
+  return -1;
+}
+function twHexBytes(hex){
+  const clean=hex.replace(/[^0-9a-fA-F]/g,''), len=clean.length>>1, out=new Uint8Array(len);
+  for(let i=0;i<len;i++) out[i]=parseInt(clean.slice(i*2,i*2+2),16);
+  return out;
+}
+/* theWord content BLOB에서 이미지(JPEG · PNG · GIF · BMP · RTF blip) + 부가 텍스트 추출 */
+function twExtractContent(raw){
+  if(raw==null) return {blob:null,mime:'',text:''};
+  let u=raw instanceof Uint8Array?raw:typeof raw==='string'?new TextEncoder().encode(raw):new Uint8Array(raw);
+  if(!u.length) return {blob:null,mime:'',text:''};
+  const unz=(b,f)=>{ if(!FF) return null; try{ const o=FF[f](b); return o&&o.length?o:null; }catch(e){ return null; } };
+  if(u[0]===0x78&&(u[0]*256+u[1])%31===0){ const o=unz(u,'unzlibSync'); if(o) u=o; }
+  else if(u[0]===0x1F&&u[1]===0x8B){ const o=unz(u,'gunzipSync'); if(o) u=o; }
+  else if(u.length>=8&&u[0]!==0x2D&&u[0]!==0x7B&&u[0]!==0x3C&&u[0]!==0xFF&&u[0]!==0x89){
+    const o=unz(u,'inflateSync'); if(o&&o.length>=u.length*0.8) u=o;
+  }
+  let imgBytes=null, mime='';
+  // 1) Raw binary JPEG inside RVF or standalone
+  const j0=twFindSeq(u,[0xFF,0xD8,0xFF],0);
+  if(j0>=0){
+    const j1=twFindLastSeq(u,[0xFF,0xD9],j0+3);
+    if(j1>j0+20){ imgBytes=u.slice(j0,j1+2); mime='image/jpeg'; }
+  }
+  // 2) Raw binary PNG
+  if(!imgBytes){
+    const p0=twFindSeq(u,[0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A],0);
+    if(p0>=0){
+      const p1=twFindSeq(u,[0x49,0x45,0x4E,0x44,0xAE,0x42,0x60,0x82],p0+8);
+      if(p1>p0){ imgBytes=u.slice(p0,p1+8); mime='image/png'; }
+    }
+  }
+  // 3) Raw binary GIF
+  if(!imgBytes){
+    const g0=twFindSeq(u,[0x47,0x49,0x46,0x38],0);
+    if(g0>=0 && u.length-g0>30){ imgBytes=u.slice(g0); mime='image/gif'; }
+  }
+  // 4) RVF TBitmap -> BM header
+  if(!imgBytes){
+    const tb=twFindSeq(u,[0x54,0x42,0x69,0x74,0x6D,0x61,0x70],0);
+    if(tb>=0){
+      const bm=twFindSeq(u,[0x42,0x4D],tb+7);
+      if(bm>=0 && bm+6<u.length){
+        const sz=u[bm+2]|(u[bm+3]<<8)|(u[bm+4]<<16)|(u[bm+5]<<24);
+        if(sz>50 && bm+sz<=u.length+4){ imgBytes=u.slice(bm,Math.min(u.length,bm+sz)); mime='image/bmp'; }
+      }
+    }
+  }
+  // 5) RTF hex \jpegblip / \pngblip
+  const head=new TextDecoder('latin1').decode(u.subarray(0,96));
+  if(!imgBytes && /\\rtf|\\pict/i.test(head)){
+    const s=new TextDecoder('latin1').decode(u);
+    const m=s.match(/\\(jpegblip|pngblip)[^{}]*?([0-9a-fA-F\r\n]{64,})\}/);
+    if(m){ imgBytes=twHexBytes(m[2]); mime=m[1].toLowerCase()==='pngblip'?'image/png':'image/jpeg'; }
+  }
+  // 텍스트(설명) 추출
+  let text='';
+  try{
+    if(/^-8 \d+ \d+\r\n|rvsDyna|RVStyle/.test(head)) text=rvfToText(u);
+    else if(/^\s*\{\\rtf/i.test(head)) text=rtfToText(new TextDecoder('latin1').decode(u));
+    else if(!imgBytes){ const bt=blobText(u,1); text=bt&&typeof bt==='object'?(bt.rvf||''):rtfToText(bt); }
+  }catch(e){}
+  const blob=imgBytes&&imgBytes.length?new Blob([imgBytes],{type:mime}):null;
+  return {blob, mime, text:String(text||'').trim()};
+}
+
+function twProg(sel, msg, kind){
+  if(msg) toast(msg, kind==='err'?9000:6000);
+  const el=$(sel); if(el){ el.textContent=msg||''; el.className='note cmtstat'+(kind?' '+kind:''); el.hidden=!msg; }
+}
+
+/* ===== 🗺️ 성경 지도 · 성막 도해 (.map.twm) ===== */
+async function twMapImport(file){
+  const mb=file.size/1048576;
+  if(mb>TW_BIG_MB && !confirm(TT(`파일 크기가 ${mb.toFixed(0)}MB로 커서 모바일 브라우저에서 메모리가 부족할 수 있어요. 계속 가져올까요?`,`This file is ${mb.toFixed(0)} MB and may run low on memory in a mobile browser. Continue importing?`))) return;
+  twProg('#mapStat', TT(`지도 파일을 읽는 중… (${file.name}, ${mb.toFixed(1)}MB)`,`Reading map module… (${file.name}, ${mb.toFixed(1)} MB)`));
+  try{
+    let name=file.name, buf;
+    try{ buf=await file.arrayBuffer(); }catch(e){ throw new Error(TT('폰에서 파일을 열지 못했어요. 다운로드 폴더에 저장한 뒤 다시 골라 주세요.','Couldn’t open the file. Save it to Downloads first and try again.')); }
+    let u=new Uint8Array(buf.slice(0,4));
+    if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; u=new Uint8Array(buf.slice(0,4)); }
+    if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); name=name.replace(/\.gz$/i,''); }
+    if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('theWord 지도 파일(.map.twm)이 아니거나 잠긴 파일이에요.','Not a theWord map module (.map.twm), or it is locked.'));
+    const SQL=await loadSql(); await loadFflate();
+    let db;
+    try{ db=new SQL.Database(new Uint8Array(buf)); db.exec('SELECT 1 FROM sqlite_master LIMIT 1'); }
+    catch(e){ throw new Error(TT('잠긴(암호화된) 모듈이라 읽을 수 없어요.','This module is locked (encrypted) and can’t be read.')); }
+    let toc=[], items=[], title='', imgN=0;
+    try{
+      const q=sql=>{ try{ const r=db.exec(sql); return r[0]?r[0].values:[]; }catch(e){ return []; } };
+      const tabs=q("SELECT name FROM sqlite_master WHERE type='table'").map(r=>String(r[0]));
+      const has=n=>tabs.find(t=>t.toLowerCase()===n);
+      if(!has('topics')||!has('content')) throw new Error(TT('theWord 지도·도해(.map.twm) 구조를 찾지 못했어요.','No topics/content tables found. Please choose a .map.twm file.'));
+      if(has('config')){ const cf=Object.fromEntries(q('SELECT name,value FROM config').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=cf['title']||cf['short.title']||''; }
+      const tc=sqlCols(db,has('topics')).map(x=>x.toLowerCase()), cc=sqlCols(db,has('content')).map(x=>x.toLowerCase());
+      const subj=tc.includes('subject')?'subject':tc.includes('title')?'title':tc[1];
+      const pidC=tc.includes('pid')?'pid':'0', ordC=tc.includes('rel_order')?'rel_order':'id';
+      const hasImg=new Set();
+      let k=0;
+      for(const [tid,d,d2] of q(`SELECT topic_id,${cc.includes('data')?'CAST(data AS BLOB)':'NULL'},${cc.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){
+        if(++k%25===0){ twProg('#mapStat', TT(`지도를 꺼내는 중… ${k}개`,`Extracting maps… ${k}`)); await new Promise(r=>setTimeout(r)); }
+        const ex=twExtractContent(d&&d.length?d:d2);
+        if(ex.blob||ex.text){ items.push([+tid,ex]); if(ex.blob){ hasImg.add(+tid); imgN++; } }
+      }
+      for(const [tid,pid,s] of q(`SELECT id,${pidC},"${subj}" FROM topics ORDER BY ${pidC},${ordC},id`)){
+        const label=String(s||'').trim(); if(!label) continue;
+        toc.push({id:+tid, pid:+pid||0, s:label, img:hasImg.has(+tid)?1:0});
+      }
+    } finally { db.close(); }
+    if(!imgN && !items.length) throw new Error(TT('이 파일에서 지도 이미지나 내용을 찾지 못했어요. 잠긴 모듈인지 확인해 주세요.','No map images or content found. Check if the module is locked.'));
+    const id='m'+Date.now().toString(36);
+    const nm=tidy(String(title||'')).slice(0,60)||name.replace(/\.(map\.twm|twm|zip|gz)$/i,'');
+    await idbSet('twmap:toc:'+id, toc);
+    for(let i=0;i<items.length;i++){
+      const [tid,ex]=items[i];
+      await idbSet(`twmap:item:${id}:${tid}`, ex);
+    }
+    const L=twMapList(); L.push({id, name:nm, n:toc.length, imgs:imgN, tids:items.map(x=>x[0])});
+    LS.set('mv-maps', L);
+    twMapCard();
+    twProg('#mapStat', TT(`✅ 지도를 넣었어요: ${nm} (그림 ${imgN.toLocaleString()}장)`,`✅ Map module added: ${nm} (${imgN.toLocaleString()} images)`),'ok');
+  }catch(e){ twProg('#mapStat', '⚠️ '+TT('넣지 못했어요: ','Import failed: ')+(e&&e.message||e),'err'); }
+}
+
+function twMapCard(){
+  const el=$('#mapCard'); if(!el) return;
+  const L=twMapList();
+  el.innerHTML=`<h3>🗺️ ${TT('내 성경 지도 · 도해','My Bible maps · atlases')}</h3>
+    ${L.map(x=>`<div class="cmtrow"><span>${esc(x.name)}<small>theWord · ${TT(`그림 ${x.imgs.toLocaleString()}장`,`${x.imgs.toLocaleString()} images`)}</small></span><button data-twmapopen="${x.id}">${TT('열기','Open')}</button><button data-twmapdel="${x.id}" aria-label="${TT('지우기','Delete')}">✕</button></div>`).join('')}
+    ${L.length?`<button class="big" style="margin-top:8px" data-twmapopen="">🗺️ ${TT('지도 · 도해 보기','Open maps & atlases')}</button>`:''}
+    <label class="big ghost" style="cursor:pointer;margin-top:8px;display:block;text-align:center">📥 ${TT('지도 · 성막 파일 넣기 (.map.twm)','Add a map / atlas file (.map.twm)')}<input type="file" id="mapFile" multiple hidden></label>
+    <p id="mapStat" class="note cmtstat" hidden></p>
+    <p class="note">${TT('theWord 지도 · 성막 도해 모듈(<b>.map.twm</b> · .zip)을 넣으면 오프라인에서 확대해 보고, 지금 읽는 성경 책과 관련된 지도를 바로 찾아 볼 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요.','Add unlocked theWord map/atlas modules (<b>.map.twm</b> or .zip) to browse and zoom offline, with automatic suggestions for the book you are reading. Stored on this phone only, not in backups.')}</p>`;
+  $('#mapFile').onchange=async e=>{ const fs=[...e.target.files]; e.target.value=''; for(const f of fs) await twMapImport(f); };
+}
+
+/* 🗺️ 지도 뷰어 모달 */
+const TWM={open:false, mid:null, toc:[], q:'', tid:null, url:null, zoom:1, seq:[]};
+function twMapRevoke(){ if(TWM.url){ URL.revokeObjectURL(TWM.url); TWM.url=null; } }
+function twMapCloseNow(){ twMapRevoke(); TWM.open=false; const m=$('#mapView'); if(m) m.classList.add('hidden'); }
+function twMapClose(){ if(history.state&&history.state.vmap) history.back(); else twMapCloseNow(); }
+async function twOpenMaps(mid){
+  const L=twMapList();
+  if(!L.length){ toast(TT('먼저 ⚙︎ 설정 › 🗺️ 내 성경 지도에서 .map.twm 파일을 넣어 주세요','Add a .map.twm file in ⚙︎ Settings › 🗺️ My Bible maps first')); return; }
+  TWM.open=true; TWM.q=''; TWM.tid=null; TWM.zoom=1;
+  TWM.mid=mid&&L.some(x=>x.id===mid)?mid:L[0].id;
+  $('#mapView').classList.remove('hidden');
+  history.pushState({vmap:1},'');
+  await twMapLoadMod(TWM.mid);
+}
+async function twMapLoadMod(mid){
+  TWM.mid=mid; TWM.tid=null; TWM.zoom=1; twMapRevoke();
+  TWM.toc=await idbGet('twmap:toc:'+mid).catch(()=>null)||[];
+  TWM.seq=TWM.toc.filter(x=>x.img).map(x=>x.id);
+  twMapRender();
+}
+function twMapMatchesBook(toc){
+  const kw=typeof st!=='undefined'&&st&&st.b!=null?TW_BOOK_KW[st.b]:'';
+  if(!kw) return [];
+  const re=new RegExp(kw,'i');
+  return toc.filter(x=>x.img && re.test(x.s)).slice(0,8);
+}
+function twMapRender(){
+  const L=twMapList(), en=HUB.en, cur=L.find(x=>x.id===TWM.mid)||L[0];
+  $('#mapViewTitle').textContent=`🗺️ ${cur?cur.name:(en?'Bible Maps':'성경 지도')}`;
+  const body=$('#mapViewBody');
+  const pills=L.length>1?`<div class="twpills">${L.map(x=>`<button class="${x.id===TWM.mid?'on':''}" data-twmmod="${x.id}">${esc(x.name)}</button>`).join('')}</div>`:'';
+  if(TWM.tid!=null){
+    const item=TWM.toc.find(x=>x.id===TWM.tid);
+    const ix=TWM.seq.indexOf(TWM.tid);
+    body.innerHTML=`<div class="twbar"><button class="twback" data-twmback>‹ ${en?'List':'목록'}</button><b>${esc(item?item.s:'')}</b>
+      <span class="twnav"><button data-twmstep="-1" ${ix>0?'':'disabled'}>‹</button><button data-twmstep="1" ${ix>=0&&ix<TWM.seq.length-1?'':'disabled'}>›</button></span></div>
+      <div class="twzrow"><button data-twmz="-0.4">−</button><span id="twZoomVal">${Math.round(TWM.zoom*100)}%</span><button data-twmz="0.4">+</button><button data-twmz="0">${en?'Fit':'맞춤'}</button></div>
+      <div id="twImgWrap" class="twimgwrap"><p class="note">${en?'Loading map…':'지도를 불러오는 중…'}</p></div>
+      <div id="twImgTxt" class="twcap"></div>`;
+    twMapShowItem(TWM.mid, TWM.tid);
+    return;
+  }
+  const q=TWM.q.trim().toLowerCase();
+  const sug=!q?twMapMatchesBook(TWM.toc):[];
+  const bName=(typeof st!=='undefined'&&st&&BOOKS[st.b])?(en?BOOKS[st.b].eng:BOOKS[st.b].ko):'';
+  let listHtml='';
+  if(q){
+    const hits=TWM.toc.filter(x=>x.img && x.s.toLowerCase().includes(q));
+    listHtml=hits.length?`<div class="twlist">${hits.map(x=>`<button data-twmtid="${x.id}">🗺️ <span>${esc(x.s)}</span><i>›</i></button>`).join('')}</div>`
+      :`<p class="note">${en?'No matching maps found.':'찾는 지도가 없어요.'}</p>`;
+  } else {
+    const kids=new Map();
+    for(const t of TWM.toc){ const a=kids.get(t.pid)||[]; a.push(t); kids.set(t.pid,a); }
+    const roots=kids.get(0)||TWM.toc.filter(x=>!TWM.toc.some(y=>y.id===x.pid));
+    const renderNode=t=>{
+      const ch=kids.get(t.id)||[];
+      if(ch.length){
+        return `<details class="twfol" open><summary>${esc(t.s)} <small>(${ch.length})</small></summary><div class="twlist">${t.img?`<button data-twmtid="${t.id}">🗺️ <span>${esc(t.s)}</span><i>›</i></button>`:''}${ch.map(renderNode).join('')}</div></details>`;
+      }
+      return t.img?`<button data-twmtid="${t.id}">🗺️ <span>${esc(t.s)}</span><i>›</i></button>`:'';
+    };
+    const hasFolders=roots.some(r=>(kids.get(r.id)||[]).length>0);
+    listHtml=hasFolders?roots.map(renderNode).join(''):`<div class="twlist">${roots.map(renderNode).join('')}</div>`;
+  }
+  body.innerHTML=`${pills}
+    <input id="twMapQ" class="twq" type="search" value="${esc(TWM.q)}" placeholder="${en?'Search maps (e.g. Exodus, Paul, Temple)':'지명 · 주제 찾기 (예: 출애굽, 바울, 번제단)'}">
+    ${sug.length?`<div class="twsug"><div class="twsugt">📍 ${en?`Related to ${bName}`:`지금 읽는 ${bName} 관련 지도`}</div><div class="twchips">${sug.map(x=>`<button data-twmtid="${x.id}">${esc(x.s)}</button>`).join('')}</div></div>`:''}
+    <div id="twMapList">${listHtml}</div>`;
+}
+async function twMapShowItem(mid, tid){
+  twMapRevoke();
+  const rec=await idbGet(`twmap:item:${mid}:${tid}`).catch(()=>null);
+  const wrap=$('#twImgWrap'), cap=$('#twImgTxt');
+  if(!wrap||TWM.tid!==tid||TWM.mid!==mid) return;
+  if(!rec||(!rec.blob&&!rec.text)){ wrap.innerHTML=`<p class="note">${TT('지도를 불러오지 못했어요.','Couldn’t load this map.')}</p>`; return; }
+  if(rec.blob){
+    TWM.url=URL.createObjectURL(rec.blob);
+    wrap.innerHTML=`<img id="twMapImg" src="${TWM.url}" alt="" style="width:${Math.round(TWM.zoom*100)}%">`;
+  } else wrap.innerHTML='';
+  if(cap) cap.innerHTML=rec.text?`<div class="mhs">${cmtHTML(rec.text).replace(/\n/g,'<br>')}</div>`:'';
+}
+function twMapApplyZoom(){
+  const img=$('#twMapImg'), lbl=$('#twZoomVal');
+  if(img) img.style.width=Math.round(TWM.zoom*100)+'%';
+  if(lbl) lbl.textContent=Math.round(TWM.zoom*100)+'%';
+}
+
+/* ===== 📚 theWord 일반 도서 · 설교 · 문답 (.gbk.twm) ===== */
+async function twBookImport(file){
+  const mb=file.size/1048576;
+  if(mb>TW_BIG_MB && !confirm(TT(`파일 크기가 ${mb.toFixed(0)}MB로 매우 커서 모바일 브라우저에서 메모리가 부족할 수 있어요. 계속 가져올까요?`,`This file is ${mb.toFixed(0)} MB and may exceed mobile browser memory limits. Continue importing?`))) return;
+  twProg('#gbkStat', TT(`도서 파일을 읽는 중… (${file.name}, ${mb.toFixed(1)}MB)`,`Reading book module… (${file.name}, ${mb.toFixed(1)} MB)`));
+  try{
+    let name=file.name, buf;
+    try{ buf=await file.arrayBuffer(); }catch(e){ throw new Error(TT('폰에서 파일을 열지 못했어요. 다운로드 폴더에 저장한 뒤 다시 골라 주세요.','Couldn’t open the file. Save it to Downloads first and try again.')); }
+    let u=new Uint8Array(buf.slice(0,4));
+    if(u[0]===0x50&&u[1]===0x4B){ const z=await unzipFirst(buf); name=z.name; buf=z.buf; u=new Uint8Array(buf.slice(0,4)); }
+    if(u[0]===0x1F&&u[1]===0x8B){ buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); name=name.replace(/\.gz$/i,''); }
+    if(new TextDecoder().decode(new Uint8Array(buf.slice(0,15)))!=='SQLite format 3') throw new Error(TT('theWord 도서 파일(.gbk.twm)이 아니거나 잠긴 파일이에요.','Not a theWord book module (.gbk.twm), or it is locked.'));
+    const SQL=await loadSql(); await loadFflate();
+    let db;
+    try{ db=new SQL.Database(new Uint8Array(buf)); db.exec('SELECT 1 FROM sqlite_master LIMIT 1'); }
+    catch(e){ throw new Error(TT('잠긴(암호화된) 모듈이라 읽을 수 없어요.','This module is locked (encrypted) and can’t be read.')); }
+    let toc=[], bodies=new Map(), title='', bad=0;
+    try{
+      const q=sql=>{ try{ const r=db.exec(sql); return r[0]?r[0].values:[]; }catch(e){ return []; } };
+      const tabs=q("SELECT name FROM sqlite_master WHERE type='table'").map(r=>String(r[0]));
+      const has=n=>tabs.find(t=>t.toLowerCase()===n);
+      if(!has('topics')||!has('content')) throw new Error(TT('theWord 도서(.gbk.twm) 구조를 찾지 못했어요.','No topics/content tables found. Please choose a .gbk.twm file.'));
+      if(has('config')){ const cf=Object.fromEntries(q('SELECT name,value FROM config').map(r=>[String(r[0]).toLowerCase(),r[1]])); title=cf['title']||cf['short.title']||''; }
+      const tc=sqlCols(db,has('topics')).map(x=>x.toLowerCase()), cc=sqlCols(db,has('content')).map(x=>x.toLowerCase());
+      const subj=tc.includes('subject')?'subject':tc.includes('title')?'title':tc[1];
+      const pidC=tc.includes('pid')?'pid':'0', ordC=tc.includes('rel_order')?'rel_order':'id';
+      const txt=t=>t&&t.bad?(bad++,''):typeof t==='object'?t.rvf:rtfToText(t);
+      let k=0;
+      for(const [tid,d,d2] of q(`SELECT topic_id,${cc.includes('data')?'CAST(data AS BLOB)':'NULL'},${cc.includes('data2')?'CAST(data2 AS BLOB)':'NULL'} FROM content`)){
+        if(++k%400===0){ twProg('#gbkStat', TT(`도서를 읽는 중… ${k.toLocaleString()}개 항목`,`Reading book… ${k.toLocaleString()} entries`)); await new Promise(r=>setTimeout(r)); }
+        let s=txt(blobText(d&&d.length?d:d2));
+        if(!String(s).trim()&&d2&&d2.length) s=txt(blobText(d2));
+        s=String(s||'').trim();
+        if(s) bodies.set(+tid, s);
+      }
+      if(!bodies.size&&bad) throw new Error(TT('잠긴(유료) theWord 도서라 읽을 수 없어요.','This theWord book is locked (encrypted, paid) and can’t be read.'));
+      for(const [tid,pid,s] of q(`SELECT id,${pidC},"${subj}" FROM topics ORDER BY ${pidC},${ordC},id`)){
+        const label=String(s||'').trim(); if(!label) continue;
+        toc.push({id:+tid, pid:+pid||0, s:label, has:bodies.has(+tid)?1:0});
+      }
+    } finally { db.close(); }
+    if(!toc.length||!bodies.size) throw new Error(TT('도서 내용을 찾지 못했어요.','No book entries found.'));
+    const id='g'+Date.now().toString(36);
+    const nm=tidy(String(title||'')).slice(0,60)||name.replace(/\.(gbk\.twm|twm|zip|gz)$/i,'');
+    // 청크 단위로 저장 + 각 항목의 청크 번호 기록
+    const chunks=[], idxMap={};
+    let curObj={}, cnt=0;
+    for(const [tid,s] of bodies){
+      const ci=chunks.length;
+      curObj[tid]=s; idxMap[tid]=ci; cnt++;
+      if(cnt>=TW_CH){ chunks.push(curObj); curObj={}; cnt=0; }
+    }
+    if(cnt) chunks.push(curObj);
+    for(const t of toc) if(idxMap[t.id]!=null) t.ch=idxMap[t.id];
+    await idbSet('twgbk:toc:'+id, toc);
+    for(let i=0;i<chunks.length;i++) await idbSet(`twgbk:ch:${id}:${i}`, chunks[i]);
+    const L=twBookList(); L.push({id, name:nm, n:bodies.size, chs:chunks.length});
+    LS.set('mv-books', L);
+    twBookCard();
+    twProg('#gbkStat', TT(`✅ 도서를 넣었어요: ${nm} (${bodies.size.toLocaleString()}개 항목)`,`✅ Book added: ${nm} (${bodies.size.toLocaleString()} entries)`),'ok');
+  }catch(e){ twProg('#gbkStat', '⚠️ '+TT('넣지 못했어요: ','Import failed: ')+(e&&e.message||e),'err'); }
+}
+
+function twBookCard(){
+  const el=$('#gbkCard'); if(!el) return;
+  const L=twBookList();
+  el.innerHTML=`<h3>📚 ${TT('내 theWord 도서 · 설교 · 문답','My theWord books · devotionals')}</h3>
+    ${L.map(x=>`<div class="cmtrow"><span>${esc(x.name)}<small>theWord · ${TT(`${x.n.toLocaleString()}개 항목`,`${x.n.toLocaleString()} entries`)}</small></span><button data-twgbkopen="${x.id}">${TT('열기','Open')}</button><button data-twgbkdel="${x.id}" aria-label="${TT('지우기','Delete')}">✕</button></div>`).join('')}
+    ${L.length?`<button class="big" style="margin-top:8px" data-twgbkopen="">📚 ${TT('내 도서 읽기','Open my books')}</button>`:''}
+    <label class="big ghost" style="cursor:pointer;margin-top:8px;display:block;text-align:center">📥 ${TT('theWord 도서 파일 넣기 (.gbk.twm)','Add a theWord book (.gbk.twm)')}<input type="file" id="gbkFile" multiple hidden></label>
+    <p id="gbkStat" class="note cmtstat" hidden></p>
+    <p class="note">${TT('theWord 일반 도서 · Q&A · 설교집(<b>.gbk.twm</b> · .zip)을 넣으면 목차와 검색으로 읽고, 본문 속 성경 구절을 눌러 바로 말씀을 확인할 수 있어요. 이 폰에만 저장되고 백업에는 들어가지 않아요.','Add unlocked theWord book/devotional modules (<b>.gbk.twm</b> or .zip) to browse by outline, search, and tap Bible references inside the text. Stored on this phone only, not in backups.')}</p>`;
+  $('#gbkFile').onchange=async e=>{ const fs=[...e.target.files]; e.target.value=''; for(const f of fs) await twBookImport(f); };
+}
+
+/* 📚 도서 리더 모달 */
+const TWG={open:false, bid:null, toc:[], q:'', tid:null, seq:[], cache:{}};
+function twBookCloseNow(){ TWG.open=false; const m=$('#gbkView'); if(m) m.classList.add('hidden'); }
+function twBookClose(){ if(history.state&&history.state.vgbk) history.back(); else twBookCloseNow(); }
+async function twOpenBooks(bid){
+  const L=twBookList();
+  if(!L.length){ toast(TT('먼저 ⚙︎ 설정 › 📚 내 theWord 도서에서 .gbk.twm 파일을 넣어 주세요','Add a .gbk.twm file in ⚙︎ Settings › 📚 My theWord books first')); return; }
+  TWG.open=true; TWG.q=''; TWG.tid=null; TWG.cache={};
+  TWG.bid=bid&&L.some(x=>x.id===bid)?bid:L[0].id;
+  $('#gbkView').classList.remove('hidden');
+  history.pushState({vgbk:1},'');
+  await twBookLoadMod(TWG.bid);
+}
+async function twBookLoadMod(bid){
+  TWG.bid=bid; TWG.tid=null; TWG.cache={};
+  TWG.toc=await idbGet('twgbk:toc:'+bid).catch(()=>null)||[];
+  TWG.seq=TWG.toc.filter(x=>x.has).map(x=>x.id);
+  twBookRender();
+}
+async function twBookText(bid, item){
+  if(!item||item.ch==null) return '';
+  const ck=bid+':'+item.ch;
+  if(!TWG.cache[ck]) TWG.cache[ck]=await idbGet(`twgbk:ch:${bid}:${item.ch}`).catch(()=>null)||{};
+  return TWG.cache[ck][item.id]||'';
+}
+function twBookRender(){
+  const L=twBookList(), en=HUB.en, cur=L.find(x=>x.id===TWG.bid)||L[0];
+  $('#gbkViewTitle').textContent=`📚 ${cur?cur.name:(en?'theWord Books':'theWord 도서')}`;
+  const body=$('#gbkViewBody');
+  const pills=L.length>1?`<div class="twpills">${L.map(x=>`<button class="${x.id===TWG.bid?'on':''}" data-twgmod="${x.id}">${esc(x.name)}</button>`).join('')}</div>`:'';
+  if(TWG.tid!=null){
+    const item=TWG.toc.find(x=>x.id===TWG.tid);
+    const ix=TWG.seq.indexOf(TWG.tid);
+    body.innerHTML=`<div class="twbar"><button class="twback" data-twgback>‹ ${en?'Outline':'목차'}</button><b>${esc(item?item.s:'')}</b>
+      <span class="twnav"><button data-twgstep="-1" ${ix>0?'':'disabled'}>‹</button><button data-twgstep="1" ${ix>=0&&ix<TWG.seq.length-1?'':'disabled'}>›</button></span></div>
+      <div id="twGbkTxt" class="twart"><p class="note">${en?'Loading…':'불러오는 중…'}</p></div>`;
+    twBookShowItem(TWG.bid, item);
+    return;
+  }
+  const q=TWG.q.trim().toLowerCase();
+  let listHtml='';
+  if(q){
+    const hits=TWG.toc.filter(x=>x.has && x.s.toLowerCase().includes(q)).slice(0,120);
+    listHtml=hits.length?`<div class="twlist">${hits.map(x=>`<button data-twgtid="${x.id}">📄 <span>${esc(x.s)}</span><i>›</i></button>`).join('')}</div>`
+      :`<p class="note">${en?'No matching headings found.':'제목에서 찾은 항목이 없어요.'}</p>`;
+  } else {
+    const kids=new Map();
+    for(const t of TWG.toc){ const a=kids.get(t.pid)||[]; a.push(t); kids.set(t.pid,a); }
+    const roots=kids.get(0)||TWG.toc.filter(x=>!TWG.toc.some(y=>y.id===x.pid));
+    const renderNode=(t,depth)=>{
+      const ch=kids.get(t.id)||[];
+      if(ch.length){
+        return `<details class="twfol"${depth===0&&roots.length<=3?' open':''}><summary>${esc(t.s)} <small>(${ch.length})</small></summary><div class="twlist">${t.has?`<button data-twgtid="${t.id}">📄 <span>${esc(t.s)}</span><i>›</i></button>`:''}${ch.map(c=>renderNode(c,depth+1)).join('')}</div></details>`;
+      }
+      return t.has?`<button data-twgtid="${t.id}">📄 <span>${esc(t.s)}</span><i>›</i></button>`:'';
+    };
+    const hasFolders=roots.some(r=>(kids.get(r.id)||[]).length>0);
+    listHtml=hasFolders?roots.map(r=>renderNode(r,0)).join(''):`<div class="twlist">${roots.slice(0,300).map(r=>renderNode(r,0)).join('')}</div>`;
+  }
+  body.innerHTML=`${pills}
+    <input id="twGbkQ" class="twq" type="search" value="${esc(TWG.q)}" placeholder="${en?'Search headings…':'제목 · 주제 검색…'}">
+    <div id="twGbkList">${listHtml}</div>`;
+}
+async function twBookShowItem(bid, item){
+  const box=$('#twGbkTxt'); if(!box||!item) return;
+  const txt=await twBookText(bid, item);
+  if(TWG.tid!==item.id||TWG.bid!==bid) return;
+  const ps=txt.split(/\n{2,}/).filter(x=>x.trim());
+  box.innerHTML=ps.length?ps.map(p=>`<p>${cmtHTML(p).replace(/\n/g,'<br>')}</p>`).join(''):`<p class="note">${TT('내용이 비어 있어요.','This entry is empty.')}</p>`;
+  $('#gbkViewBody').scrollTop=0;
+}
+
+function twCloseAll(){ twMapCloseNow(); twBookCloseNow(); }
+function twStats(){ return {maps:twMapList().map(x=>({id:x.id,name:x.name,imgs:x.imgs})), books:twBookList().map(x=>({id:x.id,name:x.name,n:x.n}))}; }
+
+/* 이벤트 바인딩 (설정 카드 · 지도 뷰어 · 도서 뷰어 · ESC · 뒤로가기) */
+document.addEventListener('click', async e=>{
+  const mo=e.target.closest('[data-twmapopen]');
+  if(mo){ twOpenMaps(mo.dataset.twmapopen||null); return; }
+  const md=e.target.closest('[data-twmapdel]');
+  if(md){
+    const L=twMapList(), x=L.find(y=>y.id===md.dataset.twmapdel); if(!x) return;
+    if(!confirm(TT(`"${x.name}" 지도를 지울까요?`,`Delete "${x.name}"?`))) return;
+    await idbDel('twmap:toc:'+x.id).catch(()=>{});
+    for(const tid of (x.tids||[])) await idbDel(`twmap:item:${x.id}:${tid}`).catch(()=>{});
+    LS.set('mv-maps', L.filter(y=>y.id!==x.id)); twMapCard(); toast(TT('지도를 지웠어요','Map deleted')); return;
+  }
+  const bo=e.target.closest('[data-twgbkopen]');
+  if(bo){ twOpenBooks(bo.dataset.twgbkopen||null); return; }
+  const bd=e.target.closest('[data-twgbkdel]');
+  if(bd){
+    const L=twBookList(), x=L.find(y=>y.id===bd.dataset.twgbkdel); if(!x) return;
+    if(!confirm(TT(`"${x.name}" 도서를 지울까요?`,`Delete "${x.name}"?`))) return;
+    await idbDel('twgbk:toc:'+x.id).catch(()=>{});
+    for(let i=0;i<(x.chs||0);i++) await idbDel(`twgbk:ch:${x.id}:${i}`).catch(()=>{});
+    LS.set('mv-books', L.filter(y=>y.id!==x.id)); twBookCard(); toast(TT('도서를 지웠어요','Book deleted')); return;
+  }
+});
+$('#mapView').addEventListener('click', e=>{
+  if(e.target===$('#mapView')||e.target.closest('[data-twmx]')){ twMapClose(); return; }
+  const vr=e.target.closest('[data-vr]'); if(vr){ openVr(vr.dataset.vr); return; }
+  const mod=e.target.closest('[data-twmmod]'); if(mod){ twMapLoadMod(mod.dataset.twmmod); return; }
+  const tid=e.target.closest('[data-twmtid]'); if(tid){ TWM.tid=+tid.dataset.twmtid; TWM.zoom=1; twMapRender(); return; }
+  if(e.target.closest('[data-twmback]')){ TWM.tid=null; TWM.zoom=1; twMapRevoke(); twMapRender(); return; }
+  const stp=e.target.closest('[data-twmstep]');
+  if(stp){ const ix=TWM.seq.indexOf(TWM.tid)+(+stp.dataset.twmstep); if(ix>=0&&ix<TWM.seq.length){ TWM.tid=TWM.seq[ix]; TWM.zoom=1; twMapRender(); } return; }
+  const zm=e.target.closest('[data-twmz]');
+  if(zm){ const d=+zm.dataset.twmz; TWM.zoom=d===0?1:Math.min(4,Math.max(1,+(TWM.zoom+d).toFixed(2))); twMapApplyZoom(); return; }
+  if(e.target.id==='twMapImg'){ TWM.zoom=TWM.zoom>1.1?1:2; twMapApplyZoom(); }
+});
+$('#mapView').addEventListener('input', e=>{
+  if(e.target.id==='twMapQ'){ TWM.q=e.target.value; twMapRender(); const inp=$('#twMapQ'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } }
+});
+$('#gbkView').addEventListener('click', e=>{
+  if(e.target===$('#gbkView')||e.target.closest('[data-twgx]')){ twBookClose(); return; }
+  const vr=e.target.closest('[data-vr]'); if(vr){ openVr(vr.dataset.vr); return; }
+  const mod=e.target.closest('[data-twgmod]'); if(mod){ twBookLoadMod(mod.dataset.twgmod); return; }
+  const tid=e.target.closest('[data-twgtid]'); if(tid){ TWG.tid=+tid.dataset.twgtid; twBookRender(); return; }
+  if(e.target.closest('[data-twgback]')){ TWG.tid=null; twBookRender(); return; }
+  const stp=e.target.closest('[data-twgstep]');
+  if(stp){ const ix=TWG.seq.indexOf(TWG.tid)+(+stp.dataset.twgstep); if(ix>=0&&ix<TWG.seq.length){ TWG.tid=TWG.seq[ix]; twBookRender(); } return; }
+});
+$('#gbkView').addEventListener('input', e=>{
+  if(e.target.id==='twGbkQ'){ TWG.q=e.target.value; twBookRender(); const inp=$('#twGbkQ'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } }
+});
+window.addEventListener('popstate', ()=>{
+  if(!$('#mapView').classList.contains('hidden')&&!(history.state&&(history.state.vmap||history.state.vrp))) twMapCloseNow();
+  if(!$('#gbkView').classList.contains('hidden')&&!(history.state&&(history.state.vgbk||history.state.vrp))) twBookCloseNow();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  if(!$('#vrPop').classList.contains('hidden')) return;
+  if(!$('#mapView').classList.contains('hidden')){ e.preventDefault(); twMapClose(); return; }
+  if(!$('#gbkView').classList.contains('hidden')){ e.preventDefault(); twBookClose(); }
+});
+twMapCard();
+twBookCard();
+// END generated src/study/theword-ext.js
 
 /* 좌우로 밀어 앞뒤 장 */
 let SW=null;
@@ -10410,7 +10967,7 @@ function vRestore(a){ if(!a) return; const v=document.querySelector(`#vReader .v
   const hb=document.querySelector('#appBible header'), top=(hb?hb.getBoundingClientRect().bottom:0)+4; window.scrollBy(0,v.getBoundingClientRect().top-top-a.off); }
 function rerenderKeep(a){ a=a||vAnchor(); rerender(); vRestore(a); if(a){ const y=()=>window.scrollY, y0=y(); requestAnimationFrame(()=>{ if(y()===y0) vRestore(a); }); setTimeout(()=>{ if(Math.abs(y()-y0)<4) vRestore(a); },300); } }   // 글꼴 · 대조 본문이 늦게 자리 잡아도 다시 맞춰요
 function renderSettings(){
-  fillTrLangs(); hymCard(); inkSetCard();
+  fillTrLangs(); hymCard(); inkSetCard(); twMapCard(); twBookCard();
   const rows0=[{id:'krv',name:'개역한글',note:HUB.en?'built in · © Korean Bible Society':'앱에 들어 있음 · © 대한성서공회'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   const rows=sortTr(rows0);
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span><button class="trsv" data-trsave="${r.id}" title="${HUB.en?'Save as a file':'파일로 저장'}">💾</button>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');
@@ -10904,6 +11461,10 @@ HUB.bible={
     const text=vs.length===1?cleanT(vs[0][1]):vs.map(x=>`${x[0]} ${cleanT(x[1])}`).join(' ');
     return {text,label,tr:trName(tid)};
   },
+  openMaps(id){ twOpenMaps(id||null); },
+  openBooks(id){ twOpenBooks(id||null); },
+  openTwSettings(){ showTab('vSet'); setTimeout(()=>{ const c=$('#mapCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },80); },
+  twStats(){ return twStats(); },
   async pause(){ stopDictation(); stopListen(); $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); if(REC) await recStop(); stopPlayback(); },
   refresh(){ if(!BASE) return; if(st.tab==='vPlan') renderPlan(); else if(st.tab==='vSet') renderSettings(); else updateTitle(); },
   async exportData(){
@@ -10916,7 +11477,7 @@ HUB.bible={
     const d=await db();
     const [keys,vals]=await new Promise((res,rej)=>{ const s=d.transaction('kv').objectStore('kv'); const a=s.getAllKeys(), g=s.getAll(); g.onsuccess=()=>res([a.result,g.result]); g.onerror=()=>rej(g.error); });
     const kv=[];
-    for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase|cmt):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
+    for(let i=0;i<keys.length;i++){ if(/^(tr|hym|dic|wd|orig|mhc|ekbase|cmt|twmap|twgbk):/.test(String(keys[i]))) continue;   /* 사이트에서 다시 받는 자료(원어 · 매튜 헨리 · 영한사전 · theWord 지도/도서 등)는 빼요: 백업이 수십 MB로 커져 보내기가 안 되던 문제 */ let v=vals[i]; if(v&&v.blob instanceof Blob) v={...v,blob:await b2d(v.blob),_blob:1}; kv.push([keys[i],v]); }
     return {app:'malsseum-viewer',ls,kv};
   },
   async importData(B,state){

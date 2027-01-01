@@ -59,3 +59,6 @@ sessionStorage bl-qt-reload에는 사용 날짜와 QT 날짜만 임시 저장한
 ## v2.3.256 설정 키
 localStorage `hub-dark` (`light` | `dark` | `auto`)에 통합 다크 모드 설정을, `bn-home` (`{preset, order, hide, seen}`)에 오늘 화면 카드 표시·순서 설정을, `bn-med-aiq`에 말씀 기록 묵상 도우미의 사용자 지정 AI 질문을 저장한다. `bn-gp-hide`와 양방향 동기화하며 기존 기록·백업 v3 형식과 호환성을 그대로 유지한다.
 
+## v2.3.260 theWord 지도 · 도서 로컬 저장
+가져온 theWord 지도(`.map.twm`)와 도서(`.gbk.twm`) 목록은 localStorage `mv-maps` · `mv-books`에, 목차·이미지 Blob·본문 청크는 IndexedDB `kv`의 `twmap:*` · `twgbk:*` 키에 저장한다. 대용량 자료이므로 JSON 백업에서는 제외하며 기존 백업 v3 호환성을 유지한다.
+

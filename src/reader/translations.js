@@ -41,7 +41,7 @@ function vRestore(a){ if(!a) return; const v=document.querySelector(`#vReader .v
   const hb=document.querySelector('#appBible header'), top=(hb?hb.getBoundingClientRect().bottom:0)+4; window.scrollBy(0,v.getBoundingClientRect().top-top-a.off); }
 function rerenderKeep(a){ a=a||vAnchor(); rerender(); vRestore(a); if(a){ const y=()=>window.scrollY, y0=y(); requestAnimationFrame(()=>{ if(y()===y0) vRestore(a); }); setTimeout(()=>{ if(Math.abs(y()-y0)<4) vRestore(a); },300); } }   // 글꼴 · 대조 본문이 늦게 자리 잡아도 다시 맞춰요
 function renderSettings(){
-  fillTrLangs(); hymCard(); inkSetCard();
+  fillTrLangs(); hymCard(); inkSetCard(); twMapCard(); twBookCard();
   const rows0=[{id:'krv',name:'개역한글',note:HUB.en?'built in · © Korean Bible Society':'앱에 들어 있음 · © 대한성서공회'},...Object.entries(BUILTIN_TR).map(([id,t])=>({id,name:t.name,note:HUB.en?`${t.en} · downloads once (${t.mb}MB)`:`${t.ko} · 처음 한 번 받아요 (${t.mb}MB)`})),...TRS.map(t=>({id:t.id,name:t.name,note:`${t.count.toLocaleString()}절${t.missing?` · ${t.missing}권 없음`:''}`,del:true}))];
   const rows=sortTr(rows0);
   $('#trList').innerHTML=rows.map(r=>`<label class="trrow"><input type="radio" name="tr" value="${r.id}" ${TRID===r.id?'checked':''}><span>${esc(r.name)} <small>${esc(r.note)}</small></span><button class="trsv" data-trsave="${r.id}" title="${HUB.en?'Save as a file':'파일로 저장'}">💾</button>${r.del?`<button data-trdel="${r.id}">삭제</button>`:''}</label>`).join('');

@@ -9,7 +9,7 @@ const shared = ['shared/common','storage/database','storage/recovery'];
 const mainOnly = ['storage/storage','storage/backup','storage/validation','storage/restore'];
 const memory=["catalog","verses","deck","review","progress","hints","notes"].map(name=>'memorize/'+name);
 const search = ["search/normalize","search/reference","search/similarity","search/search","search/search-results","search/voice-search"];
-const sections=["meditation/handwriting","meditation/audio","reader/import","reader/verses","reader/audio","meditation/verse-notes","study/commentary","study/original","study/dictionary","reader/ink","study/ai","reader/translations"];
+const sections=["meditation/handwriting","meditation/audio","reader/import","reader/verses","reader/audio","meditation/verse-notes","study/commentary","study/original","study/dictionary","reader/ink","study/ai","study/theword-ext","reader/translations"];
 const apps = {'index.html':[...shared,...mainOnly,...search,...sections,...memory],'memo/index.html':[...shared,...memory]};
 
 function render(file, modules) {
