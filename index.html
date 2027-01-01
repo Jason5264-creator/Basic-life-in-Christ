@@ -1927,6 +1927,19 @@ html.dark #appBible #selbar{background:rgba(32,30,27,.97);border-color:rgba(255,
 html.dark #appBible #selbar .selcp{background:var(--accent);color:#191612}
 html.dark #appBible #selbar .selx{background:#2b2824;color:var(--muted)}
 html.dark #appBible #selbar .selgrid button{background:#292622;border-color:rgba(255,255,255,.07);color:var(--ink)}
+
+/* ===== v2.3.266 성경 책·장 찾기 상단 드롭다운(#picker) ===== */
+#appBible #picker{top:var(--pick-top,58px);align-items:flex-start;background:rgba(25,20,15,.36)}
+#appBible #picker .sheet{border-radius:0 0 20px 20px;max-height:calc(100vh - var(--pick-top,58px) - 18px);max-height:calc(100dvh - var(--pick-top,58px) - 18px);padding-bottom:6px;border-top:1px solid var(--line);box-shadow:0 14px 34px rgba(30,20,10,.26);animation:pickDrop .16s ease-out}
+#appBible #picker .sheethead{padding:10px 12px}
+#appBible #titleBtn.pick-on{color:var(--accent)}
+#appBible #chapBtn.pick-on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible #chapBtn.pick-on small{color:rgba(255,255,255,.85)}
+@keyframes pickDrop{from{opacity:.55;transform:translateY(-10px)}to{opacity:1;transform:none}}
+html.dark #appBible #picker{background:rgba(0,0,0,.52)}
+html.dark #appBible #picker .sheet{box-shadow:0 14px 36px rgba(0,0,0,.62);border-bottom:1px solid rgba(255,255,255,.10)}
+html.dark #appBible #chapBtn.pick-on{color:#191612}
+html.dark #appBible #chapBtn.pick-on small{color:rgba(25,22,18,.8)}
 /* END generated src/styles/main.css */
 </style>
 </head>
@@ -2768,7 +2781,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.265',
+  version:'2.3.266',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -10995,21 +11008,41 @@ $('#vPlan').addEventListener('click',e=>{
 });
 
 /* ───────── 책·장 고르기 ───────── */
-function openPicker(mode){ $('#picker').classList.remove('hidden'); $('#refInput').value=''; if(mode==='chapters') pickChapters(st.mode==='free'?st.b:0); else pickBooks(); if(typeof refModeUpd==='function') refModeUpd(); }
-function closeModals(){ if(typeof wsMicStop==='function') wsMicStop(); $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); stopListen(); }
+let PICK_MODE='';
+function pickSyncUI(){
+  const open=!$('#picker').classList.contains('hidden');
+  $('#titleBtn')?.classList.toggle('pick-on', open && PICK_MODE==='books');
+  $('#chapBtn')?.classList.toggle('pick-on', open && PICK_MODE==='chapters');
+}
+function pickPlace(){
+  const h=document.querySelector('#appBible header'), b=h?Math.round(h.getBoundingClientRect().bottom):0;
+  $('#picker').style.setProperty('--pick-top', (b>20?b:58)+'px');
+}
+function openPicker(mode){
+  immSet(false);
+  PICK_MODE=mode==='chapters'?'chapters':mode==='search'?'search':'books';
+  pickPlace();
+  $('#picker').classList.remove('hidden'); $('#refInput').value='';
+  if(mode==='chapters') pickChapters(st.mode==='free'?st.b:0);
+  else if(mode!=='search') pickBooks();
+  if(typeof refModeUpd==='function') refModeUpd();
+  pickSyncUI();
+}
+function closeModals(){ if(typeof wsMicStop==='function') wsMicStop(); PICK_MODE=''; $('#picker').classList.add('hidden'); $('#voice').classList.add('hidden'); stopListen(); pickSyncUI(); }
 function bookListHTML(){
   const en=HUB.en, cur=st.mode==='free'?st.b:-1;
   const btn=i=>`<button data-pb="${i}" class="${i===cur?'cur':''}"${i===cur?' aria-current="true"':''}>${esc(BOOKS[i].ko)}</button>`;
   const col=(a,z,cls,title)=>`<div class="bkcol ${cls}"><h4>${title}</h4><div class="bgrid">${BOOKS.slice(a,z).map((_,j)=>btn(a+j)).join('')}</div></div>`;
   return `<div class="bksplit">${col(0,39,'ot',en?'Old Testament':'구약')}${col(39,66,'nt',en?'New Testament':'신약')}</div>`;
 }
-function pickBooks(){ $('#pickBody').innerHTML=bookListHTML(); $('#pickBody').scrollTop=0; }
+function pickBooks(){ PICK_MODE='books'; $('#pickBody').innerHTML=bookListHTML(); $('#pickBody').scrollTop=0; pickSyncUI(); }
 function pickChapters(b){
+  PICK_MODE='chapters';
   const en=HUB.en, n=(BIBLE&&BIBLE[b].length)||BOOKS[b].n, u=unitOf(b);
   const cnt=en?`${n} chapter${n===1?'':'s'}`:`${n}${u}`;
   let h=`<div class="pickhead"><button class="pickback" data-pback>‹ ${en?'Books':'책 선택'}</button><h4>${esc(BOOKS[b].ko)} <small>${cnt}</small></h4></div><div class="cgrid">`;
   for(let c=1;c<=n;c++){ const cur=(b===st.b&&c===st.c&&st.mode==='free'); h+=`<button data-pc="${c}" data-b="${b}" class="${cur?'cur':''}"${cur?' aria-current="true"':''}>${c}</button>`; }
-  $('#pickBody').innerHTML=h+'</div>'; $('#pickBody').scrollTop=0;
+  $('#pickBody').innerHTML=h+'</div>'; $('#pickBody').scrollTop=0; pickSyncUI();
 }
 $('#picker').addEventListener('click',e=>{
   if(e.target===$('#picker')||e.target.closest('[data-close]')){closeModals();return;}
@@ -11045,7 +11078,7 @@ function wordSearch(){
   $('#pickBody').scrollTop=0;
 }
 function openSearch(){            // 🔍 장절·성구: 글자 입력으로 바로 시작 (말로 찾으려면 🎤 버튼)
-  openPicker(); WS.q=''; searchIntro();
+  openPicker('search'); WS.q=''; searchIntro();
   setTimeout(()=>$('#refInput')&&$('#refInput').focus(),50);
 }
 if(HUB.en){
@@ -11068,7 +11101,7 @@ const {wsMic,wsMicStop,stopListen,listen,bestAlt}=voiceSearch;
 function goRef(text){ const r=parseRef(text); if(!r){toast('구절을 알아듣지 못했어요. 예: 요한복음 3장 16절');return false;} closeModals(); openChapter(r.b,r.c,r.v); return true; }
 $('#refGo').onclick=()=>findGo($('#refInput').value);
 $('#refInput').addEventListener('keydown',e=>{if(e.key==='Enter')findGo(e.target.value);});
-$('#srchBtn').onclick=openSearch;
+$('#srchBtn').onclick=()=>{ if(!$('#picker').classList.contains('hidden')&&PICK_MODE==='search'){ closeModals(); return; } openSearch(); };
 $('#refMic').onclick=()=>wsMic();
 function refModeUpd(){
   const q=cleanQ($('#refInput').value), en=HUB.en, m=$('#refMode'), go=$('#refGo');
@@ -11080,8 +11113,14 @@ function refModeUpd(){
 $('#refInput').addEventListener('input',e=>{ if(voiceSearch.active()&&e.isTrusted) wsMicStop(); refModeUpd(); });
 $('#refInput').addEventListener('pointerdown',()=>{ if(voiceSearch.active()) wsMicStop(); });   // 칸을 누르면 글로 적기
 $('#picker').addEventListener('change',e=>{ if(e.target.id==='srBook'){ const v=+e.target.value; if(v<0) return; WS.scope='book'; WS.book=v; wordSearch(); } });
-$('#titleBtn').onclick=()=>{ if(st.tab==='vReader') openPicker('books'); else if(st.tab==='vPlan') showTab('vReader'); else if(st.tab==='vSet'){ const b=st.prevTab&&st.prevTab!=='vSet'?st.prevTab:'vReader'; if(b==='vReader') openChapter(st.b,st.c); else showTab(b); } };
-$('#chapBtn').onclick=()=>{ if(st.tab==='vReader'&&st.mode==='free') openPicker('chapters'); };
+$('#titleBtn').onclick=()=>{
+  if(st.tab==='vReader'){ if(!$('#picker').classList.contains('hidden')&&PICK_MODE==='books'){ closeModals(); return; } openPicker('books'); }
+  else if(st.tab==='vPlan') showTab('vReader');
+  else if(st.tab==='vSet'){ const b=st.prevTab&&st.prevTab!=='vSet'?st.prevTab:'vReader'; if(b==='vReader') openChapter(st.b,st.c); else showTab(b); }
+};
+$('#chapBtn').onclick=()=>{
+  if(st.tab==='vReader'&&st.mode==='free'){ if(!$('#picker').classList.contains('hidden')&&PICK_MODE==='chapters'){ closeModals(); return; } openPicker('chapters'); }
+};
 
 /* ───────── 말로 구절 찾기 ───────── */
 $('#vType').onclick=()=>{ stopListen(); closeModals(); openPicker(); setTimeout(()=>$('#refInput')&&$('#refInput').focus(),120); };

@@ -1912,5 +1912,18 @@ html.dark #appBible #selbar .selcp{background:var(--accent);color:#191612}
 html.dark #appBible #selbar .selx{background:#2b2824;color:var(--muted)}
 html.dark #appBible #selbar .selgrid button{background:#292622;border-color:rgba(255,255,255,.07);color:var(--ink)}
 
+/* ===== v2.3.266 성경 책·장 찾기 상단 드롭다운(#picker) ===== */
+#appBible #picker{top:var(--pick-top,58px);align-items:flex-start;background:rgba(25,20,15,.36)}
+#appBible #picker .sheet{border-radius:0 0 20px 20px;max-height:calc(100vh - var(--pick-top,58px) - 18px);max-height:calc(100dvh - var(--pick-top,58px) - 18px);padding-bottom:6px;border-top:1px solid var(--line);box-shadow:0 14px 34px rgba(30,20,10,.26);animation:pickDrop .16s ease-out}
+#appBible #picker .sheethead{padding:10px 12px}
+#appBible #titleBtn.pick-on{color:var(--accent)}
+#appBible #chapBtn.pick-on{background:var(--accent);border-color:var(--accent);color:#fff}
+#appBible #chapBtn.pick-on small{color:rgba(255,255,255,.85)}
+@keyframes pickDrop{from{opacity:.55;transform:translateY(-10px)}to{opacity:1;transform:none}}
+html.dark #appBible #picker{background:rgba(0,0,0,.52)}
+html.dark #appBible #picker .sheet{box-shadow:0 14px 36px rgba(0,0,0,.62);border-bottom:1px solid rgba(255,255,255,.10)}
+html.dark #appBible #chapBtn.pick-on{color:#191612}
+html.dark #appBible #chapBtn.pick-on small{color:rgba(25,22,18,.8)}
+
 
 
