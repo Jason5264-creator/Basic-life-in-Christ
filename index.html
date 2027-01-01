@@ -2768,7 +2768,7 @@ function createVoiceSearch(deps){
 // END generated src/search/voice-search.js
 window.HUB = {
   writeBatch:BLRestore.batch,
-  version:'2.3.264',
+  version:'2.3.265',
   cur:null, pos:{},
   darkMode(){ let v='light'; try{ v=localStorage.getItem('hub-dark')||'light'; }catch(e){} return ['light','dark','auto'].includes(v)?v:'light'; },
   isDark(){ const m=HUB.darkMode(); return m==='dark' || (m==='auto' && !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches); },
@@ -7759,12 +7759,14 @@ function openChapter(b,c,v){
   setPlayUI(); selSync(); paintHint();
   if(v){ const el=findVerseEl(b,c,v); if(el){ setTimeout(()=>{
     if(!el.isConnected)return;
-    if(chScroll()&&document.getElementById('qtReadingBar')){
+    immSet(false); immMute(300);
+    if(chScroll()){
       window.scrollBy(0,el.getBoundingClientRect().top-chReadingTop()-8);
+      immMute(300);
     }else el.scrollIntoView({block:'center',behavior:'smooth'});
     el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600);},60);} else toast(`${v}절을 찾지 못했어요`); }
-  else window.scrollTo(0,0);
-  if(chScroll()){ st.chOpen=Date.now(); requestAnimationFrame(chFill); }
+  else { immSet(false); immMute(300); window.scrollTo(0,0); }
+  if(chScroll()){ st.chOpen=Date.now(); immMute(350); requestAnimationFrame(chFill); }
 }
 function openPlanDay(date,jump){
   if(!BIBLE){needBible();return;}
@@ -10665,13 +10667,49 @@ vr.addEventListener('click',e=>{ if(Date.now()-PZend<400){ e.stopImmediatePropag
   box.addEventListener('touchend',stop,{passive:true}); box.addEventListener('touchcancel',stop,{passive:true});
   box.addEventListener('click',e=>{ if(Date.now()-CPend<400){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
   ['gesturestart','gesturechange'].forEach(t=>box.addEventListener(t,e=>e.preventDefault(),{passive:false})); }
+let immY=scrollY, immAcc=0, immMuteUntil=0;
+function immMute(ms=220){ immMuteUntil=Date.now()+ms; immY=scrollY; immAcc=0; }
+function chJumpTo(b,c){
+  const idx=st.sections.findIndex(x=>x.b===b&&x.c1===c);
+  if(idx<0) return false;
+  immSet(false); immMute(260);
+  if(idx===0&&b===0&&c===1){
+    window.scrollTo(0,0);
+  } else {
+    const sec=document.getElementById('sec'+idx), p=sec&&sec.previousElementSibling;
+    const target=(p&&p.classList.contains('chdiv'))?p:sec;
+    if(target) window.scrollBy(0, target.getBoundingClientRect().top-(chReadingTop()+6));
+  }
+  immMute(260);
+  st.b=b; st.c=c; LS.set('mv-pos',{b,c}); navRec({b,c}); updateTitle();
+  return true;
+}
 function stepChapter(d){
   if(!BIBLE||st.mode!=='free') return;
+  if(chScroll()) chTrack();
   let {b,c}=st;
   if(d>0){ if(c<BIBLE[b].length) c++; else if(b<65){b++;c=1;} else return; }
   else { if(c>1) c--; else if(b>0){b--;c=BIBLE[b].length||1;} else return; }
   if(tapT){ clearTimeout(tapT); tapT=null; tapK=null; }
   if(SEL) selClose();
+  immSet(false); immMute(300);
+  if(chScroll()){
+    if(st.sections.length>12){ openChapter(b,c); return; }
+    let idx=st.sections.findIndex(x=>x.b===b&&x.c1===c);
+    if(idx<0 && d>0){ chAppend(); idx=st.sections.findIndex(x=>x.b===b&&x.c1===c); }
+    if(idx<0 && d<0){ chPrepend(); idx=st.sections.findIndex(x=>x.b===b&&x.c1===c); }
+    if(idx>=0){
+      if(idx===0 && !(b===0&&c===1)) chPrepend();
+      if(chJumpTo(b,c)){
+        const curIdx=st.sections.findIndex(x=>x.b===b&&x.c1===c);
+        if(curIdx>=st.sections.length-1) chAppend();
+        immMute(260);
+        return;
+      }
+    }
+    openChapter(b,c);
+    return;
+  }
   openChapter(b,c);
   vr.classList.remove('swl','swr'); void vr.offsetWidth; vr.classList.add(d>0?'swl':'swr');
 }
@@ -10693,17 +10731,18 @@ function chPrepend(){ if(!chScroll()||st.mode!=='free'||!BIBLE||!st.sections.len
   const a=vAnchor(); chReindex(); st.sections.unshift({b,c1:c,c2:c});
   const lab=x=>HUB.en?esc(BOOKS[x.b].en)+' '+x.c1:esc(BOOKS[x.b].ko)+' '+x.c1+unitOf(x.b);
   first.insertAdjacentHTML('beforebegin',sectionHTML(st.sections[0],0,st.ctx,false)+`<div class="chdiv" data-noi18n>${lab(f)}</div>`);
-  vRestore(a); return true; }
+  immMute(160); vRestore(a); immMute(160); return true; }
 
 // 이어 읽기에서 현재 장과 이동 위치를 같은 기준으로 계산한다.
 function chReadingTop(){
   const header=document.querySelector('#appBible header');
   const bar=document.getElementById('qtReadingBar');
-  return Math.max(header?.getBoundingClientRect().bottom||0,bar?.getBoundingClientRect().bottom||0);
+  const hb=header?(header.getBoundingClientRect().bottom>0?header.getBoundingClientRect().bottom:(header.offsetHeight||0)):0;
+  return Math.max(hb,bar?.getBoundingClientRect().bottom||0);
 }
 function chFill(){ if(!vr.offsetParent||!vr.offsetHeight){ st.chPend=1; return; } st.chPend=0; const B=st.b, C=st.c; for(let n=0;n<3&&document.documentElement.scrollHeight<innerHeight*2.2;n++) if(!chAppend()) break;
   if(chPrepend()){ const i=st.sections.findIndex(x=>x.b===B&&x.c1===C), sec=document.getElementById('sec'+i), d=sec&&sec.previousElementSibling;   // 연 장의 제목 띠가 맨 위에 오게
-    if(d&&d.classList.contains('chdiv')) window.scrollBy(0,d.getBoundingClientRect().top-(chReadingTop()+6)); }
+    if(d&&d.classList.contains('chdiv')){ immMute(260); window.scrollBy(0,d.getBoundingClientRect().top-(chReadingTop()+6)); immMute(260); } }
   st.chOpen=0; chTrack(); }
 function chCurIdx(){ const top=chReadingTop()+40; let idx=0;
   for(let i=0;i<st.sections.length;i++){ let e=document.getElementById('sec'+i); if(!e) continue; const p=e.previousElementSibling; if(p&&p.classList.contains('chdiv')) e=p; if(e.getBoundingClientRect().top<=top) idx=i; else break; } return idx; }
@@ -10723,8 +10762,8 @@ function immChips(){ const el=$('#immChips'); if(!el) return; const m=immOn()?'o
   el.innerHTML=[['on',TT('켜기 — 내리면 메뉴 숨김','On — hide menus as I read')],['off',TT('끄기 — 메뉴 늘 보기','Off — always show menus')]].map(([id,n])=>`<button data-imm="${id}" class="${id===m?'on':''}" data-noi18n>${n}</button>`).join(''); }
 function immBusy(){ return !!SEL||(typeof INK!=='undefined'&&INK.on)||$('#dockPlay').classList.contains('on')||$('#dockRec').classList.contains('on'); }
 function immSet(h){ const a=$('#appBible'); if(h&&(!immOn()||st.tab!=='vReader'||immBusy())) h=false; if(a.classList.contains('imm')!==h) a.classList.toggle('imm',h); }
-let immY=scrollY, immAcc=0;
 window.addEventListener('scroll',()=>{ const y=scrollY, d=y-immY; immY=y;
+  if(Date.now()<immMuteUntil){ immAcc=0; return; }
   if(!immOn()||st.tab!=='vReader'||!vr.offsetParent){ immSet(false); return; }
   if(y<80){ immAcc=0; immSet(false); return; }
   if(!chScroll()&&y+innerHeight>=document.documentElement.scrollHeight-40){ immAcc=0; immSet(false); return; }
